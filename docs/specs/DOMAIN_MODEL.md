@@ -764,6 +764,7 @@ sentence** (B15).
 | `entityType.exam` | Exam | " |
 | `entityType.reminderRule` | Reminder rule | " |
 | `entityType.settings` | Settings | " |
+| `entityType.absence` | Missed lesson | a record that one lesson occurrence was missed (Appendix C) |
 
 ### A.2 Validation messages — no arguments (neutral phrasing; the entity type is the separate A.1 label)
 
