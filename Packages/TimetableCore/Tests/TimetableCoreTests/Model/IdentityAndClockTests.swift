@@ -111,7 +111,7 @@ struct EntityMetaTests {
 
     @Test func entityTypesAndSingletonSettings() {
         #expect(Timetable.entityType == .timetable && TaskItem.entityType == .task && AppSettings.entityType == .settings)
-        #expect(EntityType.allCases.count == 11)
+        #expect(EntityType.allCases.count == 12)
         #expect(EntityType.calendarBreak.l10nKey == "entityType.calendarBreak")
         #expect(AppSettings(meta: Fixture.meta()).id == AppSettings.singletonID)
         var deleted = Fixture.fullDatabase().lessons[0]
