@@ -46,8 +46,7 @@ private struct AbsenceSampleRoute<Content: View>: View {
         guard let database = model.database, let timetable = model.activeTimetable else { return nil }
         let summary = AbsenceCounter.summary(of: timetable.id, in: database, today: model.today,
                                              context: model.calendarContext)
-        let subjects = Dictionary(database.subjects.filter { !$0.isDeleted }.map { ($0.id, $0) },
-                                  uniquingKeysWith: { first, _ in first })
+        let subjects = AbsencePresentation.subjectsByID(database.subjects)
         return AbsencePresentation.sortedByUrgency(summary.groups, subjects: subjects, locale: model.formatter.locale).first.map { ($0.group, timetable.id) }
     }
 }

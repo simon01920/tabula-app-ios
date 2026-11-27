@@ -54,8 +54,7 @@ struct AbsencesSettingsView: View {
     private func summarySections(database: TabulaDatabase, timetableID: Timetable.ID) -> some View {
         let summary = AbsenceCounter.summary(of: timetableID, in: database, today: model.today,
                                              context: model.calendarContext)
-        let subjects = Dictionary(database.subjects.filter { !$0.isDeleted }.map { ($0.id, $0) },
-                                  uniquingKeysWith: { first, _ in first })
+        let subjects = AbsencePresentation.subjectsByID(database.subjects)
         let overall = summary.settings.mode.effective == .overall
         let groups = overall
             ? summary.groups.sorted { ($0.count, $1.group) > ($1.count, $0.group) }

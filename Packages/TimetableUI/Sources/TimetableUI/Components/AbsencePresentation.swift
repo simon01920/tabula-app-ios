@@ -25,6 +25,12 @@ public enum AbsencePresentation {
         }
     }
 
+    /// Subjects by ID for naming courses: every subject, a live one preferred over a tombstone with the same ID, so a
+    /// course whose subject was deleted keeps its name (its records still count under the snapshot).
+    public static func subjectsByID(_ subjects: [Subject]) -> [Subject.ID: Subject] {
+        Dictionary(subjects.map { ($0.id, $0) }, uniquingKeysWith: { first, second in first.isDeleted ? second : first })
+    }
+
     /// The occurrences marked absent in `timetableID`, or none while tracking is off (the switch hides every mark but
     /// keeps the records).
     public static func markedOccurrences(in database: TabulaDatabase?, timetableID: Timetable.ID) -> Set<OccurrenceID> {

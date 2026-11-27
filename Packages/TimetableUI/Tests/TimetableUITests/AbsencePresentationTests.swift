@@ -64,6 +64,21 @@ struct AbsencePresentationTests {
                                               subjects: subjects, renderer: renderer) == subject.name)
     }
 
+    @Test func deletedSubjectKeepsItsCourseName() throws {
+        let database = try #require(SampleScenarios.make(.university).database)
+        var deleted = database.subjects[0]
+        deleted.meta.isDeleted = true
+        var renamed = deleted
+        renamed.meta.isDeleted = false
+        renamed.name = "Live"
+        let group = AbsenceGroup(subjectID: deleted.id, lessonType: nil)
+        let onlyDeleted = AbsencePresentation.subjectsByID([deleted])
+        #expect(AbsencePresentation.groupName(group, subjects: onlyDeleted, renderer: renderer) == deleted.name)
+        #expect(!deleted.name.isEmpty)
+        #expect(AbsencePresentation.subjectsByID([deleted, renamed])[deleted.id]?.name == "Live")
+        #expect(AbsencePresentation.subjectsByID([renamed, deleted])[deleted.id]?.name == "Live")
+    }
+
     @Test func marksFollowTheTrackingSwitch() throws {
         var database = try #require(SampleScenarios.make(.university).database)
         let timetableID = database.timetables[0].id

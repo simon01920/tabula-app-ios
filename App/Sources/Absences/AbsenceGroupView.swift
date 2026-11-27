@@ -26,8 +26,7 @@ struct AbsenceGroupView: View {
     private func content(_ database: TabulaDatabase) -> some View {
         let summary = AbsenceCounter.summary(of: timetableID, in: database, today: model.today,
                                              context: model.calendarContext)
-        let subjects = Dictionary(database.subjects.filter { !$0.isDeleted }.map { ($0.id, $0) },
-                                  uniquingKeysWith: { first, _ in first })
+        let subjects = AbsencePresentation.subjectsByID(database.subjects)
         let records = AbsenceCounter.records(of: timetableID, in: database, period: summary.period)
             .filter { AbsenceCounter.group(of: $0, in: database) == group }
             .reversed()
@@ -155,6 +154,8 @@ struct AddMissedLessonSheet: View {
     @State private var date: LocalDate?
     @State private var selected: Set<OccurrenceID> = []
     @State private var rejection: AbsenceRecorder.Rejection?
+    /// The counting period's first day, read once when the sheet appears.
+    @State private var periodStart: LocalDate?
 
     var body: some View {
         NavigationStack {
@@ -163,7 +164,8 @@ struct AddMissedLessonSheet: View {
                     DatePicker(selection: Binding(
                         get: { LocalDateBridge.instant(shownDate) },
                         set: { date = LocalDateBridge.date($0, fallback: shownDate); selected = [] }
-                    ), in: ...LocalDateBridge.instant(model.today), displayedComponents: .date) {
+                    ), in: LocalDateBridge.instant(earliest)...LocalDateBridge.instant(model.today),
+                       displayedComponents: .date) {
                         Text("absences.add.date")
                     }
                     .environment(\.timeZone, LocalDateBridge.timeZone)
@@ -184,7 +186,13 @@ struct AddMissedLessonSheet: View {
             }
             .navigationTitle(Text("absences.summary.add"))
             .navigationBarTitleDisplayMode(.inline)
-            .onAppear { if date == nil { date = initialDate() } }
+            .onAppear {
+                guard date == nil else { return }
+                periodStart = model.database.map {
+                    AbsenceCounter.summary(of: timetableID, in: $0, today: model.today, context: model.calendarContext).period.start
+                }
+                date = initialDate()
+            }
             .absenceRejectionAlert($rejection)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -241,13 +249,14 @@ struct AddMissedLessonSheet: View {
 
     private var shownDate: LocalDate { date ?? model.today }
 
-    /// The latest day (today or earlier, back to the period start) with an unmarked occurrence, else today.
+    /// The first pickable day: the period start (a period starting after today allows only today).
+    private var earliest: LocalDate { min(periodStart ?? model.today, model.today) }
+
+    /// The latest day (today back to the period start, at most 366 days) with an unmarked occurrence, else today.
     private func initialDate() -> LocalDate {
-        guard let database = model.database else { return model.today }
-        let start = AbsenceCounter.summary(of: timetableID, in: database, today: model.today,
-                                           context: model.calendarContext).period.start
+        let stop = max(earliest, model.today.adding(days: -366))
         var day = model.today
-        while day >= start {
+        while day >= stop {
             if occurrences(on: day).contains(where: { !$0.marked }) { return day }
             day = day.adding(days: -1)
         }

@@ -59,3 +59,9 @@ language (Slovak, German for long strings, Japanese for CJK).
 - [ ] F5 CJK (Japanese, Chinese): lines fit; numbers stay monospaced.
 - [ ] F6 VoiceOver: switch label names the lesson and date and reads on/off; steppers read their value ("Not set").
 - [ ] F7 iPad: the course page and Settings use the readable column; the lesson inspector shows the section.
+- [ ] F8 iPad, wide Timetable: open a lesson in the inspector, tap its course line to push the course page, then narrow
+      the window (Split View / Stage Manager) until the inspector becomes a sheet, and widen it again. Note whether the
+      course page stays open or the detail returns to the lesson (the pushed page is not part of the shared state); no
+      crash, no blank page, and the mark switch still works afterwards.
+- [ ] F9 A course whose subject was deleted (Settings › Subjects › delete, with absences recorded): its row and page
+      still show the subject's name.
