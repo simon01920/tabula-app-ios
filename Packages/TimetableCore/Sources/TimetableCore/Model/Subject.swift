@@ -33,6 +33,10 @@ public struct Subject: SyncEntity {
     /// subject. Added in schema version 1 with the P3-2 approval (2026-10-16), optional so that older data decodes
     /// unchanged. Display order everywhere: `SubjectOrder`.
     public var sortIndex: Int?
+    /// Absence allowances of this subject per lesson type, keyed by `AbsenceSettings.key(for:)` (`""` = no type);
+    /// `nil`/missing key = use the type default (ABSENCES.md). Added 2026-11-27, optional; read with
+    /// `absenceAllowance(for:)`.
+    public var absenceAllowances: [String: Int]? = nil
 
     /// Creates a subject.
     public init(id: ID, meta: EntityMeta, timetableID: Timetable.ID, name: String, shortName: String? = nil,

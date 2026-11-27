@@ -17,6 +17,8 @@ public struct DeletionImpact: Equatable, Sendable {
     public var terms = 0
     public var breaks = 0
     public var overrides = 0
+    /// Recorded absences (deleted with the timetable).
+    public var absences = 0
     /// Tasks and exams that keep existing but lose their link.
     public var linkedTasks = 0
     public var linkedExams = 0
@@ -72,6 +74,7 @@ public enum TimetableManagement {
         impact.terms = scope.terms.count
         impact.breaks = scope.breaks.count
         impact.overrides = scope.overrides.count
+        impact.absences = database.absences.filter { !$0.isDeleted && $0.timetableID == id }.count
         impact.linkedTasks = database.tasks.filter { !$0.isDeleted && scope.touches(task: $0) }.count
         impact.linkedExams = database.exams.filter { !$0.isDeleted && scope.touches(exam: $0) }.count
         return impact
@@ -103,6 +106,8 @@ public enum TimetableManagement {
         for term in scope.terms { steps.append(.delete(term.id)) }
         for item in scope.breaks { steps.append(.delete(item.id)) }
         for item in scope.overrides { steps.append(.delete(item.id)) }
+        // Absences only mean something inside their timetable, so they go with it (ABSENCES.md); tasks and exams stay.
+        for item in database.absences where !item.isDeleted && item.timetableID == id { steps.append(.delete(item.id)) }
         for task in database.tasks where !task.isDeleted && scope.touches(task: task) {
             var edited = task
             if edited.timetableID == id { edited.timetableID = nil }

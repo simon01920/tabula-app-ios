@@ -27,13 +27,15 @@ public enum EntityFieldCatalog {
         case .settings:
             return ["profile", "onboardingCompletedAt", "activeTimetableID", "weekStartOverride", "hourCycle",
                     "timeZoneMode", "appearance", "palettePackID", "globalQuietHours", "timeSensitivePolicy",
-                    "alarmPolicy", "syncEnabled", "gridLayout"]
+                    "alarmPolicy", "syncEnabled", "gridLayout", "absenceTrackingEnabled", "absenceMode",
+                    "absenceDefaultAllowance", "absencePeriod", "absenceTypeAllowances", "absenceUntrackedTypes",
+                    "absenceSettingsCustomized"]
         case .timetable:
             return ["name", "emoji", "enabledDays", "rotation", "rotationWeekStart", "timeStructure", "fieldVisibility",
                     "defaultView", "density", "palettePackID", "sortIndex"]
         case .subject:
             return ["timetableID", "name", "shortName", "color", "colorName", "symbol", "defaultRoom",
-                    "defaultBuilding", "defaultTeacher", "notes", "sortIndex"]
+                    "defaultBuilding", "defaultTeacher", "notes", "sortIndex", "absenceAllowances"]
         case .bellSchedule:
             return ["timetableID", "name", "periods"]
         case .lesson:
@@ -53,6 +55,8 @@ public enum EntityFieldCatalog {
                     "topics", "notes", "reminderOverride", "completedAt"]
         case .reminderRule:
             return ["target", "offsets", "followUp", "tier", "quietHours", "isEnabled", "origin"]
+        case .absence:
+            return ["timetableID", "lessonID", "date", "subjectID", "lessonType"]
         }
     }
 
@@ -296,6 +300,7 @@ extension TabulaDatabase {
         case .task: return Set(tasks.map(\.id.uuid))
         case .exam: return Set(exams.map(\.id.uuid))
         case .reminderRule: return Set(reminderRules.map(\.id.uuid))
+        case .absence: return Set(absences.map(\.id.uuid))
         }
     }
 

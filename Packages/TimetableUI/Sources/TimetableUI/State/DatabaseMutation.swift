@@ -28,6 +28,7 @@ extension ScheduleOverride: DatabaseStoredEntity { public static var collection:
 extension TaskItem: DatabaseStoredEntity { public static var collection: WritableKeyPath<TabulaDatabase, [TaskItem]> { \.tasks } }
 extension Exam: DatabaseStoredEntity { public static var collection: WritableKeyPath<TabulaDatabase, [Exam]> { \.exams } }
 extension ReminderRule: DatabaseStoredEntity { public static var collection: WritableKeyPath<TabulaDatabase, [ReminderRule]> { \.reminderRules } }
+extension Absence: DatabaseStoredEntity { public static var collection: WritableKeyPath<TabulaDatabase, [Absence]> { \.absences } }
 
 /// Errors of `DatabaseMutation.apply`.
 public enum MutationError: Error, Equatable, Sendable {
@@ -37,6 +38,8 @@ public enum MutationError: Error, Equatable, Sendable {
     case stampingFailed(String)
     /// `replaceDatabase` produced a database of another schema version.
     case unsupportedSchemaVersion(Int)
+    /// `markAbsence` refused the occurrence (future, cancelled, not scheduled, lesson gone).
+    case absenceRejected(AbsenceRecorder.Rejection)
 }
 
 /// A change to the database, applied atomically by `AppModel.apply(_:)`.

@@ -189,6 +189,7 @@ private struct Validator {
         for task in db.tasks where !task.isDeleted { check(task) }
         for exam in db.exams where !exam.isDeleted { check(exam) }
         for rule in db.reminderRules where !rule.isDeleted { check(rule) }
+        checkAbsences()
     }
 
     // MARK: Helpers
@@ -243,6 +244,7 @@ private struct Validator {
         all += db.tasks.map { (.task, $0.id.uuid) }
         all += db.exams.map { (.exam, $0.id.uuid) }
         all += db.reminderRules.map { (.reminderRule, $0.id.uuid) }
+        all += db.absences.map { (.absence, $0.id.uuid) }
         var seen = Set<UUID>()
         for (type, id) in all where !seen.insert(id).inserted {
             add(.error, .duplicateID, Owner(type: type, id: id), field: "id")
@@ -289,6 +291,7 @@ private struct Validator {
         }
         for item in db.exams { issues += check(item.meta, owner(item)) }
         for item in db.reminderRules { issues += check(item.meta, owner(item)) }
+        for item in db.absences { issues += check(item.meta, owner(item)) }
     }
 
     // MARK: Settings
@@ -309,11 +312,50 @@ private struct Validator {
         unknown(settings.hourCycle, me, field: "hourCycle")
         unknown(settings.appearance, me, field: "appearance")
         unknown(settings.gridLayout, me, field: "gridLayout")
+        unknown(settings.absenceMode, me, field: "absenceMode")
+        allowances(settings.absenceDefaultAllowance.map { ["": $0] }, me, field: "absenceDefaultAllowance")
+        allowances(settings.absenceTypeAllowances, me, field: "absenceTypeAllowances")
+        switch settings.absencePeriod {
+        case .range(let range)? where range.isEmpty: add(.error, .invalidDateRange, me, field: "absencePeriod")
+        case .term(let id)?: reference(id, terms, owner: me, field: "absencePeriod")
+        case .unknown?: add(.info, .unknownValue, me, field: "absencePeriod")
+        default: break
+        }
         if let quiet = settings.globalQuietHours, quiet.start == quiet.end {
             add(.warning, .invalidTimeRange, me, field: "globalQuietHours")
         }
         if settings.timeSensitivePolicy.maxLeadMinutes < 0 {
             add(.error, .invalidValue, me, field: "timeSensitivePolicy", value: String(settings.timeSensitivePolicy.maxLeadMinutes))
+        }
+    }
+
+    // MARK: Absences
+
+    /// An allowance is a count of lessons: 0…`AbsenceCounter.maxAllowance`.
+    private mutating func allowances(_ map: [String: Int]?, _ owner: Owner, field: String) {
+        for (key, value) in (map ?? [:]).sorted(by: { $0.key < $1.key })
+        where !(0...AbsenceCounter.maxAllowance).contains(value) {
+            add(.error, .invalidValue, owner, field: field, value: key.isEmpty ? String(value) : "\(key)=\(value)")
+        }
+    }
+
+    private mutating func checkAbsences() {
+        for subject in db.subjects where !subject.isDeleted {
+            allowances(subject.absenceAllowances, owner(subject), field: "absenceAllowances")
+        }
+        for absence in db.absences where !absence.isDeleted {
+            let me = owner(absence)
+            // A deleted lesson keeps its absences (counted under the snapshot), so only a missing timetable or a
+            // lesson that never existed here is an error.
+            if timetables[absence.timetableID] == nil {
+                add(.error, .danglingReference, me, field: "timetableID", related: absence.timetableID.uuid)
+            }
+            if let lesson = lessons[absence.lessonID], lesson.timetableID != absence.timetableID {
+                add(.warning, .crossTimetableReference, me, field: "lessonID", related: absence.lessonID.uuid)
+            }
+            // Duplicates are impossible through the app: the ID derives from (lessonID, date).
+            if !absence.hasDerivedID { add(.error, .invalidValue, me, field: "id") }
+            unknown(absence.lessonType, me, field: "lessonType")
         }
     }
 
