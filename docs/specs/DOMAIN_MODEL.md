@@ -13,7 +13,7 @@ Source of truth for the code: `Packages/TimetableCore/Sources/TimetableCore/{Cal
 
 Contents: 1 Encoding conventions · 2 Root and sync metadata · 3 Entities · 4 Embedded value types ·
 5 Vocabularies · 6 Invariants and validation · 7 Forward compatibility · 8 Not persisted · 9 Calendar semantics ·
-Appendix A localisation keys · Appendix B decisions and open questions.
+Appendix A localisation keys · Appendix B decisions and open questions · Appendix C absences (2026-11-27).
 
 ---
 
@@ -59,6 +59,7 @@ All persisted JSON goes through `TabulaJSON.makeEncoder()` / `makeDecoder()`.
 | `tasks` | [`TaskItem`] | |
 | `exams` | [`Exam`] | |
 | `reminderRules` | [`ReminderRule`] | |
+| `absences` | [`Absence`] | | Added 2026-11-27 (Appendix C). **Omitted while empty** (unlike the other arrays), so stores without absences stay byte-identical to older builds' files; an older build keeps the array as an unknown root key |
 
 Tombstoned entities (`meta.isDeleted == true`) stay in their array until a future garbage collection; every
 consumer must skip them. The same holds for **tombstoned children** (`TaskItem.subtasks` / `.attachments` whose
@@ -165,6 +166,7 @@ that settings created independently on two devices merge field by field. It is n
 | `alarmPolicy` | `{"allowsPresetRules":Bool,"isEnabled":Bool}` | | defaults `false`, `false` (decision D7: alarms only from user rules) |
 | `syncEnabled` | Bool | | default `true` |
 | `gridLayout` | `GridLayoutStyle` | opt | `daysAsRows` · `periodsAsRows` (open; absent or unknown → `daysAsRows`). Added 2026-11-02 (human-approved schema change); older builds keep it as an unknown key |
+| `absenceTrackingEnabled`, `absenceMode`, `absenceDefaultAllowance`, `absencePeriod`, `absenceTypeAllowances`, `absenceUntrackedTypes`, `absenceSettingsCustomized` | Bool, `AbsenceMode`, Int, `AbsencePeriod`, {String: Int}, [String], Bool | opt | Absence tracking, added 2026-11-27 (human-approved). All omitted when unset; read through `absenceSettings`, written with `setAbsenceSettings(_:)` — Appendix C |
 
 Example (encoder output, pretty-printed; `meta` abbreviated):
 ```json
@@ -244,6 +246,7 @@ Example:
 | `defaultRoom`, `defaultBuilding`, `defaultTeacher` | String | opt | inherited by lessons whose own value is nil/empty |
 | `notes` | String | opt | |
 | `sortIndex` | Int | opt | manual display order within the timetable, ascending. **Approved post-freeze change P3-2 (2026-10-16), Phase 4 C1.** Absent = never ordered (all data written before P3-2); written dense (`0..<n`) by a reorder |
+| `absenceAllowances` | {String: Int} | opt | absence allowance per lesson type of this subject, key = type raw value, `""` = no type (Appendix C). Added 2026-11-27; never in share payloads |
 
 **Display order** (`SubjectOrder`, every subject list and picker): `sortIndex` ascending, subjects **without** one after every
 indexed subject; then the name, compared case-insensitively with the user's locale; then the ID (UUID order). A total
@@ -1048,3 +1051,42 @@ Post-freeze decisions (Phase 4):
   ordered ones on newer devices until the next addition or reorder there writes the order down. A bump would instead make
   every older app open the file read-only (§7.2) for a purely cosmetic field. Share payload: optional key `o` within
   `v` = 1 (SHARE_FORMAT D2D-8).
+
+---
+
+## Appendix C — Absences (added 2026-11-27, human-approved schema change; spec: `ABSENCES.md`)
+
+Additive and optional; `schemaVersion` stays `1` (as B18). Synced (record type `absence`) and in backups; **never** in
+share payloads (`SharePayloadV1`, `ShareImport`) or exports (CSV/ICS/XLSX/PDF/PNG), tested in `AbsenceSyncTests`.
+
+### C.1 `Absence` (`absence`) — one missed occurrence of a recurring lesson
+
+| Key | Type | Opt | Notes |
+|---|---|---|---|
+| `timetableID` | Timetable.ID | | the lesson's timetable |
+| `lessonID` | Lesson.ID | | the recurring lesson |
+| `date` | LocalDate | | the occurrence's scheduled date |
+| `subjectID` | Subject.ID | | snapshot when marked; used only when the lesson no longer exists |
+| `lessonType` | `LessonType` | opt | snapshot when marked (absent = no type); same rule |
+
+- **Identity = the occurrence** (`lessonID`, `date`) — the same pair as `OccurrenceID` `"lesson:<UUID>:<date>"`, which a
+  `modifyLesson` override (substitute, room, a move to another time on the same date) never changes. One-off lessons
+  (`addLesson`, `"override:<UUID>"`) have no lesson identity and cannot be marked.
+- **`id` is derived**: UUID v8 from the SHA-256 of `"tabula.absence.v1|<UPPERCASE-LESSON-UUID>|<yyyy-MM-dd>"`
+  (`Absence.id(lessonID:date:)`, frozen). Two devices marking the same occurrence create the same entity, which
+  `SyncMerge` merges by ID. Validation reports a record whose `id` is not derived (`invalidValue`, field `id`); counting
+  takes one record per occurrence even then.
+- Clearing tombstones the record; marking again restores it (§2.2 tombstone rule).
+
+### C.2 Settings and allowances
+
+`AppSettings` keys (§3.1): `absenceTrackingEnabled`, `absenceMode` (open: `perCourse` · `overall`, unknown →
+`perCourse`), `absenceDefaultAllowance` (Int ≥ 0), `absencePeriod` (open union `{"kind":"currentTerm"}` ·
+`{"kind":"schoolYear"}` · `{"kind":"range","range":{…}}` · `{"kind":"term","termID":"…"}`, unknown kind → school year),
+`absenceTypeAllowances` ({type key: Int}), `absenceUntrackedTypes` (ascending type keys), `absenceSettingsCustomized`.
+Until `absenceSettingsCustomized` is `true`, enabled/mode/default allowance/period come from
+`AbsenceSettings.defaults(for: profile)`; afterwards from the stored values (`absenceDefaultAllowance` absent = unset), so a
+profile change never overwrites a choice. `Subject.absenceAllowances` ({type key: Int}, §3.3). Type key = the lesson
+type's raw value, `""` for no type. Allowance of a group: subject × type → (type not tracked → untracked) → type default →
+app default → unset. Validation: allowances outside 0…999 are errors; an empty `absencePeriod` range is
+`invalidDateRange`; a missing `term` is `danglingReference`.
