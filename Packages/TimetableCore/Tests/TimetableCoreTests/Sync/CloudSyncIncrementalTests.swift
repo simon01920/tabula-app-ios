@@ -20,6 +20,7 @@ struct CloudSyncIncrementalTests {
         for entity in database.tasks { try body(entity) }
         for entity in database.exams { try body(entity) }
         for entity in database.reminderRules { try body(entity) }
+        for entity in database.absences { try body(entity) }
     }
 
     /// The fast path and the reference (tree) path give the same record for `entity`.
@@ -52,6 +53,10 @@ struct CloudSyncIncrementalTests {
         let subtaskID = try #require(database.tasks[0].subtasks.first).id.uuid
         database.unknownFields.setFields(EntityUnknownFields(children: ["subtasks": [subtaskID: ["futureChild": .integer(7)]]]),
                                          for: .task, id: database.tasks[0].id.uuid)
+        let lesson = database.lessons[0]
+        database.absences = [Absence(meta: .created(at: database.latestTimestamp), timetableID: lesson.timetableID,
+                                     lessonID: lesson.id, date: LocalDate("2025-10-06")!, subjectID: lesson.subjectID,
+                                     lessonType: .seminar)]
         let template = database.overrides[0]
         let payloads: [JSONValue] = [
             .object(["kind": .string("futureKind"), "ratio": .double(-0.0)]),

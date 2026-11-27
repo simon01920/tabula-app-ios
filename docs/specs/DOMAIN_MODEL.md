@@ -131,7 +131,8 @@ the delete stays deleted. Field values keep merging while deleted, so a later re
 ### 2.3 Entity types (sync record types)
 
 `EntityType` raw values are stable record-type names: `timetable`, `subject`, `bellSchedule`, `lesson`, `term`,
-`calendarBreak`, `scheduleOverride`, `task`, `exam`, `reminderRule`, `settings`.
+`calendarBreak`, `scheduleOverride`, `task`, `exam`, `reminderRule`, `settings`, `absence` (added 2026-11-27,
+Appendix C).
 Every top-level entity conforms to `SyncEntity` (`id: EntityID<Self>`, `meta`, `static entityType`). Children
 (`Subtask`, `AttachmentRef`) conform to `ChildEntity` (`id`, `meta`).
 
@@ -974,7 +975,7 @@ A.1–A.6 are Stage 1 (A.2 gained `validation.cycleWeekOutOfRange` and `validati
 | `import.notice.endTimesInferred` | — | End times were worked out from the start times. |
 | `import.notice.weekRotationDetected` | — | The days repeat, so this was read as Week A and Week B. Check which week is A. |
 
-Total: 217 keys (A.1–A.6: 105 = 11 + 13 + 5 + 2 + 52 + 22 · A.7: 18 · A.8: 43 · A.9: 27 · A.10: 24).
+Total: 218 keys (A.1–A.6: 106 = 12 + 13 + 5 + 2 + 52 + 22 · A.7: 18 · A.8: 43 · A.9: 27 · A.10: 24).
 
 ---
 
