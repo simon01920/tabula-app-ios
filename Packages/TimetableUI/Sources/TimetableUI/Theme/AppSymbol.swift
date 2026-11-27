@@ -93,6 +93,10 @@ public enum AppSymbol: String, CaseIterable, Sendable {
     /// A lesson occurrence the student marked as missed (absence record). SF Symbols 2 / iOS 14 (SFSafeSymbols
     /// `SFSymbol+2.0.swift`); a person, not a red mark, so it never reads as "cancelled".
     case absent = "person.fill.xmark"
+    /// A course's absences are at the student's own allowance (SF Symbols 4 / iOS 16, SFSafeSymbols `SFSymbol+4.0.swift`).
+    case absenceLimitReached = "gauge.with.dots.needle.100percent"
+    /// A course's absences are over the student's own allowance (SF Symbols 1 / iOS 13).
+    case absenceLimitExceeded = "exclamationmark.octagon"
 
     // MARK: Reminders
     /// A reminder (notification).
