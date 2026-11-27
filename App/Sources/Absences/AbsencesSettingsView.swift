@@ -58,8 +58,7 @@ struct AbsencesSettingsView: View {
                                   uniquingKeysWith: { first, _ in first })
         let overall = summary.settings.mode.effective == .overall
         let groups = overall
-            ? summary.groups.map { AbsenceGroupCount(group: $0.group, count: $0.count, allowance: nil) }
-                .sorted { ($0.count, $1.group) > ($1.count, $0.group) }
+            ? summary.groups.sorted { ($0.count, $1.group) > ($1.count, $0.group) }
             : AbsencePresentation.sortedByUrgency(summary.groups, subjects: subjects)
         Section {
             if overall {
@@ -71,7 +70,8 @@ struct AbsencesSettingsView: View {
                 NavigationLink {
                     AbsenceGroupView(group: count.group, timetableID: timetableID)
                 } label: {
-                    AbsenceStatusRow(count: count, title: AbsencePresentation.groupName(
+                    AbsenceStatusRow(count: count.count, allowance: overall ? nil : count.allowance,
+                                     title: AbsencePresentation.groupName(
                         count.group, subjects: subjects, renderer: model.renderer))
                 }
             }
@@ -180,9 +180,25 @@ struct AbsencePeriodPicker: View {
     }
 }
 
-/// The allowance rows shared by Settings and onboarding: the default per course (or per seminar/lab when lectures differ),
-/// whether lectures are mandatory, and a separate lecture allowance. The footer says it is the student's own setting.
+/// The allowance section of Settings: the shared rows plus the note that it is the student's own setting.
 struct AbsenceAllowanceSection: View {
+    let settings: AbsenceSettings
+    let update: (@escaping @Sendable (inout AbsenceSettings) -> Void) -> Void
+
+    var body: some View {
+        Section {
+            AbsenceAllowanceRows(settings: settings, update: update)
+        } header: {
+            Text("absences.allowance.header")
+        } footer: {
+            Text("absences.allowance.note")
+        }
+    }
+}
+
+/// The allowance rows shared by Settings and onboarding: the default per course, whether lectures are mandatory (not →
+/// lectures are not tracked, said in a line below), and a separate allowance for lectures.
+struct AbsenceAllowanceRows: View {
     let settings: AbsenceSettings
     let update: (@escaping @Sendable (inout AbsenceSettings) -> Void) -> Void
 
@@ -190,39 +206,35 @@ struct AbsenceAllowanceSection: View {
     private var lecturesDiffer: Bool { lecturesTracked && settings.typeAllowance(for: .lecture) != nil }
 
     var body: some View {
-        Section {
-            AllowanceStepper(titleKey: lecturesDiffer ? "absences.allowance.seminarsLabs" : "absences.allowance.perCourse",
-                             value: Binding(get: { settings.defaultAllowance },
-                                            set: { value in update { $0.defaultAllowance = value } }))
-            Toggle(isOn: Binding(get: { lecturesTracked }, set: { tracked in
-                update { $0.setTracked(tracked, for: .lecture) }
+        AllowanceStepper(titleKey: "absences.allowance.perCourse",
+                         value: Binding(get: { settings.defaultAllowance },
+                                        set: { value in update { $0.defaultAllowance = value } }))
+        Toggle(isOn: Binding(get: { lecturesTracked }, set: { tracked in
+            update { $0.setTracked(tracked, for: .lecture) }
+        })) {
+            Text("absences.lectures.mandatory").fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(minHeight: 44)
+        if lecturesTracked {
+            Toggle(isOn: Binding(get: { lecturesDiffer }, set: { differ in
+                update { settings in
+                    settings.setTypeAllowance(differ ? (settings.defaultAllowance ?? 2) : nil, for: .lecture)
+                }
             })) {
-                Text("absences.lectures.mandatory")
+                Text("absences.lectures.differ").fixedSize(horizontal: false, vertical: true)
             }
             .frame(minHeight: 44)
-            if lecturesTracked {
-                Toggle(isOn: Binding(get: { lecturesDiffer }, set: { differ in
-                    update { settings in
-                        settings.setTypeAllowance(differ ? (settings.defaultAllowance ?? 2) : nil, for: .lecture)
-                    }
-                })) {
-                    Text("absences.lectures.differ")
-                }
-                .frame(minHeight: 44)
-                if lecturesDiffer {
-                    AllowanceStepper(titleKey: "absences.allowance.lectures",
-                                     value: Binding(get: { settings.typeAllowance(for: .lecture) },
-                                                    set: { value in update { $0.setTypeAllowance(value ?? 0, for: .lecture) } }),
-                                     allowsUnset: false)
-                }
+            if lecturesDiffer {
+                AllowanceStepper(titleKey: "absences.allowance.lectures",
+                                 value: Binding(get: { settings.typeAllowance(for: .lecture) },
+                                                set: { value in update { $0.setTypeAllowance(value ?? 0, for: .lecture) } }),
+                                 allowsUnset: false)
             }
-        } header: {
-            Text("absences.allowance.header")
-        } footer: {
-            VStack(alignment: .leading, spacing: 4) {
-                if !lecturesTracked { Text("absences.lectures.untracked") }
-                Text("absences.allowance.note")
-            }
+        } else {
+            Text("absences.lectures.untracked")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

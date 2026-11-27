@@ -95,7 +95,7 @@ struct LessonAbsenceSection: View {
             NavigationLink {
                 AbsenceGroupView(group: group, timetableID: lesson.timetableID)
             } label: {
-                AbsenceStatusRow(count: count)
+                AbsenceStatusRow(count: count.count, allowance: count.allowance)
             }
         }
     }
@@ -116,7 +116,7 @@ struct LessonAbsenceSection: View {
 
     private func setMarked(_ marked: Bool, lessonID: Lesson.ID) {
         if marked {
-            model.apply(.markAbsence(lessonID: lessonID, date: lesson.date))
+            model.apply(.markAbsence(lessonID: lessonID, date: lesson.date, context: model.calendarContext))
         } else {
             model.apply(.clearAbsence(lessonID: lessonID, date: lesson.date))
         }
@@ -125,16 +125,19 @@ struct LessonAbsenceSection: View {
 
 /// A group's state: the reached / over symbol (none below the allowance) and the summary line.
 struct AbsenceStatusRow: View {
-    let count: AbsenceGroupCount
+    let count: Int
+    /// `nil`: no allowance applies (overall mode or none set): the count alone.
+    let allowance: Int?
     var title: String?
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let line = AbsencePresentation.line(count, renderer: model.renderer)
+        let line = AbsencePresentation.line(count: count, allowance: allowance, renderer: model.renderer)
+        let state = AbsenceState(count: count, allowance: allowance)
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if let symbol = AbsencePresentation.symbol(count.state) {
+            if let symbol = AbsencePresentation.symbol(state) {
                 Image(symbol)
-                    .foregroundStyle(count.state == .reached ? Color.primary : Color.correction)
+                    .foregroundStyle(state == .reached ? Color.primary : Color.correction)
                     .accessibilityHidden(true)   // the line says "allowance reached" / "1 over"
             }
             VStack(alignment: .leading, spacing: 2) {

@@ -27,6 +27,7 @@ enum RouteRegistry {
             SettingsRoutes.self,
             SharingRoutes.self,
             ImportRoutes.self,
+            AbsencesRoutes.self,
         ]
         #if DEBUG
         list.append(DebugRoutes.self)

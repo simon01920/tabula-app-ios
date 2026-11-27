@@ -27,6 +27,23 @@ struct OnboardingFinishTests {
         #expect(replaced.timetables.count == 1)
     }
 
+    /// A2: an absence answer is stored as the user's own choice on both paths; untouched = the school type's defaults.
+    @Test func absenceAnswerIsStoredAsUserSet() throws {
+        var draft = OnboardingDraft(today: today, profile: .university)
+        #expect(try finish(draft, on: nil).settings.absenceSettingsCustomized != true)
+        var choice = draft.shownAbsences
+        choice.setTracked(false, for: .lecture)
+        choice.defaultAllowance = 3
+        draft.absences = choice
+        let replaced = try finish(draft, on: nil)
+        #expect(replaced.settings.absenceSettingsCustomized == true)
+        #expect(replaced.settings.absenceSettings == choice)
+        let added = try finish(draft, on: SampleScenarios.secondary().database)
+        #expect(added.settings.absenceSettings == choice)
+        draft.select(.secondary)
+        #expect(draft.absences == nil && !draft.shownAbsences.isEnabled)
+    }
+
     @Test func existingTasksExamsAndTimetablesSurvive() throws {
         var existing = SampleScenarios.secondary().database
         var clock = HybridLogicalClock(node: 0xD)

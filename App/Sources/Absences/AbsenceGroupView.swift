@@ -33,16 +33,10 @@ struct AbsenceGroupView: View {
             .reversed()
         let perCourse = summary.settings.mode.effective == .perCourse
         let count = summary.count(for: group)
-            ?? AbsenceGroupCount(group: group, count: records.count, allowance: nil)
         return List {
             Section {
-                if perCourse {
-                    AbsenceStatusRow(count: count)
-                } else {
-                    Text(verbatim: AbsencePresentation.line(
-                        AbsenceGroupCount(group: group, count: count.count, allowance: nil), renderer: model.renderer))
-                        .frame(minHeight: 44, alignment: .leading)
-                }
+                // Overall mode, or an untracked type with old marks: the count alone.
+                AbsenceStatusRow(count: count?.count ?? records.count, allowance: perCourse ? count?.allowance : nil)
             } footer: {
                 Text(verbatim: periodFooter(summary, database: database))
             }
@@ -259,7 +253,7 @@ struct AddMissedLessonSheet: View {
     private func add() {
         let day = shownDate
         let steps = occurrences(on: day).filter { selected.contains($0.lesson.id) && !$0.marked }.compactMap { item in
-            if case .lesson(let id) = item.lesson.source { return DatabaseMutation.markAbsence(lessonID: id, date: day) }
+            if case .lesson(let id) = item.lesson.source { return DatabaseMutation.markAbsence(lessonID: id, date: day, context: model.calendarContext) }
             return nil
         }
         guard !steps.isEmpty else { return }

@@ -24,20 +24,25 @@ public enum AbsencePresentation {
     /// The one-line summary of a group: "1 of 2 absences used · 1 remaining", "2 of 2 · allowance reached",
     /// "3 of 2 · 1 over", or "2 absences" without an allowance. Never a negative remaining.
     public static func line(_ count: AbsenceGroupCount, renderer: LocalizedTextRenderer) -> String {
-        let used = Int64(count.count)
-        switch count.state {
+        line(count: count.count, allowance: count.allowance, renderer: renderer)
+    }
+
+    /// `line(_:renderer:)` for `count` absences against `allowance` (`nil` = "2 absences").
+    public static func line(count: Int, allowance: Int?, renderer: LocalizedTextRenderer) -> String {
+        let used = Int64(count)
+        switch AbsenceState(count: count, allowance: allowance) {
         case .noAllowance:
             return renderer.format(key: "absences.line.count", arguments: [.integer(used)])
         case .under(let remaining):
             // Plural on argument 1 (the allowance: "of 2 absences"), the other numbers positional.
             return renderer.format(key: "absences.line.used", arguments: [
-                .integer(Int64(count.allowance ?? 0)), .integer(used), .integer(Int64(remaining))])
+                .integer(Int64(allowance ?? 0)), .integer(used), .integer(Int64(remaining))])
         case .reached:
             return renderer.format(key: "absences.line.reached", arguments: [
-                .integer(used), .integer(Int64(count.allowance ?? 0))])
+                .integer(used), .integer(Int64(allowance ?? 0))])
         case .exceeded(let by):
             return renderer.format(key: "absences.line.over", arguments: [
-                .integer(used), .integer(Int64(count.allowance ?? 0)), .integer(Int64(by))])
+                .integer(used), .integer(Int64(allowance ?? 0)), .integer(Int64(by))])
         }
     }
 

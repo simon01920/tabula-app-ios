@@ -84,9 +84,10 @@ struct CompactLessonWorkBadges: View {
 enum LessonWorkSupport {
     /// The index for every occurrence on `dates` in `resolver`'s timetable (whole days, as the matching rule needs).
     static func index(dates: [LocalDate], resolver: ScheduleResolver, database: TabulaDatabase?) -> LessonWorkIndex {
-        guard let database, !(database.tasks.isEmpty && database.exams.isEmpty) else { return .empty }
+        let absent = AbsencePresentation.markedOccurrences(in: database, timetableID: resolver.timetable.id)
+        guard let database, !(database.tasks.isEmpty && database.exams.isEmpty && absent.isEmpty) else { return .empty }
         var seen = Set<LocalDate>()
         let lessons = dates.filter { seen.insert($0).inserted }.flatMap { resolver.day($0).entries }
-        return LessonWorkIndex.make(lessons: lessons, tasks: database.tasks, exams: database.exams)
+        return LessonWorkIndex.make(lessons: lessons, tasks: database.tasks, exams: database.exams, absent: absent)
     }
 }

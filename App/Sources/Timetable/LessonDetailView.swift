@@ -105,6 +105,7 @@ struct LessonDetailView: View {
             List {
                 headerSection(detail, timetable: timetable)
                 whenSection(detail, timetable: timetable)
+                LessonAbsenceSection(lesson: detail.lesson)   // A2: mark / unmark + the course's count
                 if !detail.fields.isEmpty {
                     Section {
                         ForEach(detail.fields) { line in
