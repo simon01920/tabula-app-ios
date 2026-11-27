@@ -14,6 +14,15 @@ enum OnboardingRoutes: RouteProvider {
             AppRoute("onboarding.school-type", .onboarding) {
                 OnboardingRootView(step: .schoolType) { $0.select(.secondary) }
             },
+            // A2: the university absence choice (lectures with their own allowance) below the school types.
+            AppRoute("onboarding.school-type-university", .onboarding) {
+                OnboardingRootView(step: .schoolType) {
+                    $0.select(.university)
+                    var absences = $0.shownAbsences
+                    absences.setTypeAllowance(3, for: .lecture)
+                    $0.absences = absences
+                }
+            },
             AppRoute("onboarding.start", .onboarding) {
                 OnboardingRootView(step: .start) { $0.select(.secondary) }
             },

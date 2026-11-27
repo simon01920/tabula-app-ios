@@ -120,6 +120,15 @@ struct SettingsRootView: View {
                 } label: {
                     SettingsRowLabel("settings.terms.row", symbol: "calendar", color: .teal)
                 }
+                NavigationLink {
+                    AbsencesSettingsView()
+                } label: {
+                    LabeledContent {
+                        Text(model.settings.absenceSettings.isEnabled ? "settings.absences.on" : "settings.absences.off")
+                    } label: {
+                        SettingsRowLabel("settings.absences.title", symbol: AppSymbol.absent.name, color: .orange)
+                    }
+                }
             }
             if model.timetables.count >= 2 {
                 NavigationLink {

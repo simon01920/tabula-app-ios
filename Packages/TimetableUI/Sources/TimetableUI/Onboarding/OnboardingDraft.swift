@@ -137,6 +137,14 @@ public struct OnboardingDraft: Equatable, Sendable {
     public var lessonCount = 8
     /// Default lesson length of "Individual start and end times".
     public var freeFormMinutes = 90
+    /// The absence choice made right after the school type (A2), stored as the user's own preferences; `nil` = not
+    /// touched (the school type's defaults apply and stay replaceable). Reset when the school type changes.
+    public var absences: AbsenceSettings?
+
+    /// The absence settings the step shows: the choice, else the school type's defaults.
+    public var shownAbsences: AbsenceSettings {
+        absences ?? AbsenceSettings.defaults(for: profile ?? .secondary)
+    }
 
     /// The date the term suggestion and the rotation anchors are based on.
     public let today: LocalDate
@@ -157,6 +165,7 @@ public struct OnboardingDraft: Equatable, Sendable {
     public mutating func select(_ profile: UserProfile) {
         guard profile != self.profile else { return }
         self.profile = profile
+        absences = nil
         applyPreset(of: profile)
     }
 
@@ -361,7 +370,8 @@ public struct OnboardingDraft: Equatable, Sendable {
         ids: inout G, clock: inout C, now: Date
     ) -> TabulaDatabase {
         let answers = answers(names: names, localeFirstWeekday: localeFirstWeekday)
-        let database = OnboardingBuilder.makeInitialDatabase(answers: answers, ids: &ids, clock: &clock, now: now)
+        var database = OnboardingBuilder.makeInitialDatabase(answers: answers, ids: &ids, clock: &clock, now: now)
+        if let absences { database.settings.setAbsenceSettings(absences) }
         guard start == .sample, let timetable = database.timetables.first else { return database }
         let content = SampleData.make(
             profile: answers.profile, timetable: timetable, bellSchedule: database.bellSchedules.first,

@@ -46,6 +46,24 @@ public struct AppSettings: SyncEntity {
     /// Grid view layout; `nil` (absent in stores written before 2026-11) = `.daysAsRows`. Use `effectiveGridLayout`.
     public var gridLayout: GridLayoutStyle?
 
+    /// Absence tracking (2026-11-27, ABSENCES.md). All optional and omitted when unset; read them through
+    /// `absenceSettings`, write them with `setAbsenceSettings(_:)`. Until `absenceSettingsCustomized` is `true` the
+    /// first four follow `profile` (`AbsenceSettings.defaults(for:)`).
+    /// Tracking switched on.
+    public var absenceTrackingEnabled: Bool? = nil
+    /// Summary mode.
+    public var absenceMode: AbsenceMode? = nil
+    /// App-wide default allowance (only meaningful once customized: `nil` = unset).
+    public var absenceDefaultAllowance: Int? = nil
+    /// Counting period.
+    public var absencePeriod: AbsencePeriod? = nil
+    /// Default allowance per lesson type, keyed by `AbsenceSettings.key(for:)` (`""` = no type).
+    public var absenceTypeAllowances: [String: Int]? = nil
+    /// Lesson types that are not tracked (ascending keys, `""` = no type).
+    public var absenceUntrackedTypes: [String]? = nil
+    /// `true` once the user (or onboarding) chose absence settings; a later `profile` change then keeps them.
+    public var absenceSettingsCustomized: Bool? = nil
+
     /// The Grid layout to draw: the stored choice when known, else `.daysAsRows`.
     public var effectiveGridLayout: GridLayoutStyle { gridLayout?.effective ?? .daysAsRows }
 

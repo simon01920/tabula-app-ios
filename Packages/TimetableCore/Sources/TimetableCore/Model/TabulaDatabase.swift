@@ -40,6 +40,8 @@ public struct TabulaDatabase: Hashable, Sendable {
     public var exams: [Exam]
     /// Reminder rules.
     public var reminderRules: [ReminderRule]
+    /// Missed lessons (ABSENCES.md). Synced and backed up; never shared or exported.
+    public var absences: [Absence]
     /// JSON keys written by a newer app version that this version does not understand. Preserved so that
     /// re-saving the database does not erase them (DOMAIN_MODEL B4). Entries of entities that are no longer
     /// in the database are ignored on encode.
@@ -50,7 +52,8 @@ public struct TabulaDatabase: Hashable, Sendable {
                 timetables: [Timetable] = [], subjects: [Subject] = [], bellSchedules: [BellSchedule] = [],
                 lessons: [Lesson] = [], terms: [Term] = [], breaks: [CalendarBreak] = [],
                 overrides: [ScheduleOverride] = [], tasks: [TaskItem] = [], exams: [Exam] = [],
-                reminderRules: [ReminderRule] = [], unknownFields: UnknownFields = UnknownFields()) {
+                reminderRules: [ReminderRule] = [], absences: [Absence] = [],
+                unknownFields: UnknownFields = UnknownFields()) {
         self.schemaVersion = schemaVersion
         self.settings = settings
         self.timetables = timetables
@@ -63,6 +66,7 @@ public struct TabulaDatabase: Hashable, Sendable {
         self.tasks = tasks
         self.exams = exams
         self.reminderRules = reminderRules
+        self.absences = absences
         self.unknownFields = unknownFields
     }
 
@@ -85,6 +89,7 @@ public struct TabulaDatabase: Hashable, Sendable {
         }
         copy.exams.sort { $0.id < $1.id }
         copy.reminderRules.sort { $0.id < $1.id }
+        copy.absences.sort { $0.id < $1.id }
         copy.unknownFields = prunedUnknownFields()
         return copy
     }
@@ -104,7 +109,7 @@ public struct TabulaDatabase: Hashable, Sendable {
 extension TabulaDatabase: Codable {
     private enum CodingKeys: String, CodingKey {
         case schemaVersion, settings, timetables, subjects, bellSchedules, lessons, terms, breaks, overrides,
-             tasks, exams, reminderRules
+             tasks, exams, reminderRules, absences
     }
 
     /// `true` when `key` is a root key this version knows.
@@ -138,6 +143,7 @@ extension TabulaDatabase: Codable {
         let tasks: [TaskItem] = try collection(.tasks)
         let exams: [Exam] = try collection(.exams)
         let reminderRules: [ReminderRule] = try collection(.reminderRules)
+        let absences: [Absence] = try collection(.absences)
 
         let all = try decoder.container(keyedBy: UnknownFieldsCodingKey.self)
         for key in all.allKeys where !Self.isRootKey(key.stringValue) {
@@ -147,7 +153,7 @@ extension TabulaDatabase: Codable {
         self.init(schemaVersion: schemaVersion, settings: settings.entity, timetables: timetables,
                   subjects: subjects, bellSchedules: bellSchedules, lessons: lessons, terms: terms, breaks: breaks,
                   overrides: overrides, tasks: tasks, exams: exams, reminderRules: reminderRules,
-                  unknownFields: unknown)
+                  absences: absences, unknownFields: unknown)
     }
 
     /// Encodes every array sorted by `id` (deterministic output), with unknown keys merged back in
@@ -176,6 +182,8 @@ extension TabulaDatabase: Codable {
         try encodeCollection(tasks, .tasks)
         try encodeCollection(exams, .exams)
         try encodeCollection(reminderRules, .reminderRules)
+        // Absent while empty, so stores without absences stay byte-identical to those of older builds.
+        if !absences.isEmpty { try encodeCollection(absences, .absences) }
 
         let extraRootKeys = unknown.root.filter { !Self.isRootKey($0.key) }
         if !extraRootKeys.isEmpty {

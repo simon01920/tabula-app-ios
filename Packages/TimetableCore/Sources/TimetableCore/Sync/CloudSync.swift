@@ -74,6 +74,7 @@ extension TabulaDatabase {
         try add(tasks)
         try add(exams)
         try add(reminderRules)
+        try add(absences)
         return records
     }
 
@@ -132,6 +133,7 @@ extension TabulaDatabase {
             || terms.contains { !$0.isDeleted } || breaks.contains { !$0.isDeleted }
             || overrides.contains { !$0.isDeleted } || tasks.contains { !$0.isDeleted }
             || exams.contains { !$0.isDeleted } || reminderRules.contains { !$0.isDeleted }
+            || absences.contains { !$0.isDeleted }
     }
 }
 
@@ -192,6 +194,7 @@ public struct CloudRecordBatch: Sendable {
         case .task: try append(object, \.tasks, to: &database)
         case .exam: try append(object, \.exams, to: &database)
         case .reminderRule: try append(object, \.reminderRules, to: &database)
+        case .absence: try append(object, \.absences, to: &database)
         }
     }
 
@@ -326,6 +329,7 @@ public enum CloudFirstSync {
         result.tasks = try restamped(loser.tasks, toward: winner.tasks, clock: &clock, now: now)
         result.exams = try restamped(loser.exams, toward: winner.exams, clock: &clock, now: now)
         result.reminderRules = try restamped(loser.reminderRules, toward: winner.reminderRules, clock: &clock, now: now)
+        result.absences = try restamped(loser.absences, toward: winner.absences, clock: &clock, now: now)
         return result
     }
 

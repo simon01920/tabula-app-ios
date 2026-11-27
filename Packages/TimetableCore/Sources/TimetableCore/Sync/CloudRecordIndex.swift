@@ -39,6 +39,7 @@ public struct CloudRecordSource: Sendable {
         addAll(database.tasks)
         addAll(database.exams)
         addAll(database.reminderRules)
+        addAll(database.absences)
         self.locations = locations
     }
 
@@ -59,6 +60,7 @@ public struct CloudRecordSource: Sendable {
         case .task: return try database.cloudRecord(database.tasks[index])
         case .exam: return try database.cloudRecord(database.exams[index])
         case .reminderRule: return try database.cloudRecord(database.reminderRules[index])
+        case .absence: return try database.cloudRecord(database.absences[index])
         }
     }
 }
@@ -143,6 +145,7 @@ public struct CloudRecordIndex: Sendable {
         try addAll(database.tasks)
         try addAll(database.exams)
         try addAll(database.reminderRules)
+        try addAll(database.absences)
         entries = next
         schemaVersion = database.schemaVersion
         lastEncodedCount = encoded
@@ -235,6 +238,6 @@ extension TabulaDatabase {
     /// Number of entities including the settings singleton (a capacity hint).
     var entityCount: Int {
         1 + timetables.count + subjects.count + bellSchedules.count + lessons.count + terms.count + breaks.count
-            + overrides.count + tasks.count + exams.count + reminderRules.count
+            + overrides.count + tasks.count + exams.count + reminderRules.count + absences.count
     }
 }

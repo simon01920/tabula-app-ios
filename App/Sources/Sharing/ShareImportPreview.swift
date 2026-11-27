@@ -102,7 +102,7 @@ struct ShareImportPreview: View {
             }
             Button(role: .cancel) { } label: { Text("editor.common.cancel") }
         } message: {
-            Text(verbatim: replaceText("share.preview.replace.message"))
+            Text(verbatim: replaceMessage)
         }
         .alert(Text("share.import.error.title"), isPresented: Binding(get: { problemKey != nil }, set: { if !$0 { problemKey = nil } })) {
             Button { } label: { Text("editor.warnings.ok") }
@@ -171,6 +171,14 @@ struct ShareImportPreview: View {
 
     private func count(_ key: String, _ value: Int) -> String {
         model.renderer.format(key: key, arguments: [.integer(Int64(value))])
+    }
+
+    /// The Replace message, plus a full sentence when the replaced timetable's recorded absences go with it.
+    private var replaceMessage: String {
+        let message = replaceText("share.preview.replace.message")
+        guard let id = replaceTarget?.id, let database = model.database else { return message }
+        let absences = TimetableManagement.impact(of: id, in: database).absences
+        return absences == 0 ? message : message + "\n\n" + count("share.preview.replace.absences", absences)
     }
 
     private func replaceText(_ key: String) -> String {

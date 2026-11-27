@@ -23,6 +23,7 @@ struct TodayHeroView: View {
     let visibility: FieldVisibility
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.lessonWork) private var work
 
     private var text: TodayHeroText { TodayHeroText(renderer: model.renderer, visibility: visibility) }
 
@@ -47,7 +48,18 @@ struct TodayHeroView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: text.accessibilityLabel(state, now: now, bring: bring)))
+        .accessibilityValue(isHeroLessonAbsent ? Text("a11y.lesson.absent") : Text(verbatim: String()))
     }
+
+    /// The hero's lesson is marked as missed (A2): the "Absent" chip and the VoiceOver value.
+    private var isHeroLessonAbsent: Bool {
+        switch state.header {
+        case let .current(lesson, _), let .upcoming(lesson, _): return isAbsent(lesson)
+        default: return false
+        }
+    }
+
+    private func isAbsent(_ lesson: ResolvedLesson) -> Bool { work.badges(for: lesson.id)?.isAbsent == true }
 
     // MARK: Moments
 
@@ -139,6 +151,9 @@ struct TodayHeroView: View {
     private func statusBadge(_ lesson: ResolvedLesson) -> some View {
         if let badge = LessonStatusBadgeModel.make(status: lesson.status, reasons: state.reasonsByOccurrence[lesson.id] ?? []) {
             LessonStatusBadge(badge)
+        }
+        if isAbsent(lesson) {
+            LessonWorkBadgeRow(badges: LessonBadges(openTasks: 0, hasExam: false, isAbsent: true))
         }
     }
 

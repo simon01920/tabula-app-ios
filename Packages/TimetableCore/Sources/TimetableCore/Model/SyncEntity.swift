@@ -55,7 +55,7 @@ public struct EntityMeta: Hashable, Sendable, Codable {
 /// The persisted top-level entity kinds. Raw values are stable record-type names for sync and backups.
 public enum EntityType: String, CaseIterable, Codable, Sendable {
     case timetable, subject, bellSchedule, lesson, term, calendarBreak, scheduleOverride, task, exam,
-         reminderRule, settings
+         reminderRule, settings, absence
 
     /// Catalog key of the human-readable type name (used as a nested argument in validation messages).
     public var l10nKey: String { "entityType.\(rawValue)" }

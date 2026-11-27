@@ -49,8 +49,10 @@ extension OnboardingDraft {
         }
         let profile = built.settings.profile
         let timetableID = timetable.id
+        let absences = draft.absences
         steps.append(.settings { settings in
             settings.profile = profile
+            if let absences { settings.setAbsenceSettings(absences) }
             settings.onboardingCompletedAt = now
             settings.activeTimetableID = timetableID
         })

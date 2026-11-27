@@ -28,6 +28,7 @@ extension ScheduleOverride: DatabaseStoredEntity { public static var collection:
 extension TaskItem: DatabaseStoredEntity { public static var collection: WritableKeyPath<TabulaDatabase, [TaskItem]> { \.tasks } }
 extension Exam: DatabaseStoredEntity { public static var collection: WritableKeyPath<TabulaDatabase, [Exam]> { \.exams } }
 extension ReminderRule: DatabaseStoredEntity { public static var collection: WritableKeyPath<TabulaDatabase, [ReminderRule]> { \.reminderRules } }
+extension Absence: DatabaseStoredEntity { public static var collection: WritableKeyPath<TabulaDatabase, [Absence]> { \.absences } }
 
 /// Errors of `DatabaseMutation.apply`.
 public enum MutationError: Error, Equatable, Sendable {
@@ -37,6 +38,8 @@ public enum MutationError: Error, Equatable, Sendable {
     case stampingFailed(String)
     /// `replaceDatabase` produced a database of another schema version.
     case unsupportedSchemaVersion(Int)
+    /// `markAbsence` refused the occurrence (future, cancelled, not scheduled, lesson gone).
+    case absenceRejected(AbsenceRecorder.Rejection)
 }
 
 /// A change to the database, applied atomically by `AppModel.apply(_:)`.
@@ -133,13 +136,18 @@ public struct DatabaseMutation: Sendable {
         }
     }
 
-    /// Merges data fetched from iCloud (Phase 6 S1): `SyncMerge`, or the user's first-sync choice. Never issues
-    /// timestamps for `.merge`; the clock first learns everything in `remote` so later local edits sort after it.
+    /// Merges data fetched from iCloud (Phase 6 S1): `SyncMerge`, or the user's first-sync choice. Issues no
+    /// timestamps for `.merge` except one case: absences marked on one device while another deleted their timetable are
+    /// tombstoned here (`AbsenceCounter.orphanedRecordIDs`, ABSENCES.md), a one-time local delete that then syncs.
+    /// The clock first learns everything in `remote` so later local edits sort after it.
     /// Replacing (it may start from `emptyBase` on a device that has no store yet).
     public static func mergeRemote(_ remote: TabulaDatabase, choice: FirstSyncChoice = .merge) -> DatabaseMutation {
         DatabaseMutation(label: "sync \(choice.rawValue)", replacesDatabase: true) { database, clock, now in
             clock.receive(remote.latestTimestamp, now: now)
             database = try CloudFirstSync.resolve(choice, local: database, remote: remote, clock: &clock, now: now)
+            for id in AbsenceCounter.orphanedRecordIDs(in: database) {
+                try DatabaseMutation.delete(id).step(&database, &clock, now)
+            }
         }
     }
 

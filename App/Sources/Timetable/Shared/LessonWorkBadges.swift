@@ -26,6 +26,9 @@ struct LessonWorkBadgeRow: View {
 
     @ViewBuilder
     private var chips: some View {
+        if let text = badges.absentText(renderer: model.renderer) {
+            chip(symbol: LessonBadges.absentSymbol, text: text)
+        }
         if let text = badges.tasksText(renderer: model.renderer) {
             chip(symbol: LessonBadges.taskSymbol, text: text)
         }
@@ -55,6 +58,9 @@ struct CompactLessonWorkBadges: View {
 
     var body: some View {
         HStack(spacing: 3) {
+            if badges.isAbsent {
+                Image(systemName: LessonBadges.absentSymbol)
+            }
             if badges.openTasks > 0 {
                 HStack(spacing: 1) {
                     Image(systemName: LessonBadges.taskSymbol)
@@ -78,9 +84,10 @@ struct CompactLessonWorkBadges: View {
 enum LessonWorkSupport {
     /// The index for every occurrence on `dates` in `resolver`'s timetable (whole days, as the matching rule needs).
     static func index(dates: [LocalDate], resolver: ScheduleResolver, database: TabulaDatabase?) -> LessonWorkIndex {
-        guard let database, !(database.tasks.isEmpty && database.exams.isEmpty) else { return .empty }
+        let absent = AbsencePresentation.markedOccurrences(in: database, timetableID: resolver.timetable.id)
+        guard let database, !(database.tasks.isEmpty && database.exams.isEmpty && absent.isEmpty) else { return .empty }
         var seen = Set<LocalDate>()
         let lessons = dates.filter { seen.insert($0).inserted }.flatMap { resolver.day($0).entries }
-        return LessonWorkIndex.make(lessons: lessons, tasks: database.tasks, exams: database.exams)
+        return LessonWorkIndex.make(lessons: lessons, tasks: database.tasks, exams: database.exams, absent: absent)
     }
 }
