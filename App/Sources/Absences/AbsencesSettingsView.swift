@@ -28,10 +28,10 @@ struct AbsencesSettingsView: View {
                 Text("settings.absences.enabled.footer")
             }
             if settings.isEnabled {
+                countingSection(settings)   // mode and period first: the list below depends on them
                 if let timetable = model.activeTimetable, let database = model.database {
                     summarySections(database: database, timetableID: timetable.id)
                 }
-                countingSection(settings)
                 if settings.mode.effective == .perCourse {
                     AbsenceAllowanceSection(settings: settings) { edit in AbsenceSettingsAccess.update(model, edit) }
                 }

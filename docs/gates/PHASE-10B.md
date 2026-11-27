@@ -35,6 +35,13 @@
 | P10B-2 | Raise the minimum OS to iOS 27 to adopt the Duo fold APIs | Not now; standard components already adapt |
 | P10B-3 | Split-class tiles under 44 pt | Check on a device; if too small, open a chooser from one stacked cell |
 
+## Absence tracking (added 2026-11-27)
+- **Built:** core model and counting (core-domain-engineer · **Opus**), UI, settings and onboarding (swiftui-engineer · **Opus**). Spec: `docs/specs/ABSENCES.md`; device checklist: `docs/checklists/ABSENCES_DEVICE.md`.
+- **QA:** two qa-reviewer (**Opus**) passes, core and UI; no blocking issues. All follow-ups fixed.
+- **Evidence:** iOS CI 46077924071 on the integration merge: all jobs green, 684 core and 774 TimetableUI tests. Screenshots 46077927356 read (lesson detail, course page, Add Missed Lesson, Settings, onboarding, Today, Slovak Settings). After that run, Settings › Absences was reordered so mode and period come before the course list.
+- **Not verified:** anything on a device, Slovak plural forms on device, the iPad inspector → course page → resize case (F8).
+- **Decision needed:** CloudKit Production needs the `absence` record type before a paid build ships (RISKS #120).
+
 ## Next phase
 Phase 11 (monetisation) and Phase 12 (release) both need the paid Apple Developer account, and the paywall was declined (P9-3). No further phase can start without that decision. Recommended next milestone: turn virtualization back on, install this build, and run the device checklists for Phases 4–10B.
 

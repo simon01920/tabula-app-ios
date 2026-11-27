@@ -43,6 +43,9 @@ Title, subject link, due date/time, priority levels (low/normal/high/urgent), no
 ## Exams
 Dedicated tab: upcoming prominent with date/time, subject, room, topics, countdown and escalating colour; history for past exams; reminder ladders (user-chosen); exam period view for universities.
 
+## Absences (added 2026-11-27)
+A personal record of missed lessons, not attendance: one record per missed lesson occurrence, marked from lesson detail or added for a past date. Counts per subject × lesson type against an optional allowance (default, per-type defaults, per-subject overrides, "not tracked" types), or one overall missed-lessons total, for the current term, the school year or a custom range. On by default for university (allowance 2), opt-in for other school types; user choices survive a school-type change. Spec: `ABSENCES.md`.
+
 ## Widgets / Live Activity / Watch
 See ROADMAP phases 4–5. Widgets: small, medium, large, Lock Screen (circular/rectangular/inline), StandBy; Today, Now & Next with live remaining time, upcoming homework, next exam countdown; configurable through App Intents. Live Activity for current lesson. Watch: today/tomorrow, current lesson remaining time, next lesson, complication/Smart Stack; offline cache. Current-lesson remaining time also in the iPhone Today/Now header.
 
