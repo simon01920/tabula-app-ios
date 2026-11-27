@@ -26,6 +26,9 @@ struct LessonWorkBadgeRow: View {
 
     @ViewBuilder
     private var chips: some View {
+        if let text = badges.absentText(renderer: model.renderer) {
+            chip(symbol: LessonBadges.absentSymbol, text: text)
+        }
         if let text = badges.tasksText(renderer: model.renderer) {
             chip(symbol: LessonBadges.taskSymbol, text: text)
         }
@@ -55,6 +58,9 @@ struct CompactLessonWorkBadges: View {
 
     var body: some View {
         HStack(spacing: 3) {
+            if badges.isAbsent {
+                Image(systemName: LessonBadges.absentSymbol)
+            }
             if badges.openTasks > 0 {
                 HStack(spacing: 1) {
                     Image(systemName: LessonBadges.taskSymbol)

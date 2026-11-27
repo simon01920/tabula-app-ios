@@ -90,6 +90,9 @@ public enum AppSymbol: String, CaseIterable, Sendable {
     case countdown = "hourglass"
     /// Holidays (days off).
     case holiday = "beach.umbrella"
+    /// A lesson occurrence the student marked as missed (absence record). SF Symbols 2 / iOS 14 (SFSafeSymbols
+    /// `SFSymbol+2.0.swift`); a person, not a red mark, so it never reads as "cancelled".
+    case absent = "person.fill.xmark"
 
     // MARK: Reminders
     /// A reminder (notification).

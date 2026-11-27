@@ -1,6 +1,6 @@
 // Presentation rules of the Timetable tab added in Phase 4U stage U4 (Opus H4, H5, H14, M11; Astra F19), without
 // SwiftUI. Pure, Linux-tested:
-// - `LessonCellBadge`: the single badge slot of a grid cell (cancelled > exam > tasks > change);
+// - `LessonCellBadge`: the single badge slot of a grid cell (cancelled > absent > exam > tasks > change);
 // - `NowLinePresentation`: which lesson is "now" and which gutter hour labels the "10:20" now label would cover;
 // - `QuickAddScope`: the quick-add header "Every Monday · Week B · Period 7 (13:40–14:25)" from full catalog phrases;
 // - `TimetableSubtitle`: the navigation subtitle "12 Oct – 16 Oct · Odd week".
@@ -12,6 +12,11 @@ public enum LessonCellBadge: Equatable, Sendable {
     /// The lesson does not take place. Outranks everything: it is the state of the whole cell (also dimmed and struck
     /// through); its tasks / exam stay in VoiceOver and the lesson detail.
     case cancelled
+    /// The student marked this occurrence as missed. Second because a mark exists only on past occurrences, where
+    /// it is the one fact about the whole lesson the student recorded: its exam already took place and its open
+    /// tasks are listed (overdue) in Tasks; the lesson detail still shows all of them. Below cancelled, because a
+    /// lesson that did not take place stays the state of the cell (its kept mark is noted in the detail).
+    case absent
     /// An exam on this occurrence.
     case exam
     /// Open tasks for this occurrence (count).
@@ -23,6 +28,7 @@ public enum LessonCellBadge: Equatable, Sendable {
     public static func make(status: ResolvedLesson.Status, reasons: [ModificationReason],
                             badges: LessonBadges?) -> LessonCellBadge? {
         if status == .cancelled { return .cancelled }
+        if let badges, badges.isAbsent { return .absent }
         if let badges, badges.hasExam { return .exam }
         if let badges, badges.openTasks > 0 { return .tasks(badges.openTasks) }
         if let model = LessonStatusBadgeModel.make(status: status, reasons: reasons) {
@@ -35,6 +41,7 @@ public enum LessonCellBadge: Equatable, Sendable {
     public var symbolName: String {
         switch self {
         case .cancelled: return AppSymbol.cancelled.name
+        case .absent: return AppSymbol.absent.name
         case .exam: return LessonBadges.examSymbol
         case .tasks: return LessonBadges.taskSymbol
         case .change(let symbol): return symbol
@@ -45,7 +52,7 @@ public enum LessonCellBadge: Equatable, Sendable {
     public var isChange: Bool {
         switch self {
         case .cancelled, .change: return true
-        case .exam, .tasks: return false
+        case .absent, .exam, .tasks: return false
         }
     }
 }
