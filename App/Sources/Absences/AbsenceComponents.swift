@@ -149,22 +149,23 @@ struct AbsenceStatusRow: View {
     var body: some View {
         let line = AbsencePresentation.line(count: count, allowance: allowance, renderer: model.renderer)
         let state = AbsenceState(count: count, allowance: allowance)
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        let status = HStack(alignment: .firstTextBaseline, spacing: 6) {
             if let symbol = AbsencePresentation.symbol(state) {
                 Image(symbol)
                     .foregroundStyle(state == .reached ? Color.primary : Color.correction)
                     .accessibilityHidden(true)   // the line says "allowance reached" / "1 over"
             }
-            VStack(alignment: .leading, spacing: 2) {
-                if let title {
-                    Text(verbatim: title).fixedSize(horizontal: false, vertical: true)
-                    Text(verbatim: line).font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
-                } else {
-                    Text(verbatim: line).monospacedDigit()
-                }
+            Text(verbatim: line).monospacedDigit().fixedSize(horizontal: false, vertical: true)
+        }
+        VStack(alignment: .leading, spacing: 2) {
+            if let title {
+                Text(verbatim: title).fixedSize(horizontal: false, vertical: true)
+                status.font(.subheadline).foregroundStyle(.secondary)
+            } else {
+                status
             }
         }
-        .frame(minHeight: 44, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 }

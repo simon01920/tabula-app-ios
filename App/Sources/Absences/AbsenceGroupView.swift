@@ -88,6 +88,7 @@ struct AbsenceGroupView: View {
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
+        .tint(.primary)   // a row, not a tinted text button (seen in CI screenshots)
         .accessibilityElement(children: .combine)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive) {
@@ -218,6 +219,7 @@ struct AddMissedLessonSheet: View {
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
+        .tint(.primary)
         .disabled(marked)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isOn ? .isSelected : [])
