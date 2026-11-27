@@ -157,6 +157,22 @@ extension SampleScenarios {
         db.overrides.append(ScheduleOverride(id: ids.next(), meta: .created(at: clock.tick(now: editInstant)),
                                              timetableID: timetable.id, date: d(2026, 10, 19),
                                              change: .cancelLesson(keyed["1-MA-lecture"]!.id)))
+        #if DEBUG
+        // A2 screenshots (absences.*, timetable.lesson-absent): missed lessons of the semester so far, one course per
+        // state with the default allowance 2: MA seminar at it, LA seminar 1 over, MA lecture 1 remaining, and this
+        // morning's DBS lecture (in progress at 10:20, so it can already be marked).
+        let missed: [(String, LocalDate)] = [
+            ("3-MA-seminar", d(2026, 9, 30)), ("3-MA-seminar", d(2026, 10, 7)),
+            ("1-LA-seminar", d(2026, 9, 28)), ("1-LA-seminar", d(2026, 10, 5)), ("1-LA-seminar", d(2026, 10, 12)),
+            ("1-MA-lecture", d(2026, 10, 12)), ("2-DBS-lecture", d(2026, 10, 13)),
+        ]
+        for (key, date) in missed {
+            let lesson = keyed[key]!
+            db.absences.append(Absence(meta: .created(at: clock.tick(now: editInstant)), timetableID: timetable.id,
+                                       lessonID: lesson.id, date: date, subjectID: lesson.subjectID,
+                                       lessonType: lesson.lessonType))
+        }
+        #endif
         db.tasks.append(TaskItem(id: ids.next(), meta: .created(at: clock.tick(now: editInstant)),
                                  title: "Zadanie 2 – návrh databázy", kind: .assignment, subjectID: subjects["DBS"]!.id,
                                  timetableID: timetable.id, due: .dateTime(d(2026, 10, 20), t(23, 59)),

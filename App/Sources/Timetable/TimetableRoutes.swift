@@ -5,6 +5,7 @@
 //   timetable.grid-legend     → the grid with the one-time symbol legend forced visible (TipKit test mode) (U4)
 //   timetable.grid-periods    → the grid in the periods × days layout (the Settings option), setting unchanged
 //   timetable.lesson-detail   → sheet: a changed lesson of the shown week (else the first lesson)
+//   timetable.lesson-absent   → sheet: the latest occurrence marked absent (A2; `-TabulaSeed university`)
 //   timetable.grid-selected   → the grid with that sample lesson open (inspector beside the grid when wide, else sheet)
 //   timetable.quick-add       → sheet: the subject picker for the first free slot of the shown week
 //   export.sheet              → sheet: Export (type, view, range) (Phase 8 E2)
@@ -30,6 +31,7 @@ enum TimetableRoutes: RouteProvider {
                 TimetableRootView(initialView: .grid).environment(\.gridLayoutOverride, .periodsAsRows)
             },
             AppRoute("timetable.lesson-detail", .sheet(over: .timetable)) { LessonDetailRouteView() },
+            AppRoute("timetable.lesson-absent", .sheet(over: .timetable)) { LessonDetailRouteView(absent: true) },
             AppRoute("timetable.grid-selected", .tabRoot(.timetable)) {
                 TimetableRootView(initialView: .grid, opensSampleLesson: true)
             },
@@ -45,10 +47,11 @@ enum TimetableRoutes: RouteProvider {
 
 /// Picks a sample occurrence for the lesson-detail route.
 private struct LessonDetailRouteView: View {
+    var absent = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if let target = LessonDetailTarget.sample(in: model) {
+        if let target = absent ? LessonDetailTarget.absentSample(in: model) : LessonDetailTarget.sample(in: model) {
             LessonDetailView(target: target)
         } else {
             RouteEmptyView()

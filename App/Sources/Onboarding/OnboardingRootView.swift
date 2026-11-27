@@ -102,6 +102,8 @@ struct SchoolTypeStepView: View {
                 row(.university, "onboarding.profile.university", "onboarding.profile.university.detail", "graduationcap")
                 row(.other, "onboarding.profile.other", "onboarding.profile.other.detail", "sparkles")
             }
+            // A2: the optional absence choice, right after the school type (skippable; no extra step).
+            if flow.draft.profile != nil { OnboardingAbsenceCard(flow: flow) }
             AppLanguageRow(flow: flow)
         }
     }

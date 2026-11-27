@@ -74,6 +74,12 @@ public enum DemoData {
             db.exams[index].date = date(db.exams[index].date)
             db.exams[index].completedAt = instant(db.exams[index].completedAt)
         }
+        // A record's ID is derived from (lesson, date), so a moved record is rebuilt with its new ID.
+        db.absences = db.absences.map {
+            Absence(meta: $0.meta, timetableID: $0.timetableID, lessonID: $0.lessonID, date: date($0.date),
+                    subjectID: $0.subjectID, lessonType: $0.lessonType)
+        }
+        if case .range(let value)? = db.settings.absencePeriod { db.settings.absencePeriod = .range(range(value)) }
         return db
     }
 }

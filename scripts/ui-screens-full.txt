@@ -52,6 +52,12 @@ settings.calendar@secondary
 settings.about@secondary
 settings.backup@secondary
 settings.grid-layout@secondary
+settings.absences@university
+absences.summary@university
+absences.add-missed@university
+timetable.lesson-absent@university
+onboarding.school-type-university@empty
+settings.absences@university@sk
 share.sheet@secondary
 share.import@secondary
 share.import-preview@secondary

@@ -29,7 +29,8 @@ struct DemoDataTests {
         let demo = try #require(DemoData.database(kind, today: today, now: now))
         // Every LocalDate anywhere in the schema moved by exactly 5 weeks (catches a field the shift forgot).
         let expected = try localDates(original).map { LocalDate($0)!.adding(days: 35).description }
-        #expect(try localDates(demo) == expected)
+        // Sorted: an absence ID is derived from its date, so moved records may encode in another order.
+        #expect(try localDates(demo).sorted() == expected.sorted())
         #expect(!expected.isEmpty)
         #expect(demo.settings.onboardingCompletedAt == now)
         #expect(demo.settings.activeTimetableID == ActiveTimetable.resolve(original)?.id)

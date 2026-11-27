@@ -69,6 +69,7 @@ public struct ShareImportedTimetable: Hashable, Sendable {
         existing.formUnion(db.tasks.map(\.id.uuid))
         existing.formUnion(db.exams.map(\.id.uuid))
         existing.formUnion(db.reminderRules.map(\.id.uuid))
+        existing.formUnion(db.absences.map(\.id.uuid))
         let new = allIDs
         guard Set(new).count == new.count, !new.contains(where: existing.contains) else { throw .idCollision }
         var copy = db

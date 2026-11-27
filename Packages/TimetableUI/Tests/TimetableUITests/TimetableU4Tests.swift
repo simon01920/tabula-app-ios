@@ -43,6 +43,18 @@ struct CellBadgeTests {
         #expect(LessonCellBadge.exam.isChange == false && LessonCellBadge.cancelled.isChange)
     }
 
+    @Test func absentRanksBelowCancelledAboveExam() {
+        let absentWithExam = LessonBadges(openTasks: 1, hasExam: true, isAbsent: true)
+        #expect(LessonCellBadge.make(status: .cancelled, reasons: [], badges: absentWithExam) == .cancelled)
+        #expect(LessonCellBadge.make(status: .modified, reasons: [.roomChanged], badges: absentWithExam) == .absent)
+        #expect(LessonCellBadge.absent.symbolName == AppSymbol.absent.name && !LessonCellBadge.absent.isChange)
+        #expect(LessonBadges(openTasks: 0, hasExam: false, isAbsent: true).isEmpty == false)
+        let marked = lesson()
+        let index = LessonWorkIndex.make(lessons: [marked], tasks: [], exams: [], absent: [marked.id])
+        #expect(index.badges(for: marked.id) == LessonBadges(openTasks: 0, hasExam: false, isAbsent: true))
+        #expect(LessonWorkIndex.make(lessons: [marked], tasks: [], exams: []).badges(for: marked.id) == nil)
+    }
+
     @Test func changeSymbolsComeFromAppSymbol() {
         // One reason → its own symbol, several → the generic "changed" (U1 `AppSymbol.change(for:)`, integration decision).
         #expect(LessonStatusBadgeModel.make(status: .modified, reasons: [.timeChanged])?.symbolName

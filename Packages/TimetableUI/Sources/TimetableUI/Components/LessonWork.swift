@@ -27,31 +27,46 @@ public struct LessonWork: Equatable, Sendable {
     public var completedTaskIDs: [TaskItem.ID] = []
     /// Exams on this occurrence.
     public var examIDs: [Exam.ID] = []
+    /// The student marked this occurrence as missed (absence tracking on; `false` when it is off).
+    public var isAbsent = false
 
-    public init(openTaskIDs: [TaskItem.ID] = [], completedTaskIDs: [TaskItem.ID] = [], examIDs: [Exam.ID] = []) {
+    public init(openTaskIDs: [TaskItem.ID] = [], completedTaskIDs: [TaskItem.ID] = [], examIDs: [Exam.ID] = [],
+                isAbsent: Bool = false) {
         self.openTaskIDs = openTaskIDs
         self.completedTaskIDs = completedTaskIDs
         self.examIDs = examIDs
+        self.isAbsent = isAbsent
     }
 
     /// The badges this occurrence shows (`nil` when there is nothing to show: no empty badge, field-rule spirit).
     public var badges: LessonBadges? {
-        let badges = LessonBadges(openTasks: openTaskIDs.count, hasExam: !examIDs.isEmpty)
+        let badges = LessonBadges(openTasks: openTaskIDs.count, hasExam: !examIDs.isEmpty, isAbsent: isAbsent)
         return badges.isEmpty ? nil : badges
     }
 }
 
-/// The visible badges of an occurrence: "2 tasks" and/or "Exam". Always icon + text (+ a VoiceOver phrase).
+/// The visible badges of an occurrence: "Absent", "2 tasks" and/or "Exam". Always icon + text (+ a VoiceOver phrase).
 public struct LessonBadges: Equatable, Sendable {
     public var openTasks: Int
     public var hasExam: Bool
+    /// Marked as a missed lesson.
+    public var isAbsent: Bool
 
-    public init(openTasks: Int, hasExam: Bool) {
+    public init(openTasks: Int, hasExam: Bool, isAbsent: Bool = false) {
         self.openTasks = openTasks
         self.hasExam = hasExam
+        self.isAbsent = isAbsent
     }
 
-    public var isEmpty: Bool { openTasks <= 0 && !hasExam }
+    public var isEmpty: Bool { openTasks <= 0 && !hasExam && !isAbsent }
+
+    /// SF Symbol of the absence mark.
+    public static let absentSymbol = AppSymbol.absent.rawValue
+
+    /// "Absent", `nil` when not marked.
+    public func absentText(renderer: LocalizedTextRenderer) -> String? {
+        isAbsent ? renderer.string(forKey: "lesson.badge.absent") : nil
+    }
 
     /// SF Symbol of the task badge.
     public static let taskSymbol = AppSymbol.task.rawValue
@@ -71,6 +86,7 @@ public struct LessonBadges: Equatable, Sendable {
     /// The VoiceOver phrases appended to the lesson sentence ("2 open tasks", "exam").
     public func accessibilityParts(renderer: LocalizedTextRenderer) -> [String] {
         var parts: [String] = []
+        if isAbsent { parts.append(renderer.string(forKey: "a11y.lesson.absent")) }
         if openTasks > 0 {
             parts.append(renderer.format(key: "a11y.lesson.tasks", arguments: [.integer(Int64(openTasks))]))
         }
@@ -101,7 +117,9 @@ public struct LessonWorkIndex: Equatable, Sendable {
     }
 
     /// Builds the index for `lessons` (whole days) from the database's tasks and exams (tombstones are ignored).
-    public static func make(lessons: [ResolvedLesson], tasks: [TaskItem], exams: [Exam]) -> LessonWorkIndex {
+    /// `absent`: the occurrences marked as missed (empty when absence tracking is off).
+    public static func make(lessons: [ResolvedLesson], tasks: [TaskItem], exams: [Exam],
+                            absent: Set<OccurrenceID> = []) -> LessonWorkIndex {
         guard !lessons.isEmpty else { return .empty }
         let ordered = lessons.sorted { ($0.date, $0.startTime, $0.endTime, $0.id) < ($1.date, $1.startTime, $1.endTime, $1.id) }
         var byLink: [LessonLink: OccurrenceID] = [:]
@@ -154,6 +172,9 @@ public struct LessonWorkIndex: Equatable, Sendable {
         }.sorted { examOrder($0.exam, $1.exam) }
         for (exam, occurrence) in matchedExams {
             result[occurrence, default: LessonWork()].examIDs.append(exam.id)
+        }
+        for lesson in lessons where absent.contains(lesson.id) {
+            result[lesson.id, default: LessonWork()].isAbsent = true
         }
         return LessonWorkIndex(byOccurrence: result)
     }

@@ -65,6 +65,8 @@ public enum SyncMerge {
         result.tasks = try mergeCollection(local.tasks, remote.tasks, local, remote, &unknown)
         result.exams = try mergeCollection(local.exams, remote.exams, local, remote, &unknown)
         result.reminderRules = try mergeCollection(local.reminderRules, remote.reminderRules, local, remote, &unknown)
+        // Absence IDs derive from (lessonID, date), so two devices marking one occurrence merge into one record here.
+        result.absences = try mergeCollection(local.absences, remote.absences, local, remote, &unknown)
         unknown.root = try mergeRoot(local.unknownFields.root, remote.unknownFields.root)
         result.unknownFields = unknown
         return result.canonicalized()
@@ -190,6 +192,7 @@ extension TabulaDatabase {
         fold(tasks)
         fold(exams)
         fold(reminderRules)
+        fold(absences)
         for task in tasks {
             for subtask in task.subtasks { latest = max(latest, SyncJSON.latest(in: subtask.meta)) }
             for attachment in task.attachments { latest = max(latest, SyncJSON.latest(in: attachment.meta)) }

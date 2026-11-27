@@ -76,10 +76,11 @@ public struct ResolvedWeek: Sendable {
 
     /// = `LessonWorkSupport.index(dates: <7 days from weekStart> + [selectedDate], resolver:, database:)`.
     public func lessonWork(database: TabulaDatabase?) -> LessonWorkIndex {
-        guard let database, !(database.tasks.isEmpty && database.exams.isEmpty) else { return .empty }
+        let absent = AbsencePresentation.markedOccurrences(in: database, timetableID: resolver.timetable.id)
+        guard let database, !(database.tasks.isEmpty && database.exams.isEmpty && absent.isEmpty) else { return .empty }
         var seen = Set<LocalDate>()
         let dates = (0..<7).map { selection.weekStart.adding(days: $0) } + [selection.selectedDate]
         let lessons = dates.filter { seen.insert($0).inserted }.flatMap { day($0).entries }
-        return LessonWorkIndex.make(lessons: lessons, tasks: database.tasks, exams: database.exams)
+        return LessonWorkIndex.make(lessons: lessons, tasks: database.tasks, exams: database.exams, absent: absent)
     }
 }
