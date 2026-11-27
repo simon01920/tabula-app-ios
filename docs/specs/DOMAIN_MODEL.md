@@ -1082,7 +1082,8 @@ share payloads (`SharePayloadV1`, `ShareImport`) or exports (CSV/ICS/XLSX/PDF/PN
 
 `AppSettings` keys (§3.1): `absenceTrackingEnabled`, `absenceMode` (open: `perCourse` · `overall`, unknown →
 `perCourse`), `absenceDefaultAllowance` (Int ≥ 0), `absencePeriod` (open union `{"kind":"currentTerm"}` ·
-`{"kind":"schoolYear"}` · `{"kind":"range","range":{…}}` · `{"kind":"term","termID":"…"}`, unknown kind → school year),
+`{"kind":"schoolYear"}` · `{"kind":"range","range":{…}}` · `{"kind":"term","termID":"…"}`; an unknown kind or a known
+kind with a malformed payload is kept as unknown → school year),
 `absenceTypeAllowances` ({type key: Int}), `absenceUntrackedTypes` (ascending type keys), `absenceSettingsCustomized`.
 Until `absenceSettingsCustomized` is `true`, enabled/mode/default allowance/period come from
 `AbsenceSettings.defaults(for: profile)`; afterwards from the stored values (`absenceDefaultAllowance` absent = unset), so a

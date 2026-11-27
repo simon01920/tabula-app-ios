@@ -1278,6 +1278,7 @@ share.preview.exams,other,Import preview row: exams included in the share.,%lld 
 share.preview.freeLimit,,Import preview footnote when the free plan can't add a second timetable. %@ = current timetable.,"Tabula Free holds one timetable, so the shared one can only replace “%@”.",Tabula Free 只能保存一个课程表，因此共享的课程表只能替换“%@”。,,
 share.preview.lessons,other,Import preview row: number of lessons in the shared timetable.,%lld lessons,%lld 节课,,
 share.preview.replace,,Import preview button: replace the current timetable. %@ = its name.,Replace “%@”,替换“%@”,,
+share.preview.replace.absences,other,Extra sentence in the Replace-timetable confirmation when the replaced timetable has recorded absences (missed lessons); they are deleted with it. %lld = count.,This also deletes %lld recorded absences.,已记录的 %lld 次缺课也会被删除。,,
 share.preview.replace.confirm,,Destructive button of the replace confirmation.,Replace,替换,,
 share.preview.replace.message,,Confirmation alert message before replacing. %@ = timetable name. 'Settings › Backup' = the app's Backup page.,"“%@” and its lessons, subjects and bell schedules will be removed. Its tasks and exams stay. A copy of your data is saved first in Settings › Backup.",“%@”及其课程、科目和作息时间表将被移除。其作业和考试会保留。系统会先将你的数据副本保存到“设置”›“备份”。,,
 share.preview.replace.title,,Confirmation alert title. %@ = the timetable that is replaced.,Replace “%@”?,替换“%@”？,,

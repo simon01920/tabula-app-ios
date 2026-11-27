@@ -1343,6 +1343,8 @@ share.preview.freeLimit,,Import preview footnote when the free plan can't add a 
 share.preview.lessons,one,Import preview row: number of lessons in the shared timetable.,%lld lesson,%lld óra,,
 share.preview.lessons,other,Import preview row: number of lessons in the shared timetable.,%lld lessons,%lld óra,,
 share.preview.replace,,Import preview button: replace the current timetable. %@ = its name.,Replace “%@”,„%@” cseréje,,
+share.preview.replace.absences,one,Extra sentence in the Replace-timetable confirmation when the replaced timetable has recorded absences (missed lessons); they are deleted with it. %lld = count.,This also deletes %lld recorded absence.,A rögzített %lld hiányzás is törlődik.,,
+share.preview.replace.absences,other,Extra sentence in the Replace-timetable confirmation when the replaced timetable has recorded absences (missed lessons); they are deleted with it. %lld = count.,This also deletes %lld recorded absences.,A rögzített %lld hiányzás is törlődik.,,
 share.preview.replace.confirm,,Destructive button of the replace confirmation.,Replace,Csere,,
 share.preview.replace.message,,Confirmation alert message before replacing. %@ = timetable name. 'Settings › Backup' = the app's Backup page.,"“%@” and its lessons, subjects and bell schedules will be removed. Its tasks and exams stay. A copy of your data is saved first in Settings › Backup.","A(z) „%@” órarend az óráival, tantárgyaival és csengetési rendjeivel együtt törlődik. A feladatai és dolgozatai megmaradnak. Előbb másolat készül az adataidról a Beállítások › Biztonsági mentés helyre.",,
 share.preview.replace.title,,Confirmation alert title. %@ = the timetable that is replaced.,Replace “%@”?,Lecseréled: „%@”?,,

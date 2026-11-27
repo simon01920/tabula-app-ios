@@ -57,9 +57,10 @@ enum AbsenceFixture {
 
     static func clear(_ lessonID: Lesson.ID, _ date: String, in db: inout TabulaDatabase,
                       clock: inout HybridLogicalClock, now: Date = at("2027-06-30", "23:00")) throws {
-        guard let id = AbsenceRecorder.clearedRecordID(lessonID: lessonID, date: Fixture.date(date), in: db),
-              let index = db.absences.firstIndex(where: { $0.id == id }) else { return }
-        db.absences[index] = try MutationStamper.delete(db.absences[index], clock: &clock, now: now)
+        for id in AbsenceRecorder.clearedRecordIDs(lessonID: lessonID, date: Fixture.date(date), in: db) {
+            guard let index = db.absences.firstIndex(where: { $0.id == id }) else { continue }
+            db.absences[index] = try MutationStamper.delete(db.absences[index], clock: &clock, now: now)
+        }
     }
 
     static func summary(_ db: TabulaDatabase, today: String = "2026-11-02") -> AbsenceSummary {
@@ -349,7 +350,7 @@ struct AbsenceRecordingTests {
                                                  context: F.context, now: F.at("2026-10-06", "00:00")) == nil)
         try F.clear(F.seminar, "2026-10-05", in: &db, clock: &clock)
         #expect(db.absences.count == 1 && db.absences[0].isDeleted)
-        #expect(AbsenceRecorder.clearedRecordID(lessonID: F.seminar, date: Fixture.date("2026-10-05"), in: db) == nil)
+        #expect(AbsenceRecorder.clearedRecordIDs(lessonID: F.seminar, date: Fixture.date("2026-10-05"), in: db).isEmpty)
         #expect(F.summary(db).total == 0)
         // Marking again restores the same record with a fresh snapshot.
         db.lessons[0].lessonType = .tutorial

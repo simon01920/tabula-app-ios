@@ -1343,6 +1343,8 @@ share.preview.freeLimit,,Import preview footnote when the free plan can't add a 
 share.preview.lessons,one,Import preview row: number of lessons in the shared timetable.,%lld lesson,%lld Stunde,,
 share.preview.lessons,other,Import preview row: number of lessons in the shared timetable.,%lld lessons,%lld Stunden,,
 share.preview.replace,,Import preview button: replace the current timetable. %@ = its name.,Replace “%@”,„%@“ ersetzen,,
+share.preview.replace.absences,one,Extra sentence in the Replace-timetable confirmation when the replaced timetable has recorded absences (missed lessons); they are deleted with it. %lld = count.,This also deletes %lld recorded absence.,Dabei wird auch %lld erfasste Fehlstunde gelöscht.,,
+share.preview.replace.absences,other,Extra sentence in the Replace-timetable confirmation when the replaced timetable has recorded absences (missed lessons); they are deleted with it. %lld = count.,This also deletes %lld recorded absences.,Dabei werden auch %lld erfasste Fehlstunden gelöscht.,,
 share.preview.replace.confirm,,Destructive button of the replace confirmation.,Replace,Ersetzen,,
 share.preview.replace.message,,Confirmation alert message before replacing. %@ = timetable name. 'Settings › Backup' = the app's Backup page.,"“%@” and its lessons, subjects and bell schedules will be removed. Its tasks and exams stay. A copy of your data is saved first in Settings › Backup.","„%@“ wird mit seinen Stunden, Fächern und Klingelplänen entfernt. Seine Aufgaben und Prüfungen bleiben. Vorher wird eine Kopie deiner Daten unter Einstellungen › Backup gespeichert.",,
 share.preview.replace.title,,Confirmation alert title. %@ = the timetable that is replaced.,Replace “%@”?,„%@“ ersetzen?,,
