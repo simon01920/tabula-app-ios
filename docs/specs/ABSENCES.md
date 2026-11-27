@@ -22,7 +22,8 @@ foreign data. One-off lessons (`addLesson`) have no lesson identity and cannot b
 - A cancelled occurrence (`cancelLesson`, `cancelDay`) cannot be newly marked (`cancelled`).
 - A record whose occurrence is cancelled **later** stays, still counts, and is listed in
   `AbsenceSummary.cancelledRecordIDs` so the UI can ask the user; it is never deleted silently.
-- Clearing tombstones the record and is always allowed; marking again restores it with a fresh snapshot.
+- Clearing tombstones the record (and any live record of the same occurrence with a foreign ID) and is always
+  allowed; marking again restores it with a fresh snapshot.
 
 ## Grouping
 Group = subject × lesson type; "no type" (nil or empty raw value) is its own group. While the lesson exists, its
@@ -70,7 +71,17 @@ Rename, room, time, recurrence (another weekday), type or subject change: record
 subject deletion (TimetableUI mutations) keep the records, counted under the snapshot. **Timetable deletion tombstones
 its absences** (decision): unlike tasks and exams, which stay as standalone items, absences mean nothing outside their
 timetable and could never be shown again; tombstones keep the deletion synced. `DeletionImpact.absences` gives the count
-for the confirmation text.
+for the confirmation text; share import "Replace" (same deletion) adds the sentence `share.preview.replace.absences`, and
+removing the sample timetable deletes its absences too (counted as the user's own additions).
+If one device marks while another deletes the timetable, the merged record is live under a tombstoned timetable:
+validation warns (`referencesDeletedEntity`) and `DatabaseMutation.mergeRemote` tombstones it
+(`AbsenceCounter.orphanedRecordIDs`), the only local write a sync merge makes.
+
+## Validation
+Errors: allowance outside 0…999, empty custom range, missing timetable, non-derived ID. Warnings: deleted timetable, a
+lesson or snapshot subject missing from the database or in another timetable, a deleted `term` period (the count falls
+back to the current term). A lesson whose subject changed after marking is not flagged (the count moves by design). A
+malformed `absencePeriod` decodes as an unknown kind (info) instead of failing the store.
 
 ## Not built here
 Reminders about allowances, attendance statistics (never). The UI is A2 (below).

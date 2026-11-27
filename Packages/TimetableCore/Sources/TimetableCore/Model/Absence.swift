@@ -74,7 +74,8 @@ public struct AbsenceMode: OpenVocabulary {
 /// Which dates absences are counted over.
 ///
 /// JSON: `{"kind":"currentTerm"}`, `{"kind":"schoolYear"}`, `{"kind":"range","range":{…}}`,
-/// `{"kind":"term","termID":"…"}`. **Open union**: an unknown kind is preserved and counted as `.schoolYear`.
+/// `{"kind":"term","termID":"…"}`. **Open union**: an unknown kind, or a known kind with a malformed payload, is
+/// preserved as `.unknown` and counted as `.schoolYear`.
 public enum AbsencePeriod: Hashable, Sendable {
     /// The timetable's term containing today; none → the school year.
     case currentTerm
@@ -124,11 +125,14 @@ extension AbsencePeriod: Codable {
             self = .unknown(try JSONValue(from: decoder))
             return
         }
+        // A malformed payload is kept as `.unknown` instead of failing the whole settings decode (settings are the root).
         switch kind {
         case "currentTerm": self = .currentTerm
         case "schoolYear": self = .schoolYear
-        case "range": self = .range(try container.decode(LocalDateRange.self, forKey: .range))
-        case "term": self = .term(try container.decode(Term.ID.self, forKey: .termID))
+        case "range" where (try? container.decode(LocalDateRange.self, forKey: .range)) != nil:
+            self = .range(try container.decode(LocalDateRange.self, forKey: .range))
+        case "term" where (try? container.decode(Term.ID.self, forKey: .termID)) != nil:
+            self = .term(try container.decode(Term.ID.self, forKey: .termID))
         default: self = .unknown(try JSONValue(from: decoder))
         }
     }

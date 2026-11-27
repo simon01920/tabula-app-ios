@@ -84,10 +84,23 @@ public enum AbsenceCounter {
         group(of: absence, lessons: liveLessons(database))
     }
 
-    /// The live record of the occurrence (`lessonID`, `date`), if marked.
+    /// The live record of the occurrence (`lessonID`, `date`), if marked: the one with the derived ID, else any (foreign
+    /// data with another ID).
     public static func record(lessonID: Lesson.ID, date: LocalDate, in database: TabulaDatabase) -> Absence? {
-        let id = Absence.id(lessonID: lessonID, date: date)
-        return database.absences.first { $0.id == id && !$0.isDeleted }
+        let live = liveRecords(lessonID: lessonID, date: date, in: database)
+        return live.first(where: \.hasDerivedID) ?? live.first
+    }
+
+    /// Live records of timetables that are tombstoned (marked on one device while another deleted the timetable).
+    /// `DatabaseMutation.mergeRemote` tombstones them after a sync; validation warns about them.
+    public static func orphanedRecordIDs(in database: TabulaDatabase) -> [Absence.ID] {
+        let deleted = Set(database.timetables.filter(\.isDeleted).map(\.id))
+            .subtracting(database.timetables.filter { !$0.isDeleted }.map(\.id))
+        return database.absences.filter { !$0.isDeleted && deleted.contains($0.timetableID) }.map(\.id).sorted()
+    }
+
+    static func liveRecords(lessonID: Lesson.ID, date: LocalDate, in database: TabulaDatabase) -> [Absence] {
+        database.absences.filter { !$0.isDeleted && $0.lessonID == lessonID && $0.date == date }.sorted { $0.id < $1.id }
     }
 
     /// The live records of `timetableID` inside `period`, one per occurrence, ascending by (date, lesson ID).
@@ -209,9 +222,10 @@ public enum AbsenceRecorder {
         return record
     }
 
-    /// The ID to tombstone to clear (`lessonID`, `date`), or `nil` when it is not marked. Clearing is always allowed
-    /// (future, cancelled or deleted lessons included).
-    public static func clearedRecordID(lessonID: Lesson.ID, date: LocalDate, in database: TabulaDatabase) -> Absence.ID? {
-        AbsenceCounter.record(lessonID: lessonID, date: date, in: database)?.id
+    /// The IDs to tombstone to clear (`lessonID`, `date`): every live record of the occurrence, including foreign data
+    /// whose ID is not the derived one; empty when it is not marked. Clearing is always allowed (future, cancelled or
+    /// deleted lessons included).
+    public static func clearedRecordIDs(lessonID: Lesson.ID, date: LocalDate, in database: TabulaDatabase) -> [Absence.ID] {
+        AbsenceCounter.liveRecords(lessonID: lessonID, date: date, in: database).map(\.id)
     }
 }

@@ -1341,6 +1341,7 @@ share.preview.exams,other,Import preview row: exams included in the share.,%lld 
 share.preview.freeLimit,,Import preview footnote when the free plan can't add a second timetable. %@ = current timetable.,"Tabula Free holds one timetable, so the shared one can only replace “%@”.",Tabula Freeでは時間割は1つだけなので、共有された時間割は「%@」と置き換えることしかできません。,,
 share.preview.lessons,other,Import preview row: number of lessons in the shared timetable.,%lld lessons,%lldコマ,,
 share.preview.replace,,Import preview button: replace the current timetable. %@ = its name.,Replace “%@”,「%@」を置き換える,,
+share.preview.replace.absences,other,Extra sentence in the Replace-timetable confirmation when the replaced timetable has recorded absences (missed lessons); they are deleted with it. %lld = count.,This also deletes %lld recorded absences.,記録した%lld件の欠席も削除されます。,,
 share.preview.replace.confirm,,Destructive button of the replace confirmation.,Replace,置き換える,,
 share.preview.replace.message,,Confirmation alert message before replacing. %@ = timetable name. 'Settings › Backup' = the app's Backup page.,"“%@” and its lessons, subjects and bell schedules will be removed. Its tasks and exams stay. A copy of your data is saved first in Settings › Backup.",「%@」とその授業・科目・時限表が削除されます。課題と試験は残ります。先にデータのコピーが「設定」›「バックアップ」に保存されます。,,
 share.preview.replace.title,,Confirmation alert title. %@ = the timetable that is replaced.,Replace “%@”?,「%@」を置き換えますか？,,

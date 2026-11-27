@@ -5,7 +5,8 @@
 // What "Remove" deletes (`SampleContent.removalMutation`):
 //   - the sample timetable and its children: subjects, bell schedules, lessons, terms, timetable-scoped holidays and
 //     changes (everything whose `timetableID` is the sample timetable);
-//   - the sample task and exam onboarding created (by recorded ID).
+//   - the sample task and exam onboarding created (by recorded ID);
+//   - absences recorded on the sample timetable (always the user's own: counted in `addedByUser`).
 // What it never deletes: other timetables and their children, global holidays (no timetable), reminder rules, the
 // settings, and every task / exam the user created. A user task or exam that points at the sample timetable, one of
 // its subjects or lessons keeps existing and only loses that link (the same rule as deleting a timetable in the
@@ -185,6 +186,7 @@ public enum SampleContent {
         for term in scope.terms { steps.append(.delete(term.id)) }
         for item in scope.breaks { steps.append(.delete(item.id)) }
         for item in scope.overrides { steps.append(.delete(item.id)) }
+        for item in scope.absences { steps.append(.delete(item.id)) }
         for task in database.tasks where !task.isDeleted {
             if record.taskIDs.contains(task.id.uuid) {
                 steps.append(.delete(task.id))
@@ -222,6 +224,8 @@ public enum SampleContent {
         let terms: [Term]
         let breaks: [CalendarBreak]
         let overrides: [ScheduleOverride]
+        /// Absences are always the user's own (onboarding creates none), so they count as `addedByUser`.
+        let absences: [Absence]
         let timetableID: Timetable.ID
         let lessonIDs: Set<Lesson.ID>
         let subjectIDs: Set<Subject.ID>
@@ -234,6 +238,7 @@ public enum SampleContent {
             terms = database.terms.filter { !$0.isDeleted && $0.timetableID == timetableID }
             breaks = database.breaks.filter { !$0.isDeleted && $0.timetableID == timetableID }
             overrides = database.overrides.filter { !$0.isDeleted && $0.timetableID == timetableID }
+            absences = database.absences.filter { !$0.isDeleted && $0.timetableID == timetableID }
             lessonIDs = Set(lessons.map(\.id))
             subjectIDs = Set(subjects.map(\.id))
         }
@@ -249,6 +254,7 @@ public enum SampleContent {
             for item in terms { result[item.id.uuid] = item.meta.updatedAt }
             for item in breaks { result[item.id.uuid] = item.meta.updatedAt }
             for item in overrides { result[item.id.uuid] = item.meta.updatedAt }
+            for item in absences { result[item.id.uuid] = item.meta.updatedAt }
             return result
         }
 

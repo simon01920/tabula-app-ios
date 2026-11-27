@@ -23,7 +23,7 @@ extension DatabaseMutation {
     /// Clears the mark of the occurrence (a tombstone; marking again restores it). Not marked → no change.
     public static func clearAbsence(lessonID: Lesson.ID, date: LocalDate) -> DatabaseMutation {
         DatabaseMutation(label: "clear absence") { database, clock, now in
-            if let id = AbsenceRecorder.clearedRecordID(lessonID: lessonID, date: date, in: database) {
+            for id in AbsenceRecorder.clearedRecordIDs(lessonID: lessonID, date: date, in: database) {
                 try DatabaseMutation.delete(id).step(&database, &clock, now)
             }
         }

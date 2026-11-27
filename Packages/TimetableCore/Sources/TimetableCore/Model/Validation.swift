@@ -345,13 +345,30 @@ private struct Validator {
         }
         for absence in db.absences where !absence.isDeleted {
             let me = owner(absence)
-            // A deleted lesson keeps its absences (counted under the snapshot), so only a missing timetable or a
-            // lesson that never existed here is an error.
-            if timetables[absence.timetableID] == nil {
+            // Records outlive their lesson and subject (tombstones stay, the snapshot groups them), so a deleted lesson
+            // or subject is fine. Reported: a missing timetable (error); a deleted timetable, whose records sync cleans
+            // up (warning, `AbsenceCounter.orphanedRecordIDs`); a lesson or snapshot subject that is not in the
+            // database at all, or belongs to another timetable (warnings: the record still counts under its snapshot).
+            if let timetable = timetables[absence.timetableID] {
+                if timetable.isDeleted {
+                    add(.warning, .referencesDeletedEntity, me, field: "timetableID", related: absence.timetableID.uuid)
+                }
+            } else {
                 add(.error, .danglingReference, me, field: "timetableID", related: absence.timetableID.uuid)
             }
-            if let lesson = lessons[absence.lessonID], lesson.timetableID != absence.timetableID {
-                add(.warning, .crossTimetableReference, me, field: "lessonID", related: absence.lessonID.uuid)
+            if let lesson = lessons[absence.lessonID] {
+                if lesson.timetableID != absence.timetableID {
+                    add(.warning, .crossTimetableReference, me, field: "lessonID", related: absence.lessonID.uuid)
+                }
+            } else {
+                add(.warning, .danglingReference, me, field: "lessonID", related: absence.lessonID.uuid)
+            }
+            if let subject = subjects[absence.subjectID] {
+                if subject.timetableID != absence.timetableID {
+                    add(.warning, .crossTimetableReference, me, field: "subjectID", related: absence.subjectID.uuid)
+                }
+            } else {
+                add(.warning, .danglingReference, me, field: "subjectID", related: absence.subjectID.uuid)
             }
             // Duplicates are impossible through the app: the ID derives from (lessonID, date).
             if !absence.hasDerivedID { add(.error, .invalidValue, me, field: "id") }

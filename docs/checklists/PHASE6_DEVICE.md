@@ -8,7 +8,7 @@ iCloud account unless a row says otherwise. Watch the CloudKit Console (developm
 
 **Before the App Store release:** CloudKit Console → the container `iCloud.sk.simondev.tabula` → *Deploy Schema
 Changes…* from Development to **Production** (record types `timetable`, `subject`, `bellSchedule`, `lesson`, `term`,
-`calendarBreak`, `scheduleOverride`, `task`, `exam`, `reminderRule`, `settings`; fields `payload` Bytes, `schemaVersion`
+`calendarBreak`, `scheduleOverride`, `task`, `exam`, `reminderRule`, `settings`, `absence`; fields `payload` Bytes, `schemaVersion`
 Int64). A production build cannot create record types: without this step sync fails for every user.
 
 iOS version A/B: ________ · Build: TestFlight ____ · Tester: ________ · Date: ________

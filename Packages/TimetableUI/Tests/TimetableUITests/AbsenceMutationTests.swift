@@ -85,4 +85,36 @@ struct AbsenceMutationTests {
         #expect(deleted.absences.count == 1 && deleted.absences.allSatisfy(\.isDeleted))
         #expect(!deleted.validate().contains { $0.severity == .error })
     }
+
+    /// Device A deleted the timetable before it saw device B's mark: applying the sync tombstones the orphan once.
+    @Test func syncCleansUpRecordsOfADeletedTimetable() throws {
+        let marked = try apply(.markAbsence(lessonID: Self.seminar, date: Self.monday, context: Self.context), to: Self.database())
+        var remote = Self.database()
+        var clockA = HybridLogicalClock(node: 0xA)
+        clockA.receive(marked.latestTimestamp, now: Self.afterSeminar)
+        remote.timetables[0] = try MutationStamper.delete(remote.timetables[0], clock: &clockA, now: Self.afterSeminar)
+        let merged = try apply(.mergeRemote(remote), to: marked)
+        #expect(merged.timetables[0].isDeleted && merged.absences.count == 1 && merged.absences[0].isDeleted)
+        #expect(AbsenceCounter.orphanedRecordIDs(in: merged).isEmpty)
+        let again = try apply(.mergeRemote(remote), to: merged)
+        #expect(again == merged)   // nothing left to clean: no further writes
+    }
+
+    @Test func removingTheSampleTimetableRemovesItsAbsences() throws {
+        let start = Self.database()
+        let record = SampleContent.record(for: Self.tt, in: start)
+        let marked = try apply(.markAbsence(lessonID: Self.seminar, date: Self.monday, context: Self.context), to: start)
+        #expect(SampleContent.impact(of: record, in: marked).addedByUser == 1)   // the user's own record
+        let removed = try apply(try #require(SampleContent.removalMutation(record, in: marked)), to: marked)
+        #expect(removed.absences.count == 1 && removed.absences[0].isDeleted)
+    }
+
+    /// Share import "Replace" deletes the replaced timetable through `deleteMutation`, so its absences go with it; the
+    /// confirmation counts them with `TimetableManagement.impact(of:in:).absences`.
+    @Test func replacingOnImportRemovesTheAbsences() throws {
+        let marked = try apply(.markAbsence(lessonID: Self.seminar, date: Self.monday, context: Self.context), to: Self.database())
+        let payload = try ShareExport.makePayload(from: marked, timetableID: Self.tt, includeTasks: false).payload
+        let replaced = try apply(.importShared(payload, replacing: Self.tt), to: marked)
+        #expect(replaced.absences.allSatisfy(\.isDeleted) && replaced.absences.count == 1)
+    }
 }
