@@ -442,6 +442,7 @@ editor.warning.periodInFreeForm,other,"Warning after switching a timetable to cu
 editor.warnings.line,,"One line of the 'Saved with warnings' alert: %1$@ is the kind of item (e.g. Lesson), %2$@ the sentence about it. Punctuation between them may be adapted.",%1$@: %2$@,%1$@：%2$@,,
 editor.warnings.ok,,Button that acknowledges the 'Saved with warnings' alert and closes the editor.,OK,OK,,
 editor.warnings.title,,Alert title after an editor saved a change that introduced validation warnings (the change IS saved; the alert lists what to check).,Saved with warnings,警告付きで保存しました,,
+entityType.absence,,Entity type name shown as a standalone label (e.g. next to a data-check message); never inserted into a sentence. A record that the student missed one lesson.,Missed lesson,欠席した授業,,
 entityType.bellSchedule,,Entity type name shown as a standalone label (e.g. next to a data-check message); never inserted into a sentence.,Bell schedule,時限表,,
 entityType.calendarBreak,,Entity type name shown as a standalone label (e.g. next to a data-check message); never inserted into a sentence. A break/holiday date range.,Holiday,休暇,,
 entityType.exam,,Entity type name shown as a standalone label (e.g. next to a data-check message); never inserted into a sentence.,Exam,試験,,
