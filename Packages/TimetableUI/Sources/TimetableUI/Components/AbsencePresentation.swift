@@ -11,8 +11,19 @@ public enum AbsencePresentation {
     public static let catalogKeys = [
         "absences.line.used", "absences.line.reached", "absences.line.over", "absences.line.count",
         "absences.line.missed", "absences.group.typed", "absences.period.footer", "absences.period.schoolYear",
-        "absences.period.range", "absences.period.currentTerm",
+        "absences.period.range", "absences.period.currentTerm", "absences.error.notStarted",
+        "absences.error.notScheduled", "absences.error.cancelled", "absences.error.lessonNotFound",
     ]
+
+    /// The alert message for a refused mark (`MutationError.absenceRejected`).
+    public static func rejectionKey(_ rejection: AbsenceRecorder.Rejection) -> String {
+        switch rejection {
+        case .notStarted: return "absences.error.notStarted"
+        case .notScheduled: return "absences.error.notScheduled"
+        case .cancelled: return "absences.error.cancelled"
+        case .lessonNotFound: return "absences.error.lessonNotFound"
+        }
+    }
 
     /// The occurrences marked absent in `timetableID`, or none while tracking is off (the switch hides every mark but
     /// keeps the records).
@@ -71,8 +82,9 @@ public enum AbsencePresentation {
     }
 
     /// Most urgent first: over the allowance (most over first), at it, below it (fewest remaining first), then groups
-    /// without an allowance (most absences first). Ties: the subjects' display order, then the type key.
-    public static func sortedByUrgency(_ groups: [AbsenceGroupCount], subjects: [Subject.ID: Subject]) -> [AbsenceGroupCount] {
+    /// without an allowance (most absences first). Ties: the subjects' display order (`SubjectOrder`), then the type key.
+    public static func sortedByUrgency(_ groups: [AbsenceGroupCount], subjects: [Subject.ID: Subject],
+                                       locale: Locale) -> [AbsenceGroupCount] {
         func rank(_ count: AbsenceGroupCount) -> (Int, Int) {
             switch count.state {
             case .exceeded(let by): return (0, -by)
@@ -81,15 +93,13 @@ public enum AbsencePresentation {
             case .noAllowance: return (3, -count.count)
             }
         }
-        func order(_ id: Subject.ID) -> (Int, String) {
-            let subject = subjects[id]
-            return (subject?.sortIndex ?? Int.max, subject?.name.lowercased() ?? "")
-        }
         return groups.sorted { a, b in
             let (ra, rb) = (rank(a), rank(b))
             if ra != rb { return ra < rb }
-            let (oa, ob) = (order(a.group.subjectID), order(b.group.subjectID))
-            if oa != ob { return oa < ob }
+            if a.group.subjectID != b.group.subjectID, let sa = subjects[a.group.subjectID], let sb = subjects[b.group.subjectID] {
+                if SubjectOrder.precedes(sa, sb, locale: locale) { return true }
+                if SubjectOrder.precedes(sb, sa, locale: locale) { return false }
+            }
             return a.group < b.group
         }
     }

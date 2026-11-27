@@ -59,10 +59,10 @@ struct AbsencesSettingsView: View {
         let overall = summary.settings.mode.effective == .overall
         let groups = overall
             ? summary.groups.sorted { ($0.count, $1.group) > ($1.count, $0.group) }
-            : AbsencePresentation.sortedByUrgency(summary.groups, subjects: subjects)
+            : AbsencePresentation.sortedByUrgency(summary.groups, subjects: subjects, locale: model.formatter.locale)
         Section {
             if overall {
-                Text(verbatim: AbsencePresentation.total(summary.total - summary.untrackedTotal, renderer: model.renderer))
+                Text(verbatim: AbsencePresentation.total(summary.total, renderer: model.renderer))
                     .font(.body.weight(.semibold))
                     .frame(minHeight: 44, alignment: .leading)
             }

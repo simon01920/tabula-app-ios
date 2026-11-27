@@ -25,6 +25,8 @@ struct AbsencePresentationTests {
         #expect(AbsencePresentation.symbol(.reached) == .absenceLimitReached)
         #expect(AbsencePresentation.symbol(.exceeded(by: 1)) == .absenceLimitExceeded)
         #expect(AbsencePresentation.symbol(.under(remaining: 1)) == nil)
+        #expect(AbsencePresentation.rejectionKey(.notStarted) == "absences.error.notStarted")
+        #expect(renderer.isMissing(AbsencePresentation.rejectionKey(.lessonNotFound)) == false)
     }
 
     /// The university sample (allowance 2): LA seminar 3 (1 over), MA seminar 2 (reached), then 1 remaining, then 2.
@@ -34,7 +36,7 @@ struct AbsencePresentationTests {
         let summary = AbsenceCounter.summary(of: database.timetables[0].id, in: database, today: SampleScenarios.today,
                                              context: context)
         let subjects = Dictionary(uniqueKeysWithValues: database.subjects.map { ($0.id, $0) })
-        let sorted = AbsencePresentation.sortedByUrgency(summary.groups, subjects: subjects)
+        let sorted = AbsencePresentation.sortedByUrgency(summary.groups, subjects: subjects, locale: Locale(identifier: "en_GB"))
         #expect(sorted.prefix(4).map(\.count) == [3, 2, 1, 1])
         #expect(sorted.first?.state == .exceeded(by: 1) && sorted.dropFirst().first?.state == .reached)
         #expect(sorted.dropFirst(4).allSatisfy { $0.count == 0 })

@@ -37,6 +37,7 @@ enum AbsenceSettingsAccess {
 struct LessonAbsenceSection: View {
     let lesson: ResolvedLesson
     @Environment(AppModel.self) private var model
+    @State private var rejection: AbsenceRecorder.Rejection?
 
     var body: some View {
         if let database = model.database, database.settings.absenceSettings.isEnabled,
@@ -70,6 +71,7 @@ struct LessonAbsenceSection: View {
                     }
                     .frame(minHeight: 44)
                     .disabled(model.isReadOnly)
+                    .absenceRejectionAlert($rejection)   // on the row: a Section modifier repeats per row
                 }
                 summaryRow(summary: summary, count: count, group: group)
             } header: {
@@ -89,7 +91,7 @@ struct LessonAbsenceSection: View {
             NavigationLink {
                 AbsencesSettingsView()
             } label: {
-                Text(verbatim: AbsencePresentation.total(summary.total - summary.untrackedTotal, renderer: model.renderer))
+                Text(verbatim: AbsencePresentation.total(summary.total, renderer: model.renderer))
             }
         } else if let count {
             NavigationLink {
@@ -116,9 +118,22 @@ struct LessonAbsenceSection: View {
 
     private func setMarked(_ marked: Bool, lessonID: Lesson.ID) {
         if marked {
-            model.apply(.markAbsence(lessonID: lessonID, date: lesson.date, context: model.calendarContext))
+            let result = model.apply(.markAbsence(lessonID: lessonID, date: lesson.date, context: model.calendarContext))
+            if case .failed(.absenceRejected(let reason)) = result { rejection = reason }
         } else {
             model.apply(.clearAbsence(lessonID: lessonID, date: lesson.date))
+        }
+    }
+}
+
+extension View {
+    /// "Couldn't Mark Absent" with the reason (`MutationError.absenceRejected`).
+    func absenceRejectionAlert(_ rejection: Binding<AbsenceRecorder.Rejection?>) -> some View {
+        alert(Text("absences.error.title"), isPresented: Binding(get: { rejection.wrappedValue != nil },
+                                                                 set: { if !$0 { rejection.wrappedValue = nil } })) {
+            Button { } label: { Text("absences.error.ok") }
+        } message: {
+            if let reason = rejection.wrappedValue { Text(LocalizedStringKey(AbsencePresentation.rejectionKey(reason))) }
         }
     }
 }

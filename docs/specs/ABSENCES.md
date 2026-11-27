@@ -73,4 +73,24 @@ timetable and could never be shown again; tombstones keep the deletion synced. `
 for the confirmation text.
 
 ## Not built here
-UI (A2), onboarding questions, reminders about allowances, attendance statistics (never).
+Reminders about allowances, attendance statistics (never). The UI is A2 (below).
+
+## UI (A2, `App/Sources/Absences/`, `TimetableUI/Components/AbsencePresentation.swift`)
+- **Lesson detail** (every timetable view, Today, the iPad inspector): section "Absences" with the switch
+  "Mark Absent: <subject>, <date>" on a started, non-cancelled occurrence of a tracked type; an existing mark stays
+  switchable everywhere (cancelled: footer note). Below it the course line (per course) or "N missed lessons"
+  (overall, `total`, untracked types included) and "Period: <name>". A refused mark shows an alert with the reason.
+  Lessons have no context menus, so none was added.
+- **Indicator**: `LessonCellBadge.absent` in the one badge slot, priority cancelled > absent > exam > tasks > change
+  (a mark exists only on past occurrences, where it is the fact the student recorded; cancelled stays the state of
+  the cell). "Absent" chip on rows and tiles; VoiceOver appends "marked absent". Off hides everything.
+- **Settings › Absences** (Timetable group of Settings): switch, courses sorted by urgency (over, reached, fewest
+  remaining, no allowance; ties by `SubjectOrder`), mode, period, allowance per course, lectures mandatory, a separate
+  lecture allowance, the personal-setting note. Writes only through `setAbsenceSettings(_:)`.
+- **Course page**: count line, own allowance (`Subject.absenceAllowances`), missed dates (tap → lesson detail, swipe
+  → Remove), "Add Missed Lesson" (a past date, then that day's real occurrences of the course).
+- **Onboarding**: an optional card on the school-type step (university: steppers, lectures, "Don't Track Absences";
+  others: one switch). Untouched = the profile defaults; touched = stored as user-set when onboarding finishes.
+- Timetable deletion lists the absence records it deletes. Routes: `settings.absences`, `absences.summary`,
+  `absences.add-missed`, `timetable.lesson-absent`, `onboarding.school-type-university`. Device checklist:
+  `docs/checklists/ABSENCES_DEVICE.md`.

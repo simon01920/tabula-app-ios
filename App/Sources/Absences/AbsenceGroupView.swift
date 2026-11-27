@@ -153,6 +153,7 @@ struct AddMissedLessonSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var date: LocalDate?
     @State private var selected: Set<OccurrenceID> = []
+    @State private var rejection: AbsenceRecorder.Rejection?
 
     var body: some View {
         NavigationStack {
@@ -183,6 +184,7 @@ struct AddMissedLessonSheet: View {
             .navigationTitle(Text("absences.summary.add"))
             .navigationBarTitleDisplayMode(.inline)
             .onAppear { if date == nil { date = initialDate() } }
+            .absenceRejectionAlert($rejection)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("editor.common.cancel") }
@@ -257,6 +259,10 @@ struct AddMissedLessonSheet: View {
             return nil
         }
         guard !steps.isEmpty else { return }
-        if case .applied = model.apply(.batch(steps, label: "absences.addMissed")) { dismiss() }
+        switch model.apply(.batch(steps, label: "absences.addMissed")) {
+        case .applied: dismiss()
+        case .failed(.absenceRejected(let reason)): rejection = reason
+        default: break
+        }
     }
 }
