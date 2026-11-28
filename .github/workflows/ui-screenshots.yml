@@ -5,7 +5,7 @@
 # accessibility Dynamic Type screenshots. Also a launch smoke test: the job fails if the app is not running
 # after launch (crash on start).
 #
-# View results: GitHub → Actions → "UI screenshots (iOS Simulator)" → a run → "Artifacts" → ui-screenshots-<n>
+# View results: GitHub → Actions → "UI screenshots (iOS Simulator)" → a run → "Artifacts" → ui-screenshots-<n>-<attempt>
 # (zip of PNGs + simulator/app logs). See docs/ENVIRONMENT.md §19.
 #
 # Minutes (private repo, macOS runner ≈ 10× Linux price; orchestrator decision 2026-10-06): runs only manually or
@@ -52,16 +52,25 @@ on:
         type: string
         default: ""
       watch:
-        description: "Also screenshot the watch app on an Apple Watch simulator (~+3 min)"
+        description: "Also screenshot the watch app on an Apple Watch simulator, seeded with the secondary scenario (-TabulaSeed secondary), once per `languages` entry (~+3 min, ~20 s per language)"
         type: boolean
         default: false
+      languages:
+        description: "Space-separated -AppleLanguages codes (en sk cs pl hu ro de fr uk sr sr-Latn ja zh-Hans): every `screens` entry WITHOUT its own @lang is captured once per language (the seeded data follows the language too). Empty = once, device language."
+        type: string
+        default: ""
+      variants:
+        description: "Space-separated subset of: light dark ax (ax = accessibility XXXL text; never for widgets.*)"
+        type: string
+        default: "light dark ax"
 
 permissions:
   contents: read
 
 concurrency:
-  # Per device + orientation, so manual runs on several devices can run side by side; push runs (no inputs) keep one group.
-  group: ui-screenshots-${{ github.ref }}-${{ inputs.device }}-${{ inputs.orientation }}
+  # Per device + orientation + languages, so manual runs on several devices or language sets run side by side; push runs
+  # (no inputs) keep one group.
+  group: ui-screenshots-${{ github.ref }}-${{ inputs.device }}-${{ inputs.orientation }}-${{ inputs.languages }}
   cancel-in-progress: true
 
 env:
@@ -75,6 +84,8 @@ env:
   ORIENTATION: ${{ inputs.orientation || '' }}
   EXTRA_CONTRAST: ${{ inputs.increase_contrast && '1' || '0' }}
   EXTRA_DOUBLE: ${{ inputs.double_length && '1' || '0' }}
+  LANGUAGES: ${{ inputs.languages || '' }}
+  VARIANTS: ${{ inputs.variants || 'light dark ax' }}
   OUT: screenshots
 
 jobs:
@@ -191,11 +202,27 @@ jobs:
             done
           }
 
+          variant() { [[ " $VARIANTS " == *" $1 "* ]]; }
+          for v in $VARIANTS; do
+            case "$v" in light|dark|ax) ;; *) echo "::error::unknown variant '$v' (light dark ax)"; exit 1 ;; esac
+          done
+          # `languages`: an entry without its own @lang becomes one entry per language (id@seed@lang).
+          entries=()
+          for entry in $SCREENS; do
+            IFS='@' read -r screen seed lang <<< "$entry"
+            if [ -n "$LANGUAGES" ] && [ -z "$lang" ]; then
+              for l in $LANGUAGES; do entries+=("$screen@$seed@$l"); done
+            else
+              entries+=("$entry")
+            fi
+          done
+          echo "${#entries[@]} entries x variants '$VARIANTS'"
+
           failed=0
-          for screen in $SCREENS; do
+          for screen in "${entries[@]}"; do
             xcrun simctl ui "$SIM_UDID" content_size large || true
-            xcrun simctl ui "$SIM_UDID" appearance light; shoot "$screen" light || failed=1
-            xcrun simctl ui "$SIM_UDID" appearance dark;  shoot "$screen" dark  || failed=1
+            if variant light; then xcrun simctl ui "$SIM_UDID" appearance light; shoot "$screen" light || failed=1; fi
+            if variant dark; then xcrun simctl ui "$SIM_UDID" appearance dark; shoot "$screen" dark || failed=1; fi
             xcrun simctl ui "$SIM_UDID" appearance light
             # Optional extra variants (workflow_dispatch inputs; off by default). A simctl failure only warns.
             if [ "$EXTRA_CONTRAST" = 1 ]; then
@@ -211,6 +238,7 @@ jobs:
             fi
             # Widget gallery pages (Phase 4): fixed widget point sizes, so the AX variant is skipped (optional per plan).
             case "$screen" in widgets.*) continue ;; esac
+            variant ax || continue
             if xcrun simctl ui "$SIM_UDID" content_size accessibility-extra-extra-extra-large; then
               shoot "$screen" ax-xxxl-text || failed=1
             else
@@ -223,7 +251,8 @@ jobs:
           {
             echo "### UI screenshots"
             echo "Device: **$SIM_NAME** · runtime **$SIM_RUNTIME_NAME** · bundle \`$BUNDLE_ID\`"
-            echo; echo "Download: this run → **Artifacts** → \`ui-screenshots-${GITHUB_RUN_NUMBER}\`"; echo
+            echo "Shots: **$(ls "$OUT"/*.png 2>/dev/null | wc -l | tr -d ' ')** · languages \`${LANGUAGES:-device}\` · variants \`$VARIANTS\`"
+            echo; echo "Download: this run → **Artifacts** → \`ui-screenshots-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}\`"; echo
             for f in "$OUT"/*.png; do echo "- \`$(basename "$f")\` ($(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{printf "%s ", $2}')px)"; done
           } >> "$GITHUB_STEP_SUMMARY"
           [ -n "$(ls -A "$OUT"/*.png 2>/dev/null)" ] || { echo "::error::no screenshots captured"; failed=1; }
@@ -242,18 +271,41 @@ jobs:
           echo "watch: $WNAME on $WRT"
           WUDID="$(xcrun simctl create "Tabula CI Watch" "$WTYPE" "$WRT")"
           xcrun simctl bootstatus "$WUDID" -b
+          xcrun simctl status_bar "$WUDID" override --time "9:41" || true   # like the iPhone shots (may be unsupported)
           xcrun simctl install "$WUDID" "$APP/Watch/TabulaWatch.app"
           WBUNDLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Watch/TabulaWatch.app/Info.plist")"
-          xcrun simctl launch "$WUDID" "$WBUNDLE"
-          sleep 10
-          # host_support can race right after boot: retry.
-          ok=0
-          for i in 1 2 3; do
-            if xcrun simctl io "$WUDID" screenshot --type=png "$OUT/watch-$WNAME.png" && [ -s "$OUT/watch-$WNAME.png" ]; then ok=1; break; fi
-            echo "watch screenshot attempt $i failed; retrying"; sleep 10
-          done
-          [ "$ok" = 1 ] || { echo "::error::watch screenshot failed after 3 attempts"; exit 1; }
-          echo "- \`watch-$WNAME.png\`" >> "$GITHUB_STEP_SUMMARY"
+          # DEBUG seed (WatchApp/Sources/WatchSeed.swift): the secondary scenario at the iPhone shots' frozen instant.
+          wshot() { # wshot <file> [launch args...]
+            local file="$1" i
+            shift
+            xcrun simctl terminate "$WUDID" "$WBUNDLE" >/dev/null 2>&1 || true
+            xcrun simctl launch "$WUDID" "$WBUNDLE" -TabulaSeed secondary "$@"
+            sleep 10
+            # host_support can race right after boot: retry.
+            for i in 1 2 3; do
+              if xcrun simctl io "$WUDID" screenshot --type=png "$file" && [ -s "$file" ]; then
+                echo "captured $file"; echo "- \`$(basename "$file")\`" >> "$GITHUB_STEP_SUMMARY"; return 0
+              fi
+              echo "watch screenshot attempt $i failed; retrying"; sleep 10
+            done
+            echo "::error::watch screenshot failed after 3 attempts ($file)"; return 1
+          }
+          failed=0
+          if [ -z "$LANGUAGES" ]; then
+            wshot "$OUT/watch-$WNAME.png" || failed=1
+          else
+            for lang in $LANGUAGES; do
+              wshot "$OUT/watch-$WNAME-$lang.png" -AppleLanguages "($lang)" -AppleLocale "$lang" || failed=1
+            done
+          fi
+          exit "$failed"
+
+      - name: Shot count
+        if: always()
+        run: |
+          n="$(ls "$OUT"/*.png 2>/dev/null | wc -l | tr -d ' ')"
+          echo "screenshots in this run: $n"
+          echo "**Total screenshots (iPhone + watch): $n**" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Zip the simulator .app (for a hosted simulator such as Appetize later; research only, no account)
         if: success()
@@ -262,14 +314,14 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: success()
         with:
-          name: TabulaApp-iphonesimulator-${{ github.run_number }}
+          name: TabulaApp-iphonesimulator-${{ github.run_number }}-${{ github.run_attempt }}
           path: build/TabulaApp-iphonesimulator.zip
           retention-days: 7
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: ui-screenshots-${{ github.run_number }}
+          name: ui-screenshots-${{ github.run_number }}-${{ github.run_attempt }}
           path: |
             screenshots/
             logs/

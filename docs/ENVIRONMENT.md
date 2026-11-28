@@ -408,9 +408,9 @@ on GitHub's macOS runners.
 
 **How the human views the screenshots:** github.com/simon01920/tabula-app-ios → **Actions** → "UI screenshots (iOS
 Simulator)" → open a run → **Summary** lists device/runtime and every PNG → section **Artifacts** →
-`ui-screenshots-<run number>` (zip: `screenshots/<id>-light|dark|ax-xxxl-text.png`, `logs/app.log`, build log;
-kept 14 days). CLI: `gh run download <run id> -n ui-screenshots-<n>`. Manual run: Actions → the workflow → **Run
-workflow** (choose `screens`, optional `device`, `watch`).
+`ui-screenshots-<run number>-<attempt>` (zip: `screenshots/<id>-light|dark|ax-xxxl-text.png`, `logs/app.log`, build log;
+kept 14 days). CLI: `gh run download <run id> -n ui-screenshots-<n>-<attempt>`. Manual run: Actions → the workflow → **Run
+workflow** (choose `screens`, optional `device`, `watch`, `languages`, `variants`; §43).
 
 **How Phase 2 screens register (Stage A, 2026-10-09):** add `AppRoute("<feature>.<name>", <placement>) { View() }` to
 your feature's provider (`Onboarding/OnboardingRoutes.swift`, `Today/TodayRoutes.swift`, `Timetable/TimetableRoutes.swift`,
@@ -810,3 +810,14 @@ Spec: `docs/specs/ADAPTIVE_LAYOUT.md`. Branch `wip/adaptive-layout`.
 | The app's `UIWindowScene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))` (DEBUG `-TabulaOrientation landscape`) did not rotate the iPad 13" simulator: screenshots stayed 2064×2752 portrait | VERIFIED (FAILED assumption) | run 42933481376 |
 | Simulator device types on the runner include "iPad Pro 13-inch (M5)", "iPad Pro 11-inch (M5)", "iPad Air 11/13-inch (M4)", "iPad mini (A20 Pro)", "iPhone Duo" | VERIFIED | run 42933477211 `simctl list devicetypes` |
 | New `ui-screenshots.yml` inputs: `device` may name an iPad or a multi-display iPhone (default pick and its Duo skip unchanged, `sim_pick.py` self-tests); `displays` = space-separated `--display` values, one PNG per display (`<name>-<variant>-<display>.png`); `orientation` = landscape/portrait (app request + Simulator.app Device › Rotate Left via osascript). Concurrency group now includes device + orientation, so manual runs on several devices run side by side; push runs keep one group | VERIFIED (workflow) | commits 8f12005, fddf447 |
+
+## 43. Marketing-site screenshots: seed data per language, seeded watch (env-ci-engineer, 2026-11-28)
+
+Branch `site/screenshots`. Scope: DEBUG/screenshot code only (the onboarding "Just look around" sample is untouched).
+
+| Fact | Status | Evidence |
+|---|---|---|
+| `-TabulaSeed elementary/secondary/university/blank` (and the widget / Live Activity galleries, the developer screen's demo data) now carry their user text in the launch language (`Bundle.main.preferredLocalizations.first`, i.e. `-AppleLanguages`; unknown → `en`). `TimetableUI/Samples/ScenarioLocalization.swift` maps every text field through one table per language keyed by the Slovak text (`ScenarioTranslations.swift`; `sr-Latn` transliterated from `sr`); IDs, dates, times unchanged; `sk` byte-identical; `preview` seeds untouched | VERIFIED (Linux tests) / on-screen UNRUN | `ScenarioLocalizationTests`: completeness per language, text-only diff, no Slovak left in the encoded DB, `validate()` clean, short codes ≤ 4 |
+| Watch app: DEBUG `WatchApp/Sources/WatchSeed.swift` — launched with `-TabulaSeed secondary` it shows the iPhone's widget snapshot of the scenario at the frozen reference instant (Tue 10:20, Europe/Bratislava), timers paused, no WatchConnectivity/App Group needed; Release compiles none of it | VERIFIED (compile, see report) / on-screen UNRUN | first `watch: true` run |
+| `ui-screenshots.yml` inputs: `languages` (each `screens` entry without `@lang` is captured once per language), `variants` (subset of `light dark ax`, default all), watch step once per language with the seed; concurrency group includes `languages`; artifact `ui-screenshots-<n>-<attempt>`; total shot count in the summary | VERIFIED (YAML load + `bash -n`) / UNRUN | — |
+| Shot cost from run 46080760930 (46 shots): ≈ 13–17 s per shot after boot; fixed cost per run ≈ 12 min (setup 2, build 3, boot + install ≈ 6, upload 1) | VERIFIED (log timestamps) | `gh run view 46080760930 --log` |
