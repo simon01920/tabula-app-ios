@@ -156,7 +156,7 @@ jobs:
           xcrun simctl bootstatus "$SIM_UDID" -b
           # Deterministic status bar for comparable screenshots.
           xcrun simctl status_bar "$SIM_UDID" override --time "9:41" --dataNetwork wifi --wifiMode active \
-            --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
+            --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || true
           xcrun simctl install "$SIM_UDID" "$APP"
           # Landscape: iPadOS ignores the app's geometry request (-TabulaOrientation) for resizable apps, so also rotate
           # the simulated device through Simulator.app's Device menu (needs the runner's GUI session; warns if not).
