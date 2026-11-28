@@ -81,7 +81,7 @@ struct AppEnvironment: Sendable {
             case nil: now = .fixed(scenario.referenceNow)
             }
             return AppEnvironment(
-                persistence: PersistenceController(repository: InMemoryRepository(scenario.database)),
+                persistence: PersistenceController(repository: InMemoryRepository(seedDatabase(scenario))),
                 clockStore: InMemoryClockStore(HybridLogicalClock(node: 0x5EED)),
                 nowProvider: now, deviceTimeZone: { zone }, locale: { Locale.current }, catalogLookup: lookup,
                 entitlements: AllAccessEntitlements(), dataSource: .seed(seed), launchOptions: launchOptions,
@@ -116,6 +116,17 @@ struct AppEnvironment: Sendable {
             strandedStore: location.fallbackDirectory.map { (fallback: $0, group: location.directory) })
     }
 }
+
+#if DEBUG
+/// The seed's database with its user text in the app's language (marketing screenshots); the English App Store
+/// preview seeds keep theirs.
+private func seedDatabase(_ scenario: SampleScenario) -> TabulaDatabase? {
+    guard scenario.kind != .preview, scenario.kind != .previewBlank else { return scenario.database }
+    return scenario.database.map {
+        ScenarioLocalization.localized($0, language: Bundle.main.preferredLocalizations.first)
+    }
+}
+#endif
 
 /// Resolution of the on-disk location.
 struct StoreLocation {

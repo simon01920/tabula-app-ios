@@ -50,9 +50,22 @@ struct TabulaWatchApp: App {
 /// The cached snapshot the screen shows.
 @MainActor
 final class WatchModel: ObservableObject {
-    @Published private(set) var snapshot: WidgetSnapshot? = WatchCache.read()
+    @Published private(set) var snapshot: WidgetSnapshot?
+    /// DEBUG screenshot seed (WatchSeed.swift): the frozen clock and zone; `nil` = live (always in Release).
+    private(set) var frozen: (now: Date, timeZone: TimeZone)?
+
+    init() {
+        snapshot = WatchCache.read()
+        #if DEBUG
+        if let seed = WatchSeed.make() {
+            snapshot = seed.snapshot
+            frozen = (seed.now, seed.timeZone)
+        }
+        #endif
+    }
 
     func reload() {
+        guard frozen == nil else { return }
         snapshot = WatchCache.read()
     }
 }
@@ -63,8 +76,9 @@ struct WatchRootView: View {
     var body: some View {
         TimelineView(.everyMinute) { timeline in
             WatchHomeView(display: WatchPresenter.display(
-                snapshot: model.snapshot, now: timeline.date, deviceTimeZone: .autoupdatingCurrent,
-                lookup: WatchCache.lookup(language: model.snapshot?.languageCode)))
+                snapshot: model.snapshot, now: model.frozen?.now ?? timeline.date,
+                deviceTimeZone: model.frozen?.timeZone ?? .autoupdatingCurrent,
+                lookup: WatchCache.lookup(language: model.snapshot?.languageCode)), pauseTime: model.frozen?.now)
         }
     }
 }

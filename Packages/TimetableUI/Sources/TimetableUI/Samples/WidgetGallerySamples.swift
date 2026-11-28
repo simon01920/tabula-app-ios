@@ -44,9 +44,11 @@ public enum WidgetGallerySamples {
         CalendarContext(timeZone: SampleScenarios.timeZone, firstWeekday: .monday)
     }
 
-    /// The scenes, built for `locale` / `languageCode` (the app's) with the Pro tier.
-    public static func scenes(locale: Locale, languageCode: String?, tier: Tier = .pro) -> [WidgetGalleryScene] {
-        let database = SampleScenarios.secondary().database
+    /// The scenes, built for `locale` / `languageCode` (the app's) with the Pro tier; the seeded text in `dataLanguage`
+    /// (ScenarioLocalization; default: the scenarios' own Slovak).
+    public static func scenes(locale: Locale, languageCode: String?, tier: Tier = .pro,
+                              dataLanguage: String? = "sk") -> [WidgetGalleryScene] {
+        let database = ScenarioLocalization.localized(SampleScenarios.secondary().database, language: dataLanguage)
         let context = context
         func snapshot(at date: Date) -> WidgetSnapshot {
             WidgetSnapshotBuilder.make(database: database, now: date, context: context, tier: tier, locale: locale,
@@ -68,7 +70,8 @@ public enum WidgetGallerySamples {
     }
 
     /// The Stage B1 scenes (see the header), built for `locale` / `languageCode` with `tier`.
-    public static func extraScenes(locale: Locale, languageCode: String?, tier: Tier = .pro) -> [WidgetGalleryScene] {
+    public static func extraScenes(locale: Locale, languageCode: String?, tier: Tier = .pro,
+                                   dataLanguage: String? = "sk") -> [WidgetGalleryScene] {
         let context = context
         func snapshot(_ database: TabulaDatabase, at date: Date) -> WidgetSnapshot {
             WidgetSnapshotBuilder.make(database: database, now: date, context: context, tier: tier, locale: locale,
@@ -77,9 +80,13 @@ public enum WidgetGallerySamples {
         let examDay = context.date(LocalDate(year: 2026, month: 10, day: 22)!, LocalTime(hour: 8, minute: 30)!)
         let reference = SampleScenarios.referenceNow
         return [
-            WidgetGalleryScene(id: "exam-day", title: "Exam day", snapshot: snapshot(SampleScenarios.secondary().database, at: examDay),
+            WidgetGalleryScene(id: "exam-day", title: "Exam day",
+                               snapshot: snapshot(ScenarioLocalization.localized(SampleScenarios.secondary().database,
+                                                                                 language: dataLanguage), at: examDay),
                                date: examDay),
-            WidgetGalleryScene(id: "empty", title: "Nothing open", snapshot: snapshot(SampleScenarios.blank(), at: reference),
+            WidgetGalleryScene(id: "empty", title: "Nothing open",
+                               snapshot: snapshot(ScenarioLocalization.localized(SampleScenarios.blank(), language: dataLanguage),
+                                                  at: reference),
                                date: reference),
         ]
     }
