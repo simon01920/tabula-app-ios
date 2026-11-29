@@ -3,6 +3,8 @@
 // language replaces Slovak; `en` swaps the foreign languages to Spanish/French, `de` swaps German to French; history
 // topics use Ancient Rome except `cs`). Strings without letters (room numbers such as "214") are not listed and stay
 // as they are. `sr-Latn` is transliterated from `sr`. Completeness and short-code length: ScenarioLocalizationTests.
+// DEBUG only: Release builds ship none of these tables (ScenarioLocalization.localized is then the identity).
+#if DEBUG
 enum ScenarioTranslations {
     static let tables: [String: [String: String]] = [
         "en": en, "cs": cs, "pl": pl, "hu": hu, "ro": ro, "de": de, "fr": fr, "uk": uk, "sr": sr,
@@ -682,3 +684,4 @@ enum ScenarioTranslations {
         "Skúška – Matematická analýza": "期末考试 – 数学分析", "Skúška – Databázové systémy": "期末考试 – 数据库系统",
     ]
 }
+#endif

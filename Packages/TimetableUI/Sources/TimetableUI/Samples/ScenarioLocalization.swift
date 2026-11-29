@@ -9,6 +9,7 @@ import TimetableCore
 
 /// Seed data in another language.
 public enum ScenarioLocalization {
+    #if DEBUG
     /// The table language for an app localization id ("de", "sr-Latn", "zh-Hans", "en-GB" …): the id itself, else its
     /// language part, else `en`. `sk` is the scenarios' own language.
     public static func language(for id: String?) -> String {
@@ -19,13 +20,19 @@ public enum ScenarioLocalization {
         }
         return "en"
     }
+    #endif
 
     /// `database` with its user text in `language` (an app localization id, resolved with `language(for:)`).
     public static func localized(_ database: TabulaDatabase, language: String?) -> TabulaDatabase {
+        #if DEBUG
         guard let table = ScenarioTranslations.tables[self.language(for: language)] else { return database }
         return mapText(database) { table[$0] ?? $0 }
+        #else
+        return database // Release: no translation tables (DEBUG screenshots only)
+        #endif
     }
 
+    #if DEBUG
     /// Every user-text field of `database` passed through `text`.
     static func mapText(_ database: TabulaDatabase, _ text: (String) -> String) -> TabulaDatabase {
         func opt(_ value: String?) -> String? { value.map(text) }
@@ -84,4 +91,5 @@ public enum ScenarioLocalization {
         }
         return db
     }
+    #endif
 }
