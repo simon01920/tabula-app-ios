@@ -50,7 +50,8 @@ struct LiveActivityGalleryScreen: View {
 
     private var scenes: [LiveActivityGalleryScene] {
         LiveActivityGallerySamples.scenes(locale: model.formatter.locale,
-                                          languageCode: Bundle.main.preferredLocalizations.first)
+                                          languageCode: Bundle.main.preferredLocalizations.first,
+                                          dataLanguage: Bundle.main.preferredLocalizations.first)
     }
 
     private func scene(_ id: String) -> LiveActivityGalleryScene? { scenes.first { $0.id == id } }

@@ -40,9 +40,9 @@ public struct LiveActivityGalleryScene: Sendable, Identifiable {
 }
 
 public enum LiveActivityGallerySamples {
-    /// The scenes for `locale` / `languageCode` (the app's).
-    public static func scenes(locale: Locale, languageCode: String?) -> [LiveActivityGalleryScene] {
-        let database = SampleScenarios.secondary().database
+    /// The scenes for `locale` / `languageCode` (the app's); the seeded text in `dataLanguage` (default: Slovak).
+    public static func scenes(locale: Locale, languageCode: String?, dataLanguage: String? = "sk") -> [LiveActivityGalleryScene] {
+        let database = ScenarioLocalization.localized(SampleScenarios.secondary().database, language: dataLanguage)
         let context = WidgetGallerySamples.context
         func sources(at date: Date) -> LiveActivitySources {
             LiveActivitySourceBuilder.make(database: database, now: date, context: context, locale: locale,

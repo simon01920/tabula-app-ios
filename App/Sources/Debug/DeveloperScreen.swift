@@ -41,7 +41,8 @@ enum DemoDataLoader {
 
     static func load(_ kind: SeedKind, model: AppModel, state: DeveloperScreenState) async {
         guard !model.isReadOnly, let current = model.database,
-              let demo = DemoData.database(kind, today: model.today, now: model.now) else {
+              let demo = DemoData.database(kind, today: model.today, now: model.now)
+                .map({ ScenarioLocalization.localized($0, language: Bundle.main.preferredLocalizations.first) }) else {
             state.demoMessage = "not loaded: the store is read-only or not loaded"
             return
         }

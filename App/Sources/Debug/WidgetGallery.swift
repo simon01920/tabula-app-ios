@@ -66,8 +66,8 @@ struct WidgetGalleryScreen: View {
     }
 
     private var scenes: [WidgetGalleryScene] {
-        WidgetGallerySamples.scenes(locale: model.formatter.locale,
-                                    languageCode: Bundle.main.preferredLocalizations.first)
+        WidgetGallerySamples.scenes(locale: model.formatter.locale, languageCode: languageCode,
+                                    dataLanguage: languageCode)
     }
 
     private func presenter(for snapshot: WidgetSnapshot?, context: CalendarContext) -> NowNextPresenter {
@@ -115,7 +115,8 @@ struct WidgetGalleryScreen: View {
 
     /// Every scene (built once per page: each snapshot comes from a seeded database).
     private var allScenes: [WidgetGalleryScene] {
-        scenes + WidgetGallerySamples.extraScenes(locale: model.formatter.locale, languageCode: languageCode)
+        scenes + WidgetGallerySamples.extraScenes(locale: model.formatter.locale, languageCode: languageCode,
+                                                  dataLanguage: languageCode)
     }
 
     private func pick(_ id: String, _ all: [WidgetGalleryScene]) -> WidgetGalleryScene {
@@ -205,7 +206,7 @@ struct WidgetGalleryScreen: View {
         let all = allScenes
         let upcoming = pick("lesson", all), day = pick("exam-day", all), empty = pick("empty", all)
         let freeScene = WidgetGallerySamples.scenes(locale: model.formatter.locale, languageCode: languageCode,
-                                                    tier: .free)[0]
+                                                    tier: .free, dataLanguage: languageCode)[0]
         let soon = examDisplay(upcoming), today = examDisplay(day), none = examDisplay(empty)
         let free = examDisplay(freeScene)
         let texts = examPresenter(upcoming).proTexts()
@@ -248,8 +249,8 @@ struct WidgetGalleryScreen: View {
     private var proPage: some View {
         let context = WidgetGallerySamples.context
         let texts = presenter(for: nil, context: context).proTexts()
-        let free = WidgetGallerySamples.scenes(locale: model.formatter.locale,
-                                               languageCode: Bundle.main.preferredLocalizations.first, tier: .free)[0]
+        let free = WidgetGallerySamples.scenes(locale: model.formatter.locale, languageCode: languageCode,
+                                               tier: .free, dataLanguage: languageCode)[0]
         let freeDisplay = display(free)
         let unavailable: [NowNextState.Unavailable] = [.noSnapshot, .noTimetable, .outdated]
         return VStack(alignment: .leading, spacing: 8) {

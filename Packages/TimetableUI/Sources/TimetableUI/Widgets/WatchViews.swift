@@ -16,9 +16,12 @@ import WidgetKit
 /// The watch app's screen.
 public struct WatchHomeView: View {
     private let display: WatchDisplay
+    private let pauseTime: Date?
 
-    public init(display: WatchDisplay) {
+    /// `pauseTime` freezes the live timers at that instant (the DEBUG screenshot seed); `nil` on a real watch.
+    public init(display: WatchDisplay, pauseTime: Date? = nil) {
         self.display = display
+        self.pauseTime = pauseTime
     }
 
     public var body: some View {
@@ -36,7 +39,7 @@ public struct WatchHomeView: View {
                 WatchMessage(symbol: .proLocked, title: title, detail: nil)
             case let .content(nowNext, today, tomorrow):
                 Section {
-                    NowNextWidgetView(display: nowNext, family: .systemSmall)
+                    NowNextWidgetView(display: nowNext, family: .systemSmall, pauseTime: pauseTime)
                         .padding(.vertical, 4)
                 }
                 if let today { WatchDaySection(day: today) }
