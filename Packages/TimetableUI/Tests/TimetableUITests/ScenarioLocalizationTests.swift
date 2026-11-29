@@ -1,3 +1,4 @@
+#if DEBUG // ScenarioLocalization's tables exist only in DEBUG builds
 import Foundation
 import Testing
 import TimetableCore
@@ -59,3 +60,4 @@ struct ScenarioLocalizationTests {
         }
     }
 }
+#endif
