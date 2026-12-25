@@ -1229,7 +1229,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"有课程超出了当天的最后一节，已被缩短。"</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"这一天的另一项调整取代了此调整。"</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"此调整来自更新版本的 Tabula，已被忽略。"</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula 不包含任何第三方库，因此没有需要显示的许可声明。"</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula 使用开源字体、符号和程序库。它们的许可声明列在下方。"</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"致谢"</string>
     <string name="settings_about_build" formatted="false">"构建版本"</string>
     <string name="settings_about_feedback" formatted="false">"发送反馈"</string>
@@ -1258,7 +1258,7 @@
     <string name="settings_absences_title" formatted="false">"缺勤"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"预览"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"在恢复替换你的数据之前，Tabula 会在此保存一份数据副本。每种副本至少保留最新的 5 份，较旧的副本会在 30 天后删除。点按副本可共享或保存为文件；如需恢复到该副本，请使用“从备份恢复…”。"</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"在恢复替换你的数据之前，Tabula 会在此保存一份数据副本。每种副本至少保留最新的 5 份，较旧的副本会在 30 天后删除。点按副本可保存为文件；如需恢复到该副本，请使用“从备份恢复…”。"</string>
     <string name="settings_backup_automatic_header" formatted="false">"自动副本"</string>
     <string name="settings_backup_done_merged" formatted="false">"备份已与此设备上的数据合并。"</string>
     <string name="settings_backup_done_replaced" formatted="false">"此设备现在使用备份中的数据。之前数据的副本位于“自动副本”中。"</string>

@@ -1333,7 +1333,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Час прелази последњи час у дану и скраћен је."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Друга измена за овај дан замењује ову."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ова измена потиче из новије верзије апликације Tabula и занемарује се."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula не садржи библиотеке трећих страна, па нема лиценцних напомена за приказ."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula користи фонтове, симболе и библиотеке отвореног кода. Њихова обавештења о лиценцама наведена су испод."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Захвалнице"</string>
     <string name="settings_about_build" formatted="false">"Верзија изградње"</string>
     <string name="settings_about_feedback" formatted="false">"Пошаљи повратну информацију"</string>
@@ -1362,7 +1362,7 @@
     <string name="settings_absences_title" formatted="false">"Изостанци"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Преглед"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula овде чува копију ваших података пре него што их враћање замени. Tabula чува најмање 5 најновијих копија сваке врсте, а старије брише после 30 дана. Додирните копију да бисте је поделили или сачували као датотеку; да бисте јој се вратили, користите Врати из резервне копије…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula овде чува копију ваших података пре него што их враћање замени. Tabula чува најмање 5 најновијих копија сваке врсте, а старије брише после 30 дана. Додирните копију да бисте је сачували као датотеку; да бисте јој се вратили, користите Врати из резервне копије…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Аутоматске копије"</string>
     <string name="settings_backup_done_merged" formatted="false">"Резервна копија је спојена са подацима на овом уређају."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Овај уређај сада има податке из резервне копије. Копија ваших претходних података налази се у Аутоматским копијама."</string>

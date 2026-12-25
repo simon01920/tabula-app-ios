@@ -1281,7 +1281,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"A lesson runs past the last period of the day and was shortened."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Another change for this day replaces this one."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"This change comes from a newer version of Tabula and is ignored."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula doesn't include any third-party libraries, so there are no license notices to show."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula uses open-source fonts, symbols and libraries. Their license notices are listed below."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Acknowledgments"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Send Feedback"</string>
@@ -1310,7 +1310,7 @@
     <string name="settings_absences_title" formatted="false">"Absences"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Preview"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula saves a copy of your data here before a restore replaces it. It keeps at least the 5 newest copies of each kind and deletes older ones after 30 days. Tap a copy to share it or save it as a file; to go back to it, use Restore from Backup…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula saves a copy of your data here before a restore replaces it. It keeps at least the 5 newest copies of each kind and deletes older ones after 30 days. Tap a copy to save it as a file; to go back to it, use Restore from Backup…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatic copies"</string>
     <string name="settings_backup_done_merged" formatted="false">"The backup was merged with the data on this device."</string>
     <string name="settings_backup_done_replaced" formatted="false">"This device now has the data from the backup. A copy of your previous data is in Automatic copies."</string>

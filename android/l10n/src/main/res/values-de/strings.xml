@@ -1281,7 +1281,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Eine Stunde geht über die letzte Stunde des Tages hinaus und wurde gekürzt."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Eine andere Änderung für diesen Tag ersetzt diese."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Diese Änderung stammt aus einer neueren Version von Tabula und wird ignoriert."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula enthält keine Bibliotheken von Drittanbietern, daher gibt es keine Lizenzhinweise anzuzeigen."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula verwendet quelloffene Schriften, Symbole und Bibliotheken. Ihre Lizenzhinweise sind unten aufgeführt."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Danksagungen"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Feedback senden"</string>
@@ -1310,7 +1310,7 @@
     <string name="settings_absences_title" formatted="false">"Fehlzeiten"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Vorschau"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula sichert hier eine Kopie deiner Daten, bevor eine Wiederherstellung sie ersetzt. Von jeder Art bleiben mindestens die 5 neuesten Kopien erhalten; ältere werden nach 30 Tagen gelöscht. Tippe auf eine Kopie, um sie zu teilen oder als Datei zu speichern; um zu ihr zurückzukehren, nutze „Aus Backup wiederherstellen …“."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula sichert hier eine Kopie deiner Daten, bevor eine Wiederherstellung sie ersetzt. Von jeder Art bleiben mindestens die 5 neuesten Kopien erhalten; ältere werden nach 30 Tagen gelöscht. Tippe auf eine Kopie, um sie als Datei zu speichern; um zu ihr zurückzukehren, nutze „Aus Backup wiederherstellen …“."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatische Kopien"</string>
     <string name="settings_backup_done_merged" formatted="false">"Das Backup wurde mit den Daten auf diesem Gerät zusammengeführt."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Dieses Gerät hat jetzt die Daten aus dem Backup. Eine Kopie deiner vorherigen Daten findest du unter „Automatische Kopien“."</string>

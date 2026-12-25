@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "Tabula verwendet quelloffene Schriften, Symbole und Bibliotheken. Ihre Lizenzhinweise sind unten aufgeführt.",
+ "settings.backup.automatic.footer": "Tabula sichert hier eine Kopie deiner Daten, bevor eine Wiederherstellung sie ersetzt. Von jeder Art bleiben mindestens die 5 neuesten Kopien erhalten; ältere werden nach 30 Tagen gelöscht. Tippe auf eine Kopie, um sie als Datei zu speichern; um zu ihr zurückzukehren, nutze „Aus Backup wiederherstellen …“."
+}

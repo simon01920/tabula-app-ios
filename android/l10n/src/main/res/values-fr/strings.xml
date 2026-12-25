@@ -1281,7 +1281,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Un cours dépasse la dernière heure de la journée et a été raccourci."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Une autre modification pour ce jour remplace celle-ci."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Cette modification provient d’une version plus récente de Tabula et est ignorée."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula n’inclut aucune bibliothèque tierce ; il n’y a donc aucune mention de licence à afficher."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula utilise des polices, des symboles et des bibliothèques open source. Leurs mentions de licence figurent ci-dessous."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Remerciements"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Envoyer des commentaires"</string>
@@ -1310,7 +1310,7 @@
     <string name="settings_absences_title" formatted="false">"Absences"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Aperçu"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula enregistre ici une copie de vos données avant qu’une restauration ne les remplace. Tabula conserve au moins les 5 copies les plus récentes de chaque type et supprime les plus anciennes après 30 jours. Touchez une copie pour la partager ou l’enregistrer comme fichier ; pour y revenir, utilisez Restaurer une sauvegarde…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula enregistre ici une copie de vos données avant qu’une restauration ne les remplace. Tabula conserve au moins les 5 copies les plus récentes de chaque type et supprime les plus anciennes après 30 jours. Touchez une copie pour l’enregistrer comme fichier ; pour y revenir, utilisez Restaurer une sauvegarde…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Copies automatiques"</string>
     <string name="settings_backup_done_merged" formatted="false">"La sauvegarde a été fusionnée avec les données de cet appareil."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Cet appareil contient maintenant les données de la sauvegarde. Une copie de vos données précédentes se trouve dans Copies automatiques."</string>

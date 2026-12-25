@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "Tabula folosește fonturi, simboluri și biblioteci open-source. Notele lor de licență sunt afișate mai jos.",
+ "settings.backup.automatic.footer": "Tabula salvează aici o copie a datelor tale înainte ca o restaurare să le înlocuiască. Tabula păstrează cel puțin cele mai noi 5 copii de fiecare tip și le șterge pe cele mai vechi după 30 de zile. Atinge o copie pentru a o salva ca fișier; pentru a reveni la ea, folosește Restaurează din backup…."
+}

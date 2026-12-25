@@ -1385,7 +1385,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Lekcja wykracza poza ostatnią lekcję dnia i została skrócona."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Inna zmiana na ten dzień zastępuje tę."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ta zmiana pochodzi z nowszej wersji aplikacji Tabula i jest ignorowana."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula nie zawiera bibliotek firm trzecich, więc nie ma informacji o licencjach do wyświetlenia."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula korzysta z czcionek, symboli i bibliotek o otwartym kodzie źródłowym. Informacje o ich licencjach znajdują się poniżej."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Podziękowania"</string>
     <string name="settings_about_build" formatted="false">"Kompilacja"</string>
     <string name="settings_about_feedback" formatted="false">"Wyślij opinię"</string>
@@ -1414,7 +1414,7 @@
     <string name="settings_absences_title" formatted="false">"Nieobecności"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Podgląd"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula zapisuje tu kopię Twoich danych, zanim przywracanie je zastąpi. Tabula zachowuje co najmniej 5 najnowszych kopii każdego rodzaju, a starsze usuwa po 30 dniach. Stuknij kopię, aby ją udostępnić lub zapisać jako plik; aby do niej wrócić, użyj opcji Przywróć z kopii zapasowej…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula zapisuje tu kopię Twoich danych, zanim przywracanie je zastąpi. Tabula zachowuje co najmniej 5 najnowszych kopii każdego rodzaju, a starsze usuwa po 30 dniach. Stuknij kopię, aby zapisać ją jako plik; aby do niej wrócić, użyj opcji Przywróć z kopii zapasowej…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Kopie automatyczne"</string>
     <string name="settings_backup_done_merged" formatted="false">"Kopia zapasowa została scalona z danymi na tym urządzeniu."</string>
     <string name="settings_backup_done_replaced" formatted="false">"To urządzenie ma teraz dane z kopii zapasowej. Kopia poprzednich danych jest w sekcji Kopie automatyczne."</string>

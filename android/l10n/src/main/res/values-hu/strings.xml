@@ -1281,7 +1281,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Egy óra túlnyúlik a nap utolsó órján, ezért le lett rövidítve."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Erre a napra egy másik változás felülírja ezt."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ez a változás a Tabula egy újabb verziójából származik, ezért figyelmen kívül marad."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"A Tabula nem tartalmaz külső könyvtárakat, ezért nincs megjeleníthető licencközlemény."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"A Tabula nyílt forráskódú betűtípusokat, szimbólumokat és programkönyvtárakat használ. A licencközleményeik alább találhatók."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Köszönetnyilvánítás"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Visszajelzés küldése"</string>
@@ -1310,7 +1310,7 @@
     <string name="settings_absences_title" formatted="false">"Hiányzások"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Előnézet"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"A Tabula ide ment egy másolatot az adataidról, mielőtt egy visszaállítás lecserélné őket. Minden fajtából legalább az 5 legújabb másolatot megtartja, a régebbieket 30 nap után törli. Koppints egy másolatra a megosztáshoz vagy a fájlként való mentéshez; ha vissza szeretnél térni hozzá, használd a Visszaállítás mentésből… gombot."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"A Tabula ide ment egy másolatot az adataidról, mielőtt egy visszaállítás lecserélné őket. Minden fajtából legalább az 5 legújabb másolatot megtartja, a régebbieket 30 nap után törli. Koppints egy másolatra a fájlként való mentéshez; ha vissza szeretnél térni hozzá, használd a Visszaállítás mentésből… gombot."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatikus másolatok"</string>
     <string name="settings_backup_done_merged" formatted="false">"A mentés egyesítve lett az eszközön lévő adatokkal."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Az eszközön most a mentés adatai vannak. A korábbi adataid másolata az Automatikus másolatok között található."</string>

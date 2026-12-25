@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "Tabula korzysta z czcionek, symboli i bibliotek o otwartym kodzie źródłowym. Informacje o ich licencjach znajdują się poniżej.",
+ "settings.backup.automatic.footer": "Tabula zapisuje tu kopię Twoich danych, zanim przywracanie je zastąpi. Tabula zachowuje co najmniej 5 najnowszych kopii każdego rodzaju, a starsze usuwa po 30 dniach. Stuknij kopię, aby zapisać ją jako plik; aby do niej wrócić, użyj opcji Przywróć z kopii zapasowej…."
+}

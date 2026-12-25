@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "A Tabula nyílt forráskódú betűtípusokat, szimbólumokat és programkönyvtárakat használ. A licencközleményeik alább találhatók.",
+ "settings.backup.automatic.footer": "A Tabula ide ment egy másolatot az adataidról, mielőtt egy visszaállítás lecserélné őket. Minden fajtából legalább az 5 legújabb másolatot megtartja, a régebbieket 30 nap után törli. Koppints egy másolatra a fájlként való mentéshez; ha vissza szeretnél térni hozzá, használd a Visszaállítás mentésből… gombot."
+}

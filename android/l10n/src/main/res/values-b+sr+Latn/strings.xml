@@ -1333,7 +1333,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Čas prelazi poslednji čas u danu i skraćen je."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Druga izmena za ovaj dan zamenjuje ovu."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ova izmena potiče iz novije verzije aplikacije Tabula i zanemaruje se."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula ne sadrži biblioteke trećih strana, pa nema licencnih napomena za prikaz."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula koristi fontove, simbole i biblioteke otvorenog koda. Njihova obaveštenja o licencama navedena su ispod."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Zahvalnice"</string>
     <string name="settings_about_build" formatted="false">"Verzija izgradnje"</string>
     <string name="settings_about_feedback" formatted="false">"Pošalji povratnu informaciju"</string>
@@ -1362,7 +1362,7 @@
     <string name="settings_absences_title" formatted="false">"Izostanci"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Pregled"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula ovde čuva kopiju vaših podataka pre nego što ih vraćanje zameni. Tabula čuva najmanje 5 najnovijih kopija svake vrste, a starije briše posle 30 dana. Dodirnite kopiju da biste je podelili ili sačuvali kao datoteku; da biste joj se vratili, koristite Vrati iz rezervne kopije…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula ovde čuva kopiju vaših podataka pre nego što ih vraćanje zameni. Tabula čuva najmanje 5 najnovijih kopija svake vrste, a starije briše posle 30 dana. Dodirnite kopiju da biste je sačuvali kao datoteku; da biste joj se vratili, koristite Vrati iz rezervne kopije…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatske kopije"</string>
     <string name="settings_backup_done_merged" formatted="false">"Rezervna kopija je spojena sa podacima na ovom uređaju."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Ovaj uređaj sada ima podatke iz rezervne kopije. Kopija vaših prethodnih podataka nalazi se u Automatskim kopijama."</string>

@@ -1385,7 +1385,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Hodina přesahuje poslední hodinu dne a byla zkrácena."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Tuto změnu nahrazuje jiná změna pro stejný den."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Tato změna pochází z novější verze aplikace Tabula a ignoruje se."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula neobsahuje žádné knihovny třetích stran, takže není co uvádět z hlediska licencí."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula používá písma, symboly a knihovny s otevřeným zdrojovým kódem. Jejich licenční oznámení jsou uvedena níže."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Poděkování"</string>
     <string name="settings_about_build" formatted="false">"Sestavení"</string>
     <string name="settings_about_feedback" formatted="false">"Odeslat zpětnou vazbu"</string>
@@ -1414,7 +1414,7 @@
     <string name="settings_absences_title" formatted="false">"Absence"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Náhled"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula sem uloží kopii vašich dat dřív, než je obnova nahradí. Ponechá vždy alespoň 5 nejnovějších kopií každého druhu a starší po 30 dnech smaže. Klepnutím kopii sdílíte nebo uložíte jako soubor; chcete-li se k ní vrátit, použijte Obnovit ze zálohy…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula sem uloží kopii vašich dat dřív, než je obnova nahradí. Ponechá vždy alespoň 5 nejnovějších kopií každého druhu a starší po 30 dnech smaže. Klepnutím kopii uložíte jako soubor; chcete-li se k ní vrátit, použijte Obnovit ze zálohy…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatické kopie"</string>
     <string name="settings_backup_done_merged" formatted="false">"Záloha byla sloučena s daty v tomto zařízení."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Toto zařízení má teď data ze zálohy. Kopie vašich předchozích dat je v Automatických kopiích."</string>
