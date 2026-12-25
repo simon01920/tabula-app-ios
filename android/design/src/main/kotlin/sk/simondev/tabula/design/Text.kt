@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.logic.theme.AppSymbol
+import sk.simondev.tabula.logic.theme.keepingLastWords
 
 /** Where a row's separator starts: at the title of a [Label], else at the first text (iOS does the same). */
 internal val LabelTitleLeading = VerticalAlignmentLine(::minOf)
@@ -84,13 +85,6 @@ fun Text(
     minScale: Float = 1f,
     overflow: TextOverflow = TextOverflow.Ellipsis,
 ) = Text(AnnotatedString(if (maxLines > 1 && !AdaptiveLayout.isStacked) keepingLastWords(text) else text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
-
-/** iOS never leaves one short word alone on the last line: it takes the word before along. */
-internal fun keepingLastWords(text: String): String {
-    val last = text.lastIndexOf(' ')
-    val before = text.lastIndexOf(' ', last - 1)
-    return if (last <= 0 || before <= 0 || text.length - before > 24 || text.indexOf(' ') == before) text else text.replaceRange(last, last + 1, "\u00A0")
-}
 
 /** `.font(…)` and `.foregroundStyle(…)` on a container. */
 @Composable
