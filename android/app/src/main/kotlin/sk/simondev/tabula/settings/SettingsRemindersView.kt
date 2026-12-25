@@ -1,6 +1,13 @@
 package sk.simondev.tabula.settings
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -28,12 +35,13 @@ fun SettingsRemindersView() {
     val model = appModel
     val context = LocalContext.current
     val health = rememberReminderHealth()
-    var alarmAuthorization by remember { mutableStateOf<sk.simondev.tabula.logic.reminders.AlarmAuthorization?>(null) }
+    var alarmAuthorization by remember { mutableStateOf<AlarmAuthorization?>(null) }
     val rules = model.database?.reminderRules.orEmpty()
     val terminology = ProfilePreset.of(model.settings.profile).terminology
     val timeSensitiveAvailable = TimeSensitiveAvailability.isAvailable(health.input.notifications.timeSensitive)
     val enabled = !model.isReadOnly
 
+    val rowHeight = Modifier.heightIn(min = 44.dp)
     NavigationPage(l10n("settings.reminders.title")) {
         Form {
             val status = ReminderHealthTriage.summaryStatus(health.items)
@@ -44,7 +52,7 @@ fun SettingsRemindersView() {
             }
 
             Section(header = l10n("settings.reminders.kinds.title")) {
-                val bringList = model.activeTimetable?.fieldVisibility?.isVisible(sk.simondev.tabula.core.model.LessonField.bringList) ?: false
+                val bringList = model.activeTimetable?.fieldVisibility?.isVisible(LessonField.bringList) ?: false
                 val off = l10n("settings.value.off")
                 for (target in ReminderKindList.visibleTargets(bringList, rules)) {
                     val rule = ReminderRuleDefaults.rule(target, rules)
@@ -54,9 +62,7 @@ fun SettingsRemindersView() {
                             .map { model.renderer.string(it) },
                     )
                     NavigationLink({ RemindersRuleEditorView(target) }) {
-                        LabeledContent({
-                            Label(l10n(ReminderKindList.titleKey(target, terminology)), symbol(target), style = LabelStyle.Adaptive)
-                        }) { Text(summary, color = Color.secondary) }
+                        KindRow(l10n(ReminderKindList.titleKey(target, terminology)), symbol(target), summary)
                     }
                 }
             }
@@ -69,7 +75,7 @@ fun SettingsRemindersView() {
 
             val allowed = model.entitlements.isAllowed(ProFeature.loudAlarms)
             Section(footerContent = {
-                androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(l10n(if (allowed) "settings.reminders.alarms.footer" else "reminders.tier.proOnly"))
                     if (alarmAuthorization == AlarmAuthorization.denied) Text(l10n("health.alarms.denied"))
                 }
@@ -77,7 +83,7 @@ fun SettingsRemindersView() {
                 Toggle(l10n("settings.reminders.alarms.toggle"), model.settings.alarmPolicy.isEnabled, { on ->
                     if (on) alarmAuthorization = ReminderAlarmOptIn.enable(model, context)
                     else model.apply(DatabaseMutation.settings { it.copy(alarmPolicy = it.alarmPolicy.copy(isEnabled = false)) })
-                }, enabled = allowed && enabled)
+                }, rowHeight, enabled = allowed && enabled)
             }
 
             if (timeSensitiveAvailable) {
@@ -85,7 +91,7 @@ fun SettingsRemindersView() {
                 Section(footer = l10n("settings.reminders.timeSensitive.footer")) {
                     Toggle(l10n("settings.reminders.timeSensitive.toggle"), policy.isEnabled, { on ->
                         model.apply(DatabaseMutation.settings { it.copy(timeSensitivePolicy = it.timeSensitivePolicy.copy(isEnabled = on)) })
-                    }, enabled = enabled)
+                    }, rowHeight, enabled = enabled)
                     if (policy.isEnabled) {
                         val range = ReminderTierInfo.leadRange
                         fun set(value: Int) {
@@ -105,6 +111,25 @@ fun SettingsRemindersView() {
                 NavigationLink({ RemindersHealthView() }) {
                     Label(l10n("settings.reminders.delivery.row"), "stethoscope", style = LabelStyle.Adaptive)
                 }
+            }
+        }
+    }
+}
+
+/** `LabeledContent` of one kind: a value that does not fit beside its name goes under it. */
+@Composable
+private fun KindRow(title: String, icon: String, value: String) = BoxWithConstraints {
+    val measurer = rememberTextMeasurer()
+    val font = LocalFont.current
+    val needed = with(LocalDensity.current) { (measurer.measure(title, font).size.width + measurer.measure(value, font).size.width).toDp() }
+    // 48: the icon column and both gaps.
+    if (needed + 48.dp <= maxWidth || AdaptiveLayout.isStacked) {
+        LabeledContent({ Label(title, icon, style = LabelStyle.Adaptive) }) { Text(value, color = Color.secondary) }
+    } else {
+        Label(icon = { Icon(icon, color = Color.ink) }) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title)
+                Text(value, color = Color.secondary)
             }
         }
     }

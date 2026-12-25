@@ -149,7 +149,8 @@ private fun PackRow(choice: PalettePackChoice) {
                 ProBadge()
             }
         }
-        SwatchGrid(choice.pack.colors)
+        // The iOS check mark column is wider: the strip wraps at the same swatch.
+        Box(Modifier.padding(end = 9.dp)) { SwatchGrid(choice.pack.colors) }
     }
 }
 

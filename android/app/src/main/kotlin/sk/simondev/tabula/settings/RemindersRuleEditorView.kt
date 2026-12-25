@@ -2,7 +2,9 @@ package sk.simondev.tabula.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.core.entitlements.ProFeature
@@ -49,7 +51,7 @@ fun RemindersRuleEditorView(target: ReminderTarget) {
                         if (ReminderSystemState.shouldExplainNotificationPermission(context, model)) showsExplainer = true
                         if (stored().tier.effective == DeliveryTier.alarm) alarmAuthorization = ReminderSystemState.alarmAuthorization(context)
                     }
-                }, enabled = !model.isReadOnly)
+                }, Modifier.heightIn(min = 44.dp), enabled = !model.isReadOnly)
             }
             if (current.isEnabled) {
                 Section(header = l10n("reminders.rule.offsets.title"), footer = l10n("reminders.rule.offsets.footer")) {

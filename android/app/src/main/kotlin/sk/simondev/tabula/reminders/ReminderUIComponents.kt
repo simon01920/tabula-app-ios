@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,11 +66,11 @@ fun ReminderOffsetsRows(offsets: List<ReminderOffset>, onChange: (List<ReminderO
             SwipeActions(trailing = listOf(SwipeAction(delete, "trash", Color.red) { onChange(offsets.filterIndexed { i, _ -> i != index }) }), trailingFullSwipe = true) {
                 NavigationLink({
                     ReminderOffsetEditorView(offset) { new -> onChange(offsets.mapIndexed { i, old -> if (i == index) new else old }) }
-                }) { RenderedText(ReminderOffsetEditing.text(offset), Modifier.heightIn(min = 22.dp)) }
+                }) { RenderedText(ReminderOffsetEditing.text(offset), Modifier.heightIn(min = 44.dp).wrapContentHeight()) }
             }
         } else {
             SwipeActions(trailing = listOf(SwipeAction(delete, "trash", Color.red) { onChange(offsets.filterIndexed { i, _ -> i != index }) }), padded = true) {
-                RenderedText(ReminderOffsetEditing.text(offset), color = Color.secondary)
+                RenderedText(ReminderOffsetEditing.text(offset), Modifier.heightIn(min = 44.dp).wrapContentHeight(), Color.secondary)
             }
         }
     }
@@ -79,7 +80,7 @@ fun ReminderOffsetsRows(offsets: List<ReminderOffset>, onChange: (List<ReminderO
             MenuItem(model.renderer.string(ReminderOffsetEditing.text(preset))) { onChange(ReminderOffsetEditing.adding(preset, offsets)) }
         }
         MenuItem(custom) { onChange(ReminderOffsetEditing.adding(ReminderOffset.MinutesBefore(30), offsets)) }
-    }) { Box(Modifier.heightIn(min = 22.dp), Alignment.CenterStart) { Label(l10n("reminders.offsets.add"), "plus.circle", color = Color.ink) } }
+    }) { Box(Modifier.heightIn(min = 44.dp), Alignment.CenterStart) { Label(l10n("reminders.offsets.add"), "plus.circle", color = Color.ink) } }
 }
 
 /** Edits one offset: kind picker, amount stepper, clock time for "days before". */
@@ -175,7 +176,7 @@ fun QuietHoursRows(toggleKey: String, quietHours: QuietHours?, onChange: (QuietH
         draft.take(quietHours)   // a pending time edit is part of the new value or replaced by it
         if (value != quietHours) onChange(value)
         revision++
-    })
+    }, Modifier.heightIn(min = 44.dp))
     if (shown != null) {
         TimePicker(l10n("reminders.quiet.start"), shown.start, { edit(QuietHours(start = it, end = shown.end)) }, model.uses24HourClock)
         TimePicker(l10n("reminders.quiet.end"), shown.end, { edit(QuietHours(start = shown.start, end = it)) }, model.uses24HourClock)

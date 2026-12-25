@@ -2,7 +2,9 @@ package sk.simondev.tabula.reminders
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.core.model.*
@@ -42,9 +44,9 @@ fun ReminderOverrideSection(override: ReminderOverride?, onChange: (ReminderOver
         Toggle(l10n("reminders.override.useDefault"), override == null, { useDefault ->
             onChange(if (useDefault) null else ReminderOverride())
             if (!useDefault && ReminderSystemState.shouldExplainNotificationPermission(context, model)) onExplain()
-        })
+        }, Modifier.heightIn(min = 44.dp))
         if (override != null) {
-            Toggle(l10n("reminders.override.enabled"), override.isEnabled, { on -> update { it.copy(isEnabled = on) } })
+            Toggle(l10n("reminders.override.enabled"), override.isEnabled, { on -> update { it.copy(isEnabled = on) } }, Modifier.heightIn(min = 44.dp))
             if (override.isEnabled) {
                 val offsetTitles = mapOf(false to l10n("reminders.override.offsets.inherit"), true to l10n("reminders.override.offsets.custom"))
                 MenuPicker(

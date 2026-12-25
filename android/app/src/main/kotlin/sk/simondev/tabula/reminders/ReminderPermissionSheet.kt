@@ -6,10 +6,12 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -56,7 +58,6 @@ fun ReminderPermissionSheet() {
                 }
                 Section(background = Color.Transparent) {
                     Button(
-                        l10n(if (isDenied) "health.action.openSettings" else "reminders.permission.allow"),
                         {
                             if (isDenied) {
                                 context.startSafely(
@@ -71,10 +72,15 @@ fun ReminderPermissionSheet() {
                                 dismiss()
                             }
                         },
-                        Modifier.fillMaxWidth(), style = ButtonStyle.BorderedProminent, size = ControlSize.Large, enabled = !isRequesting,
-                    )
-                    TapRow({ dismiss() }, insets = PaddingValues(0.dp)) {
-                        Text(l10n("reminders.permission.notNow"), Modifier.fillMaxWidth(), color = Color.ink, align = androidx.compose.ui.text.style.TextAlign.Center)
+                        Modifier.fillMaxWidth(), style = ButtonStyle.BorderedProminent, enabled = !isRequesting,
+                    ) {
+                        Box(Modifier.heightIn(min = 44.dp), Alignment.Center) {
+                            Text(l10n(if (isDenied) "health.action.openSettings" else "reminders.permission.allow"))
+                        }
+                    }
+                    // The clear row under the button, as far from it as on iOS.
+                    TapRow({ dismiss() }, insets = PaddingValues(top = 16.dp)) {
+                        Box(Modifier.fillMaxWidth().heightIn(min = 44.dp), Alignment.Center) { Text(l10n("reminders.permission.notNow"), color = Color.ink) }
                     }
                 }
             }
