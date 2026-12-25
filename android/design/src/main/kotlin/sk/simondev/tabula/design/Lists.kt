@@ -7,6 +7,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -64,8 +65,8 @@ internal class PageScroll(val largeTitle: (@Composable () -> Unit)?) {
 }
 internal val LocalPageScroll = compositionLocalOf<PageScroll?> { null }
 
-/** Space that bars cover at the edges of the screen; scrolling content pads itself with it. */
-data class SafeArea(val top: Dp = 0.dp, val bottom: Dp = 0.dp)
+/** Space that bars, the camera cutout and [ReadableWidth] keep free at the edges; scrolling content pads itself with it. */
+data class SafeArea(val top: Dp = 0.dp, val bottom: Dp = 0.dp, val start: Dp = 0.dp, val end: Dp = 0.dp)
 val LocalSafeArea = compositionLocalOf { SafeArea() }
 
 /** Trims the space above the first section under a title, as iOS does. */
@@ -87,9 +88,9 @@ fun ScrollView(
     content: @Composable () -> Unit,
 ) {
     val page = LocalPageScroll.current
-    val safe = LocalSafeArea.current
+    val safe = listArea()
     if (page != null) LaunchedEffect(page, state) { snapshotFlow { state.value }.collect { page.offset.intValue = it; openSwipeRow = null } }
-    Column(modifier.fillMaxSize().verticalScroll(state).padding(top = safe.top, bottom = safe.bottom)) {
+    Column(modifier.fillMaxSize().verticalScroll(state).padding(safe.start, safe.top, safe.end, safe.bottom)) {
         page?.largeTitle?.invoke()
         Column(Modifier.fillMaxWidth().padding(contentPadding), Arrangement.spacedBy(spacing)) { content() }
     }
@@ -124,11 +125,11 @@ private fun FirstTrimColumn(largeTitle: Boolean, content: @Composable () -> Unit
 @Composable
 fun GroupedList(modifier: Modifier = Modifier, state: LazyListState = rememberLazyListState(), content: ListScope.() -> Unit) {
     val page = LocalPageScroll.current
-    val safe = LocalSafeArea.current
+    val safe = listArea()
     if (page != null) LaunchedEffect(page, state) {
         snapshotFlow { if (state.firstVisibleItemIndex == 0) state.firstVisibleItemScrollOffset else 100_000 }.collect { page.offset.intValue = it; openSwipeRow = null }
     }
-    LazyColumn(modifier.fillMaxSize(), state, PaddingValues(top = safe.top, bottom = safe.bottom + 24.dp)) {
+    LazyColumn(modifier.fillMaxSize(), state, PaddingValues(safe.start, safe.top, safe.end, safe.bottom + 24.dp)) {
         item(key = "page.title") { Box { page?.largeTitle?.invoke() } }
         ListScope(this, page?.largeTitle != null).content()
     }
@@ -222,10 +223,19 @@ fun Refreshable(onRefresh: suspend () -> Unit, content: @Composable () -> Unit) 
     }
 }
 
-/** `readableWidth()`: one centred column of at most 672 dp on wide screens. */
+/** Extra free space beside the rows of the lists inside; toolbars ignore it. */
+internal val LocalReadableInset = compositionLocalOf { 0.dp }
+
+/** `readableWidth()`: rows in one centred column of at most 672 dp on wide screens; the page still scrolls over its full width. */
 @Composable
-fun ReadableWidth(content: @Composable () -> Unit) =
-    Box(Modifier.fillMaxSize(), Alignment.TopCenter) { Box(if (AdaptiveLayout.isStacked) Modifier else Modifier.widthIn(max = 672.dp)) { content() } }
+fun ReadableWidth(content: @Composable () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val phone = maxWidth < 600.dp || maxHeight < 480.dp
+    val inset = if (phone || AdaptiveLayout.isStacked) 0.dp else ((maxWidth - 672.dp) / 2).coerceAtLeast(0.dp)
+    CompositionLocalProvider(LocalReadableInset provides inset, content = content)
+}
+
+@Composable
+private fun listArea(): SafeArea = LocalSafeArea.current.let { val w = LocalReadableInset.current; it.copy(start = maxOf(it.start, w), end = maxOf(it.end, w)) }
 
 /** `NavigationSplitView` / `.inspector` once the screen decided to split: two pages side by side, [side] has a fixed width. */
 @Composable
@@ -243,9 +253,9 @@ fun ContentUnavailableView(
     title: String, icon: String, modifier: Modifier = Modifier, description: String? = null,
     actions: (@Composable () -> Unit)? = null,
 ) {
-    val safe = LocalSafeArea.current
+    val safe = listArea()
     Column(
-        modifier.fillMaxSize().padding(top = safe.top, bottom = safe.bottom).verticalScroll(rememberScrollState()).padding(horizontal = 32.dp, vertical = 16.dp),
+        modifier.fillMaxSize().padding(safe.start, safe.top, safe.end, safe.bottom).verticalScroll(rememberScrollState()).padding(horizontal = 32.dp, vertical = 16.dp),
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
         Icon(icon, font = Font.largeTitle, scale = 1.4f, color = Color.secondary)
