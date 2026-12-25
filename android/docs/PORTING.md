@@ -114,7 +114,6 @@ The shell (`appshell`, `environment`, `routing`, `state`) is done; a feature fil
    `model.environment.storeDirectory`; both are throwaway in seed runs. Nothing may reach the system when `model.environment.seed != null`
    (except reminders with `launchOptions.liveReminders`).
 5. A receiver or worker gets the services with `(context.applicationContext as TabulaApplication).services` and calls `model.load()` first.
-6. Placeholder types to delete once `:logic` has them: `tasks.TaskSegment`, `sharing.ShareInbound`.
 Look: `THEMES="light dark ax" bash android/tools/shot.sh <out> <id>@<seed>` then `compare.py`. An unknown id shows the normal shell (and logs it).
 
 ## Proof
