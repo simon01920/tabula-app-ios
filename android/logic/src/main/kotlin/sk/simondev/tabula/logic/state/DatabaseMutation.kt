@@ -79,6 +79,10 @@ class DatabaseMutation internal constructor(
         /** Tombstones the entity with [id] (kept in the database with `meta.isDeleted`, as sync requires). */
         inline fun <reified E : SyncEntity> delete(id: EntityID<E>): DatabaseMutation = delete(E::class, id)
 
+        /** Tombstones the stored version of [entity]. */
+        @Suppress("UNCHECKED_CAST")
+        internal fun delete(entity: SyncEntity): DatabaseMutation = delete(entity::class as KClass<SyncEntity>, entity.id as EntityID<SyncEntity>)
+
         fun <E : SyncEntity> delete(type: KClass<E>, id: EntityID<E>): DatabaseMutation {
             val collection = EntityCollection.of(type)
             val entityType = collection.type.entityType
