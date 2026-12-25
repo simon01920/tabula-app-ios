@@ -1,5 +1,6 @@
 package sk.simondev.tabula.exams
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -112,9 +113,11 @@ private fun Upcoming(list: ExamListModel, selected: EntityID<Exam>?, open: (Enti
         return
     }
     Section(header = l10n("exams.next.title"), background = Color.Transparent) {
-        SwipeActions(Modifier.listRowInsets(PaddingValues(vertical = 4.dp)), trailing = listOf(doneAction(next))) {
-            // The whole card is the control, with the chevron inside it.
-            TapRow({ open(next.id) }, insets = PaddingValues(0.dp)) { ExamFeaturedCard(next, facts(next.exam), texts) }
+        SwipeActions(trailing = listOf(doneAction(next))) {
+            // The whole card is the control, with the chevron inside it. The page colour under it hides the swipe row's card fill.
+            TapRow({ open(next.id) }, insets = PaddingValues(0.dp)) {
+                Box(Modifier.background(Surface.page).padding(vertical = 4.dp)) { ExamFeaturedCard(next, facts(next.exam), texts) }
+            }
         }
     }
     for (period in list.periods) key(period.id) {
