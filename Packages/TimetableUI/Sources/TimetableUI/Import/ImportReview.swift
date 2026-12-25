@@ -166,11 +166,12 @@ public struct ImportReview: Hashable, Sendable {
     /// Adds an empty lesson in the first free slot, for one the import missed, and returns its ID.
     public mutating func addLesson() -> Int? {
         let days = candidate.days.isEmpty ? [.monday] : candidate.days
-        guard let period = candidate.periods.first ?? (candidate.isTimed ? ImportBellInference.assumed([1]).first : nil) else { return nil }
+        guard candidate.isTimed || !candidate.periods.isEmpty else { return nil }
         let id = (candidate.lessons.map(\.id).max() ?? -1) + 1
-        var lesson = ImportLesson(id: id, day: days[0], period: period.number, subject: "", sourceText: "")
+        var lesson = ImportLesson(id: id, day: days[0], period: candidate.periods.first?.number ?? 1, subject: "", sourceText: "")
         if candidate.isTimed {
-            lesson.times = ImportTimes(start: period.start, end: period.end)
+            let start = candidate.periods.first?.start ?? LocalTime(hour: 8, minute: 0)!
+            lesson.times = ImportTimes(start: start, end: candidate.periods.first?.end ?? LocalTime(hour: 9, minute: 0)!)
         } else {
             for (day, slot) in days.flatMap({ day in candidate.periods.map { (day, $0.number) } })
             where !candidate.lessons.contains(where: { $0.day == day && ($0.period..<$0.period + $0.span).contains(slot) }) {
