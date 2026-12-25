@@ -36,7 +36,7 @@ for theme in ${THEMES:-light}; do
     a shell am force-stop sk.simondev.tabula
     a logcat -c
     a shell am start -W -n sk.simondev.tabula/.MainActivity --es TabulaScreen "$id" --es TabulaSeed "${seed:-secondary}" --es TabulaLanguage "${lang:-en}" > /dev/null
-    sleep "${SETTLE:-2}"
+    sleep "${SETTLE:-5}"
     file="$out/${id}_${seed:-secondary}${lang:+_$lang}-$theme.png"
     a exec-out screencap -p > "$file"
     if [ -z "$(a shell pidof sk.simondev.tabula | tr -d '\r')" ]; then echo "CRASHED: $entry ($theme)"; a logcat -d -b crash | tail -30; else echo "$file"; fi
