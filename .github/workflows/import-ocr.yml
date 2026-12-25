@@ -1,0 +1,41 @@
+# Runs the app's Vision reader over the import test pictures and uploads what it saw (artifact `import-ocr`).
+# Copy the `<name>.json` files into Packages/TimetableCore/Tests/Fixtures/import-images/ocr/ to re-score the parser.
+name: Import OCR
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - App/Sources/Import/VisionTableReader.swift
+      - Packages/TimetableCore/Sources/TimetableCore/Import/**
+      - Packages/TimetableCore/Tests/Fixtures/import-images/*.jpg
+      - Tools/import-ocr/**
+      - .github/workflows/import-ocr.yml
+permissions:
+  contents: read
+concurrency:
+  group: import-ocr-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ocr:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run Vision over the pictures
+        run: |
+          sw_vers; swift --version
+          cp App/Sources/Import/VisionTableReader.swift Tools/import-ocr/Sources/ImportOCR/
+          swift run -c release --package-path Tools/import-ocr ImportOCR Packages/TimetableCore/Tests/Fixtures/import-images "$RUNNER_TEMP/ocr"
+      - name: Score the parser on this run's OCR (fails when it drops below the limits in ImportImageEvalTests)
+        run: |
+          cp "$RUNNER_TEMP"/ocr/*.json Packages/TimetableCore/Tests/Fixtures/import-images/ocr/
+          swift test --package-path Packages/TimetableCore --filter ImportImageEvalTests
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: import-ocr-${{ matrix.runner }}
+          path: ${{ runner.temp }}/ocr

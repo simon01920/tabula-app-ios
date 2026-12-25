@@ -3,6 +3,8 @@
 //   import.processing         DEBUG: the fixture picture, "Finding the table" running
 //   import.review             DEBUG: the parsed Slovak aSc fixture, scrolled to the grid
 //   import.review-questions   DEBUG: the same, at the top (counts and Questions)
+//   import.review-week        DEBUG: a university week whose lessons keep their own, overlapping times
+//   import.edit               DEBUG: the lesson editor on a double lesson of the aSc fixture
 // `settings.import-model` is in SettingsRoutes. Add entries here only; see Routing/RouteRegistry.swift.
 import SwiftUI
 
@@ -19,6 +21,13 @@ enum ImportRoutes: RouteProvider {
             },
             AppRoute("import.review-questions", .sheet(over: .timetable)) {
                 PhotoImportView(flow: ImportFixtures.model(stage: .review))
+            },
+            AppRoute("import.review-week", .sheet(over: .timetable)) {
+                PhotoImportView(flow: ImportFixtures.week)
+            },
+            AppRoute("import.edit", .sheet(over: .timetable)) {
+                ImportLessonEditor(lesson: ImportFixtures.review.lessons.first { $0.subject == "SAL" && $0.span == 2 } ?? ImportFixtures.review.lessons[0],
+                                   periods: ImportFixtures.review.periods, identicalCount: 1) { _ in }
             },
         ]
         #endif

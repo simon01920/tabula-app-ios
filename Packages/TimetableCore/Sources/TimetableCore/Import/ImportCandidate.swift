@@ -88,14 +88,14 @@ public struct ImportAlternative: Hashable, Sendable, Codable {
     }
 }
 
-/// The input cell a lesson was read from (grid indices of `RecognizedTable.gridCells`).
-public struct ImportCellRef: Hashable, Sendable, Codable {
-    public var row: Int
-    public var column: Int
+/// A lesson's own clock times (calendar and agenda layouts, where lessons do not share periods).
+public struct ImportTimes: Hashable, Sendable, Codable {
+    public var start: LocalTime
+    public var end: LocalTime
 
-    public init(row: Int, column: Int) {
-        self.row = row
-        self.column = column
+    public init(start: LocalTime, end: LocalTime) {
+        self.start = start
+        self.end = end
     }
 }
 
@@ -135,6 +135,8 @@ public struct ImportLesson: Hashable, Sendable, Codable, Identifiable {
     public var period: Int
     /// Number of consecutive periods covered (≥ 1).
     public var span: Int
+    /// The lesson's own times; `nil` when they are those of its periods.
+    public var times: ImportTimes?
     /// Cycle weeks (1 = A, 2 = B); `nil` = every week.
     public var cycleWeeks: Set<Int>?
     public var subject: String
@@ -145,7 +147,8 @@ public struct ImportLesson: Hashable, Sendable, Codable, Identifiable {
     public var notes: String?
     /// The cell's OCR text, verbatim. "Apply to identical cells" compares it.
     public var sourceText: String
-    public var source: ImportCellRef
+    /// Where the text is in the picture (highlight); `nil` when unknown.
+    public var box: NormalizedRect?
     /// The cell's OCR confidence 0…1 (input to `confidence`).
     public var ocrConfidence: Double
     /// 0…1. Below `ImportCandidate.reviewThreshold` the review screen highlights the cell.
@@ -153,14 +156,15 @@ public struct ImportLesson: Hashable, Sendable, Codable, Identifiable {
     public var reasons: Set<ImportConfidenceReason>
     public var alternatives: [ImportAlternative]
 
-    public init(id: Int, day: Weekday, period: Int, span: Int = 1, cycleWeeks: Set<Int>? = nil, subject: String,
+    public init(id: Int, day: Weekday, period: Int, span: Int = 1, times: ImportTimes? = nil, cycleWeeks: Set<Int>? = nil, subject: String,
                 room: String? = nil, teacher: String? = nil, building: String? = nil, lessonType: LessonType? = nil,
-                notes: String? = nil, sourceText: String, source: ImportCellRef, ocrConfidence: Double = 1, confidence: Double = 1,
+                notes: String? = nil, sourceText: String, box: NormalizedRect? = nil, ocrConfidence: Double = 1, confidence: Double = 1,
                 reasons: Set<ImportConfidenceReason> = [], alternatives: [ImportAlternative] = []) {
         self.id = id
         self.day = day
         self.period = period
         self.span = span
+        self.times = times
         self.cycleWeeks = cycleWeeks
         self.subject = subject
         self.room = room
@@ -169,7 +173,7 @@ public struct ImportLesson: Hashable, Sendable, Codable, Identifiable {
         self.lessonType = lessonType
         self.notes = notes
         self.sourceText = sourceText
-        self.source = source
+        self.box = box
         self.ocrConfidence = ocrConfidence
         self.confidence = confidence
         self.reasons = reasons
@@ -238,6 +242,8 @@ public struct ImportCandidate: Hashable, Sendable, Codable {
     public var notices: [ImportNotice]
     /// The table's languages (copied from the input).
     public var languages: [String]
+    /// `true` when lessons carry their own times (a calendar week); `periods` then only order them in the review grid.
+    public var isTimed = false
 
     public init(orientation: ImportOrientation = .daysAsRows, days: [Weekday] = [], periods: [ImportPeriod] = [],
                 lessons: [ImportLesson] = [], weekCycleLength: Int? = nil, notices: [ImportNotice] = [],
@@ -259,9 +265,12 @@ public struct ImportParserOptions: Hashable, Sendable, Codable {
     public var enabledFields: Set<LessonField>
     /// Subject names the user already has; a short subject matching one ("Bio" → "Biology") becomes a question.
     public var knownSubjects: [String]
+    /// The app's language ("sk"): what a code such as "(C)" means depends on it, and OCR cannot tell reliably.
+    public var language: String?
 
     public init(enabledFields: Set<LessonField> = [.room, .teacher, .lessonType, .building, .notes],
-                knownSubjects: [String] = []) {
+                knownSubjects: [String] = [], language: String? = nil) {
+        self.language = language
         self.enabledFields = enabledFields
         self.knownSubjects = knownSubjects
     }

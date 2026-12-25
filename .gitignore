@@ -65,3 +65,4 @@ docs/ux-review/screens/
 # App Preview video captures (CI artifacts, large; never commit)
 video/captures/
 video/output*/
+Tools/import-ocr/Sources/ImportOCR/VisionTableReader.swift

@@ -64,6 +64,44 @@ enum ImportVocabulary {
         return hits.count == 1 ? hits : []
     }
 
+    /// The day labels among `lines`: the longest run of consecutive-enough days in one row or one column. Other words that
+    /// look like days ("M" for maths, "Art") are not in line with the rest.
+    static func dayLabels(_ lines: [RecognizedLine]) -> (labels: [RecognizedLine], areAcross: Bool) {
+        // A page has at most two weeks of labels; the cap keeps hostile input fast.
+        let candidates = lines.filter { $0.text.utf8.count <= 80 }.map { (line: $0, days: days(in: $0.text)) }
+            .filter { !$0.days.isEmpty }.prefix(200)
+        func run(_ labels: [(line: RecognizedLine, days: Set<Weekday>)]) -> (labels: [RecognizedLine], score: Int) {
+            var previous = 0, restarts = 0
+            var kept: [RecognizedLine] = [], distinct: Set<Int> = []
+            for label in labels {
+                let found = label.days
+                if let day = found.filter({ $0.rawValue > previous }).min() {
+                    previous = day.rawValue
+                } else if previous >= 5 || distinct.count >= 4, let day = found.min() { // week B
+                    previous = day.rawValue
+                    restarts += 1
+                } else {
+                    continue
+                }
+                distinct.insert(previous)
+                kept.append(label.line)
+            }
+            return (kept, distinct.count * 100 + kept.map { min(9, $0.text.count) }.reduce(0, +))
+        }
+        var best: (labels: [RecognizedLine], score: Int, areAcross: Bool) = ([], 0, false)
+        for seed in candidates {
+            let a = seed.line.flat ?? seed.line.box
+            let across = run(candidates.filter { abs(($0.line.flat ?? $0.line.box).midY - a.midY) < a.height }.sorted { $0.line.box.midX < $1.line.box.midX })
+            let down = run(candidates.filter { candidate in
+                let b = candidate.line.flat ?? candidate.line.box
+                return min(a.maxX, b.maxX) > max(a.minX, b.minX) // left-aligned or centred: they share some width
+            }.sorted { $0.line.box.midY < $1.line.box.midY })
+            if across.score > best.score { best = (across.labels, across.score, true) }
+            if down.score > best.score { best = (down.labels, down.score, false) }
+        }
+        return (best.labels, best.areAcross)
+    }
+
     // MARK: Lesson types
 
     /// Words (folded) that name a lesson type in any language.
@@ -110,7 +148,7 @@ enum ImportVocabulary {
 
     /// Words that are rooms on their own ("Aula", "Gym") or introduce one ("Room 12", "uč. 12").
     static let roomWords: Set<String> = Set([
-        "aula", "auditorium", "gym", "hall", "telocvicna", "lab", "labo", "poslucharen", "ucebna", "uc", "miestnost", "mistnost",
+        "aula", "auditorium", "gym", "pc", "studio", "hall", "telocvicna", "lab", "labo", "poslucharen", "ucebna", "uc", "miestnost", "mistnost",
         "room", "rm", "raum", "turnhalle", "sporthalle", "sala", "sali", "salle", "gymnase", "terem", "tornaterem",
         "tornacsarnok", "amfi", "amfiteatru", "amfiteatr", "kab", "kabinet", "аудиторія", "ауд", "кабінет", "каб", "лаб",
         "спортзал", "учионица", "сала", "ucionica", "fiskulturna", "教室", "体育館", "体育馆", "礼堂", "講堂", "讲堂",

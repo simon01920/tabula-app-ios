@@ -74,30 +74,38 @@ public struct RecognizedCell: Hashable, Sendable, Codable {
     }
 }
 
-/// One loose OCR text line (fallback when no table structure was found).
+/// One OCR text line.
 public struct RecognizedLine: Hashable, Sendable, Codable {
     public var text: String
     public var box: NormalizedRect
     /// OCR confidence 0…1.
     public var confidence: Double
+    /// The bordered or coloured cell around the line (`CellRegions`), straightened; `nil` when there is none.
+    public var cell: NormalizedRect?
+    /// `box` straightened like `cell`, for text outside any cell on a tilted photo; `nil` when it equals `box`.
+    public var flat: NormalizedRect?
 
-    public init(text: String, box: NormalizedRect, confidence: Double = 1) {
+    public init(text: String, box: NormalizedRect, confidence: Double = 1, cell: NormalizedRect? = nil) {
         self.text = text
         self.box = box
         self.confidence = confidence
+        self.cell = cell
     }
 
-    private enum CodingKeys: String, CodingKey { case text, box, confidence }
+    private enum CodingKeys: String, CodingKey { case text, box, confidence, cell, flat }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         text = try c.decode(String.self, forKey: .text)
         box = try c.decode(NormalizedRect.self, forKey: .box)
         confidence = try c.decodeIfPresent(Double.self, forKey: .confidence) ?? 1
+        cell = try c.decodeIfPresent(NormalizedRect.self, forKey: .cell)
+        flat = try c.decodeIfPresent(NormalizedRect.self, forKey: .flat)
     }
 }
 
-/// What the OCR step saw on one page: table cells, or (fallback) loose lines. `cells` wins when non-empty.
+/// What the OCR step saw on one page: text lines with the cells around them, or ready-made table cells (test fixtures).
+/// `cells` wins when non-empty.
 public struct RecognizedTable: Hashable, Sendable, Codable {
     /// Format version of this JSON (bump on a breaking change).
     public static let currentVersion = 1
@@ -108,10 +116,12 @@ public struct RecognizedTable: Hashable, Sendable, Codable {
     public var pageHeight: Double
     /// Detected or requested recognition languages, BCP-47 (`"sk"`, `"en-US"`, `"zh-Hans"`); may be empty.
     public var languages: [String]
-    /// Table cells (`RecognizeDocumentsRequest`).
+    /// Table cells with known rows and columns.
     public var cells: [RecognizedCell]
-    /// Loose lines (`VNRecognizeTextRequest`), used only when `cells` is empty.
+    /// Text lines (`RecognizeTextRequest` + `CellRegions`), used only when `cells` is empty.
     public var lines: [RecognizedLine]
+    /// Cells without text; they only help to find the rows and columns.
+    public var blankCells: [NormalizedRect] = []
 
     public init(version: Int = RecognizedTable.currentVersion, pageWidth: Double = 1, pageHeight: Double = 1,
                 languages: [String] = [], cells: [RecognizedCell] = [], lines: [RecognizedLine] = []) {
@@ -123,7 +133,7 @@ public struct RecognizedTable: Hashable, Sendable, Codable {
         self.lines = lines
     }
 
-    private enum CodingKeys: String, CodingKey { case version, pageWidth, pageHeight, languages, cells, lines }
+    private enum CodingKeys: String, CodingKey { case version, pageWidth, pageHeight, languages, cells, lines, blankCells }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -133,11 +143,15 @@ public struct RecognizedTable: Hashable, Sendable, Codable {
         languages = try c.decodeIfPresent([String].self, forKey: .languages) ?? []
         cells = try c.decodeIfPresent([RecognizedCell].self, forKey: .cells) ?? []
         lines = try c.decodeIfPresent([RecognizedLine].self, forKey: .lines) ?? []
+        blankCells = try c.decodeIfPresent([NormalizedRect].self, forKey: .blankCells) ?? []
     }
 
-    /// The grid the parser reads: `cells`, or cells clustered from `lines` (`LineClustering`), within `Bounds`.
+    /// The grid the parser reads: `cells`, else the bordered table around `lines` (`CellGrid`), else cells guessed from
+    /// the text positions alone (`LineClustering`), within `Bounds`.
     public var gridCells: [RecognizedCell] {
-        Bounds.cells(cells.isEmpty ? LineClustering.cells(from: Bounds.lines(lines)) : cells)
+        guard cells.isEmpty else { return Bounds.cells(cells) }
+        let lines = Bounds.lines(lines)
+        return Bounds.cells(CellGrid.cells(from: lines, blanks: Array(blankCells.lazy.filter(Bounds.isSane).prefix(Bounds.maxItems))) ?? LineClustering.cells(from: lines))
     }
 
     /// Limits on untrusted input (a page never comes near them): the parser's work stays small and nothing traps.
@@ -167,13 +181,21 @@ public struct RecognizedTable: Hashable, Sendable, Codable {
             return result
         }
 
-        /// Lines with a finite box, at most `maxItems`, confidence clamped, text cut.
+        /// `true` for a box on or near the page.
+        static func isSane(_ box: NormalizedRect) -> Bool {
+            [box.x, box.y, box.width, box.height].allSatisfy { $0.isFinite && (-1...2).contains($0) }
+        }
+
+        /// Lines with a sane box, at most `maxItems`, confidence clamped, text cut.
         public static func lines(_ lines: [RecognizedLine]) -> [RecognizedLine] {
-            lines.lazy.filter { [$0.box.x, $0.box.y, $0.box.width, $0.box.height].allSatisfy(\.isFinite) }
+            lines.lazy.filter { isSane($0.box) }
                 .prefix(maxItems).map { line in
                     var line = line
                     line.confidence = clamp(line.confidence)
                     if line.text.count > maxText { line.text = String(line.text.prefix(maxText)) }
+                    line.text = ImportText.singleScript(line.text)
+                    line.cell = line.cell.flatMap { isSane($0) ? $0 : nil }
+                    line.flat = line.flat.flatMap { isSane($0) ? $0 : nil }
                     return line
                 }
         }

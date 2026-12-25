@@ -45,9 +45,10 @@ struct ImportReviewScreen: View {
                     .safeAreaInset(edge: .bottom) { approveBar(review) }
             }
         }
-        .sheet(item: $editing) { target in
+        .sheet(item: $editing, onDismiss: dropEmptyLessons) { target in
             if let review = flow.review, let lesson = review.lesson(target.id) {
-                ImportLessonEditor(lesson: lesson, identicalCount: review.identicalLessonIDs(to: target.id).count) { change in
+                ImportLessonEditor(lesson: lesson, periods: review.candidate.isTimed ? [] : review.periods,
+                                   identicalCount: review.identicalLessonIDs(to: target.id).count) { change in
                     apply(change, to: target.id)
                 }
             }
@@ -120,10 +121,7 @@ struct ImportReviewScreen: View {
 
     /// Boxes of the cells that still need checking (top-left normalised).
     private func highlights(_ review: ImportReview) -> [TimetableCore.NormalizedRect] {
-        guard let cells = flow.table?.gridCells else { return [] }
-        return review.lessons.filter(\.needsReview).compactMap { lesson in
-            cells.first { $0.row == lesson.source.row && $0.column == lesson.source.column }?.box
-        }
+        review.lessons.filter(\.needsReview).compactMap(\.box)
     }
 
     private func approveBar(_ review: ImportReview) -> some View {
@@ -144,12 +142,21 @@ struct ImportReviewScreen: View {
 
     private func edit(_ id: Int) { editing = EditTarget(id: id) }
 
+    /// An added lesson that was never given a subject goes away again.
+    private func dropEmptyLessons() {
+        for lesson in flow.review?.lessons ?? [] where lesson.subject.isEmpty { flow.review?.removeLesson(lesson.id) }
+    }
+
     private func apply(_ change: ImportLessonEditor.Change, to id: Int) {
         switch change {
         case .values(let values, let applyToIdentical):
             for (field, value) in values {
                 flow.review?.setValue(value, field: field, lesson: id, applyToIdentical: applyToIdentical)
             }
+        case .slot(let day, let period, let span):
+            flow.review?.move(lesson: id, day: day, period: period, span: span)
+        case .times(let day, let start, let end):
+            flow.review?.move(lesson: id, day: day, start: start, end: end)
         case .confirm(let applyToIdentical):
             flow.review?.confirm(lesson: id, applyToIdentical: applyToIdentical)
         case .remove(let applyToIdentical):
@@ -197,6 +204,15 @@ private struct ImportReviewList: View {
         }
     }
 
+    private var addButton: some View {
+        Button {
+            if let id = flow.review?.addLesson() { edit(id) }
+        } label: {
+            Label { Text("timetable.options.addLesson") } icon: { Image(systemName: "plus") }
+        }
+        .frame(minHeight: 44)
+    }
+
     private var list: some View {
         List {
             Section {
@@ -239,11 +255,13 @@ private struct ImportReviewList: View {
 
             if typeSize.isAccessibilitySize {
                 ImportDayLists(review: review, edit: edit)
+                Section { addButton }
             } else {
                 Section {
                     ImportReviewGrid(review: review, edit: edit)
                         .listRowInsets(EdgeInsets())
                         .id("grid")
+                    addButton
                 } header: {
                     Text("import.review.grid")
                 } footer: {
@@ -263,7 +281,7 @@ private struct ImportReviewList: View {
                 }
             }
 
-            if !review.periods.isEmpty {
+            if !review.periods.isEmpty, !review.candidate.isTimed {
                 Section {
                     ForEach(review.periods) { period in
                         LabeledContent {

@@ -54,6 +54,39 @@ struct ImportReviewTests {
         #expect(model.lesson(0)?.room == "2O4")
     }
 
+    @Test func addAndMoveLessons() throws {
+        var model = review()
+        let added = model.addLesson()
+        let id = try #require(added)
+        #expect(model.lesson(id).map { [$0.day.rawValue, $0.period, $0.span] } == [1, 3, 1]) // the first free slot
+        #expect(model.identicalLessonIDs(to: id) == [id])
+        model.move(lesson: id, day: .saturday, period: 1, span: 2)
+        #expect(model.candidate.days == [.monday, .tuesday, .saturday])
+
+        let times = { (h: Int, m: Int) in LocalTime(hour: h, minute: m)! }
+        var timed = ImportCandidate(days: [.monday], lessons: [
+            ImportLesson(id: 0, day: .monday, period: 1, times: ImportTimes(start: times(8, 0), end: times(9, 40)), subject: "A", sourceText: "A"),
+            ImportLesson(id: 1, day: .monday, period: 1, times: ImportTimes(start: times(9, 0), end: times(10, 0)), subject: "B", sourceText: "B")])
+        timed.isTimed = true
+        timed.orderByTimes()
+        var week = ImportReview(candidate: timed, timetableName: "Week")
+        #expect(week.lessons.map(\.span) == [2, 1])
+        week.move(lesson: 0, day: .friday, start: times(10, 0), end: times(11, 0))
+        #expect(week.periods.map(\.start) == [times(9, 0), times(10, 0)] && week.lessons.map(\.period) == [2, 1])
+        week.move(lesson: 0, day: .friday, start: times(11, 0), end: times(10, 0)) // ignored
+        #expect(week.lesson(0)?.times?.start == times(10, 0))
+        // Emptied and filled again it is still a calendar, and it can be approved.
+        week.removeLesson(0)
+        week.removeLesson(1)
+        #expect(week.periods.isEmpty)
+        let again = try #require({ week.addLesson() }())
+        week.setValue("C", field: .subject, lesson: again)
+        #expect(try week.approve(bellScheduleName: "Bells").bellSchedules.isEmpty)
+        // A period import has no own times to set.
+        model.move(lesson: id, day: .monday, start: times(8, 0), end: times(9, 0))
+        #expect(model.lesson(id)?.times == nil)
+    }
+
     @Test func dismissKeepsTheCurrentValue() {
         var model = review()
         model.dismiss(model.questions[0].id)

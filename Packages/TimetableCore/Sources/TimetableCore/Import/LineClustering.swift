@@ -10,7 +10,7 @@ public enum LineClustering {
     public static func cells(from lines: [RecognizedLine]) -> [RecognizedCell] {
         let lines = lines.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         guard !lines.isEmpty else { return [] }
-        let dayLines = lines.filter { !ImportVocabulary.days(in: $0.text).isEmpty }
+        let dayLines = ImportVocabulary.dayLabels(lines).labels
         if dayLines.count >= 2 {
             let spreadY = spread(dayLines.map(\.box.midY)), spreadX = spread(dayLines.map(\.box.midX))
             if spreadY >= spreadX { return anchored(lines, days: dayLines) }

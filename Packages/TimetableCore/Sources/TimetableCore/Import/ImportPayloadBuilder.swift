@@ -19,6 +19,10 @@ public enum ImportPayloadBuilder {
                                          sortIndex: subjects.count))
         }
         let periods = candidate.periods.map { SharePeriod(key: $0.number, label: String($0.number), start: $0.start, end: $0.end) }
+        // Lessons with their own times (a calendar week) need no bell schedule.
+        let own = candidate.isTimed ? lessons.compactMap(\.times) : []
+        let lengths = Dictionary(own.map { ($0.start.minutes(to: $0.end), 1) }, uniquingKeysWith: +)
+        let commonLength = lengths.max { ($0.value, -$0.key) < ($1.value, -$1.key) }?.key ?? 60
         let rotation: RotationScheme = candidate.weekCycleLength.map {
             .weekCycle(WeekCycle(length: $0, anchor: .isoWeekParity(policy: .strict, offset: 0)))
         } ?? .none
@@ -31,16 +35,18 @@ public enum ImportPayloadBuilder {
             if lesson.notes != nil { fields.insert(.notes) }
             return ShareLesson(subject: subjectIndex[lesson.subject]!, day: .weekday(lesson.day),
                                cycleWeeks: candidate.weekCycleLength == nil ? nil : lesson.cycleWeeks,
-                               slot: .period(key: lesson.period, span: max(1, lesson.span)), room: lesson.room,
+                               slot: (candidate.isTimed ? lesson.times : nil).map { .time(start: $0.start, end: $0.end) }
+                                   ?? .period(key: lesson.period, span: max(1, lesson.span)), room: lesson.room,
                                building: lesson.building, teacher: lesson.teacher, lessonType: lesson.lessonType,
                                notes: lesson.notes)
         }
         let days = Set(candidate.days).union(lessons.map(\.day))
         let payload = SharePayloadV1(
             timetable: ShareTimetable(name: name, emoji: emoji, enabledDays: days.isEmpty ? Weekday.workweek : days,
-                                      rotation: rotation, timeStructure: .bellSchedule(defaultIndex: 0, perWeekday: [:]),
+                                      rotation: rotation, timeStructure: !candidate.isTimed ? .bellSchedule(defaultIndex: 0, perWeekday: [:])
+                                          : .freeForm(defaultDurationMinutes: commonLength),
                                       fieldVisibility: fields),
-            subjects: subjects, bellSchedules: [ShareBellSchedule(name: bellScheduleName, periods: periods)], lessons: shareLessons)
+            subjects: subjects, bellSchedules: !candidate.isTimed ? [ShareBellSchedule(name: bellScheduleName, periods: periods)] : [], lessons: shareLessons)
         _ = try payload.validate()
         return payload
     }

@@ -70,9 +70,12 @@ final class PhotoImportModel {
         let usesAI = AppleIntelligenceStatus.current == .available
         usedAppleIntelligence = usesAI
         task = Task {
-            await run(source, options: ImportParserOptions(knownSubjects: knownSubjects), usesAI: usesAI, defaultName: defaultName)
+            await run(source, options: ImportParserOptions(knownSubjects: knownSubjects, language: Self.language), usesAI: usesAI, defaultName: defaultName)
         }
     }
+
+    /// The language the app runs in ("sk"), most likely the timetable's too.
+    private static var language: String? { Bundle.main.preferredLocalizations.first.map { String($0.prefix(2)) } }
 
     /// A file picked in Files: read (and for a PDF inspected) off the main actor; an image or a one-page PDF goes
     /// straight on, several pages ask first.

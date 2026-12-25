@@ -36,6 +36,14 @@ Intelligence) pipeline on I1's aSc fixture drawn as a picture, without a printed
 - [ ] P9.23 A Slovak timetable on a device in Slovak never calls Apple Intelligence (Settings › Import shows "Language Not Supported" or "Off"); the review still works (Tier D).
 - [ ] P9.24 Device in English with Apple Intelligence on: uncertain cells may show "Apple Intelligence suggested a change" and new questions; no lesson appears that is not in the picture.
 
+## Import v2 (2026-12-25)
+- [ ] P9.30 Your real aSc timetable as a screenshot: every lesson in the right slot, long lessons keep their length.
+- [ ] P9.31 The same on paper, photographed at an angle with Choose Photo (not the document camera). Count what needed fixing.
+- [ ] P9.32 A university calendar week: lessons keep their own times, also when they overlap between days; the timetable opens without periods.
+- [ ] P9.33 Edit Lesson › Time: change day and periods (or start and end); the lesson moves in the grid.
+- [ ] P9.34 Add Lesson under the grid: Done with a subject keeps it; Cancel removes it again.
+- [ ] P9.35 Note the seconds from choosing a photo to the review.
+
 ## Settings › Import
 - [ ] P9.25 Apple Intelligence status matches reality: Available / Off / Language Not Supported / Not on This iPhone / Getting Ready (iPhone 16 Pro Max should not say "Not on This iPhone"); re-check after toggling Apple Intelligence and coming back.
 - [ ] P9.26 Recognition model: explanation, "About 1.1 GB", "Available in a later version", Download disabled; nothing downloads, no progress.

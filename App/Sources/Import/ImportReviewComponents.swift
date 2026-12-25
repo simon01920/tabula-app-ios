@@ -136,8 +136,10 @@ struct ImportReviewGrid: View {
                     Color.clear.frame(width: 36, height: 1).gridCellUnsizedAxes(.vertical)
                     ForEach(review.periods) { period in
                         VStack(spacing: 0) {
-                            Text(verbatim: period.number.formatted(.number.locale(model.formatter.locale)))
-                                .font(.footnote.weight(.semibold))
+                            if !review.candidate.isTimed {
+                                Text(verbatim: period.number.formatted(.number.locale(model.formatter.locale)))
+                                    .font(.footnote.weight(.semibold))
+                            }
                             Text(verbatim: model.formatter.time(period.start))
                                 .font(.caption2)
                                 .monospacedDigit()
@@ -175,15 +177,18 @@ struct ImportReviewGrid: View {
         let numbers = review.periods.map(\.number)
         while index < numbers.count {
             let number = numbers[index]
-            let starting = lessons.filter { $0.period == number }
-            if starting.isEmpty {
-                result.append(Slot(period: number, span: 1, lessons: []))
-                index += 1
-            } else {
-                let span = max(1, min(starting.map(\.span).max() ?? 1, numbers.count - index))
-                result.append(Slot(period: number, span: span, lessons: starting))
-                index += span
+            // Lessons that overlap (groups, calendars) share one slot, so none is hidden behind a longer one.
+            var stacked: [ImportLesson] = []
+            var end = index + 1
+            var next = index
+            while next < end {
+                let starting = lessons.filter { $0.period == numbers[next] }
+                stacked += starting
+                end = min(numbers.count, max(end, next + (starting.map(\.span).max() ?? 1)))
+                next += 1
             }
+            result.append(Slot(period: number, span: end - index, lessons: stacked))
+            index = end
         }
         return result
     }
@@ -207,7 +212,7 @@ struct ImportReviewGrid: View {
                         .accessibilityAddTraits(.isButton)
                 }
             }
-            .frame(width: width, height: rowHeight)
+            .frame(width: width, height: rowHeight * CGFloat(max(1, slot.lessons.count)))
         }
     }
 }
@@ -309,6 +314,9 @@ enum ImportA11y {
     /// "Monday, period 3" (or "Monday, periods 3–4").
     static func position(_ lesson: ImportLesson, renderer: LocalizedTextRenderer, formatter: TimetableFormatter) -> String {
         let day = formatter.weekdayName(lesson.day)
+        if let times = lesson.times {
+            return [day, formatter.timeRange(times.start, times.end)].joined(separator: renderer.string(forKey: "a11y.separator"))
+        }
         if lesson.span > 1 {
             return renderer.format(key: "import.cell.positionSpan", arguments: [
                 .text(day), .integer(Int64(lesson.period)), .integer(Int64(lesson.period + lesson.span - 1)),

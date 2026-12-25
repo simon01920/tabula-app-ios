@@ -76,6 +76,8 @@ import.processing@secondary
 import.review@secondary
 import.review-questions@secondary
 import.review@secondary@sk
+import.review-week@secondary
+import.edit@secondary
 settings.import-model@secondary
 onboarding@empty
 onboarding.school-type@empty

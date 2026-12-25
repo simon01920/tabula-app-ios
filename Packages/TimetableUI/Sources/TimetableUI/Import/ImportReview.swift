@@ -57,6 +57,7 @@ public struct ImportReview: Hashable, Sendable {
     /// Lessons read from cells with the same text as lesson `id` (including `id` itself), in candidate order.
     public func identicalLessonIDs(to id: Int) -> [Int] {
         guard let text = lesson(id).map({ Self.key($0.sourceText) }) else { return [] }
+        guard !text.isEmpty else { return [id] } // added by hand
         return candidate.lessons.filter { Self.key($0.sourceText) == text }.map(\.id)
     }
 
@@ -128,6 +129,7 @@ public struct ImportReview: Hashable, Sendable {
     public mutating func removeLesson(_ id: Int, applyToIdentical: Bool = false) {
         let ids = Set(applyToIdentical ? identicalLessonIDs(to: id) : [id])
         candidate.lessons.removeAll { ids.contains($0.id) }
+        if candidate.isTimed { candidate.orderByTimes() }
     }
 
     /// Changes the day, first period or span of lesson `id`. Invalid periods are ignored.
@@ -140,6 +142,46 @@ public struct ImportReview: Hashable, Sendable {
         candidate.lessons[index].span = span
         candidate.lessons[index].reasons.subtract([.unknownDay, .unknownPeriod, .timeConflict])
         Self.rescore(&candidate.lessons[index])
+        show(day)
+    }
+
+    /// Changes the day and the own times of lesson `id` (calendar imports only). Ignored unless `start < end`.
+    public mutating func move(lesson id: Int, day: Weekday, start: LocalTime, end: LocalTime) {
+        guard candidate.isTimed, start < end, let index = candidate.lessons.firstIndex(where: { $0.id == id }) else { return }
+        candidate.lessons[index].day = day
+        candidate.lessons[index].times = ImportTimes(start: start, end: end)
+        candidate.lessons[index].reasons.subtract([.unknownDay, .timeInferred, .timeConflict])
+        Self.rescore(&candidate.lessons[index])
+        candidate.orderByTimes()
+        show(day)
+    }
+
+    /// The grid has a row for every day of `candidate.days`.
+    private mutating func show(_ day: Weekday) {
+        guard !candidate.days.contains(day) else { return }
+        let startsOnSunday = candidate.days.first == .sunday
+        candidate.days = (candidate.days + [day]).sorted { startsOnSunday ? $0.rawValue % 7 < $1.rawValue % 7 : $0 < $1 }
+    }
+
+    /// Adds an empty lesson in the first free slot, for one the import missed, and returns its ID.
+    public mutating func addLesson() -> Int? {
+        let days = candidate.days.isEmpty ? [.monday] : candidate.days
+        guard candidate.isTimed || !candidate.periods.isEmpty else { return nil }
+        let id = (candidate.lessons.map(\.id).max() ?? -1) + 1
+        var lesson = ImportLesson(id: id, day: days[0], period: candidate.periods.first?.number ?? 1, subject: "", sourceText: "")
+        if candidate.isTimed {
+            let start = candidate.periods.first?.start ?? LocalTime(hour: 8, minute: 0)!
+            lesson.times = ImportTimes(start: start, end: candidate.periods.first?.end ?? LocalTime(hour: 9, minute: 0)!)
+        } else {
+            for (day, slot) in days.flatMap({ day in candidate.periods.map { (day, $0.number) } })
+            where !candidate.lessons.contains(where: { $0.day == day && ($0.period..<$0.period + $0.span).contains(slot) }) {
+                (lesson.day, lesson.period) = (day, slot)
+                break
+            }
+        }
+        candidate.lessons.append(lesson)
+        if candidate.isTimed { candidate.orderByTimes() }
+        return id
     }
 
     /// Sets the times of period `number`; ignored unless `start < end` and the order of periods is kept.

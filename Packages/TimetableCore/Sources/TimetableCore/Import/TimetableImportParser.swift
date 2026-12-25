@@ -13,6 +13,11 @@ import Foundation
 ///    covering several period columns is a multi-period lesson. Nothing is invented.
 public enum TimetableImportParser {
     public static func parse(_ table: RecognizedTable, options: ImportParserOptions = .init()) -> ImportCandidate {
+        var table = table
+        if let language = options.language { table.languages = [language] + table.languages.filter { $0 != language } }
+        if table.cells.isEmpty, let timed = TimedLayout.parse(RecognizedTable.Bounds.lines(table.lines), options: options, languages: table.languages) {
+            return timed
+        }
         let cells = table.gridCells.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         guard !cells.isEmpty else { return ImportCandidate(notices: [.emptyInput], languages: table.languages) }
         // Day labels lead their row (days as rows) or column (days as columns): only the first non-header cell of
@@ -24,12 +29,6 @@ public enum TimetableImportParser {
         let grid = asRows ? cells : cells.map(transposed)
         var candidate = parseDaysAsRows(grid, dayColumn: asRows ? column : row, options: options, languages: table.languages)
         candidate.orientation = asRows ? .daysAsRows : .daysAsColumns
-        if !asRows {
-            for index in candidate.lessons.indices {
-                let source = candidate.lessons[index].source
-                candidate.lessons[index].source = ImportCellRef(row: source.column, column: source.row)
-            }
-        }
         return candidate
     }
 
@@ -68,7 +67,11 @@ public enum TimetableImportParser {
         let labels = Dictionary(cells.filter { $0.column == dayColumn }.map { ($0.row, $0) }, uniquingKeysWith: { a, _ in a })
         let firstDayRow = labels.values.filter { !ImportVocabulary.days(in: $0.text).isEmpty }.map(\.row).min()!
         let rowCount = cells.map { $0.row + max(1, $0.rowSpan) }.max()!
-        let content = cells.filter { $0.column > dayColumn && $0.row >= firstDayRow }
+        // A text across three or more days ("Pause", "Lunch") is a break, not a lesson.
+        let dayRows = labels.values.filter { !ImportVocabulary.days(in: $0.text).isEmpty }.map(\.row)
+        let content = cells.filter { cell in
+            cell.column > dayColumn && cell.row >= firstDayRow && dayRows.count { cell.row <= $0 && $0 < cell.row + cell.rowSpan } < 3
+        }
         let contentByRow = Dictionary(grouping: content, by: \.row)
 
         // Day groups, resolved in order.
@@ -83,7 +86,7 @@ public enum TimetableImportParser {
                 if let next = days.filter({ $0.rawValue > previous }).min() {
                     day = next
                 } else {
-                    block += 1
+                    if !(groups.count == 1 && previous == 7) { block += 1 } // a week may start on Sunday
                     day = days.min()!
                 }
                 previous = day.rawValue
@@ -105,12 +108,17 @@ public enum TimetableImportParser {
         let headerCells = cells.filter { $0.row < firstDayRow && $0.column > dayColumn && ImportBellInference.isHeaderLike($0.text) }
         let lastColumn = (headerCells + content).map { $0.column + max(1, $0.columnSpan) - 1 }.max() ?? dayColumn
         // At most the share format's periods per schedule; cells further right are not imported.
-        let periodColumns = lastColumn > dayColumn
+        let allColumns = lastColumn > dayColumn
             ? Array(((dayColumn + 1)...lastColumn).prefix(ShareLimits.maxPeriodsPerSchedule)) : []
-        let headers = periodColumns.map { column in
+        func header(_ column: Int) -> ImportBellInference.Header {
             ImportBellInference.header(headerCells.filter { $0.column <= column && column < $0.column + max(1, $0.columnSpan) }
                 .sorted { $0.row < $1.row }.map(\.text).joined(separator: "\n"))
         }
+        // Most columns have a header: one without header and without a lesson of its own is a break between periods.
+        let own = Set(content.filter { $0.columnSpan <= 1 }.map(\.column))
+        let headed = Set(allColumns.filter { header($0) != .init() })
+        let periodColumns = headed.count * 2 > allColumns.count ? allColumns.filter { headed.contains($0) || own.contains($0) } : allColumns
+        let headers = periodColumns.map(header)
         // Numbers: printed when ascending, else the next number.
         var numbers: [Int] = []
         var unnumbered: Set<Int> = []
@@ -150,7 +158,7 @@ public enum TimetableImportParser {
                     id: lessons.count, day: group.day, period: number, span: columns.count, cycleWeeks: weeks,
                     subject: part.subject, room: part.room, teacher: part.teacher, lessonType: part.lessonType,
                     notes: part.notes.isEmpty ? nil : part.notes.joined(separator: "\n"), sourceText: cell.text,
-                    source: ImportCellRef(row: cell.row, column: cell.column), ocrConfidence: cell.confidence,
+                    box: cell.box, ocrConfidence: cell.confidence,
                     reasons: reasons, alternatives: part.alternatives))
             }
         }
