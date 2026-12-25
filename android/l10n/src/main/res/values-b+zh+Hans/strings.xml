@@ -1559,6 +1559,27 @@
     <string name="sync_firstSync_message" formatted="false">"“合并”会保留双方的全部内容。其他选项会删除仅存在于另一方的项目。"</string>
     <string name="sync_firstSync_title" formatted="false">"这台设备和 Google 云端硬盘中都有数据"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"使用 Google 云端硬盘"</string>
+    <string name="system_back" formatted="false">"返回"</string>
+    <string name="system_cancel" formatted="false">"取消"</string>
+    <string name="system_clear" formatted="false">"清除文本"</string>
+    <string name="system_close" formatted="false">"关闭"</string>
+    <string name="system_color_blue" formatted="false">"蓝色"</string>
+    <string name="system_color_green" formatted="false">"绿色"</string>
+    <string name="system_color_grid" formatted="false">"网格"</string>
+    <string name="system_color_red" formatted="false">"红色"</string>
+    <string name="system_color_sliders" formatted="false">"滑块"</string>
+    <string name="system_color_spectrum" formatted="false">"光谱"</string>
+    <string name="system_decrease" formatted="false">"减少"</string>
+    <string name="system_delete" formatted="false">"删除"</string>
+    <string name="system_done" formatted="false">"完成"</string>
+    <string name="system_increase" formatted="false">"增加"</string>
+    <string name="system_moveDown" formatted="false">"下移"</string>
+    <string name="system_moveUp" formatted="false">"上移"</string>
+    <string name="system_nextMonth" formatted="false">"下个月"</string>
+    <string name="system_ok" formatted="false">"好"</string>
+    <string name="system_previousMonth" formatted="false">"上个月"</string>
+    <string name="system_sheet" formatted="false">"面板"</string>
+    <string name="system_sidebar" formatted="false">"边栏"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"已完成"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"未完成"</string>
     <string name="tasks_action_complete" formatted="false">"标记为完成"</string>

@@ -1,0 +1,23 @@
+{
+  "system.cancel": "Скасувати",
+  "system.done": "Готово",
+  "system.close": "Закрити",
+  "system.back": "Назад",
+  "system.ok": "OK",
+  "system.delete": "Видалити",
+  "system.clear": "Очистити текст",
+  "system.decrease": "Зменшити",
+  "system.increase": "Збільшити",
+  "system.moveUp": "Перемістити вгору",
+  "system.moveDown": "Перемістити вниз",
+  "system.sidebar": "Бічна панель",
+  "system.sheet": "Аркуш",
+  "system.previousMonth": "Попередній місяць",
+  "system.nextMonth": "Наступний місяць",
+  "system.color.grid": "Сітка",
+  "system.color.spectrum": "Спектр",
+  "system.color.sliders": "Повзунки",
+  "system.color.red": "Червоний",
+  "system.color.green": "Зелений",
+  "system.color.blue": "Синій"
+}

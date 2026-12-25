@@ -1637,6 +1637,27 @@
     <string name="sync_firstSync_message" formatted="false">"Merge keeps everything from both. The other choices delete items that exist only on the other side."</string>
     <string name="sync_firstSync_title" formatted="false">"Data on This Device and in Google Drive"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Use Google Drive"</string>
+    <string name="system_back" formatted="false">"Back"</string>
+    <string name="system_cancel" formatted="false">"Cancel"</string>
+    <string name="system_clear" formatted="false">"Clear text"</string>
+    <string name="system_close" formatted="false">"Close"</string>
+    <string name="system_color_blue" formatted="false">"Blue"</string>
+    <string name="system_color_green" formatted="false">"Green"</string>
+    <string name="system_color_grid" formatted="false">"Grid"</string>
+    <string name="system_color_red" formatted="false">"Red"</string>
+    <string name="system_color_sliders" formatted="false">"Sliders"</string>
+    <string name="system_color_spectrum" formatted="false">"Spectrum"</string>
+    <string name="system_decrease" formatted="false">"Decrease"</string>
+    <string name="system_delete" formatted="false">"Delete"</string>
+    <string name="system_done" formatted="false">"Done"</string>
+    <string name="system_increase" formatted="false">"Increase"</string>
+    <string name="system_moveDown" formatted="false">"Move down"</string>
+    <string name="system_moveUp" formatted="false">"Move up"</string>
+    <string name="system_nextMonth" formatted="false">"Next month"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Previous month"</string>
+    <string name="system_sheet" formatted="false">"Sheet"</string>
+    <string name="system_sidebar" formatted="false">"Sidebar"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"done"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"not done"</string>
     <string name="tasks_action_complete" formatted="false">"Mark as Done"</string>

@@ -1637,6 +1637,27 @@
     <string name="sync_firstSync_message" formatted="false">"Az Egyesítés mindkét oldalról mindent megtart. A többi lehetőség törli azokat az elemeket, amelyek csak a másik oldalon vannak."</string>
     <string name="sync_firstSync_title" formatted="false">"Adatok ezen az eszközön és a Google Drive-on"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Google Drive használata"</string>
+    <string name="system_back" formatted="false">"Vissza"</string>
+    <string name="system_cancel" formatted="false">"Mégsem"</string>
+    <string name="system_clear" formatted="false">"Szöveg törlése"</string>
+    <string name="system_close" formatted="false">"Bezárás"</string>
+    <string name="system_color_blue" formatted="false">"Kék"</string>
+    <string name="system_color_green" formatted="false">"Zöld"</string>
+    <string name="system_color_grid" formatted="false">"Rács"</string>
+    <string name="system_color_red" formatted="false">"Piros"</string>
+    <string name="system_color_sliders" formatted="false">"Csúszkák"</string>
+    <string name="system_color_spectrum" formatted="false">"Színkép"</string>
+    <string name="system_decrease" formatted="false">"Csökkentés"</string>
+    <string name="system_delete" formatted="false">"Törlés"</string>
+    <string name="system_done" formatted="false">"Kész"</string>
+    <string name="system_increase" formatted="false">"Növelés"</string>
+    <string name="system_moveDown" formatted="false">"Mozgatás lefelé"</string>
+    <string name="system_moveUp" formatted="false">"Mozgatás felfelé"</string>
+    <string name="system_nextMonth" formatted="false">"Következő hónap"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Előző hónap"</string>
+    <string name="system_sheet" formatted="false">"Lap"</string>
+    <string name="system_sidebar" formatted="false">"Oldalsáv"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"kész"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"nem kész"</string>
     <string name="tasks_action_complete" formatted="false">"Megjelölés késznek"</string>

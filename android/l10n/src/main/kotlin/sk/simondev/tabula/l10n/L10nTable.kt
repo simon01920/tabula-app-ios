@@ -1514,6 +1514,27 @@ object L10nTable {
         m["sync.firstSync.message"] = R.string.sync_firstSync_message
         m["sync.firstSync.title"] = R.string.sync_firstSync_title
         m["sync.firstSync.useICloud"] = R.string.sync_firstSync_useICloud
+        m["system.back"] = R.string.system_back
+        m["system.cancel"] = R.string.system_cancel
+        m["system.clear"] = R.string.system_clear
+        m["system.close"] = R.string.system_close
+        m["system.color.blue"] = R.string.system_color_blue
+        m["system.color.green"] = R.string.system_color_green
+        m["system.color.grid"] = R.string.system_color_grid
+        m["system.color.red"] = R.string.system_color_red
+        m["system.color.sliders"] = R.string.system_color_sliders
+        m["system.color.spectrum"] = R.string.system_color_spectrum
+        m["system.decrease"] = R.string.system_decrease
+        m["system.delete"] = R.string.system_delete
+        m["system.done"] = R.string.system_done
+        m["system.increase"] = R.string.system_increase
+        m["system.moveDown"] = R.string.system_moveDown
+        m["system.moveUp"] = R.string.system_moveUp
+        m["system.nextMonth"] = R.string.system_nextMonth
+        m["system.ok"] = R.string.system_ok
+        m["system.previousMonth"] = R.string.system_previousMonth
+        m["system.sheet"] = R.string.system_sheet
+        m["system.sidebar"] = R.string.system_sidebar
         m["tasks.a11y.subtask.done"] = R.string.tasks_a11y_subtask_done
         m["tasks.a11y.subtask.open"] = R.string.tasks_a11y_subtask_open
         m["tasks.action.complete"] = R.string.tasks_action_complete
@@ -1691,6 +1712,8 @@ object L10nTable {
         m["timetable.options.addLesson"] = R.string.timetable_options_addLesson
         m["timetable.options.changeDay"] = R.string.timetable_options_changeDay
         m["timetable.options.density"] = R.string.timetable_options_density
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["timetable.options.editTimetable"] = R.string.timetable_options_editTimetable
         m["timetable.options.showWeek"] = R.string.timetable_options_showWeek
         m["timetable.options.view"] = R.string.timetable_options_view
@@ -1712,8 +1735,6 @@ object L10nTable {
         m["timetable.quickAdd.scope.two"] = R.string.timetable_quickAdd_scope_two
         m["timetable.quickAdd.slot.period"] = R.string.timetable_quickAdd_slot_period
         m["timetable.quickAdd.subjectHint"] = R.string.timetable_quickAdd_subjectHint
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["timetable.quickAdd.title"] = R.string.timetable_quickAdd_title
         m["timetable.route.nothingToShow"] = R.string.timetable_route_nothingToShow
         m["timetable.strip.changes"] = R.plurals.timetable_strip_changes

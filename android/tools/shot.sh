@@ -17,7 +17,7 @@ for s in $("$adb" devices | awk '/^emulator-.*device\r?$/{print $1}'); do
   if "$adb" -s "$s" emu avd name 2>/dev/null | grep -q Tabula_Ref; then dev="$s"; fi
 done
 if [ -z "$dev" ]; then
-  nohup "$sdk/emulator/emulator.exe" -avd Tabula_Ref -port 5580 -no-window -no-audio -no-boot-anim -gpu auto > "${TMPDIR:-/tmp}/tabula-emulator.log" 2>&1 &
+  nohup "$sdk/emulator/emulator.exe" -avd Tabula_Ref -port 5580 -no-window -no-audio -no-boot-anim -gpu host > "${TMPDIR:-/tmp}/tabula-emulator.log" 2>&1 &
   dev=emulator-5580
   timeout 170 "$adb" -s "$dev" wait-for-device
   timeout 170 bash -c "until [ \"\$('$adb' -s $dev shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')\" = 1 ]; do sleep 2; done"

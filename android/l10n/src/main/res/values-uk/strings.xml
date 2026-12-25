@@ -1793,6 +1793,27 @@
     <string name="sync_firstSync_message" formatted="false">"«Об’єднати» зберігає все з обох сторін. Інші варіанти видаляють елементи, які є лише на іншій стороні."</string>
     <string name="sync_firstSync_title" formatted="false">"Дані на цьому пристрої і на Google Диску"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Використати Google Диск"</string>
+    <string name="system_back" formatted="false">"Назад"</string>
+    <string name="system_cancel" formatted="false">"Скасувати"</string>
+    <string name="system_clear" formatted="false">"Очистити текст"</string>
+    <string name="system_close" formatted="false">"Закрити"</string>
+    <string name="system_color_blue" formatted="false">"Синій"</string>
+    <string name="system_color_green" formatted="false">"Зелений"</string>
+    <string name="system_color_grid" formatted="false">"Сітка"</string>
+    <string name="system_color_red" formatted="false">"Червоний"</string>
+    <string name="system_color_sliders" formatted="false">"Повзунки"</string>
+    <string name="system_color_spectrum" formatted="false">"Спектр"</string>
+    <string name="system_decrease" formatted="false">"Зменшити"</string>
+    <string name="system_delete" formatted="false">"Видалити"</string>
+    <string name="system_done" formatted="false">"Готово"</string>
+    <string name="system_increase" formatted="false">"Збільшити"</string>
+    <string name="system_moveDown" formatted="false">"Перемістити вниз"</string>
+    <string name="system_moveUp" formatted="false">"Перемістити вгору"</string>
+    <string name="system_nextMonth" formatted="false">"Наступний місяць"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Попередній місяць"</string>
+    <string name="system_sheet" formatted="false">"Аркуш"</string>
+    <string name="system_sidebar" formatted="false">"Бічна панель"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"виконано"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"не виконано"</string>
     <string name="tasks_action_complete" formatted="false">"Позначити виконаним"</string>

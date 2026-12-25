@@ -1,0 +1,23 @@
+{
+  "system.cancel": "Откажи",
+  "system.done": "Готово",
+  "system.close": "Затвори",
+  "system.back": "Назад",
+  "system.ok": "У реду",
+  "system.delete": "Обриши",
+  "system.clear": "Обриши текст",
+  "system.decrease": "Смањи",
+  "system.increase": "Повећај",
+  "system.moveUp": "Помери нагоре",
+  "system.moveDown": "Помери надоле",
+  "system.sidebar": "Бочна трака",
+  "system.sheet": "Лист",
+  "system.previousMonth": "Претходни месец",
+  "system.nextMonth": "Следећи месец",
+  "system.color.grid": "Мрежа",
+  "system.color.spectrum": "Спектар",
+  "system.color.sliders": "Клизачи",
+  "system.color.red": "Црвена",
+  "system.color.green": "Зелена",
+  "system.color.blue": "Плава"
+}

@@ -1715,6 +1715,27 @@
     <string name="sync_firstSync_message" formatted="false">"Objedini zadržava sve sa obe strane. Ostali izbori brišu stavke koje postoje samo na drugoj strani."</string>
     <string name="sync_firstSync_title" formatted="false">"Podaci na ovom uređaju i na Google disku"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Koristi Google disk"</string>
+    <string name="system_back" formatted="false">"Nazad"</string>
+    <string name="system_cancel" formatted="false">"Otkaži"</string>
+    <string name="system_clear" formatted="false">"Obriši tekst"</string>
+    <string name="system_close" formatted="false">"Zatvori"</string>
+    <string name="system_color_blue" formatted="false">"Plava"</string>
+    <string name="system_color_green" formatted="false">"Zelena"</string>
+    <string name="system_color_grid" formatted="false">"Mreža"</string>
+    <string name="system_color_red" formatted="false">"Crvena"</string>
+    <string name="system_color_sliders" formatted="false">"Klizači"</string>
+    <string name="system_color_spectrum" formatted="false">"Spektar"</string>
+    <string name="system_decrease" formatted="false">"Smanji"</string>
+    <string name="system_delete" formatted="false">"Obriši"</string>
+    <string name="system_done" formatted="false">"Gotovo"</string>
+    <string name="system_increase" formatted="false">"Povećaj"</string>
+    <string name="system_moveDown" formatted="false">"Pomeri nadole"</string>
+    <string name="system_moveUp" formatted="false">"Pomeri nagore"</string>
+    <string name="system_nextMonth" formatted="false">"Sledeći mesec"</string>
+    <string name="system_ok" formatted="false">"U redu"</string>
+    <string name="system_previousMonth" formatted="false">"Prethodni mesec"</string>
+    <string name="system_sheet" formatted="false">"List"</string>
+    <string name="system_sidebar" formatted="false">"Bočna traka"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"urađeno"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"neurađeno"</string>
     <string name="tasks_action_complete" formatted="false">"Označi kao urađeno"</string>

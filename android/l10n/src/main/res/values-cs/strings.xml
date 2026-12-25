@@ -1793,6 +1793,27 @@
     <string name="sync_firstSync_message" formatted="false">"Sloučit ponechá vše z obou stran. Ostatní možnosti smažou položky, které jsou jen na druhé straně."</string>
     <string name="sync_firstSync_title" formatted="false">"Data v tomto zařízení i na Disku Google"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Použít Disk Google"</string>
+    <string name="system_back" formatted="false">"Zpět"</string>
+    <string name="system_cancel" formatted="false">"Zrušit"</string>
+    <string name="system_clear" formatted="false">"Smazat text"</string>
+    <string name="system_close" formatted="false">"Zavřít"</string>
+    <string name="system_color_blue" formatted="false">"Modrá"</string>
+    <string name="system_color_green" formatted="false">"Zelená"</string>
+    <string name="system_color_grid" formatted="false">"Mřížka"</string>
+    <string name="system_color_red" formatted="false">"Červená"</string>
+    <string name="system_color_sliders" formatted="false">"Posuvníky"</string>
+    <string name="system_color_spectrum" formatted="false">"Spektrum"</string>
+    <string name="system_decrease" formatted="false">"Snížit"</string>
+    <string name="system_delete" formatted="false">"Smazat"</string>
+    <string name="system_done" formatted="false">"Hotovo"</string>
+    <string name="system_increase" formatted="false">"Zvýšit"</string>
+    <string name="system_moveDown" formatted="false">"Posunout dolů"</string>
+    <string name="system_moveUp" formatted="false">"Posunout nahoru"</string>
+    <string name="system_nextMonth" formatted="false">"Další měsíc"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Předchozí měsíc"</string>
+    <string name="system_sheet" formatted="false">"Okno"</string>
+    <string name="system_sidebar" formatted="false">"Postranní panel"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"hotový"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"nehotový"</string>
     <string name="tasks_action_complete" formatted="false">"Označit jako hotové"</string>
