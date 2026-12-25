@@ -226,7 +226,7 @@ if arguments.count == 4, arguments[2] == "verify" {
 } else if arguments.count == 6, arguments[2] == "fuzz" {
     try json(try fuzz(Int(arguments[3])!, seed: UInt64(arguments[4])!)).write(to: URL(fileURLWithPath: arguments[5]))
 } else if arguments.count == 3, arguments[2] == "formats" {
-    try json(formats()).write(to: out.appending(path: "formats.json"))
+    try writeFormats()
 } else {
     let labels = ExportLabels(date: "Date", start: "Start", end: "End", subject: "Subject", room: "Room", teacher: "Teacher", change: "Change") {
         $0.status == .scheduled ? "" : ([$0.status.rawValue] + $0.reasons.map(\.rawValue)).joined(separator: ", ")
@@ -284,6 +284,6 @@ if arguments.count == 4, arguments[2] == "verify" {
     }
     try json(parsed).write(to: out.appending(path: "import.json"))
     try json(try fuzz(120, seed: 1)).write(to: out.appending(path: "import-fuzz.json"))
-    try json(formats()).write(to: out.appending(path: "formats.json"))
+    try writeFormats()
     print(parsed.count, "import fixtures")
 }
