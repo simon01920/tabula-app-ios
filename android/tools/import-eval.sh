@@ -17,13 +17,20 @@ done
 [ -n "$dev" ] || { echo "Tabula_Ref is not running"; exit 1; }
 a() { "$adb" -s "$dev" "$@"; }
 a install -r -g "$(cygpath -w "${APK:-$here/app/build/outputs/apk/debug/app-debug.apk}")" > /dev/null
-dir=/sdcard/Android/data/sk.simondev.tabula/files/import-eval
-a shell am force-stop sk.simondev.tabula
-a shell "rm -rf $dir; mkdir -p $dir"
-for f in "${PICTURES:-$here/../Packages/TimetableCore/Tests/Fixtures/import-images}"/*.jpg; do a push "$(cygpath -w "$f")" "$dir/" > /dev/null; done
-a shell am start -W -n sk.simondev.tabula/.MainActivity --es TabulaScreen debug.import-eval --es TabulaSeed secondary > /dev/null
-for _ in $(seq 150); do if a shell "[ -f $dir/done.txt ]"; then break; fi; sleep 2; done
-a shell "[ -f $dir/done.txt ]" || { echo "not finished"; a logcat -d -b crash | tail -30; exit 1; }
-a pull "$dir/." "$(cygpath -w "$out")" > /dev/null
+pkg=sk.simondev.tabula; dir=files/import-eval; tmp=/data/local/tmp/import-eval
+app() { a shell run-as $pkg "$@"; }
+a shell am force-stop $pkg
+a shell "rm -rf $tmp; mkdir -p $tmp; chmod 777 $tmp"
+for f in "${PICTURES:-$here/../Packages/TimetableCore/Tests/Fixtures/import-images}"/*.jpg; do a push "$(cygpath -w "$f")" "$tmp/" > /dev/null; done
+a shell "chmod 666 $tmp/*"
+app rm -rf $dir; app mkdir -p $dir; app sh -c "'cp $tmp/*.jpg $dir/'"
+a shell am start -W -n $pkg/.MainActivity --es TabulaScreen debug.import-eval --es TabulaSeed secondary > /dev/null
+for _ in $(seq 150); do
+  if app ls $dir/done.txt > /dev/null 2>&1; then break; fi
+  if [ -z "$(a shell pidof $pkg | tr -d '\r')" ]; then echo CRASHED; a logcat -d -b crash | tail -30; exit 1; fi
+  sleep 2
+done
+app rm -f $dir/*.jpg || true
+a exec-out run-as $pkg sh -c "'cd $dir && tar cf - *.json done.txt'" | tar xf - -C "$out"
 cat "$out/done.txt"
-a shell "rm -rf $dir"
+app rm -rf $dir; a shell rm -rf $tmp

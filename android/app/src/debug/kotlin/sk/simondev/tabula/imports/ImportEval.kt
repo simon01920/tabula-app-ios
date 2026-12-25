@@ -10,7 +10,7 @@ import sk.simondev.tabula.design.Text
 import java.io.File
 
 /**
- * Runs the real pipeline over `files/import-eval/<name>.jpg` in the app's external folder and writes `<name>.json` (what `ImportImageEvalTests` scores)
+ * Runs the real pipeline over `files/import-eval/<name>.jpg` in the app's private folder and writes `<name>.json` (what `ImportImageEvalTests` scores)
  * and `<name>.raw.json` (what the recogniser returned). See `android/tools/import-eval.sh`.
  */
 @Composable
@@ -18,7 +18,7 @@ internal fun ImportEval() {
     val context = LocalContext.current
     var status by remember { mutableStateOf("running") }
     LaunchedEffect(Unit) {
-        val directory = File(context.getExternalFilesDir(null), "import-eval")
+        val directory = File(context.filesDir, "import-eval")
         val times = StringBuilder()
         for (file in directory.listFiles { file -> file.extension == "jpg" }.orEmpty().sorted()) {
             val image = ImportImageLoader.decode { ImageDecoder.createSource(file) } ?: continue
