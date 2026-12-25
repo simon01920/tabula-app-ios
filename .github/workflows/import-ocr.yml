@@ -16,18 +16,21 @@ concurrency:
   cancel-in-progress: true
 jobs:
   ocr:
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run Vision over the pictures
-        env:
-          DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
         run: |
+          sw_vers; swift --version
           cp App/Sources/Import/VisionTableReader.swift Tools/import-ocr/Sources/ImportOCR/
           swift run -c release --package-path Tools/import-ocr ImportOCR Packages/TimetableCore/Tests/Fixtures/import-images "$RUNNER_TEMP/ocr"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: import-ocr
+          name: import-ocr-${{ matrix.runner }}
           path: ${{ runner.temp }}/ocr
