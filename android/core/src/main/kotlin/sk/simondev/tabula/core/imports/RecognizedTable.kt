@@ -1,5 +1,6 @@
 package sk.simondev.tabula.core.imports
 
+import java.text.Normalizer
 import sk.simondev.tabula.core.support.*
 
 // The seam between the text recogniser (app) and the import parser. The adapter fills a `RecognizedTable` with loose
@@ -105,7 +106,7 @@ data class RecognizedTable(
                 if (cell.row !in 0 until maxIndex || cell.column !in 0 until maxIndex || !seen.add(cell.row * maxIndex + cell.column)) continue
                 result.add(cell.copy(
                     rowSpan = cell.rowSpan.coerceIn(1, maxSpan), columnSpan = cell.columnSpan.coerceIn(1, maxSpan),
-                    confidence = clamp(cell.confidence), text = cell.text.prefixCharacters(maxText),
+                    confidence = clamp(cell.confidence), text = text(cell.text),
                 ))
             }
             return result
@@ -117,10 +118,13 @@ data class RecognizedTable(
         fun lines(lines: List<RecognizedLine>): List<RecognizedLine> =
             lines.asSequence().filter { isSane(it.box) }.take(maxItems).map { line ->
                 line.copy(
-                    confidence = clamp(line.confidence), text = ImportText.singleScript(line.text.prefixCharacters(maxText)),
+                    confidence = clamp(line.confidence), text = ImportText.singleScript(text(line.text)),
                     cell = line.cell?.takeIf(::isSane), flat = line.flat?.takeIf(::isSane),
                 )
             }.toList()
+
+        /** Composed, because Swift's patterns match "é" as one letter however it is written and ours do not. */
+        private fun text(text: String): String = Normalizer.normalize(text.prefixCharacters(maxText), Normalizer.Form.NFC)
 
         private fun clamp(value: Double): Double = if (value.isFinite()) value.coerceIn(0.0, 1.0) else 0.0
     }

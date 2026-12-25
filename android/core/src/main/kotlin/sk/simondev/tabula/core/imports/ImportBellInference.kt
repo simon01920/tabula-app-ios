@@ -9,11 +9,13 @@ object ImportBellInference {
 
     // "8h00" is French; "1:00 p.m." / "1:00PM" / "1 PM" is 12-hour ("302 Pm" is a room and a teacher). The lookarounds are
     // Unicode word boundaries (no break inside "3.30" or "a.b"), which `\b` of java.util.regex is not.
-    private const val wordStart = """(?<![\p{L}\p{M}\p{N}_])(?<!\p{Nd}[.,;'])"""
-    private const val wordEnd = """(?![\p{L}\p{M}\p{N}_])(?![.'’·]\p{L})"""
+    // Ideographs and hiragana are words of one character: "10 AM第3节" has a boundary after AM.
+    private const val wordCharacter = """[[\p{L}\p{M}\p{Nd}\p{Nl}_]&&[^\p{script=Han}\p{script=Hiragana}]]"""
+    private const val wordStart = """(?<!$wordCharacter)(?<!\p{Nd}[.,;'])"""
+    private const val wordEnd = """(?!$wordCharacter)(?![.'’·][\p{L}&&[^\p{script=Han}\p{script=Hiragana}]])"""
     private val timePattern = Regex(
-        """(\p{Nd}{1,2})[:.h](\p{Nd}{2})(?!\p{Nd})(?:$WS?([AaPp])\.?$WS?[Mm]$wordEnd\.?)?""" +
-            """|$wordStart(\p{Nd}{1,2})$WS?(AM|PM|am|pm|a\.m|p\.m)$wordEnd\.?""",
+        """($DIGIT{1,2})[:.h]($DIGIT{2})(?!$DIGIT)(?:$WS?([AaPp])\.?$WS?[Mm]$wordEnd\.?)?""" +
+            """|$wordStart($DIGIT{1,2})$WS?(AM|PM|am|pm|a\.m|p\.m)$wordEnd\.?""",
     )
 
     private val periodWords: Set<String> = listOf(
@@ -101,7 +103,7 @@ object ImportBellInference {
         val known = starts.indices.filter { starts[it] != null }
         if (known.isEmpty()) return assumed(numbers) to listOf(ImportNotice.timesAssumed)
         val step = known.zipWithNext { a, b -> starts[a]!!.minutes(starts[b]!!) / (b - a) }.minOrNull() ?: 55
-        val length = mostCommon(starts.indices.mapNotNull { index -> ends[index]?.let { starts[index]!!.minutes(it) } })
+        val length = mostCommon(starts.indices.mapNotNull { index -> ends[index]?.let { starts[index]?.minutes(it) } })
             ?: standardLengths.firstOrNull { it in step - 20..step } ?: maxOf(5, step - 5)
         // Interpolate missing starts from the nearest known start.
         val source = MutableList(starts.size) { ImportTimeSource.printed }
@@ -157,3 +159,7 @@ object ImportBellInference {
 
 /** `\s` of the iOS patterns: Unicode white space (java.util.regex means ASCII on the JVM). */
 internal const val WS = """[\s\p{Z}\x0B\x85]"""
+
+/** `\d` of the iOS patterns: everything with a numeric value, also "²", "Ⅳ" and the Chinese numerals. */
+internal const val DIGIT =
+    "[\\p{N}㐅㒃㠪㭍一七万三两九二五亖京亿什仟仨伍佰俩倆億兆兩八六十千卄卅卌叁参參叄四壱壹幺廾廿弌弍弎弐拐拾捌柒洞漆玖百皕秭肆萬貮貳贰鈎钩阡陆陌陸零]"
