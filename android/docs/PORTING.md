@@ -39,6 +39,41 @@ Keep the why-comments that still apply; drop Apple API notes and phase history.
 | ICU date formats | the interface in `:logic` Formatting: `android.icu` in the app, `icu4j` in tests |
 | `LocalizedText`, `String(localized:)` | the iOS catalog key through `context.l10n("key", args)`; never a literal text |
 
+### Core types (`:core`), decided in stage 1
+Names stay Swift's, including lowerCamel enum constants and static members (`EntityType.lesson`, `LessonType.lab`,
+`ColorValue.white`, `LocalDate.earliest`). Union cases are nested classes with a capital: `.period(id, span: 2)` →
+`LessonSlot.Period(id, span = 2)`, `.none` → `RotationScheme.None`.
+
+| Swift | Kotlin |
+|---|---|
+| `Lesson.ID` | `EntityID<Lesson>` (value class, `.uuid`, `.uuidString`); `EntityID.parse("…")`; new: `ids.next()` |
+| `uuid.uuidString`, `UUID(uuidString:)` | `uuid.uuidString`, `parseUUID(s)` (`model.EntityID.kt`). Never `UUID.toString()`, `UUID.fromString`, `UUID.compareTo` for data |
+| failable `init?` | a companion function that returns null: `LocalDate.of(y, m, d)`, `LocalDate.parse("2026-10-06")`, `LocalDate.ofDays(n)`, `LocalTime.of(8, 0)`, `LocalTime.of(minuteOfDay)`, `LocalTime.parse("08:00")`, `Weekday.of(1)`, `Weekday.ofFoundation(1)`, `ColorValue.of("#E53935")`, `HLCTimestamp.parse(s)`, `CalendarContext.of("Europe/Bratislava", Weekday.monday)` |
+| `LocalDate`, `LocalTime`, `LocalDateTime`, `Weekday`, `ISOWeek`, `LocalDateRange` | our own types in `core.calendar` (saturating arithmetic, minute precision); `.java` gives the `java.time` value for formatters, `LocalDate.of(javaDate)` the way back. `month` is an Int 1…12 |
+| `date.adding(days: 1)`, `a.days(to: b)`, `range.contains(d)` | `date.adding(days = 1)`, `a.days(to = b)`, `d in range`; `range.days` is a lazy `Sequence` |
+| `Date`, `DateInterval`, `TimeInterval` | `Instant`, `core.calendar.DateInterval`, `Double` seconds |
+| `TimeZone(identifier:)` | `timeZone("…"): ZoneId?` |
+| `Int` | `Int` (32-bit; a larger stored number is a `DecodingError`); `Int64` → `Long`, `UInt32`/`UInt64` → `UInt`/`ULong` |
+| `Data` | `ByteArray` in functions, `support.Data` (value equality) in data-class fields |
+| changing a struct | `lesson.copy(room = "101")`; nested: `db.copy(lessons = db.lessons.map { … })` |
+| `mutating func setX(_:)` | `withX(…)` returning the copy (`withAbsenceSettings`, `withFields`, `withTracked`) |
+| `inout ids`, `inout clock` | stateful objects passed along: `IDGenerator`, `TimestampClock` |
+| `EntityMeta` | data class; `EntityMeta.created(at = clock.tick(now))`; never edit clocks by hand, go through `MutationStamper` |
+| `SyncEntity` (`E.entityType`) | interface with `id`, `meta`, `entityType`, `isDeleted`, `withMeta`; the static side is the companion, a `SyncEntityType<E>` |
+| open vocabulary | value class with `rawValue`, `isKnown`, `effective`; `LessonType("colloquium")`, `LessonType.knownValues` |
+| closed `enum: String` | `enum class`; `name` is the raw value, `entries` = `allCases` |
+| `Codable` | `toJSON(): JSONValue` and a companion `JSONDecodable<T>` (`fromJSON`). Helpers in `support/CodingSupport.kt`: `jsonObject("id" to id, …)` (omits nulls, sorts sets), `json.need("id", EntityID.json())`, `json.opt("notes", Decode.string)`, `Decode.list(…)`. No `@Serializable` |
+| `TabulaJSON.makeEncoder().encode(x)` | `TabulaJSON.encode(x)` (`ByteArray`), `encodeToString(x)`; `pretty = true` for backups |
+| `makeDecoder().decode(T.self, from:)`, `decodeUntrusted` | `TabulaJSON.decode(T, bytes)`; checks the nesting depth always |
+| `JSONValue` | `JSONValue.Null/Bool/Integer/Real/Text/Array/Object`; `.double` = `Real`, `.string` = `Text` |
+| `String <`, `strings.sorted()` | `compareScalars(a, b)`, `strings.sortedByScalars()` wherever the order is persisted, hashed or shared |
+| `PaddedNumber` | `padStart(n, '0')` |
+| `LocalizedArgument.string/.text` | `LocalizedArgument.Text/.Localized` (`Integer`, `Date`, `Time` as is) |
+| `Conflict(kind:date:occurrenceIDs:)` | `Conflict.of(kind, date, ids)` (sorts the IDs) |
+| `AbsenceCounter.maxAllowance` | `AbsenceSettings.maxAllowance` |
+| `db.validate()`, `task.nextOccurrence(…)`, `rule.nextDate(after:)`, `settings.absenceSettings`, `color.preferredTextColor` | extension functions/properties with the same names: import them |
+| repository (`actor`, `async`) | `@Synchronized` blocking functions on `java.io.File`; call them on `Dispatchers.IO` |
+
 Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<area>/<lang>.json`
 for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never edit generated files.
 
