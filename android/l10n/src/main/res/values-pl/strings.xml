@@ -1812,6 +1812,7 @@
     <string name="system_nextMonth" formatted="false">"Następny miesiąc"</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Poprzedni miesiąc"</string>
+    <string name="system_refresh" formatted="false">"Odśwież"</string>
     <string name="system_sheet" formatted="false">"Arkusz"</string>
     <string name="system_sidebar" formatted="false">"Pasek boczny"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"ukończone"</string>

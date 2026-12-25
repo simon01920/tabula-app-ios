@@ -173,7 +173,7 @@ fun NavigationStack(navigator: Navigator = rememberNavigator(), root: @Composabl
                     val page: @Composable () -> Unit = {
                         CompositionLocalProvider(LocalIsActive provides (active && above == null), LocalPageDepth provides index + 1, LocalNavigator provides navigator) {
                             // Not what the pushing row had around it.
-                            if (entry == null) root() else Fresh(LocalTraits.current.isElevated, safe, entry.content)
+                            if (entry == null) root() else CompositionLocalProvider(LocalDismiss provides { navigator.pop(entry) }) { Fresh(LocalTraits.current.isElevated, safe, entry.content) }
                         }
                     }
                     entry?.locals?.let { CompositionLocalProvider(it, page) } ?: page()
@@ -228,7 +228,7 @@ fun NavigationPage(
     titleContent: (@Composable () -> Unit)? = null,
     leadingTitle: Boolean = false,
     titleMenu: (@Composable MenuScope.() -> Unit)? = null,
-    background: Color = DesignTokens.Surface.page,
+    background: Color = Surface.page,
     bottomBar: (@Composable () -> Unit)? = null,
     hidesBack: Boolean = false,
     content: @Composable () -> Unit,
@@ -394,11 +394,11 @@ fun TabView(tabs: List<TabItem>, selection: Int, onSelect: (Int) -> Unit) {
     val nav = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
     // iOS puts the bar 21pt above the edge, over the home indicator; a three-button bar needs its own room.
     val margin = if (nav > 30.dp) nav + 8.dp else 21.dp
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(Surface.page)) {
         val wide = maxWidth >= 600.dp && maxHeight >= 480.dp
         var sidebar by remember { mutableStateOf(false) }
         val side by animateFloatAsState(if (wide && sidebar) 1f else 0f, spring(1f, 300f))
-        val inner = if (wide) SafeArea(safe.top + 54.dp, safe.bottom) else SafeArea(safe.top, margin + 62.dp + 8.dp)
+        val inner = if (wide) SafeArea(safe.top + 54.dp * (1f - side), safe.bottom) else SafeArea(safe.top, margin + 62.dp + 8.dp)
         Box(Modifier.fillMaxSize().padding(start = 320.dp * side).hazeSource(haze)) {
             for (i in visited.sorted()) key(i) {
                 Box(Modifier.fillMaxSize().present(i == selection)) {

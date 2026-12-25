@@ -1734,6 +1734,7 @@
     <string name="system_nextMonth" formatted="false">"Следећи месец"</string>
     <string name="system_ok" formatted="false">"У реду"</string>
     <string name="system_previousMonth" formatted="false">"Претходни месец"</string>
+    <string name="system_refresh" formatted="false">"Освежи"</string>
     <string name="system_sheet" formatted="false">"Лист"</string>
     <string name="system_sidebar" formatted="false">"Бочна трака"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"урађено"</string>

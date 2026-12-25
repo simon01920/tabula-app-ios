@@ -35,7 +35,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.currentCompositionLocalContext
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
@@ -148,6 +150,20 @@ private fun blocksTouches() = Modifier.pointerInput(Unit) { detectTapGestures {}
 
 enum class Detent { Medium, Large }
 
+/** `@Environment(\.dismiss)`: closes the sheet or cover this is in, or pops the pushed page. */
+val LocalDismiss = compositionLocalOf<() -> Unit> { {} }
+
+private class SheetLock { var locked by mutableStateOf(false); var onAttempt: () -> Unit = {} }
+private val LocalSheetLock = compositionLocalOf<SheetLock?> { null }
+
+/** `.interactiveDismissDisabled(_:)` from inside a sheet. Android back then runs [onAttempt] (e.g. asks to discard). */
+@Composable
+fun InteractiveDismissDisabled(disabled: Boolean, onAttempt: () -> Unit = {}) {
+    val lock = LocalSheetLock.current ?: return
+    SideEffect { lock.locked = disabled; lock.onAttempt = onAttempt }
+    DisposableEffect(lock) { onDispose { lock.locked = false } }
+}
+
 /**
  * `.sheet(isPresented:)` with `.presentationDetents`. [onDismiss] must set the state to false. [dismissDisabled] =
  * `.interactiveDismissDisabled`: swipe and back do not close it; Android back then calls [onDismissAttempt].
@@ -180,11 +196,13 @@ fun <T : Any> Sheet(
         val scope = rememberCoroutineScope()
         val close by rememberUpdatedState(onDismiss)
         val safe = LocalSafeAreaRoot()
-        val blocked by rememberUpdatedState(dismissDisabled)
+        val lock = remember { SheetLock() }
+        val fixed by rememberUpdatedState(dismissDisabled)
+        val blocked by remember { derivedStateOf { fixed || lock.locked } }
         PredictiveBackHandler(LocalIsActive.current) { events ->
             try {
                 events.collect { if (!blocked) hidden.snapTo(it.progress * .15f) }
-                if (blocked) onDismissAttempt() else close()
+                if (!blocked) close() else if (lock.locked) lock.onAttempt() else onDismissAttempt()
             } catch (e: CancellationException) { scope.launch { hidden.animateTo(0f, appear) }; throw e }
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -235,7 +253,7 @@ fun <T : Any> Sheet(
                 val open = ((mediumTop - top.value) / (mediumTop - largeTop)).coerceIn(0f, 1f).let { if (Detent.Medium in detents) it else 1f }
                 val margin = if (wide) 0.dp else lerp(8.dp, 0.dp, open)
                 val radius = lerp(35.dp, 38.dp, open); val bottomRadius = if (wide) 38.dp else lerp(48.dp, 0.dp, open)
-                val page = if (background != Color.Unspecified) background else DesignTokens.Surface.page
+                val page = if (background != Color.Unspecified) background else Surface.page
                 val title = l10n("system.sheet")
                 Column(
                     Modifier.align(if (wide) Alignment.TopCenter else Alignment.TopStart)
@@ -246,11 +264,11 @@ fun <T : Any> Sheet(
                         .clip(ContinuousRoundedCornerShape(radius, radius, bottomRadius, bottomRadius)).background(page)
                         .nestedScroll(nested)
                         .draggable(rememberDraggableState { drag(it) }, Orientation.Vertical, onDragStopped = { release(it) })
-                        .semantics { paneTitle = title; if (!dismissDisabled) dismiss { close(); true } }
+                        .semantics { paneTitle = title; if (!blocked) dismiss { close(); true } }
                         .then(blocksTouches()),
                 ) {
                     Box(Modifier.fillMaxSize()) {
-                        content(current)
+                        CompositionLocalProvider(LocalDismiss provides { close() }, LocalSheetLock provides lock) { content(current) }
                         if (showsGrabber) Box(Modifier.align(Alignment.TopCenter).padding(top = 5.5.dp).size(58.dp, 4.dp).background(Color.tertiary, CapsuleShape))
                     }
                 }
@@ -281,7 +299,7 @@ fun FullScreenCover(isPresented: Boolean, onDismiss: () -> Unit, content: @Compo
     Overlay {
         OnBack { onDismiss() }
         Fresh(elevated = false, safe = LocalSafeAreaRoot()) {
-            Box(Modifier.fillMaxSize().graphicsLayer { translationY = hidden.value * size.height }.background(DesignTokens.Surface.page).then(blocksTouches())) { content() }
+            Box(Modifier.fillMaxSize().graphicsLayer { translationY = hidden.value * size.height }.background(Surface.page).then(blocksTouches())) { CompositionLocalProvider(LocalDismiss provides onDismiss, content = content) }
         }
     }
 }

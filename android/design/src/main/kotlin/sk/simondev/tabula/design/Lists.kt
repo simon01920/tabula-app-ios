@@ -1,17 +1,23 @@
 package sk.simondev.tabula.design
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
@@ -22,17 +28,34 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 /** Set by [NavigationPage] for the scrolling content in it. */
 internal class PageScroll(val largeTitle: (@Composable () -> Unit)?) {
@@ -150,6 +173,68 @@ class ListScope internal constructor(private val lazy: LazyListScope, private va
 
     /** Content outside any card (a banner, a full-width button). */
     fun item(key: Any? = null, content: @Composable () -> Unit) { count++; lazy.item(key) { content() } }
+}
+
+/** `Divider()`. */
+@Composable
+fun Divider(modifier: Modifier = Modifier) = Box(modifier.fillMaxWidth().height(1.dp).background(Color.separator))
+
+/** `.refreshable { }` around a [Form] or [GroupedList]: pull down past the top. */
+@Composable
+fun Refreshable(onRefresh: suspend () -> Unit, content: @Composable () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val haptics = rememberHaptics()
+    val pull = remember { Animatable(0f) }
+    var running by remember { mutableStateOf(false) }
+    val refresh by rememberUpdatedState(onRefresh)
+    val trigger = with(LocalDensity.current) { 90.dp.toPx() }
+    fun start() {
+        if (running) return
+        running = true; haptics.impact()
+        scope.launch { try { pull.animateTo(trigger * .6f); refresh() } finally { running = false; pull.animateTo(0f) } }
+    }
+    val nested = remember(trigger) {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                if (running || available.y >= 0 || pull.value <= 0f) return Offset.Zero
+                val used = maxOf(available.y, -pull.value)
+                scope.launch { pull.snapTo(pull.value + used) }
+                return Offset(0f, used)
+            }
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                if (running || available.y <= 0 || source != NestedScrollSource.UserInput) return Offset.Zero
+                scope.launch { pull.snapTo((pull.value + available.y * .5f).coerceAtMost(trigger * 1.4f)) }
+                return available
+            }
+            override suspend fun onPreFling(available: Velocity): Velocity {
+                if (!running) { if (pull.value >= trigger) start() else if (pull.value > 0f) pull.animateTo(0f) }
+                return Velocity.Zero
+            }
+        }
+    }
+    val label = l10n("system.refresh")
+    Box(Modifier.fillMaxSize().nestedScroll(nested).semantics { customActions = listOf(CustomAccessibilityAction(label) { start(); true }) }) {
+        Box(Modifier.fillMaxSize().graphicsLayer { translationY = pull.value }) { content() }
+        if (pull.value > 0f) Box(
+            Modifier.align(Alignment.TopCenter).padding(top = LocalSafeArea.current.top)
+                .graphicsLayer { translationY = pull.value - 40.dp.toPx(); alpha = (pull.value / trigger * 1.7f).coerceAtMost(1f) },
+        ) { ProgressView() }
+    }
+}
+
+/** `readableWidth()`: one centred column of at most 672 dp on wide screens. */
+@Composable
+fun ReadableWidth(content: @Composable () -> Unit) =
+    Box(Modifier.fillMaxSize(), Alignment.TopCenter) { Box(if (AdaptiveLayout.isStacked) Modifier else Modifier.widthIn(max = 672.dp)) { content() } }
+
+/** `NavigationSplitView` / `.inspector` once the screen decided to split: two pages side by side, [side] has a fixed width. */
+@Composable
+fun SplitView(side: @Composable () -> Unit, main: @Composable () -> Unit, sideWidth: Dp = 360.dp, sideAtEnd: Boolean = false) = Row(Modifier.fillMaxSize()) {
+    val panel: @Composable () -> Unit = { Box(Modifier.width(sideWidth).fillMaxHeight()) { side() } }
+    val line: @Composable () -> Unit = { Box(Modifier.width(1.dp).fillMaxHeight().background(Color.separator)) }
+    if (!sideAtEnd) { panel(); line() }
+    Box(Modifier.weight(1f).fillMaxHeight()) { main() }
+    if (sideAtEnd) { line(); panel() }
 }
 
 /** `ContentUnavailableView`. Centred in the free space; [actions] are the buttons under the text. */

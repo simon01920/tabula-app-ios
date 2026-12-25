@@ -1656,6 +1656,7 @@
     <string name="system_nextMonth" formatted="false">"Next month"</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Previous month"</string>
+    <string name="system_refresh" formatted="false">"Refresh"</string>
     <string name="system_sheet" formatted="false">"Sheet"</string>
     <string name="system_sidebar" formatted="false">"Sidebar"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"done"</string>

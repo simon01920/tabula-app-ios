@@ -140,7 +140,7 @@ private class RowLines { var tops = IntArray(0); var bottoms = IntArray(0); var 
 /** The card with its rows. [first]/[last]: whether this piece holds the card's top/bottom edge (lazy lists split a card). */
 @Composable
 internal fun CardRows(first: Boolean = true, last: Boolean = true, background: Color = Color.Unspecified, content: @Composable () -> Unit) {
-    val fill = background.takeOrElse { DesignTokens.Surface.card }
+    val fill = background.takeOrElse { Surface.card }
     val line = Color.separator
     var lines by remember { mutableStateOf(RowLines()) }
     val shape = remember(first, last) {

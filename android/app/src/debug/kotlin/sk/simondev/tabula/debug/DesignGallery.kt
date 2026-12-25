@@ -29,6 +29,8 @@ import sk.simondev.tabula.core.model.SubjectSymbol
 import sk.simondev.tabula.core.theme.ColorValue
 import sk.simondev.tabula.core.theme.contrastRatio
 import sk.simondev.tabula.design.*
+import sk.simondev.tabula.logic.theme.AppSymbol
+import sk.simondev.tabula.logic.theme.DesignTokens
 
 /** The design system on one screen (`debug.design`, like DesignSystemDebugScreen.swift) with tabs for the other parts. */
 @Composable
@@ -84,7 +86,7 @@ private fun TokensPage() = NavigationPage("Design system", TitleMode.Large) {
             Text("Ľúbozvučný šťastný žriebäť · Příliš žluťoučký kůň · Zażółć gęślą jaźń · Őrült fűző · Țânțar · Щастя їжак · Ђорђе љуљашка")
             Text("時間割 課程表 · 日本語 中文")
         }
-        Section("AdaptiveStack + ScaledIcon on a card", background = DesignTokens.Surface.page) {
+        Section("AdaptiveStack + ScaledIcon on a card", background = Surface.page) {
             AdaptiveStack(Modifier.fillMaxWidth().cardSurface().padding(12.dp), spacing = 12.dp) {
                 ScaledIcon(AppSymbol.room, color = Color.ink)
                 Column { Text("Elementary school", font = TypeScale.rowTitle); Text("Big tiles, simple words", font = Font.subheadline, color = Color.pencil) }

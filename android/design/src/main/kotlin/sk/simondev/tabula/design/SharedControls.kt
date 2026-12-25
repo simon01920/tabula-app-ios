@@ -13,10 +13,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import sk.simondev.tabula.logic.theme.DesignTokens
 
 /** `cardSurface()`: the card colour with a continuous rounded shape. */
 @Composable
-fun Modifier.cardSurface(cornerRadius: Dp = DesignTokens.Surface.cornerRadius): Modifier = background(DesignTokens.Surface.card, ContinuousShape(cornerRadius))
+fun Modifier.cardSurface(cornerRadius: Dp = Surface.cornerRadius): Modifier = background(Surface.card, ContinuousShape(cornerRadius))
 
 /** "Pro" on a Pro-only option. Not a button: it explains why the option is unavailable. */
 @Composable

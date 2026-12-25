@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 /** Routes for `android/tools/shot.sh`. The design gallery's parts can be opened one by one. */
 val debugScreens: Map<String, @Composable () -> Unit> = mapOf(
     "debug.design" to { DesignGallery(0) },
-    "debug.design.replica" to { DesignGallery(4) },
     "debug.design.controls" to { DesignGallery(1) },
     "debug.design.icons" to { DesignGallery(2) },
     "debug.design.editor" to { DesignGallery(3) },
@@ -20,5 +19,6 @@ val debugScreens: Map<String, @Composable () -> Unit> = mapOf(
     "debug.design.time" to { OverlaySample("time") },
     "debug.design.color" to { OverlaySample("color") },
     "debug.design.medium" to { OverlaySample("medium") },
+    "debug.design.scaffold" to { OverlaySample("editor") },
     "debug.design.push" to { OverlaySample("push") },
 )
