@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - App/Sources/Import/VisionTableReader.swift
+      - Packages/TimetableCore/Sources/TimetableCore/Import/**
       - Packages/TimetableCore/Tests/Fixtures/import-images/*.jpg
       - Tools/import-ocr/**
       - .github/workflows/import-ocr.yml
