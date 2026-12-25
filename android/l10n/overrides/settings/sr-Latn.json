@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "Tabula koristi fontove, simbole i biblioteke otvorenog koda. Njihova obaveštenja o licencama navedena su ispod.",
+ "settings.backup.automatic.footer": "Tabula ovde čuva kopiju vaših podataka pre nego što ih vraćanje zameni. Tabula čuva najmanje 5 najnovijih kopija svake vrste, a starije briše posle 30 dana. Dodirnite kopiju da biste je sačuvali kao datoteku; da biste joj se vratili, koristite Vrati iz rezervne kopije…."
+}

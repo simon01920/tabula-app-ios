@@ -1333,7 +1333,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"O oră depășește ultima oră a zilei și a fost scurtată."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"O altă modificare pentru această zi o înlocuiește pe aceasta."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Această modificare provine dintr-o versiune mai nouă a aplicației Tabula și este ignorată."</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula nu include biblioteci terțe, deci nu există notificări de licență de afișat."</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula folosește fonturi, simboluri și biblioteci open-source. Notele lor de licență sunt afișate mai jos."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Mulțumiri"</string>
     <string name="settings_about_build" formatted="false">"Versiune de build"</string>
     <string name="settings_about_feedback" formatted="false">"Trimite feedback"</string>
@@ -1362,7 +1362,7 @@
     <string name="settings_absences_title" formatted="false">"Absențe"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Previzualizare"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula salvează aici o copie a datelor tale înainte ca o restaurare să le înlocuiască. Tabula păstrează cel puțin cele mai noi 5 copii de fiecare tip și le șterge pe cele mai vechi după 30 de zile. Atinge o copie pentru a o partaja sau a o salva ca fișier; pentru a reveni la ea, folosește Restaurează din backup…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula salvează aici o copie a datelor tale înainte ca o restaurare să le înlocuiască. Tabula păstrează cel puțin cele mai noi 5 copii de fiecare tip și le șterge pe cele mai vechi după 30 de zile. Atinge o copie pentru a o salva ca fișier; pentru a reveni la ea, folosește Restaurează din backup…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Copii automate"</string>
     <string name="settings_backup_done_merged" formatted="false">"Backupul a fost combinat cu datele de pe acest dispozitiv."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Acest dispozitiv are acum datele din backup. O copie a datelor anterioare se află în Copii automate."</string>

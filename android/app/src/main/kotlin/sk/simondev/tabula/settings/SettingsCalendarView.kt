@@ -88,7 +88,7 @@ fun SettingsCalendarView() {
 @Composable
 fun TimeZonePickerView(selected: String) {
     val model = appModel
-    val navigator = LocalNavigator.current
+    val dismiss = LocalDismiss.current
     var query by rememberSaveable { mutableStateOf("") }
     val rows = remember(query, selected) { TimeZoneChoices.identifiers(query, selected) }
     NavigationPage(l10n("settings.calendar.timezone.zone")) {
@@ -98,7 +98,7 @@ fun TimeZonePickerView(selected: String) {
             rows(rows, { it }) { identifier ->
                 CheckRow(identifier == selected, {
                     model.apply(DatabaseMutation.settings { it.copy(timeZoneMode = TimeZoneMode.Fixed(identifier)) })
-                    navigator?.pop()
+                    dismiss()
                 }, enabled = !model.isReadOnly) { Text(TimeZoneChoices.displayName(identifier)) }
             }
         }

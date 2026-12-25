@@ -1229,7 +1229,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"その日の最後の時限を超える授業があり、短縮されました。"</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"この日の別の変更に置き換えられます。"</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"この変更は新しいバージョンのTabulaのもので、無視されます。"</string>
-    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabulaにはサードパーティのライブラリが含まれていないため、表示するライセンス表記はありません。"</string>
+    <string name="settings_about_acknowledgements_body2" formatted="false">"Tabulaはオープンソースのフォント、記号、ライブラリを使用しています。ライセンス表示は以下のとおりです。"</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"謝辞"</string>
     <string name="settings_about_build" formatted="false">"ビルド"</string>
     <string name="settings_about_feedback" formatted="false">"フィードバックを送信"</string>
@@ -1258,7 +1258,7 @@
     <string name="settings_absences_title" formatted="false">"欠席"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"プレビュー"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"復元でデータが置き換えられる前に、Tabulaはここにデータのコピーを保存します。種類ごとに少なくとも最新の5件のコピーを残し、それより古いものは30日後に削除します。コピーをタップすると共有したりファイルとして保存したりできます。元に戻すには「バックアップから復元…」を使ってください。"</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"復元でデータが置き換えられる前に、Tabulaはここにデータのコピーを保存します。種類ごとに少なくとも最新の5件のコピーを残し、それより古いものは30日後に削除します。コピーをタップするとファイルとして保存できます。元に戻すには「バックアップから復元…」を使ってください。"</string>
     <string name="settings_backup_automatic_header" formatted="false">"自動コピー"</string>
     <string name="settings_backup_done_merged" formatted="false">"バックアップをこのデバイスのデータと結合しました。"</string>
     <string name="settings_backup_done_replaced" formatted="false">"このデバイスのデータはバックアップの内容になりました。以前のデータのコピーは「自動コピー」にあります。"</string>

@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "Tabula 使用开源字体、符号和程序库。它们的许可声明列在下方。",
+ "settings.backup.automatic.footer": "在恢复替换你的数据之前，Tabula 会在此保存一份数据副本。每种副本至少保留最新的 5 份，较旧的副本会在 30 天后删除。点按副本可保存为文件；如需恢复到该副本，请使用“从备份恢复…”。"
+}

@@ -4,6 +4,11 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import sk.simondev.tabula.design.*
+import sk.simondev.tabula.logic.reminders.ReminderHealthPresentation
+import sk.simondev.tabula.logic.reminders.ReminderHealthStatus
 
 /**
  * Targets of the About & Feedback rows.
@@ -31,4 +36,16 @@ fun Context.startSafely(intent: Intent) {
     } catch (_: ActivityNotFoundException) {
     } catch (_: SecurityException) {
     }
+}
+
+/** Status symbol of a reminder check row: shape differs per status and the status word is its TalkBack text, so colour is never alone. */
+@Composable
+fun HealthStatusIcon(status: ReminderHealthStatus) {
+    val color = when (status) {
+        ReminderHealthStatus.ok -> Color.green
+        ReminderHealthStatus.info -> Color.secondary
+        ReminderHealthStatus.warning -> Color.orange
+        ReminderHealthStatus.problem -> Color.correction
+    }
+    Icon(ReminderHealthPresentation.symbolName(status), font = Font.title3, color = color, label = l10n(ReminderHealthPresentation.statusKey(status)))
 }

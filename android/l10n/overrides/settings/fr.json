@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "Tabula utilise des polices, des symboles et des bibliothèques open source. Leurs mentions de licence figurent ci-dessous.",
+ "settings.backup.automatic.footer": "Tabula enregistre ici une copie de vos données avant qu’une restauration ne les remplace. Tabula conserve au moins les 5 copies les plus récentes de chaque type et supprime les plus anciennes après 30 jours. Touchez une copie pour l’enregistrer comme fichier ; pour y revenir, utilisez Restaurer une sauvegarde…."
+}

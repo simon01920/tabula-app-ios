@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "Tabula používa písma, symboly a knižnice s otvoreným zdrojovým kódom. Ich licenčné oznámenia sú uvedené nižšie.",
+ "settings.backup.automatic.footer": "Tabula sem uloží kópiu vašich údajov predtým, ako ich obnova nahradí. Ponechá vždy aspoň 5 najnovších kópií každého druhu a staršie po 30 dňoch vymaže. Klepnutím kópiu uložíte ako súbor; ak sa k nej chcete vrátiť, použite Obnoviť zo zálohy…."
+}

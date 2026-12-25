@@ -1,0 +1,4 @@
+{
+ "settings.about.acknowledgements.body2": "Tabula uses open-source fonts, symbols and libraries. Their license notices are listed below.",
+ "settings.backup.automatic.footer": "Tabula saves a copy of your data here before a restore replaces it. It keeps at least the 5 newest copies of each kind and deletes older ones after 30 days. Tap a copy to save it as a file; to go back to it, use Restore from Backup…."
+}

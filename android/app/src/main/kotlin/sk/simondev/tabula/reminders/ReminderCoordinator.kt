@@ -1,6 +1,5 @@
 package sk.simondev.tabula.reminders
 
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -25,7 +24,3 @@ class ReminderCoordinator(private val model: AppModel, private val navigation: A
     /** Runs a re-plan that is still waiting. */
     fun sceneDidEnterBackground() {}
 }
-
-/** Placeholder of `UI/ReminderPermissionSheet.swift`. */
-@Composable
-fun ReminderPermissionSheet() {}
