@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Writes android/golden with the real Swift engine. Run inside WSL: bash android/tools/golden/run.sh
+#   run.sh verify <dir>   decode every <name>.share.txt in <dir> (made by Kotlin) and compare with android/golden
+#   run.sh cells <dir>    find the cells of every <name>.ppm in <dir>; writes <name>.cells.txt beside it
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+# shellcheck source=../../../scripts/lib/toolchain.sh
+. "$REPO_ROOT/scripts/lib/toolchain.sh"
+tabula_load_toolchain
+tabula_require swift
+SCRATCH="${TABULA_SCRATCH:-$HOME/.cache/tabula}/Golden"
+swift build -j 4 --package-path "$REPO_ROOT/android/tools/golden" --scratch-path "$SCRATCH" --product Golden
+"$SCRATCH/debug/Golden" "$REPO_ROOT" "$@"
