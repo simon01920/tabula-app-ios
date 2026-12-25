@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
@@ -20,6 +21,11 @@ object AdaptiveLayout {
     val isStacked: Boolean @Composable @ReadOnlyComposable get() = LocalTraits.current.typeSize.isAccessibilitySize
 }
 
+/** [expands]: takes the free width while the stack is a row (`.frame(maxWidth: .infinity)`, `Spacer()`). */
+class AdaptiveScope internal constructor(private val row: RowScope?) {
+    fun Modifier.expands(): Modifier = row?.run { weight(1f) } ?: this
+}
+
 /** A row that becomes a leading-aligned column (icon above text) at accessibility text sizes. */
 @Composable
 fun AdaptiveStack(
@@ -27,10 +33,10 @@ fun AdaptiveStack(
     horizontalAlignment: Alignment.Vertical = Alignment.CenterVertically,
     stackedAlignment: Alignment.Horizontal = Alignment.Start,
     spacing: Dp = 8.dp,
-    content: @Composable () -> Unit,
+    content: @Composable AdaptiveScope.() -> Unit,
 ) {
-    if (AdaptiveLayout.isStacked) Column(modifier, Arrangement.spacedBy(spacing), stackedAlignment) { content() }
-    else Row(modifier, Arrangement.spacedBy(spacing), horizontalAlignment) { content() }
+    if (AdaptiveLayout.isStacked) Column(modifier, Arrangement.spacedBy(spacing), stackedAlignment) { AdaptiveScope(null).content() }
+    else Row(modifier, Arrangement.spacedBy(spacing), horizontalAlignment) { AdaptiveScope(this).content() }
 }
 
 /** A decorative symbol that scales with the text size up to [maximum]. */
