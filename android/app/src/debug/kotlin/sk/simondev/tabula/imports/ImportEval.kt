@@ -7,6 +7,7 @@ import sk.simondev.tabula.core.support.JSONValue
 import sk.simondev.tabula.core.support.TabulaJSON
 import sk.simondev.tabula.core.support.jsonObject
 import sk.simondev.tabula.design.Text
+import sk.simondev.tabula.sharing.QRScanning
 import java.io.File
 
 /**
@@ -29,6 +30,11 @@ internal fun ImportEval() {
             val raw = TableReader.readings(image).map { (area, reading) -> jsonObject("area" to area, "reading" to reading) }
             File(directory, "${file.nameWithoutExtension}.raw.json").writeBytes(TabulaJSON.encode(JSONValue.Array(raw)))
             status = file.name
+        }
+        // Pictures of QR codes: the texts the share import reads in them.
+        for (file in directory.listFiles { file -> file.extension == "png" }.orEmpty()) {
+            val image = ImportImageLoader.decode { ImageDecoder.createSource(file) } ?: continue
+            File(directory, "${file.nameWithoutExtension}.qr.json").writeBytes(TabulaJSON.encode(JSONValue.Array(QRScanning.payloads(image).map(JSONValue::Text))))
         }
         File(directory, "done.txt").writeText(times.toString())
         status = "done"

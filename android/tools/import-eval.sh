@@ -21,16 +21,15 @@ pkg=sk.simondev.tabula; dir=files/import-eval; tmp=/data/local/tmp/import-eval
 app() { a shell run-as $pkg "$@"; }
 a shell am force-stop $pkg
 a shell "rm -rf $tmp; mkdir -p $tmp; chmod 777 $tmp"
-for f in "${PICTURES:-$here/../Packages/TimetableCore/Tests/Fixtures/import-images}"/*.jpg; do a push "$(cygpath -w "$f")" "$tmp/" > /dev/null 2>&1; done
+for f in "${PICTURES:-$here/../Packages/TimetableCore/Tests/Fixtures/import-images}"/*.{jpg,png}; do [ -f "$f" ] || continue; a push "$(cygpath -w "$f")" "$tmp/" > /dev/null 2>&1; done
 a shell "chmod 666 $tmp/*"
-app rm -rf $dir; app mkdir -p $dir; app sh -c "'cp $tmp/*.jpg $dir/'"
+app rm -rf $dir; app mkdir -p $dir; app sh -c "'cp $tmp/* $dir/'"
 a shell am start -W -n $pkg/.MainActivity --es TabulaScreen debug.import-eval --es TabulaSeed secondary > /dev/null
 for _ in $(seq 150); do
   if app ls $dir/done.txt > /dev/null 2>&1; then break; fi
   if [ -z "$(a shell pidof $pkg | tr -d '\r')" ]; then echo CRASHED; a logcat -d -b crash | tail -30; exit 1; fi
   sleep 2
 done
-app rm -f $dir/*.jpg || true
 a exec-out "run-as $pkg sh -c 'cd $dir && tar cf - *.json done.txt'" | tar xf - -C "$out"
 cat "$out/done.txt"
 app rm -rf $dir; a shell rm -rf $tmp
