@@ -34,6 +34,22 @@ class LocalizedTextRenderer(
     /** Fills already-formatted [arguments] into the text of [key] (for UI-owned keys with arguments). */
     fun format(key: String, arguments: List<CatalogArgument>): String = lookup.text(key, arguments) ?: key
 
+    /** The same with plain values: `format("tasks.due.inDays", 3)`. Whole numbers select the plural form, everything else is text. */
+    fun format(key: String, vararg arguments: Any): String = format(
+        key,
+        arguments.map {
+            when (it) {
+                is CatalogArgument -> it
+                is Int -> CatalogArgument.Integer(it.toLong())
+                is Long -> CatalogArgument.Integer(it)
+                else -> CatalogArgument.Text(it as String)
+            }
+        },
+    )
+
+    /** Joins complete phrases with the language's separator (", " or "、"), e.g. for one TalkBack sentence. */
+    fun joined(phrases: List<String>): String = phrases.joinToString(string("a11y.separator"))
+
     /** True when the catalog has no text for [key]. */
     fun isMissing(key: String): Boolean = lookup.text(key, emptyList()) == null
 
