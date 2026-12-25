@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import sk.simondev.tabula.appshell.AppRootView
@@ -18,6 +19,7 @@ import sk.simondev.tabula.logic.launch.LaunchOptions
 import sk.simondev.tabula.logic.routing.ItemLinkURL
 import sk.simondev.tabula.routing.RouteRegistry
 import sk.simondev.tabula.sharing.ShareInbound
+import sk.simondev.tabula.widgets.TabulaWidget
 
 class MainActivity : ComponentActivity() {
     private val services: AppServices get() = (application as TabulaApplication).services
@@ -35,6 +37,7 @@ class MainActivity : ComponentActivity() {
         val services = services
         val route = RouteRegistry.resolve(options.screen)
         lifecycleScope.launch { services.model.load() }
+        if (services.environment.seed == null) lifecycleScope.launch(Dispatchers.Default) { TabulaWidget.publishPreviews(applicationContext) }
         if (savedInstanceState == null) open(intent)
         setContent {
             TabulaTheme(language = app.forcedLanguage) {
@@ -59,11 +62,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        services.liveActivities.isAppActive = true
         services.model.sceneDidBecomeActive()
     }
 
     override fun onPause() {
         super.onPause()
+        services.liveActivities.isAppActive = false
         lifecycleScope.launch { services.model.flush() }
         services.widgets.flushNow()
     }

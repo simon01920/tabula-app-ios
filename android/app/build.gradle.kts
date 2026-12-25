@@ -14,6 +14,7 @@ android {
     }
     buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }   // as :logic, for its inline functions
+    testOptions { unitTests.all { it.useJUnitPlatform() } }
     buildFeatures { compose = true; buildConfig = true }
 }
 dependencies {
@@ -21,4 +22,8 @@ dependencies {
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.coroutines.android)
+    implementation(libs.glance.appwidget)
+    implementation(libs.work.runtime)
+    testImplementation(libs.junit)
+    testRuntimeOnly(libs.junit.launcher)
 }

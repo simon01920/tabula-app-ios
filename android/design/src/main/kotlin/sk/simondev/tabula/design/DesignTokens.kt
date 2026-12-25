@@ -17,6 +17,9 @@ val ColorToken.color: Color
 /** Whether we have a drawing for an SF Symbol name (a synced subject may carry any name). */
 fun AppSymbol.Companion.exists(name: String): Boolean = name in iconTable
 
+/** The drawable of an SF Symbol name, for widgets and notifications. */
+fun AppSymbol.Companion.drawable(name: String): Int? = iconTable[name]
+
 /** The Compose colour of a stored `ColorValue`. */
 fun Color(value: ColorValue): Color = Color(value.argb)
 
