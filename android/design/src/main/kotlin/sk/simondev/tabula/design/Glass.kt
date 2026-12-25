@@ -38,7 +38,7 @@ val CapsuleShape = ContinuousRoundedCornerShape(50)
 fun Modifier.glass(shape: ContinuousRoundedCornerShape = CapsuleShape, tint: Color = Color.Unspecified): Modifier {
     val traits = LocalTraits.current
     val source = LocalGlassSource.current
-    val shadowed = dropShadow(shape, Shadow(radius = 14.dp, color = Color.Black, offset = DpOffset(0.dp, 4.dp), alpha = if (traits.isDark) .3f else .07f))
+    val shadowed = dropShadow(shape, Shadow(radius = 11.dp, color = Color.Black, offset = DpOffset(0.dp, 4.dp), alpha = if (traits.isDark) .16f else .05f))
     if (source == null || traits.increasedContrast) {
         val solid = if (tint != Color.Unspecified) tint else if (traits.isDark) Color(0xFF2C2C2E) else Color.White
         return shadowed.background(solid, shape).border(if (traits.increasedContrast) 1.5.dp else .5.dp, Color.tertiary, shape)
@@ -47,7 +47,7 @@ fun Modifier.glass(shape: ContinuousRoundedCornerShape = CapsuleShape, tint: Col
         GlassStyle.regular.then {
             shape(shape)
             backgroundColor(if (traits.isDark) Color(0xFF1C1C1E) else Color.White)
-            tint(if (tint != Color.Unspecified) tint else if (traits.isDark) Color(0xA63A3A3E) else Color(0x99FCFCFF))
+            tint(if (tint != Color.Unspecified) tint else if (traits.isDark) Color(0xA63A3A3E) else Color(0x80FCFCFF))
             edgeOutline(if (traits.isDark) Color.White.copy(alpha = .14f) else Color.Black.copy(alpha = .22f), .5.dp, .45f)
             optics { copy(blurRadius = OpticalSizeValue.Fixed(5.dp)) }
         }

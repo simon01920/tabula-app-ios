@@ -91,7 +91,7 @@ internal fun SpreadRow(modifier: Modifier = Modifier, label: @Composable () -> U
 /** The grey ">" at the end of a row. */
 @Composable
 fun DisclosureChevron(modifier: Modifier = Modifier, color: Color = Color.tertiary) =
-    Icon("chevron.forward", modifier, Font.system(13.2.dp), color)
+    Icon("chevron.forward", modifier, Font.body, color, scale = .78f)
 
 /** `NavigationLink { destination } label: { label }`. Needs a [NavigationStack] around it. */
 @Composable
@@ -132,7 +132,7 @@ fun DisclosureGroup(expanded: Boolean, onExpandedChange: (Boolean) -> Unit, labe
     TapRow({ onExpandedChange(!expanded) }, Modifier.semantics { if (expanded) collapse { onExpandedChange(false); true } else expand { onExpandedChange(true); true } }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { label() }
-            Icon("chevron.forward", Modifier.padding(start = 12.dp).rotate(turn), Font.system(12.6.dp), Color.primary)
+            Icon("chevron.forward", Modifier.padding(start = 12.dp).rotate(turn), Font.body, Color.primary, scale = .74f)
         }
     }
     if (expanded) content()

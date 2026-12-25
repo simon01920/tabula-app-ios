@@ -52,8 +52,8 @@ import kotlinx.coroutines.launch
 /** Reports at most one text line of height, so icons and switches do not make a row taller than its text does. */
 @Composable
 internal fun Modifier.overhangs(): Modifier {
-    val line = LocalFont.current.lineHeight
-    return layout { m, c -> val p = m.measure(c.copy(minHeight = 0)); val h = minOf(p.height, line.roundToPx()); layout(p.width, h) { p.place(0, (h - p.height) / 2) } }
+    val font = LocalFont.current
+    return layout { m, c -> val p = m.measure(c.copy(minHeight = 0)); val h = minOf(p.height, (font.fontSize.toPx() * font.lineHeight.value).toInt()); layout(p.width, h) { p.place(0, (h - p.height) / 2) } }
 }
 
 /** True for the content of a list row ([Label] and the pickers look different there). */
@@ -132,8 +132,7 @@ internal fun SectionHeader(content: @Composable () -> Unit) =
 @Composable
 internal fun SectionFooter(content: @Composable () -> Unit) =
     Box(Modifier.fillMaxWidth().padding(horizontal = CardMargin * 2)) {
-        val font = Font.footnote
-        CompositionLocalProvider(LocalInRow provides false) { Styled(font.copy(lineHeight = font.fontSize * (16.2f / 13)), Color.secondary, content) }
+        CompositionLocalProvider(LocalInRow provides false) { Styled(Font.footnote, Color.secondary, content) }
     }
 
 private class RowLines { var tops = IntArray(0); var bottoms = IntArray(0); var starts = IntArray(0); var data = emptyList<RowData>() }

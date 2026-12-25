@@ -163,7 +163,7 @@ fun ContentUnavailableView(
         modifier.fillMaxSize().padding(top = safe.top, bottom = safe.bottom).verticalScroll(rememberScrollState()).padding(horizontal = 32.dp, vertical = 16.dp),
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
-        Icon(icon, font = Font.largeTitle.copy(fontSize = Font.largeTitle.fontSize * 1.4f), color = Color.secondary)
+        Icon(icon, font = Font.largeTitle, scale = 1.4f, color = Color.secondary)
         Spacer(Modifier.height(16.dp))
         Text(title, font = Font.title2.bold(), align = TextAlign.Center)
         if (description != null) Text(description, Modifier.padding(top = 6.dp), Font.subheadline, Color.secondary, TextAlign.Center)

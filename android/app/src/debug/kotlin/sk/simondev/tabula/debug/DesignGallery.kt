@@ -129,11 +129,11 @@ private fun ControlsPage() {
         leading = { ToolbarButton(null, if (editing) "Done" else "Edit", { editing = !editing }) },
         trailing = {
             ToolbarGroup { ToolbarItem("chevron.backward", "Previous", {}); ToolbarItem("chevron.forward", "Next", {}) }
-            Menu({
+            ToolbarMenu("slider.horizontal.3", "View Options") {
                 MenuItem("Today", "calendar") {}
                 MenuSection("View") { days.take(3).forEach { d -> MenuItem(d, checked = d == day) { day = d } } }
                 MenuSection { Submenu("Density", "rectangle.compress.vertical", "Comfortable") { MenuItem("Compact") {} }; MenuItem("Delete", "trash", destructive = true) {} }
-            }) { Box(Modifier.size(44.dp).glass(), Alignment.Center) { Icon("slider.horizontal.3", color = Color.ink) } }
+            }
         },
     ) {
         Form {

@@ -342,7 +342,7 @@ fun ToolbarItem(icon: String?, label: String, onClick: () -> Unit, modifier: Mod
 private fun ToolbarLabel(icon: String?, label: String, enabled: Boolean, bold: Boolean, color: Color) {
     val tint = if (enabled) color else Color.secondary.copy(alpha = .42f)
     if (icon != null) Icon(icon, font = Font.system(17.dp), color = tint)
-    else Text(label, font = Font.system(17.dp).let { if (bold) it.semibold() else it }, color = tint, maxLines = 1)
+    else Text(label, font = Font.system(17.dp).let { if (bold) it.semibold() else it.medium() }, color = tint, maxLines = 1)
 }
 
 /** A toolbar button on its own glass: `ToolbarButton("plus", l10n("a11y"), …)` or `ToolbarButton(null, "Save", …, bold = true)`. */
@@ -359,6 +359,11 @@ fun ToolbarButton(icon: String?, label: String, onClick: () -> Unit, modifier: M
         Alignment.Center,
     ) { ToolbarLabel(icon, label, enabled, bold, color) }
 }
+
+/** A `Menu` as a toolbar button on its own glass. */
+@Composable
+fun ToolbarMenu(icon: String, label: String, enabled: Boolean = true, items: @Composable MenuScope.() -> Unit) =
+    Menu(items, Modifier.size(44.dp).glass().semantics { contentDescription = label }, enabled) { ToolbarLabel(icon, label, enabled, false, Color.ink) }
 
 /** `SheetCloseButton`: the system × of a sheet. */
 @Composable

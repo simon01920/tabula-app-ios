@@ -268,8 +268,8 @@ fun <T> PickerMenu(options: List<T>, selection: T, onSelect: (T) -> Unit, modifi
 fun MenuValue(text: String, enabled: Boolean = true) {
     val color = if (enabled) Color.ink else Color.tertiary
     Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, Modifier.weight(1f, fill = false), color = color, align = TextAlign.End)
-        Icon("chevron.up.chevron.down", font = LocalFont.current.let { it.copy(fontSize = it.fontSize * .84f) }, color = color)
+        Text(text, Modifier.weight(1f, fill = false), color = color, align = if (AdaptiveLayout.isStacked) TextAlign.Start else TextAlign.End)
+        Icon("chevron.up.chevron.down", color = color, scale = .84f)
     }
 }
 

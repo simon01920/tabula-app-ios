@@ -51,14 +51,15 @@ internal val LocalFontTable = staticCompositionLocalOf<FontTable> { error("Tabul
 internal class FontTable(private val density: Density, private val typeSize: DynamicTypeSize) {
     private val styles = FontRole.entries.map { role ->
         val size = role.size(typeSize.scale)
-        make(size, role.lineHeight / role.sizes[3] * size, role.weight)
+        make(size, size * 1.2f + role.lineHeight - role.sizes[3] * 1.2f, role.weight)   // the leading stays, only the type grows
     }
     operator fun get(role: FontRole) = styles[role.ordinal]
 
-    /** Sizes are given in dp converted back to sp, so Android's own scaling is not applied a second time. */
+    /** The line height is relative (em): Android 14+ scales large sp values less, which would stretch the lines.
+     *  Sizes are given in dp converted back to sp, so Android's own scaling is not applied a second time. */
     fun make(size: Float, lineHeight: Float, weight: FontWeight) = with(density) {
         TextStyle(
-            fontSize = size.dp.toSp(), lineHeight = lineHeight.dp.toSp(), fontWeight = weight,
+            fontSize = size.dp.toSp(), lineHeight = (lineHeight / size).em, fontWeight = weight,
             fontFamily = inter(size), letterSpacing = tracking(size).em,
             platformStyle = PlatformTextStyle(includeFontPadding = false),
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),

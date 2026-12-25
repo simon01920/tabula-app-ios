@@ -97,14 +97,15 @@ fun Icon(
     color: Color = Color.Unspecified,
     label: String? = null,
     size: Dp? = null,
+    scale: Float = 1f,
 ) {
     val painter = painterResource(iconTable[name] ?: R.drawable.ic_questionmark_square_dashed)
     val natural = with(LocalDensity.current) { painter.intrinsicSize.width.toDp() to painter.intrinsicSize.height.toDp() }
     // The drawings are made for 17pt text.
-    val scale = with(LocalDensity.current) { font.fontSize.toDp().value } / 17f
+    val factor = with(LocalDensity.current) { font.fontSize.toDp().value } / 17f * scale
     Image(
         painter, label,
-        if (size != null) modifier.size(size) else modifier.size(natural.first * scale, natural.second * scale),
+        if (size != null) modifier.size(size) else modifier.size(natural.first * factor, natural.second * factor),
         contentScale = ContentScale.Fit, colorFilter = ColorFilter.tint(color.takeOrElse { LocalContentColor.current }),
     )
 }
@@ -117,7 +118,8 @@ fun Icon(
     color: Color = Color.Unspecified,
     label: String? = null,
     size: Dp? = null,
-) = Icon(symbol.rawValue, modifier, font, color, label, size)
+    scale: Float = 1f,
+) = Icon(symbol.rawValue, modifier, font, color, label, size, scale)
 
 /** `.labelStyle(…)`. [Adaptive]: the icon goes above the title at accessibility sizes. */
 enum class LabelStyle { TitleAndIcon, Adaptive }
@@ -171,7 +173,7 @@ fun Label(
     val inRow = LocalInRow.current
     Row(modifier, Arrangement.spacedBy(if (inRow) 16.dp else 6.dp), Alignment.CenterVertically) {
         // Icons are centred on one column; wide ones hang over it on both sides, so every title starts at the same x.
-        Box(if (inRow) Modifier.width(24.dp).overhangs().wrapContentWidth(unbounded = true) else Modifier, Alignment.Center) { icon() }
+        Box(if (inRow) Modifier.width(minOf(scaledMetric(24.dp), 48.dp)).overhangs().wrapContentWidth(unbounded = true) else Modifier, Alignment.Center) { icon() }
         Box(Modifier.marksLeading(LabelTitleLeading)) { title() }
     }
 }
