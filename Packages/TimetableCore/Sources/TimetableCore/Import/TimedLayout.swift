@@ -165,40 +165,54 @@ enum TimedLayout {
         return ((start.minuteOfDay, end.minuteOfDay), text.joined(separator: "\n"))
     }
 
-    /// Lessons that share a set of non-overlapping times become periods; otherwise each lesson keeps its own times and
-    /// `periods` only orders them (one per distinct start).
     private static func candidate(_ entries: [Entry], orientation: ImportOrientation, days: [Weekday], options: ImportParserOptions,
                                   languages: [String]) -> ImportCandidate? {
-        let entries = entries.filter { $0.start >= 0 && $0.start < $0.end && $0.end < LocalTime.minutesPerDay }
-            .sorted { ($0.day.rawValue, $0.start, $0.end) < ($1.day.rawValue, $1.start, $1.end) }
-        let starts = Array(Set(entries.map(\.start))).sorted()
-        guard !starts.isEmpty, starts.count <= ShareLimits.maxPeriodsPerSchedule else { return nil }
-        let ranges = Set(entries.map { [$0.start, $0.end] }).sorted { $0[0] < $1[0] }
-        let isSchedule = zip(ranges, ranges.dropFirst()).allSatisfy { $0[1] <= $1[0] }
-        let periods = starts.enumerated().map { index, start in
-            let next = index + 1 < starts.count ? starts[index + 1] : LocalTime.minutesPerDay
-            let end = min(next, entries.filter { $0.start == start }.map(\.end).min()!)
-            return ImportPeriod(number: index + 1, start: LocalTime(minuteOfDay: start)!, end: LocalTime(minuteOfDay: end)!, timeSource: .printed)
-        }
         var lessons: [ImportLesson] = []
-        for entry in entries {
+        for entry in entries.sorted(by: { ($0.day.rawValue, $0.start, $0.end) < ($1.day.rawValue, $1.start, $1.end) }) {
+            guard entry.start < entry.end, let start = LocalTime(minuteOfDay: entry.start), let end = LocalTime(minuteOfDay: entry.end) else { continue }
             for part in ImportCellSplitter.split(entry.text, options: options, languages: languages) {
                 var reasons = part.reasons
                 let confidence = entry.block.lines.map(\.confidence).min() ?? 1
                 if confidence < ImportScoring.lowOCR { reasons.insert(.ocrLow) }
                 if entry.inferred { reasons.insert(.timeInferred) }
                 lessons.append(ImportLesson(
-                    id: lessons.count, day: entry.day, period: starts.firstIndex(of: entry.start)! + 1,
-                    span: max(1, starts.filter { entry.start <= $0 && $0 < entry.end }.count),
-                    times: isSchedule ? nil : ImportTimes(start: LocalTime(minuteOfDay: entry.start)!, end: LocalTime(minuteOfDay: entry.end)!),
-                    cycleWeeks: part.weeks, subject: part.subject, room: part.room, teacher: part.teacher, lessonType: part.lessonType,
+                    id: lessons.count, day: entry.day, period: 1, times: ImportTimes(start: start, end: end), cycleWeeks: part.weeks,
+                    subject: part.subject, room: part.room, teacher: part.teacher, lessonType: part.lessonType,
                     notes: part.notes.isEmpty ? nil : part.notes.joined(separator: "\n"), sourceText: entry.text, box: entry.block.box,
                     ocrConfidence: confidence, confidence: ImportScoring.confidence(ocr: confidence, reasons: reasons),
                     reasons: reasons, alternatives: part.alternatives))
             }
         }
         guard !lessons.isEmpty else { return nil }
-        return ImportCandidate(orientation: orientation, days: days, periods: periods, lessons: lessons,
-                               weekCycleLength: lessons.contains { $0.cycleWeeks != nil } ? 2 : nil, languages: languages)
+        var candidate = ImportCandidate(orientation: orientation, days: days, lessons: lessons,
+                                        weekCycleLength: lessons.contains { $0.cycleWeeks != nil } ? 2 : nil, languages: languages)
+        candidate.orderByTimes()
+        // The same times on every day, without overlaps, are a bell schedule.
+        let ranges = Set(lessons.map { [$0.times!.start, $0.times!.end] }).sorted { $0[0] < $1[0] }
+        if zip(ranges, ranges.dropFirst()).allSatisfy({ $0[1] <= $1[0] }), ranges.count <= ShareLimits.maxPeriodsPerSchedule {
+            for index in candidate.lessons.indices { candidate.lessons[index].times = nil }
+        }
+        return candidate
+    }
+}
+
+extension ImportCandidate {
+    /// `true` when lessons carry their own times (a calendar week); `periods` then only order them in the review grid.
+    public var isTimed: Bool { lessons.contains { $0.times != nil } }
+
+    /// Rebuilds `periods` (one per distinct start) and each lesson's position from the lessons' own times.
+    public mutating func orderByTimes() {
+        let times = lessons.compactMap(\.times)
+        guard times.count == lessons.count else { return }
+        let starts = Array(Set(times.map(\.start))).sorted()
+        periods = starts.enumerated().map { index, start in
+            let end = times.filter { $0.start == start }.map(\.end).min()!
+            return ImportPeriod(number: index + 1, start: start, end: index + 1 < starts.count ? min(end, starts[index + 1]) : end, timeSource: .printed)
+        }
+        for index in lessons.indices {
+            let own = lessons[index].times!
+            lessons[index].period = starts.firstIndex(of: own.start)! + 1
+            lessons[index].span = starts.count { own.start <= $0 && $0 < own.end }
+        }
     }
 }

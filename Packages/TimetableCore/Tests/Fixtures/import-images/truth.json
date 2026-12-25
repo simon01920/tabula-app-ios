@@ -2525,5 +2525,564 @@
    "room": "12",
    "teacher": "Polák"
   }
+ ],
+ "blind-en-word": [
+  {
+   "day": 1,
+   "start": "8:15",
+   "end": "10:15",
+   "subject": "Design and Technology",
+   "room": "Workshop"
+  },
+  {
+   "day": 1,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "Mathematics",
+   "room": "M4"
+  },
+  {
+   "day": 1,
+   "start": "12:30",
+   "end": "13:30",
+   "subject": "French",
+   "room": "L2"
+  },
+  {
+   "day": 1,
+   "start": "13:30",
+   "end": "14:30",
+   "subject": "Religious Education",
+   "room": "H1"
+  },
+  {
+   "day": 2,
+   "start": "8:15",
+   "end": "9:15",
+   "subject": "English Literature",
+   "room": "E3"
+  },
+  {
+   "day": 2,
+   "start": "9:15",
+   "end": "10:15",
+   "subject": "Mathematics",
+   "room": "M4"
+  },
+  {
+   "day": 2,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "Geography",
+   "room": "H5"
+  },
+  {
+   "day": 2,
+   "start": "12:30",
+   "end": "14:30",
+   "subject": "Physical Education",
+   "room": "Sports Hall"
+  },
+  {
+   "day": 3,
+   "start": "8:15",
+   "end": "9:15",
+   "subject": "Science",
+   "room": "S1"
+  },
+  {
+   "day": 3,
+   "start": "9:15",
+   "end": "10:15",
+   "subject": "Science",
+   "room": "S1"
+  },
+  {
+   "day": 3,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "French",
+   "room": "L2"
+  },
+  {
+   "day": 3,
+   "start": "12:30",
+   "end": "13:30",
+   "subject": "History",
+   "room": "H3"
+  },
+  {
+   "day": 3,
+   "start": "13:30",
+   "end": "14:30",
+   "subject": "Computing",
+   "room": "IT2"
+  },
+  {
+   "day": 4,
+   "start": "8:15",
+   "end": "9:15",
+   "subject": "Mathematics",
+   "room": "M4"
+  },
+  {
+   "day": 4,
+   "start": "9:15",
+   "end": "10:15",
+   "subject": "English Language",
+   "room": "E3"
+  },
+  {
+   "day": 4,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "Music",
+   "room": "MU1"
+  },
+  {
+   "day": 4,
+   "start": "12:30",
+   "end": "13:30",
+   "subject": "Science",
+   "room": "S1"
+  },
+  {
+   "day": 4,
+   "start": "13:30",
+   "end": "14:30",
+   "subject": "Drama",
+   "room": "Studio"
+  },
+  {
+   "day": 5,
+   "start": "8:15",
+   "end": "9:15",
+   "subject": "Geography",
+   "room": "H5"
+  },
+  {
+   "day": 5,
+   "start": "9:15",
+   "end": "10:15",
+   "subject": "History",
+   "room": "H3"
+  },
+  {
+   "day": 5,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "Mathematics",
+   "room": "M4"
+  },
+  {
+   "day": 5,
+   "start": "12:30",
+   "end": "13:30",
+   "subject": "English Language",
+   "room": "E3"
+  }
+ ],
+ "blind-en-word-photo": [
+  {
+   "day": 1,
+   "start": "8:15",
+   "end": "10:15",
+   "subject": "Design and Technology",
+   "room": "Workshop"
+  },
+  {
+   "day": 1,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "Mathematics",
+   "room": "M4"
+  },
+  {
+   "day": 1,
+   "start": "12:30",
+   "end": "13:30",
+   "subject": "French",
+   "room": "L2"
+  },
+  {
+   "day": 1,
+   "start": "13:30",
+   "end": "14:30",
+   "subject": "Religious Education",
+   "room": "H1"
+  },
+  {
+   "day": 2,
+   "start": "8:15",
+   "end": "9:15",
+   "subject": "English Literature",
+   "room": "E3"
+  },
+  {
+   "day": 2,
+   "start": "9:15",
+   "end": "10:15",
+   "subject": "Mathematics",
+   "room": "M4"
+  },
+  {
+   "day": 2,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "Geography",
+   "room": "H5"
+  },
+  {
+   "day": 2,
+   "start": "12:30",
+   "end": "14:30",
+   "subject": "Physical Education",
+   "room": "Sports Hall"
+  },
+  {
+   "day": 3,
+   "start": "8:15",
+   "end": "9:15",
+   "subject": "Science",
+   "room": "S1"
+  },
+  {
+   "day": 3,
+   "start": "9:15",
+   "end": "10:15",
+   "subject": "Science",
+   "room": "S1"
+  },
+  {
+   "day": 3,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "French",
+   "room": "L2"
+  },
+  {
+   "day": 3,
+   "start": "12:30",
+   "end": "13:30",
+   "subject": "History",
+   "room": "H3"
+  },
+  {
+   "day": 3,
+   "start": "13:30",
+   "end": "14:30",
+   "subject": "Computing",
+   "room": "IT2"
+  },
+  {
+   "day": 4,
+   "start": "8:15",
+   "end": "9:15",
+   "subject": "Mathematics",
+   "room": "M4"
+  },
+  {
+   "day": 4,
+   "start": "9:15",
+   "end": "10:15",
+   "subject": "English Language",
+   "room": "E3"
+  },
+  {
+   "day": 4,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "Music",
+   "room": "MU1"
+  },
+  {
+   "day": 4,
+   "start": "12:30",
+   "end": "13:30",
+   "subject": "Science",
+   "room": "S1"
+  },
+  {
+   "day": 4,
+   "start": "13:30",
+   "end": "14:30",
+   "subject": "Drama",
+   "room": "Studio"
+  },
+  {
+   "day": 5,
+   "start": "8:15",
+   "end": "9:15",
+   "subject": "Geography",
+   "room": "H5"
+  },
+  {
+   "day": 5,
+   "start": "9:15",
+   "end": "10:15",
+   "subject": "History",
+   "room": "H3"
+  },
+  {
+   "day": 5,
+   "start": "10:35",
+   "end": "11:35",
+   "subject": "Mathematics",
+   "room": "M4"
+  },
+  {
+   "day": 5,
+   "start": "12:30",
+   "end": "13:30",
+   "subject": "English Language",
+   "room": "E3"
+  }
+ ],
+ "blind-ro-university": [
+  {
+   "day": 1,
+   "start": "08:00",
+   "end": "10:00",
+   "subject": "Analiză matematică",
+   "room": "A101",
+   "teacher": "Popescu I."
+  },
+  {
+   "day": 3,
+   "start": "08:00",
+   "end": "10:00",
+   "subject": "Programare",
+   "room": "A2",
+   "teacher": "Radu A."
+  },
+  {
+   "day": 4,
+   "start": "08:00",
+   "end": "10:00",
+   "subject": "Algebră liniară",
+   "room": "A101",
+   "teacher": "Ionescu M."
+  },
+  {
+   "day": 1,
+   "start": "10:00",
+   "end": "12:00",
+   "subject": "Algebră liniară",
+   "room": "B12",
+   "teacher": "Ionescu M."
+  },
+  {
+   "day": 2,
+   "start": "10:00",
+   "end": "12:00",
+   "subject": "Fizică",
+   "room": "A101",
+   "teacher": "Stan D."
+  },
+  {
+   "day": 3,
+   "start": "10:00",
+   "end": "12:00",
+   "subject": "Analiză matematică",
+   "room": "B12",
+   "teacher": "Popescu I."
+  },
+  {
+   "day": 5,
+   "start": "10:00",
+   "end": "12:00",
+   "subject": "Economie",
+   "room": "A2",
+   "teacher": "Toma L."
+  },
+  {
+   "day": 2,
+   "start": "12:00",
+   "end": "14:00",
+   "subject": "Limba engleză",
+   "room": "C4",
+   "teacher": "Marin E."
+  },
+  {
+   "day": 4,
+   "start": "12:00",
+   "end": "14:00",
+   "subject": "Fizică",
+   "room": "Lab 1",
+   "teacher": "Stan D."
+  },
+  {
+   "day": 5,
+   "start": "12:00",
+   "end": "14:00",
+   "subject": "Economie",
+   "room": "C4",
+   "teacher": "Toma L."
+  },
+  {
+   "day": 1,
+   "start": "14:00",
+   "end": "16:00",
+   "subject": "Programare",
+   "room": "Lab 3",
+   "teacher": "Radu A."
+  },
+  {
+   "day": 3,
+   "start": "16:00",
+   "end": "18:00",
+   "subject": "Sport",
+   "room": "Sala 1",
+   "teacher": "Dinu V."
+  }
+ ],
+ "blind-sk-dark-phone": [
+  {
+   "day": 1,
+   "start": "8:00",
+   "end": "8:45",
+   "subject": "MAT",
+   "room": "204"
+  },
+  {
+   "day": 2,
+   "start": "8:00",
+   "end": "8:45",
+   "subject": "ANJ",
+   "room": "J1"
+  },
+  {
+   "day": 3,
+   "start": "8:00",
+   "end": "8:45",
+   "subject": "CHE",
+   "room": "C3"
+  },
+  {
+   "day": 4,
+   "start": "8:00",
+   "end": "8:45",
+   "subject": "SJL",
+   "room": "112"
+  },
+  {
+   "day": 5,
+   "start": "8:00",
+   "end": "8:45",
+   "subject": "MAT",
+   "room": "204"
+  },
+  {
+   "day": 1,
+   "start": "8:55",
+   "end": "9:40",
+   "subject": "SJL",
+   "room": "112"
+  },
+  {
+   "day": 2,
+   "start": "8:55",
+   "end": "9:40",
+   "subject": "MAT",
+   "room": "204"
+  },
+  {
+   "day": 3,
+   "start": "8:55",
+   "end": "9:40",
+   "subject": "DEJ",
+   "room": "118"
+  },
+  {
+   "day": 4,
+   "start": "8:55",
+   "end": "9:40",
+   "subject": "GEO",
+   "room": "120"
+  },
+  {
+   "day": 5,
+   "start": "8:55",
+   "end": "9:40",
+   "subject": "NEJ",
+   "room": "J2"
+  },
+  {
+   "day": 1,
+   "start": "9:50",
+   "end": "10:35",
+   "subject": "ANJ",
+   "room": "J1"
+  },
+  {
+   "day": 2,
+   "start": "9:50",
+   "end": "10:35",
+   "subject": "BIO",
+   "room": "B2"
+  },
+  {
+   "day": 3,
+   "start": "9:50",
+   "end": "10:35",
+   "subject": "MAT",
+   "room": "204"
+  },
+  {
+   "day": 4,
+   "start": "9:50",
+   "end": "10:35",
+   "subject": "MAT",
+   "room": "204"
+  },
+  {
+   "day": 5,
+   "start": "9:50",
+   "end": "10:35",
+   "subject": "OBN",
+   "room": "110"
+  },
+  {
+   "day": 1,
+   "start": "10:55",
+   "end": "11:40",
+   "subject": "FYZ",
+   "room": "F1"
+  },
+  {
+   "day": 2,
+   "start": "10:55",
+   "end": "11:40",
+   "subject": "SJL",
+   "room": "112"
+  },
+  {
+   "day": 3,
+   "start": "10:55",
+   "end": "11:40",
+   "subject": "ANJ",
+   "room": "J1"
+  },
+  {
+   "day": 4,
+   "start": "10:55",
+   "end": "11:40",
+   "subject": "NEJ",
+   "room": "J2"
+  },
+  {
+   "day": 1,
+   "start": "11:50",
+   "end": "12:35",
+   "subject": "TSV",
+   "room": "T1"
+  },
+  {
+   "day": 3,
+   "start": "11:50",
+   "end": "12:35",
+   "subject": "INF",
+   "room": "P2"
+  }
  ]
 }

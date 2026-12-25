@@ -97,5 +97,77 @@ struct ImportImageEvalTests {
             total += score
         }
         print("TOTAL", total)
+        // Measured 2026-12-25: 340 of 340 slots, 332 fully right, nothing invented (docs/eval/IMPORT_EVAL.md).
+        #expect(total.slot * 100 >= total.truth * 97)
+        #expect(total.correct * 100 >= total.truth * 93)
+        #expect(total.extra <= 3)
+    }
+}
+
+struct CellRegionsTests {
+    /// White paper with black lines: a header row of three cells over one merged cell; `lean` shears it.
+    private func page(lean: Double) -> ImportPixels {
+        let w = 400, h = 300
+        var rgb = [UInt8](repeating: 255, count: w * h * 3)
+        func dot(_ x: Double, _ y: Double) {
+            let px = Int(x), py = Int(y + lean * x)
+            for (dx, dy) in [(0, 0), (1, 0), (0, 1), (1, 1)] where px + dx < w && py + dy < h {
+                for c in 0..<3 { rgb[((py + dy) * w + px + dx) * 3 + c] = 0 }
+            }
+        }
+        for x in stride(from: 40.0, through: 340, by: 0.5) { for y in [40.0, 100, 160, 220] { dot(x, y) } }
+        for y in stride(from: 40.0, through: 220, by: 0.5) {
+            for x in [40.0, 140, 240, 340] where !((160...220).contains(y) && x == 240) { dot(x, y) }
+        }
+        return ImportPixels(width: w, height: h, rgb: rgb)!
+    }
+
+    private func line(_ text: String, _ x: Double, _ y: Double, lean: Double) -> RecognizedLine {
+        RecognizedLine(text: text, box: NormalizedRect(x: (x - 10) / 400, y: (y + lean * x - 6) / 300, width: 20 / 400, height: 12 / 300))
+    }
+
+    @Test(arguments: [0, 0.12])
+    func mergedCellsKeepTheirSpan(lean: Double) throws {
+        let texts = [("Po", 90.0, 70.0), ("Ut", 190, 70), ("St", 290, 70), ("a", 90, 130), ("b", 190, 130), ("c", 290, 130), ("d", 90, 190), ("ee", 290, 190)]
+        let table = CellRegions.attach(to: RecognizedTable(lines: texts.map { line($0.0, $0.1, $0.2, lean: lean) }), pixels: page(lean: lean))
+        #expect(table.lines.allSatisfy { $0.cell != nil })
+        let grid = Dictionary(uniqueKeysWithValues: table.gridCells.map { ($0.text, [$0.row, $0.column, $0.columnSpan]) })
+        #expect(grid == ["Po": [0, 0, 1], "Ut": [0, 1, 1], "St": [0, 2, 1], "a": [1, 0, 1], "b": [1, 1, 1], "c": [1, 2, 1], "d": [2, 0, 1], "ee": [2, 1, 2]])
+    }
+
+    @Test func badPixelsAreRefused() {
+        #expect(ImportPixels(width: 10, height: 10, rgb: []) == nil)
+        #expect(ImportPixels(width: 1, height: 1, rgb: [0, 0, 0]) == nil)
+        #expect(ImportPixels(width: .max, height: 2, rgb: []) == nil)
+    }
+
+    @Test func tilesReplaceThePageButNotWithCutText() {
+        func line(_ text: String, _ x: Double, _ width: Double, _ confidence: Double = 0.5) -> RecognizedLine {
+            RecognizedLine(text: text, box: NormalizedRect(x: x, y: 0.2, width: width, height: 0.04), confidence: confidence)
+        }
+        let page = [line("181", 0.1, 0.05), line("Pol\u{E1}k", 0.44, 0.1)]
+        let left = NormalizedRect(x: 0, y: 0, width: 0.55, height: 1), right = NormalizedRect(x: 0.45, y: 0, width: 0.55, height: 1)
+        let merged = OCRTiles.merge(page: page, tiles: [(left, [line("1S1", 0.1 / 0.55, 0.05 / 0.55, 0.9)]), (right, [line("ol\u{E1}k", 0.02, 0.15, 1)])])
+        #expect(Set(merged.map(\.text)) == ["1S1", "Pol\u{E1}k"])
+    }
+
+    @Test func calendarWeekKeepsOverlappingTimes() throws {
+        func line(_ text: String, _ x: Double, _ y: Double, cell: NormalizedRect? = nil) -> RecognizedLine {
+            RecognizedLine(text: text, box: NormalizedRect(x: x - 0.05, y: y - 0.01, width: 0.1, height: 0.02), cell: cell)
+        }
+        // 8:00 at y 0.2, one hour is 0.1 high; Tuesday's block has no printed time.
+        let hours = (0..<6).map { line("\(8 + $0):00", 0.05, 0.2 + 0.1 * Double($0)) }
+        let table = RecognizedTable(lines: hours + [
+            line("Monday", 0.3, 0.1), line("Tuesday", 0.6, 0.1),
+            line("Algebra", 0.3, 0.22, cell: NormalizedRect(x: 0.2, y: 0.2, width: 0.2, height: 0.15)), line("8:00 - 9:30", 0.3, 0.25, cell: NormalizedRect(x: 0.2, y: 0.2, width: 0.2, height: 0.15)),
+            line("Physics", 0.6, 0.32, cell: NormalizedRect(x: 0.5, y: 0.3, width: 0.2, height: 0.2)),
+        ])
+        let candidate = TimetableImportParser.parse(table)
+        #expect(candidate.isTimed)
+        #expect(candidate.lessons.map { "\($0.day.rawValue) \($0.times!.start.isoString)-\($0.times!.end.isoString) \($0.subject)" }
+                == ["1 08:00-09:30 Algebra", "2 09:00-11:00 Physics"])
+        let payload = try ImportPayloadBuilder.payload(from: candidate, name: "Week", bellScheduleName: "Bells")
+        #expect(payload.bellSchedules.isEmpty)
+        #expect(payload.lessons.map(\.slot) == candidate.lessons.map { .time(start: $0.times!.start, end: $0.times!.end) })
     }
 }

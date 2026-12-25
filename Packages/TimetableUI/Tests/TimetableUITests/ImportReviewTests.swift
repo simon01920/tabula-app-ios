@@ -54,6 +54,28 @@ struct ImportReviewTests {
         #expect(model.lesson(0)?.room == "2O4")
     }
 
+    @Test func addAndMoveLessons() throws {
+        var model = review()
+        let added = model.addLesson()
+        let id = try #require(added)
+        #expect(model.lesson(id).map { [$0.day.rawValue, $0.period, $0.span] } == [1, 3, 1]) // the first free slot
+        #expect(model.identicalLessonIDs(to: id) == [id])
+        model.move(lesson: id, day: .saturday, period: 1, span: 2)
+        #expect(model.candidate.days == [.monday, .tuesday, .saturday])
+
+        let times = { (h: Int, m: Int) in LocalTime(hour: h, minute: m)! }
+        var timed = ImportCandidate(days: [.monday], lessons: [
+            ImportLesson(id: 0, day: .monday, period: 1, times: ImportTimes(start: times(8, 0), end: times(9, 40)), subject: "A", sourceText: "A"),
+            ImportLesson(id: 1, day: .monday, period: 1, times: ImportTimes(start: times(9, 0), end: times(10, 0)), subject: "B", sourceText: "B")])
+        timed.orderByTimes()
+        var week = ImportReview(candidate: timed, timetableName: "Week")
+        #expect(week.lessons.map(\.span) == [2, 1])
+        week.move(lesson: 0, day: .friday, start: times(10, 0), end: times(11, 0))
+        #expect(week.periods.map(\.start) == [times(9, 0), times(10, 0)] && week.lessons.map(\.period) == [2, 1])
+        week.move(lesson: 0, day: .friday, start: times(11, 0), end: times(10, 0)) // ignored
+        #expect(week.lesson(0)?.times?.start == times(10, 0))
+    }
+
     @Test func dismissKeepsTheCurrentValue() {
         var model = review()
         model.dismiss(model.questions[0].id)
