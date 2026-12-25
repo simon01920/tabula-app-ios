@@ -58,15 +58,17 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
     // Times
 
     /** "8:55" / "8:55 AM". */
-    fun time(time: LocalTime): String = formats.date(timeSkeleton, wallClockInstant(time), ZoneOffset.UTC, locale)
+    fun time(time: LocalTime): String = format(timeSkeleton, wallClockInstant(time), ZoneOffset.UTC)
 
     /** The time of [instant] in [timeZone]. */
-    fun time(instant: Instant): String = formats.date(timeSkeleton, instant, timeZone, locale)
+    fun time(instant: Instant): String = format(timeSkeleton, instant, timeZone)
 
     /** "8:55 – 9:40" / "8:55 – 9:40 AM" / "8:55–9:40 Uhr" (the locale's interval pattern). */
     fun timeRange(start: LocalTime, end: LocalTime): String {
         val lower = wallClockInstant(start)
-        return formats.interval(timeSkeleton, lower, maxOf(lower, wallClockInstant(end)), ZoneOffset.UTC, locale)
+        val range = formats.interval(timeSkeleton, lower, maxOf(lower, wallClockInstant(end)), ZoneOffset.UTC, locale)
+        // iOS always writes thin spaces around the dash in these app languages; ICU versions differ.
+        return if (locale.language in spacedRanges) range.replace(rangeDash, "\u2009–\u2009") else range
     }
 
     // Dates
@@ -89,7 +91,7 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
 
     /** Date and time of [instant] in [timeZone]: "October 13, 2026 at 10:20 AM", or "Oct 13, 2026 at …" when [abbreviated]. */
     fun dateTime(instant: Instant, abbreviated: Boolean = false): String =
-        formats.date((if (abbreviated) "yMMMd" else "yMMMMd") + timeSkeleton, instant, timeZone, locale)
+        format((if (abbreviated) "yMMMd" else "yMMMMd") + timeSkeleton, instant, timeZone)
 
     /** Stand-alone weekday name (for column headers and pickers). */
     fun weekdayName(weekday: Weekday, width: WeekdayWidth = WeekdayWidth.wide): String =
@@ -153,8 +155,25 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
     private fun largestUnit(start: ZonedDateTime, target: ZonedDateTime): Pair<ChronoUnit, Long>? =
         relativeUnits.firstNotNullOfOrNull { unit -> unit.between(start, target).takeIf { it != 0L }?.let { unit to it } }
 
+    private fun format(skeleton: String, instant: Instant, zone: ZoneId): String =
+        formats.date(applePattern(skeleton) ?: formats.pattern(skeleton, locale), instant, zone, locale)
+
+    /** What iOS uses in the app's languages, so the texts are the same on every Android version; null for other locales. */
+    private fun applePattern(skeleton: String): String? {
+        val language = if (locale.script.isEmpty()) locale.language else "${locale.language}-${locale.script}"
+        val table = ApplePatterns.table["$language-${locale.country}"]
+            // Languages with regional patterns fall back to ICU, the others to their own country's.
+            ?: if (locale.language in regionalLanguages) null else ApplePatterns.table.entries.firstOrNull { it.key.startsWith("$language-") }?.value
+        val clock = when (locale.getUnicodeLocaleType("hc")) {
+            "h11", "h12" -> "-h12"
+            "h23", "h24" -> "-h24"
+            else -> ""
+        }
+        return table?.let { it[skeleton + clock] ?: it[skeleton] }
+    }
+
     private fun date(date: LocalDate, skeleton: String): String =
-        formats.date(skeleton, Instant.ofEpochSecond(date.daysSinceEpoch * 86_400L), ZoneOffset.UTC, locale)
+        format(skeleton, Instant.ofEpochSecond(date.daysSinceEpoch * 86_400L), ZoneOffset.UTC)
 
     private fun wallClockInstant(time: LocalTime): Instant = Instant.ofEpochSecond(time.minuteOfDay * 60L)
 
@@ -165,6 +184,9 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
 
     companion object {
         private const val timeSkeleton = "jmm"
+        private val regionalLanguages = setOf("en", "de", "fr")
+        private val spacedRanges = setOf("en", "fr", "sk", "zh")
+        private val rangeDash = Regex("[\\s\\u2009\\u202F]*–[\\s\\u2009\\u202F]*")
         private val relativeUnits = listOf(
             ChronoUnit.YEARS, ChronoUnit.MONTHS, ChronoUnit.WEEKS, ChronoUnit.DAYS, ChronoUnit.HOURS, ChronoUnit.MINUTES, ChronoUnit.SECONDS,
         )

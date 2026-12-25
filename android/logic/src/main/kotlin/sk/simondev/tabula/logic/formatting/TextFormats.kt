@@ -12,8 +12,11 @@ import java.util.Locale
  * A locale carries the clock as its Unicode extension (`sk-SK-u-hc-h12`); `j` in a skeleton follows it.
  */
 interface TextFormats {
-    /** [instant] in the locale's own order and punctuation for the fields of [skeleton] ("yMMMMdEEEE", "jmm"). */
-    fun date(skeleton: String, instant: Instant, zone: ZoneId, locale: Locale): String
+    /** The locale's date pattern (order and punctuation) for the fields of [skeleton] ("yMMMMdEEEE", "jmm"). */
+    fun pattern(skeleton: String, locale: Locale): String
+
+    /** [instant] written with [pattern] in the Gregorian calendar. */
+    fun date(pattern: String, instant: Instant, zone: ZoneId, locale: Locale): String
 
     /** The interval pattern of the locale ("8:55 – 9:40 AM"). */
     fun interval(skeleton: String, from: Instant, to: Instant, zone: ZoneId, locale: Locale): String
