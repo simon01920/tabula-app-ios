@@ -83,6 +83,8 @@ internal object WidgetColor {
     val surface = ColorProvider(Color.White, Color.Black)
     val primary = ColorProvider(Color.Black, Color.White)
     val secondary = ColorProvider(Color(0xFF3C3C43).copy(alpha = .6f), Color(0xFFEBEBF5).copy(alpha = .6f))
+    /** [secondary] on the surface, for icons: a tint loses its alpha. */
+    val secondaryIcon = ColorProvider(Color(0xFF8A8A8E), Color(0xFF8D8D93))
     /** Ended lessons: half as strong. */
     val pastPrimary = ColorProvider(Color.Black.copy(alpha = .5f), Color.White.copy(alpha = .5f))
     val pastSecondary = ColorProvider(Color(0xFF3C3C43).copy(alpha = .45f), Color(0xFFEBEBF5).copy(alpha = .4f))

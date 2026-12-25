@@ -11,10 +11,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import sk.simondev.tabula.MainActivity
 import sk.simondev.tabula.core.model.uuidString
+import sk.simondev.tabula.core.reminders.ReminderSource
 import sk.simondev.tabula.core.support.*
 import sk.simondev.tabula.environment.devicePreferences
 import sk.simondev.tabula.logic.reminders.AlarmSpec
 import sk.simondev.tabula.logic.reminders.NotificationRequestSpec
+import sk.simondev.tabula.logic.reminders.ReminderUserInfo
 import sk.simondev.tabula.logic.reminders.ScheduledAlarmInfo
 import java.time.Duration
 import java.time.Instant
@@ -33,8 +35,10 @@ enum class DeliveryTiming {
         val ringing: Duration = Duration.ofMinutes(10)
         val grace: Duration = Duration.ofHours(1)
 
-        fun of(fireDate: Instant, now: Instant, zone: ZoneId): DeliveryTiming = when {
+        /** [isLesson]: "Starts at 13:40" is worth nothing once the lesson runs. */
+        fun of(fireDate: Instant, now: Instant, zone: ZoneId, isLesson: Boolean = false): DeliveryTiming = when {
             now <= fireDate + ringing -> onTime
+            isLesson -> stale
             now <= fireDate + grace || fireDate.atZone(zone).toLocalDate() == now.atZone(zone).toLocalDate() -> late
             else -> stale
         }
@@ -85,7 +89,7 @@ class ReminderSchedule(private val context: Context) {
     @Synchronized
     fun removeNotifications(ids: Collection<String>) {
         ids.forEach { requests -= it }
-        preferences.edit(commit = true) { ids.forEach { remove(notificationPrefix + it) } }
+        preferences.edit { ids.forEach { remove(notificationPrefix + it) } }
         arm()
     }
 
@@ -96,7 +100,7 @@ class ReminderSchedule(private val context: Context) {
     @Synchronized
     fun removeAlarm(id: UUID) {
         if (loud.remove(id) == null) return
-        preferences.edit(commit = true) { remove(alarmPrefix + id.uuidString) }
+        preferences.edit { remove(alarmPrefix + id.uuidString) }
         ReminderNotifications.cancelAlarm(context, id)
         ringingFlow.value = ringingNow()
         arm()
@@ -121,10 +125,13 @@ class ReminderSchedule(private val context: Context) {
     @Synchronized
     fun deliverDue(now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()) {
         val due = requests.values.filter { it.fireDate <= now }.sortedBy { it.fireDate }
-        for (request in due) if (DeliveryTiming.of(request.fireDate, now, zone) != DeliveryTiming.stale) ReminderNotifications.post(context, request)
+        for (request in due) {
+            val isLesson = request.userInfo[ReminderUserInfo.source]?.let(ReminderSource::parse) is ReminderSource.Lesson
+            if (DeliveryTiming.of(request.fireDate, now, zone, isLesson) != DeliveryTiming.stale) ReminderNotifications.post(context, request)
+        }
         val dueAlarms = loud.values.filter { silentDate(it) <= now }.sortedBy { it.wakeDate }
         for (alarm in dueAlarms) {
-            val timing = if (alarm.state == ScheduledAlarmInfo.State.alerting) DeliveryTiming.late else DeliveryTiming.of(alarm.wakeDate, now, zone)
+            val timing = if (alarm.state == ScheduledAlarmInfo.State.alerting) DeliveryTiming.late else DeliveryTiming.of(alarm.wakeDate, now, zone, ReminderSource.parse(alarm.spec.sourceRawValue) is ReminderSource.Lesson)
             if (timing == DeliveryTiming.onTime) {
                 put(alarm.copy(state = ScheduledAlarmInfo.State.alerting, wakeDate = now))
                 ReminderNotifications.ring(context, alarm.spec)
@@ -164,14 +171,17 @@ class ReminderSchedule(private val context: Context) {
     }
 
     private fun deliverIntent(kind: String) = PendingIntent.getBroadcast(
-        context, 0, Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.deliver).setData(Uri.fromParts("tabula-due", kind, null)),
+        context, 0,
+        // In the foreground queue: behind other apps' background broadcasts a reminder came 10 s late.
+        Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.deliver).setData(Uri.fromParts("tabula-due", kind, null))
+            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
     private fun openAppIntent() = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
 
-    // On disk before the system alarm is set: a wake-up without its request would deliver nothing.
-    private fun save(key: String, value: JSONEncodable) = preferences.edit(commit = true) { putString(key, TabulaJSON.encodeToString(value)) }
+    // `apply`, not `commit`: a plan of 64 is one write, and Android finishes it before it ends a receiver or stops the activity.
+    private fun save(key: String, value: JSONEncodable) = preferences.edit { putString(key, TabulaJSON.encodeToString(value)) }
 
     private fun <T : Any> load(prefix: String, type: JSONDecodable<T>): List<T> = preferences.all.filterKeys { it.startsWith(prefix) }.mapNotNull { (key, text) ->
         try {

@@ -84,7 +84,7 @@ private fun LessonLine(row: TodayDisplay.Row, nowText: String, gap: Int) {
             Badge(line.subject, 16, isPast)
             WText(line.name, 12, GlanceModifier.defaultWeight().padding(start = 6.dp, end = 4.dp), FontWeight.Bold, primary, isCancelled = row.isCancelled)
             if (row.isCurrent) Marker(nowText)
-            row.badgeSymbolName?.let { Symbol(it, 13.dp, primary, GlanceModifier.padding(start = 2.dp)) }
+            row.badgeSymbolName?.let { Symbol(it, 13.dp, if (isPast) WidgetColor.secondaryIcon else primary, GlanceModifier.padding(start = 2.dp)) }
             line.room?.let { WText(it, 12, GlanceModifier.padding(start = 6.dp), color = secondary) }
         }
         line.badgeText?.let { WText(it, 11, GlanceModifier.padding(start = (timeWidth + 28).dp), color = secondary) }

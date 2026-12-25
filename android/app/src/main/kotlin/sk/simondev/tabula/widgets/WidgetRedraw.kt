@@ -37,7 +37,7 @@ object WidgetRedraw {
         val dates = placedDates(context, now) + listOfNotNull((context.applicationContext as TabulaApplication).services.liveActivities.nextDraw(now))
         val alarms = context.getSystemService(AlarmManager::class.java)
         val intent = PendingIntent.getBroadcast(
-            context, 0, Intent(context, WidgetRedrawReceiver::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            context, 0, Intent(context, WidgetRedrawReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val next = dates.minOrNull()
         when {

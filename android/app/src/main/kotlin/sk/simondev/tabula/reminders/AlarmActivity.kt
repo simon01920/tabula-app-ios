@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.TabulaApplication
 import sk.simondev.tabula.design.*
 
-/** The ringing alarm over the lock screen: what it is about, Done, Snooze and Stop. Closes itself when nothing rings any more. */
+/** The ringing alarm over the lock screen: what it is about, Done or Snooze, and Stop. Closes itself when nothing rings any more. */
 class AlarmActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,7 +41,7 @@ class AlarmActivity : ComponentActivity() {
                             alarm.subtitle?.let { Text(it, font = Font.title3, color = Color.secondary, align = TextAlign.Center) }
                         }
                         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
-                            // The first answer (Done, else Snooze) is the prominent one, Stop the last.
+                            // Done or Snooze is the prominent one, Stop the last.
                             ReminderNotifications.alarmButtons(alarm).forEachIndexed { index, (key, action) ->
                                 Button(
                                     { ReminderNotifications.alarmIntent(this@AlarmActivity, action, alarm).send() }, Modifier.fillMaxWidth(),

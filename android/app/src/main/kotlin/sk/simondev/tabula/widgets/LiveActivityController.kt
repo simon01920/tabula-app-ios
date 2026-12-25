@@ -91,7 +91,7 @@ class LiveActivityController(private val context: Context, private val model: Ap
         } catch (_: DecodingError) {
             LiveActivityRecords()
         }
-        set(value) = device.edit(commit = true) { putString("live.records", TabulaJSON.encodeToString(value)) }
+        set(value) = device.edit { putString("live.records", TabulaJSON.encodeToString(value)) }
 
     /** Held here: the preferences keep only a weak reference. */
     private val settingsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->

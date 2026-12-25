@@ -53,7 +53,7 @@ internal fun HomeworkView(display: HomeworkDisplay, family: WidgetFamilyKind, si
 @Composable
 private fun SmallTasks(display: HomeworkDisplay, size: DpSize) = Column(GlanceModifier.fillMaxSize()) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Symbol(AppSymbol.task.rawValue, 16.dp, WidgetColor.secondary)
+        Symbol(AppSymbol.task.rawValue, 16.dp, WidgetColor.secondaryIcon)
         WText(display.title, 12, GlanceModifier.padding(start = 8.dp), FontWeight.Bold, WidgetColor.secondary)
     }
     Gap(3.dp)
@@ -89,7 +89,7 @@ private fun TaskList(display: HomeworkDisplay, size: DpSize, moreText: (Int) -> 
                     Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.completeTask).setData(Uri.fromParts("tabula", line.id.uuidString, null)),
                 )),
                 Alignment.Center,
-            ) { Symbol(AppSymbol.notCompleted.rawValue, 22.dp, WidgetColor.secondary) }
+            ) { Symbol(AppSymbol.notCompleted.rawValue, 22.dp, WidgetColor.secondaryIcon) }
             TaskRow(line, GlanceModifier.defaultWeight().fillMaxHeight().clickable(open(context, line.link)).semantics { contentDescription = line.accessibilityLabel })
         }
     }
@@ -101,7 +101,7 @@ private fun TaskList(display: HomeworkDisplay, size: DpSize, moreText: (Int) -> 
 internal fun TaskRow(line: HomeworkDisplay.TaskLine, modifier: GlanceModifier = GlanceModifier.fillMaxWidth().padding(top = 3.dp)) =
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         val subject = line.subject
-        if (subject != null) Badge(subject, 20) else Symbol(AppSymbol.task.rawValue, 20.dp, WidgetColor.secondary)
+        if (subject != null) Badge(subject, 20) else Symbol(AppSymbol.task.rawValue, 20.dp, WidgetColor.secondaryIcon)
         Column(GlanceModifier.defaultWeight().padding(start = 6.dp)) {
             WText(line.title, 12, weight = FontWeight.Bold)
             DueText(line)
