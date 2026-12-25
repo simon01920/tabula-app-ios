@@ -126,6 +126,10 @@ Haze (Apache-2.0): real-time glass. ZXing core (Apache-2.0): QR drawing. JUnit: 
   that only changes this form counts as an edit here. The stored bytes are kept as they are on both.
 - Repository: Android usually forbids hard links, so each save writes the backup as a copy (one more file write).
 - `cloudsync.json` (sync bookkeeping, never exchanged) is written with our JSON rules; iOS uses other date and data forms.
+- Package names: `TimetableCore/Import` is `core.imports` and `TimetableUI/Import` is `logic.imports` (`import` is a Kotlin keyword).
+- Import: recognised text is normalised to NFC first, so results equal Swift's canonical string equality. A period header with an
+  unreadable start but a readable end ("25:00-8:45") is handled; the Swift engine crashes on it (`ImportBellInference.printedLengths`).
+- `ShareError`: the localized text is `.text` (`.message` belongs to `Throwable`).
 
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
