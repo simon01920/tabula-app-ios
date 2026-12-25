@@ -1,9 +1,11 @@
 package sk.simondev.tabula.settings
 
 import androidx.compose.runtime.Composable
+import sk.simondev.tabula.absences.AbsencesSettingsView
 import sk.simondev.tabula.core.model.ReminderTarget
 import sk.simondev.tabula.design.NavigationStack
 import sk.simondev.tabula.design.ReadableWidth
+import sk.simondev.tabula.editors.NewTimetableSheet
 import sk.simondev.tabula.reminders.ReminderPermissionSheet
 import sk.simondev.tabula.routing.AppRoute
 import sk.simondev.tabula.routing.AppTab
