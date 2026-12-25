@@ -8,10 +8,10 @@ enum ImportBellInference {
         var end: LocalTime?
     }
 
-    // "8h00" is French; "1:00 p.m." / "1:00PM" / "1 PM" is 12-hour. Built once (Phase 10 C6); `nonisolated(unsafe)`
+    // "8h00" is French; "1:00 p.m." / "1:00PM" / "1 PM" is 12-hour ("302 Pm" is a room and a teacher). Built once (Phase 10 C6); `nonisolated(unsafe)`
     // because `Regex` is not `Sendable` although it is safe to share for matching (see `ImportCellSplitter`).
-    nonisolated(unsafe) private static let timePattern: Regex<(Substring, Substring, Substring?, Substring?, Substring?)> =
-        /(\d{1,2})(?:[:.h](\d{2})(?!\d)(?:\s?([AaPp])\.?\s?[Mm]\b\.?)?|\s?([AaPp])\.?[Mm]\b\.?)/
+    nonisolated(unsafe) private static let timePattern: Regex<(Substring, Substring?, Substring?, Substring?, Substring?, Substring?)> =
+        /(\d{1,2})[:.h](\d{2})(?!\d)(?:\s?([AaPp])\.?\s?[Mm]\b\.?)?|\b(\d{1,2})\s?(AM|PM|am|pm|a\.m|p\.m)\b\.?/
     /// Words that may accompany a period number; a cell of only these, numbers and times is a header, not a lesson.
     private static let periodWords: Set<String> = Set([
         "hod", "hodina", "h", "period", "lesson", "hour", "std", "stunde", "lekcja", "lekce", "lekc", "ora", "heure",
@@ -21,8 +21,8 @@ enum ImportBellInference {
     /// The times in `text`, in order, with their a.m./p.m. marker ("a", "p") when printed.
     private static func clockTimes(in text: String) -> [(hour: Int, minute: Int, meridiem: String?)] {
         text.matches(of: timePattern).compactMap { match in
-            guard let hour = Int(match.output.1) else { return nil }
-            return (hour, match.output.2.flatMap { Int($0) } ?? 0, (match.output.3 ?? match.output.4).map { $0.lowercased() })
+            guard let hour = (match.output.1 ?? match.output.4).flatMap({ Int($0) }) else { return nil }
+            return (hour, match.output.2.flatMap { Int($0) } ?? 0, (match.output.3 ?? match.output.5).map { $0.prefix(1).lowercased() })
         }
     }
 

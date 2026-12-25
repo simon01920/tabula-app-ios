@@ -4,16 +4,31 @@ import Foundation
 /// agenda (a heading per day, then "08:30–09:20 Maths" entries). Every lesson carries its own clock times.
 enum TimedLayout {
     private struct Block {
-        var lines: [RecognizedLine]
-        var cell: NormalizedRect?
-        var box: NormalizedRect { lines.dropFirst().reduce(lines[0].box) { $0.union($1.box) } }
+        private(set) var lines: [RecognizedLine]
+        let cell: NormalizedRect?
+        /// Around all lines, and the times they print; kept up to date because every new line asks for them.
+        private(set) var box: NormalizedRect
+        private(set) var times: [LocalTime]
+
+        init(_ line: RecognizedLine, cell: NormalizedRect?) {
+            (lines, self.cell, box, times) = ([line], cell, line.box, ImportBellInference.times(in: line.text))
+        }
+
+        mutating func add(_ line: RecognizedLine) {
+            lines.append(line)
+            box = box.union(line.box)
+            times += ImportBellInference.times(in: line.text)
+        }
     }
 
     private struct Entry {
         var day: Weekday
         var start: Int
         var end: Int
+        /// Read from the hour scale, not printed.
         var inferred: Bool
+        /// Only the start could be estimated; the user must check it.
+        var guessed = false
         var block: Block
         var text: String
     }
@@ -29,14 +44,19 @@ enum TimedLayout {
         return candidate(entries, orientation: isWeek ? .daysAsColumns : .daysAsRows, days: days.map(\.day), options: options, languages: languages)
     }
 
-    /// Weekdays in order; a label that does not continue the week ("M" for maths) is not a day.
+    /// The labels' weekdays in week order, whichever day the week starts on.
     private static func resolve(_ labels: [RecognizedLine]) -> [(day: Weekday, box: NormalizedRect)] {
-        var result: [(day: Weekday, box: NormalizedRect)] = []
-        for label in labels {
-            let last = result.last?.day.rawValue ?? 0
-            if let day = ImportVocabulary.days(in: label.text).filter({ $0.rawValue > last }).min() { result.append((day, label.box)) }
+        func week(from first: Weekday) -> [(day: Weekday, box: NormalizedRect)] {
+            var last = -1
+            return labels.compactMap { label in
+                let ranked = ImportVocabulary.days(in: label.text).map { (rank: ($0.rawValue - first.rawValue + 7) % 7, day: $0) }
+                guard let next = ranked.filter({ $0.rank > last }).min(by: { $0.rank < $1.rank }) else { return nil }
+                last = next.rank
+                return (next.day, label.box)
+            }
         }
-        return result
+        // "So" first is Saturday or Sunday: the reading that explains more labels wins.
+        return ImportVocabulary.days(in: labels[0].text).sorted().map(week).reduce([]) { $1.count > $0.count ? $1 : $0 }
     }
 
     // MARK: Calendar week
@@ -69,13 +89,13 @@ enum TimedLayout {
                 entries.append(Entry(day: day, start: range.0, end: range.1, inferred: false, block: block, text: text))
             } else if let minute {
                 // Blocks are drawn a hair smaller than their time, hence the minute of slack.
-                func snap(_ y: Double, to step: Double, _ slack: Double = 0) -> Int { Int(((minute(y) + slack) / step).rounded() * step) }
+                func snap(_ y: Double, to step: Double, _ slack: Double = 0) -> Int { Int(min(max(((minute(y) + slack) / step).rounded() * step, 0), 1439)) }
                 if let cell = block.cell, cell.width > 0.4 * spacing {
                     timed += 1
                     entries.append(Entry(day: day, start: snap(cell.minY, to: 5, -1), end: snap(cell.maxY, to: 5, 1), inferred: true, block: block, text: text))
                 } else {
                     let start = snap(block.box.minY, to: 30)
-                    entries.append(Entry(day: day, start: start, end: start + 60, inferred: true, block: block, text: text))
+                    entries.append(Entry(day: day, start: start, end: min(start + 60, 1439), inferred: true, guessed: true, block: block, text: text))
                 }
             }
         }
@@ -104,9 +124,9 @@ enum TimedLayout {
                 let box = block.box
                 return line.box.minY - box.maxY < line.box.height && min(box.maxX, line.box.maxX) > max(box.minX, line.box.minX)
             }) {
-                result[index].lines.append(line)
+                result[index].add(line)
             } else {
-                result.append(Block(lines: [line], cell: cell))
+                result.append(Block(line, cell: cell))
             }
         }
         return result
@@ -125,20 +145,19 @@ enum TimedLayout {
         var blocks: [Block] = []
         for line in body.sorted(by: { ($0.box.midY, $0.box.minX) < ($1.box.midY, $1.box.minX) }) {
             if let cell = line.cell, let index = blocks.lastIndex(where: { $0.cell == cell }) {
-                blocks[index].lines.append(line)
+                blocks[index].add(line)
                 continue
             }
             // Without borders a new entry starts at the next start time.
             let times = ImportBellInference.times(in: line.text)
-            if line.cell == nil, let last = blocks.last, last.cell == nil {
-                let known = last.lines.flatMap { ImportBellInference.times(in: $0.text) }
+            if line.cell == nil, let known = blocks.last?.times, let above = blocks.last?.box, blocks.last?.cell == nil {
                 if times.isEmpty || known.isEmpty || (known.count == 1 && times.count == 1 && known[0] < times[0]
-                                                      && line.box.minY - last.box.maxY < line.box.height) {
-                    blocks[blocks.count - 1].lines.append(line)
+                                                      && line.box.minY - above.maxY < line.box.height) {
+                    blocks[blocks.count - 1].add(line)
                     continue
                 }
             }
-            blocks.append(Block(lines: [line], cell: line.cell))
+            blocks.append(Block(line, cell: line.cell))
         }
         var entries: [Entry] = []
         for block in blocks {
@@ -170,11 +189,12 @@ enum TimedLayout {
         var lessons: [ImportLesson] = []
         for entry in entries.sorted(by: { ($0.day.rawValue, $0.start, $0.end) < ($1.day.rawValue, $1.start, $1.end) }) {
             guard entry.start < entry.end, let start = LocalTime(minuteOfDay: entry.start), let end = LocalTime(minuteOfDay: entry.end) else { continue }
-            for part in ImportCellSplitter.split(entry.text, options: options, languages: languages) {
+            for part in ImportCellSplitter.split(String(entry.text.prefix(RecognizedTable.Bounds.maxText)), options: options, languages: languages) {
                 var reasons = part.reasons
                 let confidence = entry.block.lines.map(\.confidence).min() ?? 1
                 if confidence < ImportScoring.lowOCR { reasons.insert(.ocrLow) }
                 if entry.inferred { reasons.insert(.timeInferred) }
+                if entry.guessed { reasons.insert(.timeConflict) }
                 lessons.append(ImportLesson(
                     id: lessons.count, day: entry.day, period: 1, times: ImportTimes(start: start, end: end), cycleWeeks: part.weeks,
                     subject: part.subject, room: part.room, teacher: part.teacher, lessonType: part.lessonType,
@@ -186,20 +206,19 @@ enum TimedLayout {
         guard !lessons.isEmpty else { return nil }
         var candidate = ImportCandidate(orientation: orientation, days: days, lessons: lessons,
                                         weekCycleLength: lessons.contains { $0.cycleWeeks != nil } ? 2 : nil, languages: languages)
+        candidate.isTimed = true
         candidate.orderByTimes()
         // The same times on every day, without overlaps, are a bell schedule.
         let ranges = Set(lessons.map { [$0.times!.start, $0.times!.end] }).sorted { $0[0] < $1[0] }
         if zip(ranges, ranges.dropFirst()).allSatisfy({ $0[1] <= $1[0] }), ranges.count <= ShareLimits.maxPeriodsPerSchedule {
             for index in candidate.lessons.indices { candidate.lessons[index].times = nil }
+            candidate.isTimed = false
         }
         return candidate
     }
 }
 
 extension ImportCandidate {
-    /// `true` when lessons carry their own times (a calendar week); `periods` then only order them in the review grid.
-    public var isTimed: Bool { lessons.contains { $0.times != nil } }
-
     /// Rebuilds `periods` (one per distinct start) and each lesson's position from the lessons' own times.
     public mutating func orderByTimes() {
         let times = lessons.compactMap(\.times)

@@ -212,7 +212,7 @@ struct ImportReviewGrid: View {
                         .accessibilityAddTraits(.isButton)
                 }
             }
-            .frame(width: width, height: rowHeight * max(1, 0.75 * CGFloat(slot.lessons.count)))
+            .frame(width: width, height: rowHeight * CGFloat(max(1, slot.lessons.count)))
         }
     }
 }

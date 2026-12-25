@@ -67,6 +67,7 @@ struct ImportReviewTests {
         var timed = ImportCandidate(days: [.monday], lessons: [
             ImportLesson(id: 0, day: .monday, period: 1, times: ImportTimes(start: times(8, 0), end: times(9, 40)), subject: "A", sourceText: "A"),
             ImportLesson(id: 1, day: .monday, period: 1, times: ImportTimes(start: times(9, 0), end: times(10, 0)), subject: "B", sourceText: "B")])
+        timed.isTimed = true
         timed.orderByTimes()
         var week = ImportReview(candidate: timed, timetableName: "Week")
         #expect(week.lessons.map(\.span) == [2, 1])
@@ -74,6 +75,16 @@ struct ImportReviewTests {
         #expect(week.periods.map(\.start) == [times(9, 0), times(10, 0)] && week.lessons.map(\.period) == [2, 1])
         week.move(lesson: 0, day: .friday, start: times(11, 0), end: times(10, 0)) // ignored
         #expect(week.lesson(0)?.times?.start == times(10, 0))
+        // Emptied and filled again it is still a calendar, and it can be approved.
+        week.removeLesson(0)
+        week.removeLesson(1)
+        #expect(week.periods.isEmpty)
+        let again = try #require({ week.addLesson() }())
+        week.setValue("C", field: .subject, lesson: again)
+        #expect(try week.approve(bellScheduleName: "Bells").bellSchedules.isEmpty)
+        // A period import has no own times to set.
+        model.move(lesson: id, day: .monday, start: times(8, 0), end: times(9, 0))
+        #expect(model.lesson(id)?.times == nil)
     }
 
     @Test func dismissKeepsTheCurrentValue() {

@@ -25,7 +25,7 @@ enum CellGrid {
             let row = index(box.midY, rows), column = index(box.midX, columns)
             let isInside = (0..<rows.count - 1).contains(row) && (0..<columns.count - 1).contains(column)
             guard isInside || outside, row < rows.count - 1, column < columns.count - 1 else { continue }
-            let slot = slots.keys.first { ($0.row..<$0.row + $0.rowSpan).contains(row) && ($0.column..<$0.column + $0.columnSpan).contains(column) }
+            let slot = slots.keys.sorted { ($0.row, $0.column, $0.rowSpan, $0.columnSpan) < ($1.row, $1.column, $1.rowSpan, $1.columnSpan) }.first { ($0.row..<$0.row + $0.rowSpan).contains(row) && ($0.column..<$0.column + $0.columnSpan).contains(column) }
             slots[slot ?? Slot(row: row, column: column, rowSpan: 1, columnSpan: 1), default: []].append(line)
         }
         let shift = outside ? 1 : 0
@@ -34,7 +34,7 @@ enum CellGrid {
             return RecognizedCell(text: ordered.map(\.text).joined(separator: "\n"), row: slot.row + shift, column: slot.column + shift,
                                   rowSpan: slot.rowSpan, columnSpan: slot.columnSpan,
                                   box: ordered.dropFirst().reduce(ordered[0].box) { $0.union($1.box) }, confidence: ordered.map(\.confidence).min() ?? 1)
-        }.sorted { ($0.row, $0.column) < ($1.row, $1.column) }
+        }.sorted { ($0.row, $0.column, $0.rowSpan, $0.columnSpan, $0.text) < ($1.row, $1.column, $1.rowSpan, $1.columnSpan, $1.text) }
     }
 
     /// The interval of `boundaries` that holds `value`; -1 before the first.

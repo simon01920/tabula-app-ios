@@ -24,9 +24,11 @@ enum VisionTableReader {
         for area in OCRTiles.quarters {
             let width = Double(image.width), height = Double(image.height)
             let rect = CGRect(x: area.x * width, y: area.y * height, width: area.width * width, height: area.height * height)
-            guard let tile = image.cropping(to: rect) else { continue }
-            tiles.append((area, try await lines(in: tile).lines))
+            // A quarter that cannot be read is no reason to lose the page.
+            guard let tile = image.cropping(to: rect), let read = try? await lines(in: tile) else { continue }
+            tiles.append((area, read.lines))
         }
+        try Task.checkCancellation()
         let lines = OCRTiles.merge(page: page.lines, tiles: tiles)
         guard !lines.isEmpty else { throw Failure.nothingFound }
         let table = RecognizedTable(pageWidth: Double(image.width), pageHeight: Double(image.height), languages: page.languages, lines: lines)
@@ -43,8 +45,8 @@ enum VisionTableReader {
         try Task.checkCancellation()
         let lines = observations.compactMap { observation -> RecognizedLine? in
             // Vision sometimes reads a crop upside down ("History" → "AIOSIH"): such a line runs right to left.
-            guard observation.topLeft.x < observation.topRight.x,
-                  let best = observation.topCandidates(1).first, !best.string.isEmpty else { return nil }
+            let run = (x: observation.topRight.x - observation.topLeft.x, y: observation.topRight.y - observation.topLeft.y)
+            guard run.x > -abs(run.y), let best = observation.topCandidates(1).first, !best.string.isEmpty else { return nil }
             return RecognizedLine(text: best.string, box: topLeft(observation.boundingBox), confidence: Double(best.confidence))
         }
         return (lines, languages(observations))

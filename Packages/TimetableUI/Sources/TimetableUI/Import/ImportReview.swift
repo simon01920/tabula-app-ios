@@ -129,6 +129,7 @@ public struct ImportReview: Hashable, Sendable {
     public mutating func removeLesson(_ id: Int, applyToIdentical: Bool = false) {
         let ids = Set(applyToIdentical ? identicalLessonIDs(to: id) : [id])
         candidate.lessons.removeAll { ids.contains($0.id) }
+        if candidate.isTimed { candidate.orderByTimes() }
     }
 
     /// Changes the day, first period or span of lesson `id`. Invalid periods are ignored.
@@ -144,9 +145,9 @@ public struct ImportReview: Hashable, Sendable {
         show(day)
     }
 
-    /// Changes the day and the own times of lesson `id` (calendar layouts). Ignored unless `start < end`.
+    /// Changes the day and the own times of lesson `id` (calendar imports only). Ignored unless `start < end`.
     public mutating func move(lesson id: Int, day: Weekday, start: LocalTime, end: LocalTime) {
-        guard start < end, let index = candidate.lessons.firstIndex(where: { $0.id == id }) else { return }
+        guard candidate.isTimed, start < end, let index = candidate.lessons.firstIndex(where: { $0.id == id }) else { return }
         candidate.lessons[index].day = day
         candidate.lessons[index].times = ImportTimes(start: start, end: end)
         candidate.lessons[index].reasons.subtract([.unknownDay, .timeInferred, .timeConflict])
@@ -157,13 +158,15 @@ public struct ImportReview: Hashable, Sendable {
 
     /// The grid has a row for every day of `candidate.days`.
     private mutating func show(_ day: Weekday) {
-        if !candidate.days.contains(day) { candidate.days = (candidate.days + [day]).sorted() }
+        guard !candidate.days.contains(day) else { return }
+        let startsOnSunday = candidate.days.first == .sunday
+        candidate.days = (candidate.days + [day]).sorted { startsOnSunday ? $0.rawValue % 7 < $1.rawValue % 7 : $0 < $1 }
     }
 
     /// Adds an empty lesson in the first free slot, for one the import missed, and returns its ID.
     public mutating func addLesson() -> Int? {
         let days = candidate.days.isEmpty ? [.monday] : candidate.days
-        guard let period = candidate.periods.first else { return nil }
+        guard let period = candidate.periods.first ?? (candidate.isTimed ? ImportBellInference.assumed([1]).first : nil) else { return nil }
         let id = (candidate.lessons.map(\.id).max() ?? -1) + 1
         var lesson = ImportLesson(id: id, day: days[0], period: period.number, subject: "", sourceText: "")
         if candidate.isTimed {
@@ -176,6 +179,7 @@ public struct ImportReview: Hashable, Sendable {
             }
         }
         candidate.lessons.append(lesson)
+        if candidate.isTimed { candidate.orderByTimes() }
         return id
     }
 

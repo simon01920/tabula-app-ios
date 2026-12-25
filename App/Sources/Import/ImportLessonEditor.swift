@@ -136,7 +136,7 @@ struct ImportLessonEditor: View {
     private var slotSection: some View {
         Section {
             Picker(selection: $day) {
-                ForEach(Weekday.allCases, id: \.self) { Text(verbatim: model.formatter.weekdayName($0)).tag($0) }
+                ForEach(Weekday.week(startingAt: model.calendarContext.firstWeekday), id: \.self) { Text(verbatim: model.formatter.weekdayName($0)).tag($0) }
             } label: {
                 Text("editor.lesson.day")
             }

@@ -242,6 +242,8 @@ public struct ImportCandidate: Hashable, Sendable, Codable {
     public var notices: [ImportNotice]
     /// The table's languages (copied from the input).
     public var languages: [String]
+    /// `true` when lessons carry their own times (a calendar week); `periods` then only order them in the review grid.
+    public var isTimed = false
 
     public init(orientation: ImportOrientation = .daysAsRows, days: [Weekday] = [], periods: [ImportPeriod] = [],
                 lessons: [ImportLesson] = [], weekCycleLength: Int? = nil, notices: [ImportNotice] = [],

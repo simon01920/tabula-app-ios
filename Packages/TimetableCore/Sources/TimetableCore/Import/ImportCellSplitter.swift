@@ -116,6 +116,8 @@ enum ImportCellSplitter {
         var typeText: String?
         var subjectParts: [String] = []
         let lines = lines.flatMap(pieces)
+        let isRoom = lines.map(isRoomPhrase)
+        let lastRoom = isRoom.lastIndex(of: true) ?? -1, lastOther = isRoom.lastIndex(of: false) ?? -1
         for (index, raw) in lines.enumerated() {
             var line = raw.trimmingCharacters(in: .whitespaces)
             for match in line.matches(of: bracketed).reversed() where part.lessonType == nil {
@@ -142,12 +144,12 @@ enum ImportCellSplitter {
                 continue
             }
             // "204" above "M": the room comes first when something other than a room follows.
-            if firstContent, part.room == nil, isRoomToken(line), lines[(index + 1)...].contains(where: { !isRoomPhrase($0) }) {
+            if firstContent, part.room == nil, lastOther > index, isRoomToken(line) {
                 part.room = line
                 continue
             }
             // "Angličtina B2" over "J21": the last word is only a room when no other line is.
-            let roomElsewhere = part.room != nil || lines[(index + 1)...].contains(where: isRoomPhrase)
+            let roomElsewhere = part.room != nil || lastRoom > index
             if !firstContent, part.lessonType == nil, !line.contains(" "),
                let type = ImportVocabulary.lessonType(line, bracketed: false, languages: languages) {
                 part.lessonType = type

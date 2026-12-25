@@ -151,7 +151,7 @@ public struct RecognizedTable: Hashable, Sendable, Codable {
     public var gridCells: [RecognizedCell] {
         guard cells.isEmpty else { return Bounds.cells(cells) }
         let lines = Bounds.lines(lines)
-        return Bounds.cells(CellGrid.cells(from: lines, blanks: Array(blankCells.prefix(Bounds.maxItems))) ?? LineClustering.cells(from: lines))
+        return Bounds.cells(CellGrid.cells(from: lines, blanks: Array(blankCells.lazy.filter(Bounds.isSane).prefix(Bounds.maxItems))) ?? LineClustering.cells(from: lines))
     }
 
     /// Limits on untrusted input (a page never comes near them): the parser's work stays small and nothing traps.
@@ -181,14 +181,21 @@ public struct RecognizedTable: Hashable, Sendable, Codable {
             return result
         }
 
-        /// Lines with a finite box, at most `maxItems`, confidence clamped, text cut.
+        /// `true` for a box on or near the page.
+        static func isSane(_ box: NormalizedRect) -> Bool {
+            [box.x, box.y, box.width, box.height].allSatisfy { $0.isFinite && (-1...2).contains($0) }
+        }
+
+        /// Lines with a sane box, at most `maxItems`, confidence clamped, text cut.
         public static func lines(_ lines: [RecognizedLine]) -> [RecognizedLine] {
-            lines.lazy.filter { [$0.box.x, $0.box.y, $0.box.width, $0.box.height].allSatisfy(\.isFinite) }
+            lines.lazy.filter { isSane($0.box) }
                 .prefix(maxItems).map { line in
                     var line = line
                     line.confidence = clamp(line.confidence)
                     if line.text.count > maxText { line.text = String(line.text.prefix(maxText)) }
                     line.text = ImportText.singleScript(line.text)
+                    line.cell = line.cell.flatMap { isSane($0) ? $0 : nil }
+                    line.flat = line.flat.flatMap { isSane($0) ? $0 : nil }
                     return line
                 }
         }

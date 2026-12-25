@@ -86,7 +86,7 @@ public enum TimetableImportParser {
                 if let next = days.filter({ $0.rawValue > previous }).min() {
                     day = next
                 } else {
-                    block += 1
+                    if !(groups.count == 1 && previous == 7) { block += 1 } // a week may start on Sunday
                     day = days.min()!
                 }
                 previous = day.rawValue

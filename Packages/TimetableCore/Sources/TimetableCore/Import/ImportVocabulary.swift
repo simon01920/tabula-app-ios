@@ -67,12 +67,14 @@ enum ImportVocabulary {
     /// The day labels among `lines`: the longest run of consecutive-enough days in one row or one column. Other words that
     /// look like days ("M" for maths, "Art") are not in line with the rest.
     static func dayLabels(_ lines: [RecognizedLine]) -> (labels: [RecognizedLine], areAcross: Bool) {
-        let candidates = lines.filter { !days(in: $0.text).isEmpty }
-        func run(_ labels: [RecognizedLine]) -> (labels: [RecognizedLine], score: Int) {
+        // A page has at most two weeks of labels; the cap keeps hostile input fast.
+        let candidates = lines.filter { $0.text.utf8.count <= 80 }.map { (line: $0, days: days(in: $0.text)) }
+            .filter { !$0.days.isEmpty }.prefix(200)
+        func run(_ labels: [(line: RecognizedLine, days: Set<Weekday>)]) -> (labels: [RecognizedLine], score: Int) {
             var previous = 0, restarts = 0
             var kept: [RecognizedLine] = [], distinct: Set<Int> = []
             for label in labels {
-                let found = days(in: label.text)
+                let found = label.days
                 if let day = found.filter({ $0.rawValue > previous }).min() {
                     previous = day.rawValue
                 } else if previous >= 5 || distinct.count >= 4, let day = found.min() { // week B
@@ -82,18 +84,18 @@ enum ImportVocabulary {
                     continue
                 }
                 distinct.insert(previous)
-                kept.append(label)
+                kept.append(label.line)
             }
             return (kept, distinct.count * 100 + kept.map { min(9, $0.text.count) }.reduce(0, +))
         }
         var best: (labels: [RecognizedLine], score: Int, areAcross: Bool) = ([], 0, false)
         for seed in candidates {
-            let a = seed.flat ?? seed.box
-            let across = run(candidates.filter { abs(($0.flat ?? $0.box).midY - a.midY) < a.height }.sorted { $0.box.midX < $1.box.midX })
-            let down = run(candidates.filter { line in
-                let b = line.flat ?? line.box
+            let a = seed.line.flat ?? seed.line.box
+            let across = run(candidates.filter { abs(($0.line.flat ?? $0.line.box).midY - a.midY) < a.height }.sorted { $0.line.box.midX < $1.line.box.midX })
+            let down = run(candidates.filter { candidate in
+                let b = candidate.line.flat ?? candidate.line.box
                 return min(a.maxX, b.maxX) > max(a.minX, b.minX) // left-aligned or centred: they share some width
-            }.sorted { $0.box.midY < $1.box.midY })
+            }.sorted { $0.line.box.midY < $1.line.box.midY })
             if across.score > best.score { best = (across.labels, across.score, true) }
             if down.score > best.score { best = (down.labels, down.score, false) }
         }

@@ -100,7 +100,7 @@ struct ImportImageEvalTests {
             total += score
         }
         print("TOTAL", total)
-        // Measured 2026-12-25: 340 of 340 slots, 332 fully right, nothing invented (docs/eval/IMPORT_EVAL.md).
+        // Measured 2026-12-25: 417 of 417 slots, 405 fully right, nothing invented (docs/eval/IMPORT_EVAL.md).
         #expect(total.slot * 100 >= total.truth * 97)
         #expect(total.correct * 100 >= total.truth * 93)
         #expect(total.extra <= 3)
@@ -172,5 +172,48 @@ struct CellRegionsTests {
         let payload = try ImportPayloadBuilder.payload(from: candidate, name: "Week", bellScheduleName: "Bells")
         #expect(payload.bellSchedules.isEmpty)
         #expect(payload.lessons.map(\.slot) == candidate.lessons.map { .time(start: $0.times!.start, end: $0.times!.end) })
+    }
+
+    private func calendar(_ days: [String], block: (Int) -> [String]) -> RecognizedTable {
+        let step = 0.9 / Double(days.count)
+        return RecognizedTable(lines: days.enumerated().flatMap { index, day in
+            let x = 0.1 + step * Double(index), cell = NormalizedRect(x: x, y: 0.2, width: step * 0.9, height: 0.2)
+            return [RecognizedLine(text: day, box: NormalizedRect(x: x, y: 0.05, width: step * 0.6, height: 0.02))]
+                + block(index).enumerated().map { row, text in
+                    RecognizedLine(text: text, box: NormalizedRect(x: x + 0.005, y: 0.21 + 0.03 * Double(row), width: step * 0.7, height: 0.02), cell: cell)
+                }
+        })
+    }
+
+    @Test func calendarMayStartOnSunday() {
+        let days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+        let candidate = TimetableImportParser.parse(calendar(days) { ["Topic\($0)", "\(8 + $0 % 3):15 - \(9 + $0 % 3):30"] })
+        #expect(candidate.days == [.sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday])
+        #expect(candidate.isTimed && candidate.weekCycleLength == nil && candidate.notices.isEmpty)
+        #expect(candidate.lessons.first { $0.subject == "Topic2" }.map { [$0.day.rawValue, $0.times!.start.minuteOfDay] } == [2, 10 * 60 + 15])
+    }
+
+    @Test func roomBeforeATeacherCodeIsNotATime() {
+        let candidate = TimetableImportParser.parse(calendar(["Mon", "Tue"]) { [["Fyzika", "8:00 - 9:30", "B302", "Pm"], ["Dejepis", "8:00 - 9:30", "302 Am"]][$0] })
+        #expect(candidate.lessons.first.map { [$0.room, $0.teacher] } == ["B302", "Pm"])
+        #expect(candidate.lessons.last?.notes == "302 Am") // unclear, but kept
+        #expect(ImportBellInference.times(in: "B302 Pm").isEmpty && ImportBellInference.times(in: "302 AM").isEmpty)
+        #expect(ImportBellInference.times(in: "1 PM").map(\.minuteOfDay) == [13 * 60])
+    }
+
+    @Test(.timeLimit(.minutes(1))) func hostileLinesNeitherTrapNorHang() {
+        let odd = [NormalizedRect(x: 1e300, y: 1e300, width: 1e300, height: 1e300), NormalizedRect(x: .nan, y: 0, width: .infinity, height: 0), NormalizedRect(x: 0.5, y: 0.5, width: 0, height: 0)]
+        var table = calendar(["Mon", "Tue"]) { _ in ["A", "B"] }
+        table.lines += (0..<4).map { RecognizedLine(text: "\(8 + $0):00", box: NormalizedRect(x: 0, y: 0.2 + 1e-9 * Double($0), width: 0.01, height: 0.01)) }
+        for box in odd {
+            var broken = table
+            for index in broken.lines.indices where index % 2 == 0 { broken.lines[index].cell = box; broken.lines[index].flat = box }
+            broken.lines.append(RecognizedLine(text: "X", box: box, cell: box))
+            broken.blankCells = odd
+            _ = TimetableImportParser.parse(broken)
+        }
+        _ = TimetableImportParser.parse(RecognizedTable(lines: (0..<4000).map {
+            RecognizedLine(text: ["Mon", "Tue", "Wed"][$0 % 3], box: NormalizedRect(x: Double($0 % 60) / 60, y: Double($0 / 60) / 70, width: 0.01, height: 0.01))
+        }))
     }
 }
