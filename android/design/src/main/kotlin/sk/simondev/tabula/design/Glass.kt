@@ -26,6 +26,8 @@ import dev.chrisbanes.haze.glass.hazeGlass
 val LocalGlassSource = compositionLocalOf<HazeState?> { null }
 
 /** Glass on a bar that already covers scrolled content: denser, so no sharp letters shine through. */
+/** Inside `NavigationPage(bottomBar = …)`. */
+internal val LocalOnBottomBar = compositionLocalOf { false }
 internal val LocalGlassOnBar = compositionLocalOf { false }
 
 /** `RoundedRectangle(cornerRadius:style: .continuous)`. */
