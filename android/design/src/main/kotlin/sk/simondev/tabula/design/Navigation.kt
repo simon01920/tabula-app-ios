@@ -285,7 +285,7 @@ fun NavigationPage(
     val scroll = remember(title, subtitle, mode) { PageScroll(largeTitle) }
     val barHeight = 54.dp
     val hasBack = LocalPageDepth.current > 0 && !hidesBack && navigator != null
-    if (hidesBack && LocalPageDepth.current > 0 && navigator != null) DisposableEffect(navigator) { navigator.isBackBlocked = true; onDispose { navigator.isBackBlocked = false } }
+    if (hidesBack && LocalIsActive.current && LocalPageDepth.current > 0 && navigator != null) DisposableEffect(navigator) { navigator.isBackBlocked = true; onDispose { navigator.isBackBlocked = false } }
     val safe = SafeArea(outer.top + barHeight, if (bottomBar == null) outer.bottom else with(density) { bottomHeight.toDp() }, outer.start, outer.end)
 
     Box(Modifier.fillMaxSize().background(background).imePadding()) {

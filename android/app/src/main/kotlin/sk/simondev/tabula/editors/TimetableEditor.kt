@@ -55,7 +55,7 @@ private fun TimetableFormContent(draft: TimetableDraft, edit: EditTimetable, tim
         EditorTitleField(l10n("editor.timetable.name.prompt"), draft.name, { text -> edit { it.copy(name = text) } }, missingHint = l10n(TimetableDraft.Issue.noName.l10nKey))
         EditorHintField(l10n("editor.timetable.emoji.prompt"), l10n("editor.timetable.emoji"), draft.emoji, { text -> edit { it.copy(emoji = EditorText.firstCharacter(text) ?: text) } })
     }
-    Section(l10n("editor.timetable.days"), footerContent = messages((draft.issues - TimetableDraft.Issue.noName).map { l10n(it.l10nKey) to ValidationSeverity.Error })) {
+    Section(l10n("editor.timetable.days"), footerContent = messages((draft.issues - TimetableDraft.Issue.noName).map { l10n(it.l10nKey) to ValidationSeverity.error })) {
         WeekdayChips(weekdays, { it in draft.enabledDays }) { day, on -> edit { it.copy(enabledDays = if (on) it.enabledDays + day else it.enabledDays - day) } }
     }
 

@@ -44,11 +44,11 @@ fun LessonEditorView(target: LessonEditorTarget, timetableID: EntityID<Timetable
     val database = model.database
     val resolved: Pair<Timetable, LessonDraft>? = if (database == null) null else when (target) {
         is LessonEditorTarget.Existing -> database.lessons.firstOrNull { it.id == target.id && !it.isDeleted }?.let { lesson ->
-            model.timetables.firstOrNull { it.id == lesson.timetableID }?.let { it to LessonDraft.of(lesson, it, model.today) }
+            model.timetables.firstOrNull { it.id == lesson.timetableID }?.let { it to LessonDraft.of(lesson, model.today) }
         }
         is LessonEditorTarget.New -> model.timetable(timetableID)?.let { timetable ->
             val subject = target.context.subjectID?.let { id -> database.subjects.firstOrNull { it.id == id && !it.isDeleted } }
-            timetable to LessonDraft.new(timetable, target.context, database.defaultSchedule(timetable), subject, model.calendarContext.firstWeekday, newID, model.today)
+            timetable to LessonDraft.new(newID, timetable, target.context, database.defaultSchedule(timetable), subject, model.calendarContext.firstWeekday, model.today)
         }
     }
     if (resolved == null) return EditorUnavailableView(l10n("editor.lesson.unavailable"))
@@ -57,15 +57,13 @@ fun LessonEditorView(target: LessonEditorTarget, timetableID: EntityID<Timetable
     val dismiss = LocalDismiss.current
     EditorScaffold(
         l10n(if (initial.isNew) "editor.lesson.title.new" else "editor.lesson.title.edit"), initial,
-        { it.canSave(timetable) }, { draft -> draft.makeLesson(timetable)?.let { model.apply(DatabaseMutation.upsert(it)) } },
+        { it.canSave }, { draft -> draft.makeLesson(timetable)?.let { model.apply(DatabaseMutation.upsert(it)) } },
         presentations = { _, edit ->
             Sheet(creatingSubject, { creatingSubject = false }) {
-                NavigationStack {
-                    SubjectEditorView(null, timetable.id) { id ->
-                        // Already stored; the draft keeps everything typed so far and never loses the selection.
-                        val subject = model.database?.subjects?.firstOrNull { it.id == id }
-                        edit { if (subject != null) it.selecting(subject) else it.copy(subjectID = id) }
-                    }
+                SubjectEditorView(null, timetable.id) { id ->
+                    // Already stored; the draft keeps everything typed so far and never loses the selection.
+                    val subject = model.database?.subjects?.firstOrNull { it.id == id }
+                    edit { if (subject != null) it.selecting(subject) else it.copy(subjectID = id) }
                 }
             }
         },
@@ -83,7 +81,7 @@ private fun LessonFormContent(draft: LessonDraft, edit: ((LessonDraft) -> Lesson
     val database = model.database
     val labels = EditorLabels(renderer)
     val subjects = database?.let { SubjectOrder.live(it, timetable.id, model.formatter.locale) }.orEmpty()
-    val issues = draft.issues(timetable)
+    val issues = draft.issues
 
     val chooseSubject = l10n("editor.lesson.subject.choose")
     Section(footer = if (LessonDraft.Issue.noSubject in issues) l10n(LessonDraft.Issue.noSubject.l10nKey) else null) {
@@ -101,7 +99,7 @@ private fun LessonFormContent(draft: LessonDraft, edit: ((LessonDraft) -> Lesson
         MenuPicker(l10n("editor.lesson.day"), days, draft.day, { day -> edit { it.copy(day = day) } }) { labels.day(it, timetable) }
     }
     (timetable.rotation as? RotationScheme.WeekCycle)?.let { WeeksSection(draft, edit, timetable, it.cycle) }
-    Section(l10n("editor.slot.header"), footerContent = messages(draft.slotIssues.map { l10n(it.l10nKey) to ValidationSeverity.Error })) {
+    Section(l10n("editor.slot.header"), footerContent = messages(draft.slotIssues.map { l10n(it.l10nKey) to ValidationSeverity.error })) {
         SlotEditorRows(draft.slot, database?.defaultSchedule(timetable)) { slot -> edit { it.copy(slot = slot) } }
     }
     ValiditySection(draft, edit, timetable, issues)
@@ -146,7 +144,7 @@ private fun WeeksSection(draft: LessonDraft, edit: ((LessonDraft) -> LessonDraft
 private fun ValiditySection(draft: LessonDraft, edit: ((LessonDraft) -> LessonDraft) -> Unit, timetable: Timetable, issues: List<LessonDraft.Issue>) {
     val model = appModel
     val terms = model.database?.terms.orEmpty().filter { !it.isDeleted && it.timetableID == timetable.id }.sortedWith(compareBy({ it.range.start }, { it.id }))
-    Section(footerContent = messages((issues - LessonDraft.Issue.noSubject).map { l10n(it.l10nKey) to ValidationSeverity.Error })) {
+    Section(footerContent = messages((issues - LessonDraft.Issue.noSubject).map { l10n(it.l10nKey) to ValidationSeverity.error })) {
         if (draft.validityMode == ValidityMode.unknown) Label(l10n("editor.validity.unknown"), "questionmark.circle")
         else {
             val names = mapOf(ValidityMode.always to l10n("editor.validity.always"), ValidityMode.terms to l10n("editor.validity.terms"), ValidityMode.range to l10n("editor.validity.range"))

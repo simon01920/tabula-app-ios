@@ -57,7 +57,7 @@ fun SubjectEditorView(subjectID: EntityID<Subject>?, timetableID: EntityID<Timet
         if (subjectID != null) it.subjects.firstOrNull { s -> s.id == subjectID && !s.isDeleted }?.let(SubjectDraft::of)
         else model.timetable(timetableID)?.let { timetable ->
             val used = it.subjects.filter { s -> !s.isDeleted && s.timetableID == timetable.id }.map(Subject::color)
-            SubjectDraft.new(timetable, timetable.palettePackID ?: model.settings.palettePackID, used, newID)
+            SubjectDraft.new(newID, timetable, timetable.palettePackID ?: model.settings.palettePackID, used)
         }
     }
     // The first draft stays the "unchanged" one: once the new subject is stored, its colour counts as used.

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import sk.simondev.tabula.logic.editors.ValidationSeverity
 import sk.simondev.tabula.logic.theme.AppSymbol
 
 /**
@@ -81,16 +82,14 @@ fun LabeledTextField(title: String, text: String, onChange: (String) -> Unit, mo
     else Row(modifier, Arrangement.spacedBy(8.dp)) { Text(title); Box(Modifier.weight(1f)) { field(TextAlign.End) } }
 }
 
-enum class ValidationSeverity { Hint, Error }
-
 /** `\.editorErrorsVisible`: false until the user edits the draft; gates errors, never hints. */
 val LocalEditorErrorsVisible = compositionLocalOf { true }
 
-/** One inline validation message: [ValidationSeverity.Hint] = what is missing, Error = a wrong value. */
+/** One inline validation message: [ValidationSeverity.hint] = what is missing, error = a wrong value. */
 @Composable
-fun ValidationMessage(text: String, severity: ValidationSeverity = ValidationSeverity.Error, modifier: Modifier = Modifier) {
-    if (severity == ValidationSeverity.Error && !LocalEditorErrorsVisible.current) return
-    Label(text, if (severity == ValidationSeverity.Error) AppSymbol.warning else AppSymbol.info, modifier, Font.footnote, if (severity == ValidationSeverity.Error) Color.correction else Color.pencil)
+fun ValidationMessage(text: String, severity: ValidationSeverity = ValidationSeverity.error, modifier: Modifier = Modifier) {
+    if (severity == ValidationSeverity.error && !LocalEditorErrorsVisible.current) return
+    Label(text, if (severity == ValidationSeverity.error) AppSymbol.warning else AppSymbol.info, modifier, Font.footnote, if (severity == ValidationSeverity.error) Color.correction else Color.pencil)
 }
 
 /** `EditorTitleField`: the title of an editor in title3, with the hint under it while it is empty. */
@@ -98,7 +97,7 @@ fun ValidationMessage(text: String, severity: ValidationSeverity = ValidationSev
 fun EditorTitleField(prompt: String, text: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, singleLine: Boolean = true, missingHint: String? = null, focus: FocusRequester? = null, onSubmit: (() -> Unit)? = null) =
     Column(modifier.fillMaxWidth().padding(vertical = 2.dp), Arrangement.spacedBy(6.dp)) {
         TextField(text, onChange, prompt, Modifier.fillMaxWidth(), prompt, Font.title3, wraps = true, keepsLineBreaks = !singleLine, focus = focus, onSubmit = onSubmit)
-        if (missingHint != null && text.isBlank()) ValidationMessage(missingHint, ValidationSeverity.Hint)
+        if (missingHint != null && text.isBlank()) ValidationMessage(missingHint, ValidationSeverity.hint)
     }
 
 /** `EditorHintField`: a short input under the title with its hint as placeholder. */

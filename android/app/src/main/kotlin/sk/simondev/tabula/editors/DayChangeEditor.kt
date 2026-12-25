@@ -21,7 +21,6 @@ import sk.simondev.tabula.core.support.next
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.logic.editors.*
-import sk.simondev.tabula.logic.editors.ValidationSeverity as LogicSeverity
 import sk.simondev.tabula.logic.state.DatabaseMutation
 import sk.simondev.tabula.state.AppModel
 
@@ -41,12 +40,12 @@ fun DayChangeEditorView(date: LocalDate? = null, lessonID: EntityID<Lesson>? = n
     val day = date ?: model.today
     // A tapped lesson keeps "Change a lesson" even when it cannot be preselected (cancelled that day).
     val initial = DayChangeDraft.new(
-        timetable, day, DayChangeDraft.preselectedLesson(lessonID, lessonEntries(model, timetable, day).map { it.lessonID }),
-        if (lessonID == null) null else DayChangeDraft.Kind.changeLesson, database.defaultSchedule(timetable), newID,
+        newID, timetable, day, DayChangeDraft.preselectedLesson(lessonID, lessonEntries(model, timetable, day).map { it.lessonID }),
+        if (lessonID == null) null else DayChangeDraft.Kind.changeLesson, database.defaultSchedule(timetable),
     )
     EditorScaffold(
         l10n("editor.dayChange.title"), initial, { it.canSave }, { draft -> draft.makeOverride()?.let { model.apply(DatabaseMutation.upsert(it)) } },
-        presentations = { _, _ -> Sheet(editingBell, { editingBell = false }) { NavigationStack { BellScheduleEditorView(timetable.id) } } },
+        presentations = { _, _ -> Sheet(editingBell, { editingBell = false }) { BellScheduleEditorView(timetable.id) } },
     ) { draft, edit -> DayChangeFormContent(draft, edit, timetable) { editingBell = true } }
 }
 
@@ -71,15 +70,15 @@ private fun DayChangeFormContent(draft: DayChangeDraft, edit: ((DayChangeDraft) 
     val subjects = database?.let { SubjectOrder.live(it, timetable.id, model.formatter.locale) }.orEmpty()
     val schedules = database?.bellSchedules.orEmpty().filter { !it.isDeleted && it.timetableID == timetable.id }.sortedWith(compareBy({ it.name }, { it.id }))
     val defaultSchedule = database?.defaultSchedule(timetable)
-    val issues = messages(draft.issues.map { l10n(it.l10nKey) to if (it.severity == LogicSeverity.hint) ValidationSeverity.Hint else ValidationSeverity.Error })
-    val slotIssues = messages(draft.slotIssues.map { l10n(it.l10nKey) to ValidationSeverity.Error })
+    val issues = messages(draft.issues.map { l10n(it.l10nKey) to it.severity })
+    val slotIssues = messages(draft.slotIssues.map { l10n(it.l10nKey) to ValidationSeverity.error })
     fun explained(text: String): @Composable () -> Unit = { Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { Text(text); issues?.invoke() } }
 
     // The date once: the picker row only.
     Section {
         DateRow(l10n("editor.dayChange.date"), draft.date, { date ->
             val there = lessonEntries(model, timetable, date)
-            edit { it.copy(date = date).let { next -> if (next.lessonID != null && there.none { e -> e.lessonID == next.lessonID }) next.selectingLesson(there.firstOrNull()?.lessonID) else next } }
+            edit { it.copy(date = date).let { next -> if (next.lessonID != null && there.none { e -> e.lessonID == next.lessonID }) next.withLesson(there.firstOrNull()?.lessonID) else next } }
         })
     }
     val kinds = DayChangeDraft.Kind.entries.filter { kind ->
@@ -93,7 +92,7 @@ private fun DayChangeFormContent(draft: DayChangeDraft, edit: ((DayChangeDraft) 
 
     val lessonPicker: @Composable () -> Unit = {
         val choose = l10n("editor.dayChange.lesson.choose")
-        MenuPicker(l10n("editor.dayChange.lesson"), (if (draft.lessonID == null) listOf(null) else emptyList()) + entries.map { it.lessonID }, draft.lessonID, { id -> edit { it.selectingLesson(id) } }) { id ->
+        MenuPicker(l10n("editor.dayChange.lesson"), (if (draft.lessonID == null) listOf(null) else emptyList()) + entries.map { it.lessonID }, draft.lessonID, { id -> edit { it.withLesson(id) } }) { id ->
             entries.firstOrNull { it.lessonID == id }?.let { renderer.format("editor.dayChange.lessonRow", model.formatter.timeRange(it.start, it.end), it.subjectName) } ?: choose
         }
     }

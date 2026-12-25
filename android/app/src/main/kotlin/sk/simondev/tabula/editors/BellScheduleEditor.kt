@@ -67,7 +67,7 @@ private fun BellFormContent(
     fun name(of: BellSetDraft.Entry) = EditorText.trimmedOrNil(of.name) ?: untitled
 
     Section(footerContent = when {
-        EditorText.trimmedOrNil(entry.name) == null -> ({ ValidationMessage(l10n("editor.bell.issue.noName"), ValidationSeverity.Hint) })
+        EditorText.trimmedOrNil(entry.name) == null -> ({ ValidationMessage(l10n("editor.bell.issue.noName"), ValidationSeverity.hint) })
         isDefault -> ({ Text(l10n("editor.bell.default.footer")) })
         entry.weekdays.isEmpty() -> ({ Text(l10n("editor.bell.occasional.footer")) })
         else -> null
@@ -160,7 +160,7 @@ private fun PeriodDetailView(draft: BellSetDraft, edit: EditBells, entryID: Enti
     val shown = last ?: return
     val period = shown.period
     val issue = entry?.let(BellSetDraft::issues)?.get(periodID)
-    fun change(next: Period) = edit { it.settingPeriod(next, entryID) }
+    fun change(next: Period) = edit { it.withPeriod(next, entryID) }
     val title = EditorText.trimmedOrNil(period.label) ?: shown.ordinal?.let { renderer.format("editor.period.number", it) } ?: l10n(DynamicL10nKeys.periodKind(period.kind))
     NavigationPage(title) {
         Form {
@@ -205,10 +205,10 @@ private fun RegenerateView(entry: BellSetDraft.Entry, edit: EditBells, inUse: Se
                 ValueStepper(l10n("editor.bell.regenerate.count"), values.lessonCount, { edited = values.copy(lessonCount = it) }, maxOf(minimum, counts.first)..counts.last)
             }
             Section(l10n("editor.bell.regenerate.preview")) {
-                values.preview.forEachIndexed { index, (start, end) ->
+                values.preview.forEachIndexed { index, time ->
                     Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                         Text(formatter.number(index + 1), Modifier.widthIn(min = 28.dp), Font.body.semibold().monospacedDigit())
-                        Text(formatter.timeRange(start, end), font = Font.body.monospacedDigit())
+                        Text(formatter.timeRange(time.start, time.end), font = Font.body.monospacedDigit())
                     }
                 }
             }

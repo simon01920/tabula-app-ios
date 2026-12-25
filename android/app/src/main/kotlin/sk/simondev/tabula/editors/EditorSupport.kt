@@ -77,19 +77,23 @@ fun <Draft : Any> EditorScaffold(
         OnBack(guarded) { confirmingDiscard = true }
     } else InteractiveDismissDisabled(guarded) { confirmingDiscard = true }
     ProtectsUnsavedWork(guarded)
-    NavigationPage(
-        title, hidesBack = embedded && guarded,
-        leading = if (embedded && !guarded) null else ({
-            ToolbarButton(null, l10n("editor.common.cancel"), { if (guarded) confirmingDiscard = true else dismiss() })
-        }),
-        trailing = { ToolbarButton(null, confirmTitle, ::commit, enabled = !isBusy && canSave(current) && (!embedded || isDirty), bold = true) },
-    ) {
-        CompositionLocalProvider(LocalEditorErrorsVisible provides ValidationVisibility.errorsVisible(edited != null)) {
+    val page: @Composable () -> Unit = {
+        NavigationPage(
+            title, hidesBack = embedded && guarded,
+            leading = if (embedded && !guarded) null else ({
+                ToolbarButton(null, l10n("editor.common.cancel"), { if (guarded) confirmingDiscard = true else dismiss() })
+            }),
+            trailing = { ToolbarButton(null, confirmTitle, ::commit, enabled = !isBusy && canSave(current) && (!embedded || isDirty), bold = true) },
+        ) {
             Form {
                 result?.let { ApplyResultSection(it) }
                 content(current, edit)
             }
         }
+    }
+    // Around the stack: pushed pages of the editor show errors too.
+    CompositionLocalProvider(LocalEditorErrorsVisible provides ValidationVisibility.errorsVisible(edited != null)) {
+        if (embedded) page() else NavigationStack(root = page)
     }
     presentations(current, edit)
     ConfirmationDialog(

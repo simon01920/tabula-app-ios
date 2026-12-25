@@ -110,7 +110,7 @@ See everything: `bash android/tools/shot.sh <out> debug.design` (more routes: `a
 | `ColorPicker(selection:supportsOpacity: false)` | `ColorPicker(label, colorValue, { … })` |
 | `TextField`, `axis: .vertical`, `.focused` | `TextField(text, { text = it }, label, prompt = "…", wraps = true, focus = requester, keyboard = KeyboardOptions(…))` |
 | `LabeledTextField`, `EditorTitleField`, `EditorHintField` | same names, texts instead of keys |
-| `ValidationMessage(key:severity:)` | `ValidationMessage(text, ValidationSeverity.Hint)` |
+| `ValidationMessage(key:severity:)` | `ValidationMessage(text, ValidationSeverity.hint)` |
 | `ProgressView(value:)`, `ProgressView()` | `ProgressBar(.4f)`, `ProgressView(size = ControlSize.Large)` |
 | `NowMarker(size: .small)`, `HighlighterStroke()` | `NowMarker(size = NowMarkerSize.Small)`, the `Shape` `HighlighterStroke` |
 | `SubjectBadge(subject:size:)`, `LessonStatusBadge`, `ProBadge()` | `SubjectBadge(color, symbol, name, shortName, size = 32.dp)`, `LessonStatusBadge(text, symbol, tint)`, `ProBadge()` |
