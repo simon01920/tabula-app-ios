@@ -120,10 +120,7 @@ struct ImportReviewScreen: View {
 
     /// Boxes of the cells that still need checking (top-left normalised).
     private func highlights(_ review: ImportReview) -> [TimetableCore.NormalizedRect] {
-        guard let cells = flow.table?.gridCells else { return [] }
-        return review.lessons.filter(\.needsReview).compactMap { lesson in
-            cells.first { $0.row == lesson.source.row && $0.column == lesson.source.column }?.box
-        }
+        review.lessons.filter(\.needsReview).compactMap(\.box)
     }
 
     private func approveBar(_ review: ImportReview) -> some View {

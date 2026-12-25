@@ -1,0 +1,478 @@
+{
+"version": 1,
+"pageWidth": 2200,
+"pageHeight": 1720,
+"languages": [],
+"lines": [
+{
+"text": "7:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.04583,
+"width": 0.02932,
+"height": 0.02292
+}
+},
+{
+"text": "8:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.12708,
+"width": 0.02769,
+"height": 0.01667
+}
+},
+{
+"text": "9:00",
+"confidence": 1,
+"box": {
+"x": 0.0081,
+"y": 0.20404,
+"width": 0.02778,
+"height": 0.01693
+}
+},
+{
+"text": "10:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.27917,
+"width": 0.0342,
+"height": 0.01875
+}
+},
+{
+"text": "11:00",
+"confidence": 1,
+"box": {
+"x": 0.00795,
+"y": 0.3557,
+"width": 0.03295,
+"height": 0.01986
+}
+},
+{
+"text": "12:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.43333,
+"width": 0.0342,
+"height": 0.01875
+}
+},
+{
+"text": "13:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.51042,
+"width": 0.0342,
+"height": 0.01667
+}
+},
+{
+"text": "14:00",
+"confidence": 1,
+"box": {
+"x": 0.00809,
+"y": 0.58731,
+"width": 0.03431,
+"height": 0.01704
+}
+},
+{
+"text": "15:00",
+"confidence": 1,
+"box": {
+"x": 0.00809,
+"y": 0.66439,
+"width": 0.03432,
+"height": 0.01706
+}
+},
+{
+"text": "16:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.74167,
+"width": 0.0342,
+"height": 0.01458
+}
+},
+{
+"text": "17:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.81875,
+"width": 0.0342,
+"height": 0.01458
+}
+},
+{
+"text": "18:00",
+"confidence": 1,
+"box": {
+"x": 0.00811,
+"y": 0.8957,
+"width": 0.03427,
+"height": 0.01486
+}
+},
+{
+"text": "Pondelok",
+"confidence": 1,
+"box": {
+"x": 0.12047,
+"y": 0.01847,
+"width": 0.0685,
+"height": 0.01931
+}
+},
+{
+"text": "Matematická analýza 1",
+"confidence": 1,
+"box": {
+"x": 0.07166,
+"y": 0.14583,
+"width": 0.12866,
+"height": 0.01458
+}
+},
+{
+"text": "Prednáška • AB300",
+"confidence": 1,
+"box": {
+"x": 0.07166,
+"y": 0.16667,
+"width": 0.10423,
+"height": 0.01667
+}
+},
+{
+"text": "doc. Horváth",
+"confidence": 1,
+"box": {
+"x": 0.07166,
+"y": 0.1875,
+"width": 0.07003,
+"height": 0.01458
+}
+},
+{
+"text": "Programovanie v C",
+"confidence": 1,
+"box": {
+"x": 0.07329,
+"y": 0.3,
+"width": 0.10749,
+"height": 0.01458
+}
+},
+{
+"text": "Cvičenie • PC-12",
+"confidence": 1,
+"box": {
+"x": 0.07329,
+"y": 0.32083,
+"width": 0.09121,
+"height": 0.01458
+}
+},
+{
+"text": "Ing. Maly",
+"confidence": 1,
+"box": {
+"x": 0.06992,
+"y": 0.34105,
+"width": 0.05235,
+"height": 0.0179
+}
+},
+{
+"text": "Fyzika",
+"confidence": 1,
+"box": {
+"x": 0.06998,
+"y": 0.52899,
+"width": 0.03919,
+"height": 0.01911
+}
+},
+{
+"text": "Prednáška • AB150",
+"confidence": 1,
+"box": {
+"x": 0.07003,
+"y": 0.55,
+"width": 0.10586,
+"height": 0.01667
+}
+},
+{
+"text": "prof. Krátka",
+"confidence": 1,
+"box": {
+"x": 0.06998,
+"y": 0.57053,
+"width": 0.06525,
+"height": 0.01936
+}
+},
+{
+"text": "Utorok",
+"confidence": 1,
+"box": {
+"x": 0.31579,
+"y": 0.01799,
+"width": 0.0492,
+"height": 0.02027
+}
+},
+{
+"text": "Lineárna algebra",
+"confidence": 1,
+"box": {
+"x": 0.2557,
+"y": 0.22292,
+"width": 0.09935,
+"height": 0.01875
+}
+},
+{
+"text": "Seminár • C208",
+"confidence": 1,
+"box": {
+"x": 0.25733,
+"y": 0.24375,
+"width": 0.08469,
+"height": 0.01667
+}
+},
+{
+"text": "Mgr. Biela",
+"confidence": 1,
+"box": {
+"x": 0.25721,
+"y": 0.26401,
+"width": 0.05561,
+"height": 0.0199
+}
+},
+{
+"text": "Matematická analýza 1",
+"confidence": 1,
+"box": {
+"x": 0.25733,
+"y": 0.375,
+"width": 0.13029,
+"height": 0.01667
+}
+},
+{
+"text": "Cvičenie - C104",
+"confidence": 1,
+"box": {
+"x": 0.25896,
+"y": 0.39792,
+"width": 0.08469,
+"height": 0.0125
+}
+},
+{
+"text": "Mgr. Biela",
+"confidence": 1,
+"box": {
+"x": 0.25725,
+"y": 0.41826,
+"width": 0.05553,
+"height": 0.01556
+}
+},
+{
+"text": "Streda",
+"confidence": 1,
+"box": {
+"x": 0.5,
+"y": 0.01875,
+"width": 0.04886,
+"height": 0.01875
+}
+},
+{
+"text": "Úvod do inžinierstva",
+"confidence": 1,
+"box": {
+"x": 0.443,
+"y": 0.14375,
+"width": 0.11726,
+"height": 0.01667
+}
+},
+{
+"text": "Prednáška - AB300",
+"confidence": 1,
+"box": {
+"x": 0.443,
+"y": 0.16667,
+"width": 0.10423,
+"height": 0.01458
+}
+},
+{
+"text": "prof. Sokol",
+"confidence": 1,
+"box": {
+"x": 0.44135,
+"y": 0.18739,
+"width": 0.0603,
+"height": 0.01688
+}
+},
+{
+"text": "Angličtina B2",
+"confidence": 1,
+"box": {
+"x": 0.44133,
+"y": 0.45182,
+"width": 0.07988,
+"height": 0.01928
+}
+},
+{
+"text": "Seminár • J21",
+"confidence": 1,
+"box": {
+"x": 0.443,
+"y": 0.47292,
+"width": 0.07492,
+"height": 0.01458
+}
+},
+{
+"text": "PhDr. Veselá",
+"confidence": 1,
+"box": {
+"x": 0.44137,
+"y": 0.49375,
+"width": 0.07166,
+"height": 0.01667
+}
+},
+{
+"text": "Štvrtok",
+"confidence": 1,
+"box": {
+"x": 0.68394,
+"y": 0.01419,
+"width": 0.05395,
+"height": 0.0237
+}
+},
+{
+"text": "Lineárna algebra",
+"confidence": 1,
+"box": {
+"x": 0.62378,
+"y": 0.29792,
+"width": 0.10098,
+"height": 0.01667
+}
+},
+{
+"text": "Prednáška - AB150",
+"confidence": 1,
+"box": {
+"x": 0.62541,
+"y": 0.31875,
+"width": 0.10749,
+"height": 0.01458
+}
+},
+{
+"text": "doc. Horvath",
+"confidence": 1,
+"box": {
+"x": 0.62378,
+"y": 0.34167,
+"width": 0.07492,
+"height": 0.01458
+}
+},
+{
+"text": "Fyzika",
+"confidence": 1,
+"box": {
+"x": 0.6221,
+"y": 0.60606,
+"width": 0.04407,
+"height": 0.01914
+}
+},
+{
+"text": "Laboratórium • L3",
+"confidence": 1,
+"box": {
+"x": 0.62541,
+"y": 0.62708,
+"width": 0.09772,
+"height": 0.01458
+}
+},
+{
+"text": "Ing. Malý",
+"confidence": 1,
+"box": {
+"x": 0.62368,
+"y": 0.6474,
+"width": 0.05558,
+"height": 0.01977
+}
+},
+{
+"text": "Piatok",
+"confidence": 1,
+"box": {
+"x": 0.87289,
+"y": 0.01842,
+"width": 0.04739,
+"height": 0.01941
+}
+},
+{
+"text": "Programovanie v C",
+"confidence": 1,
+"box": {
+"x": 0.81433,
+"y": 0.22292,
+"width": 0.10912,
+"height": 0.01667
+}
+},
+{
+"text": "Prednáška - AB300",
+"confidence": 1,
+"box": {
+"x": 0.81433,
+"y": 0.24375,
+"width": 0.10423,
+"height": 0.0125
+}
+},
+{
+"text": "doc. Rybár",
+"confidence": 1,
+"box": {
+"x": 0.81427,
+"y": 0.26415,
+"width": 0.06038,
+"height": 0.01544
+}
+}
+]
+}

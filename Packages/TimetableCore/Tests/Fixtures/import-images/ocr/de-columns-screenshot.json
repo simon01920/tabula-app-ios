@@ -1,0 +1,428 @@
+{
+"version": 1,
+"pageWidth": 1920,
+"pageHeight": 940,
+"languages": [],
+"lines": [
+{
+"text": "Stundenplan 7c",
+"confidence": 1,
+"box": {
+"x": 0.02326,
+"y": 0.05935,
+"width": 0.20203,
+"height": 0.05661
+}
+},
+{
+"text": "Zeit",
+"confidence": 1,
+"box": {
+"x": 0.07122,
+"y": 0.16617,
+"width": 0.03488,
+"height": 0.03858
+}
+},
+{
+"text": "7:45-8:30",
+"confidence": 1,
+"box": {
+"x": 0.04792,
+"y": 0.24303,
+"width": 0.08003,
+"height": 0.05103
+}
+},
+{
+"text": "8:30-9:15",
+"confidence": 1,
+"box": {
+"x": 0.04637,
+"y": 0.32544,
+"width": 0.08168,
+"height": 0.05239
+}
+},
+{
+"text": "Montag",
+"confidence": 1,
+"box": {
+"x": 0.19477,
+"y": 0.16617,
+"width": 0.06686,
+"height": 0.04451
+}
+},
+{
+"text": "Mathematik",
+"confidence": 1,
+"box": {
+"x": 0.18305,
+"y": 0.24536,
+"width": 0.0932,
+"height": 0.04043
+}
+},
+{
+"text": "Mathematik",
+"confidence": 1,
+"box": {
+"x": 0.18158,
+"y": 0.3283,
+"width": 0.09468,
+"height": 0.04073
+}
+},
+{
+"text": "9:35-10:20",
+"confidence": 1,
+"box": {
+"x": 0.03916,
+"y": 0.4652,
+"width": 0.09319,
+"height": 0.04882
+}
+},
+{
+"text": "10:20-11:05",
+"confidence": 1,
+"box": {
+"x": 0.03767,
+"y": 0.54784,
+"width": 0.09907,
+"height": 0.04676
+}
+},
+{
+"text": "Deutsch",
+"confidence": 1,
+"box": {
+"x": 0.19475,
+"y": 0.46872,
+"width": 0.06835,
+"height": 0.03883
+}
+},
+{
+"text": "Englisch",
+"confidence": 1,
+"box": {
+"x": 0.19322,
+"y": 0.54833,
+"width": 0.06995,
+"height": 0.04281
+}
+},
+{
+"text": "11:20-12:05",
+"confidence": 1,
+"box": {
+"x": 0.03768,
+"y": 0.68438,
+"width": 0.09907,
+"height": 0.04668
+}
+},
+{
+"text": "12:05-12:50",
+"confidence": 1,
+"box": {
+"x": 0.03764,
+"y": 0.76423,
+"width": 0.10059,
+"height": 0.05018
+}
+},
+{
+"text": "Sport",
+"confidence": 1,
+"box": {
+"x": 0.2064,
+"y": 0.68843,
+"width": 0.04651,
+"height": 0.04154
+}
+},
+{
+"text": "Sport",
+"confidence": 1,
+"box": {
+"x": 0.20623,
+"y": 0.77071,
+"width": 0.04538,
+"height": 0.04018
+}
+},
+{
+"text": "Dienstag",
+"confidence": 1,
+"box": {
+"x": 0.34738,
+"y": 0.16617,
+"width": 0.07558,
+"height": 0.04154
+}
+},
+{
+"text": "Biologie",
+"confidence": 1,
+"box": {
+"x": 0.35318,
+"y": 0.24912,
+"width": 0.06545,
+"height": 0.04182
+}
+},
+{
+"text": "Deutsch",
+"confidence": 1,
+"box": {
+"x": 0.35161,
+"y": 0.32836,
+"width": 0.06714,
+"height": 0.04062
+}
+},
+{
+"text": "Kunst",
+"confidence": 1,
+"box": {
+"x": 0.3619,
+"y": 0.46873,
+"width": 0.04946,
+"height": 0.03879
+}
+},
+{
+"text": "Kunst",
+"confidence": 1,
+"box": {
+"x": 0.36192,
+"y": 0.54896,
+"width": 0.04942,
+"height": 0.03858
+}
+},
+{
+"text": "Physik",
+"confidence": 1,
+"box": {
+"x": 0.35735,
+"y": 0.68721,
+"width": 0.0571,
+"height": 0.04398
+}
+},
+{
+"text": "Mittwoch",
+"confidence": 1,
+"box": {
+"x": 0.50139,
+"y": 0.16564,
+"width": 0.08006,
+"height": 0.03963
+}
+},
+{
+"text": "Englisch",
+"confidence": 1,
+"box": {
+"x": 0.50723,
+"y": 0.24903,
+"width": 0.06838,
+"height": 0.042
+}
+},
+{
+"text": "Chemie",
+"confidence": 1,
+"box": {
+"x": 0.51011,
+"y": 0.32892,
+"width": 0.06409,
+"height": 0.03949
+}
+},
+{
+"text": "Pause",
+"confidence": 1,
+"box": {
+"x": 0.45195,
+"y": 0.40005,
+"width": 0.05395,
+"height": 0.03669
+}
+},
+{
+"text": "Pause",
+"confidence": 1,
+"box": {
+"x": 0.4519,
+"y": 0.61929,
+"width": 0.05406,
+"height": 0.03739
+}
+},
+{
+"text": "Mathematik",
+"confidence": 1,
+"box": {
+"x": 0.4941,
+"y": 0.46788,
+"width": 0.09465,
+"height": 0.03753
+}
+},
+{
+"text": "Geschichte",
+"confidence": 1,
+"box": {
+"x": 0.49558,
+"y": 0.55132,
+"width": 0.09168,
+"height": 0.03682
+}
+},
+{
+"text": "Religion",
+"confidence": 1,
+"box": {
+"x": 0.50722,
+"y": 0.68812,
+"width": 0.0684,
+"height": 0.04215
+}
+},
+{
+"text": "Musik",
+"confidence": 1,
+"box": {
+"x": 0.5174,
+"y": 0.76833,
+"width": 0.0495,
+"height": 0.039
+}
+},
+{
+"text": "Donnerstag",
+"confidence": 1,
+"box": {
+"x": 0.64583,
+"y": 0.16102,
+"width": 0.10417,
+"height": 0.05085
+}
+},
+{
+"text": "Deutsch",
+"confidence": 1,
+"box": {
+"x": 0.66423,
+"y": 0.2521,
+"width": 0.06544,
+"height": 0.03289
+}
+},
+{
+"text": "Physik",
+"confidence": 1,
+"box": {
+"x": 0.66995,
+"y": 0.32874,
+"width": 0.05546,
+"height": 0.04281
+}
+},
+{
+"text": "Erdkunde",
+"confidence": 1,
+"box": {
+"x": 0.65401,
+"y": 0.4683,
+"width": 0.08297,
+"height": 0.03965
+}
+},
+{
+"text": "Mathematik",
+"confidence": 1,
+"box": {
+"x": 0.64155,
+"y": 0.54132,
+"width": 0.10857,
+"height": 0.05295
+}
+},
+{
+"text": "Englisch",
+"confidence": 1,
+"box": {
+"x": 0.66267,
+"y": 0.68756,
+"width": 0.07001,
+"height": 0.04328
+}
+},
+{
+"text": "Freitag",
+"confidence": 1,
+"box": {
+"x": 0.82254,
+"y": 0.16541,
+"width": 0.06131,
+"height": 0.04604
+}
+},
+{
+"text": "Geschichte",
+"confidence": 1,
+"box": {
+"x": 0.80814,
+"y": 0.25223,
+"width": 0.09012,
+"height": 0.03264
+}
+},
+{
+"text": "Englisch",
+"confidence": 1,
+"box": {
+"x": 0.81829,
+"y": 0.3292,
+"width": 0.06982,
+"height": 0.0419
+}
+},
+{
+"text": "Chemie",
+"confidence": 1,
+"box": {
+"x": 0.82262,
+"y": 0.46843,
+"width": 0.06261,
+"height": 0.03643
+}
+},
+{
+"text": "Deutsch",
+"confidence": 1,
+"box": {
+"x": 0.8197,
+"y": 0.55141,
+"width": 0.06844,
+"height": 0.03664
+}
+},
+{
+"text": "Biologie",
+"confidence": 1,
+"box": {
+"x": 0.8197,
+"y": 0.68505,
+"width": 0.067,
+"height": 0.04829
+}
+}
+]
+}

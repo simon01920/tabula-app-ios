@@ -9,6 +9,17 @@ enum ImportText {
         return String(folded.map { manual[$0] ?? $0 }).trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// OCR sometimes reads a Latin word with Cyrillic look-alikes ("Веč"): words mixing both scripts become Latin.
+    static func singleScript(_ text: String) -> String {
+        guard text.unicodeScalars.contains(where: { (0x400...0x4FF).contains($0.value) }) else { return text }
+        return text.split(separator: " ", omittingEmptySubsequences: false).map { word in
+            guard word.contains(where: { $0.isLetter && $0.unicodeScalars.first!.value < 0x250 }) else { return String(word) }
+            return String(word.map { cyrillicLookAlikes[$0] ?? $0 })
+        }.joined(separator: " ")
+    }
+
+    private static let cyrillicLookAlikes = Dictionary(uniqueKeysWithValues: zip("АВЕКМНОРСТХаеорсух", "ABEKMHOPCTXaeopcyx"))
+
     /// `fold` plus OCR look-alikes mapped to digits (o → 0, l/i → 1), for "is this text in the cell" checks.
     static func lookAlikeFold(_ text: String) -> String {
         String(fold(text).map { lookAlikes[$0] ?? $0 })

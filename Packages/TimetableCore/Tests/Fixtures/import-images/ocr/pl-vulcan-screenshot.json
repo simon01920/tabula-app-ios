@@ -1,0 +1,988 @@
+{
+"version": 1,
+"pageWidth": 1920,
+"pageHeight": 1200,
+"languages": [],
+"lines": [
+{
+"text": "Nr Godziny",
+"confidence": 1,
+"box": {
+"x": 0.01879,
+"y": 0.03163,
+"width": 0.08886,
+"height": 0.02743
+}
+},
+{
+"text": "1",
+"confidence": 1,
+"box": {
+"x": 0.02035,
+"y": 0.0814,
+"width": 0.00872,
+"height": 0.0186
+}
+},
+{
+"text": "8:00 - 8:45",
+"confidence": 1,
+"box": {
+"x": 0.05085,
+"y": 0.07886,
+"width": 0.07273,
+"height": 0.02367
+}
+},
+{
+"text": "2",
+"confidence": 1,
+"box": {
+"x": 0.01744,
+"y": 0.18837,
+"width": 0.01308,
+"height": 0.02558
+}
+},
+{
+"text": "8:50 - 9:35",
+"confidence": 1,
+"box": {
+"x": 0.05085,
+"y": 0.18589,
+"width": 0.07417,
+"height": 0.02822
+}
+},
+{
+"text": "3",
+"confidence": 1,
+"box": {
+"x": 0.01744,
+"y": 0.3,
+"width": 0.01308,
+"height": 0.02093
+}
+},
+{
+"text": "9:45 - 10:30",
+"confidence": 1,
+"box": {
+"x": 0.04648,
+"y": 0.29507,
+"width": 0.08728,
+"height": 0.02846
+}
+},
+{
+"text": "4",
+"confidence": 1,
+"box": {
+"x": 0.01744,
+"y": 0.4093,
+"width": 0.01163,
+"height": 0.02326
+}
+},
+{
+"text": "10:50 - 11:35",
+"confidence": 1,
+"box": {
+"x": 0.0523,
+"y": 0.40677,
+"width": 0.08871,
+"height": 0.02832
+}
+},
+{
+"text": "5",
+"confidence": 1,
+"box": {
+"x": 0.0189,
+"y": 0.5186,
+"width": 0.01017,
+"height": 0.02326
+}
+},
+{
+"text": "11:45 - 12:30",
+"confidence": 1,
+"box": {
+"x": 0.05085,
+"y": 0.5138,
+"width": 0.09016,
+"height": 0.03054
+}
+},
+{
+"text": "6",
+"confidence": 1,
+"box": {
+"x": 0.0189,
+"y": 0.62791,
+"width": 0.01017,
+"height": 0.02326
+}
+},
+{
+"text": "12:40 - 13:25",
+"confidence": 1,
+"box": {
+"x": 0.05079,
+"y": 0.62489,
+"width": 0.09028,
+"height": 0.02928
+}
+},
+{
+"text": "7",
+"confidence": 1,
+"box": {
+"x": 0.0189,
+"y": 0.73953,
+"width": 0.01163,
+"height": 0.02093
+}
+},
+{
+"text": "13:30 - 14:15",
+"confidence": 1,
+"box": {
+"x": 0.05082,
+"y": 0.73451,
+"width": 0.09021,
+"height": 0.03099
+}
+},
+{
+"text": "poniedziałek",
+"confidence": 1,
+"box": {
+"x": 0.1555,
+"y": 0.03238,
+"width": 0.08435,
+"height": 0.02594
+}
+},
+{
+"text": "matematyka",
+"confidence": 1,
+"box": {
+"x": 0.15262,
+"y": 0.07907,
+"width": 0.09012,
+"height": 0.02558
+}
+},
+{
+"text": "Kowalska A",
+"confidence": 1,
+"box": {
+"x": 0.15549,
+"y": 0.10675,
+"width": 0.06692,
+"height": 0.0237
+}
+},
+{
+"text": "14",
+"confidence": 1,
+"box": {
+"x": 0.15552,
+"y": 0.13488,
+"width": 0.01599,
+"height": 0.02093
+}
+},
+{
+"text": "język polski",
+"confidence": 1,
+"box": {
+"x": 0.1525,
+"y": 0.18743,
+"width": 0.08889,
+"height": 0.02979
+}
+},
+{
+"text": "Nowak J.",
+"confidence": 1,
+"box": {
+"x": 0.1555,
+"y": 0.21844,
+"width": 0.05383,
+"height": 0.02126
+}
+},
+{
+"text": "21",
+"confidence": 1,
+"box": {
+"x": 0.15552,
+"y": 0.24651,
+"width": 0.01599,
+"height": 0.0186
+}
+},
+{
+"text": "historia",
+"confidence": 1,
+"box": {
+"x": 0.14961,
+"y": 0.29478,
+"width": 0.06124,
+"height": 0.02904
+}
+},
+{
+"text": "Wöjcik P.",
+"confidence": 1,
+"box": {
+"x": 0.154,
+"y": 0.32061,
+"width": 0.05392,
+"height": 0.03087
+}
+},
+{
+"text": "fizyka",
+"confidence": 1,
+"box": {
+"x": 0.14824,
+"y": 0.40688,
+"width": 0.05236,
+"height": 0.02809
+}
+},
+{
+"text": "Lis M.",
+"confidence": 1,
+"box": {
+"x": 0.15552,
+"y": 0.43437,
+"width": 0.03924,
+"height": 0.02609
+}
+},
+{
+"text": "30",
+"confidence": 1,
+"box": {
+"x": 0.15407,
+"y": 0.46047,
+"width": 0.0189,
+"height": 0.02558
+}
+},
+{
+"text": "wf",
+"confidence": 1,
+"box": {
+"x": 0.14826,
+"y": 0.51628,
+"width": 0.03052,
+"height": 0.02791
+}
+},
+{
+"text": "Zając T.",
+"confidence": 1,
+"box": {
+"x": 0.15256,
+"y": 0.54394,
+"width": 0.04953,
+"height": 0.0284
+}
+},
+{
+"text": "sala g.",
+"confidence": 1,
+"box": {
+"x": 0.15407,
+"y": 0.56977,
+"width": 0.04215,
+"height": 0.03023
+}
+},
+{
+"text": "wtorek",
+"confidence": 1,
+"box": {
+"x": 0.31098,
+"y": 0.02993,
+"width": 0.04809,
+"height": 0.02619
+}
+},
+{
+"text": "język angielski",
+"confidence": 1,
+"box": {
+"x": 0.30808,
+"y": 0.07623,
+"width": 0.10912,
+"height": 0.03127
+}
+},
+{
+"text": "Duda K.",
+"confidence": 1,
+"box": {
+"x": 0.31093,
+"y": 0.10639,
+"width": 0.04529,
+"height": 0.02444
+}
+},
+{
+"text": "11",
+"confidence": 1,
+"box": {
+"x": 0.31105,
+"y": 0.13721,
+"width": 0.01453,
+"height": 0.01628
+}
+},
+{
+"text": "matematyka",
+"confidence": 1,
+"box": {
+"x": 0.31102,
+"y": 0.18587,
+"width": 0.08871,
+"height": 0.03059
+}
+},
+{
+"text": "Kowalska A.",
+"confidence": 1,
+"box": {
+"x": 0.31099,
+"y": 0.21816,
+"width": 0.06842,
+"height": 0.02182
+}
+},
+{
+"text": "14",
+"confidence": 1,
+"box": {
+"x": 0.31105,
+"y": 0.24651,
+"width": 0.01599,
+"height": 0.0186
+}
+},
+{
+"text": "chemia",
+"confidence": 1,
+"box": {
+"x": 0.30814,
+"y": 0.29535,
+"width": 0.05669,
+"height": 0.02791
+}
+},
+{
+"text": "Maj E.",
+"confidence": 1,
+"box": {
+"x": 0.31105,
+"y": 0.32558,
+"width": 0.0407,
+"height": 0.02558
+}
+},
+{
+"text": "32",
+"confidence": 1,
+"box": {
+"x": 0.31105,
+"y": 0.35581,
+"width": 0.01599,
+"height": 0.0186
+}
+},
+{
+"text": "język polski",
+"confidence": 1,
+"box": {
+"x": 0.30807,
+"y": 0.40647,
+"width": 0.09025,
+"height": 0.03124
+}
+},
+{
+"text": "Nowak J.",
+"confidence": 1,
+"box": {
+"x": 0.30955,
+"y": 0.43695,
+"width": 0.05677,
+"height": 0.02378
+}
+},
+{
+"text": "21",
+"confidence": 1,
+"box": {
+"x": 0.31105,
+"y": 0.46047,
+"width": 0.0189,
+"height": 0.02558
+}
+},
+{
+"text": "geografia",
+"confidence": 1,
+"box": {
+"x": 0.30948,
+"y": 0.5156,
+"width": 0.07144,
+"height": 0.0316
+}
+},
+{
+"text": "Bak R.",
+"confidence": 1,
+"box": {
+"x": 0.31078,
+"y": 0.54093,
+"width": 0.04123,
+"height": 0.0321
+}
+},
+{
+"text": "17",
+"confidence": 1,
+"box": {
+"x": 0.31105,
+"y": 0.56977,
+"width": 0.0189,
+"height": 0.02558
+}
+},
+{
+"text": "religia",
+"confidence": 1,
+"box": {
+"x": 0.30792,
+"y": 0.62466,
+"width": 0.04985,
+"height": 0.03208
+}
+},
+{
+"text": "Wrona s.",
+"confidence": 1,
+"box": {
+"x": 0.30768,
+"y": 0.64994,
+"width": 0.05761,
+"height": 0.05825
+}
+},
+{
+"text": "środa",
+"confidence": 1,
+"box": {
+"x": 0.46657,
+"y": 0.03023,
+"width": 0.03924,
+"height": 0.02326
+}
+},
+{
+"text": "biologia",
+"confidence": 1,
+"box": {
+"x": 0.46366,
+"y": 0.07674,
+"width": 0.0625,
+"height": 0.03023
+}
+},
+{
+"text": "Maj E.",
+"confidence": 1,
+"box": {
+"x": 0.46657,
+"y": 0.10417,
+"width": 0.0407,
+"height": 0.02607
+}
+},
+{
+"text": "32",
+"confidence": 1,
+"box": {
+"x": 0.46657,
+"y": 0.13488,
+"width": 0.01744,
+"height": 0.02093
+}
+},
+{
+"text": "język polski",
+"confidence": 1,
+"box": {
+"x": 0.46354,
+"y": 0.18508,
+"width": 0.09036,
+"height": 0.03216
+}
+},
+{
+"text": "Nowak J.",
+"confidence": 1,
+"box": {
+"x": 0.465,
+"y": 0.2178,
+"width": 0.05691,
+"height": 0.02254
+}
+},
+{
+"text": "21",
+"confidence": 1,
+"box": {
+"x": 0.46657,
+"y": 0.24186,
+"width": 0.0189,
+"height": 0.02326
+}
+},
+{
+"text": "język polski",
+"confidence": 1,
+"box": {
+"x": 0.4635,
+"y": 0.29417,
+"width": 0.09044,
+"height": 0.03492
+}
+},
+{
+"text": "Nowak J.",
+"confidence": 1,
+"box": {
+"x": 0.46508,
+"y": 0.32766,
+"width": 0.05676,
+"height": 0.02375
+}
+},
+{
+"text": "21",
+"confidence": 1,
+"box": {
+"x": 0.46802,
+"y": 0.35349,
+"width": 0.01599,
+"height": 0.02093
+}
+},
+{
+"text": "matematyka",
+"confidence": 1,
+"box": {
+"x": 0.46493,
+"y": 0.40534,
+"width": 0.09049,
+"height": 0.03118
+}
+},
+{
+"text": "Kowalska A.",
+"confidence": 1,
+"box": {
+"x": 0.46654,
+"y": 0.43465,
+"width": 0.06983,
+"height": 0.02372
+}
+},
+{
+"text": "14",
+"confidence": 1,
+"box": {
+"x": 0.46657,
+"y": 0.46279,
+"width": 0.01744,
+"height": 0.02093
+}
+},
+{
+"text": "informatyka",
+"confidence": 1,
+"box": {
+"x": 0.46509,
+"y": 0.5161,
+"width": 0.08871,
+"height": 0.02826
+}
+},
+{
+"text": "Lis M.",
+"confidence": 1,
+"box": {
+"x": 0.46512,
+"y": 0.54884,
+"width": 0.03779,
+"height": 0.01887
+}
+},
+{
+"text": "K1",
+"confidence": 1,
+"box": {
+"x": 0.46657,
+"y": 0.57442,
+"width": 0.01744,
+"height": 0.02093
+}
+},
+{
+"text": "czwartek",
+"confidence": 1,
+"box": {
+"x": 0.62355,
+"y": 0.03023,
+"width": 0.06105,
+"height": 0.02558
+}
+},
+{
+"text": "historia",
+"confidence": 1,
+"box": {
+"x": 0.62345,
+"y": 0.18555,
+"width": 0.05687,
+"height": 0.02889
+}
+},
+{
+"text": "Wöjcik P.",
+"confidence": 1,
+"box": {
+"x": 0.62056,
+"y": 0.21353,
+"width": 0.05685,
+"height": 0.02876
+}
+},
+{
+"text": "8",
+"confidence": 1,
+"box": {
+"x": 0.62209,
+"y": 0.24419,
+"width": 0.01163,
+"height": 0.02093
+}
+},
+{
+"text": "język angielski",
+"confidence": 1,
+"box": {
+"x": 0.61773,
+"y": 0.29535,
+"width": 0.11337,
+"height": 0.03069
+}
+},
+{
+"text": "Duda K.",
+"confidence": 1,
+"box": {
+"x": 0.62187,
+"y": 0.32211,
+"width": 0.05423,
+"height": 0.0302
+}
+},
+{
+"text": "=",
+"confidence": 1,
+"box": {
+"x": 0.62355,
+"y": 0.34884,
+"width": 0.01744,
+"height": 0.02791
+}
+},
+{
+"text": "wf",
+"confidence": 1,
+"box": {
+"x": 0.62064,
+"y": 0.40698,
+"width": 0.02471,
+"height": 0.02558
+}
+},
+{
+"text": "Zając T.",
+"confidence": 1,
+"box": {
+"x": 0.62182,
+"y": 0.4334,
+"width": 0.05142,
+"height": 0.02855
+}
+},
+{
+"text": "sala g.",
+"confidence": 1,
+"box": {
+"x": 0.62209,
+"y": 0.4625,
+"width": 0.04215,
+"height": 0.02604
+}
+},
+{
+"text": "wf",
+"confidence": 1,
+"box": {
+"x": 0.62064,
+"y": 0.51628,
+"width": 0.02471,
+"height": 0.03023
+}
+},
+{
+"text": "Zając T.",
+"confidence": 1,
+"box": {
+"x": 0.62209,
+"y": 0.54375,
+"width": 0.04797,
+"height": 0.02834
+}
+},
+{
+"text": "sala g.",
+"confidence": 1,
+"box": {
+"x": 0.62355,
+"y": 0.57674,
+"width": 0.03924,
+"height": 0.02117
+}
+},
+{
+"text": "matematyka",
+"confidence": 1,
+"box": {
+"x": 0.6235,
+"y": 0.62753,
+"width": 0.08584,
+"height": 0.02634
+}
+},
+{
+"text": "Kowalska A.",
+"confidence": 1,
+"box": {
+"x": 0.62346,
+"y": 0.65513,
+"width": 0.06849,
+"height": 0.02463
+}
+},
+{
+"text": "14",
+"confidence": 1,
+"box": {
+"x": 0.62355,
+"y": 0.68372,
+"width": 0.01744,
+"height": 0.02093
+}
+},
+{
+"text": "plastyka",
+"confidence": 1,
+"box": {
+"x": 0.62209,
+"y": 0.73488,
+"width": 0.0625,
+"height": 0.03256
+}
+},
+{
+"text": "BaK R.",
+"confidence": 0.3,
+"box": {
+"x": 0.62209,
+"y": 0.7625,
+"width": 0.04506,
+"height": 0.05417
+}
+},
+{
+"text": "piątek",
+"confidence": 1,
+"box": {
+"x": 0.77762,
+"y": 0.02791,
+"width": 0.04506,
+"height": 0.03023
+}
+},
+{
+"text": "fizyka",
+"confidence": 1,
+"box": {
+"x": 0.77762,
+"y": 0.07674,
+"width": 0.04651,
+"height": 0.03023
+}
+},
+{
+"text": "Lis M.",
+"confidence": 1,
+"box": {
+"x": 0.77616,
+"y": 0.10417,
+"width": 0.04215,
+"height": 0.02839
+}
+},
+{
+"text": "30",
+"confidence": 1,
+"box": {
+"x": 0.77907,
+"y": 0.13023,
+"width": 0.0189,
+"height": 0.02558
+}
+},
+{
+"text": "geografia",
+"confidence": 1,
+"box": {
+"x": 0.7776,
+"y": 0.18593,
+"width": 0.07126,
+"height": 0.03047
+}
+},
+{
+"text": "Bąk R.",
+"confidence": 1,
+"box": {
+"x": 0.77762,
+"y": 0.21354,
+"width": 0.0407,
+"height": 0.02832
+}
+},
+{
+"text": "17",
+"confidence": 1,
+"box": {
+"x": 0.77907,
+"y": 0.24419,
+"width": 0.0189,
+"height": 0.02093
+}
+},
+{
+"text": "matematyka",
+"confidence": 1,
+"box": {
+"x": 0.77606,
+"y": 0.29456,
+"width": 0.09177,
+"height": 0.0318
+}
+},
+{
+"text": "Kowalska A.",
+"confidence": 1,
+"box": {
+"x": 0.77762,
+"y": 0.32292,
+"width": 0.07267,
+"height": 0.02604
+}
+},
+{
+"text": "14",
+"confidence": 1,
+"box": {
+"x": 0.77907,
+"y": 0.35349,
+"width": 0.01744,
+"height": 0.02093
+}
+},
+{
+"text": "język angielskiR",
+"confidence": 1,
+"box": {
+"x": 0.77466,
+"y": 0.40419,
+"width": 0.11202,
+"height": 0.03347
+}
+},
+{
+"text": "Duda K.",
+"confidence": 1,
+"box": {
+"x": 0.77762,
+"y": 0.43229,
+"width": 0.04942,
+"height": 0.02817
+}
+},
+{
+"text": "11",
+"confidence": 1,
+"box": {
+"x": 0.77907,
+"y": 0.46047,
+"width": 0.01744,
+"height": 0.02558
+}
+},
+{
+"text": "godz. wych.",
+"confidence": 1,
+"box": {
+"x": 0.77614,
+"y": 0.51607,
+"width": 0.09162,
+"height": 0.03066
+}
+},
+{
+"text": "Nowak J.",
+"confidence": 1,
+"box": {
+"x": 0.77898,
+"y": 0.54592,
+"width": 0.05251,
+"height": 0.02212
+}
+},
+{
+"text": "21",
+"confidence": 1,
+"box": {
+"x": 0.77907,
+"y": 0.57442,
+"width": 0.01744,
+"height": 0.02093
+}
+}
+]
+}

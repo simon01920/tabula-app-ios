@@ -1,0 +1,408 @@
+{
+"version": 1,
+"pageWidth": 1179,
+"pageHeight": 2556,
+"languages": [],
+"lines": [
+{
+"text": "Timetable",
+"confidence": 1,
+"box": {
+"x": 0.0371,
+"y": 0.07195,
+"width": 0.3883,
+"height": 0.03652
+}
+},
+{
+"text": "Monday",
+"confidence": 1,
+"box": {
+"x": 0.03255,
+"y": 0.12558,
+"width": 0.1974,
+"height": 0.0329
+}
+},
+{
+"text": "08:30",
+"confidence": 1,
+"box": {
+"x": 0.07071,
+"y": 0.17068,
+"width": 0.09192,
+"height": 0.01756
+}
+},
+{
+"text": "09:20",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.1881,
+"width": 0.09167,
+"height": 0.01727
+}
+},
+{
+"text": "Maths",
+"confidence": 1,
+"box": {
+"x": 0.24954,
+"y": 0.17021,
+"width": 0.13008,
+"height": 0.02234
+}
+},
+{
+"text": "Room 14",
+"confidence": 1,
+"box": {
+"x": 0.25406,
+"y": 0.19749,
+"width": 0.13771,
+"height": 0.01577
+}
+},
+{
+"text": "09:25",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.23608,
+"width": 0.09167,
+"height": 0.01727
+}
+},
+{
+"text": "10:15",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.25336,
+"width": 0.09167,
+"height": 0.01727
+}
+},
+{
+"text": "English",
+"confidence": 1,
+"box": {
+"x": 0.24979,
+"y": 0.23767,
+"width": 0.15459,
+"height": 0.02178
+}
+},
+{
+"text": "Room 3",
+"confidence": 1,
+"box": {
+"x": 0.25402,
+"y": 0.26271,
+"width": 0.12112,
+"height": 0.01584
+}
+},
+{
+"text": "10:35",
+"confidence": 1,
+"box": {
+"x": 0.07077,
+"y": 0.30127,
+"width": 0.09596,
+"height": 0.01742
+}
+},
+{
+"text": "11:25",
+"confidence": 1,
+"box": {
+"x": 0.075,
+"y": 0.31862,
+"width": 0.0875,
+"height": 0.01727
+}
+},
+{
+"text": "Biology",
+"confidence": 1,
+"box": {
+"x": 0.25417,
+"y": 0.30134,
+"width": 0.15833,
+"height": 0.02495
+}
+},
+{
+"text": "Lab 2",
+"confidence": 1,
+"box": {
+"x": 0.25,
+"y": 0.32821,
+"width": 0.09167,
+"height": 0.01536
+}
+},
+{
+"text": "Tuesday",
+"confidence": 1,
+"box": {
+"x": 0.03732,
+"y": 0.37399,
+"width": 0.20036,
+"height": 0.02745
+}
+},
+{
+"text": "08:30",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.41459,
+"width": 0.1,
+"height": 0.01919
+}
+},
+{
+"text": "09:20",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.42994,
+"width": 0.09583,
+"height": 0.02111
+}
+},
+{
+"text": "History",
+"confidence": 1,
+"box": {
+"x": 0.24167,
+"y": 0.41267,
+"width": 0.15833,
+"height": 0.03071
+}
+},
+{
+"text": "Room 9",
+"confidence": 1,
+"box": {
+"x": 0.25409,
+"y": 0.43944,
+"width": 0.12515,
+"height": 0.0194
+}
+},
+{
+"text": "09:25",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.48177,
+"width": 0.09167,
+"height": 0.01727
+}
+},
+{
+"text": "10:15",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.49904,
+"width": 0.09167,
+"height": 0.01536
+}
+},
+{
+"text": "Maths",
+"confidence": 1,
+"box": {
+"x": 0.25,
+"y": 0.48177,
+"width": 0.12917,
+"height": 0.02111
+}
+},
+{
+"text": "Room 14",
+"confidence": 1,
+"box": {
+"x": 0.24983,
+"y": 0.50642,
+"width": 0.142,
+"height": 0.01787
+}
+},
+{
+"text": "11:30",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.54894,
+"width": 0.09167,
+"height": 0.01536
+}
+},
+{
+"text": "12:20",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.5643,
+"width": 0.09167,
+"height": 0.01727
+}
+},
+{
+"text": "Art",
+"confidence": 1,
+"box": {
+"x": 0.25,
+"y": 0.54702,
+"width": 0.075,
+"height": 0.02111
+}
+},
+{
+"text": "Studio",
+"confidence": 1,
+"box": {
+"x": 0.25,
+"y": 0.57198,
+"width": 0.10417,
+"height": 0.01727
+}
+},
+{
+"text": "Wednesday",
+"confidence": 1,
+"box": {
+"x": 0.0375,
+"y": 0.61804,
+"width": 0.275,
+"height": 0.02687
+}
+},
+{
+"text": "09:25",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.66219,
+"width": 0.09167,
+"height": 0.01727
+}
+},
+{
+"text": "10:15",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.67754,
+"width": 0.09167,
+"height": 0.01727
+}
+},
+{
+"text": "Physics",
+"confidence": 1,
+"box": {
+"x": 0.24583,
+"y": 0.66027,
+"width": 0.16667,
+"height": 0.02303
+}
+},
+{
+"text": "Lab 1",
+"confidence": 1,
+"box": {
+"x": 0.25,
+"y": 0.68714,
+"width": 0.09167,
+"height": 0.01536
+}
+},
+{
+"text": "10:35",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.72745,
+"width": 0.09167,
+"height": 0.01727
+}
+},
+{
+"text": "11:25",
+"confidence": 1,
+"box": {
+"x": 0.07071,
+"y": 0.74267,
+"width": 0.09191,
+"height": 0.01755
+}
+},
+{
+"text": "English",
+"confidence": 1,
+"box": {
+"x": 0.24142,
+"y": 0.72514,
+"width": 0.16717,
+"height": 0.02382
+}
+},
+{
+"text": "Room 3",
+"confidence": 1,
+"box": {
+"x": 0.24975,
+"y": 0.75196,
+"width": 0.1255,
+"height": 0.01624
+}
+},
+{
+"text": "11:30",
+"confidence": 1,
+"box": {
+"x": 0.07068,
+"y": 0.79254,
+"width": 0.09196,
+"height": 0.01761
+}
+},
+{
+"text": "12:20",
+"confidence": 1,
+"box": {
+"x": 0.07083,
+"y": 0.80614,
+"width": 0.09583,
+"height": 0.02111
+}
+},
+{
+"text": "Geography",
+"confidence": 1,
+"box": {
+"x": 0.24987,
+"y": 0.79054,
+"width": 0.22526,
+"height": 0.02546
+}
+},
+{
+"text": "Room 7",
+"confidence": 1,
+"box": {
+"x": 0.25402,
+"y": 0.81741,
+"width": 0.12113,
+"height": 0.01585
+}
+}
+]
+}

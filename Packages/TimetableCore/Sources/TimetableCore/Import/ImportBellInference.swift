@@ -41,7 +41,7 @@ enum ImportBellInference {
     }
 
     /// `text` with its times removed.
-    private static func withoutTimes(_ text: String) -> String { text.replacing(timePattern, with: " ") }
+    static func withoutTimes(_ text: String) -> String { text.replacing(timePattern, with: " ") }
 
     /// Number, start and end printed in a header cell.
     static func header(_ text: String) -> Header {

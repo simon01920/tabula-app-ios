@@ -198,7 +198,6 @@ struct ImportParserStructureTests {
         #expect(columns.orientation == .daysAsColumns)
         #expect(columns.lessons.map(\.subject) == rows.lessons.map(\.subject))
         #expect(columns.lessons.map(\.span) == rows.lessons.map(\.span))
-        #expect(columns.lessons.map(\.source) == rows.lessons.map { ImportCellRef(row: $0.source.column, column: $0.source.row) })
     }
 
     @Test func emptyAndDaylessInput() {

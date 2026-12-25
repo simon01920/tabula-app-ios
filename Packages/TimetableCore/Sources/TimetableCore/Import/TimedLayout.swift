@@ -1,0 +1,204 @@
+import Foundation
+
+/// Timetables without period columns: a calendar week (days across, an hour scale down the side, coloured blocks) or an
+/// agenda (a heading per day, then "08:30–09:20 Maths" entries). Every lesson carries its own clock times.
+enum TimedLayout {
+    private struct Block {
+        var lines: [RecognizedLine]
+        var cell: NormalizedRect?
+        var box: NormalizedRect { lines.dropFirst().reduce(lines[0].box) { $0.union($1.box) } }
+    }
+
+    private struct Entry {
+        var day: Weekday
+        var start: Int
+        var end: Int
+        var inferred: Bool
+        var block: Block
+        var text: String
+    }
+
+    /// The candidate, or `nil` when the page is not laid out this way.
+    static func parse(_ lines: [RecognizedLine], options: ImportParserOptions, languages: [String]) -> ImportCandidate? {
+        let labels = lines.filter { !ImportVocabulary.days(in: $0.text).isEmpty }
+        guard let first = labels.first else { return nil }
+        // Labels on one height are a header row; labels under each other are headings.
+        let row = labels.map { label in labels.filter { abs($0.box.midY - label.box.midY) < label.box.height } }
+            .max { $0.count < $1.count } ?? [first]
+        let isWeek = row.count > 1
+        let days = resolve(isWeek ? row.sorted { $0.box.midX < $1.box.midX } : labels.sorted { $0.box.midY < $1.box.midY })
+        guard days.count > 1 || !isWeek else { return nil }
+        let entries = isWeek ? week(lines, days: days) : agenda(lines, days: days)
+        guard let entries, !entries.isEmpty else { return nil }
+        return candidate(entries, orientation: isWeek ? .daysAsColumns : .daysAsRows, days: days.map(\.day), options: options, languages: languages)
+    }
+
+    /// Weekdays in order; a label that does not continue the week ("M" for maths) is not a day.
+    private static func resolve(_ labels: [RecognizedLine]) -> [(day: Weekday, box: NormalizedRect)] {
+        var result: [(day: Weekday, box: NormalizedRect)] = []
+        for label in labels {
+            let last = result.last?.day.rawValue ?? 0
+            if let day = ImportVocabulary.days(in: label.text).filter({ $0.rawValue > last }).min() { result.append((day, label.box)) }
+        }
+        return result
+    }
+
+    // MARK: Calendar week
+
+    private static func week(_ lines: [RecognizedLine], days: [(day: Weekday, box: NormalizedRect)]) -> [Entry]? {
+        let centres = days.map(\.box.midX)
+        let spacing = (centres.last! - centres.first!) / Double(centres.count - 1)
+        let top = days.map(\.box.maxY).max()!, left = centres[0] - spacing / 2
+        let below = lines.filter { $0.box.midY > top && $0.box.midX < centres.last! + spacing / 2 }
+        // The hour scale: single times left of the first day, on open paper. Times in cells are a table's periods.
+        let scale = below.compactMap { line -> (y: Double, minute: Double)? in
+            guard line.box.midX < left, line.cell == nil, ImportBellInference.isHeaderLike(line.text) else { return nil }
+            let times = ImportBellInference.times(in: line.text)
+            return times.count == 1 ? (line.box.midY, Double(times[0].minuteOfDay)) : nil
+        }
+        let minute = fit(scale)
+        let blocks = blocks(of: below.filter { $0.box.midX >= left }, maxWidth: 1.2 * spacing)
+        guard !blocks.isEmpty else { return nil }
+        var entries: [Entry] = []
+        var timed = 0
+        for block in blocks {
+            let x = (block.cell ?? block.box).midX
+            let day = days.min { abs($0.box.midX - x) < abs($1.box.midX - x) }!.day
+            let (range, text) = printedTimes(block.lines)
+            if let range {
+                timed += 1
+                entries.append(Entry(day: day, start: range.0, end: range.1, inferred: false, block: block, text: text))
+            } else if let minute {
+                func snap(_ y: Double, to step: Double) -> Int { Int((minute(y) / step).rounded() * step) }
+                if let cell = block.cell, cell.width > 0.4 * spacing {
+                    timed += 1
+                    entries.append(Entry(day: day, start: snap(cell.minY, to: 5), end: snap(cell.maxY, to: 5), inferred: true, block: block, text: text))
+                } else {
+                    let start = snap(block.box.minY, to: 30)
+                    entries.append(Entry(day: day, start: start, end: start + 60, inferred: true, block: block, text: text))
+                }
+            }
+        }
+        // In a table the times stand in the margin, not in the cells: leave it to the grid parser.
+        return timed * 5 >= blocks.count * 3 ? entries : nil
+    }
+
+    /// Minutes as a straight line through the hour labels (least squares); `nil` without three rising labels.
+    private static func fit(_ scale: [(y: Double, minute: Double)]) -> ((Double) -> Double)? {
+        guard scale.count >= 3 else { return nil }
+        let n = Double(scale.count), y = scale.map(\.y).reduce(0, +) / n, m = scale.map(\.minute).reduce(0, +) / n
+        let spread = scale.map { ($0.y - y) * ($0.y - y) }.reduce(0, +)
+        guard spread > 0 else { return nil }
+        let slope = scale.map { ($0.y - y) * ($0.minute - m) }.reduce(0, +) / spread
+        guard slope > 0, scale.allSatisfy({ abs(m + slope * ($0.y - y) - $0.minute) < 15 }) else { return nil }
+        return { m + slope * ($0 - y) }
+    }
+
+    /// Lines in one cell are one block; loose lines join the block right above them.
+    private static func blocks(of lines: [RecognizedLine], maxWidth: Double) -> [Block] {
+        var result: [Block] = []
+        for line in lines.sorted(by: { ($0.box.minY, $0.box.minX) < ($1.box.minY, $1.box.minX) }) {
+            let cell = line.cell.flatMap { $0.width <= maxWidth ? $0 : nil }
+            if let index = result.lastIndex(where: { block in
+                if cell != nil || block.cell != nil { return block.cell == cell }
+                let box = block.box
+                return line.box.minY - box.maxY < line.box.height && min(box.maxX, line.box.maxX) > max(box.minX, line.box.minX)
+            }) {
+                result[index].lines.append(line)
+            } else {
+                result.append(Block(lines: [line], cell: cell))
+            }
+        }
+        return result
+    }
+
+    // MARK: Agenda
+
+    private static func agenda(_ lines: [RecognizedLine], days: [(day: Weekday, box: NormalizedRect)]) -> [Entry]? {
+        // A day label with text beside it starts a table row, it is not a heading.
+        let beside = days.filter { day in
+            lines.contains { $0.box.midX > day.box.maxX && $0.box.minY < day.box.midY && day.box.midY < $0.box.maxY }
+        }
+        guard beside.count * 2 < days.count else { return nil }
+        let headings = Set(days.map(\.box))
+        let body = lines.filter { $0.box.midY > days[0].box.maxY && !headings.contains($0.box) }
+        var blocks: [Block] = []
+        for line in body.sorted(by: { ($0.box.midY, $0.box.minX) < ($1.box.midY, $1.box.minX) }) {
+            if let cell = line.cell, let index = blocks.lastIndex(where: { $0.cell == cell }) {
+                blocks[index].lines.append(line)
+                continue
+            }
+            // Without borders a new entry starts at the next start time.
+            let times = ImportBellInference.times(in: line.text)
+            if line.cell == nil, let last = blocks.last, last.cell == nil {
+                let known = last.lines.flatMap { ImportBellInference.times(in: $0.text) }
+                if times.isEmpty || known.isEmpty || (known.count == 1 && times.count == 1 && known[0] < times[0]
+                                                      && line.box.minY - last.box.maxY < line.box.height) {
+                    blocks[blocks.count - 1].lines.append(line)
+                    continue
+                }
+            }
+            blocks.append(Block(lines: [line], cell: line.cell))
+        }
+        var entries: [Entry] = []
+        for block in blocks {
+            guard let day = days.last(where: { $0.box.midY < block.box.midY })?.day else { continue }
+            let (range, text) = printedTimes(block.lines)
+            if let range { entries.append(Entry(day: day, start: range.0, end: range.1, inferred: false, block: block, text: text)) }
+        }
+        return entries.count * 5 >= blocks.count * 3 ? entries : nil
+    }
+
+    // MARK: Shared
+
+    /// The block's printed start and end (minutes), and its text without them.
+    private static func printedTimes(_ lines: [RecognizedLine]) -> ((Int, Int)?, String) {
+        let ordered = CellGrid.reading(lines)
+        let header = ImportBellInference.header(lines.sorted { ($0.box.midY, $0.box.minX) < ($1.box.midY, $1.box.minX) }
+            .filter { !ImportBellInference.times(in: $0.text).isEmpty }.map(\.text).joined(separator: "\n"))
+        guard let start = header.start, let end = header.end else { return (nil, ordered.map(\.text).joined(separator: "\n")) }
+        let text = ordered.compactMap { line -> String? in
+            guard !ImportBellInference.times(in: line.text).isEmpty else { return line.text }
+            let rest = ImportBellInference.withoutTimes(line.text).trimmingCharacters(in: CharacterSet(charactersIn: " -–—•·|,"))
+            return rest.isEmpty ? nil : rest
+        }
+        return ((start.minuteOfDay, end.minuteOfDay), text.joined(separator: "\n"))
+    }
+
+    /// Lessons that share a set of non-overlapping times become periods; otherwise each lesson keeps its own times and
+    /// `periods` only orders them (one per distinct start).
+    private static func candidate(_ entries: [Entry], orientation: ImportOrientation, days: [Weekday], options: ImportParserOptions,
+                                  languages: [String]) -> ImportCandidate? {
+        let entries = entries.filter { $0.start >= 0 && $0.start < $0.end && $0.end < LocalTime.minutesPerDay }
+            .sorted { ($0.day.rawValue, $0.start, $0.end) < ($1.day.rawValue, $1.start, $1.end) }
+        let starts = Array(Set(entries.map(\.start))).sorted()
+        guard !starts.isEmpty, starts.count <= ShareLimits.maxPeriodsPerSchedule else { return nil }
+        let ranges = Set(entries.map { [$0.start, $0.end] }).sorted { $0[0] < $1[0] }
+        let isSchedule = zip(ranges, ranges.dropFirst()).allSatisfy { $0[1] <= $1[0] }
+        let periods = starts.enumerated().map { index, start in
+            let next = index + 1 < starts.count ? starts[index + 1] : LocalTime.minutesPerDay
+            let end = min(next, entries.filter { $0.start == start }.map(\.end).min()!)
+            return ImportPeriod(number: index + 1, start: LocalTime(minuteOfDay: start)!, end: LocalTime(minuteOfDay: end)!, timeSource: .printed)
+        }
+        var lessons: [ImportLesson] = []
+        for entry in entries {
+            for part in ImportCellSplitter.split(entry.text, options: options, languages: languages) {
+                var reasons = part.reasons
+                let confidence = entry.block.lines.map(\.confidence).min() ?? 1
+                if confidence < ImportScoring.lowOCR { reasons.insert(.ocrLow) }
+                if entry.inferred { reasons.insert(.timeInferred) }
+                lessons.append(ImportLesson(
+                    id: lessons.count, day: entry.day, period: starts.firstIndex(of: entry.start)! + 1,
+                    span: max(1, starts.filter { entry.start <= $0 && $0 < entry.end }.count),
+                    times: isSchedule ? nil : ImportTimes(start: LocalTime(minuteOfDay: entry.start)!, end: LocalTime(minuteOfDay: entry.end)!),
+                    cycleWeeks: part.weeks, subject: part.subject, room: part.room, teacher: part.teacher, lessonType: part.lessonType,
+                    notes: part.notes.isEmpty ? nil : part.notes.joined(separator: "\n"), sourceText: entry.text, box: entry.block.box,
+                    ocrConfidence: confidence, confidence: ImportScoring.confidence(ocr: confidence, reasons: reasons),
+                    reasons: reasons, alternatives: part.alternatives))
+            }
+        }
+        guard !lessons.isEmpty else { return nil }
+        return ImportCandidate(orientation: orientation, days: days, periods: periods, lessons: lessons,
+                               weekCycleLength: lessons.contains { $0.cycleWeeks != nil } ? 2 : nil, languages: languages)
+    }
+}

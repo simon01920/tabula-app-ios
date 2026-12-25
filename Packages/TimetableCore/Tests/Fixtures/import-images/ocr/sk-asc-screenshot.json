@@ -1,0 +1,588 @@
+{
+"version": 1,
+"pageWidth": 2000,
+"pageHeight": 624,
+"languages": [],
+"lines": [
+{
+"text": "→",
+"confidence": 1,
+"box": {
+"x": 0.0117,
+"y": 0.025,
+"width": 0.013,
+"height": 0.02083
+}
+},
+{
+"text": "Po",
+"confidence": 1,
+"box": {
+"x": 0.0091,
+"y": 0.19583,
+"width": 0.01691,
+"height": 0.03333
+}
+},
+{
+"text": "Ut",
+"confidence": 1,
+"box": {
+"x": 0.0117,
+"y": 0.36667,
+"width": 0.0143,
+"height": 0.0375
+}
+},
+{
+"text": "St",
+"confidence": 1,
+"box": {
+"x": 0.0104,
+"y": 0.54167,
+"width": 0.0156,
+"height": 0.0375
+}
+},
+{
+"text": "Št",
+"confidence": 1,
+"box": {
+"x": 0.0104,
+"y": 0.70417,
+"width": 0.01691,
+"height": 0.05
+}
+},
+{
+"text": "Pi",
+"confidence": 1,
+"box": {
+"x": 0.0117,
+"y": 0.8875,
+"width": 0.013,
+"height": 0.0375
+}
+},
+{
+"text": "1",
+"confidence": 1,
+"box": {
+"x": 0.06762,
+"y": 0.00833,
+"width": 0.0091,
+"height": 0.05
+}
+},
+{
+"text": "7.00",
+"confidence": 1,
+"box": {
+"x": 0.05982,
+"y": 0.07083,
+"width": 0.02601,
+"height": 0.05
+}
+},
+{
+"text": "2",
+"confidence": 1,
+"box": {
+"x": 0.14174,
+"y": 0.0125,
+"width": 0.0091,
+"height": 0.04583
+}
+},
+{
+"text": "7.50",
+"confidence": 1,
+"box": {
+"x": 0.13394,
+"y": 0.07083,
+"width": 0.02601,
+"height": 0.05
+}
+},
+{
+"text": "SPAJ",
+"confidence": 1,
+"box": {
+"x": 0.13132,
+"y": 0.34981,
+"width": 0.02995,
+"height": 0.03787
+}
+},
+{
+"text": "3P1",
+"confidence": 1,
+"box": {
+"x": 0.14434,
+"y": 0.3875,
+"width": 0.01951,
+"height": 0.0375
+}
+},
+{
+"text": "3",
+"confidence": 1,
+"box": {
+"x": 0.21717,
+"y": 0.0125,
+"width": 0.0078,
+"height": 0.0375
+}
+},
+{
+"text": "8.40",
+"confidence": 1,
+"box": {
+"x": 0.20803,
+"y": 0.07481,
+"width": 0.02477,
+"height": 0.04204
+}
+},
+{
+"text": "4",
+"confidence": 1,
+"box": {
+"x": 0.28869,
+"y": 0.01667,
+"width": 0.0104,
+"height": 0.0375
+}
+},
+{
+"text": "9.30",
+"confidence": 1,
+"box": {
+"x": 0.28218,
+"y": 0.075,
+"width": 0.02861,
+"height": 0.04167
+}
+},
+{
+"text": "5",
+"confidence": 1,
+"box": {
+"x": 0.36541,
+"y": 0.01667,
+"width": 0.0078,
+"height": 0.03333
+}
+},
+{
+"text": "10.20",
+"confidence": 1,
+"box": {
+"x": 0.35241,
+"y": 0.07083,
+"width": 0.03251,
+"height": 0.04583
+}
+},
+{
+"text": "prax",
+"confidence": 1,
+"box": {
+"x": 0.3186,
+"y": 0.18333,
+"width": 0.02601,
+"height": 0.03333
+}
+},
+{
+"text": "SAL",
+"confidence": 1,
+"box": {
+"x": 0.24577,
+"y": 0.35,
+"width": 0.02341,
+"height": 0.0375
+}
+},
+{
+"text": "3S1",
+"confidence": 1,
+"box": {
+"x": 0.28869,
+"y": 0.39167,
+"width": 0.02471,
+"height": 0.03333
+}
+},
+{
+"text": "SPAJ",
+"confidence": 1,
+"box": {
+"x": 0.35362,
+"y": 0.34929,
+"width": 0.03008,
+"height": 0.03893
+}
+},
+{
+"text": "Aula",
+"confidence": 1,
+"box": {
+"x": 0.36411,
+"y": 0.39167,
+"width": 0.02211,
+"height": 0.03333
+}
+},
+{
+"text": "MPV",
+"confidence": 1,
+"box": {
+"x": 0.20676,
+"y": 0.52083,
+"width": 0.02731,
+"height": 0.0375
+}
+},
+{
+"text": "1S1",
+"confidence": 1,
+"box": {
+"x": 0.21847,
+"y": 0.5625,
+"width": 0.01951,
+"height": 0.0375
+}
+},
+{
+"text": "ZaExk",
+"confidence": 1,
+"box": {
+"x": 0.27695,
+"y": 0.52465,
+"width": 0.03647,
+"height": 0.03402
+}
+},
+{
+"text": "3P1",
+"confidence": 1,
+"box": {
+"x": 0.28869,
+"y": 0.5625,
+"width": 0.02471,
+"height": 0.0375
+}
+},
+{
+"text": "Teor. a prax vyuč. hist. I",
+"confidence": 1,
+"box": {
+"x": 0.23277,
+"y": 0.69167,
+"width": 0.12614,
+"height": 0.04231
+}
+},
+{
+"text": "H4P1",
+"confidence": 1,
+"box": {
+"x": 0.36151,
+"y": 0.7375,
+"width": 0.02471,
+"height": 0.02917
+}
+},
+{
+"text": "6",
+"confidence": 1,
+"box": {
+"x": 0.43953,
+"y": 0.01667,
+"width": 0.0078,
+"height": 0.03333
+}
+},
+{
+"text": "11.10",
+"confidence": 1,
+"box": {
+"x": 0.42783,
+"y": 0.07917,
+"width": 0.02991,
+"height": 0.0375
+}
+},
+{
+"text": "7",
+"confidence": 1,
+"box": {
+"x": 0.51365,
+"y": 0.0125,
+"width": 0.0078,
+"height": 0.0375
+}
+},
+{
+"text": "12.00",
+"confidence": 1,
+"box": {
+"x": 0.50174,
+"y": 0.06948,
+"width": 0.03162,
+"height": 0.05271
+}
+},
+{
+"text": "aaa",
+"confidence": 1,
+"box": {
+"x": 0.51625,
+"y": 0.225,
+"width": 0.01821,
+"height": 0.02083
+}
+},
+{
+"text": "Reg. dej. vo vyuc. dej. str.",
+"confidence": 1,
+"box": {
+"x": 0.41222,
+"y": 0.69551,
+"width": 0.13654,
+"height": 0.04199
+}
+},
+{
+"text": "H4P1",
+"confidence": 1,
+"box": {
+"x": 0.50975,
+"y": 0.7375,
+"width": 0.02471,
+"height": 0.02917
+}
+},
+{
+"text": "8",
+"confidence": 1,
+"box": {
+"x": 0.58518,
+"y": 0.01667,
+"width": 0.0104,
+"height": 0.0375
+}
+},
+{
+"text": "12.50",
+"confidence": 1,
+"box": {
+"x": 0.57607,
+"y": 0.07083,
+"width": 0.03121,
+"height": 0.04583
+}
+},
+{
+"text": "9",
+"confidence": 1,
+"box": {
+"x": 0.6619,
+"y": 0.0125,
+"width": 0.0078,
+"height": 0.0375
+}
+},
+{
+"text": "13.50",
+"confidence": 1,
+"box": {
+"x": 0.64876,
+"y": 0.06984,
+"width": 0.03278,
+"height": 0.04782
+}
+},
+{
+"text": "TPVAJ1",
+"confidence": 1,
+"box": {
+"x": 0.60725,
+"y": 0.34959,
+"width": 0.04168,
+"height": 0.03832
+}
+},
+{
+"text": "Aula",
+"confidence": 1,
+"box": {
+"x": 0.6619,
+"y": 0.39167,
+"width": 0.02081,
+"height": 0.03333
+}
+},
+{
+"text": "Muzejná pedagogika",
+"confidence": 1,
+"box": {
+"x": 0.57347,
+"y": 0.52083,
+"width": 0.10923,
+"height": 0.04167
+}
+},
+{
+"text": "H5S1",
+"confidence": 1,
+"box": {
+"x": 0.6566,
+"y": 0.56168,
+"width": 0.02621,
+"height": 0.03498
+}
+},
+{
+"text": "MPV",
+"confidence": 1,
+"box": {
+"x": 0.6515,
+"y": 0.86667,
+"width": 0.02731,
+"height": 0.0375
+}
+},
+{
+"text": "Aula",
+"confidence": 1,
+"box": {
+"x": 0.6606,
+"y": 0.9125,
+"width": 0.02211,
+"height": 0.03333
+}
+},
+{
+"text": "10",
+"confidence": 1,
+"box": {
+"x": 0.73082,
+"y": 0.00833,
+"width": 0.01821,
+"height": 0.05
+}
+},
+{
+"text": "14.40",
+"confidence": 1,
+"box": {
+"x": 0.72432,
+"y": 0.075,
+"width": 0.02991,
+"height": 0.04167
+}
+},
+{
+"text": "TPVAJ1",
+"confidence": 1,
+"box": {
+"x": 0.71782,
+"y": 0.35,
+"width": 0.04291,
+"height": 0.0375
+}
+},
+{
+"text": "3S1",
+"confidence": 1,
+"box": {
+"x": 0.73732,
+"y": 0.3875,
+"width": 0.02081,
+"height": 0.0375
+}
+},
+{
+"text": "=",
+"confidence": 1,
+"box": {
+"x": 0.80624,
+"y": 0.00417,
+"width": 0.0156,
+"height": 0.05
+}
+},
+{
+"text": "15.30",
+"confidence": 1,
+"box": {
+"x": 0.79844,
+"y": 0.07083,
+"width": 0.03121,
+"height": 0.04583
+}
+},
+{
+"text": "12",
+"confidence": 1,
+"box": {
+"x": 0.87906,
+"y": 0.00417,
+"width": 0.01821,
+"height": 0.05
+}
+},
+{
+"text": "16.20",
+"confidence": 1,
+"box": {
+"x": 0.87126,
+"y": 0.06667,
+"width": 0.03381,
+"height": 0.05
+}
+},
+{
+"text": "13",
+"confidence": 1,
+"box": {
+"x": 0.95449,
+"y": 0.00833,
+"width": 0.01691,
+"height": 0.04583
+}
+},
+{
+"text": "17.10",
+"confidence": 1,
+"box": {
+"x": 0.94647,
+"y": 0.06524,
+"width": 0.03164,
+"height": 0.05285
+}
+},
+{
+"text": "SAL",
+"confidence": 1,
+"box": {
+"x": 0.87516,
+"y": 0.87083,
+"width": 0.02471,
+"height": 0.0375
+}
+},
+{
+"text": "Aula",
+"confidence": 1,
+"box": {
+"x": 0.88296,
+"y": 0.90833,
+"width": 0.02211,
+"height": 0.0375
+}
+}
+]
+}

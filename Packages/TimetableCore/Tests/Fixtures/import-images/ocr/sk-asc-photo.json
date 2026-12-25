@@ -1,0 +1,518 @@
+{
+"version": 1,
+"pageWidth": 3024,
+"pageHeight": 2268,
+"languages": [],
+"lines": [
+{
+"text": "Po",
+"confidence": 1,
+"box": {
+"x": 0.09219,
+"y": 0.34167,
+"width": 0.0125,
+"height": 0.01458
+}
+},
+{
+"text": "Ut",
+"confidence": 1,
+"box": {
+"x": 0.08906,
+"y": 0.40208,
+"width": 0.01094,
+"height": 0.01667
+}
+},
+{
+"text": "St",
+"confidence": 1,
+"box": {
+"x": 0.0875,
+"y": 0.46667,
+"width": 0.00938,
+"height": 0.0125
+}
+},
+{
+"text": "St",
+"confidence": 1,
+"box": {
+"x": 0.08125,
+"y": 0.52917,
+"width": 0.0125,
+"height": 0.01667
+}
+},
+{
+"text": "PI",
+"confidence": 1,
+"box": {
+"x": 0.07969,
+"y": 0.59583,
+"width": 0.00938,
+"height": 0.0125
+}
+},
+{
+"text": "7.00",
+"confidence": 1,
+"box": {
+"x": 0.12969,
+"y": 0.29792,
+"width": 0.01719,
+"height": 0.01042
+}
+},
+{
+"text": "2",
+"confidence": 1,
+"box": {
+"x": 0.18906,
+"y": 0.27292,
+"width": 0.00781,
+"height": 0.0125
+}
+},
+{
+"text": "7.50",
+"confidence": 1,
+"box": {
+"x": 0.18281,
+"y": 0.29375,
+"width": 0.01719,
+"height": 0.0125
+}
+},
+{
+"text": "SPAJ",
+"confidence": 1,
+"box": {
+"x": 0.175,
+"y": 0.39375,
+"width": 0.02344,
+"height": 0.01458
+}
+},
+{
+"text": "3P1",
+"confidence": 1,
+"box": {
+"x": 0.18438,
+"y": 0.40833,
+"width": 0.01562,
+"height": 0.01458
+}
+},
+{
+"text": "8.40",
+"confidence": 1,
+"box": {
+"x": 0.23594,
+"y": 0.29167,
+"width": 0.01875,
+"height": 0.0125
+}
+},
+{
+"text": "9.30",
+"confidence": 1,
+"box": {
+"x": 0.29219,
+"y": 0.28958,
+"width": 0.01875,
+"height": 0.0125
+}
+},
+{
+"text": "5",
+"confidence": 1,
+"box": {
+"x": 0.35469,
+"y": 0.26458,
+"width": 0.00781,
+"height": 0.0125
+}
+},
+{
+"text": "10.20",
+"confidence": 1,
+"box": {
+"x": 0.34531,
+"y": 0.28542,
+"width": 0.02813,
+"height": 0.01458
+}
+},
+{
+"text": "prax",
+"confidence": 1,
+"box": {
+"x": 0.31875,
+"y": 0.32708,
+"width": 0.02031,
+"height": 0.0125
+}
+},
+{
+"text": "SAL",
+"confidence": 1,
+"box": {
+"x": 0.25938,
+"y": 0.39167,
+"width": 0.02031,
+"height": 0.01458
+}
+},
+{
+"text": "SPAJ",
+"confidence": 1,
+"box": {
+"x": 0.34219,
+"y": 0.38958,
+"width": 0.025,
+"height": 0.01667
+}
+},
+{
+"text": "Aula",
+"confidence": 0.5,
+"box": {
+"x": 0.34687,
+"y": 0.40417,
+"width": 0.02187,
+"height": 0.01667
+}
+},
+{
+"text": "MPV",
+"confidence": 1,
+"box": {
+"x": 0.22812,
+"y": 0.45625,
+"width": 0.02188,
+"height": 0.01667
+}
+},
+{
+"text": "181",
+"confidence": 1,
+"box": {
+"x": 0.2375,
+"y": 0.47292,
+"width": 0.01563,
+"height": 0.0125
+}
+},
+{
+"text": "351",
+"confidence": 1,
+"box": {
+"x": 0.29375,
+"y": 0.40625,
+"width": 0.01875,
+"height": 0.01458
+}
+},
+{
+"text": "ZaExk",
+"confidence": 1,
+"box": {
+"x": 0.28125,
+"y": 0.45625,
+"width": 0.02813,
+"height": 0.01667
+}
+},
+{
+"text": "3P1",
+"confidence": 1,
+"box": {
+"x": 0.29375,
+"y": 0.47292,
+"width": 0.01563,
+"height": 0.01458
+}
+},
+{
+"text": "Teor. a prax vyuč, hist. I",
+"confidence": 1,
+"box": {
+"x": 0.24688,
+"y": 0.52292,
+"width": 0.09844,
+"height": 0.01667
+}
+},
+{
+"text": "H4P1",
+"confidence": 1,
+"box": {
+"x": 0.34375,
+"y": 0.54167,
+"width": 0.025,
+"height": 0.01458
+}
+},
+{
+"text": "11.10",
+"confidence": 1,
+"box": {
+"x": 0.40469,
+"y": 0.28333,
+"width": 0.025,
+"height": 0.0125
+}
+},
+{
+"text": "12.00",
+"confidence": 1,
+"box": {
+"x": 0.4625,
+"y": 0.28125,
+"width": 0.02656,
+"height": 0.01458
+}
+},
+{
+"text": "Reg. dej. vo vyuč, dej. str.",
+"confidence": 1,
+"box": {
+"x": 0.38594,
+"y": 0.525,
+"width": 0.11562,
+"height": 0.01875
+}
+},
+{
+"text": "H4P1",
+"confidence": 1,
+"box": {
+"x": 0.46562,
+"y": 0.54167,
+"width": 0.025,
+"height": 0.01458
+}
+},
+{
+"text": "8",
+"confidence": 1,
+"box": {
+"x": 0.53438,
+"y": 0.25417,
+"width": 0.00781,
+"height": 0.0125
+}
+},
+{
+"text": "12.50",
+"confidence": 1,
+"box": {
+"x": 0.52344,
+"y": 0.27708,
+"width": 0.02656,
+"height": 0.01667
+}
+},
+{
+"text": "9",
+"confidence": 1,
+"box": {
+"x": 0.59688,
+"y": 0.25208,
+"width": 0.00781,
+"height": 0.0125
+}
+},
+{
+"text": "13.50",
+"confidence": 1,
+"box": {
+"x": 0.58594,
+"y": 0.275,
+"width": 0.02813,
+"height": 0.01458
+}
+},
+{
+"text": "TPVAJ1",
+"confidence": 1,
+"box": {
+"x": 0.55156,
+"y": 0.38333,
+"width": 0.0375,
+"height": 0.01667
+}
+},
+{
+"text": "Aula",
+"confidence": 1,
+"box": {
+"x": 0.59844,
+"y": 0.4,
+"width": 0.01875,
+"height": 0.01458
+}
+},
+{
+"text": "Muzejnă pedagogika",
+"confidence": 1,
+"box": {
+"x": 0.52187,
+"y": 0.45625,
+"width": 0.09531,
+"height": 0.01458
+}
+},
+{
+"text": "HSS1",
+"confidence": 1,
+"box": {
+"x": 0.59375,
+"y": 0.46875,
+"width": 0.025,
+"height": 0.01458
+}
+},
+{
+"text": "MPV",
+"confidence": 1,
+"box": {
+"x": 0.59063,
+"y": 0.59792,
+"width": 0.025,
+"height": 0.01667
+}
+},
+{
+"text": "Aula",
+"confidence": 1,
+"box": {
+"x": 0.59844,
+"y": 0.61458,
+"width": 0.02031,
+"height": 0.01667
+}
+},
+{
+"text": "10",
+"confidence": 1,
+"box": {
+"x": 0.65625,
+"y": 0.24792,
+"width": 0.01563,
+"height": 0.01458
+}
+},
+{
+"text": "14.40",
+"confidence": 1,
+"box": {
+"x": 0.65156,
+"y": 0.27083,
+"width": 0.02656,
+"height": 0.01667
+}
+},
+{
+"text": "TPVAJ1",
+"confidence": 1,
+"box": {
+"x": 0.64688,
+"y": 0.38125,
+"width": 0.03906,
+"height": 0.01875
+}
+},
+{
+"text": "3S1",
+"confidence": 1,
+"box": {
+"x": 0.66406,
+"y": 0.39583,
+"width": 0.02031,
+"height": 0.01667
+}
+},
+{
+"text": "11",
+"confidence": 1,
+"box": {
+"x": 0.725,
+"y": 0.24583,
+"width": 0.0125,
+"height": 0.01042
+}
+},
+{
+"text": "15.30",
+"confidence": 1,
+"box": {
+"x": 0.71562,
+"y": 0.26875,
+"width": 0.02969,
+"height": 0.01458
+}
+},
+{
+"text": "12",
+"confidence": 1,
+"box": {
+"x": 0.79219,
+"y": 0.23958,
+"width": 0.0125,
+"height": 0.01667
+}
+},
+{
+"text": "16.20",
+"confidence": 1,
+"box": {
+"x": 0.78438,
+"y": 0.26458,
+"width": 0.02969,
+"height": 0.01667
+}
+},
+{
+"text": "13",
+"confidence": 1,
+"box": {
+"x": 0.86094,
+"y": 0.2375,
+"width": 0.01406,
+"height": 0.0125
+}
+},
+{
+"text": "17.10",
+"confidence": 1,
+"box": {
+"x": 0.85464,
+"y": 0.26231,
+"width": 0.02978,
+"height": 0.01288
+}
+},
+{
+"text": "SAL",
+"confidence": 1,
+"box": {
+"x": 0.79844,
+"y": 0.60208,
+"width": 0.02344,
+"height": 0.01667
+}
+},
+{
+"text": "Aula",
+"confidence": 1,
+"box": {
+"x": 0.80781,
+"y": 0.61875,
+"width": 0.02187,
+"height": 0.01667
+}
+}
+]
+}

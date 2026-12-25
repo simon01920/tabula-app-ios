@@ -1,0 +1,578 @@
+{
+"version": 1,
+"pageWidth": 2200,
+"pageHeight": 1720,
+"languages": [],
+"lines": [
+{
+"text": "7:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.04792,
+"width": 0.02932,
+"height": 0.01875
+}
+},
+{
+"text": "8:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.12708,
+"width": 0.02769,
+"height": 0.01667
+}
+},
+{
+"text": "9:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.20417,
+"width": 0.02769,
+"height": 0.01667
+}
+},
+{
+"text": "10:00",
+"confidence": 1,
+"box": {
+"x": 0.00812,
+"y": 0.28118,
+"width": 0.03424,
+"height": 0.0168
+}
+},
+{
+"text": "11:00",
+"confidence": 1,
+"box": {
+"x": 0.00806,
+"y": 0.35602,
+"width": 0.03274,
+"height": 0.01922
+}
+},
+{
+"text": "12:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.43333,
+"width": 0.0342,
+"height": 0.01875
+}
+},
+{
+"text": "13:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.51042,
+"width": 0.0342,
+"height": 0.01667
+}
+},
+{
+"text": "14:00",
+"confidence": 1,
+"box": {
+"x": 0.00809,
+"y": 0.58731,
+"width": 0.03431,
+"height": 0.01704
+}
+},
+{
+"text": "15:00",
+"confidence": 1,
+"box": {
+"x": 0.00809,
+"y": 0.66439,
+"width": 0.03432,
+"height": 0.01706
+}
+},
+{
+"text": "16:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.74167,
+"width": 0.0342,
+"height": 0.01458
+}
+},
+{
+"text": "17:00",
+"confidence": 1,
+"box": {
+"x": 0.00814,
+"y": 0.81875,
+"width": 0.0342,
+"height": 0.01458
+}
+},
+{
+"text": "18:00",
+"confidence": 1,
+"box": {
+"x": 0.00811,
+"y": 0.8957,
+"width": 0.03427,
+"height": 0.01486
+}
+},
+{
+"text": "Pondelok",
+"confidence": 1,
+"box": {
+"x": 0.12047,
+"y": 0.01847,
+"width": 0.0685,
+"height": 0.01931
+}
+},
+{
+"text": "Matematická analýza 1",
+"confidence": 1,
+"box": {
+"x": 0.07166,
+"y": 0.14583,
+"width": 0.12866,
+"height": 0.01458
+}
+},
+{
+"text": "8:00 - 9:40",
+"confidence": 1,
+"box": {
+"x": 0.07003,
+"y": 0.16667,
+"width": 0.06189,
+"height": 0.01667
+}
+},
+{
+"text": "Prednáška • AB300",
+"confidence": 1,
+"box": {
+"x": 0.07166,
+"y": 0.1875,
+"width": 0.10423,
+"height": 0.01667
+}
+},
+{
+"text": "doc. Horváth",
+"confidence": 1,
+"box": {
+"x": 0.07166,
+"y": 0.20833,
+"width": 0.07003,
+"height": 0.01458
+}
+},
+{
+"text": "Programovanie v C",
+"confidence": 1,
+"box": {
+"x": 0.07329,
+"y": 0.3,
+"width": 0.10749,
+"height": 0.01458
+}
+},
+{
+"text": "10:00 - 11:40",
+"confidence": 1,
+"box": {
+"x": 0.07003,
+"y": 0.32083,
+"width": 0.07329,
+"height": 0.01458
+}
+},
+{
+"text": "Cvičenie • PC-12",
+"confidence": 1,
+"box": {
+"x": 0.07329,
+"y": 0.34167,
+"width": 0.09121,
+"height": 0.01458
+}
+},
+{
+"text": "Ing. Malý",
+"confidence": 1,
+"box": {
+"x": 0.07,
+"y": 0.36234,
+"width": 0.05218,
+"height": 0.01698
+}
+},
+{
+"text": "Fyzika",
+"confidence": 1,
+"box": {
+"x": 0.06998,
+"y": 0.52899,
+"width": 0.03919,
+"height": 0.01911
+}
+},
+{
+"text": "13:00 - 14:40",
+"confidence": 1,
+"box": {
+"x": 0.07003,
+"y": 0.55,
+"width": 0.07492,
+"height": 0.01667
+}
+},
+{
+"text": "Prednáška - AB150",
+"confidence": 1,
+"box": {
+"x": 0.07329,
+"y": 0.57083,
+"width": 0.10261,
+"height": 0.01458
+}
+},
+{
+"text": "prof. Krátka",
+"confidence": 1,
+"box": {
+"x": 0.06991,
+"y": 0.59097,
+"width": 0.06538,
+"height": 0.02015
+}
+},
+{
+"text": "Utorok",
+"confidence": 1,
+"box": {
+"x": 0.31579,
+"y": 0.01799,
+"width": 0.0492,
+"height": 0.02027
+}
+},
+{
+"text": "Lineárna algebra",
+"confidence": 1,
+"box": {
+"x": 0.2557,
+"y": 0.22292,
+"width": 0.09935,
+"height": 0.01667
+}
+},
+{
+"text": "9:00 - 10:40",
+"confidence": 1,
+"box": {
+"x": 0.25727,
+"y": 0.24334,
+"width": 0.06526,
+"height": 0.0154
+}
+},
+{
+"text": "Seminár - C208",
+"confidence": 1,
+"box": {
+"x": 0.25896,
+"y": 0.26458,
+"width": 0.08306,
+"height": 0.01458
+}
+},
+{
+"text": "Mgr. Biela",
+"confidence": 1,
+"box": {
+"x": 0.25567,
+"y": 0.28524,
+"width": 0.05707,
+"height": 0.01909
+}
+},
+{
+"text": "Matematická analýza 1",
+"confidence": 1,
+"box": {
+"x": 0.25733,
+"y": 0.375,
+"width": 0.13029,
+"height": 0.01667
+}
+},
+{
+"text": "11:00 - 12:40",
+"confidence": 1,
+"box": {
+"x": 0.25733,
+"y": 0.39792,
+"width": 0.07166,
+"height": 0.0125
+}
+},
+{
+"text": "Cvičenie • C104",
+"confidence": 1,
+"box": {
+"x": 0.25896,
+"y": 0.41875,
+"width": 0.08469,
+"height": 0.0125
+}
+},
+{
+"text": "Mgr. Biela",
+"confidence": 1,
+"box": {
+"x": 0.25724,
+"y": 0.4391,
+"width": 0.05555,
+"height": 0.01763
+}
+},
+{
+"text": "Streda",
+"confidence": 1,
+"box": {
+"x": 0.49994,
+"y": 0.0185,
+"width": 0.04897,
+"height": 0.01924
+}
+},
+{
+"text": "Úvod do inžinierstva",
+"confidence": 1,
+"box": {
+"x": 0.443,
+"y": 0.14375,
+"width": 0.11726,
+"height": 0.01667
+}
+},
+{
+"text": "8:00 - 9:40",
+"confidence": 1,
+"box": {
+"x": 0.44131,
+"y": 0.16632,
+"width": 0.06037,
+"height": 0.01736
+}
+},
+{
+"text": "Prednáška - AB300",
+"confidence": 1,
+"box": {
+"x": 0.443,
+"y": 0.1875,
+"width": 0.10423,
+"height": 0.01458
+}
+},
+{
+"text": "prof. Sokol",
+"confidence": 1,
+"box": {
+"x": 0.44281,
+"y": 0.20701,
+"width": 0.059,
+"height": 0.01723
+}
+},
+{
+"text": "Angličtina B2",
+"confidence": 1,
+"box": {
+"x": 0.44134,
+"y": 0.45188,
+"width": 0.07986,
+"height": 0.01915
+}
+},
+{
+"text": "12:00 - 13:40",
+"confidence": 1,
+"box": {
+"x": 0.44137,
+"y": 0.47292,
+"width": 0.07492,
+"height": 0.01667
+}
+},
+{
+"text": "Seminár • J21",
+"confidence": 1,
+"box": {
+"x": 0.44137,
+"y": 0.49375,
+"width": 0.07818,
+"height": 0.01667
+}
+},
+{
+"text": "PhDr. Veselá",
+"confidence": 1,
+"box": {
+"x": 0.443,
+"y": 0.51458,
+"width": 0.07003,
+"height": 0.01875
+}
+},
+{
+"text": "Štvrtok",
+"confidence": 1,
+"box": {
+"x": 0.68399,
+"y": 0.01438,
+"width": 0.05385,
+"height": 0.02333
+}
+},
+{
+"text": "Lineárna algebra",
+"confidence": 1,
+"box": {
+"x": 0.62378,
+"y": 0.3,
+"width": 0.10098,
+"height": 0.01458
+}
+},
+{
+"text": "10:00 - 11:40",
+"confidence": 1,
+"box": {
+"x": 0.62541,
+"y": 0.32083,
+"width": 0.07492,
+"height": 0.01667
+}
+},
+{
+"text": "Prednaska -AB150",
+"confidence": 1,
+"box": {
+"x": 0.62378,
+"y": 0.34167,
+"width": 0.10912,
+"height": 0.01458
+}
+},
+{
+"text": "doc. Horváth",
+"confidence": 1,
+"box": {
+"x": 0.62541,
+"y": 0.3625,
+"width": 0.07329,
+"height": 0.01458
+}
+},
+{
+"text": "Fyzika",
+"confidence": 1,
+"box": {
+"x": 0.62215,
+"y": 0.60625,
+"width": 0.04397,
+"height": 0.01875
+}
+},
+{
+"text": "14:00 - 16:40",
+"confidence": 1,
+"box": {
+"x": 0.62704,
+"y": 0.62708,
+"width": 0.07329,
+"height": 0.01458
+}
+},
+{
+"text": "Laboratórium • L3",
+"confidence": 1,
+"box": {
+"x": 0.62541,
+"y": 0.64792,
+"width": 0.09772,
+"height": 0.01458
+}
+},
+{
+"text": "Ing. Malý",
+"confidence": 1,
+"box": {
+"x": 0.62541,
+"y": 0.66875,
+"width": 0.05375,
+"height": 0.01875
+}
+},
+{
+"text": "Piatok",
+"confidence": 1,
+"box": {
+"x": 0.87287,
+"y": 0.01835,
+"width": 0.04742,
+"height": 0.01955
+}
+},
+{
+"text": "Programovanie v C",
+"confidence": 1,
+"box": {
+"x": 0.81433,
+"y": 0.22292,
+"width": 0.10912,
+"height": 0.01458
+}
+},
+{
+"text": "9:00 - 10:40",
+"confidence": 1,
+"box": {
+"x": 0.81429,
+"y": 0.24342,
+"width": 0.06523,
+"height": 0.01523
+}
+},
+{
+"text": "Prednáška - AB300",
+"confidence": 1,
+"box": {
+"x": 0.81433,
+"y": 0.26458,
+"width": 0.10261,
+"height": 0.01458
+}
+},
+{
+"text": "doc. Rybár",
+"confidence": 1,
+"box": {
+"x": 0.81431,
+"y": 0.28527,
+"width": 0.06031,
+"height": 0.01697
+}
+}
+]
+}

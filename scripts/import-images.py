@@ -7,7 +7,7 @@ Every name is invented. `truth.json` lists per picture: days, and lessons as [da
 teacher|null]. .github/workflows/import-ocr.yml runs Apple Vision over the pictures; `ImportImageEvalTests` scores the
 parser on what Vision saw.
 """
-import json, os, pathlib, subprocess, tempfile
+import json, os, pathlib, subprocess, sys, tempfile
 import cv2
 import numpy as np
 
@@ -280,5 +280,15 @@ def main():
     print(len(TRUTH), "pictures,", sum(map(len, TRUTH.values())), "lessons")
 
 
+def ppm(target):
+    """The pictures at CellRegions.workingSide as PPM, for `IMPORT_EVAL_PPM` (Linux cannot decode JPEG in Swift)."""
+    pathlib.Path(target).mkdir(parents=True, exist_ok=True)
+    for path in OUT.glob("*.jpg"):
+        image = cv2.imdecode(np.frombuffer(path.read_bytes(), np.uint8), cv2.IMREAD_COLOR)
+        scale = min(1, 1600 / max(image.shape[:2]))
+        image = cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+        pathlib.Path(target, path.stem + ".ppm").write_bytes(cv2.imencode(".ppm", image)[1].tobytes())
+
+
 if __name__ == "__main__":
-    main()
+    ppm(sys.argv[2]) if sys.argv[1:2] == ["--ppm"] else main()
