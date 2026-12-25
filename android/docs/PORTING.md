@@ -73,6 +73,11 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `AbsenceCounter.maxAllowance` | `AbsenceSettings.maxAllowance` |
 | `db.validate()`, `task.nextOccurrence(…)`, `rule.nextDate(after:)`, `settings.absenceSettings`, `color.preferredTextColor` | extension functions/properties with the same names: import them |
 | repository (`actor`, `async`) | `@Synchronized` blocking functions on `java.io.File`; call them on `Dispatchers.IO` |
+| `HybridLogicalClock` (`inout`) | mutable class, one thread only; `HybridLogicalClock.withRandomNode()`, `clock.copy()`; persist with `TabulaJSON.encode(clock)` |
+| `MutationStamper.stamp(old:new:clock:now:)` | `MutationStamper.stamp(old, new, clock, now)`; same for `delete`, `restore` |
+| errors (`BackupArchiveError.notABackup`) | subclasses of a sealed exception: `catch (e: BackupArchiveError.NotABackup)`; payloads are properties |
+| `FoundationFileSystem`, `databaseURL` | `DiskFileSystem`, `databaseFile` |
+| `FirstSyncChoice.useICloud`, `CloudSyncStatus.iCloudDataDeleted` | `useCloud`, `CloudDataDeleted` |
 
 Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<lang>.json`
 for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never edit generated files.
@@ -97,3 +102,9 @@ Haze (Apache-2.0): real-time glass. ZXing core (Apache-2.0): QR drawing. JUnit: 
 
 ## Deviations
 (Each: what differs, why, what the user sees.)
+- Core numbers: Swift `Int` is 64-bit, ours 32-bit. A backup holding a number beyond ±2 147 483 647 in an `Int` field (only
+  possible in crafted files) is refused as damaged instead of imported.
+- Core strings: Swift treats precomposed and decomposed accents (é, e + ´) as equal, Kotlin compares the characters. An edit
+  that only changes this form counts as an edit here. The stored bytes are kept as they are on both.
+- Repository: Android usually forbids hard links, so each save writes the backup as a copy (one more file write).
+- `cloudsync.json` (sync bookkeeping, never exchanged) is written with our JSON rules; iOS uses other date and data forms.
