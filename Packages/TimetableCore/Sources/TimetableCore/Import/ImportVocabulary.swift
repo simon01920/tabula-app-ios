@@ -148,7 +148,7 @@ enum ImportVocabulary {
 
     /// Words that are rooms on their own ("Aula", "Gym") or introduce one ("Room 12", "uč. 12").
     static let roomWords: Set<String> = Set([
-        "aula", "auditorium", "gym", "hall", "telocvicna", "lab", "labo", "poslucharen", "ucebna", "uc", "miestnost", "mistnost",
+        "aula", "auditorium", "gym", "pc", "studio", "hall", "telocvicna", "lab", "labo", "poslucharen", "ucebna", "uc", "miestnost", "mistnost",
         "room", "rm", "raum", "turnhalle", "sporthalle", "sala", "sali", "salle", "gymnase", "terem", "tornaterem",
         "tornacsarnok", "amfi", "amfiteatru", "amfiteatr", "kab", "kabinet", "аудиторія", "ауд", "кабінет", "каб", "лаб",
         "спортзал", "учионица", "сала", "ucionica", "fiskulturna", "教室", "体育館", "体育馆", "礼堂", "講堂", "讲堂",
