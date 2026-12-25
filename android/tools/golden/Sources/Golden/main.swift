@@ -3,7 +3,7 @@
 // <s>.results.json. The last one and import.json hold results without a stable Codable form in ONE shape: an object of
 // sections, each an array of lines "TAG|field|field…". Missing = empty field, Bool = 0/1, list = joined with ";",
 // Double = rounded to 1e-9 as an integer count of 1e-9, instants = milliseconds since 1970, week day key = w1…w7,
-// cycle day key = c1…. The field order is the order in the functions below.
+// cycle day key = c1…. import-fuzz.json holds random tables: line 0 of a case is the RecognizedTable as JSON. The field order is the order in the functions below.
 import Foundation
 import TimetableCore
 import TimetableUI
@@ -110,6 +110,74 @@ func json(_ value: some Encodable) throws -> Data {
     return try encoder.encode(value)
 }
 
+struct SplitMix: RandomNumberGenerator {
+    var state: UInt64
+    mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
+    }
+}
+
+/// Random cells and loose lines from fragments that reach every rule and the odd corners of Unicode.
+func fuzz(_ count: Int, seed: UInt64) throws -> [String: [String]] {
+    var rng = SplitMix(state: seed)
+    let fragments = [
+        "Matematika", "MAT", "Fyz.", "Anglický jazyk", "Angličtina B2", "Teor. a prax", "ŁÓDŹ", "Đuro", "Straße", "İzmir", "ılık", "Øre",
+        "e\u{301}cole", "数学", "体育館", "田中先生", "王老师", "Математика", "Українська", "Їжа", "Фізика", "ΑΒΓ", "Mgr. Novák", "Ing. Ján Kováč, PhD.",
+        "Novák, PhD.", "J. Kováč", "Ján Novák", "Horváth P.", "lvan K.", "Novák l.", "loan P.", "Nov", "LF", "204", "2O4", "2l4", "B-204", "C1.04", "3P1", "12.",
+        "Lab", "Lab 2", "Aula", "каб. 21", "sala 12", "(P)", "[cv]", "(Lab)", "(M4)", "(A)", "(b)", "A: MAT", "B:", "(A) FYZ", "MAT / FYZ", "A: X / B: Y", "a / b",
+        "8:00", "8.00-8.45", "8h55-9h50", "1:00–1:50 p.m.", "1 PM", "10 AM", "302 Am", "B302 Pm", "8 a.m.", "13.30 PM", "1. hod", "第3节", "3限", "Period 4",
+        "٣", "１２", "²", "Ⅳ", "\u{A0}", "\u{2009}", "\u{200B}", "•", "·", "|", " - ", "– ", "-", "/", ",", ".", "👩‍🏫", "🇸🇰", "K", "P", "Po", "Ut", "St", "Štvrtok", "So", "周五", "пн",
+        "seminár", "cvičenie", "lecture", "ЛЕКЦІЯ", "Ü", "V", "abcdefghijklmnop",
+    ]
+    func pick<T>(_ items: [T]) -> T { items[Int(rng.next() % UInt64(items.count))] }
+    func text(_ most: UInt64) -> String {
+        (0...rng.next() % most).map { _ in pick(fragments) + pick([" ", " ", "\n", "\n", ""]) }.joined()
+    }
+    func unit() -> Double { Double(rng.next() % 1000) / 1000 }
+    var result: [String: [String]] = [:]
+    for index in 0..<count {
+        var table = RecognizedTable(languages: [pick(["sk", "de", "en", "pl", "hu", "ro", "uk"])])
+        let days = pick([["Po", "Ut", "St", "Št", "Pi"], ["Mo", "Di", "Mi", "Do", "Fr"], ["Sun", "Mon", "Tue"], ["Pn", "??", "Śr", "Pn", "Wt"]])
+        if index % 2 == 0 {
+            for column in 1...4 { table.cells.append(RecognizedCell(text: pick(["\(column)\n\(6 + 2 * column).00", "\(column)", text(2), ""]), row: 0, column: column)) }
+            for (row, day) in days.enumerated() {
+                table.cells.append(RecognizedCell(text: day, row: row + 1, column: 0, rowSpan: Int(1 + rng.next() % 2)))
+                for column in 1...4 where rng.next() % 3 > 0 {
+                    table.cells.append(RecognizedCell(text: text(4), row: row + 1, column: column, columnSpan: Int(1 + rng.next() % 2), confidence: unit()))
+                }
+            }
+        } else {
+            let across = rng.next() % 2 == 0, jitter = 0.02
+            for (position, day) in days.enumerated() {
+                let along = 0.15 + 0.17 * Double(position)
+                func box(_ depth: Double) -> NormalizedRect {
+                    let a = along + jitter * unit(), width = 0.05 + 0.1 * unit()
+                    return across ? NormalizedRect(x: a, y: depth, width: width, height: 0.015) : NormalizedRect(x: depth, y: a, width: width, height: 0.015)
+                }
+                table.lines.append(RecognizedLine(text: day, box: box(0.03)))
+                for _ in 0..<rng.next() % 6 {
+                    let own = box(0.1 + 0.8 * unit())
+                    let cell = rng.next() % 3 == 0 ? NormalizedRect(x: own.x - 0.01, y: own.y - 0.01, width: 0.15, height: 0.1) : nil
+                    table.lines.append(RecognizedLine(text: text(3).replacingOccurrences(of: "\n", with: " "), box: own, confidence: unit(), cell: cell))
+                }
+            }
+            for hour in 0..<rng.next() % 7 {
+                table.lines.append(RecognizedLine(text: pick(["\(8 + hour):00", "\(8 + hour)", "\(hour + 1)"]), box: NormalizedRect(x: 0.01, y: 0.1 + 0.12 * Double(hour), width: 0.04, height: 0.015)))
+            }
+        }
+        let known = index % 3 == 0 ? ["Matematika", "Fyzika", "Anglický jazyk"] : []
+        let parsed = TimetableImportParser.parse(table, options: ImportParserOptions(knownSubjects: known))
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        result[String(format: "%05d", index)] = [String(decoding: try encoder.encode(table), as: UTF8.self)] + candidate(parsed)
+    }
+    return result
+}
+
 let arguments = CommandLine.arguments
 let repo = URL(fileURLWithPath: arguments[1])
 let out = repo.appending(path: "android/golden")
@@ -155,6 +223,8 @@ if arguments.count == 4, arguments[2] == "verify" {
             .write(to: folder.appending(path: "\(name).cells.txt"), atomically: true, encoding: .utf8)
         print(name)
     }
+} else if arguments.count == 6, arguments[2] == "fuzz" {
+    try json(try fuzz(Int(arguments[3])!, seed: UInt64(arguments[4])!)).write(to: URL(fileURLWithPath: arguments[5]))
 } else {
     let labels = ExportLabels(date: "Date", start: "Start", end: "End", subject: "Subject", room: "Room", teacher: "Teacher", change: "Change") {
         $0.status == .scheduled ? "" : ([$0.status.rawValue] + $0.reasons.map(\.rawValue)).joined(separator: ", ")
@@ -211,5 +281,6 @@ if arguments.count == 4, arguments[2] == "verify" {
         parsed[name] = candidate(TimetableImportParser.parse(try ocr(name), options: options(name)))
     }
     try json(parsed).write(to: out.appending(path: "import.json"))
+    try json(try fuzz(120, seed: 1)).write(to: out.appending(path: "import-fuzz.json"))
     print(parsed.count, "import fixtures")
 }

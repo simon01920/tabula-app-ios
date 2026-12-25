@@ -104,7 +104,7 @@
     <string name="attachments_delete_message" formatted="false">"Z úkolu se odstraní po uložení. Pokud ji chcete ponechat, zrušte úpravy úkolu."</string>
     <string name="attachments_delete_title" formatted="false">"Smazat tuto přílohu?"</string>
     <string name="attachments_empty" formatted="false">"Zatím žádné přílohy"</string>
-    <string name="attachments_error_folder" formatted="false">"Složky a balíčky nelze přiložit. Vyberte jeden soubor nebo složku nejdřív zkomprimujte."</string>
+    <string name="attachments_error_folder" formatted="false">"Složky nelze přiložit. Vyberte jeden soubor nebo složku nejdřív zkomprimujte."</string>
     <string name="attachments_error_generic" formatted="false">"Soubor se nepodařilo zkopírovat do aplikace Tabula. Zkuste to znovu."</string>
     <string name="attachments_error_quota" formatted="false">"Tento soubor potřebuje %1$s, ale pro přílohy zbývá jen %2$s."</string>
     <string name="attachments_error_title" formatted="false">"Přílohu se nepodařilo přidat"</string>
@@ -734,44 +734,44 @@
     <string name="health_action_openSettings" formatted="false">"Otevřít Nastavení"</string>
     <string name="health_alarmOverflow_title" formatted="false">"Limit hlasitých budíků"</string>
     <string name="health_alarms_authorized" formatted="false">"Povoleno."</string>
-    <string name="health_alarms_denied" formatted="false">"Vypnuto v Nastavení. Hlasité budíky místo toho přijdou jako oznámení: časově citlivá, pokud je to možné, jinak běžná."</string>
+    <string name="health_alarms_denied" formatted="false">"Vypnuto v Nastavení. Hlasité budíky místo toho přijdou jako oznámení: prioritní, pokud je to možné, jinak běžná."</string>
     <string name="health_alarms_notDetermined" formatted="false">"Zatím nepovoleno. Tabula se zeptá, až si vyberete hlasitý budík."</string>
     <string name="health_alarms_title" formatted="false">"Hlasité budíky"</string>
     <string name="health_alarms_unavailable" formatted="false">"Na tomto zařízení není k dispozici."</string>
     <string name="health_backgroundRefresh_available" formatted="false">"Zapnuto."</string>
-    <string name="health_backgroundRefresh_denied" formatted="false">"Vypnuto: Tabula aktualizuje připomínky, jen když ji používáte. Zapněte aktualizace na pozadí v Nastavení."</string>
+    <string name="health_backgroundRefresh_denied" formatted="false">"Vypnuto: Tabula aktualizuje připomínky, jen když ji používáte. V Nastavení povolte využití baterie na pozadí."</string>
     <string name="health_backgroundRefresh_restricted" formatted="false">"Na tomto zařízení omezeno."</string>
-    <string name="health_backgroundRefresh_title" formatted="false">"Aktualizace na pozadí"</string>
+    <string name="health_backgroundRefresh_title" formatted="false">"Aktivita na pozadí"</string>
     <string name="health_checks_title" formatted="false">"Kontroly"</string>
-    <string name="health_focus_detail" formatted="false">"Chcete-li dostávat připomínky i během Soustředění, přidejte Tabulu mezi povolené aplikace v Nastavení → Soustředění. Hlasité budíky zvoní vždy."</string>
-    <string name="health_focus_title" formatted="false">"Soustředění"</string>
-    <string name="health_hiddenApp_detail" formatted="false">"Hlasité budíky nezazvoní, pokud je Tabula skrytá nebo zamčená pomocí Face ID."</string>
-    <string name="health_hiddenApp_title" formatted="false">"Skrytá nebo zamčená aplikace"</string>
+    <string name="health_focus_detail" formatted="false">"Chcete-li dostávat připomínky i v režimu Nerušit, povolte Tabulu v jeho nastavení. Hlasité budíky zvoní, pokud tam budíky nevypnete."</string>
+    <string name="health_focus_title" formatted="false">"Nerušit"</string>
+    <string name="health_hiddenApp_detail" formatted="false">"Hlasité budíky nezazvoní, pokud je Tabula vynuceně ukončená nebo v zamčeném soukromém prostoru."</string>
+    <string name="health_hiddenApp_title" formatted="false">"Zastavená nebo zamčená aplikace"</string>
     <string name="health_lowPower_off" formatted="false">"Vypnutý."</string>
     <string name="health_lowPower_on" formatted="false">"Zapnutý: aktualizace na pozadí jsou pozastavené. Občas otevřete Tabulu, aby byly připomínky aktuální."</string>
     <string name="health_lowPower_title" formatted="false">"Úsporný režim"</string>
     <string name="health_notifications_authorized" formatted="false">"Povoleno."</string>
     <string name="health_notifications_denied" formatted="false">"Vypnuto v Nastavení. Tabula nemůže doručovat připomínky."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Zatím nepovoleno. Tabula se zeptá jednou, když poprvé uložíte úkol nebo zkoušku s připomínkou. Oznámení můžete povolit i zde."</string>
-    <string name="health_notifications_provisional" formatted="false">"Doručují se potichu do Oznamovacího centra, bez zvuku a bannerů."</string>
+    <string name="health_notifications_provisional" formatted="false">"Doručují se potichu do panelu oznámení, bez zvuku a vyskakovacích oken."</string>
     <string name="health_notifications_title" formatted="false">"Oznámení"</string>
-    <string name="health_pending_detail" formatted="false">"Naplánováno: %1$d (limit iOS: %2$d)"</string>
+    <string name="health_pending_detail" formatted="false">"Naplánováno: %1$d (limit: %2$d)"</string>
     <string name="health_pending_title" formatted="false">"Naplánované připomínky"</string>
     <string name="health_saturation_title" formatted="false">"Limit připomínek"</string>
-    <string name="health_silentMode_detail" formatted="false">"V tichém režimu oznámení nevydávají zvuk. Zvoní jen hlasité budíky. Tichý režim přepnete tlačítkem Akce nebo v Ovládacím centru."</string>
+    <string name="health_silentMode_detail" formatted="false">"V tichém režimu oznámení nevydávají zvuk. Zvoní jen hlasité budíky. Tichý režim přepnete tlačítky hlasitosti nebo v Rychlém nastavení."</string>
     <string name="health_silentMode_title" formatted="false">"Tichý režim"</string>
     <string name="health_status_info" formatted="false">"Info"</string>
     <string name="health_status_ok" formatted="false">"OK"</string>
     <string name="health_status_problem" formatted="false">"Problém"</string>
     <string name="health_status_warning" formatted="false">"Zkontrolovat"</string>
-    <string name="health_summary_footer" formatted="false">"Rozhoduje nakonec iOS. Pro jistotu pošlete test."</string>
+    <string name="health_summary_footer" formatted="false">"Rozhoduje nakonec Android. Pro jistotu pošlete test."</string>
     <string name="health_summary_ok" formatted="false">"Připomínky by měly fungovat"</string>
     <string name="health_summary_problem" formatted="false">"Připomínky nemusí přijít"</string>
     <string name="health_summary_warning" formatted="false">"Něco je potřeba zkontrolovat"</string>
     <string name="health_technical_title" formatted="false">"Technické podrobnosti"</string>
     <string name="health_test_alarm" formatted="false">"Poslat testovací budík"</string>
     <string name="health_test_alarm_failed" formatted="false">"Testovací budík se nepodařilo naplánovat."</string>
-    <string name="health_test_alarm_limit" formatted="false">"iOS teď nemá místo pro další budík."</string>
+    <string name="health_test_alarm_limit" formatted="false">"Android teď nemá místo pro další budík."</string>
     <string name="health_test_alarm_notAuthorized" formatted="false">"Hlasité budíky ještě nejsou povolené."</string>
     <string name="health_test_alarm_sent" formatted="false">"Naplánováno. Zazvoní asi za minutu."</string>
     <string name="health_test_notification" formatted="false">"Poslat testovací oznámení"</string>
@@ -779,15 +779,15 @@
     <string name="health_test_notification_sent" formatted="false">"Odesláno. Přijde za několik sekund."</string>
     <string name="health_tests_footer" formatted="false">"Testovací oznámení přijde za několik sekund. Zamkněte telefon a uvidíte, jak vypadá na zamčené obrazovce. Testovací budík zazvoní za minutu."</string>
     <string name="health_tests_title" formatted="false">"Test"</string>
-    <string name="health_timeSensitive_disabled" formatted="false">"Vypnuto: časově citlivé připomínky přijdou jako běžné."</string>
-    <string name="health_timeSensitive_enabled" formatted="false">"Povoleno: důležité připomínky mohou projít přes Soustředění."</string>
-    <string name="health_timeSensitive_notSupported" formatted="false">"V této verzi aplikace není k dispozici: časově citlivé připomínky přijdou jako běžné."</string>
-    <string name="health_timeSensitive_title" formatted="false">"Časově citlivé"</string>
-    <string name="import_ai_footer_available" formatted="false">"Tabula na tomto zařízení používá Apple Intelligence ke kontrole buněk, kterými si není jistá."</string>
-    <string name="import_ai_footer_device" formatted="false">"Toto zařízení nepodporuje Apple Intelligence. Import funguje i tak; nejisté buňky zkontrolujete sami."</string>
-    <string name="import_ai_footer_language" formatted="false">"Apple Intelligence zatím tento jazyk nepodporuje. Import funguje i tak; nejisté buňky zkontrolujete sami."</string>
-    <string name="import_ai_footer_notEnabled" formatted="false">"Zapněte Apple Intelligence v aplikaci Nastavení, aby ji Tabula mohla používat. Import funguje i bez ní."</string>
-    <string name="import_ai_footer_notReady" formatted="false">"Apple Intelligence se na tomto zařízení ještě připravuje. Do té doby import funguje bez ní."</string>
+    <string name="health_timeSensitive_disabled" formatted="false">"Vypnuto: prioritní připomínky přijdou jako běžné."</string>
+    <string name="health_timeSensitive_enabled" formatted="false">"Povoleno: důležité připomínky mohou projít přes režim Nerušit."</string>
+    <string name="health_timeSensitive_notSupported" formatted="false">"V této verzi aplikace není k dispozici: prioritní připomínky přijdou jako běžné."</string>
+    <string name="health_timeSensitive_title" formatted="false">"Prioritní"</string>
+    <string name="import_ai_footer_available" formatted="false">"Tabula používá AI v zařízení ke kontrole buněk, kterými si není jistá."</string>
+    <string name="import_ai_footer_device" formatted="false">"AI v zařízení není na tomto zařízení k dispozici. Import funguje i tak; nejisté buňky zkontrolujete sami."</string>
+    <string name="import_ai_footer_language" formatted="false">"AI v zařízení zatím tento jazyk nepodporuje. Import funguje i tak; nejisté buňky zkontrolujete sami."</string>
+    <string name="import_ai_footer_notEnabled" formatted="false">"Zapněte AI v zařízení v aplikaci Nastavení, aby ji Tabula mohla používat. Import funguje i bez ní."</string>
+    <string name="import_ai_footer_notReady" formatted="false">"AI v zařízení se ještě připravuje. Do té doby import funguje bez ní."</string>
     <string name="import_ai_status_available" formatted="false">"Dostupná"</string>
     <string name="import_ai_status_device" formatted="false">"Ne na tomto zařízení"</string>
     <string name="import_ai_status_language" formatted="false">"Jazyk není podporován"</string>
@@ -795,7 +795,7 @@
     <string name="import_ai_status_notReady" formatted="false">"Připravuje se"</string>
     <string name="import_approve_title" formatted="false">"Přidat rozvrh"</string>
     <string name="import_camera_denied" formatted="false">"Povolte Tabule přístup k fotoaparátu v Nastavení, nebo místo toho vyberte fotku či soubor."</string>
-    <string name="import_capture_ai" formatted="false">"Používá Apple Intelligence na tomto zařízení"</string>
+    <string name="import_capture_ai" formatted="false">"Používá AI na tomto zařízení"</string>
     <string name="import_capture_file" formatted="false">"Vybrat soubor"</string>
     <string name="import_capture_footer" formatted="false">"Text se čte na tomto zařízení. Nic se neodesílá."</string>
     <string name="import_capture_headline" formatted="false">"Z fotky rozvrh"</string>
@@ -845,7 +845,7 @@
     <string name="import_pdf_pages_failed_title" formatted="false">"Stránky nelze zobrazit"</string>
     <string name="import_pdf_pages_title" formatted="false">"Vyberte stranu"</string>
     <string name="import_processing_footer" formatted="false">"Vše probíhá na tomto zařízení."</string>
-    <string name="import_processing_footer_ai" formatted="false">"Používá Apple Intelligence na tomto zařízení. Nic se neodesílá."</string>
+    <string name="import_processing_footer_ai" formatted="false">"Používá AI na tomto zařízení. Nic se neodesílá."</string>
     <string name="import_processing_title" formatted="false">"Čtení rozvrhu"</string>
     <string name="import_question_abbreviation" formatted="false">"Je „%1$s“ %2$s?"</string>
     <plurals name="import_question_appliesTo">
@@ -866,7 +866,7 @@
     <string name="import_question_weekA_this" formatted="false">"Tento týden"</string>
     <string name="import_reason_abbreviation" formatted="false">"Předmět může být zkratka."</string>
     <string name="import_reason_ambiguousSplit" formatted="false">"Text nešlo rozdělit na předmět, učebnu a učitele."</string>
-    <string name="import_reason_normaliser" formatted="false">"Apple Intelligence navrhla změnu. Zkontrolujte ji."</string>
+    <string name="import_reason_normaliser" formatted="false">"AI v zařízení navrhla změnu. Zkontrolujte ji."</string>
     <string name="import_reason_ocrConfusion" formatted="false">"Podobná písmena a číslice se mohla zaměnit."</string>
     <string name="import_reason_ocrLow" formatted="false">"Text se špatně četl."</string>
     <string name="import_reason_timeConflict" formatted="false">"Překrývá se s jinou hodinou nebo nesedí s časy."</string>
@@ -1212,13 +1212,13 @@
     <string name="reminder_test_alarmTitle" formatted="false">"Zkušební budík Tabula"</string>
     <string name="reminder_test_body" formatted="false">"Pokud vidíte toto oznámení, připomínky z Tabuly fungují."</string>
     <string name="reminder_test_title" formatted="false">"Zkušební připomínka"</string>
-    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Je nastaveno příliš mnoho budíků, proto tento přijde jako časově citlivé oznámení."</string>
-    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Budíky jsou v Nastavení vypnuté, proto tato připomínka přijde jako časově citlivé oznámení."</string>
-    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula nemá povolení nastavovat budíky, proto tato připomínka přijde jako časově citlivé oznámení."</string>
+    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Je nastaveno příliš mnoho budíků, proto tento přijde jako prioritní oznámení."</string>
+    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Budíky jsou v Nastavení vypnuté, proto tato připomínka přijde jako prioritní oznámení."</string>
+    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula nemá povolení nastavovat budíky, proto tato připomínka přijde jako prioritní oznámení."</string>
     <string name="reminder_tierChange_followUpNeverAlarm" formatted="false">"Následné připomínky nikdy nezvoní jako budík."</string>
     <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"Tato připomínka přichází dlouho před událostí, proto přijde jako běžné oznámení."</string>
-    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Navrhované připomínky nikdy nezvoní jako budík, proto tato přijde jako časově citlivé oznámení."</string>
-    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Časově citlivá oznámení jsou vypnutá, proto tato připomínka přijde jako běžné oznámení."</string>
+    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Navrhované připomínky nikdy nezvoní jako budík, proto tato přijde jako prioritní oznámení."</string>
+    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Prioritní oznámení jsou vypnutá, proto tato připomínka přijde jako běžné oznámení."</string>
     <string name="reminder_tierChange_unknownTier" formatted="false">"Tato připomínka používá nastavení z novější verze aplikace Tabula, proto přijde jako běžné oznámení."</string>
     <plurals name="reminders_followUp_afterHours">
         <item quantity="few">"%1$d hodiny"</item>
@@ -1286,13 +1286,13 @@
     <string name="reminders_permission_allow" formatted="false">"Povolit oznámení"</string>
     <string name="reminders_permission_delivered_title" formatted="false">"Co dostanete"</string>
     <string name="reminders_permission_denied" formatted="false">"Oznámení jsou pro Tabulu vypnutá. Otevřete Nastavení a zapněte je."</string>
-    <string name="reminders_permission_footer" formatted="false">"Můžete to kdykoli změnit v Nastavení iOS."</string>
+    <string name="reminders_permission_footer" formatted="false">"Můžete to kdykoli změnit v Nastavení Androidu."</string>
     <string name="reminders_permission_notNow" formatted="false">"Teď ne"</string>
     <string name="reminders_permission_point_control" formatted="false">"Jen to, co si vyberete v Nastavení. Žádné reklamy, nic jiného."</string>
     <string name="reminders_permission_point_due" formatted="false">"Připomínky na domácí úkoly, zadání a úkoly před termínem"</string>
     <string name="reminders_permission_point_exams" formatted="false">"Připomínky před zkouškami a, pokud je zapnete, i před hodinami"</string>
     <string name="reminders_permission_title" formatted="false">"Povolit oznámení"</string>
-    <string name="reminders_permission_why" formatted="false">"Aby vám Tabula mohla včas připomínat, potřebuje povolení k odesílání oznámení. iOS se vás zeptá hned poté."</string>
+    <string name="reminders_permission_why" formatted="false">"Aby vám Tabula mohla včas připomínat, potřebuje povolení k odesílání oznámení. Android se vás zeptá hned poté."</string>
     <string name="reminders_quiet_end" formatted="false">"Do"</string>
     <string name="reminders_quiet_rule" formatted="false">"Tiché hodiny pro tento druh"</string>
     <string name="reminders_quiet_rule_footer" formatted="false">"Připomínky v těchto hodinách se přesunou na konec tohoto období. Pokud by to bylo po termínu, připomínka se vynechá."</string>
@@ -1310,14 +1310,14 @@
     </plurals>
     <string name="reminders_tier_alarm_footer" formatted="false">"Zvoní jen v časech, které tu nastavíte, a jen u připomínek, které jste vytvořili sami. Vyžaduje vlastní povolení. Opakované připomínky nejsou nikdy hlasité budíky a tiché hodiny tohoto druhu stále platí."</string>
     <string name="reminders_tier_proOnly" formatted="false">"Součást Tabula Pro."</string>
-    <string name="reminders_tier_timeSensitive_off" formatted="false">"Časově citlivé jsou v nastavení připomínek vypnuté, proto přijdou jako standardní."</string>
+    <string name="reminders_tier_timeSensitive_off" formatted="false">"Prioritní jsou v nastavení připomínek vypnuté, proto přijdou jako standardní."</string>
     <plurals name="reminders_tier_timeSensitive_policy">
         <item quantity="few">"Používá se jen do %1$d minut před položkou. Dřívější připomínky přijdou jako standardní."</item>
         <item quantity="many">"Používá se jen do %1$d minuty před položkou. Dřívější připomínky přijdou jako standardní."</item>
         <item quantity="one">"Používá se jen do %1$d minuty před položkou. Dřívější připomínky přijdou jako standardní."</item>
         <item quantity="other">"Používá se jen do %1$d minut před položkou. Dřívější připomínky přijdou jako standardní."</item>
     </plurals>
-    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Tato připomínka byla nastavena jako Časově citlivá, což tato verze Tabula nenabízí. Doručí se jako Standardní."</string>
+    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Tato připomínka byla nastavena jako Prioritní, což tato verze Tabula nenabízí. Doručí se jako Standardní."</string>
     <string name="reminders_tier_title" formatted="false">"Jak přichází"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Skryje tento pruh a ponechá ukázková data."</string>
     <string name="sample_banner_remove" formatted="false">"Odstranit"</string>
@@ -1389,7 +1389,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Poděkování"</string>
     <string name="settings_about_build" formatted="false">"Sestavení"</string>
     <string name="settings_about_feedback" formatted="false">"Odeslat zpětnou vazbu"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Vaše rozvrhy zůstávají ve vašem zařízení a, pokud zapnete synchronizaci iCloud, ve vašem vlastním iCloudu. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Vaše rozvrhy zůstávají ve vašem zařízení a, pokud zapnete synchronizaci s Diskem Google, v soukromé složce aplikace na vašem Disku Google. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."</string>
     <string name="settings_about_privacy_title" formatted="false">"Soukromí"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Zásady ochrany osobních údajů"</string>
     <string name="settings_about_rate" formatted="false">"Ohodnotit Tabula"</string>
@@ -1414,7 +1414,7 @@
     <string name="settings_absences_title" formatted="false">"Absence"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Náhled"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula sem uloží kopii vašich dat dřív, než je obnova nahradí. Ponechá vždy alespoň 5 nejnovějších kopií každého druhu a starší po 30 dnech smaže. Klepnutím kopii sdílíte nebo uložíte do Souborů; chcete-li se k ní vrátit, použijte Obnovit ze zálohy…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula sem uloží kopii vašich dat dřív, než je obnova nahradí. Ponechá vždy alespoň 5 nejnovějších kopií každého druhu a starší po 30 dnech smaže. Klepnutím kopii sdílíte nebo uložíte jako soubor; chcete-li se k ní vrátit, použijte Obnovit ze zálohy…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatické kopie"</string>
     <string name="settings_backup_done_merged" formatted="false">"Záloha byla sloučena s daty v tomto zařízení."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Toto zařízení má teď data ze zálohy. Kopie vašich předchozích dat je v Automatických kopiích."</string>
@@ -1493,23 +1493,23 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Hodiny v řádcích"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"Dny jdou zleva doprava, hodiny shora dolů."</string>
     <string name="settings_gridLayout_title" formatted="false">"Rozložení mřížky"</string>
-    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Data aplikace Tabula v iCloudu byla smazána. Data v tomto zařízení zůstávají. Chcete-li je znovu nahrát, zapněte Synchronizaci s iCloudem."</string>
-    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Některé položky jsou pro iCloud příliš velké a zůstávají jen v tomto zařízení."</string>
+    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Data aplikace Tabula na Disku Google byla smazána. Data v tomto zařízení zůstávají. Chcete-li je znovu nahrát, zapněte Synchronizaci s Diskem Google."</string>
+    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Některé položky jsou pro Disk Google příliš velké a zůstávají jen v tomto zařízení."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Jiné zařízení používá novější verzi aplikace Tabula. Aktualizujte aplikaci Tabula, aby se synchronizovalo vše."</string>
-    <string name="settings_icloud_status_noAccount" formatted="false">"Chcete-li synchronizovat s ostatními zařízeními, přihlaste se k iCloudu v aplikaci Nastavení."</string>
+    <string name="settings_icloud_status_noAccount" formatted="false">"Chcete-li synchronizovat s ostatními zařízeními, přihlaste se k účtu Google."</string>
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Zatím nesynchronizováno."</string>
-    <string name="settings_icloud_status_off" formatted="false">"Vaše data zůstávají v tomto zařízení a nekopírují se do iCloudu."</string>
-    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Úložiště iCloud je plné. Chcete-li pokračovat v synchronizaci, uvolněte místo v aplikaci Nastavení."</string>
+    <string name="settings_icloud_status_off" formatted="false">"Vaše data zůstávají v tomto zařízení a nekopírují se na Disk Google."</string>
+    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Úložiště Disku Google je plné. Chcete-li pokračovat v synchronizaci, uvolněte místo v účtu Google."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Naposledy synchronizováno %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Synchronizace…"</string>
-    <string name="settings_icloud_title" formatted="false">"Synchronizace s iCloudem"</string>
-    <string name="settings_icloud_unavailable_footer" formatted="false">"Synchronizace s iCloudem přijde s verzí z App Storu. Do té doby zůstávají vaše data v tomto zařízení."</string>
+    <string name="settings_icloud_title" formatted="false">"Synchronizace s Diskem Google"</string>
+    <string name="settings_icloud_unavailable_footer" formatted="false">"Synchronizace s Diskem Google v této verzi zatím není k dispozici. Data zůstávají v tomto zařízení; přenést je můžete souborem se zálohou."</string>
     <string name="settings_icloud_unavailable_value" formatted="false">"Nedostupné"</string>
-    <string name="settings_import_ai_header" formatted="false">"Apple Intelligence"</string>
+    <string name="settings_import_ai_header" formatted="false">"AI v zařízení"</string>
     <string name="settings_import_ai_status" formatted="false">"Stav"</string>
     <string name="settings_import_footer" formatted="false">"Načtěte vytištěný rozvrh, snímek obrazovky nebo PDF."</string>
     <string name="settings_import_model_download" formatted="false">"Stáhnout"</string>
-    <string name="settings_import_model_explanation" formatted="false">"Malý jazykový model, který běží na tomto zařízení a pomáhá číst rozvrhy ve všech jazycích včetně těch, které Apple Intelligence nepodporuje."</string>
+    <string name="settings_import_model_explanation" formatted="false">"Malý jazykový model, který běží na tomto zařízení a pomáhá číst rozvrhy ve všech jazycích."</string>
     <string name="settings_import_model_footer" formatted="false">"Stáhne se, jen když to zvolíte, ideálně přes Wi-Fi. Vaše obrázky nikdy neopustí toto zařízení."</string>
     <string name="settings_import_model_header" formatted="false">"Model pro rozpoznávání"</string>
     <string name="settings_import_model_size" formatted="false">"Velikost stahování"</string>
@@ -1517,15 +1517,15 @@
     <string name="settings_import_model_status" formatted="false">"Stav"</string>
     <string name="settings_import_model_status_later" formatted="false">"Dostupné v pozdější verzi"</string>
     <string name="settings_import_title" formatted="false">"Import"</string>
-    <string name="settings_language_footer" formatted="false">"Tabula používá jazyk, který pro ni zvolíte v aplikaci Nastavení systému iOS."</string>
+    <string name="settings_language_footer" formatted="false">"Tabula používá jazyk, který pro ni zvolíte v Nastavení Androidu."</string>
     <string name="settings_language_title" formatted="false">"Jazyk"</string>
     <string name="settings_liveActivities_autoStart" formatted="false">"Spouštět automaticky"</string>
-    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Dokud je aplikace Tabula otevřená, naplánuje další živou aktivitu, aby se spustila sama 15 minut před první hodinou nebo ráno v den zkoušky. iOS každé spuštění oznámí jako upozornění."</string>
-    <string name="settings_liveActivities_disabled" formatted="false">"Živé aktivity jsou pro aplikaci Tabula vypnuté. Zapnout je můžeš v aplikaci Nastavení."</string>
+    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Dokud je aplikace Tabula otevřená, naplánuje další živou aktualizaci, aby se spustila sama 15 minut před první hodinou nebo ráno v den zkoušky. Každé spuštění přijde jako oznámení."</string>
+    <string name="settings_liveActivities_disabled" formatted="false">"Živé aktualizace jsou pro aplikaci Tabula vypnuté. Zapnout je můžeš v aplikaci Nastavení."</string>
     <string name="settings_liveActivities_exam" formatted="false">"Den zkoušky"</string>
-    <string name="settings_liveActivities_footer" formatted="false">"Na zamčené obrazovce a v Dynamic Island zobrazují aktuální hodinu se zbývajícím časem a v den zkoušky odpočet do jejího začátku. Spustí se, když otevřeš aplikaci Tabula krátce před hodinami nebo během nich."</string>
+    <string name="settings_liveActivities_footer" formatted="false">"Na zamčené obrazovce a ve stavovém řádku zobrazují aktuální hodinu se zbývajícím časem a v den zkoušky odpočet do jejího začátku. Spustí se, když otevřeš aplikaci Tabula krátce před hodinami nebo během nich."</string>
     <string name="settings_liveActivities_lesson" formatted="false">"Aktuální hodina"</string>
-    <string name="settings_liveActivities_title" formatted="false">"Živé aktivity"</string>
+    <string name="settings_liveActivities_title" formatted="false">"Živé aktualizace"</string>
     <string name="settings_pro_active" formatted="false">"Aktivní"</string>
     <string name="settings_pro_active_detail" formatted="false">"Všechny funkce jsou odemčené"</string>
     <string name="settings_pro_tier_free" formatted="false">"Zdarma"</string>
@@ -1536,9 +1536,9 @@
     <string name="settings_profile_secondary" formatted="false">"Střední škola / gymnázium"</string>
     <string name="settings_profile_university" formatted="false">"Univerzita / vysoká škola"</string>
     <string name="settings_reminder_health_title" formatted="false">"Kontrola připomínek"</string>
-    <string name="settings_reminders_alarm_detail" formatted="false">"Zvoní jako budík, i když je telefon v tichém režimu nebo v Soustředění. Vyžaduje vaše povolení a je funkcí Pro."</string>
+    <string name="settings_reminders_alarm_detail" formatted="false">"Zvoní jako budík, i když je telefon v tichém režimu nebo v režimu Nerušit. Vyžaduje vaše povolení a je funkcí Pro."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Hlasitý budík"</string>
-    <string name="settings_reminders_alarms_footer" formatted="false">"Hlasitý budík zvoní i přes tichý režim a Soustředění, a to jen v časech, které si zvolíte. iOS žádá o povolení zvlášť. Vyberte ho pro každý druh nebo pro každou položku."</string>
+    <string name="settings_reminders_alarms_footer" formatted="false">"Hlasitý budík zvoní i v tichém režimu a režimu Nerušit, a to jen v časech, které si zvolíte. Android může žádat o povolení zvlášť. Vyberte ho pro každý druh nebo pro každou položku."</string>
     <string name="settings_reminders_alarms_toggle" formatted="false">"Povolit hlasité budíky"</string>
     <string name="settings_reminders_delivery_row" formatted="false">"Otestovat připomínky a řešit potíže"</string>
     <string name="settings_reminders_delivery_title" formatted="false">"Kontrola doručení"</string>
@@ -1546,7 +1546,7 @@
     <string name="settings_reminders_later" formatted="false">"Připomínky se nastavují v pozdější aktualizaci. Zatím není nic naplánováno a Tabula nepožádala o žádné oprávnění."</string>
     <string name="settings_reminders_quiet_footer" formatted="false">"Připomínky v tichých hodinách se odloží na jejich konec. Hlasité budíky tyto hodiny ignorují."</string>
     <string name="settings_reminders_quiet_toggle" formatted="false">"Tiché hodiny pro všechny připomínky"</string>
-    <string name="settings_reminders_standard_detail" formatted="false">"Běžné oznámení. Doručuje se jako každé jiné oznámení aplikace a Soustředění ho může zadržet."</string>
+    <string name="settings_reminders_standard_detail" formatted="false">"Běžné oznámení. Doručuje se jako každé jiné oznámení aplikace a režim Nerušit ho může zadržet."</string>
     <string name="settings_reminders_standard_title" formatted="false">"Standardní"</string>
     <plurals name="settings_reminders_summary_on">
         <item quantity="few">"Zapnuto: %1$d"</item>
@@ -1554,16 +1554,16 @@
         <item quantity="one">"Zapnuto: %1$d"</item>
         <item quantity="other">"Zapnuto: %1$d"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Časově citlivé může prolomit Soustředění, ale ne tichý režim. Připomínky dříve, než je tento limit, přijdou jako standardní."</string>
+    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Prioritní může s povolením prolomit režim Nerušit, ale ne tichý režim. Připomínky dříve, než je tento limit, přijdou jako standardní."</string>
     <plurals name="settings_reminders_timeSensitive_lead">
         <item quantity="few">"Jen do %1$d minut před položkou"</item>
         <item quantity="many">"Jen do %1$d minuty před položkou"</item>
         <item quantity="one">"Jen do %1$d minuty před položkou"</item>
         <item quantity="other">"Jen do %1$d minut před položkou"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Povolit časově citlivé"</string>
-    <string name="settings_reminders_timesensitive_detail" formatted="false">"Doručí se okamžitě a může projít přes Soustředění nebo souhrn oznámení, pokud pro Tabulu povolíte časově citlivá oznámení v Nastavení iOS."</string>
-    <string name="settings_reminders_timesensitive_title" formatted="false">"Časově citlivé"</string>
+    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Povolit prioritní"</string>
+    <string name="settings_reminders_timesensitive_detail" formatted="false">"Doručí se okamžitě a může projít přes režim Nerušit, pokud to v Nastavení Androidu povolíte pro prioritní oznámení Tabuly."</string>
+    <string name="settings_reminders_timesensitive_title" formatted="false">"Prioritní"</string>
     <string name="settings_reminders_title" formatted="false">"Připomínky"</string>
     <string name="settings_schooltype_title" formatted="false">"Typ školy"</string>
     <string name="settings_section_general" formatted="false">"Obecné"</string>
@@ -1782,17 +1782,17 @@
     <string name="store_banner_restored_title" formatted="false">"Data obnovena ze zálohy"</string>
     <string name="store_banner_saveFailed_message" formatted="false">"Vaše změny se zachovají, dokud je Tabula otevřená, a ukládání se zopakuje při další změně. Zkontrolujte, zda má vaše zařízení volné úložiště."</string>
     <string name="store_banner_saveFailed_title" formatted="false">"Uložení se nezdařilo"</string>
-    <string name="store_problem_newerVersion_message" formatted="false">"Vaše data uložila novější verze aplikace Tabula. Aktualizujte aplikaci z App Store, abyste je otevřeli."</string>
+    <string name="store_problem_newerVersion_message" formatted="false">"Vaše data uložila novější verze aplikace Tabula. Aktualizujte aplikaci z Google Play, abyste je otevřeli."</string>
     <string name="store_problem_newerVersion_title" formatted="false">"Aktualizujte Tabulu"</string>
     <string name="store_problem_other_message" formatted="false">"Při čtení vašeho rozvrhu se něco pokazilo. Nic nebylo smazáno. Zkuste Tabulu restartovat."</string>
     <string name="store_problem_other_title" formatted="false">"Data nelze načíst"</string>
-    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula nedokázala přečíst váš rozvrh ani jeho zálohu. Nic nebylo smazáno. Obnovení z iCloudu nebo ze souboru se zálohou bude možné v pozdější verzi."</string>
+    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula nedokázala přečíst váš rozvrh ani jeho zálohu. Nic nebylo smazáno. Obnovení z Disku Google nebo ze souboru se zálohou bude možné v pozdější verzi."</string>
     <string name="store_problem_unrecoverable_title" formatted="false">"Data nelze otevřít"</string>
     <string name="sync_firstSync_keepThisDevice" formatted="false">"Ponechat toto zařízení"</string>
     <string name="sync_firstSync_merge" formatted="false">"Sloučit"</string>
     <string name="sync_firstSync_message" formatted="false">"Sloučit ponechá vše z obou stran. Ostatní možnosti smažou položky, které jsou jen na druhé straně."</string>
-    <string name="sync_firstSync_title" formatted="false">"Data v tomto zařízení i v iCloudu"</string>
-    <string name="sync_firstSync_useICloud" formatted="false">"Použít iCloud"</string>
+    <string name="sync_firstSync_title" formatted="false">"Data v tomto zařízení i na Disku Google"</string>
+    <string name="sync_firstSync_useICloud" formatted="false">"Použít Disk Google"</string>
     <string name="system_back" formatted="false">"Zpět"</string>
     <string name="system_cancel" formatted="false">"Zrušit"</string>
     <string name="system_clear" formatted="false">"Smazat text"</string>
@@ -2145,8 +2145,8 @@
     <string name="validation_schoolDaysMismatch" formatted="false">"Školní dny střídání neodpovídají dnům, které tento rozvrh zobrazuje."</string>
     <string name="validation_unknownValue" formatted="false">"Tato položka používá něco z novější verze aplikace Tabula."</string>
     <string name="validation_unsupportedSchemaVersion" formatted="false">"Tato data vytvořila jiná verze aplikace."</string>
-    <string name="watch_open_noSnapshot" formatted="false">"Rozvrh se tu zobrazí, až ho iPhone pošle."</string>
-    <string name="watch_open_title" formatted="false">"Otevřít aplikaci Tabula v iPhonu"</string>
+    <string name="watch_open_noSnapshot" formatted="false">"Rozvrh se tu zobrazí, až ho telefon pošle."</string>
+    <string name="watch_open_title" formatted="false">"Otevřít aplikaci Tabula v telefonu"</string>
     <string name="widget_countdown_inPhrase" formatted="false">"za %1$s"</string>
     <string name="widget_countdown_left" formatted="false">"zbývá"</string>
     <string name="widget_countdown_leftPhrase" formatted="false">"zbývá %1$s"</string>
