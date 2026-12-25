@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Realistic timetable pictures with ground truth, for measuring the photo import on real pixels.
+
+    py -3 scripts/import-images.py        # needs Chrome, Pillow, numpy, opencv; writes Tests/Fixtures/import-images/
+
+Every name is invented. `truth.json` lists per picture: days, and lessons as [day 1-7, start, end|null, subject, room|null,
+teacher|null]. .github/workflows/import-ocr.yml runs Apple Vision over the pictures; `ImportImageEvalTests` scores the
+parser on what Vision saw.
+"""
+import json, os, pathlib, subprocess, tempfile
+import cv2
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "Packages/TimetableCore/Tests/Fixtures/import-images"
+CHROME = os.environ.get("CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+TRUTH = {}
+
+
+def shot(name, html, w, h, scale=2):
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        page = pathlib.Path(tmp, "p.html")
+        page.write_text("<!doctype html><meta charset=utf-8><style>*{box-sizing:border-box}body{margin:0;background:#fff;"
+                        "font-family:Arial}table{border-collapse:collapse}</style>" + html, encoding="utf-8")
+        png = pathlib.Path(tmp, "p.png")
+        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp}/u",
+                        f"--window-size={w},{h}", f"--force-device-scale-factor={scale}", f"--screenshot={png}",
+                        page.as_uri()], check=True, capture_output=True, timeout=90)
+        image = cv2.imdecode(np.frombuffer(png.read_bytes(), np.uint8), cv2.IMREAD_COLOR)
+    save(name, image)
+    return image
+
+
+def save(name, image, quality=88):
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{name}.jpg").write_bytes(cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, quality])[1].tobytes())
+
+
+def photo(name, image, quad, size=(3024, 2268), shade=0.45, blur=1.2, noise=5, seed=1):
+    """A phone photo: the page in perspective on a desk, uneven light, blur, sensor noise."""
+    rng = np.random.default_rng(seed)
+    w, h = size
+    desk = np.full((h, w, 3), (70, 95, 125), np.float32) + rng.normal(0, 6, (h, 1, 3))
+    ih, iw = image.shape[:2]
+    pad = int(iw * 0.05)
+    page = cv2.copyMakeBorder(image, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=(250, 250, 250))
+    ih, iw = page.shape[:2]
+    m = cv2.getPerspectiveTransform(np.float32([[0, 0], [iw, 0], [iw, ih], [0, ih]]),
+                                    np.float32([[x * w, y * h] for x, y in quad]))
+    warped = cv2.warpPerspective(page, m, size, flags=cv2.INTER_AREA).astype(np.float32)
+    mask = cv2.warpPerspective(np.ones((ih, iw), np.float32), m, size)[..., None]
+    out = desk * (1 - mask) + warped * mask
+    x, y = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h))
+    out *= (1 - shade * (0.6 * x + 0.4 * y))[..., None]
+    out = cv2.GaussianBlur(out, (0, 0), blur) + rng.normal(0, noise, out.shape)
+    save(name, np.clip(out, 0, 255).astype(np.uint8), 80)
+
+
+# ---- content ----
+
+ASC_STARTS = "7:00 7:50 8:40 9:30 10:20 11:10 12:00 12:50 13:50 14:40 15:30 16:20 17:10".split()
+ASC = [  # day, first period, span, subject, room, colour
+    (1, 2, 6, "prax", "aaa", "#e83430"), (2, 2, 1, "SPAJ", "3P1", "#ffff7a"), (2, 3, 2, "SAL", "3S1", "#ffff7a"),
+    (2, 5, 1, "SPAJ", "Aula", "#ffff7a"), (2, 8, 2, "TPVAJ1", "Aula", "#ffff7a"), (2, 10, 1, "TPVAJ1", "3S1", "#ffff7a"),
+    (3, 3, 1, "MPV", "1S1", "#489edb"), (3, 4, 1, "ZaExk", "3P1", "#ffff7a"),
+    (3, 8, 2, "Muzejná pedagogika", "H5S1", "#d067ba"), (4, 3, 3, "Teor. a prax vyuč. hist. I", "H4P1", "#d067ba"),
+    (4, 6, 2, "Reg. dej. vo vyuč. dej. str.", "H4P1", "#d067ba"), (5, 9, 1, "MPV", "Aula", "#489edb"),
+    (5, 12, 1, "SAL", "Aula", "#ffff7a")]
+
+
+def asc():
+    td = "border:2px solid #000;height:54px;"
+    head = "".join(f"<td style='{td}height:19px;background:#f3c4fa;width:74px'>{i+1}</td>" for i in range(13))
+    times = "".join(f"<td style='{td}height:19px;background:#f3c4fa'>{t.replace(':', '.')}</td>" for t in ASC_STARTS)
+    rows = ""
+    for d, label in enumerate("Po Ut St Št Pi".split(), 1):
+        rows += f"<tr><td style='{td}background:#f3c4fa;font-weight:bold'>{label}</td>"
+        p = 1
+        while p <= 13:
+            hit = next((l for l in ASC if l[0] == d and l[1] == p), None)
+            if hit:
+                rows += (f"<td colspan={hit[2]} style='{td}background:{hit[5]}'><b>{hit[3]}</b>"
+                         f"<div style='text-align:right;padding-right:18px;font-size:10px'>{hit[4]}</div></td>")
+                p += hit[2]
+            else:
+                rows += f"<td style='{td}background:#c0c0c0'></td>"
+                p += 1
+        rows += "</tr>"
+    html = (f"<table style='font-size:11px;text-align:center;table-layout:fixed;width:1000px'><tr><td style='{td}height:19px;"
+            f"background:#1840f0;color:#fff;width:34px'>→</td>{head}</tr><tr><td style='{td}height:19px;background:#1840f0;"
+            f"color:#fff'>←</td>{times}</tr>{rows}</table>")
+    lessons = [[d, ASC_STARTS[p - 1], None, s, r, None] for d, p, n, s, r, _ in ASC]
+    for (d, p, n, *_), lesson in zip(ASC, lessons):
+        lesson.append(n)
+    return html, lessons
+
+
+BELLS = ["7:10-7:55", "8:00-8:45", "8:55-9:40", "9:50-10:35", "10:55-11:40", "11:50-12:35", "12:45-13:30", "13:40-14:25", "14:30-15:15"]
+
+
+def bakalari():
+    """Czech school system look: abbreviation in the middle, teacher code below, room top right; halves for groups."""
+    data = {1: [None, "M Nov 204", "ČJL Dvo 112", "AJ Kuč U3|AJ Beč U5", "F Hor LF", "D Pro 112", "TV Sýk TV1"],
+            2: ["AJ Kuč U3", "ČJL Dvo 112", "M Nov 204", "CH Mal LCH", "ZSV Pro 112", "IVT Ber PC1|IVT Kra PC2"],
+            3: [None, "BI Zel LBI", "M Nov 204", "NJ Web U7|FJ Roc U8", "ČJL Dvo 112", "Z Hor 112", "HV Lis HV"],
+            4: [None, "F Hor LF", "F Hor LF", "M Nov 204", "AJ Kuč U3|AJ Beč U5", "D Pro 112", None, "TV Sýk TV1"],
+            5: [None, "ČJL Dvo 112", "CH Mal 112", "BI Zel 112", "NJ Web U7|FJ Roc U8", "M Nov 204"]}
+    td = "border:1px solid #9ab;"
+    head = "".join(f"<td style='{td}background:#e8eef4;width:104px;height:44px'><b>{i}</b><br><span style='font-size:10px'>"
+                   f"{b.replace('-', ' - ')}</span></td>" for i, b in enumerate(BELLS))
+    rows, lessons = "", []
+
+    def cell(text, half):
+        s, t, r = text.split()
+        size = 15 if half else 20
+        return (f"<div style='position:relative;height:{33 if half else 66}px;background:#f7fbff;{'border-bottom:1px solid #9ab' if half else ''}'>"
+                f"<span style='position:absolute;right:4px;top:2px;font-size:10px'>{r}</span>"
+                f"<b style='font-size:{size}px;line-height:{20 if half else 42}px'>{s}</b><div style='font-size:10px'>{t}</div></div>")
+
+    for d, label in enumerate("Po Út St Čt Pá".split(), 1):
+        rows += f"<tr><td style='{td}background:#e8eef4;font-weight:bold;width:52px'>{label}<br><span style='font-size:10px'>{d + 6}.9.</span></td>"
+        for p in range(9):
+            text = data[d][p] if p < len(data[d]) else None
+            parts = text.split("|") if text else []
+            rows += f"<td style='{td}height:68px;padding:0'>{''.join(cell(x, len(parts) > 1) for x in parts)}</td>"
+            for x in parts:
+                s, t, r = x.split()
+                lessons.append([d, *BELLS[p].split("-"), s, r, t])
+        rows += "</tr>"
+    return (f"<div style='padding:14px'><h2 style='margin:4px 0 12px'>Rozvrh třídy 2.B</h2><table style='text-align:center;font-size:14px'>"
+            f"<tr><td style='{td}background:#e8eef4'></td>{head}</tr>{rows}</table></div>"), lessons
+
+
+UNI = [(1, "8:00", "9:40", "Matematická analýza 1", "Prednáška", "AB300", "doc. Horváth"),
+       (1, "10:00", "11:40", "Programovanie v C", "Cvičenie", "PC-12", "Ing. Malý"),
+       (1, "13:00", "14:40", "Fyzika", "Prednáška", "AB150", "prof. Krátka"),
+       (2, "9:00", "10:40", "Lineárna algebra", "Seminár", "C208", "Mgr. Biela"),
+       (2, "11:00", "12:40", "Matematická analýza 1", "Cvičenie", "C104", "Mgr. Biela"),
+       (3, "8:00", "9:40", "Úvod do inžinierstva", "Prednáška", "AB300", "prof. Sokol"),
+       (3, "12:00", "13:40", "Angličtina B2", "Seminár", "J21", "PhDr. Veselá"),
+       (4, "10:00", "11:40", "Lineárna algebra", "Prednáška", "AB150", "doc. Horváth"),
+       (4, "14:00", "16:40", "Fyzika", "Laboratórium", "L3", "Ing. Malý"),
+       (5, "9:00", "10:40", "Programovanie v C", "Prednáška", "AB300", "doc. Rybár")]
+
+
+def minutes(t):
+    h, m = t.split(":")
+    return int(h) * 60 + int(m)
+
+
+def uni_week(dark=False):
+    """A calendar-style week: days across, an hour scale down the side, lessons as coloured blocks."""
+    bg, fg, line = ("#16181d", "#eee", "#333844") if dark else ("#fff", "#222", "#ddd")
+    out = f"<div style='position:relative;width:1100px;height:860px;background:{bg};color:{fg}'>"
+    for d, label in enumerate("Pondelok Utorok Streda Štvrtok Piatok".split()):
+        out += f"<b style='position:absolute;left:{70 + d * 204}px;width:200px;top:14px;text-align:center'>{label}</b>"
+    for h in range(7, 19):
+        y = 50 + (h - 7) * 66
+        out += (f"<div style='position:absolute;left:60px;right:0;top:{y}px;border-top:1px solid {line}'></div>"
+                f"<span style='position:absolute;left:12px;top:{y - 8}px;font-size:13px'>{h}:00</span>")
+    colours = dict(zip(sorted({l[3] for l in UNI}), ["#3f6fd8", "#c2542d", "#2c8a5b", "#8b4fb8", "#b88a1e", "#b23a5e"]))
+    lessons = []
+    for d, a, b, s, kind, room, teacher in UNI:
+        top, height = 50 + (minutes(a) - 420) * 1.1, (minutes(b) - minutes(a)) * 1.1
+        out += (f"<div style='position:absolute;left:{72 + (d - 1) * 204}px;width:196px;top:{top}px;height:{height}px;background:{colours[s]};"
+                f"color:#fff;border-radius:6px;padding:6px 8px;font-size:13px;line-height:18px'><b>{s}</b><br>{a} - {b}<br>{kind} · {room}<br>{teacher}</div>")
+        lessons.append([d, a, b, s, room, teacher])
+    return out + "</div>", lessons
+
+
+def uni_no_times():
+    """The same week without times printed in the blocks: the hour scale is the only clue."""
+    html, lessons = uni_week()
+    for _, a, b, *_ in UNI:
+        html = html.replace(f"<br>{a} - {b}<br>", "<br>")
+    return html, lessons
+
+
+COLUMNS_DE = {1: ["Mathematik", "Mathematik", "Deutsch", "Englisch", "Sport", "Sport"], 2: ["Biologie", "Deutsch", "Kunst", "Kunst", "Physik", ""],
+              3: ["Englisch", "Chemie", "Mathematik", "Geschichte", "Religion", "Musik"], 4: ["Deutsch", "Physik", "Erdkunde", "Mathematik", "Englisch", ""],
+              5: ["Geschichte", "Englisch", "Chemie", "Deutsch", "Biologie", ""]}
+DE_TIMES = ["7:45-8:30", "8:30-9:15", "9:35-10:20", "10:20-11:05", "11:20-12:05", "12:05-12:50"]
+
+
+def columns(font="Arial", rule="1px solid #444", size=17, jitter=False):
+    """A plain table made by a pupil: days across, times down the side, a break row."""
+    td = f"border:{rule};padding:9px 6px;text-align:center;"
+    rows, lessons = "", []
+    for p, t in enumerate(DE_TIMES):
+        if p in (2, 4):
+            rows += f"<tr><td style='{td}padding:3px' colspan=6><i>Pause</i></td></tr>"
+        rows += f"<tr><td style='{td}'>{t}</td>"
+        for d in range(1, 6):
+            s = COLUMNS_DE[d][p]
+            tilt = f"display:inline-block;transform:rotate({((d * 7 + p * 5) % 5) - 2}deg)" if jitter else ""
+            rows += f"<td style='{td}'><span style='{tilt}'>{s}</span></td>"
+            if s:
+                lessons.append([d, *t.split("-"), s, None, None])
+        rows += "</tr>"
+    head = "".join(f"<td style='{td}width:150px'><b>{x}</b></td>" for x in "Montag Dienstag Mittwoch Donnerstag Freitag".split())
+    return (f"<div style=\"padding:24px;font-family:'{font}';font-size:{size}px\"><h2 style='margin:0 0 14px'>Stundenplan 7c</h2>"
+            f"<table><tr><td style='{td}width:120px'>Zeit</td>{head}</tr>{rows}</table></div>"), lessons
+
+
+def vulcan():
+    """Polish register look: number and hours on the left, "subject / teacher / room" lines in the cell."""
+    times = ["8:00-8:45", "8:50-9:35", "9:45-10:30", "10:50-11:35", "11:45-12:30", "12:40-13:25", "13:30-14:15"]
+    data = {1: ["matematyka|Kowalska A.|14", "język polski|Nowak J.|21", "historia|Wójcik P.|8", "fizyka|Lis M.|30", "wf|Zając T.|sala g."],
+            2: ["język angielski|Duda K.|11", "matematyka|Kowalska A.|14", "chemia|Maj E.|32", "język polski|Nowak J.|21", "geografia|Bąk R.|17", "religia|Wrona S.|5"],
+            3: ["biologia|Maj E.|32", "język polski|Nowak J.|21", "język polski|Nowak J.|21", "matematyka|Kowalska A.|14", "informatyka|Lis M.|K1"],
+            4: ["", "historia|Wójcik P.|8", "język angielski|Duda K.|11", "wf|Zając T.|sala g.", "wf|Zając T.|sala g.", "matematyka|Kowalska A.|14", "plastyka|Bąk R.|9"],
+            5: ["fizyka|Lis M.|30", "geografia|Bąk R.|17", "matematyka|Kowalska A.|14", "język angielski|Duda K.|11", "godz. wych.|Nowak J.|21"]}
+    td = "border:1px solid #ccc;padding:6px 8px;vertical-align:top;"
+    rows, lessons = "", []
+    for p, t in enumerate(times):
+        rows += f"<tr><td style='{td}'>{p + 1}</td><td style='{td}white-space:nowrap'>{t.replace('-', ' - ')}</td>"
+        for d in range(1, 6):
+            text = data[d][p] if p < len(data[d]) else ""
+            rows += f"<td style='{td}height:66px'>" + (("<b>%s</b><br><span style='font-size:12px;color:#444'>%s<br>%s</span>" % tuple(text.split("|"))) if text else "") + "</td>"
+            if text:
+                s, teacher, room = text.split("|")
+                lessons.append([d, *t.split("-"), s, room, teacher])
+        rows += "</tr>"
+    head = "".join(f"<td style='{td}width:150px;background:#eee'>{x}</td>" for x in "poniedziałek wtorek środa czwartek piątek".split())
+    return (f"<div style='padding:10px;font-size:14px'><table><tr><td style='{td}background:#eee'>Nr</td><td style='{td}background:#eee'>Godziny</td>"
+            f"{head}</tr>{rows}</table></div>"), lessons
+
+
+def agenda():
+    """A phone app's list screenshot: one heading per day, then time, subject, room."""
+    data = {1: [("08:30", "09:20", "Maths", "Room 14"), ("09:25", "10:15", "English", "Room 3"), ("10:35", "11:25", "Biology", "Lab 2")],
+            2: [("08:30", "09:20", "History", "Room 9"), ("09:25", "10:15", "Maths", "Room 14"), ("11:30", "12:20", "Art", "Studio")],
+            3: [("09:25", "10:15", "Physics", "Lab 1"), ("10:35", "11:25", "English", "Room 3"), ("11:30", "12:20", "Geography", "Room 7")]}
+    names = ["", "Monday", "Tuesday", "Wednesday"]
+    out, lessons = "<div style='width:393px;padding:58px 16px 0;background:#f2f2f7;height:852px'><h1 style='margin:0 0 6px'>Timetable</h1>", []
+    for d, items in data.items():
+        out += f"<h3 style='margin:14px 0 6px'>{names[d]}</h3><div style='background:#fff;border-radius:12px'>"
+        for a, b, s, r in items:
+            out += (f"<div style='display:flex;padding:9px 14px;border-bottom:1px solid #e5e5ea'><div style='width:70px;font-size:13px;color:#666'>{a}<br>{b}</div>"
+                    f"<div><b>{s}</b><br><span style='font-size:13px;color:#666'>{r}</span></div></div>")
+            lessons.append([d, a, b, s, r, None])
+        out += "</div>"
+    return out + "</div>", lessons
+
+
+def add(name, lessons):
+    keys = ("day", "start", "end", "subject", "room", "teacher", "span")
+    TRUTH[name] = [{k: v for k, v in zip(keys, lesson) if v is not None} for lesson in lessons]
+
+
+def main():
+    html, lessons = asc()
+    flat = shot("sk-asc-screenshot", html, 1000, 312)
+    photo("sk-asc-photo", flat, [(.06, .22), (.95, .16), (.98, .74), (.03, .70)])
+    add("sk-asc-screenshot", lessons), add("sk-asc-photo", lessons)
+    html, lessons = bakalari()
+    flat = shot("cs-bakalari-screenshot", html, 1040, 480)
+    photo("cs-bakalari-photo", flat, [(.05, .12), (.93, .16), (.96, .86), (.02, .80)], seed=2)
+    add("cs-bakalari-screenshot", lessons), add("cs-bakalari-photo", lessons)
+    html, lessons = uni_week()
+    shot("sk-uni-week", html, 1100, 860), add("sk-uni-week", lessons)
+    html, lessons = uni_week(dark=True)
+    shot("sk-uni-week-dark", html, 1100, 860), add("sk-uni-week-dark", lessons)
+    html, lessons = uni_no_times()
+    shot("sk-uni-week-no-times", html, 1100, 860), add("sk-uni-week-no-times", lessons)
+    html, lessons = columns()
+    flat = shot("de-columns-screenshot", html, 960, 470)
+    photo("de-columns-photo", flat, [(.10, .10), (.92, .05), (.97, .92), (.04, .88)], shade=.6, blur=1.8, seed=3)
+    add("de-columns-screenshot", lessons), add("de-columns-photo", lessons)
+    html, lessons = columns(font="Ink Free", rule="2px solid #345", size=21, jitter=True)
+    flat = shot("tmp", html, 960, 560)
+    (OUT / "tmp.jpg").unlink()
+    photo("de-handwritten-photo", flat, [(.05, .06), (.96, .10), (.93, .94), (.08, .90)], seed=4)
+    add("de-handwritten-photo", lessons)
+    html, lessons = vulcan()
+    shot("pl-vulcan-screenshot", html, 960, 600), add("pl-vulcan-screenshot", lessons)
+    html, lessons = agenda()
+    shot("en-agenda-phone", html, 393, 852, 3), add("en-agenda-phone", lessons)
+    (OUT / "truth.json").write_text(json.dumps(TRUTH, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(len(TRUTH), "pictures,", sum(map(len, TRUTH.values())), "lessons")
+
+
+if __name__ == "__main__":
+    main()
