@@ -68,12 +68,14 @@ data class BackupArchive private constructor(val manifest: Manifest, /** The byt
         /** Builds an archive of [database]. */
         fun make(from: TabulaDatabase, createdAt: Instant): BackupArchive {
             val data = from.encoded(pretty = true)
-            val counts = mapOf(EntityType.settings.name to 1) +
-                EntityCollection.all.associate { it.type.entityType.name to it.get(from).count { entity -> !entity.isDeleted } }
+            val counts = liveCounts(from)
             val manifest =
                 Manifest(formatName, formatVersion, from.schemaVersion, createdAt, counts, data.size, TabulaSHA256.hexDigest(data))
             return BackupArchive(manifest, Data(data))
         }
+
+        internal fun liveCounts(database: TabulaDatabase): Map<String, Int> = mapOf(EntityType.settings.name to 1) +
+            EntityCollection.all.associate { it.type.entityType.name to it.get(database).count { entity -> !entity.isDeleted } }
 
         /** Parses an archive and verifies its integrity (format, byte count, SHA-256). Does not decode the database. */
         fun decode(from: ByteArray): BackupArchive {
