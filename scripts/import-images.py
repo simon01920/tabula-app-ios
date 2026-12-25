@@ -243,6 +243,114 @@ def agenda():
     return out + "</div>", lessons
 
 
+# ---- pictures the parser was not tuned on (prefix "new-"), made after it scored 89 % on the ones above ----
+
+def borderless():
+    """A minimal web table: no lines, only zebra-free text columns."""
+    data = {"Mon": ["Maths/12", "Physics/Lab 2", "English/7", "", "PE/Gym"], "Tue": ["History/5", "Maths/12", "", "Art/A1", "English/7"],
+            "Wed": ["Chemistry/Lab 1", "", "Maths/12", "Geography/9", "Music/M2"], "Thu": ["English/7", "Biology/Lab 3", "History/5", "Maths/12", ""],
+            "Fri": ["PE/Gym", "Maths/12", "Physics/Lab 2", "English/7", "Drama/Hall"]}
+    times = ["09:00 - 09:50", "10:00 - 10:50", "11:10 - 12:00", "12:10 - 13:00", "14:00 - 14:50"]
+    head = "".join(f"<td style='width:150px;padding:10px;color:#888'>{t}</td>" for t in times)
+    rows, lessons = "", []
+    for d, (day, items) in enumerate(data.items(), 1):
+        rows += f"<tr><td style='padding:14px 10px;font-weight:bold'>{day}</td>"
+        for t, item in zip(times, items):
+            s, r = item.split("/") if item else ("", "")
+            rows += f"<td style='padding:14px 10px;vertical-align:top'>{s}<br><span style='color:#999;font-size:12px'>{r}</span></td>"
+            if item:
+                lessons.append([d, *t.split(" - "), s, r, None])
+        rows += "</tr>"
+    return f"<div style='padding:20px;font-size:15px'><table><tr><td style='width:70px'></td>{head}</tr>{rows}</table></div>", lessons
+
+
+def hungarian_cards():
+    """Rounded coloured cards with gaps, days across, period number and start-end on the left."""
+    times = ["8:00-8:45", "8:55-9:40", "9:55-10:40", "10:50-11:35", "11:45-12:30", "12:40-13:25"]
+    data = {1: ["matematika|Kiss P.|21", "magyar|Nagy É.|14", "testnevelés|Tóth G.|torna", "angol|Szabó K.|33", "fizika|Varga I.|F1"],
+            2: ["történelem|Balogh L.|14", "matematika|Kiss P.|21", "biológia|Molnár R.|B2", "magyar|Nagy É.|14", "ének|Farkas Z.|8", "angol|Szabó K.|33"],
+            3: ["angol|Szabó K.|33", "kémia|Molnár R.|K1", "matematika|Kiss P.|21", "informatika|Varga I.|G3", "informatika|Varga I.|G3"],
+            4: ["magyar|Nagy É.|14", "fizika|Varga I.|F1", "földrajz|Balogh L.|17", "matematika|Kiss P.|21", "rajz|Farkas Z.|8"],
+            5: ["testnevelés|Tóth G.|torna", "angol|Szabó K.|33", "történelem|Balogh L.|14", "osztályfőnöki|Nagy É.|14"]}
+    colours = ["#dbe7ff", "#ffe3d3", "#d9f2df", "#f1ddf7", "#fff1c2", "#d7f0f2"]
+    lessons = []
+    out = "<div style='padding:16px;display:grid;grid-template-columns:90px repeat(5,170px);gap:8px;font-size:14px'><div></div>"
+    out += "".join(f"<b style='text-align:center'>{x}</b>" for x in "Hétfő Kedd Szerda Csütörtök Péntek".split())
+    for p, t in enumerate(times):
+        out += f"<div style='text-align:center;padding-top:14px'><b>{p + 1}.</b><br><span style='font-size:11px'>{t}</span></div>"
+        for d in range(1, 6):
+            text = data[d][p] if p < len(data[d]) else None
+            if not text:
+                out += "<div></div>"
+                continue
+            s, teacher, room = text.split("|")
+            out += (f"<div style='background:{colours[hash_of(s) % 6]};border-radius:10px;padding:9px 12px;height:70px'><b>{s}</b><br>"
+                    f"<span style='font-size:12px'>{teacher}<br>{room}</span></div>")
+            lessons.append([d, *t.split("-"), s, room, teacher])
+    return out + "</div>", lessons
+
+
+def hash_of(text):
+    return sum(map(ord, text))
+
+
+def asc_teachers():
+    """aSc print of one class: days down, room top left, teacher bottom right, a double lesson, a title above."""
+    starts = ["8:00", "8:55", "9:50", "10:55", "11:50", "12:45", "13:40"]
+    ends = ["8:45", "9:40", "10:35", "11:40", "12:35", "13:30", "14:25"]
+    data = {1: [(1, 1, "Mat", "Hudák", "12"), (2, 1, "SJL", "Lacková", "12"), (3, 1, "Geo", "Polák", "GEO"), (4, 2, "TSV", "Benko", "TEL")],
+            2: [(1, 1, "ANJ", "Urbanová", "J2"), (2, 2, "Che", "Ferko", "CHE"), (4, 1, "Mat", "Hudák", "12"), (5, 1, "Dej", "Polák", "12")],
+            3: [(1, 1, "SJL", "Lacková", "12"), (2, 1, "Mat", "Hudák", "12"), (3, 1, "ANJ", "Urbanová", "J2"), (4, 1, "Fyz", "Ferko", "FYZ"), (6, 2, "INF", "Mrva", "PC2")],
+            4: [(2, 1, "Bio", "Vargová", "BIO"), (3, 1, "SJL", "Lacková", "12"), (4, 1, "Mat", "Hudák", "12"), (5, 1, "ANJ", "Urbanová", "J2")],
+            5: [(1, 1, "Fyz", "Ferko", "12"), (2, 1, "Dej", "Polák", "12"), (3, 1, "NEJ", "Weissová", "J3"), (4, 1, "Bio", "Vargová", "12"), (5, 1, "OBN", "Polák", "12")]}
+    td = "border:1.5px solid #333;"
+    head = "".join(f"<td style='{td}width:112px;height:40px'><b style='font-size:17px'>{i + 1}</b><br><span style='font-size:10px'>{a} - {b}</span></td>"
+                   for i, (a, b) in enumerate(zip(starts, ends)))
+    rows, lessons = "", []
+    for d, label in enumerate("Pondelok Utorok Streda Štvrtok Piatok".split(), 1):
+        rows += f"<tr><td style='{td}font-size:15px;font-weight:bold;width:100px'>{label}</td>"
+        p = 1
+        while p <= 7:
+            hit = next((x for x in data[d] if x[0] == p), None)
+            if not hit:
+                rows += f"<td style='{td}height:76px'></td>"
+                p += 1
+                continue
+            _, n, s, teacher, room = hit
+            rows += (f"<td colspan={n} style='{td}height:76px;padding:0'><div style='position:relative;height:76px'>"
+                     f"<span style='position:absolute;left:4px;top:2px;font-size:11px'>{room}</span><b style='font-size:24px;line-height:76px'>{s}</b>"
+                     f"<span style='position:absolute;right:4px;bottom:2px;font-size:11px'>{teacher}</span></div></td>")
+            lessons.append([d, starts[p - 1], ends[p + n - 2], s, room, teacher])
+            p += n
+        rows += "</tr>"
+    return (f"<div style='padding:16px'><div style='display:flex;justify-content:space-between'><b>Základná škola Lipová 4</b><b style='font-size:22px'>4.A</b></div>"
+            f"<table style='text-align:center;margin-top:8px'><tr><td style='{td}'></td>{head}</tr>{rows}</table>"
+            f"<div style='font-size:10px;margin-top:6px'>Rozvrh vytvorený: 1. 9. 2026</div></div>"), lessons
+
+
+def google_calendar():
+    """A calendar app: light blocks with a coloured edge, a 12-hour scale, two lessons side by side."""
+    items = [(1, "9:00", "10:30", "Linear Algebra", "Room 204"), (1, "11:00", "12:00", "Academic Writing", "B12"), (2, "10:00", "11:30", "Microeconomics", "Hall A"),
+             (2, "13:00", "15:00", "Statistics Lab", "PC 3"), (3, "9:00", "10:30", "Linear Algebra", "Room 204"), (3, "14:00", "15:30", "Philosophy", "C5"),
+             (4, "10:00", "11:30", "Microeconomics", "Hall A"), (4, "12:00", "13:00", "Spanish A2", "L7"), (5, "9:30", "11:00", "Statistics", "Hall B")]
+    out = "<div style='position:relative;width:1000px;height:700px;font-size:12px;color:#3c4043'>"
+    for d, (label, n) in enumerate(zip("MON TUE WED THU FRI".split(), range(14, 19))):
+        out += f"<div style='position:absolute;left:{60 + d * 188}px;width:188px;top:8px;text-align:center'>{label}<div style='font-size:22px'>{n}</div></div>"
+        out += f"<div style='position:absolute;left:{60 + d * 188}px;top:58px;bottom:0;border-left:1px solid #dadce0'></div>"
+    for i, h in enumerate(range(8, 18)):
+        y = 70 + i * 62
+        out += f"<div style='position:absolute;left:52px;right:0;top:{y}px;border-top:1px solid #dadce0'></div>"
+        out += f"<span style='position:absolute;right:{1000 - 46}px;top:{y - 7}px;font-size:10px'>{(h - 1) % 12 + 1} {'AM' if h < 12 else 'PM'}</span>"
+    colours = ["#d2e3fc", "#fad2cf", "#ceead6", "#feefc3", "#e9d2fd"]
+    lessons = []
+    for d, a, b, s, r in items:
+        top, height = 70 + (minutes(a) - 480) * 62 / 60, (minutes(b) - minutes(a)) * 62 / 60 - 2
+        out += (f"<div style='position:absolute;left:{62 + (d - 1) * 188}px;width:176px;top:{top}px;height:{height}px;background:{colours[hash_of(s) % 5]};"
+                f"border-radius:4px;padding:4px 8px'><b>{s}</b><br>{r}</div>")
+        lessons.append([d, a, b, s, r, None])
+    return out + "</div>", lessons
+
+
 def add(name, lessons):
     keys = ("day", "start", "end", "subject", "room", "teacher", "span")
     TRUTH[name] = [{k: v for k, v in zip(keys, lesson) if v is not None} for lesson in lessons]
@@ -276,6 +384,14 @@ def main():
     shot("pl-vulcan-screenshot", html, 960, 600), add("pl-vulcan-screenshot", lessons)
     html, lessons = agenda()
     shot("en-agenda-phone", html, 393, 852, 3), add("en-agenda-phone", lessons)
+    for name, page, w, h, scale in (("new-en-borderless", borderless, 900, 440, 2), ("new-hu-cards", hungarian_cards, 1020, 600, 2),
+                                    ("new-en-google-calendar", google_calendar, 1000, 700, 2)):
+        html, lessons = page()
+        shot(name, html, w, h, scale), add(name, lessons)
+    html, lessons = asc_teachers()
+    flat = shot("new-sk-asc-teachers", html, 940, 520)
+    photo("new-sk-asc-teachers-photo", flat, [(.09, .08), (.97, .13), (.92, .90), (.04, .95)], shade=.55, blur=1.6, noise=7, seed=9)
+    add("new-sk-asc-teachers", lessons), add("new-sk-asc-teachers-photo", lessons)
     (OUT / "truth.json").write_text(json.dumps(TRUTH, ensure_ascii=False, indent=1), encoding="utf-8")
     print(len(TRUTH), "pictures,", sum(map(len, TRUTH.values())), "lessons")
 

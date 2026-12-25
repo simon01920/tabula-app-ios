@@ -1,6 +1,7 @@
 // The Vision adapter of the photo import (AI_IMPORT pipeline steps 1–2): one upright picture in, one `RecognizedTable`
 // (TimetableCore) out. Runs off the main actor (`@concurrent`).
-//   1. `RecognizeTextRequest` (accurate; language correction off so room numbers stay as printed) → text lines.
+//   1. `RecognizeTextRequest` (accurate; language correction off so room numbers stay as printed) → text lines,
+//      once over the page and once per quarter (`OCRTiles`: small codes need the zoom).
 //   2. `CellRegions` (TimetableCore) finds the cell around every line in the pixels.
 // Vision's own tables (`RecognizeDocumentsRequest`) are not used: measured on real pictures they ignore merged cells and
 // join neighbours (docs/eval/IMPORT_EVAL.md). Also compiled by Tools/import-ocr on macOS CI, so no UIKit here.
@@ -17,6 +18,23 @@ enum VisionTableReader {
     /// Reads `image`. Throws `CancellationError` when the task is cancelled on the way.
     @concurrent
     static func read(_ image: CGImage) async throws -> RecognizedTable {
+        let page = try await lines(in: image)
+        var tiles: [(area: TimetableCore.NormalizedRect, lines: [RecognizedLine])] = []
+        for area in OCRTiles.quarters {
+            let width = Double(image.width), height = Double(image.height)
+            let rect = CGRect(x: area.x * width, y: area.y * height, width: area.width * width, height: area.height * height)
+            guard let tile = image.cropping(to: rect) else { continue }
+            tiles.append((area, try await lines(in: tile).lines))
+        }
+        let lines = OCRTiles.merge(page: page.lines, tiles: tiles)
+        guard !lines.isEmpty else { throw Failure.nothingFound }
+        let table = RecognizedTable(pageWidth: Double(image.width), pageHeight: Double(image.height), languages: page.languages, lines: lines)
+        guard let pixels = pixels(of: image) else { return table }
+        return CellRegions.attach(to: table, pixels: pixels)
+    }
+
+    /// The text lines of one picture, boxes in its own 0…1 coordinates.
+    private static func lines(in image: CGImage) async throws -> (lines: [RecognizedLine], languages: [String]) {
         var request = RecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = false
@@ -26,11 +44,7 @@ enum VisionTableReader {
             guard let best = observation.topCandidates(1).first, !best.string.isEmpty else { return nil }
             return RecognizedLine(text: best.string, box: topLeft(observation.boundingBox), confidence: Double(best.confidence))
         }
-        guard !lines.isEmpty else { throw Failure.nothingFound }
-        let table = RecognizedTable(pageWidth: Double(image.width), pageHeight: Double(image.height),
-                                    languages: languages(observations), lines: lines)
-        guard let pixels = pixels(of: image) else { return table }
-        return CellRegions.attach(to: table, pixels: pixels)
+        return (lines, languages(observations))
     }
 
     /// The picture at `CellRegions.workingSide` as RGB bytes.
