@@ -146,13 +146,15 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Package names: `TimetableCore/Import` is `core.imports` and `TimetableUI/Import` is `logic.imports` (`import` is a Kotlin keyword).
 - Import: recognised text is normalised to NFC first, so results equal Swift's canonical string equality. A period header with an
   unreadable start but a readable end ("25:00-8:45") is handled; the Swift engine crashes on it (`ImportBellInference.printedLengths`).
+- Debug screens: only `debug-developer`, `launch` and `debug.design` exist. `DebugScreen` (Phase 0) shows nothing but probes of Apple
+  frameworks (App Group, String Catalogs, macros, Vision, Foundation Models, AlarmKit, App Intents), so it has no Android version.
+- Onboarding: the typed minutes are stored while typing (iOS: when the field loses the focus), always inside the allowed range.
 - `ShareError`: the localized text is `.text` (`.message` belongs to `Throwable`).
 
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
   battery optimisation. `health.hiddenApp.*` means force-stopped or in the locked private space.
-- `settings.language.footer`, `onboarding.language.hint`: per-app language exists from Android 13; hide the row and the
-  hint on Android 12. `reminders.permission.why`: Android 12 has no permission prompt; do not show the pre-explainer there.
+- `settings.language.footer`, `onboarding.language.hint`: done (the row is hidden on Android 12). `reminders.permission.why`: Android 12 has no permission prompt; do not show the pre-explainer there.
 - `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
 - Import needs a text that only Latin script can be read (new key, 13 languages).
 - Android system terms were written from memory: a native speaker should check them.
