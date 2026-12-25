@@ -8,6 +8,29 @@ User photographs or uploads a timetable; the app builds the timetable, shows it 
 - Apple's Foundation Models (on-device ~3B) needs an Apple Intelligence-capable device **and a supported device language**. Forum reports say Polish, Czech, Hungarian, Romanian and others are unsupported and `SystemLanguageModel.isSupported` is false there; Slovak is very likely the same. It also excludes pre-iPhone-15-Pro hardware. Therefore it can only be a **bonus tier**, never the primary path. Check `SystemLanguageModel.supportedLanguages` at runtime.
 - Hence: the primary LLM is a **bundled-on-demand open-weight model** running locally.
 
+## Structure from pixels (2026-12-25, replaces pipeline steps 1–2 below)
+`RecognizeDocumentsRequest` is no longer used: measured, its tables are wrong for timetables (docs/eval/IMPORT_EVAL.md).
+1. **Text:** `RecognizeTextRequest` over the page and four overlapping quarters, merged by `OCRTiles`.
+2. **Cells:** `CellRegions` (TimetableCore, pure Swift) marks borders and colour changes, takes the connected region around each
+   line as its cell, and straightens tilted photos from the outline of the cells. Lines joined across cells are cut.
+3. **Layout**, first that fits:
+   - `TimedLayout`: a calendar week (days across, hour scale, blocks) or an agenda (a heading per day). Lessons carry their own
+     times (`ImportLesson.times`) unless all of them share non-overlapping times; such an import becomes a free-form timetable.
+   - `CellGrid`: cell edges are the rows and columns, so merged cells keep their span; loose text joins the grid.
+   - `LineClustering`: no borders at all, text positions only.
+4. Then the parser, reconciliation and review as below. The review can also correct day, periods or times and add a missed lesson.
+
+## Cloud models (researched 2026-12-25, not integrated; needs a human decision)
+- **Google Gemini API and Google Cloud are out:** their terms forbid services likely to be used by under-18s.
+- Meta's Llama vision models are out: the licence excludes EU companies (check before any reuse).
+- Usable with parental-consent or minors' safeguards in our terms: Mistral (EU endpoints), Anthropic, OpenAI. Cloudflare Workers
+  AI hosts open models (Gemma, Qwen) and does not train on inputs; its minors policy was not checked.
+- Apple's Private Cloud Compute model (iOS 27) is free for Small Business Program members but needs the paid account and an
+  entitlement, and Slovak, Czech, Polish, Hungarian, Romanian, Ukrainian and Serbian are not on its language list.
+- App Review 5.1.2(i): name the provider and ask before sending a picture to third-party AI.
+- Shape if approved: off by default, a "Try again with cloud AI" button in the review, picture → our Worker (no key in the app,
+  App Attest, daily limit) → JSON → the same review screen. Never automatic.
+
 ## Pipeline (each layer independently testable)
 0. **Capture:** VisionKit document scanner / Photos / Files (images + PDF via PDFKit rendering). Perspective correction, contrast normalisation.
 1. **Structure:** `RecognizeDocumentsRequest` → `RecognizedTable` (cells with text, row/col spans, bounding boxes, per-cell OCR confidence).

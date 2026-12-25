@@ -1,4 +1,65 @@
-# Import eval (Phase 9 I1, deterministic tier D)
+# Import eval
+
+Two evals. The first one is the one that matters.
+
+1. **Real OCR on realistic pictures** (`ImportImageEvalTests`, since 2026-12-25): 21 pictures in
+   `Packages/TimetableCore/Tests/Fixtures/import-images/`, read by the app's own Vision reader on a macOS 26 runner.
+2. **Synthetic tables** (`ImportEvalTests`, 2026-11-03, below): the parser alone, on hand-written cells.
+
+## 1. Real OCR on realistic pictures (2026-12-25)
+
+**Why it exists.** The synthetic eval said 96 %, and the human found the import unusable. Both were true: no picture had
+ever been through Vision in a measured test. On the first 12 pictures the shipped import got **102 of 241 lessons right
+(42 %)**; the human's own aSc layout got 3 of 13 as a screenshot and 0 of 13 as a photo.
+
+**Cause.** Vision's text is good, also in Slovak (not an official Vision language). Its *table* is not:
+`RecognizeDocumentsRequest` ignores merged cells, joins neighbours ("MPV ZaExk 1S1 3P1") and invents columns, and the app
+trusted it. It finds no table at all in a calendar week.
+
+**Now.** The app reads text only (whole page + four overlapping quarters) and finds the cells itself from borders and
+colours. "Right" means day, start, end, subject, room and teacher all match (case and diacritics ignored).
+
+| Pictures | Lessons | Right slot | Fully right |
+|---|---|---|---|
+| First 12 (used to build it): aSc, Czech and Polish school systems, German table, handwriting font, university week (light, dark, without times), phone agenda; 4 are photos | 241 | 241 | 238 |
+| `new-` 5: borderless web table, 12-hour calendar, Hungarian cards, aSc with teachers + photo | 99 | 99 | 96 |
+| `blind-` 4: Word table with a Lunch column + photo, Romanian university, dark phone screenshot | 77 | 77 | 71 |
+| **All 21** | **417** | **417** | **405 (97 %)** |
+
+Nothing is invented (0 extra lessons). **First tries, before fixing what each batch showed:** the `new-` batch failed on 3
+of 5 pictures; the `blind-` batch then had 72 of 77 lessons in the right slot but only 17 fully right (rooms in brackets,
+"(C)" type codes). Expect a layout nobody has tried to land between that first try and the table above.
+
+**What is still wrong:** single OCR misreads ("MUI" for "MU1", "geogratia"), a subject wrapped over two lines whose second
+word looks like a name ("Religious / Education"), a letter picked up from a cell border.
+
+**Limits.** The pictures are drawn by a script (`scripts/import-images.py`) and the photos are simulated (perspective, uneven
+light, blur, noise). Real paper folds, glare and handwriting are not covered; no picture has been tried on the iPhone yet.
+
+**OCR in quarters** (texts read exactly, whole page → plus quarters): aSc photo 19 → 26 of 26; dense Czech photo 81 → 96 of 102.
+
+### External vision models on the same pictures (Cloudflare Workers AI, 1600 px, one prompt, temperature 0)
+
+| Model | Answered | Fully right, of answered | Seconds | Notes |
+|---|---|---|---|---|
+| Gemma 4 26B | 10 of 12 | 144 of 201 | 12–27 | invented 13 lessons on the dense photo |
+| Mistral Small 3.1 24B | 5 of 12 | 30 of 52 | 10–14 | six answers were not one JSON object, one call timed out |
+| Qwen 3.8 27B | 8 of 12 | 112 of 126 | 9–30 | four calls timed out |
+
+On these pictures the on-device pipeline is more accurate, faster and private. A cloud model would mainly help where there is
+no layout to measure: handwriting and free text. Claude, OpenAI and Mistral's own API were not tested (no key here).
+
+### Re-run
+
+```
+py -3 scripts/import-images.py                                  # draw the pictures (Windows, Chrome)
+# push: .github/workflows/import-ocr.yml runs Vision; copy the artifact's *.json to import-images/ocr/
+bash scripts/core-test.sh --filter ImportImageEvalTests         # score; IMPORT_EVAL_DEBUG=<name> or "all" for details
+```
+
+---
+
+## 2. Synthetic tables (Phase 9 I1, deterministic tier D)
 
 Measured 2026-11-03 (after the QA fixes) on WSL (Swift 6.4, Linux) by `ImportEvalTests/metrics`. Re-run:
 
