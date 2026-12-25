@@ -14,6 +14,8 @@ import java.time.ZoneId
  * decode as a snapshot this version reads, stores them as its offline cache and draws only from that cache.
  */
 object WatchSnapshotTransfer {
+    /** Path of the data item. The watch app's manifest names it too. */
+    const val path = "/tabula/snapshot"
     /** Key of the encoded snapshot in the data item. */
     const val key = "snapshot"
 
