@@ -10,6 +10,7 @@ import sk.simondev.tabula.core.schedule.ScheduleResolver
 import sk.simondev.tabula.core.shouldBe
 import sk.simondev.tabula.core.support.JSONValue
 import sk.simondev.tabula.core.theme.ColorValue
+import sk.simondev.tabula.logic.renderer
 import sk.simondev.tabula.logic.EnglishCatalog
 import sk.simondev.tabula.logic.editors.EditorEntities
 import sk.simondev.tabula.logic.launch.SeedKind
@@ -23,7 +24,7 @@ import java.util.Locale
 
 private val today = date("2026-10-13")
 private val now = LocalDateTime(today, time("10:20"))
-private val renderer = EnglishCatalog.renderer()
+private val renderer = renderer()
 private val meta = EditorEntities.placeholderMeta
 private val someInstant = Instant.ofEpochSecond(1_000)
 

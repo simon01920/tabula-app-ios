@@ -14,6 +14,7 @@ import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.reminders.ReminderID
 import sk.simondev.tabula.core.reminders.ReminderSource
 import sk.simondev.tabula.core.shouldBe
+import sk.simondev.tabula.logic.renderer
 import sk.simondev.tabula.logic.EnglishCatalog
 import java.time.Duration
 import sk.simondev.tabula.logic.reminders.ReminderFixture as F
@@ -226,7 +227,7 @@ class MarkDoneFailedNoticeTests {
             "rem.0123456789abcdef", "Essay", null, "Tomorrow", NotificationInterruption.active, "task", "tabula.task",
             mapOf(ReminderUserInfo.source to source, ReminderUserInfo.kind to ReminderUserInfo.kindPlanned),
         )
-        val spec = ReminderRequestBuilder(EnglishCatalog.renderer()).markDoneFailedNotice(delivered, F.now)
+        val spec = ReminderRequestBuilder(renderer()).markDoneFailedNotice(delivered, F.now)
         spec shouldBe NotificationRequestSpec(
             "tabula.notice.markDoneFailed.$source", "Couldn't Mark as Done", "Essay", "Open Tabula to try again.", NotificationInterruption.active,
             "task", categoryID = "", mapOf(ReminderUserInfo.source to source, ReminderUserInfo.kind to ReminderUserInfo.kindNotice),

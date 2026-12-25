@@ -58,7 +58,7 @@ object ReminderFixture {
         "reminder.action.markDone" to "Mark done",
     )
     val renderer = LocalizedTextRenderer(
-        EnglishCatalog.formatter("en-US"), CatalogLookup { key, arguments -> CatalogFormat.substitute(strings[key] ?: key, arguments) },
+        sk.simondev.tabula.logic.formatting.TimetableFormatter(java.util.Locale.US, HourCycle.h24, SampleScenarios.timeZone, sk.simondev.tabula.logic.formatting.IcuTextFormats), CatalogLookup { key, arguments -> CatalogFormat.substitute(strings[key] ?: key, arguments) },
     )
 
     fun input(

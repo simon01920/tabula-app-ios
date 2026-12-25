@@ -9,6 +9,7 @@ import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.shouldBe
 import sk.simondev.tabula.core.support.JSONValue
 import sk.simondev.tabula.core.theme.ColorValue
+import sk.simondev.tabula.logic.renderer
 import sk.simondev.tabula.logic.EnglishCatalog
 import sk.simondev.tabula.logic.editors.EditorEntities
 import sk.simondev.tabula.logic.exams.*
@@ -25,7 +26,7 @@ private val context = CalendarContext(SampleScenarios.timeZone, Weekday.monday)
 private val today = date("2026-10-13")
 private val now = LocalDateTime(today, time("10:20"))
 private val lastDay = date("2026-10-18")
-private val renderer = EnglishCatalog.renderer()
+private val renderer = renderer()
 
 private fun day(date: String): TaskDue = TaskDue.Date(date(date))
 private fun task(

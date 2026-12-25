@@ -13,6 +13,7 @@ import sk.simondev.tabula.core.model.Term
 import sk.simondev.tabula.core.schedule.ModificationReason
 import sk.simondev.tabula.core.shouldBe
 import sk.simondev.tabula.core.support.characterCount
+import sk.simondev.tabula.logic.renderer
 import sk.simondev.tabula.logic.EnglishCatalog
 import sk.simondev.tabula.logic.components.GridMode
 import sk.simondev.tabula.logic.components.TimeBlockFit
@@ -23,7 +24,7 @@ import java.util.UUID
 /** Range resolution, pages, file names and the catalog-backed export labels. */
 class ExportPlanTests {
     private val context = CalendarContext(zone("Europe/Bratislava"), Weekday.monday)
-    private val renderer = EnglishCatalog.renderer("en-US")
+    private val renderer = renderer(java.util.Locale.US)
     private val today = date("2026-10-14") // a Wednesday
     private val winter = term("Winter", "2026-09-01", "2027-01-31")
     private val old = term("Old", "2026-02-01", "2026-06-30")

@@ -8,6 +8,7 @@ import sk.simondev.tabula.core.expect
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.shouldBe
 import sk.simondev.tabula.core.sync.HybridLogicalClock
+import sk.simondev.tabula.logic.renderer
 import sk.simondev.tabula.logic.EnglishCatalog
 import sk.simondev.tabula.logic.editors.EditorEntities
 import sk.simondev.tabula.logic.newID
@@ -126,7 +127,7 @@ class ExamListModelTests {
 }
 
 class ExamTextTests {
-    private val texts = ExamTexts(EnglishCatalog.renderer("en-US"))
+    private val texts = ExamTexts(renderer(java.util.Locale.US))
 
     @Test fun hiddenFieldsAreAbsentAndEmptyOnesToo() {
         val e = exam("Test").copy(room = "A214", building = "  ", notes = "Bring calculator", topics = listOf("limits", " ", "series"))
