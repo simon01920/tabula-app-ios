@@ -1637,6 +1637,27 @@
     <string name="sync_firstSync_message" formatted="false">"„Zusammenführen“ behält alles von beiden Seiten. Die anderen Optionen löschen Objekte, die nur auf der anderen Seite vorhanden sind."</string>
     <string name="sync_firstSync_title" formatted="false">"Daten auf diesem Gerät und in iCloud"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"iCloud verwenden"</string>
+    <string name="system_back" formatted="false">"Zurück"</string>
+    <string name="system_cancel" formatted="false">"Abbrechen"</string>
+    <string name="system_clear" formatted="false">"Text löschen"</string>
+    <string name="system_close" formatted="false">"Schließen"</string>
+    <string name="system_color_blue" formatted="false">"Blau"</string>
+    <string name="system_color_green" formatted="false">"Grün"</string>
+    <string name="system_color_grid" formatted="false">"Raster"</string>
+    <string name="system_color_red" formatted="false">"Rot"</string>
+    <string name="system_color_sliders" formatted="false">"Regler"</string>
+    <string name="system_color_spectrum" formatted="false">"Spektrum"</string>
+    <string name="system_decrease" formatted="false">"Verringern"</string>
+    <string name="system_delete" formatted="false">"Löschen"</string>
+    <string name="system_done" formatted="false">"Fertig"</string>
+    <string name="system_increase" formatted="false">"Erhöhen"</string>
+    <string name="system_moveDown" formatted="false">"Nach unten"</string>
+    <string name="system_moveUp" formatted="false">"Nach oben"</string>
+    <string name="system_nextMonth" formatted="false">"Nächster Monat"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Vorheriger Monat"</string>
+    <string name="system_sheet" formatted="false">"Blatt"</string>
+    <string name="system_sidebar" formatted="false">"Seitenleiste"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"erledigt"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"nicht erledigt"</string>
     <string name="tasks_action_complete" formatted="false">"Als erledigt markieren"</string>

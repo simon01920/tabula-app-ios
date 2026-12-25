@@ -1793,6 +1793,27 @@
     <string name="sync_firstSync_message" formatted="false">"Scal zachowuje wszystko z obu stron. Pozostałe opcje usuwają elementy, które istnieją tylko po drugiej stronie."</string>
     <string name="sync_firstSync_title" formatted="false">"Dane na tym urządzeniu i w iCloud"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Użyj iCloud"</string>
+    <string name="system_back" formatted="false">"Wstecz"</string>
+    <string name="system_cancel" formatted="false">"Anuluj"</string>
+    <string name="system_clear" formatted="false">"Wyczyść tekst"</string>
+    <string name="system_close" formatted="false">"Zamknij"</string>
+    <string name="system_color_blue" formatted="false">"Niebieski"</string>
+    <string name="system_color_green" formatted="false">"Zielony"</string>
+    <string name="system_color_grid" formatted="false">"Siatka"</string>
+    <string name="system_color_red" formatted="false">"Czerwony"</string>
+    <string name="system_color_sliders" formatted="false">"Suwaki"</string>
+    <string name="system_color_spectrum" formatted="false">"Widmo"</string>
+    <string name="system_decrease" formatted="false">"Zmniejsz"</string>
+    <string name="system_delete" formatted="false">"Usuń"</string>
+    <string name="system_done" formatted="false">"Gotowe"</string>
+    <string name="system_increase" formatted="false">"Zwiększ"</string>
+    <string name="system_moveDown" formatted="false">"Przenieś w dół"</string>
+    <string name="system_moveUp" formatted="false">"Przenieś w górę"</string>
+    <string name="system_nextMonth" formatted="false">"Następny miesiąc"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Poprzedni miesiąc"</string>
+    <string name="system_sheet" formatted="false">"Arkusz"</string>
+    <string name="system_sidebar" formatted="false">"Pasek boczny"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"ukończone"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"nieukończone"</string>
     <string name="tasks_action_complete" formatted="false">"Oznacz jako ukończone"</string>

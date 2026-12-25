@@ -151,6 +151,7 @@ internal val iconTable: Map<String, Int> = mapOf(
     "rectangle.stack.fill" to R.drawable.ic_rectangle_stack_fill,
     "repeat" to R.drawable.ic_repeat,
     "safari" to R.drawable.ic_safari,
+    "sidebar.left" to R.drawable.ic_sidebar_left,
     "slider.horizontal.3" to R.drawable.ic_slider_horizontal_3,
     "sparkles" to R.drawable.ic_sparkles,
     "square.and.arrow.down" to R.drawable.ic_square_and_arrow_down,

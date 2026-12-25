@@ -1,0 +1,24 @@
+package sk.simondev.tabula.debug
+
+import androidx.compose.runtime.Composable
+
+/** Routes for `android/tools/shot.sh`. The design gallery's parts can be opened one by one. */
+val debugScreens: Map<String, @Composable () -> Unit> = mapOf(
+    "debug.design" to { DesignGallery(0) },
+    "debug.design.replica" to { DesignGallery(4) },
+    "debug.design.controls" to { DesignGallery(1) },
+    "debug.design.icons" to { DesignGallery(2) },
+    "debug.design.editor" to { DesignGallery(3) },
+    "debug.design.settings" to { SettingsReplica() },
+    "debug.design.new-task" to { NewTaskReplica() },
+    "debug.design.exams" to { ExamsReplica() },
+    "debug.design.edit-lesson" to { EditLessonReplica() },
+    "debug.design.menu" to { OverlaySample("menu") },
+    "debug.design.alert" to { OverlaySample("alert") },
+    "debug.design.dialog" to { OverlaySample("dialog") },
+    "debug.design.date" to { OverlaySample("date") },
+    "debug.design.time" to { OverlaySample("time") },
+    "debug.design.color" to { OverlaySample("color") },
+    "debug.design.medium" to { OverlaySample("medium") },
+    "debug.design.push" to { OverlaySample("push") },
+)

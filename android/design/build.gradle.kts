@@ -17,6 +17,6 @@ dependencies {
     api(libs.compose.animation)
     api(libs.activity.compose)
     api(libs.haze)
-    implementation(libs.haze.glass)
+    api(libs.haze.glass)
     implementation(libs.haze.blur)
 }

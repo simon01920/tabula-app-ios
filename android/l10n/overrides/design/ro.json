@@ -1,0 +1,23 @@
+{
+  "system.cancel": "Anulați",
+  "system.done": "OK",
+  "system.close": "Închideți",
+  "system.back": "Înapoi",
+  "system.ok": "OK",
+  "system.delete": "Ștergeți",
+  "system.clear": "Ștergeți textul",
+  "system.decrease": "Micșorați",
+  "system.increase": "Măriți",
+  "system.moveUp": "Mutați în sus",
+  "system.moveDown": "Mutați în jos",
+  "system.sidebar": "Bară laterală",
+  "system.sheet": "Foaie",
+  "system.previousMonth": "Luna precedentă",
+  "system.nextMonth": "Luna următoare",
+  "system.color.grid": "Grilă",
+  "system.color.spectrum": "Spectru",
+  "system.color.sliders": "Glisoare",
+  "system.color.red": "Roșu",
+  "system.color.green": "Verde",
+  "system.color.blue": "Albastru"
+}

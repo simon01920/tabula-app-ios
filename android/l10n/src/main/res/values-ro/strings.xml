@@ -1715,6 +1715,27 @@
     <string name="sync_firstSync_message" formatted="false">"Îmbină păstrează tot ce există pe ambele părți. Celelalte opțiuni șterg elementele care există doar pe cealaltă parte."</string>
     <string name="sync_firstSync_title" formatted="false">"Date pe acest dispozitiv și în iCloud"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Folosește iCloud"</string>
+    <string name="system_back" formatted="false">"Înapoi"</string>
+    <string name="system_cancel" formatted="false">"Anulați"</string>
+    <string name="system_clear" formatted="false">"Ștergeți textul"</string>
+    <string name="system_close" formatted="false">"Închideți"</string>
+    <string name="system_color_blue" formatted="false">"Albastru"</string>
+    <string name="system_color_green" formatted="false">"Verde"</string>
+    <string name="system_color_grid" formatted="false">"Grilă"</string>
+    <string name="system_color_red" formatted="false">"Roșu"</string>
+    <string name="system_color_sliders" formatted="false">"Glisoare"</string>
+    <string name="system_color_spectrum" formatted="false">"Spectru"</string>
+    <string name="system_decrease" formatted="false">"Micșorați"</string>
+    <string name="system_delete" formatted="false">"Ștergeți"</string>
+    <string name="system_done" formatted="false">"OK"</string>
+    <string name="system_increase" formatted="false">"Măriți"</string>
+    <string name="system_moveDown" formatted="false">"Mutați în jos"</string>
+    <string name="system_moveUp" formatted="false">"Mutați în sus"</string>
+    <string name="system_nextMonth" formatted="false">"Luna următoare"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Luna precedentă"</string>
+    <string name="system_sheet" formatted="false">"Foaie"</string>
+    <string name="system_sidebar" formatted="false">"Bară laterală"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"finalizată"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"nefinalizată"</string>
     <string name="tasks_action_complete" formatted="false">"Marchează ca finalizată"</string>

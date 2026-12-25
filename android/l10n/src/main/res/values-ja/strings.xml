@@ -1559,6 +1559,27 @@
     <string name="sync_firstSync_message" formatted="false">"「結合」は両方のデータをすべて残します。ほかの選択肢では、片方にしかない項目が削除されます。"</string>
     <string name="sync_firstSync_title" formatted="false">"このデバイスとiCloudにデータがあります"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"iCloudを使用"</string>
+    <string name="system_back" formatted="false">"戻る"</string>
+    <string name="system_cancel" formatted="false">"キャンセル"</string>
+    <string name="system_clear" formatted="false">"テキストを消去"</string>
+    <string name="system_close" formatted="false">"閉じる"</string>
+    <string name="system_color_blue" formatted="false">"青"</string>
+    <string name="system_color_green" formatted="false">"緑"</string>
+    <string name="system_color_grid" formatted="false">"グリッド"</string>
+    <string name="system_color_red" formatted="false">"赤"</string>
+    <string name="system_color_sliders" formatted="false">"スライダ"</string>
+    <string name="system_color_spectrum" formatted="false">"スペクトラム"</string>
+    <string name="system_decrease" formatted="false">"減らす"</string>
+    <string name="system_delete" formatted="false">"削除"</string>
+    <string name="system_done" formatted="false">"完了"</string>
+    <string name="system_increase" formatted="false">"増やす"</string>
+    <string name="system_moveDown" formatted="false">"下へ移動"</string>
+    <string name="system_moveUp" formatted="false">"上へ移動"</string>
+    <string name="system_nextMonth" formatted="false">"次の月"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"前の月"</string>
+    <string name="system_sheet" formatted="false">"シート"</string>
+    <string name="system_sidebar" formatted="false">"サイドバー"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"完了"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"未完了"</string>
     <string name="tasks_action_complete" formatted="false">"完了にする"</string>

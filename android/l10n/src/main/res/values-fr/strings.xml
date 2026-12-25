@@ -1637,6 +1637,27 @@
     <string name="sync_firstSync_message" formatted="false">"Fusionner conserve tout des deux côtés. Les autres choix suppriment les éléments qui n’existent que de l’autre côté."</string>
     <string name="sync_firstSync_title" formatted="false">"Données sur cet appareil et dans iCloud"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Utiliser iCloud"</string>
+    <string name="system_back" formatted="false">"Retour"</string>
+    <string name="system_cancel" formatted="false">"Annuler"</string>
+    <string name="system_clear" formatted="false">"Effacer le texte"</string>
+    <string name="system_close" formatted="false">"Fermer"</string>
+    <string name="system_color_blue" formatted="false">"Bleu"</string>
+    <string name="system_color_green" formatted="false">"Vert"</string>
+    <string name="system_color_grid" formatted="false">"Grille"</string>
+    <string name="system_color_red" formatted="false">"Rouge"</string>
+    <string name="system_color_sliders" formatted="false">"Curseurs"</string>
+    <string name="system_color_spectrum" formatted="false">"Spectre"</string>
+    <string name="system_decrease" formatted="false">"Diminuer"</string>
+    <string name="system_delete" formatted="false">"Supprimer"</string>
+    <string name="system_done" formatted="false">"OK"</string>
+    <string name="system_increase" formatted="false">"Augmenter"</string>
+    <string name="system_moveDown" formatted="false">"Déplacer vers le bas"</string>
+    <string name="system_moveUp" formatted="false">"Déplacer vers le haut"</string>
+    <string name="system_nextMonth" formatted="false">"Mois suivant"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Mois précédent"</string>
+    <string name="system_sheet" formatted="false">"Feuille"</string>
+    <string name="system_sidebar" formatted="false">"Barre latérale"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"terminée"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"non terminée"</string>
     <string name="tasks_action_complete" formatted="false">"Marquer comme terminée"</string>

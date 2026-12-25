@@ -1715,6 +1715,27 @@
     <string name="sync_firstSync_message" formatted="false">"Обједини задржава све са обе стране. Остали избори бришу ставке које постоје само на другој страни."</string>
     <string name="sync_firstSync_title" formatted="false">"Подаци на овом уређају и на iCloud-у"</string>
     <string name="sync_firstSync_useICloud" formatted="false">"Користи iCloud"</string>
+    <string name="system_back" formatted="false">"Назад"</string>
+    <string name="system_cancel" formatted="false">"Откажи"</string>
+    <string name="system_clear" formatted="false">"Обриши текст"</string>
+    <string name="system_close" formatted="false">"Затвори"</string>
+    <string name="system_color_blue" formatted="false">"Плава"</string>
+    <string name="system_color_green" formatted="false">"Зелена"</string>
+    <string name="system_color_grid" formatted="false">"Мрежа"</string>
+    <string name="system_color_red" formatted="false">"Црвена"</string>
+    <string name="system_color_sliders" formatted="false">"Клизачи"</string>
+    <string name="system_color_spectrum" formatted="false">"Спектар"</string>
+    <string name="system_decrease" formatted="false">"Смањи"</string>
+    <string name="system_delete" formatted="false">"Обриши"</string>
+    <string name="system_done" formatted="false">"Готово"</string>
+    <string name="system_increase" formatted="false">"Повећај"</string>
+    <string name="system_moveDown" formatted="false">"Помери надоле"</string>
+    <string name="system_moveUp" formatted="false">"Помери нагоре"</string>
+    <string name="system_nextMonth" formatted="false">"Следећи месец"</string>
+    <string name="system_ok" formatted="false">"У реду"</string>
+    <string name="system_previousMonth" formatted="false">"Претходни месец"</string>
+    <string name="system_sheet" formatted="false">"Лист"</string>
+    <string name="system_sidebar" formatted="false">"Бочна трака"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"урађено"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"неурађено"</string>
     <string name="tasks_action_complete" formatted="false">"Означи као урађено"</string>
