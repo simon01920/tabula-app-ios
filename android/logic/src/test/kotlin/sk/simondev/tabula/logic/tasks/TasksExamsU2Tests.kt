@@ -101,7 +101,7 @@ class TaskSectionTests {
     }
 
     @Test fun dueLabelIsHiddenWhenItEqualsTheSection() {
-        fun describe(due: TaskDue) = TaskDueDescription.of(due, today)!!
+        fun describe(due: TaskDue) = TaskDueDescription.make(due, today)!!
         val todayPlain = describe(TaskDue.Date(today))
         val tomorrow = describe(day("2026-10-14"))
         val overdue = describe(day("2026-10-11"))
@@ -154,23 +154,23 @@ class TaskQuickEntryTests {
     }
 
     @Test fun untouchedTypeAndDueFollowTheSubject() {
-        val made = draft(null, null).withQuickSubject(maths, next, today, followKind = true, followDue = true)
+        val made = draft(null, null).quickChoosingSubject(maths, next, today, followKind = true, followDue = true)
         assert(made, TaskKind.homework, DueMode.nextLesson, next.date)
         made.nextLesson shouldBe next
-        val without = made.withQuickSubject(null, null, today, followKind = true, followDue = true)
+        val without = made.quickChoosingSubject(null, null, today, followKind = true, followDue = true)
         assert(without, TaskKind.todo, DueMode.date, tomorrow)
         without.subjectID shouldBe null
     }
 
     @Test fun chosenTypeAndDueAreKept() {
-        var made = draft(maths, next).withQuickKind(TaskKind.assignment, next, today, followDue = false)
+        var made = draft(maths, next).quickChoosingKind(TaskKind.assignment, next, today, followDue = false)
         assert(made, TaskKind.assignment, DueMode.nextLesson, next.date) // the user chose the due: it stays
-        made = made.withQuickKind(TaskKind.todo, next, today, followDue = true)
+        made = made.quickChoosingKind(TaskKind.todo, next, today, followDue = true)
         assert(made, TaskKind.todo, DueMode.date, tomorrow)
-        made = made.withQuickDue(QuickDue.date, next, today).copy(dueDate = date("2026-10-30"))
+        made = made.quickApplying(QuickDue.date, next, today).copy(dueDate = date("2026-10-30"))
         TaskQuickEntry.choice(made, today) shouldBe QuickDue.date
         // A chosen "next lesson" follows a new subject; when that subject has none it falls back to tomorrow.
-        val follow = draft(maths, next).withQuickSubject(newID(), null, today, followKind = false, followDue = false)
+        val follow = draft(maths, next).quickChoosingSubject(newID(), null, today, followKind = false, followDue = false)
         assert(follow, TaskKind.homework, DueMode.date, tomorrow)
         TaskQuickEntry.kinds shouldBe listOf(TaskKind.homework, TaskKind.todo, TaskKind.assignment)
     }

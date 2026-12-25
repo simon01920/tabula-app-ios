@@ -5,7 +5,7 @@ import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.AppSettings
 import sk.simondev.tabula.core.model.TabulaDatabase
 import sk.simondev.tabula.core.model.Timetable
-import sk.simondev.tabula.core.support.compareScalars
+import sk.simondev.tabula.logic.thenByText
 import java.time.ZoneId
 import java.time.temporal.WeekFields
 import java.util.Locale
@@ -35,7 +35,7 @@ sealed interface ShellPhase {
 object ActiveTimetable {
     /** Live timetables in display order (`sortIndex`, then name, then ID for a total order). */
     fun ordered(database: TabulaDatabase): List<Timetable> = database.timetables.filter { !it.isDeleted }.sortedWith(
-        compareBy<Timetable> { it.sortIndex }.thenComparator { a, b -> compareScalars(a.name, b.name) }.thenBy { it.id },
+        compareBy<Timetable> { it.sortIndex }.thenByText { it.name }.thenBy { it.id },
     )
 
     /** `settings.activeTimetableID` when it names a live timetable, else the first live timetable in display order. */

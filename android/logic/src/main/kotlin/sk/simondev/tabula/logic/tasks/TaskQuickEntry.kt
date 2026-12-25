@@ -4,10 +4,7 @@ import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.model.*
 import java.time.Instant
 
-// The quick-entry sheet of the Tasks tab: a title, a subject that defaults to the current or next lesson's, a due choice (next lesson /
-// tomorrow / pick a date) and a type. It edits a normal `TaskDraft` (no second model): the sheet's save path, validation and "More options"
-// (the full editor on the same draft) are the task editor's.
-//
+// The quick-entry sheet of the Tasks tab. It edits a normal `TaskDraft`, so saving, validation and "More options" are the task editor's.
 // Defaults: a task with a subject is Homework due at that subject's next lesson; without a subject it is a To-do due tomorrow. While the
 // user has not chosen the type or the due, changing the subject re-derives them.
 
@@ -15,8 +12,8 @@ import java.time.Instant
 enum class QuickDue { nextLesson, tomorrow, date }
 
 object TaskQuickEntry {
-    /** The types the segmented control offers, in order. */
-    val kinds: List<TaskKind> = listOf(TaskKind.homework, TaskKind.todo, TaskKind.assignment)
+    /** The types the segmented control offers. */
+    val kinds = listOf(TaskKind.homework, TaskKind.todo, TaskKind.assignment)
 
     /** The due choices on offer: "next lesson" only when the subject has one. */
     fun options(nextLesson: NextLesson?): List<QuickDue> = if (nextLesson == null) listOf(QuickDue.tomorrow, QuickDue.date) else QuickDue.entries
@@ -33,44 +30,43 @@ object TaskQuickEntry {
         id: EntityID<TaskItem>, today: LocalDate, timetableID: EntityID<Timetable>?, subjectID: EntityID<Subject>?, nextLesson: NextLesson?,
     ): TaskDraft = TaskDraft.new(id, today, timetableID, subjectID, if (subjectID == null) null else nextLesson)
 
-    /** The choice a draft currently represents (for the picker's selection); [QuickDue.date] for every explicit date. */
-    fun choice(draft: TaskDraft, today: LocalDate): QuickDue = when {
-        draft.dueMode == TaskDraft.DueMode.nextLesson -> QuickDue.nextLesson
-        draft.dueMode == TaskDraft.DueMode.date && draft.dueDate == TaskDraft.tomorrow(today) -> QuickDue.tomorrow
+    /** The choice a draft currently represents (for the picker's selection); `date` for every explicit date. */
+    fun choice(of: TaskDraft, today: LocalDate): QuickDue = when {
+        of.dueMode == TaskDraft.DueMode.nextLesson -> QuickDue.nextLesson
+        of.dueMode == TaskDraft.DueMode.date && of.dueDate == today.adding(days = 1) -> QuickDue.tomorrow
         else -> QuickDue.date
     }
 }
 
-/** Applies a due choice. [QuickDue.nextLesson] without a lesson falls back to tomorrow (it is never offered then). */
-fun TaskDraft.withQuickDue(due: QuickDue, nextLesson: NextLesson?, today: LocalDate): TaskDraft = when {
+/** Applies a due choice. `nextLesson` without a lesson falls back to tomorrow (it is never offered then). */
+fun TaskDraft.quickApplying(due: QuickDue, nextLesson: NextLesson?, today: LocalDate): TaskDraft = when {
     due == QuickDue.date -> withDueMode(TaskDraft.DueMode.date)
     due == QuickDue.nextLesson && nextLesson != null ->
         withDueMode(TaskDraft.DueMode.nextLesson).copy(nextLesson = nextLesson, dueDate = nextLesson.date)
-    else -> withDueMode(TaskDraft.DueMode.date).copy(dueDate = TaskDraft.tomorrow(today))
+    else -> withDueMode(TaskDraft.DueMode.date).copy(dueDate = today.adding(days = 1))
 }
 
 /**
- * The subject changed. [followKind] / [followDue]: the user has not chosen the type / the due, so they follow the subject; otherwise a
- * chosen "next lesson" only moves to the new subject's lesson.
+ * The subject changed. [followKind] / [followDue]: the user has not chosen the type / the due, so they follow the subject; otherwise a chosen
+ * "next lesson" only moves to the new subject's lesson.
  */
-fun TaskDraft.withQuickSubject(
+fun TaskDraft.quickChoosingSubject(
     id: EntityID<Subject>?, nextLesson: NextLesson?, today: LocalDate, followKind: Boolean, followDue: Boolean,
 ): TaskDraft {
     val draft = withSubject(id).let { if (followKind) it.copy(kind = TaskQuickEntry.defaultKind(id)) else it }
     val lesson = if (id == null) null else nextLesson
     return when {
-        followDue -> draft.withQuickDue(TaskQuickEntry.defaultDue(draft.kind, lesson), lesson, today)
-        draft.dueMode == TaskDraft.DueMode.nextLesson -> draft.withQuickDue(QuickDue.nextLesson, lesson, today)
+        followDue -> draft.quickApplying(TaskQuickEntry.defaultDue(draft.kind, lesson), lesson, today)
+        draft.dueMode == TaskDraft.DueMode.nextLesson -> draft.quickApplying(QuickDue.nextLesson, lesson, today)
         else -> draft
     }
 }
 
 /** The type changed; with [followDue] the due is re-derived (Homework: next lesson, others: tomorrow). */
-fun TaskDraft.withQuickKind(newKind: TaskKind, nextLesson: NextLesson?, today: LocalDate, followDue: Boolean): TaskDraft {
-    val draft = copy(kind = newKind)
-    if (!followDue) return draft
+fun TaskDraft.quickChoosingKind(kind: TaskKind, nextLesson: NextLesson?, today: LocalDate, followDue: Boolean): TaskDraft {
+    val draft = copy(kind = kind)
     val lesson = if (subjectID == null) null else nextLesson
-    return draft.withQuickDue(TaskQuickEntry.defaultDue(newKind, lesson), lesson, today)
+    return if (followDue) draft.quickApplying(TaskQuickEntry.defaultDue(kind, lesson), lesson, today) else draft
 }
 
 /** Small edits the list and detail views apply with `DatabaseMutation.upsert`. */
@@ -83,11 +79,11 @@ object TaskEdits {
 
     /**
      * [task] marked open again. (Undo of a completed repeating task keeps the next occurrence the completion made: deleting it would leave a
-     * tombstone that stops the series from continuing, DOMAIN_MODEL §3.9.)
+     * tombstone that stops the series from continuing.)
      */
     fun reopened(task: TaskItem): TaskItem = task.copy(completedAt = null)
 
     /** The live subtasks in display order. */
-    fun liveSubtasks(task: TaskItem): List<Subtask> =
-        task.subtasks.filter { !it.meta.isDeleted }.sortedWith(compareBy({ it.sortIndex }, { it.id }))
+    fun liveSubtasks(of: TaskItem): List<Subtask> =
+        of.subtasks.filter { !it.meta.isDeleted }.sortedWith(compareBy({ it.sortIndex }, { it.id }))
 }

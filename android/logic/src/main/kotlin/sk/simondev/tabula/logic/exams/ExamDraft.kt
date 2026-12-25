@@ -5,8 +5,6 @@ import sk.simondev.tabula.core.calendar.LocalTime
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.logic.editors.EditorEntities
 import sk.simondev.tabula.logic.editors.EditorText
-import sk.simondev.tabula.logic.editors.moving
-import sk.simondev.tabula.logic.editors.removingAt
 import java.time.Instant
 import java.util.UUID
 
@@ -144,15 +142,19 @@ class ExamDraft private constructor(private val fields: Fields, private val base
     // Topics
 
     fun addingTopic(): ExamDraft = with(fields.copy(topics = topics + Topic(fields.nextTopicID, ""), nextTopicID = fields.nextTopicID + 1))
-    fun removingTopics(indices: Set<Int>): ExamDraft = copy(topics = topics.removingAt(indices))
+    fun removingTopics(indices: Set<Int>): ExamDraft = copy(topics = topics.filterIndexed { index, _ -> index !in indices })
     /** [to] is a position in the list before the move. */
-    fun movingTopics(from: Set<Int>, to: Int): ExamDraft = copy(topics = topics.moving(from, to))
+    fun movingTopics(from: Set<Int>, to: Int): ExamDraft {
+        val (moving, rest) = topics.withIndex().partition { it.index in from }
+        val target = (to - from.count { it < to }).coerceIn(0, rest.size)
+        return copy(topics = (rest.take(target) + moving + rest.drop(target)).map { it.value })
+    }
 
     // Saving
 
     val issues: List<Issue>
         get() = buildList {
-            if (EditorText.trimmedOrNull(title) == null) add(Issue.noTitle)
+            if (EditorText.trimmedOrNil(title) == null) add(Issue.noTitle)
             if (hasStart && hasEnd && end <= start) add(Issue.endNotAfterStart)
         }
 
@@ -163,12 +165,12 @@ class ExamDraft private constructor(private val fields: Fields, private val base
 
     /** The exam to store (`AppModel.apply(upsert(…))` stamps the metadata), or null while [issues] is not empty. */
     fun makeExam(): Exam? {
-        val cleanTitle = EditorText.trimmedOrNull(title)
+        val cleanTitle = EditorText.trimmedOrNil(title)
         if (!canSave || cleanTitle == null) return null
         return (base ?: Exam(examID, EditorEntities.placeholderMeta, title = cleanTitle, date = date)).copy(
             timetableID = timetableID, subjectID = subjectID, title = cleanTitle, kind = ExamKind(kindRaw), date = date,
-            start = if (hasStart) start else null, end = if (hasStart && hasEnd) end else null, room = EditorText.trimmedOrNull(room),
-            building = EditorText.trimmedOrNull(building), notes = EditorText.trimmedOrNull(notes),
+            start = if (hasStart) start else null, end = if (hasStart && hasEnd) end else null, room = EditorText.trimmedOrNil(room),
+            building = EditorText.trimmedOrNil(building), notes = EditorText.trimmedOrNil(notes),
             topics = EditorText.cleanedList(topics.map { it.text }), reminderOverride = reminderOverride,
         )
     }

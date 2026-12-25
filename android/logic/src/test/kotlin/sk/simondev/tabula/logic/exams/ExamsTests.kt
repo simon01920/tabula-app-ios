@@ -130,10 +130,10 @@ class ExamTextTests {
 
     @Test fun hiddenFieldsAreAbsentAndEmptyOnesToo() {
         val e = exam("Test").copy(room = "A214", building = "  ", notes = "Bring calculator", topics = listOf("limits", " ", "series"))
-        val all = ExamFacts(e, FieldVisibility.all)
+        val all = ExamFacts.of(e, FieldVisibility.all)
         all shouldBe ExamFacts("A214", null, "Bring calculator", listOf("limits", "series"))
         all.location(", ") shouldBe "A214"
-        val none = ExamFacts(e, FieldVisibility())
+        val none = ExamFacts.of(e, FieldVisibility())
         expect(none.room == null && none.notes == null && none.location(", ") == null)
     }
 
@@ -145,15 +145,15 @@ class ExamTextTests {
     }
 
     @Test fun whenAndKindTexts() {
-        texts.whenText(ExamWhen.Today) shouldBe "Today"
-        texts.whenText(ExamWhen.InDays(5)) shouldBe "in 5 days"
+        texts.`when`(ExamWhen.Today) shouldBe "Today"
+        texts.`when`(ExamWhen.InDays(5)) shouldBe "in 5 days"
         texts.kind(ExamKind.midterm) shouldBe "Midterm"
         texts.kind(ExamKind("viva")) shouldBe "viva"
     }
 
     @Test fun accessibilityLabelNamesCountdownAndOmitsAbsentFields() {
         val e = exam("Algebra", "2026-10-15", "09:00").copy(room = "B1")
-        val label = texts.accessibilityLabel(ExamRow(e, null, today), ExamFacts(e, FieldVisibility.all))
+        val label = texts.accessibilityLabel(ExamRow(e, null, today), ExamFacts.of(e, FieldVisibility.all))
         for (part in listOf("Algebra", "Tomorrow", "Room B1")) expect(part in label, label)
         for (part in listOf("Building", "Completed")) expect(part !in label, label)
     }

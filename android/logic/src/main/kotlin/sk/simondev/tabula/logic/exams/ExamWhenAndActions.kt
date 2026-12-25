@@ -5,8 +5,9 @@ import sk.simondev.tabula.core.calendar.LocalTime
 import sk.simondev.tabula.core.model.OccurrenceID
 import sk.simondev.tabula.core.model.ResolvedLesson
 import sk.simondev.tabula.core.model.SubjectSummary
+import kotlin.math.abs
 
-/** How the exam editor asks for the time. A view over the stored start / end; see [ExamDraft]. */
+/** How the exam editor asks for the time: a view over the stored start / end. */
 enum class ExamTimeMode {
     lesson, custom, allDay;
 
@@ -16,12 +17,10 @@ enum class ExamTimeMode {
 
 /** One lesson of the exam's date that "During a lesson" can take its times from. */
 data class ExamLessonChoice(val id: OccurrenceID, val subject: SubjectSummary, val start: LocalTime, val end: LocalTime) {
-    constructor(lesson: ResolvedLesson) : this(lesson.id, lesson.subject, lesson.startTime, lesson.endTime)
-
     companion object {
         /** The choices of a day: lessons that are not cancelled, by start time. */
-        fun choices(lessons: List<ResolvedLesson>): List<ExamLessonChoice> =
-            lessons.filter { it.status != ResolvedLesson.Status.cancelled }.sortedWith(compareBy({ it.startTime }, { it.id })).map(::ExamLessonChoice)
+        fun choices(lessons: List<ResolvedLesson>): List<ExamLessonChoice> = lessons.filter { it.status != ResolvedLesson.Status.cancelled }
+            .sortedWith(compareBy({ it.startTime }, { it.id })).map { ExamLessonChoice(it.id, it.subject, it.startTime, it.endTime) }
     }
 }
 
@@ -40,8 +39,16 @@ enum class ExamCompletionAction {
 
     companion object {
         fun of(examDate: LocalDate, today: LocalDate): ExamCompletionAction = if (today >= examDate) takenIt else moveToHistory
-
-        /** Every catalog key [l10nKey] can return. */
-        val allKeys: List<String> = entries.map { it.l10nKey }
+        val allKeys = entries.map { it.l10nKey }
     }
 }
+
+/** Beyond this many days "in 91 days" carries no meaning, so only the date is shown. */
+const val relativeTimeHorizonDays = 14
+
+/** False when the exam is further away (or further back) than [relativeTimeHorizonDays]. */
+val ExamRow.showsRelativeTime: Boolean get() = abs(daysUntil) <= relativeTimeHorizonDays
+
+/** The symbol that stresses imminence; null where the urgency is no more than "a date" (no second calendar next to the date line). */
+val ExamUrgency.emphasisSymbolName: String?
+    get() = if (this == ExamUrgency.today || this == ExamUrgency.tomorrow || this == ExamUrgency.soon) symbolName else null

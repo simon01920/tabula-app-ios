@@ -84,7 +84,7 @@ class TaskListModelTests {
 
 class TaskRowModelTests {
     @Test fun dueDescriptions() {
-        fun make(due: TaskDue?) = TaskDueDescription.of(due, today)
+        fun make(due: TaskDue?) = TaskDueDescription.make(due, today)
         make(null) shouldBe null
         make(TaskDue.Unknown(JSONValue.Null)) shouldBe null
         make(due("2026-10-13"))!!.kind shouldBe TaskDueDescription.Kind.Today
@@ -104,13 +104,13 @@ class TaskRowModelTests {
     }
 
     @Test fun absentFieldsAndBadges() {
-        val plain = TaskRowModel(task("plain"), emptyMap(), now)
+        val plain = TaskRowModel.of(task("plain"), emptyMap(), now)
         expect(plain.subject == null && plain.due == null && !plain.showsPriorityBadge && plain.subtasksTotal == 0)
         expect(plain.attachmentCount == 0 && !plain.repeats && !plain.isOverdue)
         val subtasks = listOf(
             Subtask(newID(), meta, "s", completedAt = someInstant), Subtask(newID(), meta, "t"), Subtask(newID(), meta.copy(isDeleted = true), "dead"),
         )
-        val busy = TaskRowModel(
+        val busy = TaskRowModel.of(
             task("busy", due("2026-10-12"), TaskPriority.urgent, subtasks = subtasks, repeatRule = RepeatRule(RepeatFrequency.daily)), emptyMap(), now,
         )
         expect(busy.subtasksDone == 1 && busy.subtasksTotal == 2 && busy.repeats && busy.isOverdue)
@@ -118,7 +118,7 @@ class TaskRowModelTests {
     }
 
     @Test fun oneSentenceAccessibilityLabel() {
-        fun label(task: TaskItem) = TaskRowModel(task, emptyMap(), now).accessibilityLabel(renderer)
+        fun label(task: TaskItem) = TaskRowModel.of(task, emptyMap(), now).accessibilityLabel(renderer)
         label(task("Essay", due("2026-10-14"), TaskPriority.high)) shouldBe "Essay, due Tomorrow, high priority"
         label(task("Late", due("2026-10-10"))) shouldBe "Late, 3 days overdue"
         label(task("Done", completed = someInstant)) shouldBe "Done, completed"
@@ -179,8 +179,8 @@ class TaskDraftTests {
 
     @Test fun subtasksAddReorderDeleteAndTombstonesStayOut() {
         var draft = newDraft()
-        draft.addingSubtask("   ", newID()) shouldBe null
-        for (name in listOf("a", "b", "c")) draft = draft.addingSubtask(name, newID())!!
+        draft.addingSubtask("   ", newID()) shouldBe draft
+        for (name in listOf("a", "b", "c")) draft = draft.addingSubtask(name, newID())
         draft = draft.movingSubtasks(setOf(0), 3)
         draft.subtasks.map { it.title } shouldBe listOf("b", "c", "a")
         draft = draft.movingSubtasks(setOf(2), 0)

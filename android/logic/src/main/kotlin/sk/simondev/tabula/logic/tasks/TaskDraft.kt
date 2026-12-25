@@ -6,8 +6,6 @@ import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.logic.editors.EditorEntities
 import sk.simondev.tabula.logic.editors.EditorText
-import sk.simondev.tabula.logic.editors.moving
-import sk.simondev.tabula.logic.editors.removingAt
 import java.time.Instant
 
 /** One checklist row in the editor. */
@@ -23,17 +21,13 @@ data class SubtaskDraft(
 }
 
 /**
- * The task editor's state: title, kind, subject, due (none / date / date + time / next lesson of the subject), priority, notes, subtasks,
- * repetition, reminder override, attachments.
+ * Edit state of the task editor. It never touches sync metadata: [makeTask] returns the task as it should be stored and `AppModel.apply`
+ * stamps it (new children are created, removed children become tombstones). Values from a newer app version (unknown due kind, unknown repeat
+ * frequency) survive an edit that does not touch them. [issues] lists what blocks saving, in display order.
  *
- * The draft never touches sync metadata: [makeTask] returns the task as it should be stored and `AppModel.apply(upsert(…))` stamps it (new
- * children are created, removed children become tombstones). Values from a newer app version (unknown due kind, unknown repeat frequency)
- * survive an edit that does not touch them. [issues] lists what blocks saving, in display order.
- *
- * Change [dueMode], [subjectID] and [repeatMode] only through their `with…` functions: they keep the dependent fields consistent.
+ * Change plain fields with `copy`; [dueMode], [subjectID] and [repeatMode] only with `withDueMode`, `withSubject`, `withRepeatMode`.
  */
 data class TaskDraft(
-    val taskID: EntityID<TaskItem>,
     val isNew: Boolean,
     val timetableID: EntityID<Timetable>?,
     val title: String,
@@ -62,10 +56,7 @@ data class TaskDraft(
     enum class DueMode { none, date, dateTime, nextLesson }
 
     /** How the task repeats. */
-    enum class RepeatMode(
-        /** The stored frequency; null for [none]. */
-        val frequency: RepeatFrequency?,
-    ) {
+    enum class RepeatMode(/** The stored frequency. */ val frequency: RepeatFrequency?) {
         none(null), daily(RepeatFrequency.daily), weekly(RepeatFrequency.weekly), monthly(RepeatFrequency.monthly)
     }
 
@@ -77,11 +68,13 @@ data class TaskDraft(
         val l10nKey: String get() = "tasks.editor.issue.$name"
     }
 
-    // Edits
+    val taskID: EntityID<TaskItem> get() = base.id
+
+    // Editing
 
     /**
-     * Chooses how the due date is given. Choosing [DueMode.nextLesson] clears the resolved lesson: the caller resolves it
-     * ([NextLessonResolver]) and assigns [nextLesson].
+     * Chooses how the due date is given. Choosing `nextLesson` clears the resolved lesson: the caller resolves it ([NextLessonResolver]) and
+     * assigns [nextLesson].
      */
     fun withDueMode(mode: DueMode): TaskDraft =
         if (mode == dueMode) this else copy(dueMode = mode, keepsUnknownDue = false, nextLesson = null)
@@ -90,25 +83,31 @@ data class TaskDraft(
     fun withSubject(id: EntityID<Subject>?): TaskDraft =
         if (id == subjectID) this else copy(subjectID = id, nextLesson = if (dueMode == DueMode.nextLesson) null else nextLesson)
 
+    /** Chooses the repetition. */
     fun withRepeatMode(mode: RepeatMode): TaskDraft = if (mode == repeatMode) this else copy(repeatMode = mode, keepsUnknownRepeat = false)
 
     /** Adds or removes [weekday] from the weekly repeat days. */
     fun togglingWeekday(weekday: Weekday): TaskDraft =
         copy(repeatWeekdays = if (weekday in repeatWeekdays) repeatWeekdays - weekday else repeatWeekdays + weekday)
 
-    /** Appends an open subtask; null for a blank title (nothing to add). */
-    fun addingSubtask(title: String, id: EntityID<Subtask>): TaskDraft? =
-        EditorText.trimmedOrNull(title)?.let { copy(subtasks = subtasks + SubtaskDraft(id, it)) }
+    /** Appends an open subtask; a blank title changes nothing. */
+    fun addingSubtask(title: String, id: EntityID<Subtask>): TaskDraft =
+        EditorText.trimmedOrNil(title)?.let { copy(subtasks = subtasks + SubtaskDraft(id, it)) } ?: this
 
-    fun removingSubtasks(indices: Set<Int>): TaskDraft = copy(subtasks = subtasks.removingAt(indices))
+    /** Removes the subtasks at [offsets]. */
+    fun removingSubtasks(offsets: Set<Int>): TaskDraft = copy(subtasks = subtasks.filterIndexed { index, _ -> index !in offsets })
 
-    /** [to] is a position in the list before the move. */
-    fun movingSubtasks(from: Set<Int>, to: Int): TaskDraft = copy(subtasks = subtasks.moving(from, to))
+    /** Moves the subtasks at [from] in front of the one that is at [to] now (`subtasks.size` = the end), like SwiftUI's `move`. */
+    fun movingSubtasks(from: Set<Int>, to: Int): TaskDraft {
+        val (moving, rest) = subtasks.withIndex().partition { it.index in from }
+        val target = (to - from.count { it < to }).coerceIn(0, rest.size)
+        return copy(subtasks = (rest.take(target) + moving + rest.drop(target)).map { it.value })
+    }
 
-    // Reading
-
-    /** `completedAt` of the task when the editor opened (the editor never changes it; `EditorStoreMerge`). */
+    /** `completedAt` of the task when the editor opened (the editor never changes it). */
     val openedCompletedAt: Instant? get() = base.completedAt
+
+    // Validation
 
     /** The due date the task will have (null = undated). */
     val effectiveDueDate: LocalDate?
@@ -121,7 +120,7 @@ data class TaskDraft(
     /** Problems that block saving, in display order. */
     val issues: List<Issue>
         get() = buildList {
-            if (EditorText.trimmedOrNull(title) == null) add(Issue.titleEmpty)
+            if (EditorText.trimmedOrNil(title) == null) add(Issue.titleEmpty)
             if (dueMode == DueMode.nextLesson) {
                 if (subjectID == null) add(Issue.nextLessonNeedsSubject) else if (nextLesson == null) add(Issue.nextLessonNotFound)
             }
@@ -135,30 +134,30 @@ data class TaskDraft(
 
     /** The task to store, or null while [issues] is not empty. */
     fun makeTask(now: Instant): TaskItem? {
-        if (!canSave) return null
+        val cleanTitle = EditorText.trimmedOrNil(title)
+        if (!canSave || cleanTitle == null) return null
         val (due, link) = when (dueMode) {
             DueMode.none -> if (keepsUnknownDue) base.due to base.linkedLesson else null to null
             DueMode.date -> TaskDue.Date(dueDate) to null
             DueMode.dateTime -> TaskDue.DateTime(dueDate, dueTime) to null
-            DueMode.nextLesson -> nextLesson?.due to nextLesson?.link
-        }
-        val frequency = repeatMode.frequency
-        val rule = when {
-            frequency != null -> RepeatRule(
-                frequency, repeatInterval.coerceIn(1, maxInterval), if (repeatMode == RepeatMode.weekly) repeatWeekdays else emptySet(),
-                if (hasUntil) until else null,
-            )
-            keepsUnknownRepeat -> base.repeatRule
-            else -> null
+            DueMode.nextLesson -> nextLesson!!.due to nextLesson.link
         }
         return base.copy(
-            title = EditorText.trimmedOrNull(title) ?: return null, kind = kind, subjectID = subjectID, timetableID = timetableID, due = due,
-            linkedLesson = link, priority = priority, notes = EditorText.trimmedOrNull(notes), attachments = attachments, repeatRule = rule,
-            reminderOverride = reminderOverride,
+            title = cleanTitle, kind = kind, subjectID = subjectID, timetableID = timetableID, due = due, linkedLesson = link,
+            priority = priority, notes = EditorText.trimmedOrNil(notes),
             subtasks = subtasks.mapIndexedNotNull { index, draft ->
-                val clean = EditorText.trimmedOrNull(draft.title) ?: return@mapIndexedNotNull null
-                Subtask(draft.id, draft.meta, clean, if (draft.isDone) draft.originalCompletedAt ?: now else null, index)
+                EditorText.trimmedOrNil(draft.title)?.let {
+                    Subtask(draft.id, draft.meta, it, if (draft.isDone) draft.originalCompletedAt ?: now else null, index)
+                }
             },
+            attachments = attachments,
+            repeatRule = repeatMode.frequency?.let {
+                RepeatRule(
+                    it, repeatInterval.coerceIn(1, maxInterval), if (repeatMode == RepeatMode.weekly) repeatWeekdays else emptySet(),
+                    if (hasUntil) until else null,
+                )
+            } ?: if (keepsUnknownRepeat) base.repeatRule else null,
+            reminderOverride = reminderOverride,
         )
     }
 
@@ -169,45 +168,47 @@ data class TaskDraft(
         const val maxInterval = 99
 
         /** Edits [task]. [today] seeds the date pickers when the task has no usable due date. */
-        fun of(task: TaskItem, today: LocalDate): TaskDraft = make(task, today, isNew = false)
+        fun of(task: TaskItem, today: LocalDate): TaskDraft = of(task, today, isNew = false)
 
-        /** A new task. [nextLesson] (the subject's next lesson) selects "next lesson" as the due; otherwise the due is tomorrow. */
+        private fun of(task: TaskItem, today: LocalDate, isNew: Boolean): TaskDraft {
+            val dueDate = task.due?.date ?: tomorrow(today)
+            val rule = task.repeatRule
+            val repeatMode = RepeatMode.entries.firstOrNull { it.frequency == rule?.frequency }
+            val link = task.linkedLesson
+            return TaskDraft(
+                isNew = isNew, timetableID = task.timetableID, title = task.title, kind = task.kind, subjectID = task.subjectID,
+                dueMode = when (task.due) {
+                    null, is TaskDue.Unknown -> DueMode.none
+                    is TaskDue.Date -> if (link != null) DueMode.nextLesson else DueMode.date
+                    is TaskDue.DateTime -> DueMode.dateTime
+                },
+                dueDate = dueDate, dueTime = task.due?.time ?: defaultDueTime,
+                nextLesson = if (task.due is TaskDue.Date) link?.let(NextLessonResolver::stored) else null,
+                priority = task.priority, notes = task.notes.orEmpty(),
+                subtasks = task.subtasks.filter { !it.meta.isDeleted }.sortedWith(compareBy({ it.sortIndex }, { it.id })).map(::SubtaskDraft),
+                repeatMode = repeatMode ?: RepeatMode.none, repeatInterval = (rule?.interval ?: 1).coerceIn(1, maxInterval),
+                repeatWeekdays = rule?.weekdays.orEmpty(), hasUntil = rule?.until != null, until = rule?.until ?: dueDate.adding(days = 84),
+                reminderOverride = task.reminderOverride,
+                attachments = task.attachments.filter { !it.meta.isDeleted }.sortedWith(compareBy({ it.sortIndex }, { it.id })),
+                base = task, keepsUnknownDue = task.due is TaskDue.Unknown, keepsUnknownRepeat = repeatMode == null,
+            )
+        }
+
+        /** A new task. [nextLesson] selects "next lesson" as the due; otherwise the due is the day after [today]. */
         fun new(
             id: EntityID<TaskItem>, today: LocalDate, timetableID: EntityID<Timetable>?, subjectID: EntityID<Subject>? = null,
             nextLesson: NextLesson? = null,
         ): TaskDraft {
             val task = TaskItem(
-                id, EditorEntities.placeholderMeta, title = "", kind = TaskQuickEntry.defaultKind(subjectID), subjectID = subjectID,
-                timetableID = timetableID, due = TaskDue.Date(tomorrow(today)),
+                id, EditorEntities.placeholderMeta, title = "", kind = if (subjectID == null) TaskKind.todo else TaskKind.homework,
+                subjectID = subjectID, timetableID = timetableID, due = TaskDue.Date(tomorrow(today)),
             )
-            val draft = make(task, today, isNew = true)
+            val draft = of(task, today, isNew = true)
             return if (nextLesson == null) draft
             else draft.copy(dueMode = DueMode.nextLesson, nextLesson = nextLesson, dueDate = nextLesson.date)
         }
 
-        internal fun tomorrow(today: LocalDate): LocalDate = today.addingIfValid(days = 1) ?: today
-
-        private fun make(task: TaskItem, today: LocalDate, isNew: Boolean): TaskDraft {
-            val due = task.due
-            val rule = task.repeatRule
-            val link = task.linkedLesson.takeIf { due is TaskDue.Date }
-            val dueDate = due?.date ?: tomorrow(today)
-            val repeatMode = RepeatMode.entries.firstOrNull { it.frequency == rule?.frequency }
-            return TaskDraft(
-                taskID = task.id, isNew = isNew, timetableID = task.timetableID, title = task.title, kind = task.kind, subjectID = task.subjectID,
-                dueMode = when (due) {
-                    is TaskDue.Date -> if (link != null) DueMode.nextLesson else DueMode.date
-                    is TaskDue.DateTime -> DueMode.dateTime
-                    else -> DueMode.none
-                },
-                dueDate = dueDate, dueTime = due?.time ?: defaultDueTime, nextLesson = link?.let(NextLessonResolver::stored),
-                priority = task.priority, notes = task.notes.orEmpty(), subtasks = TaskEdits.liveSubtasks(task).map(::SubtaskDraft),
-                repeatMode = repeatMode ?: RepeatMode.none, repeatInterval = (rule?.interval ?: 1).coerceIn(1, maxInterval),
-                repeatWeekdays = rule?.weekdays.orEmpty(), hasUntil = rule?.until != null, until = rule?.until ?: dueDate.adding(days = 84),
-                reminderOverride = task.reminderOverride,
-                attachments = task.attachments.filter { !it.meta.isDeleted }.sortedWith(compareBy({ it.sortIndex }, { it.id })),
-                base = task, keepsUnknownDue = due is TaskDue.Unknown, keepsUnknownRepeat = repeatMode == null,
-            )
-        }
+        /** Saturates at the last supported date. */
+        private fun tomorrow(today: LocalDate) = today.adding(days = 1)
     }
 }
