@@ -1,7 +1,8 @@
 """Generates the app's own symbols (vector drawables, one closed fill path each) and IconTable.kt.
 Run: py -3 android/tools/icons.py [preview.png]     needs: pip install skia-pathops fonttools (skia-python for the preview)
-Own shapes drawn to the meaning, weight and size of the iOS screenshots; LUCIDE shapes are from Lucide 0.x (ISC, see
-design/licenses). Unit: 1 = 1pt when the text next to it is 17pt. Never paste Apple outlines here."""
+Our own shapes, typed by hand to match the meaning, stroke weight and overall size seen in the iOS screenshots; no outline was
+extracted or auto-traced. Recipes that use LUCIDE start from Lucide 1.96.0 paths (ISC, see
+design/src/main/assets/licenses). Unit: 1 = 1pt when the text next to it is 17pt. Never paste Apple outlines here."""
 import math, pathlib, sys
 import pathops
 from fontTools.pens.basePen import BasePen
