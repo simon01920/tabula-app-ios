@@ -47,6 +47,25 @@ enum ImportFixtures {
                      timetableName: "Rozvrh 2024/25")
     }
 
+    /// A calendar week: each lesson prints its own time, and the times overlap between days.
+    @MainActor static var week: PhotoImportModel {
+        let days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+        let lessons = [(0, "Linear Algebra", "8:00 - 9:40", "A204"), (0, "Programming", "10:00 - 11:40", "PC 1"), (1, "Physics", "9:00 - 10:40", "B12"),
+                       (2, "Linear Algebra", "8:30 - 10:10", "A204"), (3, "Physics", "9:00 - 11:30", "Lab 3"), (4, "English", "10:00 - 11:40", "J21")]
+        let table = RecognizedTable(lines: days.enumerated().map { index, day in
+            RecognizedLine(text: day, box: NormalizedRect(x: 0.1 + 0.18 * Double(index), y: 0.05, width: 0.08, height: 0.02))
+        } + lessons.enumerated().flatMap { index, lesson in
+            [lesson.1, lesson.2, lesson.3].enumerated().map { row, text in
+                let cell = NormalizedRect(x: 0.08 + 0.18 * Double(lesson.0), y: 0.1 + 0.12 * Double(index), width: 0.16, height: 0.1)
+                return RecognizedLine(text: text, box: NormalizedRect(x: cell.x + 0.01, y: cell.y + 0.03 * Double(row), width: 0.12, height: 0.02), cell: cell)
+            }
+        })
+        let review = ImportReview(candidate: TimetableImportParser.parse(table), timetableName: "Semester 1")
+        let flow = PhotoImportModel(stage: .review, image: image, table: table, review: review)
+        flow.initialAnchor = "grid"
+        return flow
+    }
+
     @MainActor static func model(stage: PhotoImportModel.Stage, step: ImportStep = .reading,
                                  anchor: String? = nil) -> PhotoImportModel {
         let flow = PhotoImportModel(stage: stage, step: step, image: image, table: table,
