@@ -1,0 +1,23 @@
+{
+  "system.cancel": "Mégsem",
+  "system.done": "Kész",
+  "system.close": "Bezárás",
+  "system.back": "Vissza",
+  "system.ok": "OK",
+  "system.delete": "Törlés",
+  "system.clear": "Szöveg törlése",
+  "system.decrease": "Csökkentés",
+  "system.increase": "Növelés",
+  "system.moveUp": "Mozgatás felfelé",
+  "system.moveDown": "Mozgatás lefelé",
+  "system.sidebar": "Oldalsáv",
+  "system.sheet": "Lap",
+  "system.previousMonth": "Előző hónap",
+  "system.nextMonth": "Következő hónap",
+  "system.color.grid": "Rács",
+  "system.color.spectrum": "Színkép",
+  "system.color.sliders": "Csúszkák",
+  "system.color.red": "Piros",
+  "system.color.green": "Zöld",
+  "system.color.blue": "Kék"
+}

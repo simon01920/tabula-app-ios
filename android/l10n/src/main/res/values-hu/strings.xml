@@ -94,7 +94,7 @@
     <string name="attachments_delete_message" formatted="false">"Mentéskor törlődik a feladatból. Ha meg szeretné tartani, vesse el a feladat szerkesztését."</string>
     <string name="attachments_delete_title" formatted="false">"Törli ezt a mellékletet?"</string>
     <string name="attachments_empty" formatted="false">"Még nincsenek mellékletek"</string>
-    <string name="attachments_error_folder" formatted="false">"Mappák és csomagok nem csatolhatók. Válasszon egyetlen fájlt, vagy előbb tömörítse a mappát."</string>
+    <string name="attachments_error_folder" formatted="false">"Mappák nem csatolhatók. Válasszon egyetlen fájlt, vagy előbb tömörítse a mappát."</string>
     <string name="attachments_error_generic" formatted="false">"Nem sikerült a fájlt a Tabulába másolni. Próbálja újra."</string>
     <string name="attachments_error_quota" formatted="false">"Ehhez a fájlhoz %1$s kell, de a mellékletek számára már csak %2$s maradt."</string>
     <string name="attachments_error_title" formatted="false">"Nem sikerült hozzáadni a mellékletet"</string>
@@ -686,44 +686,44 @@
     <string name="health_action_openSettings" formatted="false">"Beállítások megnyitása"</string>
     <string name="health_alarmOverflow_title" formatted="false">"Hangosriasztás-korlát"</string>
     <string name="health_alarms_authorized" formatted="false">"Engedélyezve."</string>
-    <string name="health_alarms_denied" formatted="false">"Kikapcsolva a Beállításokban. A hangos riasztások helyett értesítések érkeznek: ha lehet, időérzékenyek, egyébként normálok."</string>
+    <string name="health_alarms_denied" formatted="false">"Kikapcsolva a Beállításokban. A hangos riasztások helyett értesítések érkeznek: ha lehet, prioritásosak, egyébként normálok."</string>
     <string name="health_alarms_notDetermined" formatted="false">"Még nincs engedélyezve. A Tabula akkor kérdez rá, amikor hangos riasztást választasz."</string>
     <string name="health_alarms_title" formatted="false">"Hangos riasztások"</string>
     <string name="health_alarms_unavailable" formatted="false">"Ezen az eszközön nem érhető el."</string>
     <string name="health_backgroundRefresh_available" formatted="false">"Bekapcsolva."</string>
-    <string name="health_backgroundRefresh_denied" formatted="false">"Kikapcsolva: a Tabula csak használat közben frissíti az emlékeztetőket. Kapcsold be a háttérfrissítést a Beállításokban."</string>
+    <string name="health_backgroundRefresh_denied" formatted="false">"Kikapcsolva: a Tabula csak használat közben frissíti az emlékeztetőket. Engedélyezd a háttérbeli akkumulátorhasználatot a Beállításokban."</string>
     <string name="health_backgroundRefresh_restricted" formatted="false">"Ezen az eszközön korlátozva."</string>
-    <string name="health_backgroundRefresh_title" formatted="false">"Háttérfrissítés"</string>
+    <string name="health_backgroundRefresh_title" formatted="false">"Háttérben futás"</string>
     <string name="health_checks_title" formatted="false">"Ellenőrzések"</string>
-    <string name="health_focus_detail" formatted="false">"Ha Fókusz közben is szeretnél emlékeztetőket kapni, add hozzá a Tabulát az engedélyezett alkalmazásokhoz a Beállítások → Fókusz menüben. A hangos riasztások mindig megszólalnak."</string>
-    <string name="health_focus_title" formatted="false">"Fókusz"</string>
-    <string name="health_hiddenApp_detail" formatted="false">"A hangos riasztások nem szólalnak meg, ha a Tabula el van rejtve vagy Face ID-val van zárolva."</string>
-    <string name="health_hiddenApp_title" formatted="false">"Elrejtett vagy zárolt alkalmazás"</string>
+    <string name="health_focus_detail" formatted="false">"Ha Ne zavarjanak módban is szeretnél emlékeztetőket kapni, engedélyezd a Tabulát a mód beállításaiban. A hangos riasztások megszólalnak, hacsak ott ki nem kapcsolod az ébresztéseket."</string>
+    <string name="health_focus_title" formatted="false">"Ne zavarjanak"</string>
+    <string name="health_hiddenApp_detail" formatted="false">"A hangos riasztások nem szólalnak meg, ha a Tabulát kényszerítve leállították, vagy zárolt privát területen van."</string>
+    <string name="health_hiddenApp_title" formatted="false">"Leállított vagy zárolt alkalmazás"</string>
     <string name="health_lowPower_off" formatted="false">"Kikapcsolva."</string>
     <string name="health_lowPower_on" formatted="false">"Bekapcsolva: a háttérfrissítések szünetelnek. Nyisd meg néha a Tabulát, hogy az emlékeztetők naprakészek maradjanak."</string>
     <string name="health_lowPower_title" formatted="false">"Alacsony fogyasztású mód"</string>
     <string name="health_notifications_authorized" formatted="false">"Engedélyezve."</string>
     <string name="health_notifications_denied" formatted="false">"Kikapcsolva a Beállításokban. A Tabula nem tud emlékeztetőket küldeni."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Még nincs engedélyezve. A Tabula egyszer rákérdez, amikor először mentesz egy emlékeztetővel rendelkező feladatot vagy vizsgát. Az értesítéseket itt is engedélyezheted."</string>
-    <string name="health_notifications_provisional" formatted="false">"Csendben érkeznek az Értesítési központba, hang és szalaghirdetés nélkül."</string>
+    <string name="health_notifications_provisional" formatted="false">"Csendben érkeznek az értesítési felületre, hang és felugró ablak nélkül."</string>
     <string name="health_notifications_title" formatted="false">"Értesítések"</string>
-    <string name="health_pending_detail" formatted="false">"Ütemezve: %1$d (iOS-korlát: %2$d)"</string>
+    <string name="health_pending_detail" formatted="false">"Ütemezve: %1$d (korlát: %2$d)"</string>
     <string name="health_pending_title" formatted="false">"Ütemezett emlékeztetők"</string>
     <string name="health_saturation_title" formatted="false">"Emlékeztetőkorlát"</string>
-    <string name="health_silentMode_detail" formatted="false">"Néma módban az értesítések nem adnak hangot. Csak a hangos riasztások szólalnak meg. A néma módot a Művelet gombbal vagy a Vezérlőközpontban kapcsolhatod."</string>
+    <string name="health_silentMode_detail" formatted="false">"Néma módban az értesítések nem adnak hangot. Csak a hangos riasztások szólalnak meg. A néma módot a hangerőgombokkal vagy a Gyorsbeállításokban kapcsolhatod."</string>
     <string name="health_silentMode_title" formatted="false">"Néma mód"</string>
     <string name="health_status_info" formatted="false">"Infó"</string>
     <string name="health_status_ok" formatted="false">"OK"</string>
     <string name="health_status_problem" formatted="false">"Hiba"</string>
     <string name="health_status_warning" formatted="false">"Ellenőrzendő"</string>
-    <string name="health_summary_footer" formatted="false">"Végül az iOS dönt. Küldj egy tesztet, hogy biztos legyél."</string>
+    <string name="health_summary_footer" formatted="false">"Végül az Android dönt. Küldj egy tesztet, hogy biztos legyél."</string>
     <string name="health_summary_ok" formatted="false">"Az emlékeztetőknek működniük kell"</string>
     <string name="health_summary_problem" formatted="false">"Az emlékeztetők nem biztos, hogy megérkeznek"</string>
     <string name="health_summary_warning" formatted="false">"Néhány dolgot érdemes ellenőrizni"</string>
     <string name="health_technical_title" formatted="false">"Műszaki részletek"</string>
     <string name="health_test_alarm" formatted="false">"Teszt riasztás küldése"</string>
     <string name="health_test_alarm_failed" formatted="false">"A teszt riasztást nem sikerült beütemezni."</string>
-    <string name="health_test_alarm_limit" formatted="false">"Az iOS-ben jelenleg nincs hely újabb riasztásnak."</string>
+    <string name="health_test_alarm_limit" formatted="false">"Az Androidon jelenleg nincs hely újabb riasztásnak."</string>
     <string name="health_test_alarm_notAuthorized" formatted="false">"A hangos riasztások még nincsenek engedélyezve."</string>
     <string name="health_test_alarm_sent" formatted="false">"Beütemezve. Körülbelül egy perc múlva szólal meg."</string>
     <string name="health_test_notification" formatted="false">"Teszt értesítés küldése"</string>
@@ -731,15 +731,15 @@
     <string name="health_test_notification_sent" formatted="false">"Elküldve. Néhány másodpercen belül megérkezik."</string>
     <string name="health_tests_footer" formatted="false">"A teszt értesítés néhány másodpercen belül megérkezik. Zárold le a telefont, hogy lásd, hogyan néz ki a zárolt képernyőn. A teszt riasztás egy perc múlva szólal meg."</string>
     <string name="health_tests_title" formatted="false">"Teszt"</string>
-    <string name="health_timeSensitive_disabled" formatted="false">"Kikapcsolva: az időérzékeny emlékeztetők normál emlékeztetőként érkeznek."</string>
-    <string name="health_timeSensitive_enabled" formatted="false">"Engedélyezve: a fontos emlékeztetők áttörhetik a Fókuszt."</string>
-    <string name="health_timeSensitive_notSupported" formatted="false">"Az alkalmazás ezen verziójában nem érhető el: az időérzékeny emlékeztetők normál emlékeztetőként érkeznek."</string>
-    <string name="health_timeSensitive_title" formatted="false">"Időérzékeny"</string>
-    <string name="import_ai_footer_available" formatted="false">"A Tabula az Apple Intelligence-t használja ezen az eszközön, hogy ellenőrizze a bizonytalan cellákat."</string>
-    <string name="import_ai_footer_device" formatted="false">"Ez az eszköz nem támogatja az Apple Intelligence-t. Az importálás így is működik; a bizonytalan cellákat te ellenőrzöd."</string>
-    <string name="import_ai_footer_language" formatted="false">"Az Apple Intelligence még nem támogatja ezt a nyelvet. Az importálás így is működik; a bizonytalan cellákat te ellenőrzöd."</string>
-    <string name="import_ai_footer_notEnabled" formatted="false">"Kapcsold be az Apple Intelligence-t a Beállítások appban, hogy a Tabula használhassa. Az importálás nélküle is működik."</string>
-    <string name="import_ai_footer_notReady" formatted="false">"Az Apple Intelligence még készül ezen az eszközön. Addig az importálás nélküle működik."</string>
+    <string name="health_timeSensitive_disabled" formatted="false">"Kikapcsolva: a prioritásos emlékeztetők normál emlékeztetőként érkeznek."</string>
+    <string name="health_timeSensitive_enabled" formatted="false">"Engedélyezve: a fontos emlékeztetők áttörhetik a Ne zavarjanak módot."</string>
+    <string name="health_timeSensitive_notSupported" formatted="false">"Az alkalmazás ezen verziójában nem érhető el: a prioritásos emlékeztetők normál emlékeztetőként érkeznek."</string>
+    <string name="health_timeSensitive_title" formatted="false">"Prioritásos"</string>
+    <string name="import_ai_footer_available" formatted="false">"A Tabula eszközön futó MI-t használ, hogy ellenőrizze a bizonytalan cellákat."</string>
+    <string name="import_ai_footer_device" formatted="false">"Az eszközön futó MI nem érhető el ezen az eszközön. Az importálás így is működik; a bizonytalan cellákat te ellenőrzöd."</string>
+    <string name="import_ai_footer_language" formatted="false">"Az eszközön futó MI még nem támogatja ezt a nyelvet. Az importálás így is működik; a bizonytalan cellákat te ellenőrzöd."</string>
+    <string name="import_ai_footer_notEnabled" formatted="false">"Kapcsold be az eszközön futó MI-t a Beállítások appban, hogy a Tabula használhassa. Az importálás nélküle is működik."</string>
+    <string name="import_ai_footer_notReady" formatted="false">"Az eszközön futó MI még készül. Addig az importálás nélküle működik."</string>
     <string name="import_ai_status_available" formatted="false">"Elérhető"</string>
     <string name="import_ai_status_device" formatted="false">"Ezen az eszközön nem"</string>
     <string name="import_ai_status_language" formatted="false">"A nyelv nem támogatott"</string>
@@ -747,7 +747,7 @@
     <string name="import_ai_status_notReady" formatted="false">"Előkészítés"</string>
     <string name="import_approve_title" formatted="false">"Órarend hozzáadása"</string>
     <string name="import_camera_denied" formatted="false">"Engedélyezd a Tabulának a kamerát a Beállításokban, vagy válassz inkább fotót vagy fájlt."</string>
-    <string name="import_capture_ai" formatted="false">"Az Apple Intelligence-t használja ezen az eszközön"</string>
+    <string name="import_capture_ai" formatted="false">"MI-t használ ezen az eszközön"</string>
     <string name="import_capture_file" formatted="false">"Fájl kiválasztása"</string>
     <string name="import_capture_footer" formatted="false">"A szöveget ez az eszköz olvassa be. Semmi sem kerül feltöltésre."</string>
     <string name="import_capture_headline" formatted="false">"Fotóból órarend"</string>
@@ -795,7 +795,7 @@
     <string name="import_pdf_pages_failed_title" formatted="false">"Az oldalak nem jeleníthetők meg"</string>
     <string name="import_pdf_pages_title" formatted="false">"Oldal kiválasztása"</string>
     <string name="import_processing_footer" formatted="false">"Minden ezen az eszközön történik."</string>
-    <string name="import_processing_footer_ai" formatted="false">"Az Apple Intelligence-t használja ezen az eszközön. Semmi sem kerül feltöltésre."</string>
+    <string name="import_processing_footer_ai" formatted="false">"MI-t használ ezen az eszközön. Semmi sem kerül feltöltésre."</string>
     <string name="import_processing_title" formatted="false">"Órarend beolvasása"</string>
     <string name="import_question_abbreviation" formatted="false">"A(z) „%1$s” jelentése %2$s?"</string>
     <plurals name="import_question_appliesTo">
@@ -814,7 +814,7 @@
     <string name="import_question_weekA_this" formatted="false">"Ez a hét"</string>
     <string name="import_reason_abbreviation" formatted="false">"A tantárgy rövidítés lehet."</string>
     <string name="import_reason_ambiguousSplit" formatted="false">"A szöveget nem sikerült tantárgyra, teremre és tanárra bontani."</string>
-    <string name="import_reason_normaliser" formatted="false">"Az Apple Intelligence módosítást javasolt. Ellenőrizd."</string>
+    <string name="import_reason_normaliser" formatted="false">"Az eszközön futó MI módosítást javasolt. Ellenőrizd."</string>
     <string name="import_reason_ocrConfusion" formatted="false">"A hasonló betűk és számjegyek összekeveredhettek."</string>
     <string name="import_reason_ocrLow" formatted="false">"A szöveg nehezen volt olvasható."</string>
     <string name="import_reason_timeConflict" formatted="false">"Átfedésben van egy másik órával, vagy nem illik az időpontokhoz."</string>
@@ -1128,13 +1128,13 @@
     <string name="reminder_test_alarmTitle" formatted="false">"Tabula tesztriasztás"</string>
     <string name="reminder_test_body" formatted="false">"Ha ezt látod, a Tabula emlékeztetői működnek."</string>
     <string name="reminder_test_title" formatted="false">"Teszt-emlékeztető"</string>
-    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Túl sok riasztás van beállítva, ezért ez időérzékeny értesítésként érkezik."</string>
-    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"A riasztások ki vannak kapcsolva a Beállításokban, ezért ez az emlékeztető időérzékeny értesítésként érkezik."</string>
-    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"A Tabula nem állíthat be riasztásokat, ezért ez az emlékeztető időérzékeny értesítésként érkezik."</string>
+    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Túl sok riasztás van beállítva, ezért ez prioritásos értesítésként érkezik."</string>
+    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"A riasztások ki vannak kapcsolva a Beállításokban, ezért ez az emlékeztető prioritásos értesítésként érkezik."</string>
+    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"A Tabula nem állíthat be riasztásokat, ezért ez az emlékeztető prioritásos értesítésként érkezik."</string>
     <string name="reminder_tierChange_followUpNeverAlarm" formatted="false">"A követő emlékeztetők sosem szólalnak meg riasztásként."</string>
     <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"Ez az emlékeztető jóval az esemény előtt érkezik, ezért normál értesítésként jön."</string>
-    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"A javasolt emlékeztetők sosem szólalnak meg riasztásként, ezért ez időérzékeny értesítésként érkezik."</string>
-    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Az időérzékeny értesítések ki vannak kapcsolva, ezért ez az emlékeztető normál értesítésként érkezik."</string>
+    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"A javasolt emlékeztetők sosem szólalnak meg riasztásként, ezért ez prioritásos értesítésként érkezik."</string>
+    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"A prioritásos értesítések ki vannak kapcsolva, ezért ez az emlékeztető normál értesítésként érkezik."</string>
     <string name="reminder_tierChange_unknownTier" formatted="false">"Ez az emlékeztető a Tabula egy újabb verziójának beállítását használja, ezért normál értesítésként érkezik."</string>
     <plurals name="reminders_followUp_afterHours">
         <item quantity="one">"%1$d óra"</item>
@@ -1192,13 +1192,13 @@
     <string name="reminders_permission_allow" formatted="false">"Értesítések engedélyezése"</string>
     <string name="reminders_permission_delivered_title" formatted="false">"Mit fogsz kapni"</string>
     <string name="reminders_permission_denied" formatted="false">"Az értesítések ki vannak kapcsolva a Tabulánál. Nyisd meg a Beállításokat a bekapcsoláshoz."</string>
-    <string name="reminders_permission_footer" formatted="false">"Ezt bármikor megváltoztathatod az iOS Beállításokban."</string>
+    <string name="reminders_permission_footer" formatted="false">"Ezt bármikor megváltoztathatod az Android Beállításaiban."</string>
     <string name="reminders_permission_notNow" formatted="false">"Most nem"</string>
     <string name="reminders_permission_point_control" formatted="false">"Csak az, amit a Beállításokban kiválasztasz. Nincs reklám, semmi más."</string>
     <string name="reminders_permission_point_due" formatted="false">"Emlékeztetők a házi feladatokról, beadandókról és teendőkről a határidő előtt"</string>
     <string name="reminders_permission_point_exams" formatted="false">"Emlékeztetők a vizsgák előtt, és ha bekapcsolod, az órák előtt is"</string>
     <string name="reminders_permission_title" formatted="false">"Értesítések engedélyezése"</string>
-    <string name="reminders_permission_why" formatted="false">"Hogy időben emlékeztethessen, a Tabulának engedélyre van szüksége az értesítések küldéséhez. Az iOS ezután rákérdez."</string>
+    <string name="reminders_permission_why" formatted="false">"Hogy időben emlékeztethessen, a Tabulának engedélyre van szüksége az értesítések küldéséhez. Az Android ezután rákérdez."</string>
     <string name="reminders_quiet_end" formatted="false">"Eddig"</string>
     <string name="reminders_quiet_rule" formatted="false">"Csendes órák ehhez a típushoz"</string>
     <string name="reminders_quiet_rule_footer" formatted="false">"Az ebbe az idősávba eső emlékeztetők a végére tolódnak. Ha ez a határidő utánra esne, az emlékeztető kimarad."</string>
@@ -1214,12 +1214,12 @@
     </plurals>
     <string name="reminders_tier_alarm_footer" formatted="false">"Csak az itt beállított időpontokban szólal meg, és csak a saját magad létrehozta emlékeztetőknél. Külön engedélyt igényel. Az ismételt emlékeztetők sosem hangos riasztások, és az ehhez a típushoz tartozó csendes órák továbbra is érvényesek."</string>
     <string name="reminders_tier_proOnly" formatted="false">"A Tabula Pro része."</string>
-    <string name="reminders_tier_timeSensitive_off" formatted="false">"Az időérzékeny az emlékeztetők beállításaiban ki van kapcsolva, ezért ezek normálként érkeznek."</string>
+    <string name="reminders_tier_timeSensitive_off" formatted="false">"A prioritásos az emlékeztetők beállításaiban ki van kapcsolva, ezért ezek normálként érkeznek."</string>
     <plurals name="reminders_tier_timeSensitive_policy">
         <item quantity="one">"Csak a tételhez képest legfeljebb %1$d percen belül használatos. A korábbi emlékeztetők normálként érkeznek."</item>
         <item quantity="other">"Csak a tételhez képest legfeljebb %1$d percen belül használatos. A korábbi emlékeztetők normálként érkeznek."</item>
     </plurals>
-    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Ez az emlékeztető Időérzékeny kézbesítésre van állítva, de a Tabula ezen verziója ezt nem kínálja. Normál értesítésként érkezik."</string>
+    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Ez az emlékeztető Prioritásos kézbesítésre van állítva, de a Tabula ezen verziója ezt nem kínálja. Normál értesítésként érkezik."</string>
     <string name="reminders_tier_title" formatted="false">"Hogyan érkezik"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Elrejti ezt a sávot, a mintaadatok megmaradnak."</string>
     <string name="sample_banner_remove" formatted="false">"Eltávolítás"</string>
@@ -1285,7 +1285,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Köszönetnyilvánítás"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Visszajelzés küldése"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Az órarendjeid az eszközödön maradnak, és ha bekapcsolod az iCloud-szinkronizálást, a saját iCloudodban. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Az órarendjeid az eszközödön maradnak, és ha bekapcsolod a Google Drive-szinkronizálást, a saját Google Drive-od egy privát alkalmazásmappájában is. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."</string>
     <string name="settings_about_privacy_title" formatted="false">"Adatvédelem"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Adatvédelmi irányelvek"</string>
     <string name="settings_about_rate" formatted="false">"Tabula értékelése"</string>
@@ -1310,7 +1310,7 @@
     <string name="settings_absences_title" formatted="false">"Hiányzások"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Előnézet"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"A Tabula ide ment egy másolatot az adataidról, mielőtt egy visszaállítás lecserélné őket. Minden fajtából legalább az 5 legújabb másolatot megtartja, a régebbieket 30 nap után törli. Koppints egy másolatra a megosztáshoz vagy a Fájlokba mentéshez; ha vissza szeretnél térni hozzá, használd a Visszaállítás mentésből… gombot."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"A Tabula ide ment egy másolatot az adataidról, mielőtt egy visszaállítás lecserélné őket. Minden fajtából legalább az 5 legújabb másolatot megtartja, a régebbieket 30 nap után törli. Koppints egy másolatra a megosztáshoz vagy a fájlként való mentéshez; ha vissza szeretnél térni hozzá, használd a Visszaállítás mentésből… gombot."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatikus másolatok"</string>
     <string name="settings_backup_done_merged" formatted="false">"A mentés egyesítve lett az eszközön lévő adatokkal."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Az eszközön most a mentés adatai vannak. A korábbi adataid másolata az Automatikus másolatok között található."</string>
@@ -1383,23 +1383,23 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Órák sorokban"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"A napok felül futnak, az órák lefelé."</string>
     <string name="settings_gridLayout_title" formatted="false">"Rács elrendezése"</string>
-    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"A Tabula iCloudban tárolt adatai törlődtek. Az ezen az eszközön lévő adataid megmaradtak. Az újbóli feltöltéshez kapcsold be az iCloud-szinkronizálást."</string>
-    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Néhány elem túl nagy az iCloudhoz, ezért csak ezen az eszközön marad."</string>
+    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"A Tabula Google Drive-on tárolt adatai törlődtek. Az ezen az eszközön lévő adataid megmaradtak. Az újbóli feltöltéshez kapcsold be a Google Drive-szinkronizálást."</string>
+    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Néhány elem túl nagy a Google Drive-hoz, ezért csak ezen az eszközön marad."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Egy másik eszköz a Tabula újabb verzióját használja. Frissítsd a Tabulát, hogy minden szinkronizálódjon."</string>
-    <string name="settings_icloud_status_noAccount" formatted="false">"Jelentkezz be az iCloudba a Beállítások alkalmazásban, hogy szinkronizálhass a többi eszközöddel."</string>
+    <string name="settings_icloud_status_noAccount" formatted="false">"Jelentkezz be a Google-fiókodba, hogy szinkronizálhass a többi eszközöddel."</string>
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Még nincs szinkronizálva."</string>
-    <string name="settings_icloud_status_off" formatted="false">"Az adataid ezen az eszközön maradnak, és nem kerülnek az iCloudba."</string>
-    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Megtelt az iCloud-tárhelyed. Szabadíts fel helyet a Beállítások alkalmazásban a szinkronizálás folytatásához."</string>
+    <string name="settings_icloud_status_off" formatted="false">"Az adataid ezen az eszközön maradnak, és nem kerülnek a Google Drive-ra."</string>
+    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Megtelt a Google Drive-tárhelyed. Szabadíts fel helyet a Google-fiókodban a szinkronizálás folytatásához."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Utolsó szinkronizálás: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Szinkronizálás…"</string>
-    <string name="settings_icloud_title" formatted="false">"iCloud-szinkronizálás"</string>
-    <string name="settings_icloud_unavailable_footer" formatted="false">"Az iCloud-szinkronizálás az App Store-verzióval érkezik. Addig az adataid ezen az eszközön maradnak."</string>
+    <string name="settings_icloud_title" formatted="false">"Google Drive-szinkronizálás"</string>
+    <string name="settings_icloud_unavailable_footer" formatted="false">"A Google Drive-szinkronizálás ebben a verzióban még nem érhető el. Az adataid ezen az eszközön maradnak; biztonsági mentési fájllal viheted át őket."</string>
     <string name="settings_icloud_unavailable_value" formatted="false">"Nem érhető el"</string>
-    <string name="settings_import_ai_header" formatted="false">"Apple Intelligence"</string>
+    <string name="settings_import_ai_header" formatted="false">"Eszközön futó MI"</string>
     <string name="settings_import_ai_status" formatted="false">"Állapot"</string>
     <string name="settings_import_footer" formatted="false">"Nyomtatott órarend, képernyőkép vagy PDF beolvasása."</string>
     <string name="settings_import_model_download" formatted="false">"Letöltés"</string>
-    <string name="settings_import_model_explanation" formatted="false">"Kis nyelvi modell, amely ezen az eszközön fut, és minden nyelven segít beolvasni az órarendet, azokon is, amelyeket az Apple Intelligence nem támogat."</string>
+    <string name="settings_import_model_explanation" formatted="false">"Kis nyelvi modell, amely ezen az eszközön fut, és minden nyelven segít beolvasni az órarendet."</string>
     <string name="settings_import_model_footer" formatted="false">"Csak akkor töltődik le, ha te úgy döntesz, lehetőleg Wi-Fi-n. A képeid sosem hagyják el ezt az eszközt."</string>
     <string name="settings_import_model_header" formatted="false">"Felismerő modell"</string>
     <string name="settings_import_model_size" formatted="false">"Letöltési méret"</string>
@@ -1407,15 +1407,15 @@
     <string name="settings_import_model_status" formatted="false">"Állapot"</string>
     <string name="settings_import_model_status_later" formatted="false">"Egy későbbi verzióban érhető el"</string>
     <string name="settings_import_title" formatted="false">"Importálás"</string>
-    <string name="settings_language_footer" formatted="false">"A Tabula azt a nyelvet használja, amelyet az iOS Beállítások alkalmazásban választasz neki."</string>
+    <string name="settings_language_footer" formatted="false">"A Tabula azt a nyelvet használja, amelyet az Android Beállításaiban választasz neki."</string>
     <string name="settings_language_title" formatted="false">"Nyelv"</string>
     <string name="settings_liveActivities_autoStart" formatted="false">"Automatikus indítás"</string>
-    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Amíg a Tabula nyitva van, beütemezi a következő élő tevékenységet, hogy magától induljon 15 perccel az első óra előtt vagy a vizsga reggelén. Az iOS minden indítást értesítésként jelez."</string>
-    <string name="settings_liveActivities_disabled" formatted="false">"Az élő tevékenységek ki vannak kapcsolva a Tabula számára. A Beállítások appban kapcsolhatod be őket."</string>
+    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Amíg a Tabula nyitva van, beütemezi a következő élő frissítést, hogy magától induljon 15 perccel az első óra előtt vagy a vizsga reggelén. Minden indítás értesítésként érkezik."</string>
+    <string name="settings_liveActivities_disabled" formatted="false">"Az élő frissítések ki vannak kapcsolva a Tabula számára. A Beállítások appban kapcsolhatod be őket."</string>
     <string name="settings_liveActivities_exam" formatted="false">"Vizsganap"</string>
-    <string name="settings_liveActivities_footer" formatted="false">"A zárolási képernyőn és a Dynamic Islandben mutatják az aktuális órát a hátralévő idővel, a vizsga napján pedig a visszaszámlálást a kezdetéig. Akkor indulnak, ha röviddel az órák előtt vagy alatt megnyitod a Tabula appot."</string>
+    <string name="settings_liveActivities_footer" formatted="false">"A zárolási képernyőn és az állapotsorban mutatják az aktuális órát a hátralévő idővel, a vizsga napján pedig a visszaszámlálást a kezdetéig. Akkor indulnak, ha röviddel az órák előtt vagy alatt megnyitod a Tabula appot."</string>
     <string name="settings_liveActivities_lesson" formatted="false">"Aktuális óra"</string>
-    <string name="settings_liveActivities_title" formatted="false">"Élő tevékenységek"</string>
+    <string name="settings_liveActivities_title" formatted="false">"Élő frissítések"</string>
     <string name="settings_pro_active" formatted="false">"Aktív"</string>
     <string name="settings_pro_active_detail" formatted="false">"Minden funkció elérhető"</string>
     <string name="settings_pro_tier_free" formatted="false">"Ingyenes"</string>
@@ -1426,9 +1426,9 @@
     <string name="settings_profile_secondary" formatted="false">"Középiskola / gimnázium"</string>
     <string name="settings_profile_university" formatted="false">"Egyetem / főiskola"</string>
     <string name="settings_reminder_health_title" formatted="false">"Emlékeztetők ellenőrzése"</string>
-    <string name="settings_reminders_alarm_detail" formatted="false">"Úgy szól, mint egy ébresztőóra, akkor is, ha a telefon néma módban van vagy Fókusz be van kapcsolva. Engedélyed kell hozzá, és Pro funkció."</string>
+    <string name="settings_reminders_alarm_detail" formatted="false">"Úgy szól, mint egy ébresztőóra, akkor is, ha a telefon néma vagy Ne zavarjanak módban van. Engedélyed kell hozzá, és Pro funkció."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Hangos riasztás"</string>
-    <string name="settings_reminders_alarms_footer" formatted="false">"A hangos riasztás a néma kapcsoló és a Fókusz ellenére is megszólal, de csak a választott időpontokban. Az iOS külön engedélyt kér. Típusonként vagy tételenként választhatod."</string>
+    <string name="settings_reminders_alarms_footer" formatted="false">"A hangos riasztás néma és Ne zavarjanak módban is megszólal, de csak a választott időpontokban. Az Android külön engedélyt kérhet. Típusonként vagy tételenként választhatod."</string>
     <string name="settings_reminders_alarms_toggle" formatted="false">"Hangos riasztások engedélyezése"</string>
     <string name="settings_reminders_delivery_row" formatted="false">"Emlékeztetők tesztelése és hibaelhárítás"</string>
     <string name="settings_reminders_delivery_title" formatted="false">"Kézbesítés ellenőrzése"</string>
@@ -1436,20 +1436,20 @@
     <string name="settings_reminders_later" formatted="false">"Az emlékeztetők beállítása egy későbbi frissítésben érkezik. Még semmi sincs ütemezve, és a Tabula nem kért engedélyt."</string>
     <string name="settings_reminders_quiet_footer" formatted="false">"A csendes órák alatti emlékeztetők a végükig várnak. A hangos riasztások figyelmen kívül hagyják ezeket az órákat."</string>
     <string name="settings_reminders_quiet_toggle" formatted="false">"Csendes órák minden emlékeztetőhöz"</string>
-    <string name="settings_reminders_standard_detail" formatted="false">"Egy szokásos értesítés. Úgy érkezik, mint bármely más alkalmazásértesítés, és a Fókusz visszatarthatja."</string>
+    <string name="settings_reminders_standard_detail" formatted="false">"Egy szokásos értesítés. Úgy érkezik, mint bármely más alkalmazásértesítés, és a Ne zavarjanak mód visszatarthatja."</string>
     <string name="settings_reminders_standard_title" formatted="false">"Normál"</string>
     <plurals name="settings_reminders_summary_on">
         <item quantity="one">"%1$d bekapcsolva"</item>
         <item quantity="other">"%1$d bekapcsolva"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Az időérzékeny áttörheti a Fókuszt, de a néma kapcsolót nem. Az ennél a korlátnál korábbi emlékeztetők normálként érkeznek."</string>
+    <string name="settings_reminders_timeSensitive_footer" formatted="false">"A prioritásos engedéllyel áttörheti a Ne zavarjanak módot, de a néma módot nem. Az ennél a korlátnál korábbi emlékeztetők normálként érkeznek."</string>
     <plurals name="settings_reminders_timeSensitive_lead">
         <item quantity="one">"Csak a tételhez képest %1$d percen belül"</item>
         <item quantity="other">"Csak a tételhez képest %1$d percen belül"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Időérzékeny engedélyezése"</string>
-    <string name="settings_reminders_timesensitive_detail" formatted="false">"Azonnal megérkezik, és átjuthat a Fókuszon vagy az értesítési összefoglalón, ha az iOS Beállításokban engedélyezed a Tabula időérzékeny értesítéseit."</string>
-    <string name="settings_reminders_timesensitive_title" formatted="false">"Időérzékeny"</string>
+    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Prioritásos engedélyezése"</string>
+    <string name="settings_reminders_timesensitive_detail" formatted="false">"Azonnal megérkezik, és átjuthat a Ne zavarjanak módon, ha az Android Beállításaiban ezt engedélyezed a Tabula prioritásos értesítéseinek."</string>
+    <string name="settings_reminders_timesensitive_title" formatted="false">"Prioritásos"</string>
     <string name="settings_reminders_title" formatted="false">"Emlékeztetők"</string>
     <string name="settings_schooltype_title" formatted="false">"Iskolatípus"</string>
     <string name="settings_section_general" formatted="false">"Általános"</string>
@@ -1626,17 +1626,38 @@
     <string name="store_banner_restored_title" formatted="false">"Az adatok biztonsági mentésből lettek visszaállítva"</string>
     <string name="store_banner_saveFailed_message" formatted="false">"A módosításaid addig megmaradnak, amíg a Tabula nyitva van, és a mentést a következő módosításnál újra megpróbáljuk. Ellenőrizd, hogy van-e szabad hely az eszközödön."</string>
     <string name="store_banner_saveFailed_title" formatted="false">"A mentés nem sikerült"</string>
-    <string name="store_problem_newerVersion_message" formatted="false">"Az adataidat a Tabula egy újabb verziója mentette. Frissítsd az alkalmazást az App Store-ból a megnyitáshoz."</string>
+    <string name="store_problem_newerVersion_message" formatted="false">"Az adataidat a Tabula egy újabb verziója mentette. Frissítsd az alkalmazást a Google Playről a megnyitáshoz."</string>
     <string name="store_problem_newerVersion_title" formatted="false">"Frissítsd a Tabulát"</string>
     <string name="store_problem_other_message" formatted="false">"Valami hiba történt az órarended olvasásakor. Semmi sem lett törölve. Próbáld újraindítani a Tabulát."</string>
     <string name="store_problem_other_title" formatted="false">"Az adatok nem tölthetők be"</string>
-    <string name="store_problem_unrecoverable_message" formatted="false">"A Tabula nem tudta beolvasni az órarendedet és annak biztonsági mentését sem. Semmi sem lett törölve. Az iCloudból vagy biztonsági mentési fájlból való visszaállítás egy későbbi verzióban lesz elérhető."</string>
+    <string name="store_problem_unrecoverable_message" formatted="false">"A Tabula nem tudta beolvasni az órarendedet és annak biztonsági mentését sem. Semmi sem lett törölve. A Google Drive-ról vagy biztonsági mentési fájlból való visszaállítás egy későbbi verzióban lesz elérhető."</string>
     <string name="store_problem_unrecoverable_title" formatted="false">"Az adatok nem nyithatók meg"</string>
     <string name="sync_firstSync_keepThisDevice" formatted="false">"Az eszköz megtartása"</string>
     <string name="sync_firstSync_merge" formatted="false">"Egyesítés"</string>
     <string name="sync_firstSync_message" formatted="false">"Az Egyesítés mindkét oldalról mindent megtart. A többi lehetőség törli azokat az elemeket, amelyek csak a másik oldalon vannak."</string>
-    <string name="sync_firstSync_title" formatted="false">"Adatok ezen az eszközön és az iCloudban"</string>
-    <string name="sync_firstSync_useICloud" formatted="false">"iCloud használata"</string>
+    <string name="sync_firstSync_title" formatted="false">"Adatok ezen az eszközön és a Google Drive-on"</string>
+    <string name="sync_firstSync_useICloud" formatted="false">"Google Drive használata"</string>
+    <string name="system_back" formatted="false">"Vissza"</string>
+    <string name="system_cancel" formatted="false">"Mégsem"</string>
+    <string name="system_clear" formatted="false">"Szöveg törlése"</string>
+    <string name="system_close" formatted="false">"Bezárás"</string>
+    <string name="system_color_blue" formatted="false">"Kék"</string>
+    <string name="system_color_green" formatted="false">"Zöld"</string>
+    <string name="system_color_grid" formatted="false">"Rács"</string>
+    <string name="system_color_red" formatted="false">"Piros"</string>
+    <string name="system_color_sliders" formatted="false">"Csúszkák"</string>
+    <string name="system_color_spectrum" formatted="false">"Színkép"</string>
+    <string name="system_decrease" formatted="false">"Csökkentés"</string>
+    <string name="system_delete" formatted="false">"Törlés"</string>
+    <string name="system_done" formatted="false">"Kész"</string>
+    <string name="system_increase" formatted="false">"Növelés"</string>
+    <string name="system_moveDown" formatted="false">"Mozgatás lefelé"</string>
+    <string name="system_moveUp" formatted="false">"Mozgatás felfelé"</string>
+    <string name="system_nextMonth" formatted="false">"Következő hónap"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Előző hónap"</string>
+    <string name="system_sheet" formatted="false">"Lap"</string>
+    <string name="system_sidebar" formatted="false">"Oldalsáv"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"kész"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"nem kész"</string>
     <string name="tasks_action_complete" formatted="false">"Megjelölés késznek"</string>
@@ -1942,8 +1963,8 @@
     <string name="validation_schoolDaysMismatch" formatted="false">"A váltakozás tanítási napjai nem egyeznek az órarend által mutatott napokkal."</string>
     <string name="validation_unknownValue" formatted="false">"Ez a tétel a Tabula egy újabb verziójából származó elemet használ."</string>
     <string name="validation_unsupportedSchemaVersion" formatted="false">"Ezeket az adatokat az alkalmazás egy másik verziója hozta létre."</string>
-    <string name="watch_open_noSnapshot" formatted="false">"Az órarend itt jelenik meg, amint az iPhone elküldi."</string>
-    <string name="watch_open_title" formatted="false">"Tabula megnyitása az iPhone-on"</string>
+    <string name="watch_open_noSnapshot" formatted="false">"Az órarend itt jelenik meg, amint a telefon elküldi."</string>
+    <string name="watch_open_title" formatted="false">"Tabula megnyitása a telefonon"</string>
     <string name="widget_countdown_inPhrase" formatted="false">"%1$s múlva"</string>
     <string name="widget_countdown_left" formatted="false">"van hátra"</string>
     <string name="widget_countdown_leftPhrase" formatted="false">"%1$s van hátra"</string>

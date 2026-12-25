@@ -3,6 +3,7 @@
 #   run.sh verify <dir>   decode every <name>.share.txt in <dir> (made by Kotlin) and compare with android/golden
 #   run.sh cells <dir>    find the cells of every <name>.ppm in <dir>; writes <name>.cells.txt beside it
 #   run.sh fuzz <n> <seed> <file>  a longer import-fuzz.json; test it with TABULA_FUZZ=<file> bash android/gw :core:test
+#   run.sh formats        only formats.json (dates, times, numbers per locale)
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 # shellcheck source=../../../scripts/lib/toolchain.sh

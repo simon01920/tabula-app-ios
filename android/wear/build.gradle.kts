@@ -4,7 +4,7 @@ plugins {
 }
 android {
     namespace = "sk.simondev.tabula.wear"
-    compileSdk { version = release(37) }
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig {
         applicationId = "sk.simondev.tabula" // must equal the phone app's id for the Data Layer
         minSdk = 30

@@ -1,0 +1,23 @@
+{
+  "system.cancel": "Annuler",
+  "system.done": "OK",
+  "system.close": "Fermer",
+  "system.back": "Retour",
+  "system.ok": "OK",
+  "system.delete": "Supprimer",
+  "system.clear": "Effacer le texte",
+  "system.decrease": "Diminuer",
+  "system.increase": "Augmenter",
+  "system.moveUp": "Déplacer vers le haut",
+  "system.moveDown": "Déplacer vers le bas",
+  "system.sidebar": "Barre latérale",
+  "system.sheet": "Feuille",
+  "system.previousMonth": "Mois précédent",
+  "system.nextMonth": "Mois suivant",
+  "system.color.grid": "Grille",
+  "system.color.spectrum": "Spectre",
+  "system.color.sliders": "Curseurs",
+  "system.color.red": "Rouge",
+  "system.color.green": "Vert",
+  "system.color.blue": "Bleu"
+}

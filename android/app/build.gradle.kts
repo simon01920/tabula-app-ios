@@ -4,7 +4,7 @@ plugins {
 }
 android {
     namespace = "sk.simondev.tabula"
-    compileSdk { version = release(37) }
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig {
         applicationId = "sk.simondev.tabula"
         minSdk = 31

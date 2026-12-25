@@ -73,9 +73,32 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `AbsenceCounter.maxAllowance` | `AbsenceSettings.maxAllowance` |
 | `db.validate()`, `task.nextOccurrence(…)`, `rule.nextDate(after:)`, `settings.absenceSettings`, `color.preferredTextColor` | extension functions/properties with the same names: import them |
 | repository (`actor`, `async`) | `@Synchronized` blocking functions on `java.io.File`; call them on `Dispatchers.IO` |
+| `HybridLogicalClock` (`inout`) | mutable class, one thread only; `HybridLogicalClock.withRandomNode()`, `clock.copy()`; persist with `TabulaJSON.encode(clock)` |
+| `MutationStamper.stamp(old:new:clock:now:)` | `MutationStamper.stamp(old, new, clock, now)`; same for `delete`, `restore` |
+| errors (`BackupArchiveError.notABackup`) | subclasses of a sealed exception: `catch (e: BackupArchiveError.NotABackup)`; payloads are properties |
+| `FoundationFileSystem`, `databaseURL` | `DiskFileSystem`, `databaseFile` |
+| `FirstSyncChoice.useICloud`, `CloudSyncStatus.iCloudDataDeleted` | `useCloud`, `CloudDataDeleted` |
 
-Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<lang>.json`
+Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<area>/<lang>.json`
 for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never edit generated files.
+
+## Apple feature to Android feature
+| iOS | Android |
+|---|---|
+| Notifications, 64-slot rolling plan | same planner; exact alarms (`AlarmManager`) that post notifications, re-armed after reboot, update, time or zone change |
+| Time Sensitive | channel with high importance; "Priority"/Do Not Disturb wording instead of Focus |
+| AlarmKit loud alarm | `setAlarmClock` + full-screen alarm notification on the alarm audio stream, with Done and Snooze |
+| Live Activities, Dynamic Island | Android 16 Live Updates (promoted ongoing notification with progress); plain ongoing notification on 12 to 15. Name: "Live updates" |
+| WidgetKit | Glance widgets, same four widgets, sizes and content |
+| App Shortcuts, Siri | launcher app shortcuts, same actions |
+| Vision OCR | ML Kit text recognition on the device (Latin script; no Cyrillic model exists, say so honestly) |
+| VisionKit document camera | ML Kit document scanner |
+| Apple Intelligence normaliser | not available: the deterministic parser runs alone, the AI rows show the "not available on this device" state |
+| iCloud / CKSyncEngine | Google Drive app-data folder behind the same transport seam (`CloudSync` in core) |
+| Share sheet, Files, Photos picker, QuickLook | Android share sheet, document picker, photo picker, `ACTION_VIEW` |
+| Universal links | App Links with the same domain and paths |
+| Settings > App | Android app settings, notification channel settings |
+| WatchConnectivity | Wearable Data Layer |
 
 ## Proof
 - Port the Swift tests with the code: same names, same cases, same expected values. Do not weaken or skip one; if a case
@@ -97,3 +120,18 @@ Haze (Apache-2.0): real-time glass. ZXing core (Apache-2.0): QR drawing. JUnit: 
 
 ## Deviations
 (Each: what differs, why, what the user sees.)
+- Core numbers: Swift `Int` is 64-bit, ours 32-bit. A backup holding a number beyond ±2 147 483 647 in an `Int` field (only
+  possible in crafted files) is refused as damaged instead of imported.
+- Core strings: Swift treats precomposed and decomposed accents (é, e + ´) as equal, Kotlin compares the characters. An edit
+  that only changes this form counts as an edit here. The stored bytes are kept as they are on both.
+- Repository: Android usually forbids hard links, so each save writes the backup as a copy (one more file write).
+- `cloudsync.json` (sync bookkeeping, never exchanged) is written with our JSON rules; iOS uses other date and data forms.
+
+## Open points from the wording pass (owner: whoever ports the screen)
+- `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
+  battery optimisation. `health.hiddenApp.*` means force-stopped or in the locked private space.
+- `settings.language.footer`, `onboarding.language.hint`: per-app language exists from Android 13; hide the row and the
+  hint on Android 12. `reminders.permission.why`: Android 12 has no permission prompt; do not show the pre-explainer there.
+- `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
+- Import needs a text that only Latin script can be read (new key, 13 languages).
+- Android system terms were written from memory: a native speaker should check them.

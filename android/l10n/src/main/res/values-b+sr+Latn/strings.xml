@@ -99,7 +99,7 @@
     <string name="attachments_delete_message" formatted="false">"Uklanja se iz zadatka kada sačuvate. Otkažite izmenu zadatka da biste ga zadržali."</string>
     <string name="attachments_delete_title" formatted="false">"Obrisati ovaj prilog?"</string>
     <string name="attachments_empty" formatted="false">"Još nema priloga"</string>
-    <string name="attachments_error_folder" formatted="false">"Fascikle i paketi ne mogu da se prilože. Izaberite jednu datoteku ili prvo komprimujte fasciklu."</string>
+    <string name="attachments_error_folder" formatted="false">"Fascikle ne mogu da se prilože. Izaberite jednu datoteku ili prvo komprimujte fasciklu."</string>
     <string name="attachments_error_generic" formatted="false">"Datoteku nije moguće kopirati u Tabula. Pokušajte ponovo."</string>
     <string name="attachments_error_quota" formatted="false">"Ovoj datoteci treba %1$s, ali za priloge je ostalo samo %2$s."</string>
     <string name="attachments_error_title" formatted="false">"Dodavanje priloga nije uspelo"</string>
@@ -710,44 +710,44 @@
     <string name="health_action_openSettings" formatted="false">"Otvori Podešavanja"</string>
     <string name="health_alarmOverflow_title" formatted="false">"Ograničenje glasnih alarma"</string>
     <string name="health_alarms_authorized" formatted="false">"Dozvoljeno."</string>
-    <string name="health_alarms_denied" formatted="false">"Isključeno u Podešavanjima. Umesto glasnih alarma stižu obaveštenja: hitna gde je moguće, inače obična."</string>
+    <string name="health_alarms_denied" formatted="false">"Isključeno u Podešavanjima. Umesto glasnih alarma stižu obaveštenja: prioritetna gde je moguće, inače obična."</string>
     <string name="health_alarms_notDetermined" formatted="false">"Još nije dozvoljeno. Tabula će pitati kada izaberete glasan alarm."</string>
     <string name="health_alarms_title" formatted="false">"Glasni alarmi"</string>
     <string name="health_alarms_unavailable" formatted="false">"Nije dostupno na ovom uređaju."</string>
     <string name="health_backgroundRefresh_available" formatted="false">"Uključeno."</string>
-    <string name="health_backgroundRefresh_denied" formatted="false">"Isključeno: Tabula ažurira podsetnike samo dok je koristite. Uključite osvežavanje u pozadini u Podešavanjima."</string>
+    <string name="health_backgroundRefresh_denied" formatted="false">"Isključeno: Tabula ažurira podsetnike samo dok je koristite. Dozvolite potrošnju baterije u pozadini u Podešavanjima."</string>
     <string name="health_backgroundRefresh_restricted" formatted="false">"Ograničeno na ovom uređaju."</string>
-    <string name="health_backgroundRefresh_title" formatted="false">"Osvežavanje u pozadini"</string>
+    <string name="health_backgroundRefresh_title" formatted="false">"Aktivnost u pozadini"</string>
     <string name="health_checks_title" formatted="false">"Provere"</string>
-    <string name="health_focus_detail" formatted="false">"Da biste dobijali podsetnike tokom Fokusa, dodajte Tabula u dozvoljene aplikacije u Podešavanjima → Fokus. Glasni alarmi uvek zvone."</string>
-    <string name="health_focus_title" formatted="false">"Fokus"</string>
-    <string name="health_hiddenApp_detail" formatted="false">"Glasni alarmi ne zvone ako je Tabula skrivena ili zaključana pomoću Face ID-a."</string>
-    <string name="health_hiddenApp_title" formatted="false">"Skrivena ili zaključana aplikacija"</string>
+    <string name="health_focus_detail" formatted="false">"Da biste dobijali podsetnike u režimu Ne uznemiravaj, dozvolite Tabula u podešavanjima tog režima. Glasni alarmi zvone ako tamo ne isključite alarme."</string>
+    <string name="health_focus_title" formatted="false">"Ne uznemiravaj"</string>
+    <string name="health_hiddenApp_detail" formatted="false">"Glasni alarmi ne zvone ako je Tabula prinudno zaustavljena ili se nalazi u zaključanom privatnom prostoru."</string>
+    <string name="health_hiddenApp_title" formatted="false">"Zaustavljena ili zaključana aplikacija"</string>
     <string name="health_lowPower_off" formatted="false">"Isključeno."</string>
     <string name="health_lowPower_on" formatted="false">"Uključeno: ažuriranja u pozadini su pauzirana. Povremeno otvorite Tabula da bi podsetnici ostali ažurni."</string>
     <string name="health_lowPower_title" formatted="false">"Režim niske potrošnje"</string>
     <string name="health_notifications_authorized" formatted="false">"Dozvoljeno."</string>
     <string name="health_notifications_denied" formatted="false">"Isključeno u Podešavanjima. Tabula ne može da šalje podsetnike."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Još nije dozvoljeno. Tabula pita jednom, kada prvi put sačuvate zadatak ili ispit sa podsetnikom. Obaveštenja možete dozvoliti i ovde."</string>
-    <string name="health_notifications_provisional" formatted="false">"Stižu tiho u Centar za obaveštenja, bez zvuka i banera."</string>
+    <string name="health_notifications_provisional" formatted="false">"Stižu tiho na panel sa obaveštenjima, bez zvuka i iskačućih prozora."</string>
     <string name="health_notifications_title" formatted="false">"Obaveštenja"</string>
-    <string name="health_pending_detail" formatted="false">"Zakazano: %1$d (iOS ograničenje: %2$d)"</string>
+    <string name="health_pending_detail" formatted="false">"Zakazano: %1$d (ograničenje: %2$d)"</string>
     <string name="health_pending_title" formatted="false">"Zakazani podsetnici"</string>
     <string name="health_saturation_title" formatted="false">"Ograničenje podsetnika"</string>
-    <string name="health_silentMode_detail" formatted="false">"U nečujnom režimu obaveštenja nemaju zvuk. Zvone samo glasni alarmi. Nečujni režim uključujete dugmetom Radnja ili u Kontrolnom centru."</string>
+    <string name="health_silentMode_detail" formatted="false">"U nečujnom režimu obaveštenja nemaju zvuk. Zvone samo glasni alarmi. Nečujni režim uključujete tasterima za jačinu zvuka ili u Brzim podešavanjima."</string>
     <string name="health_silentMode_title" formatted="false">"Nečujni režim"</string>
     <string name="health_status_info" formatted="false">"Info"</string>
     <string name="health_status_ok" formatted="false">"U redu"</string>
     <string name="health_status_problem" formatted="false">"Problem"</string>
     <string name="health_status_warning" formatted="false">"Proverite"</string>
-    <string name="health_summary_footer" formatted="false">"Na kraju odlučuje iOS. Pošaljite test da budete sigurni."</string>
+    <string name="health_summary_footer" formatted="false">"Na kraju odlučuje Android. Pošaljite test da budete sigurni."</string>
     <string name="health_summary_ok" formatted="false">"Podsetnici bi trebalo da rade"</string>
     <string name="health_summary_problem" formatted="false">"Podsetnici možda neće stići"</string>
     <string name="health_summary_warning" formatted="false">"Neke stvari treba proveriti"</string>
     <string name="health_technical_title" formatted="false">"Tehnički detalji"</string>
     <string name="health_test_alarm" formatted="false">"Pošalji testni alarm"</string>
     <string name="health_test_alarm_failed" formatted="false">"Testni alarm nije mogao da se zakaže."</string>
-    <string name="health_test_alarm_limit" formatted="false">"iOS trenutno nema mesta za još jedan alarm."</string>
+    <string name="health_test_alarm_limit" formatted="false">"Android trenutno nema mesta za još jedan alarm."</string>
     <string name="health_test_alarm_notAuthorized" formatted="false">"Glasni alarmi još nisu dozvoljeni."</string>
     <string name="health_test_alarm_sent" formatted="false">"Zakazano. Zvoniće za oko minut."</string>
     <string name="health_test_notification" formatted="false">"Pošalji testno obaveštenje"</string>
@@ -755,15 +755,15 @@
     <string name="health_test_notification_sent" formatted="false">"Poslato. Stiže za nekoliko sekundi."</string>
     <string name="health_tests_footer" formatted="false">"Testno obaveštenje stiže za nekoliko sekundi. Zaključajte telefon da vidite kako izgleda na zaključanom ekranu. Testni alarm zvoni za minut."</string>
     <string name="health_tests_title" formatted="false">"Test"</string>
-    <string name="health_timeSensitive_disabled" formatted="false">"Isključeno: hitni podsetnici stižu kao obični."</string>
-    <string name="health_timeSensitive_enabled" formatted="false">"Dozvoljeno: važni podsetnici mogu da prođu kroz Fokus."</string>
-    <string name="health_timeSensitive_notSupported" formatted="false">"Nije dostupno u ovoj verziji aplikacije: hitni podsetnici stižu kao obični."</string>
-    <string name="health_timeSensitive_title" formatted="false">"Hitno"</string>
-    <string name="import_ai_footer_available" formatted="false">"Tabula koristi Apple Intelligence na ovom uređaju da proveri ćelije u koje nije sigurna."</string>
-    <string name="import_ai_footer_device" formatted="false">"Ovaj uređaj ne podržava Apple Intelligence. Uvoz ipak radi; nesigurne ćelije proveravate sami."</string>
-    <string name="import_ai_footer_language" formatted="false">"Apple Intelligence još ne podržava ovaj jezik. Uvoz ipak radi; nesigurne ćelije proveravate sami."</string>
-    <string name="import_ai_footer_notEnabled" formatted="false">"Uključite Apple Intelligence u aplikaciji Podešavanja da bi je Tabula mogla koristiti. Uvoz radi i bez nje."</string>
-    <string name="import_ai_footer_notReady" formatted="false">"Apple Intelligence se još priprema na ovom uređaju. Do tada uvoz radi bez nje."</string>
+    <string name="health_timeSensitive_disabled" formatted="false">"Isključeno: prioritetni podsetnici stižu kao obični."</string>
+    <string name="health_timeSensitive_enabled" formatted="false">"Dozvoljeno: važni podsetnici mogu da prođu kroz režim Ne uznemiravaj."</string>
+    <string name="health_timeSensitive_notSupported" formatted="false">"Nije dostupno u ovoj verziji aplikacije: prioritetni podsetnici stižu kao obični."</string>
+    <string name="health_timeSensitive_title" formatted="false">"Prioritetno"</string>
+    <string name="import_ai_footer_available" formatted="false">"Tabula koristi AI na uređaju da proveri ćelije u koje nije sigurna."</string>
+    <string name="import_ai_footer_device" formatted="false">"AI na uređaju nije dostupan na ovom uređaju. Uvoz ipak radi; nesigurne ćelije proveravate sami."</string>
+    <string name="import_ai_footer_language" formatted="false">"AI na uređaju još ne podržava ovaj jezik. Uvoz ipak radi; nesigurne ćelije proveravate sami."</string>
+    <string name="import_ai_footer_notEnabled" formatted="false">"Uključite AI na uređaju u aplikaciji Podešavanja da bi ga Tabula mogla koristiti. Uvoz radi i bez njega."</string>
+    <string name="import_ai_footer_notReady" formatted="false">"AI na uređaju se još priprema. Do tada uvoz radi bez njega."</string>
     <string name="import_ai_status_available" formatted="false">"Dostupna"</string>
     <string name="import_ai_status_device" formatted="false">"Nije na ovom uređaju"</string>
     <string name="import_ai_status_language" formatted="false">"Jezik nije podržan"</string>
@@ -771,7 +771,7 @@
     <string name="import_ai_status_notReady" formatted="false">"Priprema se"</string>
     <string name="import_approve_title" formatted="false">"Dodaj raspored"</string>
     <string name="import_camera_denied" formatted="false">"Dozvolite Tabuli pristup kameri u Podešavanjima ili umesto toga izaberite fotografiju ili fajl."</string>
-    <string name="import_capture_ai" formatted="false">"Koristi Apple Intelligence na ovom uređaju"</string>
+    <string name="import_capture_ai" formatted="false">"Koristi AI na ovom uređaju"</string>
     <string name="import_capture_file" formatted="false">"Izaberi fajl"</string>
     <string name="import_capture_footer" formatted="false">"Tekst se čita na ovom uređaju. Ništa se ne otprema."</string>
     <string name="import_capture_headline" formatted="false">"Od fotografije do rasporeda"</string>
@@ -820,7 +820,7 @@
     <string name="import_pdf_pages_failed_title" formatted="false">"Stranice ne mogu da se prikažu"</string>
     <string name="import_pdf_pages_title" formatted="false">"Izaberite stranu"</string>
     <string name="import_processing_footer" formatted="false">"Sve se dešava na ovom uređaju."</string>
-    <string name="import_processing_footer_ai" formatted="false">"Koristi Apple Intelligence na ovom uređaju. Ništa se ne otprema."</string>
+    <string name="import_processing_footer_ai" formatted="false">"Koristi AI na ovom uređaju. Ništa se ne otprema."</string>
     <string name="import_processing_title" formatted="false">"Čitanje rasporeda"</string>
     <string name="import_question_abbreviation" formatted="false">"Da li je „%1$s“ %2$s?"</string>
     <plurals name="import_question_appliesTo">
@@ -840,7 +840,7 @@
     <string name="import_question_weekA_this" formatted="false">"Ova sedmica"</string>
     <string name="import_reason_abbreviation" formatted="false">"Predmet je možda skraćenica."</string>
     <string name="import_reason_ambiguousSplit" formatted="false">"Tekst nije mogao da se podeli na predmet, učionicu i nastavnika."</string>
-    <string name="import_reason_normaliser" formatted="false">"Apple Intelligence je predložila izmenu. Proverite je."</string>
+    <string name="import_reason_normaliser" formatted="false">"AI na uređaju je predložio izmenu. Proverite je."</string>
     <string name="import_reason_ocrConfusion" formatted="false">"Slična slova i cifre su možda zamenjeni."</string>
     <string name="import_reason_ocrLow" formatted="false">"Tekst se teško čitao."</string>
     <string name="import_reason_timeConflict" formatted="false">"Preklapa se sa drugim časom ili se ne uklapa u vreme."</string>
@@ -1170,13 +1170,13 @@
     <string name="reminder_test_alarmTitle" formatted="false">"Probni alarm aplikacije Tabula"</string>
     <string name="reminder_test_body" formatted="false">"Ako vidite ovo, podsetnici iz aplikacije Tabula rade."</string>
     <string name="reminder_test_title" formatted="false">"Probni podsetnik"</string>
-    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Podešeno je previše alarma, pa ovaj stiže kao hitno obaveštenje."</string>
-    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Alarmi su isključeni u Podešavanjima, pa ovaj podsetnik stiže kao hitno obaveštenje."</string>
-    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula nema dozvolu da podešava alarme, pa ovaj podsetnik stiže kao hitno obaveštenje."</string>
+    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Podešeno je previše alarma, pa ovaj stiže kao prioritetno obaveštenje."</string>
+    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Alarmi su isključeni u Podešavanjima, pa ovaj podsetnik stiže kao prioritetno obaveštenje."</string>
+    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula nema dozvolu da podešava alarme, pa ovaj podsetnik stiže kao prioritetno obaveštenje."</string>
     <string name="reminder_tierChange_followUpNeverAlarm" formatted="false">"Naknadni podsetnici nikada ne zvone kao alarm."</string>
     <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"Ovaj podsetnik stiže dugo pre događaja, pa stiže kao obično obaveštenje."</string>
-    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Predloženi podsetnici nikada ne zvone kao alarm, pa ovaj stiže kao hitno obaveštenje."</string>
-    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Hitna obaveštenja su isključena, pa ovaj podsetnik stiže kao obično obaveštenje."</string>
+    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Predloženi podsetnici nikada ne zvone kao alarm, pa ovaj stiže kao prioritetno obaveštenje."</string>
+    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Prioritetna obaveštenja su isključena, pa ovaj podsetnik stiže kao obično obaveštenje."</string>
     <string name="reminder_tierChange_unknownTier" formatted="false">"Ovaj podsetnik koristi podešavanje iz novije verzije aplikacije Tabula, pa stiže kao obično obaveštenje."</string>
     <plurals name="reminders_followUp_afterHours">
         <item quantity="few">"%1$d sata"</item>
@@ -1239,13 +1239,13 @@
     <string name="reminders_permission_allow" formatted="false">"Dozvoli obaveštenja"</string>
     <string name="reminders_permission_delivered_title" formatted="false">"Šta ćete dobiti"</string>
     <string name="reminders_permission_denied" formatted="false">"Obaveštenja su isključena za Tabula. Otvorite Podešavanja da ih uključite."</string>
-    <string name="reminders_permission_footer" formatted="false">"Ovo možete da promenite bilo kada u iOS podešavanjima."</string>
+    <string name="reminders_permission_footer" formatted="false">"Ovo možete da promenite bilo kada u Android podešavanjima."</string>
     <string name="reminders_permission_notNow" formatted="false">"Ne sada"</string>
     <string name="reminders_permission_point_control" formatted="false">"Samo ono što izaberete u Podešavanjima. Bez reklama, ništa drugo."</string>
     <string name="reminders_permission_point_due" formatted="false">"Podsetnici za domaće zadatke, radove i obaveze pre roka"</string>
     <string name="reminders_permission_point_exams" formatted="false">"Podsetnici pre ispita i, ako ih uključite, pre časova"</string>
     <string name="reminders_permission_title" formatted="false">"Dozvoli obaveštenja"</string>
-    <string name="reminders_permission_why" formatted="false">"Da bi vas podsetila na vreme, Tabula treba dozvolu da šalje obaveštenja. iOS će vas pitati sledeće."</string>
+    <string name="reminders_permission_why" formatted="false">"Da bi vas podsetila na vreme, Tabula treba dozvolu da šalje obaveštenja. Android će vas pitati sledeće."</string>
     <string name="reminders_quiet_end" formatted="false">"Do"</string>
     <string name="reminders_quiet_rule" formatted="false">"Tihi sati za ovu vrstu"</string>
     <string name="reminders_quiet_rule_footer" formatted="false">"Podsetnici u ovo vreme pomeraju se na njegov kraj. Ako bi to bilo posle roka, podsetnik se preskače."</string>
@@ -1262,13 +1262,13 @@
     </plurals>
     <string name="reminders_tier_alarm_footer" formatted="false">"Zvoni samo u vreme koje ovde podesite i samo za podsetnike koje ste sami napravili. Potrebna je posebna dozvola. Naknadni podsetnici nikada nisu glasni alarmi, a tihi sati ove vrste i dalje važe."</string>
     <string name="reminders_tier_proOnly" formatted="false">"Uključeno u Tabula Pro."</string>
-    <string name="reminders_tier_timeSensitive_off" formatted="false">"Hitno je isključeno u podešavanjima podsetnika, pa stižu kao standardno."</string>
+    <string name="reminders_tier_timeSensitive_off" formatted="false">"Prioritetno je isključeno u podešavanjima podsetnika, pa stižu kao standardno."</string>
     <plurals name="reminders_tier_timeSensitive_policy">
         <item quantity="few">"Koristi se samo u roku od %1$d minuta od stavke. Raniji podsetnici stižu kao standardni."</item>
         <item quantity="one">"Koristi se samo u roku od %1$d minuta od stavke. Raniji podsetnici stižu kao standardni."</item>
         <item quantity="other">"Koristi se samo u roku od %1$d minuta od stavke. Raniji podsetnici stižu kao standardni."</item>
     </plurals>
-    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Ovaj podsetnik je podešen kao Hitno, što ova verzija Tabula ne nudi. Stići će kao Standardno."</string>
+    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Ovaj podsetnik je podešen kao Prioritetno, što ova verzija Tabula ne nudi. Stići će kao Standardno."</string>
     <string name="reminders_tier_title" formatted="false">"Kako stiže"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Skriva ovaj baner i zadržava primer podatke."</string>
     <string name="sample_banner_remove" formatted="false">"Ukloni"</string>
@@ -1337,7 +1337,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Zahvalnice"</string>
     <string name="settings_about_build" formatted="false">"Verzija izgradnje"</string>
     <string name="settings_about_feedback" formatted="false">"Pošalji povratnu informaciju"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Vaši rasporedi ostaju na vašem uređaju i, ako uključite iCloud sinhronizaciju, u vašem sopstvenom iCloud-u. Kada delite raspored pomoću koda, kopija se 30 dana čuva na Tabula serveru za deljenje, a zatim se uklanja. Tabula nema naloge, praćenje, analitiku ni reklame."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Vaši rasporedi ostaju na vašem uređaju i, ako uključite sinhronizaciju sa Google diskom, u privatnoj fascikli aplikacije na vašem Google disku. Kada delite raspored pomoću koda, kopija se 30 dana čuva na Tabula serveru za deljenje, a zatim se uklanja. Tabula nema naloge, praćenje, analitiku ni reklame."</string>
     <string name="settings_about_privacy_title" formatted="false">"Privatnost"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Politika privatnosti"</string>
     <string name="settings_about_rate" formatted="false">"Oceni Tabula"</string>
@@ -1362,7 +1362,7 @@
     <string name="settings_absences_title" formatted="false">"Izostanci"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Pregled"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula ovde čuva kopiju vaših podataka pre nego što ih vraćanje zameni. Tabula čuva najmanje 5 najnovijih kopija svake vrste, a starije briše posle 30 dana. Dodirnite kopiju da biste je podelili ili sačuvali u Datotekama; da biste joj se vratili, koristite Vrati iz rezervne kopije…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula ovde čuva kopiju vaših podataka pre nego što ih vraćanje zameni. Tabula čuva najmanje 5 najnovijih kopija svake vrste, a starije briše posle 30 dana. Dodirnite kopiju da biste je podelili ili sačuvali kao datoteku; da biste joj se vratili, koristite Vrati iz rezervne kopije…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatske kopije"</string>
     <string name="settings_backup_done_merged" formatted="false">"Rezervna kopija je spojena sa podacima na ovom uređaju."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Ovaj uređaj sada ima podatke iz rezervne kopije. Kopija vaših prethodnih podataka nalazi se u Automatskim kopijama."</string>
@@ -1438,23 +1438,23 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Časovi u redovima"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"Dani idu vodoravno pri vrhu, časovi nadole."</string>
     <string name="settings_gridLayout_title" formatted="false">"Raspored mreže"</string>
-    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Podaci aplikacije Tabula na iCloud-u su obrisani. Vaši podaci na ovom uređaju su sačuvani. Uključite iCloud sinhronizaciju da biste ih ponovo otpremili."</string>
-    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Neke stavke su prevelike za iCloud i ostaju samo na ovom uređaju."</string>
+    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Podaci aplikacije Tabula na Google disku su obrisani. Vaši podaci na ovom uređaju su sačuvani. Uključite sinhronizaciju sa Google diskom da biste ih ponovo otpremili."</string>
+    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Neke stavke su prevelike za Google disk i ostaju samo na ovom uređaju."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Drugi uređaj koristi noviju verziju aplikacije Tabula. Ažurirajte aplikaciju Tabula da biste sinhronizovali sve."</string>
-    <string name="settings_icloud_status_noAccount" formatted="false">"Prijavite se na iCloud u aplikaciji Podešavanja da biste sinhronizovali sa drugim uređajima."</string>
+    <string name="settings_icloud_status_noAccount" formatted="false">"Prijavite se na Google nalog da biste sinhronizovali sa drugim uređajima."</string>
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Još nije sinhronizovano."</string>
-    <string name="settings_icloud_status_off" formatted="false">"Vaši podaci ostaju na ovom uređaju i ne kopiraju se na iCloud."</string>
-    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Vaš iCloud prostor je pun. Oslobodite prostor u aplikaciji Podešavanja da biste nastavili sinhronizaciju."</string>
+    <string name="settings_icloud_status_off" formatted="false">"Vaši podaci ostaju na ovom uređaju i ne kopiraju se na Google disk."</string>
+    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Vaš prostor na Google disku je pun. Oslobodite prostor na Google nalogu da biste nastavili sinhronizaciju."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Poslednja sinhronizacija: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Sinhronizacija…"</string>
-    <string name="settings_icloud_title" formatted="false">"iCloud sinhronizacija"</string>
-    <string name="settings_icloud_unavailable_footer" formatted="false">"iCloud sinhronizacija stiže sa verzijom iz App Store-a. Do tada vaši podaci ostaju na ovom uređaju."</string>
+    <string name="settings_icloud_title" formatted="false">"Sinhronizacija sa Google diskom"</string>
+    <string name="settings_icloud_unavailable_footer" formatted="false">"Sinhronizacija sa Google diskom još nije dostupna u ovoj verziji. Vaši podaci ostaju na ovom uređaju; možete ih preneti datotekom rezervne kopije."</string>
     <string name="settings_icloud_unavailable_value" formatted="false">"Nije dostupno"</string>
-    <string name="settings_import_ai_header" formatted="false">"Apple Intelligence"</string>
+    <string name="settings_import_ai_header" formatted="false">"AI na uređaju"</string>
     <string name="settings_import_ai_status" formatted="false">"Status"</string>
     <string name="settings_import_footer" formatted="false">"Učitajte odštampani raspored, snimak ekrana ili PDF."</string>
     <string name="settings_import_model_download" formatted="false">"Preuzmi"</string>
-    <string name="settings_import_model_explanation" formatted="false">"Mali jezički model koji radi na ovom uređaju i pomaže u čitanju rasporeda na svakom jeziku, uključujući one koje Apple Intelligence ne podržava."</string>
+    <string name="settings_import_model_explanation" formatted="false">"Mali jezički model koji radi na ovom uređaju i pomaže u čitanju rasporeda na svakom jeziku."</string>
     <string name="settings_import_model_footer" formatted="false">"Preuzeće se samo kada vi to izaberete, najbolje preko Wi-Fi mreže. Vaše slike nikada ne napuštaju ovaj uređaj."</string>
     <string name="settings_import_model_header" formatted="false">"Model za prepoznavanje"</string>
     <string name="settings_import_model_size" formatted="false">"Veličina preuzimanja"</string>
@@ -1462,15 +1462,15 @@
     <string name="settings_import_model_status" formatted="false">"Status"</string>
     <string name="settings_import_model_status_later" formatted="false">"Dostupno u kasnijoj verziji"</string>
     <string name="settings_import_title" formatted="false">"Uvoz"</string>
-    <string name="settings_language_footer" formatted="false">"Tabula koristi jezik koji za nju izaberete u aplikaciji Podešavanja na iOS-u."</string>
+    <string name="settings_language_footer" formatted="false">"Tabula koristi jezik koji za nju izaberete u Android podešavanjima."</string>
     <string name="settings_language_title" formatted="false">"Jezik"</string>
     <string name="settings_liveActivities_autoStart" formatted="false">"Pokreći automatski"</string>
-    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Dok je Tabula otvorena, zakazuje sledeću aktivnost uživo da se sama pokrene 15 minuta pre prvog časa ili ujutru na dan ispita. iOS najavljuje svako pokretanje kao obaveštenje."</string>
-    <string name="settings_liveActivities_disabled" formatted="false">"Aktivnosti uživo su isključene za Tabula. Možeš da ih uključiš u aplikaciji Podešavanja."</string>
+    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Dok je Tabula otvorena, zakazuje sledeće ažuriranje uživo da se samo pokrene 15 minuta pre prvog časa ili ujutru na dan ispita. Svako pokretanje stiže kao obaveštenje."</string>
+    <string name="settings_liveActivities_disabled" formatted="false">"Ažuriranja uživo su isključena za Tabula. Možeš da ih uključiš u aplikaciji Podešavanja."</string>
     <string name="settings_liveActivities_exam" formatted="false">"Dan ispita"</string>
-    <string name="settings_liveActivities_footer" formatted="false">"Na zaključanom ekranu i u Dynamic Island prikazuju trenutni čas sa preostalim vremenom, a na dan ispita odbrojavanje do njegovog početka. Pokreću se kada otvoriš Tabula malo pre časova ili tokom njih."</string>
+    <string name="settings_liveActivities_footer" formatted="false">"Na zaključanom ekranu i na statusnoj traci prikazuju trenutni čas sa preostalim vremenom, a na dan ispita odbrojavanje do njegovog početka. Pokreću se kada otvoriš Tabula malo pre časova ili tokom njih."</string>
     <string name="settings_liveActivities_lesson" formatted="false">"Trenutni čas"</string>
-    <string name="settings_liveActivities_title" formatted="false">"Aktivnosti uživo"</string>
+    <string name="settings_liveActivities_title" formatted="false">"Ažuriranja uživo"</string>
     <string name="settings_pro_active" formatted="false">"Aktivan"</string>
     <string name="settings_pro_active_detail" formatted="false">"Sve funkcije su otključane"</string>
     <string name="settings_pro_tier_free" formatted="false">"Besplatan"</string>
@@ -1481,9 +1481,9 @@
     <string name="settings_profile_secondary" formatted="false">"Srednja škola / gimnazija"</string>
     <string name="settings_profile_university" formatted="false">"Univerzitet / fakultet"</string>
     <string name="settings_reminder_health_title" formatted="false">"Provera podsetnika"</string>
-    <string name="settings_reminders_alarm_detail" formatted="false">"Zvoni kao budilnik, čak i kada je telefon u tihom režimu ili u Fokusu. Potrebna je vaša dozvola i predstavlja Pro funkciju."</string>
+    <string name="settings_reminders_alarm_detail" formatted="false">"Zvoni kao budilnik, čak i kada je telefon u tihom režimu ili u režimu Ne uznemiravaj. Potrebna je vaša dozvola i predstavlja Pro funkciju."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Glasan alarm"</string>
-    <string name="settings_reminders_alarms_footer" formatted="false">"Glasan alarm zvoni uprkos prekidaču za tišinu i Fokusu, samo u vreme koje izaberete. iOS traži dozvolu posebno. Izaberite ga po vrsti ili po stavci."</string>
+    <string name="settings_reminders_alarms_footer" formatted="false">"Glasan alarm zvoni i u nečujnom režimu i režimu Ne uznemiravaj, samo u vreme koje izaberete. Android može da traži dozvolu posebno. Izaberite ga po vrsti ili po stavci."</string>
     <string name="settings_reminders_alarms_toggle" formatted="false">"Dozvoli glasne alarme"</string>
     <string name="settings_reminders_delivery_row" formatted="false">"Testiraj podsetnike i otkloni probleme"</string>
     <string name="settings_reminders_delivery_title" formatted="false">"Provera isporuke"</string>
@@ -1491,22 +1491,22 @@
     <string name="settings_reminders_later" formatted="false">"Podsetnici se podešavaju u kasnijem ažuriranju. Još ništa nije zakazano, a Tabula nije tražila nikakvu dozvolu."</string>
     <string name="settings_reminders_quiet_footer" formatted="false">"Podsetnici u tihim satima zadržavaju se do njegovog kraja. Glasni alarmi ignorišu ove sate."</string>
     <string name="settings_reminders_quiet_toggle" formatted="false">"Tihi sati za sve podsetnike"</string>
-    <string name="settings_reminders_standard_detail" formatted="false">"Obično obaveštenje. Dostavlja se kao svako drugo obaveštenje aplikacije i Fokus može da ga zadrži."</string>
+    <string name="settings_reminders_standard_detail" formatted="false">"Obično obaveštenje. Dostavlja se kao svako drugo obaveštenje aplikacije i režim Ne uznemiravaj može da ga zadrži."</string>
     <string name="settings_reminders_standard_title" formatted="false">"Standardno"</string>
     <plurals name="settings_reminders_summary_on">
         <item quantity="few">"Uključeno: %1$d"</item>
         <item quantity="one">"Uključeno: %1$d"</item>
         <item quantity="other">"Uključeno: %1$d"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Hitno može da prođe kroz Fokus, ali ne i kroz prekidač za tišinu. Podsetnici ranije od ovog ograničenja stižu kao standardni."</string>
+    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Prioritetno uz dozvolu može da prođe kroz režim Ne uznemiravaj, ali ne i kroz nečujni režim. Podsetnici ranije od ovog ograničenja stižu kao standardni."</string>
     <plurals name="settings_reminders_timeSensitive_lead">
         <item quantity="few">"Samo u roku od %1$d minuta od stavke"</item>
         <item quantity="one">"Samo u roku od %1$d minuta od stavke"</item>
         <item quantity="other">"Samo u roku od %1$d minuta od stavke"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Dozvoli hitno"</string>
-    <string name="settings_reminders_timesensitive_detail" formatted="false">"Dostavlja se odmah i može da prođe kroz Fokus ili sažetak obaveštenja ako u iOS podešavanjima dozvolite hitna obaveštenja za Tabula."</string>
-    <string name="settings_reminders_timesensitive_title" formatted="false">"Hitno"</string>
+    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Dozvoli prioritetno"</string>
+    <string name="settings_reminders_timesensitive_detail" formatted="false">"Dostavlja se odmah i može da prođe kroz režim Ne uznemiravaj ako u Android podešavanjima to dozvolite za prioritetna obaveštenja aplikacije Tabula."</string>
+    <string name="settings_reminders_timesensitive_title" formatted="false">"Prioritetno"</string>
     <string name="settings_reminders_title" formatted="false">"Podsetnici"</string>
     <string name="settings_schooltype_title" formatted="false">"Tip škole"</string>
     <string name="settings_section_general" formatted="false">"Opšte"</string>
@@ -1704,17 +1704,38 @@
     <string name="store_banner_restored_title" formatted="false">"Podaci vraćeni iz rezervne kopije"</string>
     <string name="store_banner_saveFailed_message" formatted="false">"Vaše izmene se čuvaju dok je Tabula otvorena, a čuvanje će biti ponovljeno pri sledećoj izmeni. Proverite da li uređaj ima slobodnog prostora."</string>
     <string name="store_banner_saveFailed_title" formatted="false">"Čuvanje nije uspelo"</string>
-    <string name="store_problem_newerVersion_message" formatted="false">"Vaše podatke je sačuvala novija verzija aplikacije Tabula. Ažurirajte aplikaciju iz App Store-a da biste ih otvorili."</string>
+    <string name="store_problem_newerVersion_message" formatted="false">"Vaše podatke je sačuvala novija verzija aplikacije Tabula. Ažurirajte aplikaciju iz Google Play-a da biste ih otvorili."</string>
     <string name="store_problem_newerVersion_title" formatted="false">"Ažurirajte Tabula"</string>
     <string name="store_problem_other_message" formatted="false">"Nešto je pošlo naopako pri čitanju vašeg rasporeda. Ništa nije obrisano. Pokušajte ponovo da pokrenete Tabula."</string>
     <string name="store_problem_other_title" formatted="false">"Podaci ne mogu da se učitaju"</string>
-    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula nije mogla da pročita vaš raspored niti njegovu rezervnu kopiju. Ništa nije obrisano. Vraćanje iz iCloud-a ili iz datoteke rezervne kopije biće moguće u kasnijoj verziji."</string>
+    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula nije mogla da pročita vaš raspored niti njegovu rezervnu kopiju. Ništa nije obrisano. Vraćanje sa Google diska ili iz datoteke rezervne kopije biće moguće u kasnijoj verziji."</string>
     <string name="store_problem_unrecoverable_title" formatted="false">"Podaci ne mogu da se otvore"</string>
     <string name="sync_firstSync_keepThisDevice" formatted="false">"Zadrži ovaj uređaj"</string>
     <string name="sync_firstSync_merge" formatted="false">"Objedini"</string>
     <string name="sync_firstSync_message" formatted="false">"Objedini zadržava sve sa obe strane. Ostali izbori brišu stavke koje postoje samo na drugoj strani."</string>
-    <string name="sync_firstSync_title" formatted="false">"Podaci na ovom uređaju i na iCloud-u"</string>
-    <string name="sync_firstSync_useICloud" formatted="false">"Koristi iCloud"</string>
+    <string name="sync_firstSync_title" formatted="false">"Podaci na ovom uređaju i na Google disku"</string>
+    <string name="sync_firstSync_useICloud" formatted="false">"Koristi Google disk"</string>
+    <string name="system_back" formatted="false">"Nazad"</string>
+    <string name="system_cancel" formatted="false">"Otkaži"</string>
+    <string name="system_clear" formatted="false">"Obriši tekst"</string>
+    <string name="system_close" formatted="false">"Zatvori"</string>
+    <string name="system_color_blue" formatted="false">"Plava"</string>
+    <string name="system_color_green" formatted="false">"Zelena"</string>
+    <string name="system_color_grid" formatted="false">"Mreža"</string>
+    <string name="system_color_red" formatted="false">"Crvena"</string>
+    <string name="system_color_sliders" formatted="false">"Klizači"</string>
+    <string name="system_color_spectrum" formatted="false">"Spektar"</string>
+    <string name="system_decrease" formatted="false">"Smanji"</string>
+    <string name="system_delete" formatted="false">"Obriši"</string>
+    <string name="system_done" formatted="false">"Gotovo"</string>
+    <string name="system_increase" formatted="false">"Povećaj"</string>
+    <string name="system_moveDown" formatted="false">"Pomeri nadole"</string>
+    <string name="system_moveUp" formatted="false">"Pomeri nagore"</string>
+    <string name="system_nextMonth" formatted="false">"Sledeći mesec"</string>
+    <string name="system_ok" formatted="false">"U redu"</string>
+    <string name="system_previousMonth" formatted="false">"Prethodni mesec"</string>
+    <string name="system_sheet" formatted="false">"List"</string>
+    <string name="system_sidebar" formatted="false">"Bočna traka"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"urađeno"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"neurađeno"</string>
     <string name="tasks_action_complete" formatted="false">"Označi kao urađeno"</string>
@@ -2033,8 +2054,8 @@
     <string name="validation_schoolDaysMismatch" formatted="false">"Školski dani smenjivanja ne odgovaraju danima koje ovaj raspored prikazuje."</string>
     <string name="validation_unknownValue" formatted="false">"Ova stavka koristi nešto iz novije verzije aplikacije Tabula."</string>
     <string name="validation_unsupportedSchemaVersion" formatted="false">"Ove podatke je napravila druga verzija aplikacije."</string>
-    <string name="watch_open_noSnapshot" formatted="false">"Raspored će se pojaviti ovde kada ga iPhone pošalje."</string>
-    <string name="watch_open_title" formatted="false">"Otvori Tabula na iPhone-u"</string>
+    <string name="watch_open_noSnapshot" formatted="false">"Raspored će se pojaviti ovde kada ga telefon pošalje."</string>
+    <string name="watch_open_title" formatted="false">"Otvori Tabula na telefonu"</string>
     <string name="widget_countdown_inPhrase" formatted="false">"za %1$s"</string>
     <string name="widget_countdown_left" formatted="false">"preostalo"</string>
     <string name="widget_countdown_leftPhrase" formatted="false">"preostalo %1$s"</string>

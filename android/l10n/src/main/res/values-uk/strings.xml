@@ -104,7 +104,7 @@
     <string name="attachments_delete_message" formatted="false">"Його буде вилучено із завдання після збереження. Щоб залишити його, скасуйте редагування завдання."</string>
     <string name="attachments_delete_title" formatted="false">"Видалити це вкладення?"</string>
     <string name="attachments_empty" formatted="false">"Ще немає вкладень"</string>
-    <string name="attachments_error_folder" formatted="false">"Папки й пакети не можна вкласти. Виберіть один файл або спершу стисніть папку."</string>
+    <string name="attachments_error_folder" formatted="false">"Папки не можна вкласти. Виберіть один файл або спершу стисніть папку."</string>
     <string name="attachments_error_generic" formatted="false">"Не вдалося скопіювати файл у Tabula. Спробуйте ще раз."</string>
     <string name="attachments_error_quota" formatted="false">"Цьому файлу потрібно %1$s, але для вкладень залишилося лише %2$s."</string>
     <string name="attachments_error_title" formatted="false">"Не вдалося додати вкладення"</string>
@@ -137,12 +137,12 @@
     <string name="attachments_usage_limited" formatted="false">"Вкладення займають %1$s з %2$s."</string>
     <string name="attachments_usage_unlimited" formatted="false">"Вкладення займають %1$s."</string>
     <string name="attachments_voice_deleteRecording" formatted="false">"Видалити запис"</string>
-    <string name="attachments_voice_denied_message" formatted="false">"Щоб записувати голосові нотатки, дозвольте Tabula доступ до мікрофона в Параметрах."</string>
+    <string name="attachments_voice_denied_message" formatted="false">"Щоб записувати голосові нотатки, дозвольте Tabula доступ до мікрофона в Налаштуваннях."</string>
     <string name="attachments_voice_denied_title" formatted="false">"Доступ до мікрофона вимкнено"</string>
     <string name="attachments_voice_elapsed" formatted="false">"Тривалість запису"</string>
     <string name="attachments_voice_failed" formatted="false">"Не вдалося почати запис."</string>
     <string name="attachments_voice_hint" formatted="false">"Запис може тривати до 10 хвилин. Новий запис замінює поточний."</string>
-    <string name="attachments_voice_openSettings" formatted="false">"Відкрити Параметри"</string>
+    <string name="attachments_voice_openSettings" formatted="false">"Відкрити Налаштування"</string>
     <string name="attachments_voice_pause" formatted="false">"Зупиняє відтворення."</string>
     <string name="attachments_voice_play" formatted="false">"Відтворює голосову нотатку."</string>
     <string name="attachments_voice_playing" formatted="false">"Відтворюється"</string>
@@ -731,47 +731,47 @@
     <string name="export_view_header" formatted="false">"Вигляд"</string>
     <string name="health_action_allowAlarms" formatted="false">"Дозволити гучні будильники"</string>
     <string name="health_action_allowNotifications" formatted="false">"Дозволити сповіщення"</string>
-    <string name="health_action_openSettings" formatted="false">"Відкрити Параметри"</string>
+    <string name="health_action_openSettings" formatted="false">"Відкрити Налаштування"</string>
     <string name="health_alarmOverflow_title" formatted="false">"Ліміт гучних будильників"</string>
     <string name="health_alarms_authorized" formatted="false">"Дозволено."</string>
-    <string name="health_alarms_denied" formatted="false">"Вимкнено в Параметрах. Замість гучних будильників надходять сповіщення: термінові, якщо це можливо, інакше звичайні."</string>
+    <string name="health_alarms_denied" formatted="false">"Вимкнено в Налаштуваннях. Замість гучних будильників надходять сповіщення: пріоритетні, якщо це можливо, інакше звичайні."</string>
     <string name="health_alarms_notDetermined" formatted="false">"Ще не дозволено. Tabula запитає, коли ви виберете гучний будильник."</string>
     <string name="health_alarms_title" formatted="false">"Гучні будильники"</string>
     <string name="health_alarms_unavailable" formatted="false">"Недоступно на цьому пристрої."</string>
     <string name="health_backgroundRefresh_available" formatted="false">"Увімкнено."</string>
-    <string name="health_backgroundRefresh_denied" formatted="false">"Вимкнено: Tabula оновлює нагадування лише під час використання. Увімкніть фонове оновлення в Параметрах."</string>
+    <string name="health_backgroundRefresh_denied" formatted="false">"Вимкнено: Tabula оновлює нагадування лише під час використання. Дозвольте фонове використання акумулятора в Налаштуваннях."</string>
     <string name="health_backgroundRefresh_restricted" formatted="false">"Обмежено на цьому пристрої."</string>
-    <string name="health_backgroundRefresh_title" formatted="false">"Фонове оновлення"</string>
+    <string name="health_backgroundRefresh_title" formatted="false">"Фонова активність"</string>
     <string name="health_checks_title" formatted="false">"Перевірки"</string>
-    <string name="health_focus_detail" formatted="false">"Щоб отримувати нагадування під час Фокусування, додайте Tabula до дозволених застосунків у Параметрах → Фокусування. Гучні будильники дзвонять завжди."</string>
-    <string name="health_focus_title" formatted="false">"Фокусування"</string>
-    <string name="health_hiddenApp_detail" formatted="false">"Гучні будильники не дзвонять, якщо Tabula приховано або заблоковано за допомогою Face ID."</string>
-    <string name="health_hiddenApp_title" formatted="false">"Прихований або заблокований застосунок"</string>
+    <string name="health_focus_detail" formatted="false">"Щоб отримувати нагадування в режимі «Не турбувати», дозвольте Tabula в його налаштуваннях. Гучні будильники дзвонять, якщо там не вимкнути будильники."</string>
+    <string name="health_focus_title" formatted="false">"Не турбувати"</string>
+    <string name="health_hiddenApp_detail" formatted="false">"Гучні будильники не дзвонять, якщо Tabula примусово зупинено або вона в заблокованому приватному просторі."</string>
+    <string name="health_hiddenApp_title" formatted="false">"Зупинений або заблокований застосунок"</string>
     <string name="health_lowPower_off" formatted="false">"Вимкнено."</string>
     <string name="health_lowPower_on" formatted="false">"Увімкнено: оновлення у фоні призупинено. Іноді відкривайте Tabula, щоб нагадування залишалися актуальними."</string>
     <string name="health_lowPower_title" formatted="false">"Режим енергозбереження"</string>
     <string name="health_notifications_authorized" formatted="false">"Дозволено."</string>
-    <string name="health_notifications_denied" formatted="false">"Вимкнено в Параметрах. Tabula не може надсилати нагадування."</string>
+    <string name="health_notifications_denied" formatted="false">"Вимкнено в Налаштуваннях. Tabula не може надсилати нагадування."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Ще не дозволено. Tabula запитає один раз, коли ви вперше збережете завдання або іспит із нагадуванням. Сповіщення також можна дозволити тут."</string>
-    <string name="health_notifications_provisional" formatted="false">"Надходять тихо до Центру сповіщень, без звуку й банерів."</string>
+    <string name="health_notifications_provisional" formatted="false">"Надходять тихо на панель сповіщень, без звуку й спливаючих вікон."</string>
     <string name="health_notifications_title" formatted="false">"Сповіщення"</string>
-    <string name="health_pending_detail" formatted="false">"Заплановано: %1$d (ліміт iOS: %2$d)"</string>
+    <string name="health_pending_detail" formatted="false">"Заплановано: %1$d (ліміт: %2$d)"</string>
     <string name="health_pending_title" formatted="false">"Заплановані нагадування"</string>
     <string name="health_saturation_title" formatted="false">"Ліміт нагадувань"</string>
-    <string name="health_silentMode_detail" formatted="false">"У беззвучному режимі сповіщення не звучать. Дзвонять лише гучні будильники. Перемикайте беззвучний режим кнопкою дії або в Центрі керування."</string>
+    <string name="health_silentMode_detail" formatted="false">"У беззвучному режимі сповіщення не звучать. Дзвонять лише гучні будильники. Перемикайте беззвучний режим кнопками гучності або у швидких налаштуваннях."</string>
     <string name="health_silentMode_title" formatted="false">"Беззвучний режим"</string>
     <string name="health_status_info" formatted="false">"Інфо"</string>
     <string name="health_status_ok" formatted="false">"OK"</string>
     <string name="health_status_problem" formatted="false">"Проблема"</string>
     <string name="health_status_warning" formatted="false">"Перевірити"</string>
-    <string name="health_summary_footer" formatted="false">"Остаточне слово за iOS. Надішліть тест, щоб переконатися."</string>
+    <string name="health_summary_footer" formatted="false">"Остаточне слово за Android. Надішліть тест, щоб переконатися."</string>
     <string name="health_summary_ok" formatted="false">"Нагадування мають працювати"</string>
     <string name="health_summary_problem" formatted="false">"Нагадування можуть не надійти"</string>
     <string name="health_summary_warning" formatted="false">"Дещо варто перевірити"</string>
     <string name="health_technical_title" formatted="false">"Технічні подробиці"</string>
     <string name="health_test_alarm" formatted="false">"Надіслати тестовий будильник"</string>
     <string name="health_test_alarm_failed" formatted="false">"Не вдалося запланувати тестовий будильник."</string>
-    <string name="health_test_alarm_limit" formatted="false">"Зараз в iOS немає місця для ще одного будильника."</string>
+    <string name="health_test_alarm_limit" formatted="false">"Зараз в Android немає місця для ще одного будильника."</string>
     <string name="health_test_alarm_notAuthorized" formatted="false">"Гучні будильники ще не дозволено."</string>
     <string name="health_test_alarm_sent" formatted="false">"Заплановано. Задзвонить приблизно за хвилину."</string>
     <string name="health_test_notification" formatted="false">"Надіслати тестове сповіщення"</string>
@@ -779,23 +779,23 @@
     <string name="health_test_notification_sent" formatted="false">"Надіслано. Надійде за кілька секунд."</string>
     <string name="health_tests_footer" formatted="false">"Тестове сповіщення надійде за кілька секунд. Заблокуйте телефон, щоб побачити, як воно виглядає на екрані блокування. Тестовий будильник задзвонить за хвилину."</string>
     <string name="health_tests_title" formatted="false">"Тест"</string>
-    <string name="health_timeSensitive_disabled" formatted="false">"Вимкнено: термінові нагадування надходять як звичайні."</string>
-    <string name="health_timeSensitive_enabled" formatted="false">"Дозволено: важливі нагадування можуть пробиватися крізь Фокусування."</string>
-    <string name="health_timeSensitive_notSupported" formatted="false">"Недоступно в цій версії застосунку: термінові нагадування надходять як звичайні."</string>
-    <string name="health_timeSensitive_title" formatted="false">"Термінові"</string>
-    <string name="import_ai_footer_available" formatted="false">"Tabula використовує Apple Intelligence на цьому пристрої, щоб перевірити клітинки, у яких не впевнена."</string>
-    <string name="import_ai_footer_device" formatted="false">"Цей пристрій не підтримує Apple Intelligence. Імпорт однаково працює; непевні клітинки ви перевіряєте самі."</string>
-    <string name="import_ai_footer_language" formatted="false">"Apple Intelligence ще не підтримує цю мову. Імпорт однаково працює; непевні клітинки ви перевіряєте самі."</string>
-    <string name="import_ai_footer_notEnabled" formatted="false">"Увімкніть Apple Intelligence у програмі «Параметри», щоб Tabula могла нею користуватися. Імпорт працює й без неї."</string>
-    <string name="import_ai_footer_notReady" formatted="false">"Apple Intelligence ще готується на цьому пристрої. Поки що імпорт працює без неї."</string>
+    <string name="health_timeSensitive_disabled" formatted="false">"Вимкнено: пріоритетні нагадування надходять як звичайні."</string>
+    <string name="health_timeSensitive_enabled" formatted="false">"Дозволено: важливі нагадування можуть пробиватися крізь режим «Не турбувати»."</string>
+    <string name="health_timeSensitive_notSupported" formatted="false">"Недоступно в цій версії застосунку: пріоритетні нагадування надходять як звичайні."</string>
+    <string name="health_timeSensitive_title" formatted="false">"Пріоритетні"</string>
+    <string name="import_ai_footer_available" formatted="false">"Tabula використовує ШІ на пристрої, щоб перевірити клітинки, у яких не впевнена."</string>
+    <string name="import_ai_footer_device" formatted="false">"ШІ на пристрої недоступний на цьому пристрої. Імпорт однаково працює; непевні клітинки ви перевіряєте самі."</string>
+    <string name="import_ai_footer_language" formatted="false">"ШІ на пристрої ще не підтримує цю мову. Імпорт однаково працює; непевні клітинки ви перевіряєте самі."</string>
+    <string name="import_ai_footer_notEnabled" formatted="false">"Увімкніть ШІ на пристрої в програмі «Налаштування», щоб Tabula могла ним користуватися. Імпорт працює й без нього."</string>
+    <string name="import_ai_footer_notReady" formatted="false">"ШІ на пристрої ще готується. Поки що імпорт працює без нього."</string>
     <string name="import_ai_status_available" formatted="false">"Доступна"</string>
     <string name="import_ai_status_device" formatted="false">"Не на цьому пристрої"</string>
     <string name="import_ai_status_language" formatted="false">"Мова не підтримується"</string>
     <string name="import_ai_status_notEnabled" formatted="false">"Вимкнена"</string>
     <string name="import_ai_status_notReady" formatted="false">"Готується"</string>
     <string name="import_approve_title" formatted="false">"Додати розклад"</string>
-    <string name="import_camera_denied" formatted="false">"Дозвольте Tabula доступ до камери в Параметрах або виберіть фото чи файл."</string>
-    <string name="import_capture_ai" formatted="false">"Використовує Apple Intelligence на цьому пристрої"</string>
+    <string name="import_camera_denied" formatted="false">"Дозвольте Tabula доступ до камери в Налаштуваннях або виберіть фото чи файл."</string>
+    <string name="import_capture_ai" formatted="false">"Використовує ШІ на цьому пристрої"</string>
     <string name="import_capture_file" formatted="false">"Вибрати файл"</string>
     <string name="import_capture_footer" formatted="false">"Текст розпізнається на цьому пристрої. Нічого не надсилається."</string>
     <string name="import_capture_headline" formatted="false">"Від фото до розкладу"</string>
@@ -845,7 +845,7 @@
     <string name="import_pdf_pages_failed_title" formatted="false">"Не вдається показати сторінки"</string>
     <string name="import_pdf_pages_title" formatted="false">"Виберіть сторінку"</string>
     <string name="import_processing_footer" formatted="false">"Усе відбувається на цьому пристрої."</string>
-    <string name="import_processing_footer_ai" formatted="false">"Використовує Apple Intelligence на цьому пристрої. Нічого не надсилається."</string>
+    <string name="import_processing_footer_ai" formatted="false">"Використовує ШІ на цьому пристрої. Нічого не надсилається."</string>
     <string name="import_processing_title" formatted="false">"Читання розкладу"</string>
     <string name="import_question_abbreviation" formatted="false">"«%1$s» означає %2$s?"</string>
     <plurals name="import_question_appliesTo">
@@ -866,7 +866,7 @@
     <string name="import_question_weekA_this" formatted="false">"Цей тиждень"</string>
     <string name="import_reason_abbreviation" formatted="false">"Предмет може бути скороченням."</string>
     <string name="import_reason_ambiguousSplit" formatted="false">"Текст не вдалося розділити на предмет, кабінет і вчителя."</string>
-    <string name="import_reason_normaliser" formatted="false">"Apple Intelligence запропонувала зміну. Перевірте її."</string>
+    <string name="import_reason_normaliser" formatted="false">"ШІ на пристрої запропонував зміну. Перевірте її."</string>
     <string name="import_reason_ocrConfusion" formatted="false">"Схожі літери й цифри могли переплутатися."</string>
     <string name="import_reason_ocrLow" formatted="false">"Текст було важко прочитати."</string>
     <string name="import_reason_timeConflict" formatted="false">"Накладається на інший урок або не відповідає часу."</string>
@@ -967,7 +967,7 @@
     <string name="onboarding_error_title" formatted="false">"Не вдалося створити розклад"</string>
     <string name="onboarding_language_change" formatted="false">"Змінити"</string>
     <string name="onboarding_language_current" formatted="false">"Мова програми: %1$s"</string>
-    <string name="onboarding_language_hint" formatted="false">"Відкриває Параметри, де можна вибрати мову для Tabula."</string>
+    <string name="onboarding_language_hint" formatted="false">"Відкриває Налаштування, де можна вибрати мову для Tabula."</string>
     <string name="onboarding_minutes" formatted="false">"%1$d хв"</string>
     <string name="onboarding_profile_elementary" formatted="false">"Початкова школа"</string>
     <string name="onboarding_profile_elementary_detail" formatted="false">"Великі прості плитки та список речей, які треба взяти"</string>
@@ -1212,13 +1212,13 @@
     <string name="reminder_test_alarmTitle" formatted="false">"Тестовий будильник Tabula"</string>
     <string name="reminder_test_body" formatted="false">"Якщо ви це бачите, нагадування з Tabula працюють."</string>
     <string name="reminder_test_title" formatted="false">"Тестове нагадування"</string>
-    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Налаштовано забагато будильників, тому цей надійде як термінове сповіщення."</string>
-    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Будильники вимкнено в Параметрах, тому це нагадування надійде як термінове сповіщення."</string>
-    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula не має дозволу налаштовувати будильники, тому це нагадування надійде як термінове сповіщення."</string>
+    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Налаштовано забагато будильників, тому цей надійде як пріоритетне сповіщення."</string>
+    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Будильники вимкнено в Налаштуваннях, тому це нагадування надійде як пріоритетне сповіщення."</string>
+    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula не має дозволу налаштовувати будильники, тому це нагадування надійде як пріоритетне сповіщення."</string>
     <string name="reminder_tierChange_followUpNeverAlarm" formatted="false">"Повторні нагадування ніколи не дзвонять як будильник."</string>
     <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"Це нагадування надходить задовго до події, тому надійде як звичайне сповіщення."</string>
-    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Запропоновані нагадування ніколи не дзвонять як будильник, тому це надійде як термінове сповіщення."</string>
-    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Термінові сповіщення вимкнено, тому це нагадування надійде як звичайне сповіщення."</string>
+    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Запропоновані нагадування ніколи не дзвонять як будильник, тому це надійде як пріоритетне сповіщення."</string>
+    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Пріоритетні сповіщення вимкнено, тому це нагадування надійде як звичайне сповіщення."</string>
     <string name="reminder_tierChange_unknownTier" formatted="false">"Це нагадування використовує налаштування з новішої версії Tabula, тому надійде як звичайне сповіщення."</string>
     <plurals name="reminders_followUp_afterHours">
         <item quantity="few">"%1$d години"</item>
@@ -1285,14 +1285,14 @@
     <string name="reminders_override_useDefault" formatted="false">"Використовувати нагадування за замовчуванням"</string>
     <string name="reminders_permission_allow" formatted="false">"Дозволити сповіщення"</string>
     <string name="reminders_permission_delivered_title" formatted="false">"Що ви отримаєте"</string>
-    <string name="reminders_permission_denied" formatted="false">"Сповіщення для Tabula вимкнено. Відкрийте Параметри, щоб увімкнути їх."</string>
-    <string name="reminders_permission_footer" formatted="false">"Це можна змінити будь-коли в Параметрах iOS."</string>
+    <string name="reminders_permission_denied" formatted="false">"Сповіщення для Tabula вимкнено. Відкрийте Налаштування, щоб увімкнути їх."</string>
+    <string name="reminders_permission_footer" formatted="false">"Це можна змінити будь-коли в Налаштуваннях Android."</string>
     <string name="reminders_permission_notNow" formatted="false">"Не зараз"</string>
     <string name="reminders_permission_point_control" formatted="false">"Лише те, що ви виберете в Параметрах. Жодної реклами, нічого зайвого."</string>
     <string name="reminders_permission_point_due" formatted="false">"Нагадування про домашні завдання, роботи й справи до настання терміну"</string>
     <string name="reminders_permission_point_exams" formatted="false">"Нагадування перед іспитами та, якщо ввімкнути, перед уроками"</string>
     <string name="reminders_permission_title" formatted="false">"Дозволити сповіщення"</string>
-    <string name="reminders_permission_why" formatted="false">"Щоб нагадувати вчасно, Tabula потрібен дозвіл надсилати сповіщення. Далі iOS запитає вас про це."</string>
+    <string name="reminders_permission_why" formatted="false">"Щоб нагадувати вчасно, Tabula потрібен дозвіл надсилати сповіщення. Далі Android запитає вас про це."</string>
     <string name="reminders_quiet_end" formatted="false">"До"</string>
     <string name="reminders_quiet_rule" formatted="false">"Тихі години для цього типу"</string>
     <string name="reminders_quiet_rule_footer" formatted="false">"Нагадування в ці години переносяться на їх завершення. Якщо це після терміну, нагадування пропускається."</string>
@@ -1310,14 +1310,14 @@
     </plurals>
     <string name="reminders_tier_alarm_footer" formatted="false">"Дзвонить лише в години, які ви тут задали, і лише для нагадувань, створених вами самостійно. Потрібен окремий дозвіл. Повторні нагадування ніколи не бувають гучними будильниками, а тихі години цього типу й надалі діють."</string>
     <string name="reminders_tier_proOnly" formatted="false">"Входить до Tabula Pro."</string>
-    <string name="reminders_tier_timeSensitive_off" formatted="false">"Термінові вимкнено в параметрах нагадувань, тому вони надходять як стандартні."</string>
+    <string name="reminders_tier_timeSensitive_off" formatted="false">"Пріоритетні вимкнено в параметрах нагадувань, тому вони надходять як стандартні."</string>
     <plurals name="reminders_tier_timeSensitive_policy">
         <item quantity="few">"Застосовується лише в межах %1$d хвилин від пункту. Раніші нагадування надходять як стандартні."</item>
         <item quantity="many">"Застосовується лише в межах %1$d хвилин від пункту. Раніші нагадування надходять як стандартні."</item>
         <item quantity="one">"Застосовується лише в межах %1$d хвилини від пункту. Раніші нагадування надходять як стандартні."</item>
         <item quantity="other">"Застосовується лише в межах %1$d хвилини від пункту. Раніші нагадування надходять як стандартні."</item>
     </plurals>
-    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Це нагадування налаштовано як Термінове, чого ця версія Tabula не підтримує. Воно надійде як Стандартне."</string>
+    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Це нагадування налаштовано як Пріоритетне, чого ця версія Tabula не підтримує. Воно надійде як Стандартне."</string>
     <string name="reminders_tier_title" formatted="false">"Як надходить"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Приховує цей банер і залишає зразкові дані."</string>
     <string name="sample_banner_remove" formatted="false">"Видалити"</string>
@@ -1389,7 +1389,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Подяки"</string>
     <string name="settings_about_build" formatted="false">"Збірка"</string>
     <string name="settings_about_feedback" formatted="false">"Надіслати відгук"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Ваші розклади залишаються на вашому пристрої, а якщо ви ввімкнете синхронізацію iCloud, то й у вашому власному iCloud. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Ваші розклади залишаються на вашому пристрої, а якщо ви ввімкнете синхронізацію з Google Диском, то й у приватній теці застосунку на вашому Google Диску. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."</string>
     <string name="settings_about_privacy_title" formatted="false">"Конфіденційність"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Політика конфіденційності"</string>
     <string name="settings_about_rate" formatted="false">"Оцінити Tabula"</string>
@@ -1414,7 +1414,7 @@
     <string name="settings_absences_title" formatted="false">"Пропуски"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Перегляд"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula зберігає тут копію ваших даних, перш ніж відновлення їх замінить. Tabula зберігає щонайменше 5 найновіших копій кожного виду, а старіші видаляє через 30 днів. Торкніться копії, щоб поділитися нею або зберегти її у Файлах; щоб повернутися до неї, скористайтеся «Відновити з резервної копії…»."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula зберігає тут копію ваших даних, перш ніж відновлення їх замінить. Tabula зберігає щонайменше 5 найновіших копій кожного виду, а старіші видаляє через 30 днів. Торкніться копії, щоб поділитися нею або зберегти її як файл; щоб повернутися до неї, скористайтеся «Відновити з резервної копії…»."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Автоматичні копії"</string>
     <string name="settings_backup_done_merged" formatted="false">"Резервну копію об’єднано з даними на цьому пристрої."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Тепер на цьому пристрої дані з резервної копії. Копія ваших попередніх даних — в «Автоматичних копіях»."</string>
@@ -1493,23 +1493,23 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Уроки в рядках"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"Дні йдуть угорі зліва направо, уроки — згори донизу."</string>
     <string name="settings_gridLayout_title" formatted="false">"Макет сітки"</string>
-    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Дані Tabula в iCloud видалено. Ваші дані на цьому пристрої збережено. Увімкніть «Синхронізація з iCloud», щоб вивантажити їх знову."</string>
-    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Деякі елементи завеликі для iCloud і залишаються лише на цьому пристрої."</string>
+    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Дані Tabula на Google Диску видалено. Ваші дані на цьому пристрої збережено. Увімкніть «Синхронізація з Google Диском», щоб вивантажити їх знову."</string>
+    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Деякі елементи завеликі для Google Диска і залишаються лише на цьому пристрої."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Інший пристрій використовує новішу версію Tabula. Оновіть Tabula, щоб синхронізувати все."</string>
-    <string name="settings_icloud_status_noAccount" formatted="false">"Увійдіть в iCloud у застосунку «Параметри», щоб синхронізувати з іншими пристроями."</string>
+    <string name="settings_icloud_status_noAccount" formatted="false">"Увійдіть в обліковий запис Google, щоб синхронізувати з іншими пристроями."</string>
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Ще не синхронізовано."</string>
-    <string name="settings_icloud_status_off" formatted="false">"Ваші дані залишаються на цьому пристрої і не копіюються в iCloud."</string>
-    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Сховище iCloud заповнене. Звільніть місце в застосунку «Параметри», щоб продовжити синхронізацію."</string>
+    <string name="settings_icloud_status_off" formatted="false">"Ваші дані залишаються на цьому пристрої і не копіюються на Google Диск."</string>
+    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Сховище Google Диска заповнене. Звільніть місце в обліковому записі Google, щоб продовжити синхронізацію."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Остання синхронізація: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Синхронізація…"</string>
-    <string name="settings_icloud_title" formatted="false">"Синхронізація з iCloud"</string>
-    <string name="settings_icloud_unavailable_footer" formatted="false">"Синхронізація з iCloud з’явиться у версії з App Store. До того часу ваші дані залишаються на цьому пристрої."</string>
+    <string name="settings_icloud_title" formatted="false">"Синхронізація з Google Диском"</string>
+    <string name="settings_icloud_unavailable_footer" formatted="false">"Синхронізація з Google Диском у цій версії ще недоступна. Ваші дані залишаються на цьому пристрої; їх можна перенести файлом резервної копії."</string>
     <string name="settings_icloud_unavailable_value" formatted="false">"Недоступно"</string>
-    <string name="settings_import_ai_header" formatted="false">"Apple Intelligence"</string>
+    <string name="settings_import_ai_header" formatted="false">"ШІ на пристрої"</string>
     <string name="settings_import_ai_status" formatted="false">"Стан"</string>
     <string name="settings_import_footer" formatted="false">"Зчитайте надрукований розклад, знімок екрана або PDF."</string>
     <string name="settings_import_model_download" formatted="false">"Завантажити"</string>
-    <string name="settings_import_model_explanation" formatted="false">"Невелика мовна модель, що працює на цьому пристрої і допомагає читати розклади будь-якою мовою, зокрема тими, які Apple Intelligence не підтримує."</string>
+    <string name="settings_import_model_explanation" formatted="false">"Невелика мовна модель, що працює на цьому пристрої і допомагає читати розклади будь-якою мовою."</string>
     <string name="settings_import_model_footer" formatted="false">"Її буде завантажено, лише коли ви вирішите, бажано через Wi-Fi. Ваші зображення ніколи не залишають цей пристрій."</string>
     <string name="settings_import_model_header" formatted="false">"Модель розпізнавання"</string>
     <string name="settings_import_model_size" formatted="false">"Розмір завантаження"</string>
@@ -1517,15 +1517,15 @@
     <string name="settings_import_model_status" formatted="false">"Стан"</string>
     <string name="settings_import_model_status_later" formatted="false">"Буде доступна в пізнішій версії"</string>
     <string name="settings_import_title" formatted="false">"Імпорт"</string>
-    <string name="settings_language_footer" formatted="false">"Tabula використовує мову, яку ви виберете для неї в застосунку «Параметри» iOS."</string>
+    <string name="settings_language_footer" formatted="false">"Tabula використовує мову, яку ви виберете для неї в Налаштуваннях Android."</string>
     <string name="settings_language_title" formatted="false">"Мова"</string>
     <string name="settings_liveActivities_autoStart" formatted="false">"Запускати автоматично"</string>
-    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Поки Tabula відкрита, вона планує наступну активність наживо, щоб та запускалася сама за 15 хвилин до першого уроку або вранці в день іспиту. iOS повідомляє про кожен запуск як про сповіщення."</string>
-    <string name="settings_liveActivities_disabled" formatted="false">"Активності наживо для Tabula вимкнено. Увімкнути їх можна в програмі «Параметри»."</string>
+    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Поки Tabula відкрита, вона планує наступне оновлення наживо, щоб воно запускалося саме за 15 хвилин до першого уроку або вранці в день іспиту. Кожен запуск надходить як сповіщення."</string>
+    <string name="settings_liveActivities_disabled" formatted="false">"Оновлення наживо для Tabula вимкнено. Увімкнути їх можна в програмі «Налаштування»."</string>
     <string name="settings_liveActivities_exam" formatted="false">"День іспиту"</string>
-    <string name="settings_liveActivities_footer" formatted="false">"Показують на замкненому екрані та в Dynamic Island поточний урок із залишком часу, а в день іспиту — зворотний відлік до його початку. Запускаються, коли ти відкриваєш Tabula незадовго до уроків або під час них."</string>
+    <string name="settings_liveActivities_footer" formatted="false">"Показують на замкненому екрані та в рядку стану поточний урок із залишком часу, а в день іспиту — зворотний відлік до його початку. Запускаються, коли ти відкриваєш Tabula незадовго до уроків або під час них."</string>
     <string name="settings_liveActivities_lesson" formatted="false">"Поточний урок"</string>
-    <string name="settings_liveActivities_title" formatted="false">"Активності наживо"</string>
+    <string name="settings_liveActivities_title" formatted="false">"Оновлення наживо"</string>
     <string name="settings_pro_active" formatted="false">"Активний"</string>
     <string name="settings_pro_active_detail" formatted="false">"Усі функції розблоковано"</string>
     <string name="settings_pro_tier_free" formatted="false">"Безкоштовний"</string>
@@ -1536,9 +1536,9 @@
     <string name="settings_profile_secondary" formatted="false">"Середня школа / ліцей"</string>
     <string name="settings_profile_university" formatted="false">"Університет / коледж"</string>
     <string name="settings_reminder_health_title" formatted="false">"Перевірка нагадувань"</string>
-    <string name="settings_reminders_alarm_detail" formatted="false">"Дзвонить як будильник, навіть коли телефон у безгучному режимі або ввімкнено фокусування. Потребує вашого дозволу й належить до Pro."</string>
+    <string name="settings_reminders_alarm_detail" formatted="false">"Дзвонить як будильник, навіть коли телефон у беззвучному режимі або в режимі «Не турбувати». Потребує вашого дозволу й належить до Pro."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Гучний будильник"</string>
-    <string name="settings_reminders_alarms_footer" formatted="false">"Гучний будильник дзвонить попри перемикач без звуку й фокусування, лише в обрані вами години. iOS окремо запитує дозвіл. Вибирайте його для типу або для окремого пункту."</string>
+    <string name="settings_reminders_alarms_footer" formatted="false">"Гучний будильник дзвонить навіть у беззвучному режимі та режимі «Не турбувати», лише в обрані вами години. Android може окремо запитати дозвіл. Вибирайте його для типу або для окремого пункту."</string>
     <string name="settings_reminders_alarms_toggle" formatted="false">"Дозволити гучні будильники"</string>
     <string name="settings_reminders_delivery_row" formatted="false">"Перевірити нагадування й усунути проблеми"</string>
     <string name="settings_reminders_delivery_title" formatted="false">"Перевірка доставлення"</string>
@@ -1546,7 +1546,7 @@
     <string name="settings_reminders_later" formatted="false">"Нагадування налаштовуватимуться в пізнішому оновленні. Поки нічого не заплановано, а Tabula не запитувала жодних дозволів."</string>
     <string name="settings_reminders_quiet_footer" formatted="false">"Нагадування в тихі години відкладаються до їх завершення. Гучні будильники ці години ігнорують."</string>
     <string name="settings_reminders_quiet_toggle" formatted="false">"Тихі години для всіх нагадувань"</string>
-    <string name="settings_reminders_standard_detail" formatted="false">"Звичайне сповіщення. Воно доставляється як будь-яке інше сповіщення застосунку й може бути стримане фокусуванням."</string>
+    <string name="settings_reminders_standard_detail" formatted="false">"Звичайне сповіщення. Воно доставляється як будь-яке інше сповіщення застосунку й може бути стримане режимом «Не турбувати»."</string>
     <string name="settings_reminders_standard_title" formatted="false">"Стандартне"</string>
     <plurals name="settings_reminders_summary_on">
         <item quantity="few">"Увімкнено: %1$d"</item>
@@ -1554,16 +1554,16 @@
         <item quantity="one">"Увімкнено: %1$d"</item>
         <item quantity="other">"Увімкнено: %1$d"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Термінові можуть пробитися крізь фокусування, але не крізь перемикач без звуку. Нагадування раніше за цей ліміт надходять як стандартні."</string>
+    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Пріоритетні з дозволу можуть пробитися крізь режим «Не турбувати», але не крізь беззвучний режим. Нагадування раніше за цей ліміт надходять як стандартні."</string>
     <plurals name="settings_reminders_timeSensitive_lead">
         <item quantity="few">"Лише в межах %1$d хвилин від пункту"</item>
         <item quantity="many">"Лише в межах %1$d хвилин від пункту"</item>
         <item quantity="one">"Лише в межах %1$d хвилини від пункту"</item>
         <item quantity="other">"Лише в межах %1$d хвилини від пункту"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Дозволити термінові"</string>
-    <string name="settings_reminders_timesensitive_detail" formatted="false">"Доставляється негайно й може пробитися крізь фокусування або зведення сповіщень, якщо дозволити Tabula термінові сповіщення в Параметрах iOS."</string>
-    <string name="settings_reminders_timesensitive_title" formatted="false">"Термінове"</string>
+    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Дозволити пріоритетні"</string>
+    <string name="settings_reminders_timesensitive_detail" formatted="false">"Доставляється негайно й може пробитися крізь режим «Не турбувати», якщо дозволити це для пріоритетних сповіщень Tabula в Налаштуваннях Android."</string>
+    <string name="settings_reminders_timesensitive_title" formatted="false">"Пріоритетне"</string>
     <string name="settings_reminders_title" formatted="false">"Нагадування"</string>
     <string name="settings_schooltype_title" formatted="false">"Тип школи"</string>
     <string name="settings_section_general" formatted="false">"Загальні"</string>
@@ -1639,7 +1639,7 @@
         <item quantity="other">"Максимум для спільного доступу: %1$d періоду. У цьому розкладі їх більше."</item>
     </plurals>
     <string name="share_error_unsupportedVersion" formatted="false">"Цей формат спільного доступу не підтримується."</string>
-    <string name="share_import_camera_denied" formatted="false">"Дозвольте Tabula доступ до камери в Параметрах або виберіть фото QR-коду."</string>
+    <string name="share_import_camera_denied" formatted="false">"Дозвольте Tabula доступ до камери в Налаштуваннях або виберіть фото QR-коду."</string>
     <string name="share_import_camera_title" formatted="false">"Доступ до камери вимкнено"</string>
     <string name="share_import_code_footer" formatted="false">"Дефіси та пробіли не мають значення."</string>
     <string name="share_import_code_header" formatted="false">"Код"</string>
@@ -1782,17 +1782,38 @@
     <string name="store_banner_restored_title" formatted="false">"Дані відновлено з резервної копії"</string>
     <string name="store_banner_saveFailed_message" formatted="false">"Ваші зміни зберігаються, доки Tabula відкрита, а збереження буде повторено після наступної зміни. Перевірте, чи є на пристрої вільне місце."</string>
     <string name="store_banner_saveFailed_title" formatted="false">"Не вдалося зберегти"</string>
-    <string name="store_problem_newerVersion_message" formatted="false">"Ваші дані зберегла новіша версія Tabula. Оновіть застосунок в App Store, щоб їх відкрити."</string>
+    <string name="store_problem_newerVersion_message" formatted="false">"Ваші дані зберегла новіша версія Tabula. Оновіть застосунок у Google Play, щоб їх відкрити."</string>
     <string name="store_problem_newerVersion_title" formatted="false">"Оновіть Tabula"</string>
     <string name="store_problem_other_message" formatted="false">"Під час читання вашого розкладу щось пішло не так. Нічого не видалено. Спробуйте перезапустити Tabula."</string>
     <string name="store_problem_other_title" formatted="false">"Не вдається завантажити дані"</string>
-    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula не змогла прочитати ваш розклад чи його резервну копію. Нічого не видалено. Відновлення з iCloud або з файлу резервної копії стане можливим у пізнішій версії."</string>
+    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula не змогла прочитати ваш розклад чи його резервну копію. Нічого не видалено. Відновлення з Google Диска або з файлу резервної копії стане можливим у пізнішій версії."</string>
     <string name="store_problem_unrecoverable_title" formatted="false">"Не вдається відкрити дані"</string>
     <string name="sync_firstSync_keepThisDevice" formatted="false">"Залишити цей пристрій"</string>
     <string name="sync_firstSync_merge" formatted="false">"Об’єднати"</string>
     <string name="sync_firstSync_message" formatted="false">"«Об’єднати» зберігає все з обох сторін. Інші варіанти видаляють елементи, які є лише на іншій стороні."</string>
-    <string name="sync_firstSync_title" formatted="false">"Дані на цьому пристрої і в iCloud"</string>
-    <string name="sync_firstSync_useICloud" formatted="false">"Використати iCloud"</string>
+    <string name="sync_firstSync_title" formatted="false">"Дані на цьому пристрої і на Google Диску"</string>
+    <string name="sync_firstSync_useICloud" formatted="false">"Використати Google Диск"</string>
+    <string name="system_back" formatted="false">"Назад"</string>
+    <string name="system_cancel" formatted="false">"Скасувати"</string>
+    <string name="system_clear" formatted="false">"Очистити текст"</string>
+    <string name="system_close" formatted="false">"Закрити"</string>
+    <string name="system_color_blue" formatted="false">"Синій"</string>
+    <string name="system_color_green" formatted="false">"Зелений"</string>
+    <string name="system_color_grid" formatted="false">"Сітка"</string>
+    <string name="system_color_red" formatted="false">"Червоний"</string>
+    <string name="system_color_sliders" formatted="false">"Повзунки"</string>
+    <string name="system_color_spectrum" formatted="false">"Спектр"</string>
+    <string name="system_decrease" formatted="false">"Зменшити"</string>
+    <string name="system_delete" formatted="false">"Видалити"</string>
+    <string name="system_done" formatted="false">"Готово"</string>
+    <string name="system_increase" formatted="false">"Збільшити"</string>
+    <string name="system_moveDown" formatted="false">"Перемістити вниз"</string>
+    <string name="system_moveUp" formatted="false">"Перемістити вгору"</string>
+    <string name="system_nextMonth" formatted="false">"Наступний місяць"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"Попередній місяць"</string>
+    <string name="system_sheet" formatted="false">"Аркуш"</string>
+    <string name="system_sidebar" formatted="false">"Бічна панель"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"виконано"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"не виконано"</string>
     <string name="tasks_action_complete" formatted="false">"Позначити виконаним"</string>
@@ -2124,8 +2145,8 @@
     <string name="validation_schoolDaysMismatch" formatted="false">"Навчальні дні чергування не збігаються з днями, які показує цей розклад."</string>
     <string name="validation_unknownValue" formatted="false">"Цей елемент використовує щось із новішої версії Tabula."</string>
     <string name="validation_unsupportedSchemaVersion" formatted="false">"Ці дані створила інша версія застосунку."</string>
-    <string name="watch_open_noSnapshot" formatted="false">"Розклад з’явиться тут, щойно iPhone його надішле."</string>
-    <string name="watch_open_title" formatted="false">"Відкрити Tabula на iPhone"</string>
+    <string name="watch_open_noSnapshot" formatted="false">"Розклад з’явиться тут, щойно телефон його надішле."</string>
+    <string name="watch_open_title" formatted="false">"Відкрити Tabula на телефоні"</string>
     <string name="widget_countdown_inPhrase" formatted="false">"через %1$s"</string>
     <string name="widget_countdown_left" formatted="false">"залишилось"</string>
     <string name="widget_countdown_leftPhrase" formatted="false">"залишилось %1$s"</string>

@@ -1,0 +1,23 @@
+{
+  "system.cancel": "キャンセル",
+  "system.done": "完了",
+  "system.close": "閉じる",
+  "system.back": "戻る",
+  "system.ok": "OK",
+  "system.delete": "削除",
+  "system.clear": "テキストを消去",
+  "system.decrease": "減らす",
+  "system.increase": "増やす",
+  "system.moveUp": "上へ移動",
+  "system.moveDown": "下へ移動",
+  "system.sidebar": "サイドバー",
+  "system.sheet": "シート",
+  "system.previousMonth": "前の月",
+  "system.nextMonth": "次の月",
+  "system.color.grid": "グリッド",
+  "system.color.spectrum": "スペクトラム",
+  "system.color.sliders": "スライダ",
+  "system.color.red": "赤",
+  "system.color.green": "緑",
+  "system.color.blue": "青"
+}

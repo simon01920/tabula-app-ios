@@ -1,0 +1,23 @@
+{
+  "system.cancel": "Zrušit",
+  "system.done": "Hotovo",
+  "system.close": "Zavřít",
+  "system.back": "Zpět",
+  "system.ok": "OK",
+  "system.delete": "Smazat",
+  "system.clear": "Smazat text",
+  "system.decrease": "Snížit",
+  "system.increase": "Zvýšit",
+  "system.moveUp": "Posunout nahoru",
+  "system.moveDown": "Posunout dolů",
+  "system.sidebar": "Postranní panel",
+  "system.sheet": "Okno",
+  "system.previousMonth": "Předchozí měsíc",
+  "system.nextMonth": "Další měsíc",
+  "system.color.grid": "Mřížka",
+  "system.color.spectrum": "Spektrum",
+  "system.color.sliders": "Posuvníky",
+  "system.color.red": "Červená",
+  "system.color.green": "Zelená",
+  "system.color.blue": "Modrá"
+}

@@ -3,6 +3,7 @@ package sk.simondev.tabula.core.model
 import sk.simondev.tabula.core.support.*
 import sk.simondev.tabula.core.TimetableCoreInfo
 import java.util.UUID
+import kotlin.reflect.KClass
 
 /**
  * The persisted schema root: every entity of the app plus the settings singleton.
@@ -112,7 +113,8 @@ data class TabulaDatabase(
 }
 
 /** One entity array of the database, for code that treats all of them alike (coding, sync, backup). */
-internal class EntityCollection<E : SyncEntity>(
+class EntityCollection<E : SyncEntity> internal constructor(
+    private val entity: KClass<E>,
     /** Root JSON key. */
     val key: String,
     val type: SyncEntityType<E>,
@@ -122,18 +124,22 @@ internal class EntityCollection<E : SyncEntity>(
     fun sorted(database: TabulaDatabase): TabulaDatabase = set(database, get(database).sortedBy { it.id })
 
     companion object {
+        /** The list that stores entities of [entity] (the settings are not in a list). */
+        @Suppress("UNCHECKED_CAST")
+        fun <E : SyncEntity> of(entity: KClass<E>): EntityCollection<E> = all.first { it.entity == entity } as EntityCollection<E>
+
         val all: List<EntityCollection<*>> = listOf(
-            EntityCollection("timetables", Timetable, { it.timetables }, { db, items -> db.copy(timetables = items) }),
-            EntityCollection("subjects", Subject, { it.subjects }, { db, items -> db.copy(subjects = items) }),
-            EntityCollection("bellSchedules", BellSchedule, { it.bellSchedules }, { db, items -> db.copy(bellSchedules = items) }),
-            EntityCollection("lessons", Lesson, { it.lessons }, { db, items -> db.copy(lessons = items) }),
-            EntityCollection("terms", Term, { it.terms }, { db, items -> db.copy(terms = items) }),
-            EntityCollection("breaks", CalendarBreak, { it.breaks }, { db, items -> db.copy(breaks = items) }),
-            EntityCollection("overrides", ScheduleOverride, { it.overrides }, { db, items -> db.copy(overrides = items) }),
-            EntityCollection("tasks", TaskItem, { it.tasks }, { db, items -> db.copy(tasks = items) }),
-            EntityCollection("exams", Exam, { it.exams }, { db, items -> db.copy(exams = items) }),
-            EntityCollection("reminderRules", ReminderRule, { it.reminderRules }, { db, items -> db.copy(reminderRules = items) }),
-            EntityCollection("absences", Absence, { it.absences }, { db, items -> db.copy(absences = items) }),
+            EntityCollection(Timetable::class, "timetables", Timetable, { it.timetables }, { db, items -> db.copy(timetables = items) }),
+            EntityCollection(Subject::class, "subjects", Subject, { it.subjects }, { db, items -> db.copy(subjects = items) }),
+            EntityCollection(BellSchedule::class, "bellSchedules", BellSchedule, { it.bellSchedules }, { db, items -> db.copy(bellSchedules = items) }),
+            EntityCollection(Lesson::class, "lessons", Lesson, { it.lessons }, { db, items -> db.copy(lessons = items) }),
+            EntityCollection(Term::class, "terms", Term, { it.terms }, { db, items -> db.copy(terms = items) }),
+            EntityCollection(CalendarBreak::class, "breaks", CalendarBreak, { it.breaks }, { db, items -> db.copy(breaks = items) }),
+            EntityCollection(ScheduleOverride::class, "overrides", ScheduleOverride, { it.overrides }, { db, items -> db.copy(overrides = items) }),
+            EntityCollection(TaskItem::class, "tasks", TaskItem, { it.tasks }, { db, items -> db.copy(tasks = items) }),
+            EntityCollection(Exam::class, "exams", Exam, { it.exams }, { db, items -> db.copy(exams = items) }),
+            EntityCollection(ReminderRule::class, "reminderRules", ReminderRule, { it.reminderRules }, { db, items -> db.copy(reminderRules = items) }),
+            EntityCollection(Absence::class, "absences", Absence, { it.absences }, { db, items -> db.copy(absences = items) }),
         )
     }
 }

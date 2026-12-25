@@ -89,7 +89,7 @@
     <string name="attachments_delete_message" formatted="false">"保存するとタスクから削除されます。残す場合はタスクの編集をキャンセルしてください。"</string>
     <string name="attachments_delete_title" formatted="false">"この添付ファイルを削除しますか？"</string>
     <string name="attachments_empty" formatted="false">"添付ファイルはまだありません"</string>
-    <string name="attachments_error_folder" formatted="false">"フォルダやパッケージは添付できません。ファイルを1つ選ぶか、先にフォルダを圧縮してください。"</string>
+    <string name="attachments_error_folder" formatted="false">"フォルダは添付できません。ファイルを1つ選ぶか、先にフォルダを圧縮してください。"</string>
     <string name="attachments_error_generic" formatted="false">"ファイルをTabulaにコピーできませんでした。もう一度お試しください。"</string>
     <string name="attachments_error_quota" formatted="false">"このファイルには%1$s必要ですが、添付ファイル用の空き容量は%2$sしかありません。"</string>
     <string name="attachments_error_title" formatted="false">"添付ファイルを追加できませんでした"</string>
@@ -662,60 +662,60 @@
     <string name="health_action_openSettings" formatted="false">"設定を開く"</string>
     <string name="health_alarmOverflow_title" formatted="false">"大音量アラームの上限"</string>
     <string name="health_alarms_authorized" formatted="false">"許可されています。"</string>
-    <string name="health_alarms_denied" formatted="false">"設定でオフになっています。大音量アラームの代わりに通知が届きます（利用できる場合は即時通知、それ以外は通常の通知）。"</string>
+    <string name="health_alarms_denied" formatted="false">"設定でオフになっています。大音量アラームの代わりに通知が届きます（利用できる場合は優先通知、それ以外は通常の通知）。"</string>
     <string name="health_alarms_notDetermined" formatted="false">"まだ許可されていません。大音量アラームを選んだときにTabulaが確認します。"</string>
     <string name="health_alarms_title" formatted="false">"大音量アラーム"</string>
     <string name="health_alarms_unavailable" formatted="false">"このデバイスでは利用できません。"</string>
     <string name="health_backgroundRefresh_available" formatted="false">"オン。"</string>
-    <string name="health_backgroundRefresh_denied" formatted="false">"オフ：Tabulaは使用中にしかリマインダーを更新できません。設定でAppのバックグラウンド更新をオンにしてください。"</string>
+    <string name="health_backgroundRefresh_denied" formatted="false">"オフ：Tabulaは使用中にしかリマインダーを更新できません。設定でバックグラウンドでのバッテリー使用を許可してください。"</string>
     <string name="health_backgroundRefresh_restricted" formatted="false">"このデバイスでは制限されています。"</string>
-    <string name="health_backgroundRefresh_title" formatted="false">"Appのバックグラウンド更新"</string>
+    <string name="health_backgroundRefresh_title" formatted="false">"バックグラウンドでの使用"</string>
     <string name="health_checks_title" formatted="false">"チェック項目"</string>
-    <string name="health_focus_detail" formatted="false">"集中モード中にもリマインダーを受け取るには、「設定」→「集中モード」で通知を許可するAppにTabulaを追加してください。大音量アラームは常に鳴ります。"</string>
-    <string name="health_focus_title" formatted="false">"集中モード"</string>
-    <string name="health_hiddenApp_detail" formatted="false">"Tabulaが非表示の場合やFace IDでロックされている場合、大音量アラームは鳴りません。"</string>
-    <string name="health_hiddenApp_title" formatted="false">"非表示またはロックされたApp"</string>
+    <string name="health_focus_detail" formatted="false">"サイレント モード中にもリマインダーを受け取るには、サイレント モードの設定でTabulaを許可してください。そこでアラームをオフにしない限り、大音量アラームは鳴ります。"</string>
+    <string name="health_focus_title" formatted="false">"サイレント モード"</string>
+    <string name="health_hiddenApp_detail" formatted="false">"Tabulaが強制停止されている場合や、ロックされたプライベート スペースにある場合、大音量アラームは鳴りません。"</string>
+    <string name="health_hiddenApp_title" formatted="false">"停止またはロックされたアプリ"</string>
     <string name="health_lowPower_off" formatted="false">"オフ。"</string>
     <string name="health_lowPower_on" formatted="false">"オン：バックグラウンドでの更新が一時停止しています。リマインダーを最新に保つため、ときどきTabulaを開いてください。"</string>
     <string name="health_lowPower_title" formatted="false">"低電力モード"</string>
     <string name="health_notifications_authorized" formatted="false">"許可されています。"</string>
     <string name="health_notifications_denied" formatted="false">"設定でオフになっています。Tabulaはリマインダーを届けられません。"</string>
     <string name="health_notifications_notDetermined" formatted="false">"まだ許可されていません。リマインダー付きのタスクや試験を初めて保存したときに、Tabulaが一度だけ確認します。ここから通知を許可することもできます。"</string>
-    <string name="health_notifications_provisional" formatted="false">"サウンドやバナーなしで、通知センターに目立たないように届きます。"</string>
+    <string name="health_notifications_provisional" formatted="false">"サウンドやポップアップなしで、通知パネルに目立たないように届きます。"</string>
     <string name="health_notifications_title" formatted="false">"通知"</string>
-    <string name="health_pending_detail" formatted="false">"予定済み：%1$d（iOSの上限：%2$d）"</string>
+    <string name="health_pending_detail" formatted="false">"予定済み：%1$d（上限：%2$d）"</string>
     <string name="health_pending_title" formatted="false">"予定されたリマインダー"</string>
     <string name="health_saturation_title" formatted="false">"リマインダーの上限"</string>
-    <string name="health_silentMode_detail" formatted="false">"消音モードでは通知の音は鳴りません。鳴るのは大音量アラームだけです。消音モードはアクションボタンまたはコントロールセンターで切り替えられます。"</string>
-    <string name="health_silentMode_title" formatted="false">"消音モード"</string>
+    <string name="health_silentMode_detail" formatted="false">"マナーモードでは通知の音は鳴りません。鳴るのは大音量アラームだけです。マナーモードは音量ボタンまたはクイック設定で切り替えられます。"</string>
+    <string name="health_silentMode_title" formatted="false">"マナーモード"</string>
     <string name="health_status_info" formatted="false">"情報"</string>
     <string name="health_status_ok" formatted="false">"OK"</string>
     <string name="health_status_problem" formatted="false">"問題あり"</string>
     <string name="health_status_warning" formatted="false">"要確認"</string>
-    <string name="health_summary_footer" formatted="false">"最終的にはiOSが判断します。確実に確かめるには、テストを送信してください。"</string>
+    <string name="health_summary_footer" formatted="false">"最終的にはAndroidが判断します。確実に確かめるには、テストを送信してください。"</string>
     <string name="health_summary_ok" formatted="false">"リマインダーは正常に動作するはずです"</string>
     <string name="health_summary_problem" formatted="false">"リマインダーが届かない可能性があります"</string>
     <string name="health_summary_warning" formatted="false">"確認が必要な項目があります"</string>
     <string name="health_technical_title" formatted="false">"技術的な詳細"</string>
     <string name="health_test_alarm" formatted="false">"テストアラームを送信"</string>
     <string name="health_test_alarm_failed" formatted="false">"テストアラームを予約できませんでした。"</string>
-    <string name="health_test_alarm_limit" formatted="false">"現在、iOSにはこれ以上アラームを追加する余裕がありません。"</string>
+    <string name="health_test_alarm_limit" formatted="false">"現在、Androidにはこれ以上アラームを追加する余裕がありません。"</string>
     <string name="health_test_alarm_notAuthorized" formatted="false">"大音量アラームはまだ許可されていません。"</string>
     <string name="health_test_alarm_sent" formatted="false">"予約しました。約1分後に鳴ります。"</string>
     <string name="health_test_notification" formatted="false">"テスト通知を送信"</string>
     <string name="health_test_notification_failed" formatted="false">"テスト通知を予約できませんでした。"</string>
     <string name="health_test_notification_sent" formatted="false">"送信しました。数秒後に届きます。"</string>
-    <string name="health_tests_footer" formatted="false">"テスト通知は数秒後に届きます。iPhoneをロックすると、ロック画面での表示を確認できます。テストアラームは1分後に鳴ります。"</string>
+    <string name="health_tests_footer" formatted="false">"テスト通知は数秒後に届きます。スマートフォンをロックすると、ロック画面での表示を確認できます。テストアラームは1分後に鳴ります。"</string>
     <string name="health_tests_title" formatted="false">"テスト"</string>
-    <string name="health_timeSensitive_disabled" formatted="false">"オフ：即時通知のリマインダーは通常の通知として届きます。"</string>
-    <string name="health_timeSensitive_enabled" formatted="false">"許可されています：重要なリマインダーは集中モード中でも届きます。"</string>
-    <string name="health_timeSensitive_notSupported" formatted="false">"このバージョンのAppでは利用できません：即時通知のリマインダーは通常の通知として届きます。"</string>
-    <string name="health_timeSensitive_title" formatted="false">"即時通知"</string>
-    <string name="import_ai_footer_available" formatted="false">"Tabulaはこのデバイス上のApple Intelligenceを使って、読み取りに自信のないセルを確認します。"</string>
-    <string name="import_ai_footer_device" formatted="false">"このデバイスはApple Intelligenceに対応していません。読み込みはそのまま使えます。不確かなセルはご自身で確認してください。"</string>
-    <string name="import_ai_footer_language" formatted="false">"Apple Intelligenceはまだこの言語に対応していません。読み込みはそのまま使えます。不確かなセルはご自身で確認してください。"</string>
-    <string name="import_ai_footer_notEnabled" formatted="false">"Tabulaで使うには「設定」アプリでApple Intelligenceをオンにしてください。オフのままでも読み込めます。"</string>
-    <string name="import_ai_footer_notReady" formatted="false">"このデバイスではApple Intelligenceの準備中です。それまではApple Intelligenceなしで読み込めます。"</string>
+    <string name="health_timeSensitive_disabled" formatted="false">"オフ：優先リマインダーは通常の通知として届きます。"</string>
+    <string name="health_timeSensitive_enabled" formatted="false">"許可されています：重要なリマインダーはサイレント モード中でも届きます。"</string>
+    <string name="health_timeSensitive_notSupported" formatted="false">"このバージョンのアプリでは利用できません：優先リマインダーは通常の通知として届きます。"</string>
+    <string name="health_timeSensitive_title" formatted="false">"優先通知"</string>
+    <string name="import_ai_footer_available" formatted="false">"TabulaはオンデバイスAIを使って、読み取りに自信のないセルを確認します。"</string>
+    <string name="import_ai_footer_device" formatted="false">"このデバイスではオンデバイスAIを利用できません。読み込みはそのまま使えます。不確かなセルはご自身で確認してください。"</string>
+    <string name="import_ai_footer_language" formatted="false">"オンデバイスAIはまだこの言語に対応していません。読み込みはそのまま使えます。不確かなセルはご自身で確認してください。"</string>
+    <string name="import_ai_footer_notEnabled" formatted="false">"Tabulaで使うには「設定」アプリでオンデバイスAIをオンにしてください。オフのままでも読み込めます。"</string>
+    <string name="import_ai_footer_notReady" formatted="false">"このデバイスではオンデバイスAIの準備中です。それまではAIなしで読み込めます。"</string>
     <string name="import_ai_status_available" formatted="false">"利用可能"</string>
     <string name="import_ai_status_device" formatted="false">"このデバイスは非対応"</string>
     <string name="import_ai_status_language" formatted="false">"言語に非対応"</string>
@@ -723,7 +723,7 @@
     <string name="import_ai_status_notReady" formatted="false">"準備中"</string>
     <string name="import_approve_title" formatted="false">"時間割を追加"</string>
     <string name="import_camera_denied" formatted="false">"「設定」でTabulaにカメラへのアクセスを許可するか、代わりに写真やファイルを選んでください。"</string>
-    <string name="import_capture_ai" formatted="false">"このデバイスのApple Intelligenceを使用"</string>
+    <string name="import_capture_ai" formatted="false">"このデバイス上のAIを使用"</string>
     <string name="import_capture_file" formatted="false">"ファイルを選択"</string>
     <string name="import_capture_footer" formatted="false">"文字はこのデバイス上で読み取られます。何もアップロードされません。"</string>
     <string name="import_capture_headline" formatted="false">"写真から時間割へ"</string>
@@ -770,7 +770,7 @@
     <string name="import_pdf_pages_failed_title" formatted="false">"ページを表示できません"</string>
     <string name="import_pdf_pages_title" formatted="false">"ページを選択"</string>
     <string name="import_processing_footer" formatted="false">"処理はすべてこのデバイス上で行われます。"</string>
-    <string name="import_processing_footer_ai" formatted="false">"このデバイスのApple Intelligenceを使用します。何もアップロードされません。"</string>
+    <string name="import_processing_footer_ai" formatted="false">"このデバイス上のAIを使用します。何もアップロードされません。"</string>
     <string name="import_processing_title" formatted="false">"時間割を読み取り中"</string>
     <string name="import_question_abbreviation" formatted="false">"「%1$s」は%2$sですか？"</string>
     <plurals name="import_question_appliesTo">
@@ -788,7 +788,7 @@
     <string name="import_question_weekA_this" formatted="false">"今週"</string>
     <string name="import_reason_abbreviation" formatted="false">"科目が略称の可能性があります。"</string>
     <string name="import_reason_ambiguousSplit" formatted="false">"文字を科目・教室・先生に分けられませんでした。"</string>
-    <string name="import_reason_normaliser" formatted="false">"Apple Intelligenceが変更を提案しました。確認してください。"</string>
+    <string name="import_reason_normaliser" formatted="false">"オンデバイスAIが変更を提案しました。確認してください。"</string>
     <string name="import_reason_ocrConfusion" formatted="false">"形の似た文字と数字が混同されている可能性があります。"</string>
     <string name="import_reason_ocrLow" formatted="false">"文字が読み取りにくい状態でした。"</string>
     <string name="import_reason_timeConflict" formatted="false">"ほかの授業と重なっているか、時刻と合いません。"</string>
@@ -1086,13 +1086,13 @@
     <string name="reminder_test_alarmTitle" formatted="false">"Tabulaのテストアラーム"</string>
     <string name="reminder_test_body" formatted="false">"これが表示されていれば、Tabulaのリマインダーは正常に動作しています。"</string>
     <string name="reminder_test_title" formatted="false">"テストリマインダー"</string>
-    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"設定されたアラームが多すぎるため、これは即時通知として届きます。"</string>
-    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"設定でアラームがオフになっているため、このリマインダーは即時通知として届きます。"</string>
-    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabulaにアラームの設定が許可されていないため、このリマインダーは即時通知として届きます。"</string>
+    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"設定されたアラームが多すぎるため、これは優先通知として届きます。"</string>
+    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"設定でアラームがオフになっているため、このリマインダーは優先通知として届きます。"</string>
+    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabulaにアラームの設定が許可されていないため、このリマインダーは優先通知として届きます。"</string>
     <string name="reminder_tierChange_followUpNeverAlarm" formatted="false">"フォローアップのリマインダーがアラームとして鳴ることはありません。"</string>
     <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"このリマインダーは予定よりかなり前に届くため、通常の通知として届きます。"</string>
-    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"おすすめのリマインダーがアラームとして鳴ることはないため、これは即時通知として届きます。"</string>
-    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"即時通知がオフになっているため、このリマインダーは通常の通知として届きます。"</string>
+    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"おすすめのリマインダーがアラームとして鳴ることはないため、これは優先通知として届きます。"</string>
+    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"優先通知がオフになっているため、このリマインダーは通常の通知として届きます。"</string>
     <string name="reminder_tierChange_unknownTier" formatted="false">"このリマインダーは新しいバージョンのTabulaの設定を使用しているため、通常の通知として届きます。"</string>
     <plurals name="reminders_followUp_afterHours">
         <item quantity="other">"%1$d時間"</item>
@@ -1124,7 +1124,7 @@
     <string name="reminders_offset_sameDay" formatted="false">"当日 %1$s"</string>
     <string name="reminders_offset_time" formatted="false">"時刻"</string>
     <string name="reminders_offset_title" formatted="false">"リマインダーの時刻"</string>
-    <string name="reminders_offset_unsupported" formatted="false">"新しいバージョンのAppで設定されたリマインダーの時刻"</string>
+    <string name="reminders_offset_unsupported" formatted="false">"新しいバージョンのアプリで設定されたリマインダーの時刻"</string>
     <string name="reminders_offsetKind_daysBefore" formatted="false">"何日前の指定時刻"</string>
     <string name="reminders_offsetKind_minutesBefore" formatted="false">"何分前・何時間前"</string>
     <string name="reminders_offsets_add" formatted="false">"リマインダー時刻を追加"</string>
@@ -1145,13 +1145,13 @@
     <string name="reminders_permission_allow" formatted="false">"通知を許可"</string>
     <string name="reminders_permission_delivered_title" formatted="false">"届く内容"</string>
     <string name="reminders_permission_denied" formatted="false">"Tabulaの通知はオフになっています。設定を開いてオンにしてください。"</string>
-    <string name="reminders_permission_footer" formatted="false">"この設定はiOSの設定からいつでも変更できます。"</string>
+    <string name="reminders_permission_footer" formatted="false">"この設定はAndroidの設定からいつでも変更できます。"</string>
     <string name="reminders_permission_notNow" formatted="false">"今はしない"</string>
     <string name="reminders_permission_point_control" formatted="false">"設定で選んだものだけが届きます。広告はなく、それ以外もありません。"</string>
     <string name="reminders_permission_point_due" formatted="false">"宿題、課題、ToDoの期限前のリマインダー"</string>
     <string name="reminders_permission_point_exams" formatted="false">"試験の前のリマインダー（オンにすれば授業の前も）"</string>
     <string name="reminders_permission_title" formatted="false">"通知を許可"</string>
-    <string name="reminders_permission_why" formatted="false">"期限に間に合うようお知らせするため、Tabulaには通知を送信する許可が必要です。この後、iOSが確認します。"</string>
+    <string name="reminders_permission_why" formatted="false">"期限に間に合うようお知らせするため、Tabulaには通知を送信する許可が必要です。この後、Androidが確認します。"</string>
     <string name="reminders_quiet_end" formatted="false">"終了"</string>
     <string name="reminders_quiet_rule" formatted="false">"このタイプのおやすみ時間"</string>
     <string name="reminders_quiet_rule_footer" formatted="false">"この時間帯のリマインダーは、終了時刻に移動されます。期限を過ぎてしまう場合、そのリマインダーはスキップされます。"</string>
@@ -1166,11 +1166,11 @@
     </plurals>
     <string name="reminders_tier_alarm_footer" formatted="false">"ここで設定した時刻にだけ鳴り、自分で作成したリマインダーに限られます。別途許可が必要です。再通知が大音量アラームになることはなく、このタイプのおやすみ時間も引き続き適用されます。"</string>
     <string name="reminders_tier_proOnly" formatted="false">"Tabula Proに含まれます。"</string>
-    <string name="reminders_tier_timeSensitive_off" formatted="false">"リマインダー設定で即時通知がオフのため、これらは通常として届きます。"</string>
+    <string name="reminders_tier_timeSensitive_off" formatted="false">"リマインダー設定で優先通知がオフのため、これらは通常として届きます。"</string>
     <plurals name="reminders_tier_timeSensitive_policy">
         <item quantity="other">"項目の%1$d分前以内の場合にのみ使用されます。それより早いリマインダーは通常として届きます。"</item>
     </plurals>
-    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"このリマインダーは「即時通知」に設定されていますが、このバージョンのTabulaでは利用できません。通常の通知として届きます。"</string>
+    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"このリマインダーは「優先」に設定されていますが、このバージョンのTabulaでは利用できません。通常の通知として届きます。"</string>
     <string name="reminders_tier_title" formatted="false">"届き方"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"このバナーを非表示にし、サンプルデータは残します。"</string>
     <string name="sample_banner_remove" formatted="false">"削除"</string>
@@ -1233,7 +1233,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"謝辞"</string>
     <string name="settings_about_build" formatted="false">"ビルド"</string>
     <string name="settings_about_feedback" formatted="false">"フィードバックを送信"</string>
-    <string name="settings_about_privacy_body" formatted="false">"時間割はあなたのデバイスに保存され、iCloud同期をオンにした場合はあなた自身のiCloudにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"</string>
+    <string name="settings_about_privacy_body" formatted="false">"時間割はあなたのデバイスに保存され、Google ドライブ同期をオンにした場合はあなた自身のGoogle ドライブの非公開のアプリ用フォルダにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"</string>
     <string name="settings_about_privacy_title" formatted="false">"プライバシー"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"プライバシーポリシー"</string>
     <string name="settings_about_rate" formatted="false">"Tabulaを評価"</string>
@@ -1258,7 +1258,7 @@
     <string name="settings_absences_title" formatted="false">"欠席"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"プレビュー"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"復元でデータが置き換えられる前に、Tabulaはここにデータのコピーを保存します。種類ごとに少なくとも最新の5件のコピーを残し、それより古いものは30日後に削除します。コピーをタップすると共有したり“ファイル”に保存したりできます。元に戻すには「バックアップから復元…」を使ってください。"</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"復元でデータが置き換えられる前に、Tabulaはここにデータのコピーを保存します。種類ごとに少なくとも最新の5件のコピーを残し、それより古いものは30日後に削除します。コピーをタップすると共有したりファイルとして保存したりできます。元に戻すには「バックアップから復元…」を使ってください。"</string>
     <string name="settings_backup_automatic_header" formatted="false">"自動コピー"</string>
     <string name="settings_backup_done_merged" formatted="false">"バックアップをこのデバイスのデータと結合しました。"</string>
     <string name="settings_backup_done_replaced" formatted="false">"このデバイスのデータはバックアップの内容になりました。以前のデータのコピーは「自動コピー」にあります。"</string>
@@ -1266,7 +1266,7 @@
     <string name="settings_backup_error_apply" formatted="false">"Tabulaはこのバックアップを適用できませんでした。何も変更されていません。"</string>
     <string name="settings_backup_error_copyFailed" formatted="false">"Tabulaは現在のデータのコピーを保存できなかったため、何も置き換えませんでした。空き容量を増やしてから、もう一度お試しください。"</string>
     <string name="settings_backup_error_damaged" formatted="false">"このバックアップは破損しているため使用できません。何も変更されていません。"</string>
-    <string name="settings_backup_error_newer" formatted="false">"このバックアップは新しいバージョンのTabulaで作成されました。Appをアップデートしてから、もう一度お試しください。何も変更されていません。"</string>
+    <string name="settings_backup_error_newer" formatted="false">"このバックアップは新しいバージョンのTabulaで作成されました。アプリをアップデートしてから、もう一度お試しください。何も変更されていません。"</string>
     <string name="settings_backup_error_notBackup" formatted="false">"このファイルはTabulaのバックアップではありません。何も変更されていません。"</string>
     <string name="settings_backup_error_title" formatted="false">"バックアップを復元できません"</string>
     <string name="settings_backup_error_unreadable" formatted="false">"ファイルを開けませんでした。ダウンロード済みか確認してから、もう一度お試しください。何も変更されていません。"</string>
@@ -1328,23 +1328,23 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"時限を行に表示"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"曜日を上に横に並べ、時限を縦に並べます。"</string>
     <string name="settings_gridLayout_title" formatted="false">"グリッドのレイアウト"</string>
-    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"iCloud上のTabulaのデータが削除されました。このデバイス上のデータは保持されています。再度アップロードするには、iCloud同期をオンにしてください。"</string>
-    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"一部の項目はiCloudには大きすぎるため、このデバイスにのみ保存されます。"</string>
+    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Google ドライブ上のTabulaのデータが削除されました。このデバイス上のデータは保持されています。再度アップロードするには、Google ドライブ同期をオンにしてください。"</string>
+    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"一部の項目はGoogle ドライブには大きすぎるため、このデバイスにのみ保存されます。"</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"別のデバイスで新しいバージョンのTabulaが使われています。すべてを同期するにはTabulaをアップデートしてください。"</string>
-    <string name="settings_icloud_status_noAccount" formatted="false">"ほかのデバイスと同期するには、設定アプリでiCloudにサインインしてください。"</string>
+    <string name="settings_icloud_status_noAccount" formatted="false">"ほかのデバイスと同期するには、Google アカウントにログインしてください。"</string>
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"まだ同期されていません。"</string>
-    <string name="settings_icloud_status_off" formatted="false">"データはこのデバイスにのみ保存され、iCloudにはコピーされません。"</string>
-    <string name="settings_icloud_status_quotaExceeded" formatted="false">"iCloudストレージがいっぱいです。同期を続けるには、設定アプリで空き容量を増やしてください。"</string>
+    <string name="settings_icloud_status_off" formatted="false">"データはこのデバイスにのみ保存され、Google ドライブにはコピーされません。"</string>
+    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Google ドライブの保存容量がいっぱいです。同期を続けるには、Google アカウントの空き容量を増やしてください。"</string>
     <string name="settings_icloud_status_synced" formatted="false">"最終同期：%1$s。"</string>
     <string name="settings_icloud_status_syncing" formatted="false">"同期中…"</string>
-    <string name="settings_icloud_title" formatted="false">"iCloud同期"</string>
-    <string name="settings_icloud_unavailable_footer" formatted="false">"iCloud同期はApp Store版で利用できるようになります。それまでは、データはこのデバイスに保存されます。"</string>
+    <string name="settings_icloud_title" formatted="false">"Google ドライブ同期"</string>
+    <string name="settings_icloud_unavailable_footer" formatted="false">"このバージョンでは、Google ドライブ同期はまだ利用できません。データはこのデバイスに保存されます。バックアップファイルで移行できます。"</string>
     <string name="settings_icloud_unavailable_value" formatted="false">"利用できません"</string>
-    <string name="settings_import_ai_header" formatted="false">"Apple Intelligence"</string>
+    <string name="settings_import_ai_header" formatted="false">"オンデバイスAI"</string>
     <string name="settings_import_ai_status" formatted="false">"状態"</string>
     <string name="settings_import_footer" formatted="false">"印刷された時間割、スクリーンショット、PDFを読み込みます。"</string>
     <string name="settings_import_model_download" formatted="false">"ダウンロード"</string>
-    <string name="settings_import_model_explanation" formatted="false">"このデバイス上で動作する小さな言語モデルで、Apple Intelligenceが対応していない言語を含め、あらゆる言語の時間割の読み取りを助けます。"</string>
+    <string name="settings_import_model_explanation" formatted="false">"このデバイス上で動作する小さな言語モデルで、あらゆる言語の時間割の読み取りを助けます。"</string>
     <string name="settings_import_model_footer" formatted="false">"ダウンロードは選択した場合のみ行われます。Wi-Fiの利用をおすすめします。画像がこのデバイスの外に出ることはありません。"</string>
     <string name="settings_import_model_header" formatted="false">"認識モデル"</string>
     <string name="settings_import_model_size" formatted="false">"ダウンロードサイズ"</string>
@@ -1352,15 +1352,15 @@
     <string name="settings_import_model_status" formatted="false">"状態"</string>
     <string name="settings_import_model_status_later" formatted="false">"今後のバージョンで利用可能"</string>
     <string name="settings_import_title" formatted="false">"読み込み"</string>
-    <string name="settings_language_footer" formatted="false">"Tabulaは、iOSの設定アプリで選択した言語を使用します。"</string>
+    <string name="settings_language_footer" formatted="false">"Tabulaは、Androidの設定で選択した言語を使用します。"</string>
     <string name="settings_language_title" formatted="false">"言語"</string>
     <string name="settings_liveActivities_autoStart" formatted="false">"自動で開始"</string>
-    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Tabulaを開いている間に次のライブアクティビティを予約し、最初の授業の15分前や試験日の朝に自動で開始します。開始のたびにiOSが通知のようにお知らせします。"</string>
-    <string name="settings_liveActivities_disabled" formatted="false">"Tabulaのライブアクティビティはオフになっています。設定アプリでオンにできます。"</string>
+    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Tabulaを開いている間に次のライブアップデートを予約し、最初の授業の15分前や試験日の朝に自動で開始します。開始のたびに通知のようにお知らせします。"</string>
+    <string name="settings_liveActivities_disabled" formatted="false">"Tabulaのライブアップデートはオフになっています。設定アプリでオンにできます。"</string>
     <string name="settings_liveActivities_exam" formatted="false">"試験日"</string>
-    <string name="settings_liveActivities_footer" formatted="false">"ロック画面とダイナミックアイランドに、現在の授業と残り時間、試験日には試験開始までのカウントダウンを表示します。授業の少し前か授業中にTabulaを開くと開始します。"</string>
+    <string name="settings_liveActivities_footer" formatted="false">"ロック画面とステータスバーに、現在の授業と残り時間、試験日には試験開始までのカウントダウンを表示します。授業の少し前か授業中にTabulaを開くと開始します。"</string>
     <string name="settings_liveActivities_lesson" formatted="false">"現在の授業"</string>
-    <string name="settings_liveActivities_title" formatted="false">"ライブアクティビティ"</string>
+    <string name="settings_liveActivities_title" formatted="false">"ライブアップデート"</string>
     <string name="settings_pro_active" formatted="false">"有効"</string>
     <string name="settings_pro_active_detail" formatted="false">"すべての機能が利用可能"</string>
     <string name="settings_pro_tier_free" formatted="false">"無料"</string>
@@ -1371,9 +1371,9 @@
     <string name="settings_profile_secondary" formatted="false">"中学校・高校"</string>
     <string name="settings_profile_university" formatted="false">"大学・専門学校"</string>
     <string name="settings_reminder_health_title" formatted="false">"リマインダーの確認"</string>
-    <string name="settings_reminders_alarm_detail" formatted="false">"iPhoneがサイレントでも集中モード中でも、目覚まし時計のように鳴ります。許可が必要で、Proの機能です。"</string>
+    <string name="settings_reminders_alarm_detail" formatted="false">"スマートフォンがマナーモードでもサイレント モード中でも、目覚まし時計のように鳴ります。許可が必要で、Proの機能です。"</string>
     <string name="settings_reminders_alarm_title" formatted="false">"大音量アラーム"</string>
-    <string name="settings_reminders_alarms_footer" formatted="false">"大音量アラームは、サイレントスイッチや集中モードに関係なく、選んだ時刻にだけ鳴ります。許可はiOSが別途確認します。タイプごと、または項目ごとに選べます。"</string>
+    <string name="settings_reminders_alarms_footer" formatted="false">"大音量アラームは、マナーモードやサイレント モード中でも、選んだ時刻にだけ鳴ります。Androidが別途許可を求めることがあります。タイプごと、または項目ごとに選べます。"</string>
     <string name="settings_reminders_alarms_toggle" formatted="false">"大音量アラームを許可"</string>
     <string name="settings_reminders_delivery_row" formatted="false">"リマインダーのテストとトラブルシューティング"</string>
     <string name="settings_reminders_delivery_title" formatted="false">"配信チェック"</string>
@@ -1381,18 +1381,18 @@
     <string name="settings_reminders_later" formatted="false">"リマインダーの設定は今後のアップデートで追加されます。まだ何も予定されておらず、Tabulaは許可を求めていません。"</string>
     <string name="settings_reminders_quiet_footer" formatted="false">"おやすみ時間中のリマインダーは、終了するまで保留されます。大音量アラームにはこの時間帯は適用されません。"</string>
     <string name="settings_reminders_quiet_toggle" formatted="false">"すべてのリマインダーのおやすみ時間"</string>
-    <string name="settings_reminders_standard_detail" formatted="false">"通常の通知です。ほかのAppの通知と同じように配信され、集中モードで保留されることがあります。"</string>
+    <string name="settings_reminders_standard_detail" formatted="false">"通常の通知です。ほかのアプリの通知と同じように配信され、サイレント モードで保留されることがあります。"</string>
     <string name="settings_reminders_standard_title" formatted="false">"通常"</string>
     <plurals name="settings_reminders_summary_on">
         <item quantity="other">"%1$d件オン"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_footer" formatted="false">"即時通知は集中モードを通り抜けられますが、サイレントスイッチは超えられません。この上限より早いリマインダーは通常として届きます。"</string>
+    <string name="settings_reminders_timeSensitive_footer" formatted="false">"優先通知は許可すればサイレント モードを通り抜けられますが、マナーモードは超えられません。この上限より早いリマインダーは通常として届きます。"</string>
     <plurals name="settings_reminders_timeSensitive_lead">
         <item quantity="other">"項目の%1$d分前以内のみ"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"即時通知を許可"</string>
-    <string name="settings_reminders_timesensitive_detail" formatted="false">"すぐに配信され、iOSの設定でTabulaの即時通知を許可していれば、集中モードや通知要約を通り抜けて届きます。"</string>
-    <string name="settings_reminders_timesensitive_title" formatted="false">"即時通知"</string>
+    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"優先通知を許可"</string>
+    <string name="settings_reminders_timesensitive_detail" formatted="false">"すぐに配信され、Androidの設定でTabulaの優先通知に許可していれば、サイレント モードを通り抜けて届きます。"</string>
+    <string name="settings_reminders_timesensitive_title" formatted="false">"優先"</string>
     <string name="settings_reminders_title" formatted="false">"リマインダー"</string>
     <string name="settings_schooltype_title" formatted="false">"学校の種類"</string>
     <string name="settings_section_general" formatted="false">"一般"</string>
@@ -1548,17 +1548,38 @@
     <string name="store_banner_restored_title" formatted="false">"バックアップからデータを復元しました"</string>
     <string name="store_banner_saveFailed_message" formatted="false">"Tabulaを開いている間は変更が保持され、次の変更時に保存が再試行されます。デバイスの空き容量を確認してください。"</string>
     <string name="store_banner_saveFailed_title" formatted="false">"保存できませんでした"</string>
-    <string name="store_problem_newerVersion_message" formatted="false">"データは新しいバージョンのTabulaで保存されました。開くにはApp Storeでアプリをアップデートしてください。"</string>
+    <string name="store_problem_newerVersion_message" formatted="false">"データは新しいバージョンのTabulaで保存されました。開くにはGoogle Playでアプリをアップデートしてください。"</string>
     <string name="store_problem_newerVersion_title" formatted="false">"Tabulaをアップデートしてください"</string>
     <string name="store_problem_other_message" formatted="false">"時間割の読み込み中に問題が発生しました。何も削除されていません。Tabulaを再起動してみてください。"</string>
     <string name="store_problem_other_title" formatted="false">"データを読み込めません"</string>
-    <string name="store_problem_unrecoverable_message" formatted="false">"Tabulaは時間割もそのバックアップも読み取れませんでした。何も削除されていません。iCloudやバックアップファイルからの復元は、今後のバージョンで可能になります。"</string>
+    <string name="store_problem_unrecoverable_message" formatted="false">"Tabulaは時間割もそのバックアップも読み取れませんでした。何も削除されていません。Google ドライブやバックアップファイルからの復元は、今後のバージョンで可能になります。"</string>
     <string name="store_problem_unrecoverable_title" formatted="false">"データを開けません"</string>
     <string name="sync_firstSync_keepThisDevice" formatted="false">"このデバイスを優先"</string>
     <string name="sync_firstSync_merge" formatted="false">"結合"</string>
     <string name="sync_firstSync_message" formatted="false">"「結合」は両方のデータをすべて残します。ほかの選択肢では、片方にしかない項目が削除されます。"</string>
-    <string name="sync_firstSync_title" formatted="false">"このデバイスとiCloudにデータがあります"</string>
-    <string name="sync_firstSync_useICloud" formatted="false">"iCloudを使用"</string>
+    <string name="sync_firstSync_title" formatted="false">"このデバイスとGoogle ドライブにデータがあります"</string>
+    <string name="sync_firstSync_useICloud" formatted="false">"Google ドライブを使用"</string>
+    <string name="system_back" formatted="false">"戻る"</string>
+    <string name="system_cancel" formatted="false">"キャンセル"</string>
+    <string name="system_clear" formatted="false">"テキストを消去"</string>
+    <string name="system_close" formatted="false">"閉じる"</string>
+    <string name="system_color_blue" formatted="false">"青"</string>
+    <string name="system_color_green" formatted="false">"緑"</string>
+    <string name="system_color_grid" formatted="false">"グリッド"</string>
+    <string name="system_color_red" formatted="false">"赤"</string>
+    <string name="system_color_sliders" formatted="false">"スライダ"</string>
+    <string name="system_color_spectrum" formatted="false">"スペクトラム"</string>
+    <string name="system_decrease" formatted="false">"減らす"</string>
+    <string name="system_delete" formatted="false">"削除"</string>
+    <string name="system_done" formatted="false">"完了"</string>
+    <string name="system_increase" formatted="false">"増やす"</string>
+    <string name="system_moveDown" formatted="false">"下へ移動"</string>
+    <string name="system_moveUp" formatted="false">"上へ移動"</string>
+    <string name="system_nextMonth" formatted="false">"次の月"</string>
+    <string name="system_ok" formatted="false">"OK"</string>
+    <string name="system_previousMonth" formatted="false">"前の月"</string>
+    <string name="system_sheet" formatted="false">"シート"</string>
+    <string name="system_sidebar" formatted="false">"サイドバー"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"完了"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"未完了"</string>
     <string name="tasks_action_complete" formatted="false">"完了にする"</string>
@@ -1851,8 +1872,8 @@
     <string name="validation_schoolDaysMismatch" formatted="false">"ローテーションの登校日が、この時間割に表示される曜日と一致しません。"</string>
     <string name="validation_unknownValue" formatted="false">"この項目は、新しいバージョンのTabulaのものを使用しています。"</string>
     <string name="validation_unsupportedSchemaVersion" formatted="false">"このデータは別のバージョンのアプリで作成されました。"</string>
-    <string name="watch_open_noSnapshot" formatted="false">"iPhoneから時間割が送信されると、ここに表示されます。"</string>
-    <string name="watch_open_title" formatted="false">"iPhoneでTabulaを開く"</string>
+    <string name="watch_open_noSnapshot" formatted="false">"スマートフォンから時間割が送信されると、ここに表示されます。"</string>
+    <string name="watch_open_title" formatted="false">"スマートフォンでTabulaを開く"</string>
     <string name="widget_countdown_inPhrase" formatted="false">"%1$s後"</string>
     <string name="widget_countdown_left" formatted="false">"残り"</string>
     <string name="widget_countdown_leftPhrase" formatted="false">"残り%1$s"</string>

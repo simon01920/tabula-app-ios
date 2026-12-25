@@ -4,7 +4,7 @@ plugins {
 }
 android {
     namespace = "sk.simondev.tabula.design"
-    compileSdk { version = release(37) }
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig { minSdk = 31 }
     buildFeatures { compose = true }
 }
@@ -17,6 +17,6 @@ dependencies {
     api(libs.compose.animation)
     api(libs.activity.compose)
     api(libs.haze)
-    implementation(libs.haze.glass)
+    api(libs.haze.glass)
     implementation(libs.haze.blur)
 }
