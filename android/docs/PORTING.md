@@ -39,9 +39,6 @@ Keep the why-comments that still apply; drop Apple API notes and phase history.
 | ICU date formats | the interface in `:logic` Formatting: `android.icu` in the app, `icu4j` in tests |
 | `LocalizedText`, `String(localized:)` | the iOS catalog key through `context.l10n("key", args)`; never a literal text |
 
-<<<<<<< HEAD
-Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<area>/<lang>.json`
-=======
 ### Core types (`:core`), decided in stage 1
 Names stay Swift's, including lowerCamel enum constants and static members (`EntityType.lesson`, `LessonType.lab`,
 `ColorValue.white`, `LocalDate.earliest`). Union cases are nested classes with a capital: `.period(id, span: 2)` →
@@ -82,8 +79,7 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `FoundationFileSystem`, `databaseURL` | `DiskFileSystem`, `databaseFile` |
 | `FirstSyncChoice.useICloud`, `CloudSyncStatus.iCloudDataDeleted` | `useCloud`, `CloudDataDeleted` |
 
-Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<lang>.json`
->>>>>>> android-port-core-a
+Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<area>/<lang>.json`
 for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never edit generated files.
 
 ## Apple feature to Android feature
@@ -124,7 +120,12 @@ Haze (Apache-2.0): real-time glass. ZXing core (Apache-2.0): QR drawing. JUnit: 
 
 ## Deviations
 (Each: what differs, why, what the user sees.)
-<<<<<<< HEAD
+- Core numbers: Swift `Int` is 64-bit, ours 32-bit. A backup holding a number beyond ±2 147 483 647 in an `Int` field (only
+  possible in crafted files) is refused as damaged instead of imported.
+- Core strings: Swift treats precomposed and decomposed accents (é, e + ´) as equal, Kotlin compares the characters. An edit
+  that only changes this form counts as an edit here. The stored bytes are kept as they are on both.
+- Repository: Android usually forbids hard links, so each save writes the backup as a copy (one more file write).
+- `cloudsync.json` (sync bookkeeping, never exchanged) is written with our JSON rules; iOS uses other date and data forms.
 
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
@@ -134,11 +135,3 @@ Haze (Apache-2.0): real-time glass. ZXing core (Apache-2.0): QR drawing. JUnit: 
 - `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
 - Import needs a text that only Latin script can be read (new key, 13 languages).
 - Android system terms were written from memory: a native speaker should check them.
-=======
-- Core numbers: Swift `Int` is 64-bit, ours 32-bit. A backup holding a number beyond ±2 147 483 647 in an `Int` field (only
-  possible in crafted files) is refused as damaged instead of imported.
-- Core strings: Swift treats precomposed and decomposed accents (é, e + ´) as equal, Kotlin compares the characters. An edit
-  that only changes this form counts as an edit here. The stored bytes are kept as they are on both.
-- Repository: Android usually forbids hard links, so each save writes the backup as a copy (one more file write).
-- `cloudsync.json` (sync bookkeeping, never exchanged) is written with our JSON rules; iOS uses other date and data forms.
->>>>>>> android-port-core-a
