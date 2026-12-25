@@ -39,6 +39,10 @@ sealed interface IntentAction {
 
         /** From an intent extra; null when it is not a UUID. */
         fun ofExam(id: String?): IntentAction? = id?.let { EntityID.parse<Exam>(it) }?.let(::CompleteExam)
+
+        /** What the "Done" button of a loud alarm completes; null when that alarm has no Done ([AlarmSecondaryAction]). */
+        fun ofAlarm(sourceRawValue: String): IntentAction? =
+            (AlarmSecondaryAction.make(sourceRawValue, snoozeAvailable = false) as? AlarmSecondaryAction.MarkDone)?.action
     }
 }
 
