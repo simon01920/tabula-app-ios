@@ -89,7 +89,7 @@
     <string name="attachments_delete_message" formatted="false">"保存后将从任务中移除。若要保留，请取消编辑任务。"</string>
     <string name="attachments_delete_title" formatted="false">"删除此附件？"</string>
     <string name="attachments_empty" formatted="false">"暂无附件"</string>
-    <string name="attachments_error_folder" formatted="false">"无法附加文件夹或软件包。请选择单个文件，或先压缩文件夹。"</string>
+    <string name="attachments_error_folder" formatted="false">"无法附加文件夹。请选择单个文件，或先压缩文件夹。"</string>
     <string name="attachments_error_generic" formatted="false">"无法将文件拷贝到 Tabula。请重试。"</string>
     <string name="attachments_error_quota" formatted="false">"此文件需要 %1$s，但附件存储空间仅剩 %2$s。"</string>
     <string name="attachments_error_title" formatted="false">"无法添加附件"</string>
@@ -270,7 +270,7 @@
     <string name="editor_density_comfortable" formatted="false">"宽松"</string>
     <string name="editor_density_compact" formatted="false">"紧凑"</string>
     <string name="editor_error_failed" formatted="false">"无法应用该更改。"</string>
-    <string name="editor_error_readOnly" formatted="false">"Tabula 处于只读模式。请更新 App 以进行更改。"</string>
+    <string name="editor_error_readOnly" formatted="false">"Tabula 处于只读模式。请更新应用以进行更改。"</string>
     <string name="editor_error_rejected_title" formatted="false">"无法保存"</string>
     <string name="editor_field_bringItem" formatted="false">"物品"</string>
     <string name="editor_field_bringItem_add" formatted="false">"添加物品"</string>
@@ -344,7 +344,7 @@
     <string name="editor_lesson_weeks_named" formatted="false">"%1$s周"</string>
     <string name="editor_lessonType_none" formatted="false">"无"</string>
     <string name="editor_palette" formatted="false">"调色板"</string>
-    <string name="editor_palette_appDefault" formatted="false">"与 App 相同"</string>
+    <string name="editor_palette_appDefault" formatted="false">"与应用相同"</string>
     <string name="editor_period_number" formatted="false">"第%1$d节"</string>
     <string name="editor_period_withTimes" formatted="false">"%1$s · %2$s"</string>
     <string name="editor_range_dates" formatted="false">"%1$s – %2$s"</string>
@@ -662,60 +662,60 @@
     <string name="health_action_openSettings" formatted="false">"打开设置"</string>
     <string name="health_alarmOverflow_title" formatted="false">"响铃闹钟数量上限"</string>
     <string name="health_alarms_authorized" formatted="false">"已允许。"</string>
-    <string name="health_alarms_denied" formatted="false">"已在“设置”中关闭。响铃闹钟会改为以通知送达：可用时为时效性通知，否则为普通通知。"</string>
+    <string name="health_alarms_denied" formatted="false">"已在“设置”中关闭。响铃闹钟会改为以通知送达：可用时为优先通知，否则为普通通知。"</string>
     <string name="health_alarms_notDetermined" formatted="false">"尚未允许。你选择响铃闹钟时，Tabula 会询问你。"</string>
     <string name="health_alarms_title" formatted="false">"响铃闹钟"</string>
     <string name="health_alarms_unavailable" formatted="false">"此设备不支持。"</string>
     <string name="health_backgroundRefresh_available" formatted="false">"已打开。"</string>
-    <string name="health_backgroundRefresh_denied" formatted="false">"已关闭：Tabula 只能在你使用时更新提醒。请在“设置”中打开后台 App 刷新。"</string>
+    <string name="health_backgroundRefresh_denied" formatted="false">"已关闭：Tabula 只能在你使用时更新提醒。请在“设置”中允许后台耗电。"</string>
     <string name="health_backgroundRefresh_restricted" formatted="false">"此设备上受限。"</string>
-    <string name="health_backgroundRefresh_title" formatted="false">"后台 App 刷新"</string>
+    <string name="health_backgroundRefresh_title" formatted="false">"后台活动"</string>
     <string name="health_checks_title" formatted="false">"检查项"</string>
-    <string name="health_focus_detail" formatted="false">"若要在专注模式期间收到提醒，请在“设置”→“专注模式”中将 Tabula 添加到允许的 App。响铃闹钟总会响。"</string>
-    <string name="health_focus_title" formatted="false">"专注模式"</string>
-    <string name="health_hiddenApp_detail" formatted="false">"如果 Tabula 已隐藏或使用面容 ID 锁定，响铃闹钟将不会响。"</string>
-    <string name="health_hiddenApp_title" formatted="false">"已隐藏或锁定的 App"</string>
+    <string name="health_focus_detail" formatted="false">"若要在勿扰模式期间收到提醒，请在勿扰模式设置中允许 Tabula。除非你在那里关闭闹钟，否则响铃闹钟仍会响。"</string>
+    <string name="health_focus_title" formatted="false">"勿扰模式"</string>
+    <string name="health_hiddenApp_detail" formatted="false">"如果 Tabula 已被强行停止或位于锁定的私密空间中，响铃闹钟将不会响。"</string>
+    <string name="health_hiddenApp_title" formatted="false">"已停止或锁定的应用"</string>
     <string name="health_lowPower_off" formatted="false">"已关闭。"</string>
     <string name="health_lowPower_on" formatted="false">"已打开：后台更新已暂停。请不时打开 Tabula，让提醒保持最新。"</string>
     <string name="health_lowPower_title" formatted="false">"低电量模式"</string>
     <string name="health_notifications_authorized" formatted="false">"已允许。"</string>
     <string name="health_notifications_denied" formatted="false">"已在“设置”中关闭。Tabula 无法发送提醒。"</string>
     <string name="health_notifications_notDetermined" formatted="false">"尚未允许。当你首次保存带有提醒的任务或考试时，Tabula 会询问一次。你也可以在此处允许通知。"</string>
-    <string name="health_notifications_provisional" formatted="false">"以静默方式发送到通知中心，没有声音和横幅。"</string>
+    <string name="health_notifications_provisional" formatted="false">"以静默方式发送到通知栏，没有声音和弹出提示。"</string>
     <string name="health_notifications_title" formatted="false">"通知"</string>
-    <string name="health_pending_detail" formatted="false">"已安排：%1$d（iOS 上限：%2$d）"</string>
+    <string name="health_pending_detail" formatted="false">"已安排：%1$d（上限：%2$d）"</string>
     <string name="health_pending_title" formatted="false">"已安排的提醒"</string>
     <string name="health_saturation_title" formatted="false">"提醒数量上限"</string>
-    <string name="health_silentMode_detail" formatted="false">"在静音模式下，通知不会发出声音。只有响铃闹钟会响。可以用操作按钮或在控制中心切换静音模式。"</string>
+    <string name="health_silentMode_detail" formatted="false">"在静音模式下，通知不会发出声音。只有响铃闹钟会响。可以用音量按钮或在快捷设置中切换静音模式。"</string>
     <string name="health_silentMode_title" formatted="false">"静音模式"</string>
     <string name="health_status_info" formatted="false">"信息"</string>
     <string name="health_status_ok" formatted="false">"正常"</string>
     <string name="health_status_problem" formatted="false">"有问题"</string>
     <string name="health_status_warning" formatted="false">"请检查"</string>
-    <string name="health_summary_footer" formatted="false">"最终由 iOS 决定。发送一条测试以确认。"</string>
+    <string name="health_summary_footer" formatted="false">"最终由 Android 决定。发送一条测试以确认。"</string>
     <string name="health_summary_ok" formatted="false">"提醒应该可以正常工作"</string>
     <string name="health_summary_problem" formatted="false">"提醒可能无法送达"</string>
     <string name="health_summary_warning" formatted="false">"有些地方需要检查"</string>
     <string name="health_technical_title" formatted="false">"技术细节"</string>
     <string name="health_test_alarm" formatted="false">"发送测试闹钟"</string>
     <string name="health_test_alarm_failed" formatted="false">"无法安排测试闹钟。"</string>
-    <string name="health_test_alarm_limit" formatted="false">"iOS 目前无法再添加闹钟。"</string>
+    <string name="health_test_alarm_limit" formatted="false">"Android 目前无法再添加闹钟。"</string>
     <string name="health_test_alarm_notAuthorized" formatted="false">"尚未允许响铃闹钟。"</string>
     <string name="health_test_alarm_sent" formatted="false">"已安排。约一分钟后响铃。"</string>
     <string name="health_test_notification" formatted="false">"发送测试通知"</string>
     <string name="health_test_notification_failed" formatted="false">"无法安排测试通知。"</string>
     <string name="health_test_notification_sent" formatted="false">"已发送。几秒钟后送达。"</string>
-    <string name="health_tests_footer" formatted="false">"测试通知几秒钟后送达。锁定手机即可查看它在锁定屏幕上的样子。测试闹钟将在一分钟后响铃。"</string>
+    <string name="health_tests_footer" formatted="false">"测试通知几秒钟后送达。锁定手机即可查看它在锁屏上的样子。测试闹钟将在一分钟后响铃。"</string>
     <string name="health_tests_title" formatted="false">"测试"</string>
-    <string name="health_timeSensitive_disabled" formatted="false">"已关闭：时效性提醒会像普通提醒一样送达。"</string>
-    <string name="health_timeSensitive_enabled" formatted="false">"已允许：重要提醒可以突破专注模式。"</string>
-    <string name="health_timeSensitive_notSupported" formatted="false">"此版本的 App 不支持：时效性提醒会像普通提醒一样送达。"</string>
-    <string name="health_timeSensitive_title" formatted="false">"时效性通知"</string>
-    <string name="import_ai_footer_available" formatted="false">"Tabula 会使用这台设备上的 Apple 智能检查不确定的单元格。"</string>
-    <string name="import_ai_footer_device" formatted="false">"这台设备不支持 Apple 智能。导入仍可使用，不确定的单元格需要你自己检查。"</string>
-    <string name="import_ai_footer_language" formatted="false">"Apple 智能尚不支持此语言。导入仍可使用，不确定的单元格需要你自己检查。"</string>
-    <string name="import_ai_footer_notEnabled" formatted="false">"在“设置”App 中打开 Apple 智能后，Tabula 才能使用它。不打开也能导入。"</string>
-    <string name="import_ai_footer_notReady" formatted="false">"这台设备上的 Apple 智能仍在准备中。在此期间导入照常可用。"</string>
+    <string name="health_timeSensitive_disabled" formatted="false">"已关闭：优先提醒会像普通提醒一样送达。"</string>
+    <string name="health_timeSensitive_enabled" formatted="false">"已允许：重要提醒可以突破勿扰模式。"</string>
+    <string name="health_timeSensitive_notSupported" formatted="false">"此版本的应用不支持：优先提醒会像普通提醒一样送达。"</string>
+    <string name="health_timeSensitive_title" formatted="false">"优先通知"</string>
+    <string name="import_ai_footer_available" formatted="false">"Tabula 会使用设备端 AI 检查不确定的单元格。"</string>
+    <string name="import_ai_footer_device" formatted="false">"这台设备无法使用设备端 AI。导入仍可使用，不确定的单元格需要你自己检查。"</string>
+    <string name="import_ai_footer_language" formatted="false">"设备端 AI 尚不支持此语言。导入仍可使用，不确定的单元格需要你自己检查。"</string>
+    <string name="import_ai_footer_notEnabled" formatted="false">"在“设置”应用中打开设备端 AI 后，Tabula 才能使用它。不打开也能导入。"</string>
+    <string name="import_ai_footer_notReady" formatted="false">"这台设备上的设备端 AI 仍在准备中。在此期间导入照常可用。"</string>
     <string name="import_ai_status_available" formatted="false">"可用"</string>
     <string name="import_ai_status_device" formatted="false">"此设备不支持"</string>
     <string name="import_ai_status_language" formatted="false">"不支持此语言"</string>
@@ -723,7 +723,7 @@
     <string name="import_ai_status_notReady" formatted="false">"准备中"</string>
     <string name="import_approve_title" formatted="false">"添加课程表"</string>
     <string name="import_camera_denied" formatted="false">"请在“设置”中允许 Tabula 访问相机，或改为选择照片或文件。"</string>
-    <string name="import_capture_ai" formatted="false">"使用这台设备上的 Apple 智能"</string>
+    <string name="import_capture_ai" formatted="false">"使用这台设备上的 AI"</string>
     <string name="import_capture_file" formatted="false">"选择文件"</string>
     <string name="import_capture_footer" formatted="false">"文字在这台设备上识别，不会上传任何内容。"</string>
     <string name="import_capture_headline" formatted="false">"从照片到课程表"</string>
@@ -770,7 +770,7 @@
     <string name="import_pdf_pages_failed_title" formatted="false">"无法显示页面"</string>
     <string name="import_pdf_pages_title" formatted="false">"选择页面"</string>
     <string name="import_processing_footer" formatted="false">"所有处理都在这台设备上完成。"</string>
-    <string name="import_processing_footer_ai" formatted="false">"使用这台设备上的 Apple 智能，不会上传任何内容。"</string>
+    <string name="import_processing_footer_ai" formatted="false">"使用这台设备上的 AI，不会上传任何内容。"</string>
     <string name="import_processing_title" formatted="false">"正在读取课程表"</string>
     <string name="import_question_abbreviation" formatted="false">"“%1$s”是%2$s吗？"</string>
     <plurals name="import_question_appliesTo">
@@ -788,7 +788,7 @@
     <string name="import_question_weekA_this" formatted="false">"本周"</string>
     <string name="import_reason_abbreviation" formatted="false">"科目可能是缩写。"</string>
     <string name="import_reason_ambiguousSplit" formatted="false">"无法将文字拆分为科目、教室和老师。"</string>
-    <string name="import_reason_normaliser" formatted="false">"Apple 智能建议了一处更改，请检查。"</string>
+    <string name="import_reason_normaliser" formatted="false">"设备端 AI 建议了一处更改，请检查。"</string>
     <string name="import_reason_ocrConfusion" formatted="false">"外形相似的字母和数字可能被混淆。"</string>
     <string name="import_reason_ocrLow" formatted="false">"文字难以辨认。"</string>
     <string name="import_reason_timeConflict" formatted="false">"与其他课程重叠，或与时间不符。"</string>
@@ -811,7 +811,7 @@
     </plurals>
     <string name="import_review_defaultName" formatted="false">"导入的课程表"</string>
     <string name="import_review_grid" formatted="false">"课程表"</string>
-    <string name="import_review_grid_footer" formatted="false">"轻点课程可进行更正。带边框的课程需要检查。"</string>
+    <string name="import_review_grid_footer" formatted="false">"点按课程可进行更正。带边框的课程需要检查。"</string>
     <string name="import_review_name" formatted="false">"名称"</string>
     <string name="import_review_needsChecking" formatted="false">"需要检查"</string>
     <string name="import_review_noImage" formatted="false">"没有图片"</string>
@@ -876,7 +876,7 @@
     <string name="onboarding_error_ok" formatted="false">"好"</string>
     <string name="onboarding_error_title" formatted="false">"无法设置课程表"</string>
     <string name="onboarding_language_change" formatted="false">"更改"</string>
-    <string name="onboarding_language_current" formatted="false">"App 语言：%1$s"</string>
+    <string name="onboarding_language_current" formatted="false">"应用语言：%1$s"</string>
     <string name="onboarding_language_hint" formatted="false">"打开“设置”，你可以在其中选择 Tabula 的语言。"</string>
     <string name="onboarding_minutes" formatted="false">"%1$d分钟"</string>
     <string name="onboarding_profile_elementary" formatted="false">"小学"</string>
@@ -1086,13 +1086,13 @@
     <string name="reminder_test_alarmTitle" formatted="false">"Tabula 测试闹钟"</string>
     <string name="reminder_test_body" formatted="false">"如果你看到这条通知，说明 Tabula 的提醒工作正常。"</string>
     <string name="reminder_test_title" formatted="false">"测试提醒"</string>
-    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"已设置的闹钟过多，因此这个提醒将以时效性通知的形式送达。"</string>
-    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"闹钟在“设置”中已关闭，因此此提醒将以时效性通知的形式送达。"</string>
-    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula 未获准设置闹钟，因此此提醒将以时效性通知的形式送达。"</string>
+    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"已设置的闹钟过多，因此这个提醒将以优先通知的形式送达。"</string>
+    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"闹钟在“设置”中已关闭，因此此提醒将以优先通知的形式送达。"</string>
+    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula 未获准设置闹钟，因此此提醒将以优先通知的形式送达。"</string>
     <string name="reminder_tierChange_followUpNeverAlarm" formatted="false">"后续提醒从不以闹钟形式响铃。"</string>
     <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"此提醒距离事件很久，因此将以普通通知的形式送达。"</string>
-    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"建议的提醒从不以闹钟形式响铃，因此这个提醒将以时效性通知的形式送达。"</string>
-    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"时效性通知已关闭，因此此提醒将以普通通知的形式送达。"</string>
+    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"建议的提醒从不以闹钟形式响铃，因此这个提醒将以优先通知的形式送达。"</string>
+    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"优先通知已关闭，因此此提醒将以普通通知的形式送达。"</string>
     <string name="reminder_tierChange_unknownTier" formatted="false">"此提醒使用了更新版本 Tabula 的设置，因此将以普通通知的形式送达。"</string>
     <plurals name="reminders_followUp_afterHours">
         <item quantity="other">"%1$d 小时"</item>
@@ -1124,7 +1124,7 @@
     <string name="reminders_offset_sameDay" formatted="false">"当天 %1$s"</string>
     <string name="reminders_offset_time" formatted="false">"时间"</string>
     <string name="reminders_offset_title" formatted="false">"提醒时间"</string>
-    <string name="reminders_offset_unsupported" formatted="false">"来自较新版本 App 的提醒时间"</string>
+    <string name="reminders_offset_unsupported" formatted="false">"来自较新版本应用的提醒时间"</string>
     <string name="reminders_offsetKind_daysBefore" formatted="false">"提前几天，在指定时间"</string>
     <string name="reminders_offsetKind_minutesBefore" formatted="false">"提前几分钟或几小时"</string>
     <string name="reminders_offsets_add" formatted="false">"添加提醒时间"</string>
@@ -1145,13 +1145,13 @@
     <string name="reminders_permission_allow" formatted="false">"允许通知"</string>
     <string name="reminders_permission_delivered_title" formatted="false">"你将收到的内容"</string>
     <string name="reminders_permission_denied" formatted="false">"Tabula 的通知已关闭。请打开“设置”来开启。"</string>
-    <string name="reminders_permission_footer" formatted="false">"你可以随时在 iOS“设置”中更改。"</string>
+    <string name="reminders_permission_footer" formatted="false">"你可以随时在 Android“设置”中更改。"</string>
     <string name="reminders_permission_notNow" formatted="false">"暂不"</string>
     <string name="reminders_permission_point_control" formatted="false">"只发送你在“设置”中选择的内容。没有广告，没有其他内容。"</string>
     <string name="reminders_permission_point_due" formatted="false">"在作业、任务和待办事项到期前提醒你"</string>
     <string name="reminders_permission_point_exams" formatted="false">"在考试前提醒你；如果开启，也会在上课前提醒"</string>
     <string name="reminders_permission_title" formatted="false">"允许通知"</string>
-    <string name="reminders_permission_why" formatted="false">"为了及时提醒你，Tabula 需要获得发送通知的权限。接下来 iOS 会向你询问。"</string>
+    <string name="reminders_permission_why" formatted="false">"为了及时提醒你，Tabula 需要获得发送通知的权限。接下来 Android 会向你询问。"</string>
     <string name="reminders_quiet_end" formatted="false">"结束"</string>
     <string name="reminders_quiet_rule" formatted="false">"此类型的静音时段"</string>
     <string name="reminders_quiet_rule_footer" formatted="false">"此时段内的提醒会推迟到时段结束时发送。如果那时已超过截止时间，则会跳过该提醒。"</string>
@@ -1166,11 +1166,11 @@
     </plurals>
     <string name="reminders_tier_alarm_footer" formatted="false">"只在你在此设置的时间响铃，且仅限你自己创建的提醒。需要单独的权限。再次提醒不会是响铃闹钟，此类型的静音时段仍然有效。"</string>
     <string name="reminders_tier_proOnly" formatted="false">"包含在 Tabula Pro 中。"</string>
-    <string name="reminders_tier_timeSensitive_off" formatted="false">"提醒设置中已关闭时效性通知，因此这些提醒将以标准方式送达。"</string>
+    <string name="reminders_tier_timeSensitive_off" formatted="false">"提醒设置中已关闭优先通知，因此这些提醒将以标准方式送达。"</string>
     <plurals name="reminders_tier_timeSensitive_policy">
         <item quantity="other">"仅在项目前 %1$d 分钟内使用。更早的提醒将以标准方式送达。"</item>
     </plurals>
-    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"此提醒设置为“时效性”，但此版本的 Tabula 不提供该选项。它将以“标准”方式送达。"</string>
+    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"此提醒设置为“优先”，但此版本的 Tabula 不提供该选项。它将以“标准”方式送达。"</string>
     <string name="reminders_tier_title" formatted="false">"送达方式"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"隐藏此横幅并保留示例数据。"</string>
     <string name="sample_banner_remove" formatted="false">"移除"</string>
@@ -1233,7 +1233,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"致谢"</string>
     <string name="settings_about_build" formatted="false">"构建版本"</string>
     <string name="settings_about_feedback" formatted="false">"发送反馈"</string>
-    <string name="settings_about_privacy_body" formatted="false">"你的课表保存在你的设备上；如果开启 iCloud 同步，也会保存在你自己的 iCloud 中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"</string>
+    <string name="settings_about_privacy_body" formatted="false">"你的课表保存在你的设备上；如果开启 Google 云端硬盘同步，也会保存在你自己云端硬盘的私密应用文件夹中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"</string>
     <string name="settings_about_privacy_title" formatted="false">"隐私"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"隐私政策"</string>
     <string name="settings_about_rate" formatted="false">"为 Tabula 评分"</string>
@@ -1258,20 +1258,20 @@
     <string name="settings_absences_title" formatted="false">"缺勤"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"预览"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"在恢复替换你的数据之前，Tabula 会在此保存一份数据副本。每种副本至少保留最新的 5 份，较旧的副本会在 30 天后删除。轻点副本可共享或存储到“文件”；如需恢复到该副本，请使用“从备份恢复…”。"</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"在恢复替换你的数据之前，Tabula 会在此保存一份数据副本。每种副本至少保留最新的 5 份，较旧的副本会在 30 天后删除。点按副本可共享或保存为文件；如需恢复到该副本，请使用“从备份恢复…”。"</string>
     <string name="settings_backup_automatic_header" formatted="false">"自动副本"</string>
     <string name="settings_backup_done_merged" formatted="false">"备份已与此设备上的数据合并。"</string>
     <string name="settings_backup_done_replaced" formatted="false">"此设备现在使用备份中的数据。之前数据的副本位于“自动副本”中。"</string>
     <string name="settings_backup_done_title" formatted="false">"已恢复备份"</string>
     <string name="settings_backup_error_apply" formatted="false">"Tabula 无法应用此备份。未做任何更改。"</string>
-    <string name="settings_backup_error_copyFailed" formatted="false">"Tabula 无法保存当前数据的副本，因此未替换任何内容。请释放储存空间，然后重试。"</string>
+    <string name="settings_backup_error_copyFailed" formatted="false">"Tabula 无法保存当前数据的副本，因此未替换任何内容。请释放存储空间，然后重试。"</string>
     <string name="settings_backup_error_damaged" formatted="false">"此备份已损坏，无法使用。未做任何更改。"</string>
-    <string name="settings_backup_error_newer" formatted="false">"此备份由较新版本的 Tabula 创建。请更新 App，然后重试。未做任何更改。"</string>
+    <string name="settings_backup_error_newer" formatted="false">"此备份由较新版本的 Tabula 创建。请更新应用，然后重试。未做任何更改。"</string>
     <string name="settings_backup_error_notBackup" formatted="false">"此文件不是 Tabula 备份。未做任何更改。"</string>
     <string name="settings_backup_error_title" formatted="false">"无法恢复备份"</string>
     <string name="settings_backup_error_unreadable" formatted="false">"无法打开该文件。请确认文件已下载，然后重试。未做任何更改。"</string>
     <string name="settings_backup_export" formatted="false">"导出备份"</string>
-    <string name="settings_backup_export_failedRetry" formatted="false">"无法准备备份文件。请轻点“重试”。"</string>
+    <string name="settings_backup_export_failedRetry" formatted="false">"无法准备备份文件。请点按“重试”。"</string>
     <string name="settings_backup_export_retry" formatted="false">"重试"</string>
     <string name="settings_backup_footer" formatted="false">"备份包含你的课表、科目、课程、作业、考试、提醒和设置。不包含附件文件（照片、文稿、语音备忘录）。"</string>
     <string name="settings_backup_mode_merge" formatted="false">"合并"</string>
@@ -1328,23 +1328,23 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"按行显示节次"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"日期横排在顶部，节次竖排。"</string>
     <string name="settings_gridLayout_title" formatted="false">"网格布局"</string>
-    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Tabula 在 iCloud 中的数据已被删除。这台设备上的数据已保留。打开“iCloud 同步”即可重新上传。"</string>
-    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"部分项目对 iCloud 来说太大，仅保留在这台设备上。"</string>
+    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Tabula 在 Google 云端硬盘中的数据已被删除。这台设备上的数据已保留。打开“Google 云端硬盘同步”即可重新上传。"</string>
+    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"部分项目对 Google 云端硬盘来说太大，仅保留在这台设备上。"</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"另一台设备正在使用较新版本的 Tabula。请更新 Tabula 以同步所有内容。"</string>
-    <string name="settings_icloud_status_noAccount" formatted="false">"在“设置”App 中登录 iCloud，即可与你的其他设备同步。"</string>
+    <string name="settings_icloud_status_noAccount" formatted="false">"登录你的 Google 账号，即可与你的其他设备同步。"</string>
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"尚未同步。"</string>
-    <string name="settings_icloud_status_off" formatted="false">"你的数据保留在这台设备上，不会复制到 iCloud。"</string>
-    <string name="settings_icloud_status_quotaExceeded" formatted="false">"你的 iCloud 储存空间已满。请在“设置”App 中释放空间以继续同步。"</string>
+    <string name="settings_icloud_status_off" formatted="false">"你的数据保留在这台设备上，不会复制到 Google 云端硬盘。"</string>
+    <string name="settings_icloud_status_quotaExceeded" formatted="false">"你的 Google 云端硬盘存储空间已满。请在 Google 账号中释放空间以继续同步。"</string>
     <string name="settings_icloud_status_synced" formatted="false">"上次同步：%1$s。"</string>
     <string name="settings_icloud_status_syncing" formatted="false">"正在同步…"</string>
-    <string name="settings_icloud_title" formatted="false">"iCloud 同步"</string>
-    <string name="settings_icloud_unavailable_footer" formatted="false">"iCloud 同步将随 App Store 版本推出。在此之前，你的数据仅保存在这台设备上。"</string>
+    <string name="settings_icloud_title" formatted="false">"Google 云端硬盘同步"</string>
+    <string name="settings_icloud_unavailable_footer" formatted="false">"此版本尚不支持 Google 云端硬盘同步。你的数据仅保存在这台设备上，可以用备份文件转移。"</string>
     <string name="settings_icloud_unavailable_value" formatted="false">"不可用"</string>
-    <string name="settings_import_ai_header" formatted="false">"Apple 智能"</string>
+    <string name="settings_import_ai_header" formatted="false">"设备端 AI"</string>
     <string name="settings_import_ai_status" formatted="false">"状态"</string>
     <string name="settings_import_footer" formatted="false">"读取打印的课程表、截屏或 PDF。"</string>
     <string name="settings_import_model_download" formatted="false">"下载"</string>
-    <string name="settings_import_model_explanation" formatted="false">"一个在这台设备上运行的小型语言模型，可帮助读取各种语言的课程表，包括 Apple 智能不支持的语言。"</string>
+    <string name="settings_import_model_explanation" formatted="false">"一个在这台设备上运行的小型语言模型，可帮助读取各种语言的课程表。"</string>
     <string name="settings_import_model_footer" formatted="false">"只有在你选择时才会下载，建议使用 Wi-Fi。你的图片永远不会离开这台设备。"</string>
     <string name="settings_import_model_header" formatted="false">"识别模型"</string>
     <string name="settings_import_model_size" formatted="false">"下载大小"</string>
@@ -1352,15 +1352,15 @@
     <string name="settings_import_model_status" formatted="false">"状态"</string>
     <string name="settings_import_model_status_later" formatted="false">"将在以后的版本中提供"</string>
     <string name="settings_import_title" formatted="false">"导入"</string>
-    <string name="settings_language_footer" formatted="false">"Tabula 使用你在 iOS“设置”App 中为它选择的语言。"</string>
+    <string name="settings_language_footer" formatted="false">"Tabula 使用你在 Android“设置”中为它选择的语言。"</string>
     <string name="settings_language_title" formatted="false">"语言"</string>
     <string name="settings_liveActivities_autoStart" formatted="false">"自动开始"</string>
-    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Tabula 打开时会预约下一个实时活动，使其在第一节课前 15 分钟或考试当天早上自动开始。每次开始时，iOS 都会像通知一样提醒你。"</string>
-    <string name="settings_liveActivities_disabled" formatted="false">"Tabula 的实时活动已关闭。你可以在“设置”App 中打开。"</string>
+    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Tabula 打开时会预约下一个实时更新，使其在第一节课前 15 分钟或考试当天早上自动开始。每次开始时都会像通知一样提醒你。"</string>
+    <string name="settings_liveActivities_disabled" formatted="false">"Tabula 的实时更新已关闭。你可以在“设置”应用中打开。"</string>
     <string name="settings_liveActivities_exam" formatted="false">"考试日"</string>
-    <string name="settings_liveActivities_footer" formatted="false">"在锁定屏幕和灵动岛上显示当前课程及剩余时间，考试当天显示距考试开始的倒计时。在上课前不久或上课期间打开 Tabula 时开始。"</string>
+    <string name="settings_liveActivities_footer" formatted="false">"在锁屏和状态栏上显示当前课程及剩余时间，考试当天显示距考试开始的倒计时。在上课前不久或上课期间打开 Tabula 时开始。"</string>
     <string name="settings_liveActivities_lesson" formatted="false">"当前课程"</string>
-    <string name="settings_liveActivities_title" formatted="false">"实时活动"</string>
+    <string name="settings_liveActivities_title" formatted="false">"实时更新"</string>
     <string name="settings_pro_active" formatted="false">"已启用"</string>
     <string name="settings_pro_active_detail" formatted="false">"所有功能均已解锁"</string>
     <string name="settings_pro_tier_free" formatted="false">"免费"</string>
@@ -1371,9 +1371,9 @@
     <string name="settings_profile_secondary" formatted="false">"初中／高中"</string>
     <string name="settings_profile_university" formatted="false">"大学／学院"</string>
     <string name="settings_reminder_health_title" formatted="false">"提醒检查"</string>
-    <string name="settings_reminders_alarm_detail" formatted="false">"像闹钟一样响铃，即使手机处于静音或专注模式。需要你的授权，属于 Pro 功能。"</string>
+    <string name="settings_reminders_alarm_detail" formatted="false">"像闹钟一样响铃，即使手机处于静音或勿扰模式。需要你的授权，属于 Pro 功能。"</string>
     <string name="settings_reminders_alarm_title" formatted="false">"响铃闹钟"</string>
-    <string name="settings_reminders_alarms_footer" formatted="false">"响铃闹钟不受静音开关和专注模式影响，只在你选择的时间响铃。iOS 会单独请求权限。可按类型或按项目选择。"</string>
+    <string name="settings_reminders_alarms_footer" formatted="false">"即使在静音模式和勿扰模式下，响铃闹钟也会在你选择的时间响铃。Android 可能会单独请求权限。可按类型或按项目选择。"</string>
     <string name="settings_reminders_alarms_toggle" formatted="false">"允许响铃闹钟"</string>
     <string name="settings_reminders_delivery_row" formatted="false">"测试提醒并排查问题"</string>
     <string name="settings_reminders_delivery_title" formatted="false">"送达检查"</string>
@@ -1381,18 +1381,18 @@
     <string name="settings_reminders_later" formatted="false">"提醒将在后续更新中配置。目前尚未安排任何提醒，Tabula 也没有请求任何权限。"</string>
     <string name="settings_reminders_quiet_footer" formatted="false">"静音时段内的提醒会暂缓到时段结束后发送。响铃闹钟不受这些时段限制。"</string>
     <string name="settings_reminders_quiet_toggle" formatted="false">"所有提醒的静音时段"</string>
-    <string name="settings_reminders_standard_detail" formatted="false">"普通通知。它与其他 App 的通知一样送达，可能会被专注模式暂时压下。"</string>
+    <string name="settings_reminders_standard_detail" formatted="false">"普通通知。它与其他应用的通知一样送达，可能会被勿扰模式暂时压下。"</string>
     <string name="settings_reminders_standard_title" formatted="false">"标准"</string>
     <plurals name="settings_reminders_summary_on">
         <item quantity="other">"已开启 %1$d 项"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_footer" formatted="false">"时效性通知可以突破专注模式，但不能突破静音开关。早于此限制的提醒将以标准方式送达。"</string>
+    <string name="settings_reminders_timeSensitive_footer" formatted="false">"优先通知经允许后可以突破勿扰模式，但不能突破静音模式。早于此限制的提醒将以标准方式送达。"</string>
     <plurals name="settings_reminders_timeSensitive_lead">
         <item quantity="other">"仅在项目前 %1$d 分钟内"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"允许时效性通知"</string>
-    <string name="settings_reminders_timesensitive_detail" formatted="false">"立即送达；如果你在 iOS“设置”中允许 Tabula 发送时效性通知，则可突破专注模式或通知摘要。"</string>
-    <string name="settings_reminders_timesensitive_title" formatted="false">"时效性"</string>
+    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"允许优先通知"</string>
+    <string name="settings_reminders_timesensitive_detail" formatted="false">"立即送达；如果你在 Android“设置”中为 Tabula 的优先通知开启此权限，则可突破勿扰模式。"</string>
+    <string name="settings_reminders_timesensitive_title" formatted="false">"优先"</string>
     <string name="settings_reminders_title" formatted="false">"提醒"</string>
     <string name="settings_schooltype_title" formatted="false">"学校类型"</string>
     <string name="settings_section_general" formatted="false">"通用"</string>
@@ -1413,7 +1413,7 @@
     <string name="share_error_invalidCode" formatted="false">"请检查代码：它由8位字母和数字组成。"</string>
     <string name="share_error_invalidContent" formatted="false">"这份分享的课程表包含无效数据，无法导入。"</string>
     <string name="share_error_invalidLink" formatted="false">"这不是 Tabula 的分享链接。"</string>
-    <string name="share_error_newerVersion" formatted="false">"这份课程表来自更新版本的 Tabula。请更新 App 后再打开。"</string>
+    <string name="share_error_newerVersion" formatted="false">"这份课程表来自更新版本的 Tabula。请更新应用后再打开。"</string>
     <string name="share_error_timetableNotFound" formatted="false">"这份课程表已不存在。"</string>
     <string name="share_error_tooLarge" formatted="false">"这份课程表太大，无法分享。请删除一些备注或任务后重试。"</string>
     <plurals name="share_error_tooMany_bellSchedules">
@@ -1542,23 +1542,23 @@
     <string name="store_banner_discardedWrite_message" formatted="false">"Tabula 在保存时被关闭。你的数据是安全的，但最后一次更改可能丢失。"</string>
     <string name="store_banner_discardedWrite_title" formatted="false">"最后一次更改未保存"</string>
     <string name="store_banner_dismiss" formatted="false">"关闭"</string>
-    <string name="store_banner_readOnly_message" formatted="false">"这些数据由更新版本的 Tabula 保存。你可以查看，但在更新 App 之前无法更改。"</string>
+    <string name="store_banner_readOnly_message" formatted="false">"这些数据由更新版本的 Tabula 保存。你可以查看，但在更新应用之前无法更改。"</string>
     <string name="store_banner_readOnly_title" formatted="false">"请更新 Tabula 以进行更改"</string>
     <string name="store_banner_restored_message" formatted="false">"你的课程表已损坏，因此载入了最近一份完好的副本。此前不久所做的更改可能丢失。"</string>
     <string name="store_banner_restored_title" formatted="false">"已从备份恢复数据"</string>
     <string name="store_banner_saveFailed_message" formatted="false">"只要 Tabula 保持打开，你的更改就会保留，并在下次更改时重试保存。请检查设备是否有可用存储空间。"</string>
     <string name="store_banner_saveFailed_title" formatted="false">"无法保存"</string>
-    <string name="store_problem_newerVersion_message" formatted="false">"你的数据由更新版本的 Tabula 保存。请从 App Store 更新 App 后再打开。"</string>
+    <string name="store_problem_newerVersion_message" formatted="false">"你的数据由更新版本的 Tabula 保存。请从 Google Play 更新应用后再打开。"</string>
     <string name="store_problem_newerVersion_title" formatted="false">"请更新 Tabula"</string>
     <string name="store_problem_other_message" formatted="false">"读取你的课程表时出了点问题。没有任何内容被删除。请尝试重新启动 Tabula。"</string>
     <string name="store_problem_other_title" formatted="false">"无法载入你的数据"</string>
-    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula 无法读取你的课程表及其备份。没有任何内容被删除。在后续版本中将支持从 iCloud 或备份文件恢复。"</string>
+    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula 无法读取你的课程表及其备份。没有任何内容被删除。在后续版本中将支持从 Google 云端硬盘或备份文件恢复。"</string>
     <string name="store_problem_unrecoverable_title" formatted="false">"无法打开你的数据"</string>
     <string name="sync_firstSync_keepThisDevice" formatted="false">"保留这台设备"</string>
     <string name="sync_firstSync_merge" formatted="false">"合并"</string>
     <string name="sync_firstSync_message" formatted="false">"“合并”会保留双方的全部内容。其他选项会删除仅存在于另一方的项目。"</string>
-    <string name="sync_firstSync_title" formatted="false">"这台设备和 iCloud 中都有数据"</string>
-    <string name="sync_firstSync_useICloud" formatted="false">"使用 iCloud"</string>
+    <string name="sync_firstSync_title" formatted="false">"这台设备和 Google 云端硬盘中都有数据"</string>
+    <string name="sync_firstSync_useICloud" formatted="false">"使用 Google 云端硬盘"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"已完成"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"未完成"</string>
     <string name="tasks_action_complete" formatted="false">"标记为完成"</string>
@@ -1741,7 +1741,7 @@
     <string name="timetable_detail_title" formatted="false">"课程"</string>
     <string name="timetable_detail_usually" formatted="false">"通常：%1$s"</string>
     <string name="timetable_detail_weeks" formatted="false">"仅限%1$s"</string>
-    <string name="timetable_empty_noLessons_detail" formatted="false">"添加第一节课，或轻点课程表中的空闲课时。"</string>
+    <string name="timetable_empty_noLessons_detail" formatted="false">"添加第一节课，或点按课程表中的空闲课时。"</string>
     <string name="timetable_empty_noLessons_title" formatted="false">"还没有课程"</string>
     <string name="timetable_empty_noTimetable" formatted="false">"还没有课程表"</string>
     <string name="timetable_empty_noTimetable_message" formatted="false">"添加课表后，你的一周安排会显示在这里。"</string>
@@ -1850,9 +1850,9 @@
     <string name="validation_referencesDeletedEntity" formatted="false">"此项目引用了已被删除的内容。"</string>
     <string name="validation_schoolDaysMismatch" formatted="false">"轮换的上课日与此课程表显示的日期不一致。"</string>
     <string name="validation_unknownValue" formatted="false">"此项目使用了更新版本 Tabula 中的内容。"</string>
-    <string name="validation_unsupportedSchemaVersion" formatted="false">"这些数据由另一个版本的 App 创建。"</string>
-    <string name="watch_open_noSnapshot" formatted="false">"iPhone 发送课程表后，课程表会显示在这里。"</string>
-    <string name="watch_open_title" formatted="false">"在 iPhone 上打开 Tabula"</string>
+    <string name="validation_unsupportedSchemaVersion" formatted="false">"这些数据由另一个版本的应用创建。"</string>
+    <string name="watch_open_noSnapshot" formatted="false">"手机发送课程表后，课程表会显示在这里。"</string>
+    <string name="watch_open_title" formatted="false">"在手机上打开 Tabula"</string>
     <string name="widget_countdown_inPhrase" formatted="false">"%1$s后"</string>
     <string name="widget_countdown_left" formatted="false">"剩余"</string>
     <string name="widget_countdown_leftPhrase" formatted="false">"剩余%1$s"</string>

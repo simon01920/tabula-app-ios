@@ -94,7 +94,7 @@
     <string name="attachments_delete_message" formatted="false">"Er wird beim Sichern aus der Aufgabe entfernt. Brich die Bearbeitung ab, um ihn zu behalten."</string>
     <string name="attachments_delete_title" formatted="false">"Diesen Anhang löschen?"</string>
     <string name="attachments_empty" formatted="false">"Noch keine Anhänge"</string>
-    <string name="attachments_error_folder" formatted="false">"Ordner und Pakete können nicht angehängt werden. Wähle eine einzelne Datei oder komprimiere den Ordner zuerst."</string>
+    <string name="attachments_error_folder" formatted="false">"Ordner können nicht angehängt werden. Wähle eine einzelne Datei oder komprimiere den Ordner zuerst."</string>
     <string name="attachments_error_generic" formatted="false">"Die Datei konnte nicht in Tabula kopiert werden. Bitte versuche es erneut."</string>
     <string name="attachments_error_quota" formatted="false">"Diese Datei benötigt %1$s, aber für Anhänge sind nur noch %2$s frei."</string>
     <string name="attachments_error_title" formatted="false">"Anhang konnte nicht hinzugefügt werden"</string>
@@ -682,64 +682,64 @@
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"Ansicht"</string>
     <string name="health_action_allowAlarms" formatted="false">"Laute Alarme erlauben"</string>
-    <string name="health_action_allowNotifications" formatted="false">"Mitteilungen erlauben"</string>
+    <string name="health_action_allowNotifications" formatted="false">"Benachrichtigungen erlauben"</string>
     <string name="health_action_openSettings" formatted="false">"Einstellungen öffnen"</string>
     <string name="health_alarmOverflow_title" formatted="false">"Limit für laute Alarme"</string>
     <string name="health_alarms_authorized" formatted="false">"Erlaubt."</string>
-    <string name="health_alarms_denied" formatted="false">"In den Einstellungen deaktiviert. Statt lauter Alarme kommen Mitteilungen: zeitkritisch, wo verfügbar, sonst normal."</string>
+    <string name="health_alarms_denied" formatted="false">"In den Einstellungen deaktiviert. Statt lauter Alarme kommen Benachrichtigungen: priorisiert, wo verfügbar, sonst normal."</string>
     <string name="health_alarms_notDetermined" formatted="false">"Noch nicht erlaubt. Tabula fragt, wenn du einen lauten Alarm wählst."</string>
     <string name="health_alarms_title" formatted="false">"Laute Alarme"</string>
     <string name="health_alarms_unavailable" formatted="false">"Auf diesem Gerät nicht verfügbar."</string>
     <string name="health_backgroundRefresh_available" formatted="false">"Ein."</string>
-    <string name="health_backgroundRefresh_denied" formatted="false">"Aus: Tabula aktualisiert Erinnerungen nur, während du die App nutzt. Aktiviere die Hintergrundaktualisierung in den Einstellungen."</string>
+    <string name="health_backgroundRefresh_denied" formatted="false">"Aus: Tabula aktualisiert Erinnerungen nur, während du die App nutzt. Erlaube die Akkunutzung im Hintergrund in den Einstellungen."</string>
     <string name="health_backgroundRefresh_restricted" formatted="false">"Auf diesem Gerät eingeschränkt."</string>
-    <string name="health_backgroundRefresh_title" formatted="false">"Hintergrundaktualisierung"</string>
+    <string name="health_backgroundRefresh_title" formatted="false">"Hintergrundaktivität"</string>
     <string name="health_checks_title" formatted="false">"Prüfungen"</string>
-    <string name="health_focus_detail" formatted="false">"Damit du während eines Fokus Erinnerungen bekommst, füge Tabula unter Einstellungen → Fokus zu den erlaubten Apps hinzu. Laute Alarme klingeln immer."</string>
-    <string name="health_focus_title" formatted="false">"Fokus"</string>
-    <string name="health_hiddenApp_detail" formatted="false">"Laute Alarme klingeln nicht, wenn Tabula ausgeblendet oder mit Face ID gesperrt ist."</string>
-    <string name="health_hiddenApp_title" formatted="false">"Ausgeblendete oder gesperrte App"</string>
+    <string name="health_focus_detail" formatted="false">"Damit du bei „Bitte nicht stören“ Erinnerungen bekommst, erlaube Tabula in den Einstellungen dieses Modus. Laute Alarme klingeln, außer du schaltest Wecker dort aus."</string>
+    <string name="health_focus_title" formatted="false">"Bitte nicht stören"</string>
+    <string name="health_hiddenApp_detail" formatted="false">"Laute Alarme klingeln nicht, wenn das Beenden von Tabula erzwungen wurde oder die App in einem gesperrten privaten Profil liegt."</string>
+    <string name="health_hiddenApp_title" formatted="false">"Beendete oder gesperrte App"</string>
     <string name="health_lowPower_off" formatted="false">"Aus."</string>
     <string name="health_lowPower_on" formatted="false">"Ein: Hintergrundaktualisierungen sind pausiert. Öffne Tabula ab und zu, damit die Erinnerungen aktuell bleiben."</string>
     <string name="health_lowPower_title" formatted="false">"Stromsparmodus"</string>
     <string name="health_notifications_authorized" formatted="false">"Erlaubt."</string>
     <string name="health_notifications_denied" formatted="false">"In den Einstellungen deaktiviert. Tabula kann keine Erinnerungen zustellen."</string>
-    <string name="health_notifications_notDetermined" formatted="false">"Noch nicht erlaubt. Tabula fragt einmal, wenn du zum ersten Mal eine Aufgabe oder Prüfung mit Erinnerung sicherst. Du kannst Mitteilungen auch hier erlauben."</string>
-    <string name="health_notifications_provisional" formatted="false">"Werden still in der Mitteilungszentrale zugestellt, ohne Ton und Banner."</string>
-    <string name="health_notifications_title" formatted="false">"Mitteilungen"</string>
-    <string name="health_pending_detail" formatted="false">"Geplant: %1$d (iOS-Limit: %2$d)"</string>
+    <string name="health_notifications_notDetermined" formatted="false">"Noch nicht erlaubt. Tabula fragt einmal, wenn du zum ersten Mal eine Aufgabe oder Prüfung mit Erinnerung sicherst. Du kannst Benachrichtigungen auch hier erlauben."</string>
+    <string name="health_notifications_provisional" formatted="false">"Werden still in der Benachrichtigungsleiste zugestellt, ohne Ton und Pop-ups."</string>
+    <string name="health_notifications_title" formatted="false">"Benachrichtigungen"</string>
+    <string name="health_pending_detail" formatted="false">"Geplant: %1$d (Limit: %2$d)"</string>
     <string name="health_pending_title" formatted="false">"Geplante Erinnerungen"</string>
     <string name="health_saturation_title" formatted="false">"Erinnerungslimit"</string>
-    <string name="health_silentMode_detail" formatted="false">"Im Stummmodus machen Mitteilungen keinen Ton. Nur laute Alarme klingeln. Den Stummmodus schaltest du mit der Aktionstaste oder im Kontrollzentrum."</string>
+    <string name="health_silentMode_detail" formatted="false">"Im Stummmodus machen Benachrichtigungen keinen Ton. Nur laute Alarme klingeln. Den Stummmodus schaltest du mit den Lautstärketasten oder in den Schnelleinstellungen."</string>
     <string name="health_silentMode_title" formatted="false">"Stummmodus"</string>
     <string name="health_status_info" formatted="false">"Info"</string>
     <string name="health_status_ok" formatted="false">"OK"</string>
     <string name="health_status_problem" formatted="false">"Problem"</string>
     <string name="health_status_warning" formatted="false">"Prüfen"</string>
-    <string name="health_summary_footer" formatted="false">"Am Ende entscheidet iOS. Sende einen Test, um sicherzugehen."</string>
+    <string name="health_summary_footer" formatted="false">"Am Ende entscheidet Android. Sende einen Test, um sicherzugehen."</string>
     <string name="health_summary_ok" formatted="false">"Erinnerungen sollten funktionieren"</string>
     <string name="health_summary_problem" formatted="false">"Erinnerungen kommen möglicherweise nicht an"</string>
     <string name="health_summary_warning" formatted="false">"Einiges sollte geprüft werden"</string>
     <string name="health_technical_title" formatted="false">"Technische Details"</string>
     <string name="health_test_alarm" formatted="false">"Testalarm senden"</string>
     <string name="health_test_alarm_failed" formatted="false">"Der Testalarm konnte nicht geplant werden."</string>
-    <string name="health_test_alarm_limit" formatted="false">"iOS hat gerade keinen Platz für einen weiteren Alarm."</string>
+    <string name="health_test_alarm_limit" formatted="false">"Android hat gerade keinen Platz für einen weiteren Alarm."</string>
     <string name="health_test_alarm_notAuthorized" formatted="false">"Laute Alarme sind noch nicht erlaubt."</string>
     <string name="health_test_alarm_sent" formatted="false">"Geplant. Er klingelt in etwa einer Minute."</string>
     <string name="health_test_notification" formatted="false">"Testmitteilung senden"</string>
     <string name="health_test_notification_failed" formatted="false">"Die Testmitteilung konnte nicht geplant werden."</string>
     <string name="health_test_notification_sent" formatted="false">"Gesendet. Sie kommt in wenigen Sekunden an."</string>
-    <string name="health_tests_footer" formatted="false">"Die Testmitteilung kommt in wenigen Sekunden an. Sperre dein iPhone, um zu sehen, wie sie dort aussieht. Ein Testalarm klingelt in einer Minute."</string>
+    <string name="health_tests_footer" formatted="false">"Die Testbenachrichtigung kommt in wenigen Sekunden an. Sperre dein Smartphone, um zu sehen, wie sie dort aussieht. Ein Testalarm klingelt in einer Minute."</string>
     <string name="health_tests_title" formatted="false">"Test"</string>
-    <string name="health_timeSensitive_disabled" formatted="false">"Deaktiviert: Zeitkritische Erinnerungen kommen wie normale an."</string>
-    <string name="health_timeSensitive_enabled" formatted="false">"Erlaubt: Wichtige Erinnerungen können einen Fokus durchbrechen."</string>
-    <string name="health_timeSensitive_notSupported" formatted="false">"In dieser App-Version nicht verfügbar: Zeitkritische Erinnerungen kommen wie normale an."</string>
-    <string name="health_timeSensitive_title" formatted="false">"Zeitkritisch"</string>
-    <string name="import_ai_footer_available" formatted="false">"Tabula nutzt Apple Intelligence auf diesem Gerät, um unsichere Zellen zu prüfen."</string>
-    <string name="import_ai_footer_device" formatted="false">"Dieses Gerät unterstützt Apple Intelligence nicht. Der Import funktioniert trotzdem; unsichere Zellen prüfst du selbst."</string>
-    <string name="import_ai_footer_language" formatted="false">"Apple Intelligence unterstützt diese Sprache noch nicht. Der Import funktioniert trotzdem; unsichere Zellen prüfst du selbst."</string>
-    <string name="import_ai_footer_notEnabled" formatted="false">"Aktiviere Apple Intelligence in der App „Einstellungen“, damit Tabula sie nutzen kann. Der Import funktioniert auch ohne."</string>
-    <string name="import_ai_footer_notReady" formatted="false">"Apple Intelligence wird auf diesem Gerät noch vorbereitet. Bis dahin funktioniert der Import ohne."</string>
+    <string name="health_timeSensitive_disabled" formatted="false">"Deaktiviert: Priorisierte Erinnerungen kommen wie normale an."</string>
+    <string name="health_timeSensitive_enabled" formatted="false">"Erlaubt: Wichtige Erinnerungen können „Bitte nicht stören“ durchbrechen."</string>
+    <string name="health_timeSensitive_notSupported" formatted="false">"In dieser App-Version nicht verfügbar: Priorisierte Erinnerungen kommen wie normale an."</string>
+    <string name="health_timeSensitive_title" formatted="false">"Priorität"</string>
+    <string name="import_ai_footer_available" formatted="false">"Tabula nutzt KI auf dem Gerät, um unsichere Zellen zu prüfen."</string>
+    <string name="import_ai_footer_device" formatted="false">"KI auf dem Gerät ist auf diesem Gerät nicht verfügbar. Der Import funktioniert trotzdem; unsichere Zellen prüfst du selbst."</string>
+    <string name="import_ai_footer_language" formatted="false">"Die KI auf dem Gerät unterstützt diese Sprache noch nicht. Der Import funktioniert trotzdem; unsichere Zellen prüfst du selbst."</string>
+    <string name="import_ai_footer_notEnabled" formatted="false">"Aktiviere die KI auf dem Gerät in der App „Einstellungen“, damit Tabula sie nutzen kann. Der Import funktioniert auch ohne."</string>
+    <string name="import_ai_footer_notReady" formatted="false">"Die KI auf dem Gerät wird noch vorbereitet. Bis dahin funktioniert der Import ohne."</string>
     <string name="import_ai_status_available" formatted="false">"Verfügbar"</string>
     <string name="import_ai_status_device" formatted="false">"Nicht auf diesem Gerät"</string>
     <string name="import_ai_status_language" formatted="false">"Sprache nicht unterstützt"</string>
@@ -747,7 +747,7 @@
     <string name="import_ai_status_notReady" formatted="false">"Wird vorbereitet"</string>
     <string name="import_approve_title" formatted="false">"Stundenplan hinzufügen"</string>
     <string name="import_camera_denied" formatted="false">"Erlaube Tabula in den Einstellungen den Kamerazugriff oder wähle stattdessen ein Foto oder eine Datei."</string>
-    <string name="import_capture_ai" formatted="false">"Nutzt Apple Intelligence auf diesem Gerät"</string>
+    <string name="import_capture_ai" formatted="false">"Nutzt KI auf diesem Gerät"</string>
     <string name="import_capture_file" formatted="false">"Datei auswählen"</string>
     <string name="import_capture_footer" formatted="false">"Der Text wird auf diesem Gerät gelesen. Nichts wird hochgeladen."</string>
     <string name="import_capture_headline" formatted="false">"Vom Foto zum Stundenplan"</string>
@@ -795,7 +795,7 @@
     <string name="import_pdf_pages_failed_title" formatted="false">"Seiten nicht darstellbar"</string>
     <string name="import_pdf_pages_title" formatted="false">"Seite auswählen"</string>
     <string name="import_processing_footer" formatted="false">"Alles passiert auf diesem Gerät."</string>
-    <string name="import_processing_footer_ai" formatted="false">"Nutzt Apple Intelligence auf diesem Gerät. Nichts wird hochgeladen."</string>
+    <string name="import_processing_footer_ai" formatted="false">"Nutzt KI auf diesem Gerät. Nichts wird hochgeladen."</string>
     <string name="import_processing_title" formatted="false">"Stundenplan wird gelesen"</string>
     <string name="import_question_abbreviation" formatted="false">"Steht „%1$s“ für %2$s?"</string>
     <plurals name="import_question_appliesTo">
@@ -814,7 +814,7 @@
     <string name="import_question_weekA_this" formatted="false">"Diese Woche"</string>
     <string name="import_reason_abbreviation" formatted="false">"Das Fach könnte eine Abkürzung sein."</string>
     <string name="import_reason_ambiguousSplit" formatted="false">"Der Text ließ sich nicht in Fach, Raum und Lehrkraft aufteilen."</string>
-    <string name="import_reason_normaliser" formatted="false">"Apple Intelligence hat eine Änderung vorgeschlagen. Prüfe sie."</string>
+    <string name="import_reason_normaliser" formatted="false">"Die KI auf dem Gerät hat eine Änderung vorgeschlagen. Prüfe sie."</string>
     <string name="import_reason_ocrConfusion" formatted="false">"Ähnlich aussehende Buchstaben und Ziffern könnten verwechselt sein."</string>
     <string name="import_reason_ocrLow" formatted="false">"Der Text war schwer lesbar."</string>
     <string name="import_reason_timeConflict" formatted="false">"Überschneidet sich mit einer anderen Stunde oder passt nicht zu den Zeiten."</string>
@@ -1091,8 +1091,8 @@
     <string name="reminder_markDoneFailed_body" formatted="false">"Öffne Tabula und versuche es erneut."</string>
     <string name="reminder_markDoneFailed_title" formatted="false">"Konnte nicht als erledigt markiert werden"</string>
     <plurals name="reminder_notice_alarmLimit">
-        <item quantity="one">"%1$d Alarm kommt stattdessen als Mitteilung an."</item>
-        <item quantity="other">"%1$d Alarme kommen stattdessen als Mitteilungen an."</item>
+        <item quantity="one">"%1$d Alarm kommt stattdessen als Benachrichtigung an."</item>
+        <item quantity="other">"%1$d Alarme kommen stattdessen als Benachrichtigungen an."</item>
     </plurals>
     <plurals name="reminder_notice_saturated">
         <item quantity="one">"%1$d Erinnerung konnte noch nicht geplant werden. Öffne Tabula regelmäßig, damit die Erinnerungen aktuell bleiben."</item>
@@ -1128,14 +1128,14 @@
     <string name="reminder_test_alarmTitle" formatted="false">"Tabula-Testalarm"</string>
     <string name="reminder_test_body" formatted="false">"Wenn du das siehst, funktionieren die Erinnerungen von Tabula."</string>
     <string name="reminder_test_title" formatted="false">"Test-Erinnerung"</string>
-    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Es sind zu viele Alarme eingestellt, daher kommt dieser als zeitkritische Mitteilung an."</string>
-    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Alarme sind in den Einstellungen ausgeschaltet, daher kommt diese Erinnerung als zeitkritische Mitteilung an."</string>
-    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula darf keine Alarme einstellen, daher kommt diese Erinnerung als zeitkritische Mitteilung an."</string>
+    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Es sind zu viele Alarme eingestellt, daher kommt dieser als priorisierte Benachrichtigung an."</string>
+    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Alarme sind in den Einstellungen ausgeschaltet, daher kommt diese Erinnerung als priorisierte Benachrichtigung an."</string>
+    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula darf keine Alarme einstellen, daher kommt diese Erinnerung als priorisierte Benachrichtigung an."</string>
     <string name="reminder_tierChange_followUpNeverAlarm" formatted="false">"Nachfass-Erinnerungen klingeln nie als Alarm."</string>
-    <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"Diese Erinnerung kommt lange vor dem Ereignis, daher kommt sie als normale Mitteilung an."</string>
-    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Vorgeschlagene Erinnerungen klingeln nie als Alarm, daher kommt diese als zeitkritische Mitteilung an."</string>
-    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Zeitkritische Mitteilungen sind ausgeschaltet, daher kommt diese Erinnerung als normale Mitteilung an."</string>
-    <string name="reminder_tierChange_unknownTier" formatted="false">"Diese Erinnerung nutzt eine Einstellung aus einer neueren Version von Tabula, daher kommt sie als normale Mitteilung an."</string>
+    <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"Diese Erinnerung kommt lange vor dem Ereignis, daher kommt sie als normale Benachrichtigung an."</string>
+    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Vorgeschlagene Erinnerungen klingeln nie als Alarm, daher kommt diese als priorisierte Benachrichtigung an."</string>
+    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Priorisierte Benachrichtigungen sind ausgeschaltet, daher kommt diese Erinnerung als normale Benachrichtigung an."</string>
+    <string name="reminder_tierChange_unknownTier" formatted="false">"Diese Erinnerung nutzt eine Einstellung aus einer neueren Version von Tabula, daher kommt sie als normale Benachrichtigung an."</string>
     <plurals name="reminders_followUp_afterHours">
         <item quantity="one">"%1$d Stunde"</item>
         <item quantity="other">"%1$d Stunden"</item>
@@ -1189,16 +1189,16 @@
     <string name="reminders_override_tier_inherit" formatted="false">"Wie Standard"</string>
     <string name="reminders_override_title" formatted="false">"Erinnerungen"</string>
     <string name="reminders_override_useDefault" formatted="false">"Standard-Erinnerungen verwenden"</string>
-    <string name="reminders_permission_allow" formatted="false">"Mitteilungen erlauben"</string>
+    <string name="reminders_permission_allow" formatted="false">"Benachrichtigungen erlauben"</string>
     <string name="reminders_permission_delivered_title" formatted="false">"Was du bekommst"</string>
-    <string name="reminders_permission_denied" formatted="false">"Mitteilungen sind für Tabula ausgeschaltet. Öffne die Einstellungen, um sie einzuschalten."</string>
-    <string name="reminders_permission_footer" formatted="false">"Du kannst das jederzeit in den iOS-Einstellungen ändern."</string>
+    <string name="reminders_permission_denied" formatted="false">"Benachrichtigungen sind für Tabula ausgeschaltet. Öffne die Einstellungen, um sie einzuschalten."</string>
+    <string name="reminders_permission_footer" formatted="false">"Du kannst das jederzeit in den Android-Einstellungen ändern."</string>
     <string name="reminders_permission_notNow" formatted="false">"Nicht jetzt"</string>
     <string name="reminders_permission_point_control" formatted="false">"Nur das, was du in den Einstellungen wählst. Keine Werbung, nichts anderes."</string>
     <string name="reminders_permission_point_due" formatted="false">"Erinnerungen an Hausaufgaben, Abgaben und To-dos vor der Fälligkeit"</string>
     <string name="reminders_permission_point_exams" formatted="false">"Erinnerungen vor Prüfungen und, wenn du sie einschaltest, vor Stunden"</string>
-    <string name="reminders_permission_title" formatted="false">"Mitteilungen erlauben"</string>
-    <string name="reminders_permission_why" formatted="false">"Um dich rechtzeitig zu erinnern, braucht Tabula die Erlaubnis, Mitteilungen zu senden. iOS fragt dich als Nächstes."</string>
+    <string name="reminders_permission_title" formatted="false">"Benachrichtigungen erlauben"</string>
+    <string name="reminders_permission_why" formatted="false">"Um dich rechtzeitig zu erinnern, braucht Tabula die Erlaubnis, Benachrichtigungen zu senden. Android fragt dich als Nächstes."</string>
     <string name="reminders_quiet_end" formatted="false">"Bis"</string>
     <string name="reminders_quiet_rule" formatted="false">"Ruhezeiten für diese Art"</string>
     <string name="reminders_quiet_rule_footer" formatted="false">"Erinnerungen in diesem Zeitraum werden auf dessen Ende verschoben. Läge das nach der Fälligkeit, entfällt die Erinnerung."</string>
@@ -1214,12 +1214,12 @@
     </plurals>
     <string name="reminders_tier_alarm_footer" formatted="false">"Klingelt nur zu den Zeiten, die du hier festlegst, und nur bei Erinnerungen, die du selbst erstellt hast. Dafür ist eine eigene Erlaubnis nötig. Nachfass-Erinnerungen sind nie laute Alarme, und die Ruhezeiten dieser Art gelten weiterhin."</string>
     <string name="reminders_tier_proOnly" formatted="false">"In Tabula Pro enthalten."</string>
-    <string name="reminders_tier_timeSensitive_off" formatted="false">"Zeitkritisch ist in den Erinnerungseinstellungen ausgeschaltet, daher kommen diese als Standard an."</string>
+    <string name="reminders_tier_timeSensitive_off" formatted="false">"Priorität ist in den Erinnerungseinstellungen ausgeschaltet, daher kommen diese als Standard an."</string>
     <plurals name="reminders_tier_timeSensitive_policy">
         <item quantity="one">"Wird nur innerhalb von %1$d Minute vor dem Eintrag verwendet. Frühere Erinnerungen kommen als Standard an."</item>
         <item quantity="other">"Wird nur innerhalb von %1$d Minuten vor dem Eintrag verwendet. Frühere Erinnerungen kommen als Standard an."</item>
     </plurals>
-    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Diese Erinnerung war auf „Zeitkritisch“ gestellt, was diese Version von Tabula nicht anbietet. Sie wird als Standard zugestellt."</string>
+    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Diese Erinnerung war auf „Priorität“ gestellt, was diese Version von Tabula nicht anbietet. Sie wird als Standard zugestellt."</string>
     <string name="reminders_tier_title" formatted="false">"Wie es ankommt"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Blendet dieses Banner aus und behält die Beispieldaten."</string>
     <string name="sample_banner_remove" formatted="false">"Entfernen"</string>
@@ -1285,7 +1285,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Danksagungen"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Feedback senden"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Deine Stundenpläne bleiben auf deinem Gerät und, wenn du die iCloud-Synchronisierung einschaltest, in deiner eigenen iCloud. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Deine Stundenpläne bleiben auf deinem Gerät und, wenn du die Google-Drive-Synchronisierung einschaltest, in einem privaten App-Ordner in deinem eigenen Google Drive. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."</string>
     <string name="settings_about_privacy_title" formatted="false">"Datenschutz"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Datenschutzerklärung"</string>
     <string name="settings_about_rate" formatted="false">"Tabula bewerten"</string>
@@ -1310,7 +1310,7 @@
     <string name="settings_absences_title" formatted="false">"Fehlzeiten"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Vorschau"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula sichert hier eine Kopie deiner Daten, bevor eine Wiederherstellung sie ersetzt. Von jeder Art bleiben mindestens die 5 neuesten Kopien erhalten; ältere werden nach 30 Tagen gelöscht. Tippe auf eine Kopie, um sie zu teilen oder in „Dateien“ zu sichern; um zu ihr zurückzukehren, nutze „Aus Backup wiederherstellen …“."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula sichert hier eine Kopie deiner Daten, bevor eine Wiederherstellung sie ersetzt. Von jeder Art bleiben mindestens die 5 neuesten Kopien erhalten; ältere werden nach 30 Tagen gelöscht. Tippe auf eine Kopie, um sie zu teilen oder als Datei zu speichern; um zu ihr zurückzukehren, nutze „Aus Backup wiederherstellen …“."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Automatische Kopien"</string>
     <string name="settings_backup_done_merged" formatted="false">"Das Backup wurde mit den Daten auf diesem Gerät zusammengeführt."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Dieses Gerät hat jetzt die Daten aus dem Backup. Eine Kopie deiner vorherigen Daten findest du unter „Automatische Kopien“."</string>
@@ -1383,23 +1383,23 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Stunden in Zeilen"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"Die Tage laufen oben quer, die Stunden nach unten."</string>
     <string name="settings_gridLayout_title" formatted="false">"Raster-Layout"</string>
-    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Die Daten von Tabula in iCloud wurden gelöscht. Deine Daten auf diesem Gerät bleiben erhalten. Aktiviere „iCloud-Synchronisierung“, um sie erneut hochzuladen."</string>
-    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Einige Objekte sind zu groß für iCloud und bleiben nur auf diesem Gerät."</string>
+    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Die Daten von Tabula in Google Drive wurden gelöscht. Deine Daten auf diesem Gerät bleiben erhalten. Aktiviere „Google-Drive-Synchronisierung“, um sie erneut hochzuladen."</string>
+    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Einige Objekte sind zu groß für Google Drive und bleiben nur auf diesem Gerät."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Ein anderes Gerät verwendet eine neuere Version von Tabula. Aktualisiere Tabula, um alles zu synchronisieren."</string>
-    <string name="settings_icloud_status_noAccount" formatted="false">"Melde dich in der App „Einstellungen“ bei iCloud an, um mit deinen anderen Geräten zu synchronisieren."</string>
+    <string name="settings_icloud_status_noAccount" formatted="false">"Melde dich in deinem Google-Konto an, um mit deinen anderen Geräten zu synchronisieren."</string>
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Noch nicht synchronisiert."</string>
-    <string name="settings_icloud_status_off" formatted="false">"Deine Daten bleiben auf diesem Gerät und werden nicht in iCloud kopiert."</string>
-    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Dein iCloud-Speicher ist voll. Gib in der App „Einstellungen“ Speicherplatz frei, um weiter zu synchronisieren."</string>
+    <string name="settings_icloud_status_off" formatted="false">"Deine Daten bleiben auf diesem Gerät und werden nicht in Google Drive kopiert."</string>
+    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Dein Google-Drive-Speicher ist voll. Gib in deinem Google-Konto Speicherplatz frei, um weiter zu synchronisieren."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Zuletzt synchronisiert: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Wird synchronisiert …"</string>
-    <string name="settings_icloud_title" formatted="false">"iCloud-Synchronisierung"</string>
-    <string name="settings_icloud_unavailable_footer" formatted="false">"Die iCloud-Synchronisierung kommt mit der App-Store-Version. Bis dahin bleiben deine Daten auf diesem Gerät."</string>
+    <string name="settings_icloud_title" formatted="false">"Google-Drive-Synchronisierung"</string>
+    <string name="settings_icloud_unavailable_footer" formatted="false">"Die Google-Drive-Synchronisierung ist in dieser Version noch nicht verfügbar. Deine Daten bleiben auf diesem Gerät; mit einer Backup-Datei kannst du sie übertragen."</string>
     <string name="settings_icloud_unavailable_value" formatted="false">"Nicht verfügbar"</string>
-    <string name="settings_import_ai_header" formatted="false">"Apple Intelligence"</string>
+    <string name="settings_import_ai_header" formatted="false">"KI auf dem Gerät"</string>
     <string name="settings_import_ai_status" formatted="false">"Status"</string>
     <string name="settings_import_footer" formatted="false">"Lies einen gedruckten Stundenplan, einen Screenshot oder ein PDF ein."</string>
     <string name="settings_import_model_download" formatted="false">"Laden"</string>
-    <string name="settings_import_model_explanation" formatted="false">"Ein kleines Sprachmodell, das auf diesem Gerät läuft und Stundenpläne in jeder Sprache lesen hilft, auch in Sprachen, die Apple Intelligence nicht unterstützt."</string>
+    <string name="settings_import_model_explanation" formatted="false">"Ein kleines Sprachmodell, das auf diesem Gerät läuft und Stundenpläne in jeder Sprache lesen hilft."</string>
     <string name="settings_import_model_footer" formatted="false">"Es wird nur geladen, wenn du es willst, am besten über WLAN. Deine Bilder verlassen dieses Gerät nie."</string>
     <string name="settings_import_model_header" formatted="false">"Erkennungsmodell"</string>
     <string name="settings_import_model_size" formatted="false">"Downloadgröße"</string>
@@ -1407,15 +1407,15 @@
     <string name="settings_import_model_status" formatted="false">"Status"</string>
     <string name="settings_import_model_status_later" formatted="false">"In einer späteren Version verfügbar"</string>
     <string name="settings_import_title" formatted="false">"Import"</string>
-    <string name="settings_language_footer" formatted="false">"Tabula verwendet die Sprache, die du dafür in der iOS-App „Einstellungen“ wählst."</string>
+    <string name="settings_language_footer" formatted="false">"Tabula verwendet die Sprache, die du dafür in den Android-Einstellungen wählst."</string>
     <string name="settings_language_title" formatted="false">"Sprache"</string>
     <string name="settings_liveActivities_autoStart" formatted="false">"Automatisch starten"</string>
-    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Solange Tabula geöffnet ist, plant die App die nächste Live-Aktivität, damit sie 15 Minuten vor deiner ersten Stunde oder am Morgen einer Prüfung von selbst startet. iOS kündigt jeden Start wie eine Mitteilung an."</string>
-    <string name="settings_liveActivities_disabled" formatted="false">"Live-Aktivitäten sind für Tabula ausgeschaltet. Du kannst sie in der App „Einstellungen“ einschalten."</string>
+    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Solange Tabula geöffnet ist, plant die App das nächste Live-Update, damit es 15 Minuten vor deiner ersten Stunde oder am Morgen einer Prüfung von selbst startet. Jeder Start kommt wie eine Benachrichtigung an."</string>
+    <string name="settings_liveActivities_disabled" formatted="false">"Live-Updates sind für Tabula ausgeschaltet. Du kannst sie in der App „Einstellungen“ einschalten."</string>
     <string name="settings_liveActivities_exam" formatted="false">"Prüfungstag"</string>
-    <string name="settings_liveActivities_footer" formatted="false">"Zeigen auf dem Sperrbildschirm und in der Dynamic Island die aktuelle Stunde mit der Restzeit und am Tag einer Prüfung einen Countdown bis zum Beginn. Sie starten, wenn du Tabula kurz vor oder während deiner Stunden öffnest."</string>
+    <string name="settings_liveActivities_footer" formatted="false">"Zeigen auf dem Sperrbildschirm und in der Statusleiste die aktuelle Stunde mit der Restzeit und am Tag einer Prüfung einen Countdown bis zum Beginn. Sie starten, wenn du Tabula kurz vor oder während deiner Stunden öffnest."</string>
     <string name="settings_liveActivities_lesson" formatted="false">"Aktuelle Stunde"</string>
-    <string name="settings_liveActivities_title" formatted="false">"Live-Aktivitäten"</string>
+    <string name="settings_liveActivities_title" formatted="false">"Live-Updates"</string>
     <string name="settings_pro_active" formatted="false">"Aktiv"</string>
     <string name="settings_pro_active_detail" formatted="false">"Alle Funktionen freigeschaltet"</string>
     <string name="settings_pro_tier_free" formatted="false">"Kostenlos"</string>
@@ -1426,9 +1426,9 @@
     <string name="settings_profile_secondary" formatted="false">"Weiterführende Schule / Gymnasium"</string>
     <string name="settings_profile_university" formatted="false">"Universität / Hochschule"</string>
     <string name="settings_reminder_health_title" formatted="false">"Erinnerungs-Check"</string>
-    <string name="settings_reminders_alarm_detail" formatted="false">"Klingelt wie ein Wecker, auch wenn das iPhone stumm geschaltet ist oder ein Fokus aktiv ist. Benötigt deine Erlaubnis und ist eine Pro-Funktion."</string>
+    <string name="settings_reminders_alarm_detail" formatted="false">"Klingelt wie ein Wecker, auch wenn das Smartphone stumm geschaltet oder „Bitte nicht stören“ aktiv ist. Benötigt deine Erlaubnis und ist eine Pro-Funktion."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Lauter Alarm"</string>
-    <string name="settings_reminders_alarms_footer" formatted="false">"Ein lauter Alarm klingelt trotz Stummschalter und Fokus, nur zu den Zeiten, die du wählst. iOS fragt separat nach der Erlaubnis. Wähle ihn pro Art oder pro Eintrag."</string>
+    <string name="settings_reminders_alarms_footer" formatted="false">"Ein lauter Alarm klingelt auch im Stummmodus und bei „Bitte nicht stören“, nur zu den Zeiten, die du wählst. Android fragt eventuell separat nach der Erlaubnis. Wähle ihn pro Art oder pro Eintrag."</string>
     <string name="settings_reminders_alarms_toggle" formatted="false">"Laute Alarme erlauben"</string>
     <string name="settings_reminders_delivery_row" formatted="false">"Erinnerungen testen und Fehler beheben"</string>
     <string name="settings_reminders_delivery_title" formatted="false">"Zustellprüfung"</string>
@@ -1436,24 +1436,24 @@
     <string name="settings_reminders_later" formatted="false">"Erinnerungen werden in einem späteren Update konfiguriert. Es ist noch nichts geplant, und Tabula hat keine Erlaubnis angefragt."</string>
     <string name="settings_reminders_quiet_footer" formatted="false">"Erinnerungen in den Ruhezeiten werden bis zu deren Ende zurückgehalten. Laute Alarme ignorieren diese Zeiten."</string>
     <string name="settings_reminders_quiet_toggle" formatted="false">"Ruhezeiten für alle Erinnerungen"</string>
-    <string name="settings_reminders_standard_detail" formatted="false">"Eine normale Mitteilung. Sie wird wie jede andere App-Mitteilung zugestellt und kann von einem Fokus zurückgehalten werden."</string>
+    <string name="settings_reminders_standard_detail" formatted="false">"Eine normale Benachrichtigung. Sie wird wie jede andere App-Benachrichtigung zugestellt und kann von „Bitte nicht stören“ zurückgehalten werden."</string>
     <string name="settings_reminders_standard_title" formatted="false">"Standard"</string>
     <plurals name="settings_reminders_summary_on">
         <item quantity="one">"%1$d an"</item>
         <item quantity="other">"%1$d an"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Zeitkritisch kann einen Fokus durchbrechen, aber nicht den Stummschalter. Erinnerungen, die früher als dieses Limit liegen, kommen als Standard an."</string>
+    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Priorität kann mit Erlaubnis „Bitte nicht stören“ durchbrechen, aber nicht den Stummmodus. Erinnerungen, die früher als dieses Limit liegen, kommen als Standard an."</string>
     <plurals name="settings_reminders_timeSensitive_lead">
         <item quantity="one">"Nur innerhalb von %1$d Minute vor dem Eintrag"</item>
         <item quantity="other">"Nur innerhalb von %1$d Minuten vor dem Eintrag"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Zeitkritisch erlauben"</string>
-    <string name="settings_reminders_timesensitive_detail" formatted="false">"Wird sofort zugestellt und kann einen Fokus oder die Mitteilungszusammenfassung durchbrechen, wenn du zeitkritische Mitteilungen für Tabula in den iOS-Einstellungen erlaubst."</string>
-    <string name="settings_reminders_timesensitive_title" formatted="false">"Zeitkritisch"</string>
+    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Priorität erlauben"</string>
+    <string name="settings_reminders_timesensitive_detail" formatted="false">"Wird sofort zugestellt und kann „Bitte nicht stören“ durchbrechen, wenn du das für priorisierte Benachrichtigungen von Tabula in den Android-Einstellungen erlaubst."</string>
+    <string name="settings_reminders_timesensitive_title" formatted="false">"Priorität"</string>
     <string name="settings_reminders_title" formatted="false">"Erinnerungen"</string>
     <string name="settings_schooltype_title" formatted="false">"Schultyp"</string>
     <string name="settings_section_general" formatted="false">"Allgemein"</string>
-    <string name="settings_section_notifications" formatted="false">"Mitteilungen"</string>
+    <string name="settings_section_notifications" formatted="false">"Benachrichtigungen"</string>
     <string name="settings_section_timetable" formatted="false">"Stundenplan"</string>
     <string name="settings_terms_row" formatted="false">"Zeiträume und Ferien"</string>
     <string name="settings_timetables_add" formatted="false">"Weiteren Stundenplan hinzufügen …"</string>
@@ -1626,17 +1626,17 @@
     <string name="store_banner_restored_title" formatted="false">"Daten aus einem Backup wiederhergestellt"</string>
     <string name="store_banner_saveFailed_message" formatted="false">"Deine Änderungen bleiben erhalten, solange Tabula geöffnet ist, und das Speichern wird bei deiner nächsten Änderung erneut versucht. Prüfe, ob dein Gerät freien Speicherplatz hat."</string>
     <string name="store_banner_saveFailed_title" formatted="false">"Speichern nicht möglich"</string>
-    <string name="store_problem_newerVersion_message" formatted="false">"Deine Daten wurden von einer neueren Version von Tabula gespeichert. Aktualisiere die App im App Store, um sie zu öffnen."</string>
+    <string name="store_problem_newerVersion_message" formatted="false">"Deine Daten wurden von einer neueren Version von Tabula gespeichert. Aktualisiere die App bei Google Play, um sie zu öffnen."</string>
     <string name="store_problem_newerVersion_title" formatted="false">"Tabula aktualisieren"</string>
     <string name="store_problem_other_message" formatted="false">"Beim Lesen deines Stundenplans ist etwas schiefgelaufen. Es wurde nichts gelöscht. Starte Tabula neu."</string>
     <string name="store_problem_other_title" formatted="false">"Deine Daten können nicht geladen werden"</string>
-    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula konnte deinen Stundenplan und dessen Backup nicht lesen. Es wurde nichts gelöscht. Die Wiederherstellung aus iCloud oder einer Backup-Datei wird in einer späteren Version möglich sein."</string>
+    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula konnte deinen Stundenplan und dessen Backup nicht lesen. Es wurde nichts gelöscht. Die Wiederherstellung aus Google Drive oder einer Backup-Datei wird in einer späteren Version möglich sein."</string>
     <string name="store_problem_unrecoverable_title" formatted="false">"Deine Daten können nicht geöffnet werden"</string>
     <string name="sync_firstSync_keepThisDevice" formatted="false">"Dieses Gerät behalten"</string>
     <string name="sync_firstSync_merge" formatted="false">"Zusammenführen"</string>
     <string name="sync_firstSync_message" formatted="false">"„Zusammenführen“ behält alles von beiden Seiten. Die anderen Optionen löschen Objekte, die nur auf der anderen Seite vorhanden sind."</string>
-    <string name="sync_firstSync_title" formatted="false">"Daten auf diesem Gerät und in iCloud"</string>
-    <string name="sync_firstSync_useICloud" formatted="false">"iCloud verwenden"</string>
+    <string name="sync_firstSync_title" formatted="false">"Daten auf diesem Gerät und in Google Drive"</string>
+    <string name="sync_firstSync_useICloud" formatted="false">"Google Drive verwenden"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"erledigt"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"nicht erledigt"</string>
     <string name="tasks_action_complete" formatted="false">"Als erledigt markieren"</string>
@@ -1942,8 +1942,8 @@
     <string name="validation_schoolDaysMismatch" formatted="false">"Die Schultage des Wechsels stimmen nicht mit den Tagen überein, die dieser Stundenplan anzeigt."</string>
     <string name="validation_unknownValue" formatted="false">"Dieser Eintrag verwendet etwas aus einer neueren Version von Tabula."</string>
     <string name="validation_unsupportedSchemaVersion" formatted="false">"Diese Daten wurden von einer anderen Version der App erstellt."</string>
-    <string name="watch_open_noSnapshot" formatted="false">"Dein Stundenplan erscheint hier, sobald dein iPhone ihn sendet."</string>
-    <string name="watch_open_title" formatted="false">"Tabula auf dem iPhone öffnen"</string>
+    <string name="watch_open_noSnapshot" formatted="false">"Dein Stundenplan erscheint hier, sobald dein Smartphone ihn sendet."</string>
+    <string name="watch_open_title" formatted="false">"Tabula auf dem Smartphone öffnen"</string>
     <string name="widget_countdown_inPhrase" formatted="false">"in %1$s"</string>
     <string name="widget_countdown_left" formatted="false">"übrig"</string>
     <string name="widget_countdown_leftPhrase" formatted="false">"noch %1$s"</string>
