@@ -165,6 +165,7 @@ internal val iconTable: Map<String, Int> = mapOf(
     "stethoscope" to R.drawable.ic_stethoscope,
     "stop.circle" to R.drawable.ic_stop_circle,
     "stop.fill" to R.drawable.ic_stop_fill,
+    "studentdesk" to R.drawable.ic_studentdesk,
     "sun.max" to R.drawable.ic_sun_max,
     "sun.max.fill" to R.drawable.ic_sun_max_fill,
     "tablecells" to R.drawable.ic_tablecells,

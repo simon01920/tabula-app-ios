@@ -62,7 +62,10 @@ See everything: `bash android/tools/shot.sh <out> debug.design` (more routes: `a
 | `.interactiveDismissDisabled(dirty)` | in the sheet: `InteractiveDismissDisabled(dirty) { askToDiscard() }` (runs on Android back) |
 | `@Environment(\.dismiss)` | `val dismiss = LocalDismiss.current` |
 | `.fullScreenCover(isPresented:)` | `FullScreenCover(shown, { shown = false }) { … }` |
-| `EditorScaffold(titleKey:initial:canSave:save:)` | `EditorScaffold(title, initial, { it.isValid }, { save(it) }) { draft, edit -> Section { … } }` |
+| `EditorScaffold(titleKey:initial:canSave:save:)` | in `:app`: `editors.EditorScaffold(title, initial, { it.canSave }, { model.apply(…) }) { draft, edit -> Section { … edit { it.copy(…) } } }` |
+| `NavigationStack(path: $path)`, `.navigationDestination(for:)` | `NavigationStack(path, { path = it }, { step -> Page(step) }) { FirstPage() }` |
+| `.navigationBarBackButtonHidden`, `.toolbar(.hidden, for: .tabBar)` | `NavigationPage(hidesBack = true)`, `HidesTabBar(dirty)` |
+| `.disabled(x)` on a Form or Section | `Disabled(x) { … }` around it |
 | `.alert("t", isPresented:) { } message: { }` | `Alert(title, shown, { shown = false }, message, listOf(AlertAction("OK") { … }))`; fields: `fields = { … }` |
 | `.confirmationDialog(titleVisibility: .visible)` | `ConfirmationDialog(title, shown, { shown = false }, message, listOf(AlertAction(t, AlertAction.Role.Destructive) { }))` |
 | `.popover`, `.popoverTip`, `TipView` | `Popover(shown, { shown = false }, { TipContent(title, text, "star") { … } }) { anchor }`; inline tip: `Banner(…)` |
@@ -88,6 +91,7 @@ See everything: `bash android/tools/shot.sh <out> debug.design` (more routes: `a
 | `.searchable(text:prompt:)` | `SearchField(query, { query = it }, l10n("…"))` in a transparent `Section` |
 | `.refreshable { }` | `Refreshable({ reload() }) { Form { … } }` |
 | `ContentUnavailableView(title, systemImage:, description:)` | `ContentUnavailableView(title, "tray", description = "…") { Button(…) }` |
+| `LazyVGrid(columns: [GridItem(.adaptive(minimum: 48))])` | `AdaptiveGrid(48.dp, spacing = 12.dp) { … }` (few items) |
 | `Divider()` | `Divider()` |
 
 ## Controls

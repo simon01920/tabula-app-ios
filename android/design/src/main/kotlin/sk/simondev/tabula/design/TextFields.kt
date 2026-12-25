@@ -43,7 +43,7 @@ import sk.simondev.tabula.logic.theme.AppSymbol
 fun TextField(
     text: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, prompt: String = "",
     font: TextStyle = LocalFont.current, align: TextAlign = TextAlign.Start, wraps: Boolean = false, keepsLineBreaks: Boolean = false,
-    minLines: Int = 1, enabled: Boolean = true, focus: FocusRequester? = null,
+    minLines: Int = 1, enabled: Boolean = LocalEnabled.current, focus: FocusRequester? = null,
     keyboard: KeyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = if (keepsLineBreaks) ImeAction.Default else ImeAction.Done),
     onSubmit: (() -> Unit)? = null,
 ) {

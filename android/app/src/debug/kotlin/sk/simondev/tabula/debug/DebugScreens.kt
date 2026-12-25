@@ -19,6 +19,5 @@ val debugScreens: Map<String, @Composable () -> Unit> = mapOf(
     "debug.design.time" to { OverlaySample("time") },
     "debug.design.color" to { OverlaySample("color") },
     "debug.design.medium" to { OverlaySample("medium") },
-    "debug.design.scaffold" to { OverlaySample("editor") },
     "debug.design.push" to { OverlaySample("push") },
 )

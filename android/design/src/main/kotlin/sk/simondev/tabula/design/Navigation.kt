@@ -33,6 +33,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalContext
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.DisposableEffect
 
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
@@ -42,10 +44,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -90,13 +95,16 @@ class NavigationEntry internal constructor(content: @Composable () -> Unit) {
 }
 
 /** The path of a [NavigationStack]. */
-class Navigator internal constructor(private val scope: CoroutineScope, private val animated: Boolean) {
+class Navigator internal constructor(private val scope: CoroutineScope, internal val isAnimated: Boolean) {
+    private val animated get() = isAnimated
     internal val pages = mutableStateListOf<NavigationEntry>()
+    /** The top page hides its back button: the edge drag and the back gesture stay off too. */
+    internal var isBackBlocked by mutableStateOf(false)
     val depth: Int get() = pages.size
 
     fun push(content: @Composable () -> Unit) = push(NavigationEntry(content))
 
-    internal fun push(entry: NavigationEntry) {
+    internal fun push(entry: NavigationEntry, animated: Boolean = this.animated) {
         if (entry in pages) return
         pages += entry
         scope.launch { if (animated) entry.shown.animateTo(1f, pageSpring) else entry.shown.snapTo(1f) }
@@ -137,6 +145,35 @@ fun rememberNavigator(): Navigator {
     return remember(animated) { Navigator(scope, animated) }
 }
 
+/**
+ * `NavigationStack(path:)`: the pushed pages follow [path]; going back reports the shorter path. The pages of the first
+ * [path] are there at once, later ones slide in.
+ */
+@Composable
+fun <T : Any> NavigationStack(path: List<T>, onPathChange: (List<T>) -> Unit, destination: @Composable (T) -> Unit, root: @Composable () -> Unit) {
+    val navigator = rememberNavigator()
+    val entries = remember { mutableListOf<NavigationEntry>() }
+    val show by rememberUpdatedState(destination)
+    val current by rememberUpdatedState(path)
+    val change by rememberUpdatedState(onPathChange)
+    val first = remember { booleanArrayOf(true) }
+    LaunchedEffect(path) {
+        while (entries.size > path.size) entries.removeAt(entries.lastIndex).let { if (it in navigator.pages) navigator.pop(it) }
+        for (index in entries.size until path.size) {
+            val item = path[index]
+            NavigationEntry { show(item) }.also { entries += it; navigator.push(it, animated = !first[0] && navigator.isAnimated) }
+        }
+        first[0] = false
+    }
+    LaunchedEffect(navigator) {
+        snapshotFlow { navigator.pages.toList() }.collect { pages ->
+            val kept = entries.count { it in pages }
+            if (kept < entries.size) { while (entries.size > kept) entries.removeAt(entries.lastIndex); change(current.take(kept)) }
+        }
+    }
+    NavigationStack(navigator, root)
+}
+
 /** SwiftUI `NavigationStack`: push and pop slide sideways, back by the arrow, the left edge or Android's back gesture. */
 @Composable
 fun NavigationStack(navigator: Navigator = rememberNavigator(), root: @Composable () -> Unit) {
@@ -146,8 +183,12 @@ fun NavigationStack(navigator: Navigator = rememberNavigator(), root: @Composabl
     val safe = LocalSafeArea.current
     var width by remember { mutableIntStateOf(1) }
     val dim = if (LocalTraits.current.isDark) .4f else .1f
+    // Tapping the selected tab again goes back to its root.
+    val taps = LocalTabReselect.current
+    val seen = remember { intArrayOf(taps) }
+    LaunchedEffect(taps) { if (seen[0] != taps) { seen[0] = taps; if (active && !navigator.isBackBlocked) navigator.popToRoot() } }
 
-    PredictiveBackHandler(active && pages.isNotEmpty()) { events ->
+    PredictiveBackHandler(active && pages.isNotEmpty() && !navigator.isBackBlocked) { events ->
         val top = pages.lastOrNull() ?: return@PredictiveBackHandler
         try {
             events.collect { top.shown.snapTo(1f - it.progress * .9f) }
@@ -181,7 +222,7 @@ fun NavigationStack(navigator: Navigator = rememberNavigator(), root: @Composabl
             }
             // The left edge drags the page away (devices with a navigation bar; with gestures Android sends back events).
             val top = pages.lastOrNull()
-            if (top != null) Box(
+            if (top != null && !navigator.isBackBlocked) Box(
                 Modifier.fillMaxHeight().width(20.dp).draggable(
                     rememberDraggableState { d -> scope.launch { top.shown.snapTo((top.shown.value - d / width).coerceIn(0f, 1f)) } }, Orientation.Horizontal,
                     onDragStopped = { v -> if (v > 800 || top.shown.value < .5f) navigator.pop(top) else scope.launch { top.shown.animateTo(1f, pageSpring) } },
@@ -244,6 +285,7 @@ fun NavigationPage(
     val scroll = remember(title, subtitle, mode) { PageScroll(largeTitle) }
     val barHeight = 54.dp
     val hasBack = LocalPageDepth.current > 0 && !hidesBack && navigator != null
+    if (hidesBack && LocalPageDepth.current > 0 && navigator != null) DisposableEffect(navigator) { navigator.isBackBlocked = true; onDispose { navigator.isBackBlocked = false } }
     val safe = SafeArea(outer.top + barHeight, if (bottomBar == null) outer.bottom else with(density) { bottomHeight.toDp() }, outer.start, outer.end)
 
     Box(Modifier.fillMaxSize().background(background).imePadding()) {
@@ -292,7 +334,7 @@ private fun InlineTitle(title: String, subtitle: String?, leading: Boolean, menu
     val body: @Composable () -> Unit = {
         Column(horizontalAlignment = if (leading) Alignment.Start else Alignment.CenterHorizontally) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f, fill = false).semantics { heading() }, Font.system(if (leading) 15.dp else 17.dp).semibold(), maxLines = 1)
+                Text(title, Modifier.weight(1f, fill = false).semantics { heading() }, Font.system(if (leading && subtitle != null) 15.dp else 17.dp).semibold(), maxLines = 1)
                 if (menu != null) Icon("chevron.down", Modifier.padding(start = 5.dp), Font.system(11.dp), Color.secondary)
             }
             if (subtitle != null) Text(subtitle, font = Font.system(12.dp), color = Color.secondary, maxLines = 1)
@@ -332,13 +374,13 @@ fun ToolbarGroup(modifier: Modifier = Modifier, content: @Composable () -> Unit)
 
 /** One item inside a [ToolbarGroup]: an icon (with [label] for TalkBack) or, without [icon], the text itself. */
 @Composable
-fun ToolbarItem(icon: String?, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, bold: Boolean = false, color: Color = Color.ink) {
+fun ToolbarItem(icon: String?, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, bold: Boolean = false, color: Color = Color.ink, spoken: String = label) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     Box(
         modifier.height(44.dp).widthIn(min = 43.dp)
             .clickable(source, null, enabled, role = Role.Button, onClick = onClick)
-            .then(if (icon != null) Modifier.semantics { contentDescription = label } else Modifier)
+            .then(if (icon != null || spoken != label) Modifier.semantics { contentDescription = spoken } else Modifier)
             .alpha(if (pressed) .4f else 1f).padding(horizontal = if (icon != null) 0.dp else 12.dp),
         Alignment.Center,
     ) { ToolbarLabel(icon, label, enabled, bold, color) }
@@ -351,16 +393,16 @@ private fun ToolbarLabel(icon: String?, label: String, enabled: Boolean, bold: B
     else Text(label, font = Font.system(17.dp).let { if (bold) it.semibold() else it.medium() }, color = tint, maxLines = 1)
 }
 
-/** A toolbar button on its own glass: `ToolbarButton("plus", l10n("a11y"), …)` or `ToolbarButton(null, "Save", …, bold = true)`. */
+/** [spoken]: another TalkBack text. A toolbar button on its own glass: `ToolbarButton("plus", l10n("a11y"), …)` or `ToolbarButton(null, "Save", …, bold = true)`. */
 @Composable
-fun ToolbarButton(icon: String?, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, bold: Boolean = false, color: Color = Color.ink) {
+fun ToolbarButton(icon: String?, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, bold: Boolean = false, color: Color = Color.ink, spoken: String = label) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed && !LocalTraits.current.reduceMotion) 1.08f else 1f, spring(.6f, 600f))
     Box(
         modifier.graphicsLayer { scaleX = scale; scaleY = scale }.then(if (icon != null) Modifier.size(44.dp) else Modifier.height(44.dp).widthIn(min = 44.dp)).glass()
             .clickable(source, null, enabled, role = Role.Button, onClick = onClick)
-            .then(if (icon != null) Modifier.semantics { contentDescription = label } else Modifier)
+            .then(if (icon != null || spoken != label) Modifier.semantics { contentDescription = spoken } else Modifier)
             .padding(horizontal = if (icon != null) 0.dp else 16.dp),
         Alignment.Center,
     ) { ToolbarLabel(icon, label, enabled, bold, color) }
@@ -378,6 +420,17 @@ fun SheetCloseButton(onClick: () -> Unit) = ToolbarButton("xmark", l10n("system.
 // endregion
 // region Tabs
 
+/** Counts taps on the already selected tab. */
+internal val LocalTabReselect = compositionLocalOf { 0 }
+private val LocalTabBarHidden = compositionLocalOf<MutableState<Boolean>?> { null }
+
+/** `.toolbar(.hidden, for: .tabBar)` while [hidden]. */
+@Composable
+fun HidesTabBar(hidden: Boolean) {
+    val state = LocalTabBarHidden.current ?: return
+    if (hidden) DisposableEffect(state) { state.value = true; onDispose { state.value = false } }
+}
+
 class TabItem(val title: String, val icon: String, val content: @Composable () -> Unit)
 
 /**
@@ -388,6 +441,9 @@ class TabItem(val title: String, val icon: String, val content: @Composable () -
 fun TabView(tabs: List<TabItem>, selection: Int, onSelect: (Int) -> Unit) {
     val visited = remember { mutableStateListOf<Int>() }
     if (selection !in visited) visited += selection
+    val reselected = remember { mutableStateMapOf<Int, Int>() }
+    val barHidden = remember { mutableStateOf(false) }
+    val select: (Int) -> Unit = { if (it == selection) reselected[it] = (reselected[it] ?: 0) + 1 else onSelect(it) }
     val haze = rememberHazeState()
     val active = LocalIsActive.current
     val safe = LocalSafeArea.current
@@ -398,25 +454,26 @@ fun TabView(tabs: List<TabItem>, selection: Int, onSelect: (Int) -> Unit) {
         val wide = maxWidth >= 600.dp && maxHeight >= 480.dp
         var sidebar by remember { mutableStateOf(false) }
         val side by animateFloatAsState(if (wide && sidebar) 1f else 0f, spring(1f, 300f))
-        val inner = if (wide) safe.copy(top = safe.top + 54.dp * (1f - side)) else safe.copy(bottom = margin + 62.dp + 8.dp)
+        val inner = if (wide) safe.copy(top = safe.top + 54.dp * (1f - side)) else if (barHidden.value) safe else safe.copy(bottom = margin + 62.dp + 8.dp)
         Box(Modifier.fillMaxSize().padding(start = 320.dp * side).hazeSource(haze)) {
             for (i in visited.sorted()) key(i) {
                 Box(Modifier.fillMaxSize().present(i == selection)) {
-                    CompositionLocalProvider(LocalSafeArea provides inner, LocalIsActive provides (active && i == selection)) { tabs[i].content() }
+                    CompositionLocalProvider(LocalSafeArea provides inner, LocalIsActive provides (active && i == selection), LocalTabReselect provides (reselected[i] ?: 0), LocalTabBarHidden provides barHidden) { tabs[i].content() }
                 }
             }
         }
         CompositionLocalProvider(LocalGlassSource provides haze) {
-            if (!wide) TabBar(tabs, selection, onSelect, Modifier.align(Alignment.BottomCenter).padding(start = 20.dp, end = 20.dp, bottom = margin))
+            if (barHidden.value) Unit
+            else if (!wide) TabBar(tabs, selection, select, Modifier.align(Alignment.BottomCenter).padding(start = 20.dp, end = 20.dp, bottom = margin))
             else {
-                if (side > 0f) Sidebar(tabs, selection, onSelect, Modifier.graphicsLayer { translationX = -(1f - side) * size.width }.padding(start = 10.dp, top = safe.top + 8.dp, bottom = 10.dp).width(300.dp).fillMaxHeight())
+                if (side > 0f) Sidebar(tabs, selection, select, Modifier.graphicsLayer { translationX = -(1f - side) * size.width }.padding(start = 10.dp, top = safe.top + 8.dp, bottom = 10.dp).width(300.dp).fillMaxHeight())
                 if (side < 1f) Row(
                     Modifier.align(Alignment.TopCenter).padding(top = safe.top + 4.dp).alpha(1f - side).height(44.dp).glass().padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     tabs.forEachIndexed { i, tab ->
                         Box(
-                            Modifier.fillMaxHeight().background(if (i == selection) selectedTabFill() else Color.Transparent, CapsuleShape).tab(tab.title, i == selection) { onSelect(i) }.padding(horizontal = 16.dp),
+                            Modifier.fillMaxHeight().background(if (i == selection) selectedTabFill() else Color.Transparent, CapsuleShape).tab(tab.title, i == selection) { select(i) }.padding(horizontal = 16.dp),
                             Alignment.Center,
                         ) { Text(tab.title, font = Font.system(15.dp).medium(), color = if (i == selection) Color.ink else Color.primary, maxLines = 1) }
                     }
