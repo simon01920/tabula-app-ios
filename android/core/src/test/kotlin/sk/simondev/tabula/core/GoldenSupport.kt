@@ -57,3 +57,11 @@ object Golden {
     fun assertLines(expected: List<String>, actual: List<String>, name: String) =
         assertEquals(expected.joinToString("\n"), actual.joinToString("\n"), name)
 }
+
+/** Rows of parameterised tests. */
+data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
+
+/** `#expect(throws: ShareError.x) { … }`: the very error. */
+fun failsWith(expected: Throwable, body: () -> Unit) = assertEquals(expected, runCatching(body).exceptionOrNull())
+
+data class Quint<A, B, C, D, E>(val a: A, val b: B, val c: C, val d: D, val e: E)
