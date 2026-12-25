@@ -22,10 +22,13 @@ data class LiveActivityPreferences(
     /** Off by default: every scheduled start alerts the user. */
     val autoStart: Boolean = false,
 ) {
-    fun save(model: AppModel) = model.environment.preferences.edit {
-        putBoolean(lessonKey, lessonEnabled)
-        putBoolean(examKey, examEnabled)
-        putBoolean(autoKey, autoStart)
+    fun save(model: AppModel) {
+        model.environment.preferences.edit {
+            putBoolean(lessonKey, lessonEnabled)
+            putBoolean(examKey, examEnabled)
+            putBoolean(autoKey, autoStart)
+        }
+        saves++
     }
 
     companion object {
@@ -33,8 +36,14 @@ data class LiveActivityPreferences(
         private const val examKey = "tabula.liveActivity.exam"
         private const val autoKey = "tabula.liveActivity.auto"
 
-        fun load(model: AppModel) = model.environment.preferences.let {
-            LiveActivityPreferences(it.getBoolean(lessonKey, true), it.getBoolean(examKey, true), it.getBoolean(autoKey, false))
+        /** Preferences are not observable: screens that show them (the Settings root) redraw after a [save]. */
+        private var saves by mutableIntStateOf(0)
+
+        fun load(model: AppModel): LiveActivityPreferences {
+            saves
+            return model.environment.preferences.let {
+                LiveActivityPreferences(it.getBoolean(lessonKey, true), it.getBoolean(examKey, true), it.getBoolean(autoKey, false))
+            }
         }
     }
 }
