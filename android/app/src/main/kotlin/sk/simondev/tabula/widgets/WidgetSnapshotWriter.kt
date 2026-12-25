@@ -34,9 +34,10 @@ class WidgetSnapshotSource(private val model: AppModel) {
 
 /**
  * Writes the widget snapshot after every accepted change, at launch, on day / zone / language changes and before the app leaves the screen, then
- * redraws the widgets. Unchanged content is not written. Seed runs write nothing: sample data must not reach the Home Screen.
+ * redraws the widgets and hands the file to the watch. Unchanged content is not written. Seed runs write nothing: sample data must not reach the
+ * Home Screen or the watch.
  */
-class WidgetSnapshotWriter(private val context: Context, private val model: AppModel) {
+class WidgetSnapshotWriter(private val context: Context, private val model: AppModel, private val watch: WatchSnapshotSender) {
     val source = WidgetSnapshotSource(model)
     private val isLive = model.environment.seed == null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -78,6 +79,12 @@ class WidgetSnapshotWriter(private val context: Context, private val model: AppM
             } catch (error: IOException) {
                 Log.e("Tabula", "widget snapshot not written", error)   // tried again at the next trigger
                 return@withContext
+            }
+            // Also when unchanged: a watch paired or set up after the last change still gets it.
+            try {
+                watch.send(WidgetSnapshotStore.file(context.filesDir).readBytes())
+            } catch (error: IOException) {
+                Log.e("Tabula", "widget snapshot not read for the watch", error)
             }
         }
         // Also when nothing changed: the clock, the zone or the language may have.
