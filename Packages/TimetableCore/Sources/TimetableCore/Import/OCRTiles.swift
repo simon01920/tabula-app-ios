@@ -9,28 +9,34 @@ public enum OCRTiles {
     }
 
     /// One set of lines from the whole-page pass and the passes over `tiles` (boxes relative to their tile). Tile lines
-    /// win, except those cut by an inner tile edge; of two readings of one text the more confident stays.
+    /// win, except those an inner tile edge cuts; of two readings of one text the more confident stays.
     public static func merge(page: [RecognizedLine], tiles: [(area: NormalizedRect, lines: [RecognizedLine])]) -> [RecognizedLine] {
         var kept: [RecognizedLine] = []
         for (area, lines) in tiles {
+            // The part of the tile away from its inner edges.
+            let x0 = area.minX > 0 ? 0.01 : -1, x1 = area.maxX < 1 ? 0.99 : 2, y0 = area.minY > 0 ? 0.01 : -1, y1 = area.maxY < 1 ? 0.99 : 2
             for var line in lines {
                 let b = line.box
-                let isCut = (b.minX < 0.01 && area.minX > 0) || (b.maxX > 0.99 && area.maxX < 1)
-                    || (b.minY < 0.01 && area.minY > 0) || (b.maxY > 0.99 && area.maxY < 1)
-                guard !isCut else { continue }
+                guard b.minX > x0, b.maxX < x1, b.minY > y0, b.maxY < y1 else { continue }
                 line.box = NormalizedRect(x: area.x + b.x * area.width, y: area.y + b.y * area.height,
                                           width: b.width * area.width, height: b.height * area.height)
-                if let index = kept.firstIndex(where: { overlap($0.box, line.box) > 0.5 * min(size($0.box), size(line.box)) }) {
+                // "olák": the page has the whole word, reaching over the tile's edge.
+                let isPart = page.contains { whole in
+                    same(whole.box, line.box) && ((area.minX > 0 && whole.box.minX < area.minX) || (area.maxX < 1 && whole.box.maxX > area.maxX))
+                }
+                guard !isPart else { continue }
+                if let index = kept.firstIndex(where: { same($0.box, line.box) }) {
                     if kept[index].confidence < line.confidence { kept[index] = line }
                 } else {
                     kept.append(line)
                 }
             }
         }
-        return kept + page.filter { line in
-            kept.reduce(0) { $0 + overlap($1.box, line.box) } < 0.5 * size(line.box)
-        }
+        return kept + page.filter { line in !kept.contains { same($0.box, line.box) } }
     }
+
+    /// Two boxes around the same text: they share half of the smaller one.
+    private static func same(_ a: NormalizedRect, _ b: NormalizedRect) -> Bool { overlap(a, b) > 0.5 * min(size(a), size(b)) }
 
     private static func size(_ r: NormalizedRect) -> Double { r.width * r.height }
 

@@ -29,6 +29,7 @@ public enum CellRegions {
     public static func attach(to table: RecognizedTable, pixels: ImportPixels) -> RecognizedTable {
         var table = table
         let (labels, regions) = segment(pixels)
+        table.lines = table.lines.flatMap { split($0) { owner(of: $0, labels: labels, regions: regions, pixels: pixels) } }
         let owners = table.lines.map { owner(of: $0.box, labels: labels, regions: regions, pixels: pixels) }
         // The page around a table is a region too: it is not a cell when other cells with text lie inside it.
         let used = Set(owners.compactMap { $0 })
@@ -45,11 +46,35 @@ public enum CellRegions {
         }
         let flat = Flattening((cells + blanks).map { regions[$0] })
         let size = (Double(pixels.width), Double(pixels.height))
-        for (index, id) in owners.enumerated() where id.map(cells.contains) == true {
-            table.lines[index].cell = flat.rect(regions[id!], size)
+        for (index, id) in owners.enumerated() {
+            if let id, cells.contains(id) {
+                table.lines[index].cell = flat.rect(regions[id], size)
+            } else if flat.isTilted {
+                table.lines[index].flat = flat.rect(table.lines[index].box, size)
+            }
         }
         table.blankCells = blanks.map { flat.rect(regions[$0], size) }
         return table
+    }
+
+    /// OCR joins texts of neighbouring cells ("11:45 - 12:30 wf"): cuts such a line where its words change cell.
+    private static func split(_ line: RecognizedLine, owner: (NormalizedRect) -> Int?) -> [RecognizedLine] {
+        let words = line.text.split(separator: " ")
+        guard words.count > 1 else { return [line] }
+        let width = line.box.width / Double(line.text.count)
+        let box = { (from: Substring, to: Substring) -> NormalizedRect in
+            let start = line.text.distance(from: line.text.startIndex, to: from.startIndex), end = line.text.distance(from: line.text.startIndex, to: to.endIndex)
+            return NormalizedRect(x: line.box.x + Double(start) * width, y: line.box.y, width: Double(end - start) * width, height: line.box.height)
+        }
+        let owners = words.map { owner(box($0, $0)) }
+        guard Set(owners.compactMap { $0 }).count > 1, !owners.contains(nil) else { return [line] }
+        var result: [RecognizedLine] = []
+        var first = 0
+        for index in words.indices where index + 1 == words.count || owners[index + 1] != owners[index] {
+            result.append(RecognizedLine(text: words[first...index].joined(separator: " "), box: box(words[first], words[index]), confidence: line.confidence))
+            first = index + 1
+        }
+        return result
     }
 
     // MARK: Regions
@@ -63,10 +88,14 @@ public enum CellRegions {
         var topRight: Point = (-.infinity, .infinity)
         var bottomRight: Point = (-.infinity, -.infinity)
         var bottomLeft: Point = (.infinity, -.infinity)
+        var low: Point = (.infinity, .infinity)
+        var high: Point = (-.infinity, -.infinity)
 
         mutating func add(_ x: Int, _ y: Int) {
             let p = (x: Double(x), y: Double(y))
             area += 1
+            low = (min(low.x, p.x), min(low.y, p.y))
+            high = (max(high.x, p.x), max(high.y, p.y))
             if p.x + p.y < topLeft.x + topLeft.y { topLeft = p }
             if p.x - p.y > topRight.x - topRight.y { topRight = p }
             if p.x + p.y > bottomRight.x + bottomRight.y { bottomRight = p }
@@ -196,6 +225,11 @@ public enum CellRegions {
             origin = outline.topLeft
             size = (outline.width, outline.height)
             map = Self.unitSquare(from: corners)
+            // Keep it only when it straightens the cells: the hull of loose cards need not be a tilted rectangle.
+            let lean = { (cells: [[Point]]) in
+                cells.reduce(0.0) { $0 + abs($1[0].y - $1[1].y) + abs($1[3].y - $1[2].y) + abs($1[0].x - $1[3].x) + abs($1[1].x - $1[2].x) }
+            }
+            if lean(cells.map { $0.corners.map(flat) }) > 0.7 * lean(cells.map(\.corners)) { map = nil }
         }
 
         /// The four corners (clockwise from top left) where the four longest sides of the hull meet, so a table whose
@@ -238,9 +272,19 @@ public enum CellRegions {
             return Array(corners[first...] + corners[..<first])
         }
 
+        var isTilted: Bool { map != nil }
+
+        /// The upright rectangle of a text box.
+        func rect(_ box: NormalizedRect, _ page: (Double, Double)) -> NormalizedRect {
+            let a = flat((box.minX * page.0, box.midY * page.1)), b = flat((box.maxX * page.0, box.midY * page.1))
+            let height = box.height
+            return NormalizedRect(x: a.x / page.0, y: (a.y + b.y) / 2 / page.1 - height / 2, width: (b.x - a.x) / page.0, height: height)
+        }
+
         /// The upright rectangle of `region`, in 0…1 page coordinates.
         func rect(_ region: Region, _ page: (Double, Double)) -> NormalizedRect {
-            let c = region.corners.map(flat)
+            // Upright pictures: the full extent (rounded corners would pull the four corners in).
+            let c: [Point] = isTilted ? region.corners.map(flat) : [region.low, (x: region.high.x, y: region.low.y), region.high, (x: region.low.x, y: region.high.y)]
             let x0 = (c[0].x + c[3].x) / 2, x1 = (c[1].x + c[2].x) / 2, y0 = (c[0].y + c[1].y) / 2, y1 = (c[2].y + c[3].y) / 2
             // The gradient hides about 1.5 pixels on each side.
             return NormalizedRect(x: (x0 - 1.5) / page.0, y: (y0 - 1.5) / page.1, width: (x1 - x0 + 3) / page.0, height: (y1 - y0 + 3) / page.1)

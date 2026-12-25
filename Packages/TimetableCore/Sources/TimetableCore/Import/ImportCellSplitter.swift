@@ -84,7 +84,7 @@ enum ImportCellSplitter {
     /// "12." (an ordinal or a date fragment), never a room.
     nonisolated(unsafe) private static let ordinalToken: Regex<Substring> = /\d{1,2}\./
     nonisolated(unsafe) private static let personName: Regex<(Substring, Substring?)> = /\p{Lu}\p{Ll}+(\s\p{Lu}\p{Ll}+){1,2}|\p{Lu}\.\s?\p{Lu}\p{Ll}+|\p{Lu}\p{Ll}+,?\s\p{L}\.?/
-    nonisolated(unsafe) private static let teacherCode: Regex<Substring> = /\p{Lu}\p{Ll}{1,4}/
+    nonisolated(unsafe) private static let teacherCode: Regex<Substring> = /\p{Lu}\p{Ll}+/
     private static let suffixTitles: Set<String> = ["phd", "csc", "msc", "mba", "dis", "bsc", "drsc"]
 
     static func isRoomToken(_ token: String) -> Bool {
@@ -174,7 +174,7 @@ enum ImportCellSplitter {
         part.subject = subjectParts.first ?? ""
         let extras = Array(subjectParts.dropFirst())
         for extra in extras {
-            // "Nov" beside a room, or beside another code ("LF"), is a teacher's short name.
+            // "Nov" or "Lacková" beside a room, or beside another code ("LF"), is a teacher.
             if part.teacher == nil, extra.wholeMatch(of: teacherCode) != nil,
                part.room != nil || extras.contains(where: { $0 != extra && !$0.contains(" ") && $0.count <= 6 }) {
                 part.teacher = extra

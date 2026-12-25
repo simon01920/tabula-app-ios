@@ -11,14 +11,34 @@ enum CellGrid {
         let columns = boundaries(rects.map { ($0.minX, $0.maxX) }), rows = boundaries(rects.map { ($0.minY, $0.maxY) })
         guard columns.count > 2, rows.count > 2 else { return nil }
 
-        return Dictionary(grouping: bounded, by: { $0.cell! }).map { rect, lines in
+        struct Slot: Hashable { var row, column, rowSpan, columnSpan: Int }
+        var slots: [Slot: [RecognizedLine]] = [:]
+        for (rect, lines) in Dictionary(grouping: bounded, by: { $0.cell! }) {
             let (column, columnSpan) = place(rect.minX, rect.maxX, columns), (row, rowSpan) = place(rect.minY, rect.maxY, rows)
+            slots[Slot(row: row, column: column, rowSpan: rowSpan, columnSpan: columnSpan), default: []] += lines
+        }
+        // Text without a cell of its own: inside the table a cell whose border was missed; around it only when the days
+        // stand there (cards on open paper), else it is a title.
+        let outside = !bounded.contains { !ImportVocabulary.days(in: $0.text).isEmpty }
+        for line in lines where line.cell == nil {
+            let box = line.flat ?? line.box
+            let row = index(box.midY, rows), column = index(box.midX, columns)
+            let isInside = (0..<rows.count - 1).contains(row) && (0..<columns.count - 1).contains(column)
+            guard isInside || outside, row < rows.count - 1, column < columns.count - 1 else { continue }
+            let slot = slots.keys.first { ($0.row..<$0.row + $0.rowSpan).contains(row) && ($0.column..<$0.column + $0.columnSpan).contains(column) }
+            slots[slot ?? Slot(row: row, column: column, rowSpan: 1, columnSpan: 1), default: []].append(line)
+        }
+        let shift = outside ? 1 : 0
+        return slots.map { slot, lines in
             let ordered = reading(lines)
-            return RecognizedCell(text: ordered.map(\.text).joined(separator: "\n"), row: row, column: column, rowSpan: rowSpan,
-                                  columnSpan: columnSpan, box: ordered.dropFirst().reduce(ordered[0].box) { $0.union($1.box) },
-                                  confidence: ordered.map(\.confidence).min() ?? 1)
+            return RecognizedCell(text: ordered.map(\.text).joined(separator: "\n"), row: slot.row + shift, column: slot.column + shift,
+                                  rowSpan: slot.rowSpan, columnSpan: slot.columnSpan,
+                                  box: ordered.dropFirst().reduce(ordered[0].box) { $0.union($1.box) }, confidence: ordered.map(\.confidence).min() ?? 1)
         }.sorted { ($0.row, $0.column) < ($1.row, $1.column) }
     }
+
+    /// The interval of `boundaries` that holds `value`; -1 before the first.
+    private static func index(_ value: Double, _ boundaries: [Double]) -> Int { (boundaries.lastIndex { $0 <= value } ?? -1) }
 
     /// The lines of one cell from top to bottom, but a large subject comes before the small codes printed above it ("204" in
     /// the corner over "M").

@@ -82,6 +82,8 @@ public struct RecognizedLine: Hashable, Sendable, Codable {
     public var confidence: Double
     /// The bordered or coloured cell around the line (`CellRegions`), straightened; `nil` when there is none.
     public var cell: NormalizedRect?
+    /// `box` straightened like `cell`, for text outside any cell on a tilted photo; `nil` when it equals `box`.
+    public var flat: NormalizedRect?
 
     public init(text: String, box: NormalizedRect, confidence: Double = 1, cell: NormalizedRect? = nil) {
         self.text = text
@@ -90,7 +92,7 @@ public struct RecognizedLine: Hashable, Sendable, Codable {
         self.cell = cell
     }
 
-    private enum CodingKeys: String, CodingKey { case text, box, confidence, cell }
+    private enum CodingKeys: String, CodingKey { case text, box, confidence, cell, flat }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -98,6 +100,7 @@ public struct RecognizedLine: Hashable, Sendable, Codable {
         box = try c.decode(NormalizedRect.self, forKey: .box)
         confidence = try c.decodeIfPresent(Double.self, forKey: .confidence) ?? 1
         cell = try c.decodeIfPresent(NormalizedRect.self, forKey: .cell)
+        flat = try c.decodeIfPresent(NormalizedRect.self, forKey: .flat)
     }
 }
 

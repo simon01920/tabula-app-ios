@@ -20,13 +20,9 @@ enum TimedLayout {
 
     /// The candidate, or `nil` when the page is not laid out this way.
     static func parse(_ lines: [RecognizedLine], options: ImportParserOptions, languages: [String]) -> ImportCandidate? {
-        let labels = lines.filter { !ImportVocabulary.days(in: $0.text).isEmpty }
-        guard let first = labels.first else { return nil }
-        // Labels on one height are a header row; labels under each other are headings.
-        let row = labels.map { label in labels.filter { abs($0.box.midY - label.box.midY) < label.box.height } }
-            .max { $0.count < $1.count } ?? [first]
-        let isWeek = row.count > 1
-        let days = resolve(isWeek ? row.sorted { $0.box.midX < $1.box.midX } : labels.sorted { $0.box.midY < $1.box.midY })
+        let (labels, isWeek) = ImportVocabulary.dayLabels(lines)
+        guard !labels.isEmpty else { return nil }
+        let days = resolve(labels)
         guard days.count > 1 || !isWeek else { return nil }
         let entries = isWeek ? week(lines, days: days) : agenda(lines, days: days)
         guard let entries, !entries.isEmpty else { return nil }
@@ -54,10 +50,13 @@ enum TimedLayout {
         let scale = below.compactMap { line -> (y: Double, minute: Double)? in
             guard line.box.midX < left, line.cell == nil, ImportBellInference.isHeaderLike(line.text) else { return nil }
             let times = ImportBellInference.times(in: line.text)
+            // "8", "9", "10": bare hours (period numbers start at 0 or 1).
+            if times.isEmpty, let hour = Int(line.text), (6...23).contains(hour) { return (line.box.midY, Double(hour * 60)) }
             return times.count == 1 ? (line.box.midY, Double(times[0].minuteOfDay)) : nil
         }
         let minute = fit(scale)
         let blocks = blocks(of: below.filter { $0.box.midX >= left }, maxWidth: 1.2 * spacing)
+            .filter { block in !block.lines.allSatisfy { ImportBellInference.isHeaderLike($0.text) } } // dates under the days
         guard !blocks.isEmpty else { return nil }
         var entries: [Entry] = []
         var timed = 0
@@ -69,10 +68,11 @@ enum TimedLayout {
                 timed += 1
                 entries.append(Entry(day: day, start: range.0, end: range.1, inferred: false, block: block, text: text))
             } else if let minute {
-                func snap(_ y: Double, to step: Double) -> Int { Int((minute(y) / step).rounded() * step) }
+                // Blocks are drawn a hair smaller than their time, hence the minute of slack.
+                func snap(_ y: Double, to step: Double, _ slack: Double = 0) -> Int { Int(((minute(y) + slack) / step).rounded() * step) }
                 if let cell = block.cell, cell.width > 0.4 * spacing {
                     timed += 1
-                    entries.append(Entry(day: day, start: snap(cell.minY, to: 5), end: snap(cell.maxY, to: 5), inferred: true, block: block, text: text))
+                    entries.append(Entry(day: day, start: snap(cell.minY, to: 5, -1), end: snap(cell.maxY, to: 5, 1), inferred: true, block: block, text: text))
                 } else {
                     let start = snap(block.box.minY, to: 30)
                     entries.append(Entry(day: day, start: start, end: start + 60, inferred: true, block: block, text: text))
