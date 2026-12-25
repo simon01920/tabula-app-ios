@@ -39,8 +39,26 @@ Keep the why-comments that still apply; drop Apple API notes and phase history.
 | ICU date formats | the interface in `:logic` Formatting: `android.icu` in the app, `icu4j` in tests |
 | `LocalizedText`, `String(localized:)` | the iOS catalog key through `context.l10n("key", args)`; never a literal text |
 
-Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<lang>.json`
+Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<area>/<lang>.json`
 for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never edit generated files.
+
+## Apple feature to Android feature
+| iOS | Android |
+|---|---|
+| Notifications, 64-slot rolling plan | same planner; exact alarms (`AlarmManager`) that post notifications, re-armed after reboot, update, time or zone change |
+| Time Sensitive | channel with high importance; "Priority"/Do Not Disturb wording instead of Focus |
+| AlarmKit loud alarm | `setAlarmClock` + full-screen alarm notification on the alarm audio stream, with Done and Snooze |
+| Live Activities, Dynamic Island | Android 16 Live Updates (promoted ongoing notification with progress); plain ongoing notification on 12 to 15. Name: "Live updates" |
+| WidgetKit | Glance widgets, same four widgets, sizes and content |
+| App Shortcuts, Siri | launcher app shortcuts, same actions |
+| Vision OCR | ML Kit text recognition on the device (Latin script; no Cyrillic model exists, say so honestly) |
+| VisionKit document camera | ML Kit document scanner |
+| Apple Intelligence normaliser | not available: the deterministic parser runs alone, the AI rows show the "not available on this device" state |
+| iCloud / CKSyncEngine | Google Drive app-data folder behind the same transport seam (`CloudSync` in core) |
+| Share sheet, Files, Photos picker, QuickLook | Android share sheet, document picker, photo picker, `ACTION_VIEW` |
+| Universal links | App Links with the same domain and paths |
+| Settings > App | Android app settings, notification channel settings |
+| WatchConnectivity | Wearable Data Layer |
 
 ## Proof
 - Port the Swift tests with the code: same names, same cases, same expected values. Do not weaken or skip one; if a case
