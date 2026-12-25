@@ -237,12 +237,12 @@ internal fun liveNotification(
 ): android.app.Notification {
     val subject = display.subject
     val color = subject?.let { LessonTileStyle.of(it.color).background.argb }
+    val text = listOfNotNull(display.caption, display.detail).joinToString(" · ")
     val isOver = display.phase == LiveActivityDisplay.Phase.finished
     val builder = NotificationCompat.Builder(context, ReminderNotifications.liveChannel)
         .setSmallIcon(R.drawable.ic_notification)
         .setContentTitle(display.title)
-        .setContentText(listOfNotNull(display.caption, display.detail).joinToString(" · "))
-        .setSubText(display.next)
+        .setContentText(text)
         .setContentIntent(ReminderNotifications.openIntent(context, display.link))
         .setDeleteIntent(LiveActivityReceiver.intent(context, LiveActivityReceiver.dismissed, id))
         .setCategory(NotificationCompat.CATEGORY_PROGRESS)
@@ -261,6 +261,9 @@ internal fun liveNotification(
         // The chip has room for about 7 characters.
         builder.setShortCriticalText(countdown.durationText.takeIf { it.length <= 7 } ?: display.compactText)
     }
+    // The next lesson: beside the app's name where the progress line takes the style, else as a second line.
+    if (display.next != null) if (Build.VERSION.SDK_INT >= 36) builder.setSubText(display.next)
+        else builder.setStyle(NotificationCompat.BigTextStyle().bigText("$text\n${display.next}"))
     if (display.progress != null) {
         val done = (display.progressValue(now) * progressSteps).toInt()
         if (Build.VERSION.SDK_INT >= 36) builder.setStyle(

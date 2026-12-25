@@ -44,14 +44,15 @@ internal fun TodayView(display: TodayDisplay, family: WidgetFamilyKind, size: Dp
 
 @Composable
 private fun LessonsColumn(display: TodayDisplay, day: TodayDisplay.Day, family: WidgetFamilyKind, size: DpSize, moreText: (Int) -> String) {
-    val (planned, hiddenByPlan) = display.visibleRows(family)
+    // At the iPhone's height this gives the iPhone's four rows; a higher cell shows more of the day.
+    val (planned, hiddenByPlan) = if (family.isLarge) display.visibleRows(family) else day.rows.filter { !it.isPast }.take(10) to 0
     val scale = LocalContext.current.resources.configuration.fontScale
     val gap = if (family.isLarge) 4 else 3
     // A cell can be lower than the iPhone's widget and text larger: rows that would be cut off are counted as "more".
     val due = if (family.isLarge && day.dueTasks.isNotEmpty()) 24 + 30 * day.dueTasks.size else 0
     var room = (size.height.value - 32) / scale - 22 - 14 - due
-    val rows = planned.takeWhile { row -> room -= 16 + gap + if (row.line.badgeText != null) 14 else 0; room >= 0 }.ifEmpty { planned.take(1) }
-    val hidden = hiddenByPlan + planned.size - rows.size
+    val rows = planned.takeWhile { row -> room -= (if (family.isLarge) 20 else 22) + if (row.line.badgeText != null) 14 else 0; room > 0 }.ifEmpty { planned.take(1) }
+    val hidden = if (family.isLarge) hiddenByPlan + planned.size - rows.size else day.rows.count { !it.isPast } - rows.size
     Column(GlanceModifier.fillMaxSize()) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
             WText(day.header, 17, GlanceModifier.defaultWeight(), FontWeight.Bold)

@@ -153,7 +153,10 @@ object ReminderNotifications {
 
     /** [id] keeps the intents of different items apart (extras do not count). */
     fun broadcast(context: Context, action: String, id: String, extras: Intent.() -> Unit = {}): PendingIntent = PendingIntent.getBroadcast(
-        context, 0, Intent(context, ReminderReceiver::class.java).setAction(action).setData(Uri.fromParts("tabula", id, null)).apply(extras),
+        context, 0,
+        // The user waits for the answer: not behind other apps' background broadcasts.
+        Intent(context, ReminderReceiver::class.java).setAction(action).setData(Uri.fromParts("tabula", id, null))
+            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND).apply(extras),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 }

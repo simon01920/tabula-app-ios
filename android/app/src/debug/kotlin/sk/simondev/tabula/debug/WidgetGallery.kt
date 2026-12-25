@@ -205,3 +205,16 @@ fun LiveUpdateGallery(exams: Boolean) {
         }
     }
 }
+
+/** Puts the real widgets on the Home Screen without dragging them out of the launcher's picker. */
+@Composable
+fun PinWidgets() {
+    val context = LocalContext.current
+    GalleryScroll {
+        for (receiver in listOf(NowNextWidgetReceiver::class, TodayWidgetReceiver::class, HomeworkWidgetReceiver::class, NextExamWidgetReceiver::class)) {
+            Button("Pin ${receiver.simpleName}", {
+                android.appwidget.AppWidgetManager.getInstance(context).requestPinAppWidget(android.content.ComponentName(context, receiver.java), null, null)
+            })
+        }
+    }
+}

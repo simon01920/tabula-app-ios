@@ -17,6 +17,7 @@ import sk.simondev.tabula.TabulaApplication
 import sk.simondev.tabula.core.entitlements.ProFeature
 import sk.simondev.tabula.core.model.uuidString
 import sk.simondev.tabula.environment.devicePreferences
+import sk.simondev.tabula.logic.intents.AlarmSecondaryAction
 import sk.simondev.tabula.logic.reminders.*
 import sk.simondev.tabula.logic.state.DatabaseMutation
 import sk.simondev.tabula.logic.state.MutationError
@@ -160,6 +161,7 @@ class ReminderCoordinator(private val context: Context, private val model: AppMo
             model.renderer, model.now, model.entitlements.isAllowed(ProFeature.loudAlarms),
             renderSignature = ReminderRenderSignature(
                 locale.language, locale.toLanguageTag(), model.settings.hourCycle.rawValue, model.calendarContext.timeZone.id,
+                AlarmSecondaryAction.policyID,
             ),
         ))
         lastResult = result

@@ -86,7 +86,8 @@ private fun TaskList(display: HomeworkDisplay, size: DpSize, moreText: (Int) -> 
             val context = LocalContext.current
             Box(
                 GlanceModifier.size(44.dp).semantics { contentDescription = line.markDoneLabel }.clickable(actionSendBroadcast(
-                    Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.completeTask).setData(Uri.fromParts("tabula", line.id.uuidString, null)),
+                    Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.completeTask).setData(Uri.fromParts("tabula", line.id.uuidString, null))
+                        .addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
                 )),
                 Alignment.Center,
             ) { Symbol(AppSymbol.notCompleted.rawValue, 22.dp, WidgetColor.secondaryIcon) }

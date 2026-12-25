@@ -176,7 +176,7 @@ class ListScope internal constructor(private val lazy: LazyListScope, private va
         lazy.item("header." + key(items.first())) {
             Box(trim) { Section(headerContent = headerContent) {}; }
         }
-        lazy.items(items.size, { key(items[it]) }) { i ->
+        lazy.items(items.size, { key(items[it]).toString() }) { i ->
             Box(Modifier.animateItem()) { CardRows(first = i == 0, last = i == items.lastIndex) { row(items[i]) } }
         }
         if (footerContent != null) lazy.item("footer." + key(items.first())) {
