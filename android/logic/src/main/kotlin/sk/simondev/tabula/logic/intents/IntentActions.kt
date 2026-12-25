@@ -39,13 +39,6 @@ sealed interface IntentAction {
 
         /** From an intent extra; null when it is not a UUID. */
         fun ofExam(id: String?): IntentAction? = id?.let { EntityID.parse<Exam>(it) }?.let(::CompleteExam)
-
-        /** The "Done" button of a loud alarm: for tasks and exams; null for lessons, "pack tonight" and test alarms, which only have Snooze. */
-        fun ofAlarm(sourceRawValue: String): IntentAction? = when (val source = ReminderSource.parse(sourceRawValue)) {
-            is ReminderSource.Task -> CompleteTask(source.id)
-            is ReminderSource.Exam -> CompleteExam(source.id)
-            else -> null
-        }
     }
 }
 
@@ -86,6 +79,30 @@ object IntentActionPlanner {
             null -> IntentActionDecision.Skip(IntentActionOutcome.notFound)
             true -> IntentActionDecision.Skip(IntentActionOutcome.alreadyDone)
             false -> IntentActionDecision.Apply(ReminderResponseInterpreter.mutation(action.source, now)!!)
+        }
+    }
+}
+
+/** The second button of a loud alarm, next to Stop. */
+sealed interface AlarmSecondaryAction {
+    /** Stop only. */
+    data object None : AlarmSecondaryAction
+    data object Snooze : AlarmSecondaryAction
+    /** "Done": completes this item. */
+    data class MarkDone(val action: IntentAction) : AlarmSecondaryAction
+
+    companion object {
+        /** The button policy in force, for `ReminderRenderSignature.alarmButtons`: when it changes, every scheduled alarm is scheduled again once. */
+        const val policyID = "done-tasks-exams.v1"
+
+        /**
+         * Done for task and exam alarms; Snooze for lessons, "pack tonight" and the test alarm (an empty [sourceRawValue]) when the alarm has a
+         * snooze length.
+         */
+        fun make(sourceRawValue: String, snoozeAvailable: Boolean): AlarmSecondaryAction = when (val source = ReminderSource.parse(sourceRawValue)) {
+            is ReminderSource.Task -> MarkDone(IntentAction.CompleteTask(source.id))
+            is ReminderSource.Exam -> MarkDone(IntentAction.CompleteExam(source.id))
+            else -> if (snoozeAvailable) Snooze else None
         }
     }
 }
