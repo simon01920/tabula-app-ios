@@ -16,6 +16,7 @@ android {
     }
     buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }   // as :logic, for its inline functions
+    testOptions { unitTests.all { it.useJUnitPlatform() } }
     buildFeatures { compose = true; buildConfig = true }
 }
 dependencies {
@@ -31,4 +32,8 @@ dependencies {
     implementation(libs.camera.camera2)
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.compose)
+    implementation(libs.glance.appwidget)
+    implementation(libs.work.runtime)
+    testImplementation(libs.junit)
+    testRuntimeOnly(libs.junit.launcher)
 }

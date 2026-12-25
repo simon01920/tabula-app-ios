@@ -1,0 +1,84 @@
+package sk.simondev.tabula.widgets
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.util.Log
+import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.flow.MutableStateFlow
+import sk.simondev.tabula.TabulaApplication
+import sk.simondev.tabula.environment.devicePreferences
+import sk.simondev.tabula.logic.widgets.*
+import sk.simondev.tabula.reminders.async
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+
+/**
+ * Android has no widget timelines, so the app redraws: at the planner's next boundary (a widget must not show a lesson that ended) and, while a
+ * countdown or a lesson's progress is on screen, every minute. The alarm does not wake the phone; one that is due arrives when the screen goes on.
+ */
+object WidgetRedraw {
+    /** Changes with every redraw. A running Glance session composes again only when something it reads changes. */
+    val revision = MutableStateFlow(0)
+
+    /** Draws every placed widget and the running live updates, and arms the next redraw. */
+    suspend fun now(context: Context) {
+        revision.value++
+        for (widget in TabulaWidget.all) widget.updateAll(context)
+        (context.applicationContext as TabulaApplication).services.liveActivities.draw()
+        arm(context)
+    }
+
+    fun arm(context: Context) {
+        val now = Instant.now()
+        val dates = placedDates(context, now) + listOfNotNull((context.applicationContext as TabulaApplication).services.liveActivities.nextDraw(now))
+        val alarms = context.getSystemService(AlarmManager::class.java)
+        val intent = PendingIntent.getBroadcast(
+            context, 0, Intent(context, WidgetRedrawReceiver::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val next = dates.minOrNull()
+        when {
+            next == null -> alarms.cancel(intent)
+            alarms.canScheduleExactAlarms() -> alarms.setExact(AlarmManager.RTC, next.toEpochMilli(), intent)
+            else -> alarms.setWindow(AlarmManager.RTC, next.toEpochMilli(), Duration.ofMinutes(10).toMillis(), intent)
+        }
+        Log.d("Tabula", "next redraw $next")
+    }
+
+    /** The next redraw of each placed widget. */
+    private fun placedDates(context: Context, now: Instant): List<Instant> {
+        val placed = TabulaWidget.all.flatMap { widget -> widget.placedIds(context).map { widget to it } }
+        if (placed.isEmpty()) return emptyList()
+        val snapshot = WidgetSnapshotStore.read(context.filesDir)
+        return placed.map { (widget, id) -> widget.nextDate(snapshot?.selecting(WidgetChoices.timetableID(context, id)), now, ZoneId.systemDefault()) }
+    }
+}
+
+/** When to draw again: the plan's next entry or its reload date, or the next full minute (of the countdown) while [ticks]. Never sooner than 1 s. */
+internal fun nextRedraw(now: Instant, entries: List<Instant>, reloadDate: Instant, countdownTo: Instant?): Instant {
+    val boundary = entries.firstOrNull { it > now } ?: reloadDate
+    return maxOf(now.plusSeconds(1), if (countdownTo == null) boundary else minOf(boundary, nextMinute(now, countdownTo)))
+}
+
+/** The next instant at which the minutes left until [target] change. */
+internal fun nextMinute(now: Instant, target: Instant): Instant {
+    val left = Duration.between(now, target).toMillis()
+    val step = Math.floorMod(left, 60_000L)
+    return now.plusMillis(if (step == 0L) 60_000 else step)
+}
+
+class WidgetRedrawReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) = async { WidgetRedraw.now(context) }
+}
+
+/** Which timetable a placed *Now & Next* or *Today* widget shows (null = the active one). */
+object WidgetChoices {
+    private fun key(appWidgetId: Int) = "widget.timetable.$appWidgetId"
+    fun timetableID(context: Context, appWidgetId: Int): String? = context.devicePreferences.getString(key(appWidgetId), null)
+    fun save(context: Context, appWidgetId: Int, timetableID: String?) = context.devicePreferences.edit().putString(key(appWidgetId), timetableID).apply()
+    fun remove(context: Context, appWidgetIds: IntArray) =
+        context.devicePreferences.edit().apply { appWidgetIds.forEach { remove(key(it)) } }.apply()
+}

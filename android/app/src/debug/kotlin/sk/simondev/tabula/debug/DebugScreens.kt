@@ -28,4 +28,12 @@ val debugScreens: Map<String, @Composable () -> Unit> = mapOf(
     "debug.design.color" to { OverlaySample("color") },
     "debug.design.medium" to { OverlaySample("medium") },
     "debug.design.push" to { OverlaySample("push") },
+    "widgets.gallery" to { WidgetGallery(GalleryPage.Daytime) },
+    "widgets.gallery-evening" to { WidgetGallery(GalleryPage.Evening) },
+    "widgets.gallery-pro" to { WidgetGallery(GalleryPage.Pro) },
+    "widgets.gallery-today" to { WidgetGallery(GalleryPage.Today) },
+    "widgets.gallery-homework" to { WidgetGallery(GalleryPage.Homework) },
+    "widgets.gallery-exam" to { WidgetGallery(GalleryPage.Exam) },
+    "widgets.gallery-live" to { LiveUpdateGallery(exams = false) },
+    "widgets.gallery-live-exam" to { LiveUpdateGallery(exams = true) },
 )

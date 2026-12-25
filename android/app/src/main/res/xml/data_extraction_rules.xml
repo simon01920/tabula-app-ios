@@ -1,0 +1,9 @@
+<!-- Pending alarms and running live updates describe this phone only (`Context.devicePreferences`). -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="tabula-device.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="tabula-device.xml" />
+    </device-transfer>
+</data-extraction-rules>
