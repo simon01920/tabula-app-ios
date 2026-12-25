@@ -152,6 +152,10 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Web links: a host that Java would change silently ("ß" to "ss") is refused instead of opened as another site.
 - `StrandedStoreMigration` does not exist here (there is only one store). `SampleContentRecord.stamps` is never missing.
 - Demo and sample tables also exist in release builds (iOS strips the translations there).
+- Sync: Drive cannot refuse an outdated write, so each phone writes one file of its own and merges the others' (`CloudSyncEngine`); iCloud
+  has one record per item. The two clouds never meet. No background sync yet: Drive has no silent push without a server.
+- Attachments: "Preview" opens another app (or the share sheet when none fits), Android has no built-in Quick Look. Reordering is in the
+  row's menu and the TalkBack actions, not by dragging. A recording stops when the app leaves the screen (Android would record silence).
 - `ShareError`: the localized text is `.text` (`.message` belongs to `Throwable`).
 
 ## Open points from the wording pass (owner: whoever ports the screen)

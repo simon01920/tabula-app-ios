@@ -24,7 +24,7 @@ class TabulaApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         locales = resources.configuration.locales
-        services = AppServices(AppEnvironment.live(this))
+        services = AppServices(this, AppEnvironment.live(this))
         // Zone, clock, date, 24-hour and language changes while the process lives.
         val filter = IntentFilter().apply {
             for (action in listOf(Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_DATE_CHANGED, Intent.ACTION_LOCALE_CHANGED)) addAction(action)
@@ -39,7 +39,7 @@ class TabulaApplication : Application() {
         if (!BuildConfig.DEBUG || services.environment.launchOptions == options && forcedLanguage == language) return
         forcedLanguage = language
         val seed = options.seed
-        services = AppServices(if (seed != null) AppEnvironment.seed(this, seed, options, language) else AppEnvironment.live(this, options))
+        services = AppServices(this, if (seed != null) AppEnvironment.seed(this, seed, options, language) else AppEnvironment.live(this, options))
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

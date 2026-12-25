@@ -48,8 +48,8 @@ import java.time.ZoneId
 import java.util.Locale
 import java.util.UUID
 
-/** Changes the attachments of the editor's draft: `{ change -> edit { it.copy(attachments = change(it.attachments)) } }`. */
-typealias AttachmentsUpdate = ((List<AttachmentRef>) -> List<AttachmentRef>) -> Unit
+/** Puts the new list into the editor's draft: `{ value -> edit { it.copy(attachments = value) } }`. */
+typealias AttachmentsUpdate = (List<AttachmentRef>) -> Unit
 
 /**
  * One attachment-editing session per open task editor. The editor creates it with [rememberAttachmentEditorSession] and wraps itself in
@@ -59,7 +59,7 @@ typealias AttachmentsUpdate = ((List<AttachmentRef>) -> List<AttachmentRef>) -> 
  * - [importingCount] lets the editor disable Save and swipe-to-dismiss while a copy runs, so a save can never drop an attachment whose
  *   file is still being copied; a copy that finishes after the editor closed is deleted, nobody can add it any more;
  * - a recording's temporary file is deleted only after its ref is in the draft; when the copy fails the user can retry or delete it.
- * Every change to the attachments goes through this session. Main thread only; the store is called on one background lane, in order.
+ * Every change to the attachments goes through this session, so it always knows the current refs. Main thread only; the store is called on one background lane, in order.
  */
 @Stable
 class AttachmentEditorSession(private val context: Context, private val model: AppModel) {
@@ -130,7 +130,7 @@ class AttachmentEditorSession(private val context: Context, private val model: A
         }
     }
 
-    // Actions of the section (each passes the draft's update)
+    // Actions of the section (each passes the way into the draft)
 
     fun requestPhoto(update: AttachmentsUpdate) { target = update; showPhotoPicker = true }
     fun requestFile(update: AttachmentsUpdate) { target = update; showFilePicker = true }
@@ -250,9 +250,9 @@ class AttachmentEditorSession(private val context: Context, private val model: A
 
     private fun mutate(change: (List<AttachmentRef>) -> List<AttachmentRef>) {
         if (isEnded) return
-        val update = target
-        if (update == null) refs = change(refs) else update { current -> change(current).also { refs = it } }
+        refs = change(refs)
         protection.record(refs)
+        target?.invoke(refs)
         refresh()
     }
 

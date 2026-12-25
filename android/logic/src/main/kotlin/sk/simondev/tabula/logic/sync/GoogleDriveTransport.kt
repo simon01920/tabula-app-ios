@@ -8,7 +8,7 @@ import java.net.URL
 import java.net.URLEncoder
 import java.util.UUID
 
-/** Access tokens for the scope `drive.appdata`. Both functions block. */
+/** Access tokens for the scope `drive.appdata`. Both functions block; [token] throws an `IOException` when offline. */
 interface AccessTokens {
     /** Null when the user has to sign in or grant access first. */
     fun token(): String?
@@ -69,8 +69,8 @@ class GoogleDriveTransport(
         var refused = false
         var attempt = 1
         while (true) {
-            val token = tokens.token() ?: throw CloudTransportError.NotAuthorized()
             val problem = try {
+                val token = tokens.token() ?: throw CloudTransportError.NotAuthorized()
                 val (code, answer) = send(method, path, token, type, body)
                 if (code in 200..299) return answer
                 val reason = reason(answer)

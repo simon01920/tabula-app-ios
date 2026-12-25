@@ -54,7 +54,7 @@ fun AttachmentsSample() {
         EditorScaffold(
             "Attachments", draft, { true }, { ApplyResult.Applied(emptyList()) }, isBusy = session.importingCount > 0, bottomBar = attachmentsBanner(session),
         ) { current, edit ->
-            AttachmentsSection(current.attachments, { change -> edit { it.copy(attachments = change(it.attachments)) } }, EntityID(UUID(0, 1)))
+            AttachmentsSection(current.attachments, { value -> edit { it.copy(attachments = value) } }, EntityID(UUID(0, 1)))
         }
     }
 }
