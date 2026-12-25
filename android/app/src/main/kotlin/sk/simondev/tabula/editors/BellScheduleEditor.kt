@@ -107,7 +107,7 @@ private fun PeriodsSection(draft: BellSetDraft, edit: EditBells, entry: BellSetD
     val endBeforeStart = BellSetDraft.PeriodIssue.endBeforeStart in issues.values
     val overlaps = BellSetDraft.PeriodIssue.overlaps in issues.values
     var showsFirst by remember { mutableStateOf<EntityID<Period>?>(null) }
-    LaunchedEffect(Unit) { if (opensFirstPeriod) showsFirst = rows.firstOrNull()?.id }
+    LaunchedEffect(Unit) { if (opensFirstPeriod) showsFirst = rows.firstOrNull()?.period?.id }
 
     Section(l10n("editor.bell.periods"), footerContent = if (!noLessons && !endBeforeStart && !overlaps) null else ({
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -117,8 +117,8 @@ private fun PeriodsSection(draft: BellSetDraft, edit: EditBells, entry: BellSetD
         }
     })) {
         rows.forEach { row ->
-            key(row.id) {
-                NavigationLink({ PeriodDetailView(draft, edit, entry.id, row.id, periodUsage[row.id] ?: 0) }, TallTapRow) { PeriodRowLabel(row, issues[row.id]) }
+            key(row.period.id) {
+                NavigationLink({ PeriodDetailView(draft, edit, entry.id, row.period.id, periodUsage[row.period.id] ?: 0) }, TallTapRow) { PeriodRowLabel(row, issues[row.period.id]) }
                 row.gapAfterMinutes?.let { Text(renderer.format("editor.bell.breakLine", it), Modifier.padding(start = 40.dp), Font.footnote, Color.secondary) }
             }
         }
@@ -153,7 +153,7 @@ private fun PeriodDetailView(draft: BellSetDraft, edit: EditBells, entryID: Enti
     val renderer = appModel.renderer
     val dismiss = LocalDismiss.current
     val entry = draft.entry(entryID)
-    val row = entry?.let(BellSetDraft::rows)?.firstOrNull { it.id == periodID }
+    val row = entry?.let(BellSetDraft::rows)?.firstOrNull { it.period.id == periodID }
     // Still shown while the page slides away after Delete.
     var last by remember { mutableStateOf(row) }
     if (row != null) last = row

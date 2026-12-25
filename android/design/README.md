@@ -34,6 +34,7 @@ See everything: `bash android/tools/shot.sh <out> debug.design` (more routes: `a
 | `.cardSurface(cornerRadius:)` | `Modifier.cardSurface(16.dp)` |
 | `RoundedRectangle(cornerRadius: 12, style: .continuous)`, `Capsule()` | `ContinuousShape(12.dp)`, `CapsuleShape` |
 | `Image(systemName: "bell")`, `Image(.room)` | `Icon("bell")`, `Icon(AppSymbol.room)`; TalkBack text: `label = l10n("…")` |
+| the same symbol outside a list row (`Image`, chips, `.titleAndIcon`) | drawings have the `.large` scale of list labels; pass a font of .84 x the size there |
 | `Image(...).resizable().frame(width: 28, height: 28)` | `Icon("bell", size = 28.dp)`; `ScaledIcon(AppSymbol.room, base = 28.dp, maximum = 44.dp)` |
 | `Label("key", systemImage: "bell")`, `.labelStyle(.adaptive)` | `Label(l10n("key"), "bell")`, `style = LabelStyle.Adaptive` |
 | `Label { a } icon: { b }` | `Label(icon = { b() }) { a() }` |

@@ -85,6 +85,7 @@ internal val iconTable: Map<String, Int> = mapOf(
     "externaldrive.fill" to R.drawable.ic_externaldrive_fill,
     "eye" to R.drawable.ic_eye,
     "figure.run" to R.drawable.ic_figure_run,
+    "figure.walk" to R.drawable.ic_figure_walk,
     "flag.fill" to R.drawable.ic_flag_fill,
     "folder" to R.drawable.ic_folder,
     "fork.knife" to R.drawable.ic_fork_knife,
