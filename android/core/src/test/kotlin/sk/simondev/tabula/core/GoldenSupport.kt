@@ -65,3 +65,6 @@ data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
 fun failsWith(expected: Throwable, body: () -> Unit) = assertEquals(expected, runCatching(body).exceptionOrNull())
 
 data class Quint<A, B, C, D, E>(val a: A, val b: B, val c: C, val d: D, val e: E)
+
+/** Swift `Int(rng.next() % UInt64(n))`. */
+fun TestRNG.below(n: Int): Int = java.lang.Long.remainderUnsigned(next(), n.toLong()).toInt()
