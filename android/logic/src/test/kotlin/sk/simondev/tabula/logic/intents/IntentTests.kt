@@ -1,5 +1,6 @@
 package sk.simondev.tabula.logic.intents
 
+import sk.simondev.tabula.logic.reminders.ReminderFixture
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.expect
@@ -14,10 +15,10 @@ import sk.simondev.tabula.logic.reminders.ReminderResponseInterpreter
 import sk.simondev.tabula.logic.widgets.NowNextDisplay
 import sk.simondev.tabula.logic.widgets.W
 
-private val now = Items.now
-private val homework = IntentAction.CompleteTask(Items.homework.id)
-private val weekly = IntentAction.CompleteTask(Items.weekly.id)
-private val exam = IntentAction.CompleteExam(Items.exam.id)
+private val now = ReminderFixture.now
+private val homework = IntentAction.CompleteTask(ReminderFixture.homework.id)
+private val weekly = IntentAction.CompleteTask(ReminderFixture.weekly.id)
+private val exam = IntentAction.CompleteExam(ReminderFixture.exam.id)
 
 class IntentActionTests {
     private fun mutation(action: IntentAction, database: TabulaDatabase) =
@@ -26,33 +27,33 @@ class IntentActionTests {
         (IntentActionPlanner.decide(action, database, now) as IntentActionDecision.Skip).outcome
 
     @Test fun parametersParseOnlyUUIDs() {
-        IntentAction.ofTask(Items.homework.id.uuidString) shouldBe homework
-        IntentAction.ofExam(Items.exam.id.uuidString) shouldBe exam
+        IntentAction.ofTask(ReminderFixture.homework.id.uuidString) shouldBe homework
+        IntentAction.ofExam(ReminderFixture.exam.id.uuidString) shouldBe exam
         for (bad in listOf(null, "", "not-a-uuid")) expect(IntentAction.ofTask(bad) == null && IntentAction.ofExam(bad) == null)
     }
 
     /** The widget checkbox / alarm "Done" applies exactly what the notification "Mark done" action applies. */
     @Test fun markDoneIsTheNotificationActionsMutation() {
         for (action in listOf(homework, weekly, exam)) {
-            val viaIntent = Store(Items.database()).apply(mutation(action, Items.database()))
-            viaIntent shouldBe Store(Items.database()).apply(ReminderResponseInterpreter.mutation(action.source, now)!!)
+            val viaIntent = Store(ReminderFixture.database()).apply(mutation(action, ReminderFixture.database()))
+            viaIntent shouldBe Store(ReminderFixture.database()).apply(ReminderResponseInterpreter.mutation(action.source, now)!!)
         }
     }
 
     @Test fun aRepeatingTaskGetsItsSuccessorExactlyOnce() {
-        val database = Items.database()
+        val database = ReminderFixture.database()
         val once = Store(database).apply(mutation(weekly, database))
-        val successor = once.tasks.single { it.id == TaskItem.nextOccurrenceID(Items.weekly.id) }
-        expect(successor.due == TaskDue.Date(Items.today.adding(days = 9)) && !successor.isCompleted)
-        once.tasks.first { it.id == Items.weekly.id }.completedAt shouldBe now
+        val successor = once.tasks.single { it.id == TaskItem.nextOccurrenceID(ReminderFixture.weekly.id) }
+        expect(successor.due == TaskDue.Date(ReminderFixture.today.adding(days = 9)) && !successor.isCompleted)
+        once.tasks.first { it.id == ReminderFixture.weekly.id }.completedAt shouldBe now
         once.tasks.size shouldBe database.tasks.size + 1
         skipped(weekly, once) shouldBe IntentActionOutcome.alreadyDone // a second tap: nothing to apply
     }
 
     @Test fun completedDeletedUnknownAndMissingStoreAreNoOps() {
-        val database = Items.database(
-            tasks = listOf(Items.homework.copy(completedAt = now), Items.weekly.copy(meta = Items.meta.copy(isDeleted = true))),
-            exams = listOf(Items.exam.copy(completedAt = now)),
+        val database = ReminderFixture.database(
+            tasks = listOf(ReminderFixture.homework.copy(completedAt = now), ReminderFixture.weekly.copy(meta = ReminderFixture.meta.copy(isDeleted = true))),
+            exams = listOf(ReminderFixture.exam.copy(completedAt = now)),
         )
         skipped(homework, database) shouldBe IntentActionOutcome.alreadyDone
         skipped(exam, database) shouldBe IntentActionOutcome.alreadyDone
@@ -63,7 +64,7 @@ class IntentActionTests {
     }
 
     @Test fun anExamIsCompleted() {
-        val database = Items.database()
+        val database = ReminderFixture.database()
         val result = Store(database).apply(mutation(exam, database))
         expect(result.exams.single().completedAt == now && result.tasks == database.tasks)
     }
@@ -73,7 +74,7 @@ class IntentActionTests {
         for (snooze in listOf(true, false)) {
             make(homework.source, snooze) shouldBe AlarmSecondaryAction.MarkDone(homework)
             make(exam.source, snooze) shouldBe AlarmSecondaryAction.MarkDone(exam)
-            for (source in listOf(ReminderSource.Lesson(OccurrenceID.lesson(newID(), Items.today)), ReminderSource.PackTonight(Items.today), null)) {
+            for (source in listOf(ReminderSource.Lesson(OccurrenceID.lesson(newID(), ReminderFixture.today)), ReminderSource.PackTonight(ReminderFixture.today), null)) {
                 make(source, snooze) shouldBe if (snooze) AlarmSecondaryAction.Snooze else AlarmSecondaryAction.None
             }
         }
@@ -89,7 +90,7 @@ class WhatsNextAnswerTests {
         val database = W.secondary
         val resolver = resolver(database)
         for (clock in listOf("06:00", "08:10", "10:20", "12:00", "15:30", "21:00")) {
-            val at = instant(Items.today, clock)
+            val at = instant(ReminderFixture.today, clock)
             val display = WhatsNextAnswer.display(W.build(database, at), at, sampleContext.timeZone, keys, IcuTextFormats)
             val header = TodayState.make(at, resolver, database).header
             val shown = when (val kind = display.kind) {

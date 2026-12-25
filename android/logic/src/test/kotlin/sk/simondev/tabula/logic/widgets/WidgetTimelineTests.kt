@@ -1,5 +1,6 @@
 package sk.simondev.tabula.logic.widgets
 
+import sk.simondev.tabula.logic.reminders.ReminderFixture
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.Fixture.date
 import sk.simondev.tabula.core.Fixture.time
@@ -48,7 +49,7 @@ class WidgetTimelinePlannerTests {
         for ((seed, first) in cases) {
             var database = SampleScenarios.make(seed).database!!
             if (seed == SeedKind.elementary) {
-                val cancel = ScheduleOverride(newID(), Items.meta, database.timetables[0].id, date("2026-10-14"), OverrideChange.CancelDay("Výlet"))
+                val cancel = ScheduleOverride(newID(), ReminderFixture.meta, database.timetables[0].id, date("2026-10-14"), OverrideChange.CancelDay("Výlet"))
                 database = database.copy(overrides = database.overrides + cancel)
             }
             val resolver = resolver(database)
@@ -427,7 +428,7 @@ class ItemLinkURLTests {
     @Test fun rejectsMalformedOrForeignURLs() {
         val bad = listOf(
             "https://open/today", "tabula://other/today", "tabula://open/", "tabula://open/today/x", "tabula://open/today?x=1", "tabula://open/today#f",
-            "tabula://open/task/not-a-uuid", "tabula://open/lesson/lesson:${Items.uuid(1)}:2026-13-01", "tabula://open/lesson/lesson:x:2026-10-13",
+            "tabula://open/task/not-a-uuid", "tabula://open/lesson/lesson:${ReminderFixture.uuid(1)}:2026-13-01", "tabula://open/lesson/lesson:x:2026-10-13",
             "tabula://open/lesson/override", "tabula://open/pack/2026-10-1", "tabula://open/unknown/1", "tabula://open/lesson/" + "a".repeat(300),
             "tabula://c/7KX2M9QH", "tabula://open/new-task/x", "", "tabula:", "::", "tabula://open/task/%zz",
         )

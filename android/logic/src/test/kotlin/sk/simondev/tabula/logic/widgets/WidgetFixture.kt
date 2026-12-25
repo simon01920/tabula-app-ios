@@ -1,5 +1,6 @@
 package sk.simondev.tabula.logic.widgets
 
+import sk.simondev.tabula.logic.reminders.ReminderFixture
 import sk.simondev.tabula.core.Fixture.time
 import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.calendar.LocalDate
@@ -9,7 +10,6 @@ import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schedule.ModificationReason
 import sk.simondev.tabula.core.support.SequentialIDGenerator
 import sk.simondev.tabula.core.theme.ColorValue
-import sk.simondev.tabula.logic.Items
 import sk.simondev.tabula.logic.Store
 import sk.simondev.tabula.logic.editors.TimetableManagement
 import sk.simondev.tabula.logic.instant
@@ -73,21 +73,21 @@ object W {
         val wide = "語".repeat(80)
         val timetable = base.timetables[0]
         val subjectIDs = base.subjects.filter { !it.isDeleted && it.timetableID == timetable.id }.map { it.id }
-        val meta = Items.meta
+        val meta = ReminderFixture.meta
         val overrides = (0 until 8).flatMap { offset ->
             (0 until 12).map { slot ->
                 val lesson = OneOffLesson(
                     subjectIDs[slot % subjectIDs.size], LessonSlot.Time(LocalTime.of(7 + slot, 5)!!, LocalTime.of(7 + slot, 50)!!), room = "室".repeat(80),
                 )
-                ScheduleOverride(EntityID(Items.uuid(5001 + offset * 12 + slot)), meta, timetable.id, today.adding(days = offset), OverrideChange.AddLesson(lesson))
+                ScheduleOverride(EntityID(ReminderFixture.uuid(5001 + offset * 12 + slot)), meta, timetable.id, today.adding(days = offset), OverrideChange.AddLesson(lesson))
             }
         }
         val tasks = List(50) {
             val due = if (it < 40) today.adding(days = it % 7) else today.adding(days = -(it - 39))
-            base.tasks[0].copy(id = EntityID(Items.uuid(7000 + it)), title = "課題".repeat(50) + it, due = TaskDue.Date(due), completedAt = null)
+            base.tasks[0].copy(id = EntityID(ReminderFixture.uuid(7000 + it)), title = "課題".repeat(50) + it, due = TaskDue.Date(due), completedAt = null)
         }
         val exams = List(6) {
-            Exam(EntityID(Items.uuid(8000 + it)), meta, title = "試験".repeat(50), date = today.adding(days = it + 1), start = time("08:00"), room = "講堂".repeat(50))
+            Exam(EntityID(ReminderFixture.uuid(8000 + it)), meta, title = "試験".repeat(50), date = today.adding(days = it + 1), start = time("08:00"), room = "講堂".repeat(50))
         }
         val database = base.copy(
             subjects = base.subjects.map { it.copy(name = wide, shortName = wide) }, overrides = base.overrides + overrides, tasks = base.tasks + tasks,

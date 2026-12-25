@@ -1,5 +1,6 @@
 package sk.simondev.tabula.logic.widgets
 
+import sk.simondev.tabula.logic.reminders.ReminderFixture
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.Fixture.date
 import sk.simondev.tabula.core.Fixture.time
@@ -393,8 +394,8 @@ class LiveActivityDataTests {
         val days = List(20) { tue.adding(days = it) }
         val pruned = LiveActivityLedger().applying(days.map(LiveActivityLedgerChange::RecordLesson))
         pruned.lessonDays shouldBe days.takeLast(LiveActivityLedger.keptDays)
-        val exams = LiveActivityLedger().applying(List(40) { LiveActivityLedgerChange.RecordExam(Items.uuid(it), tue) })
-        expect(exams.exams.size == LiveActivityLedger.keptExams && exams.hasExam(Items.uuid(39), tue) && !exams.hasExam(Items.uuid(39), wed))
+        val exams = LiveActivityLedger().applying(List(40) { LiveActivityLedgerChange.RecordExam(ReminderFixture.uuid(it), tue) })
+        expect(exams.exams.size == LiveActivityLedger.keptExams && exams.hasExam(ReminderFixture.uuid(39), tue) && !exams.hasExam(ReminderFixture.uuid(39), wed))
 
         val monday = tue.adding(days = -1)
         val full = LiveActivityLedger(listOf(monday, tue, wed), examLedger(tue).exams)

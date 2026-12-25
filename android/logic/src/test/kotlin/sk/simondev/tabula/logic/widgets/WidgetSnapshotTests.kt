@@ -1,5 +1,6 @@
 package sk.simondev.tabula.logic.widgets
 
+import sk.simondev.tabula.logic.reminders.ReminderFixture
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.Fixture.date
 import sk.simondev.tabula.core.Fixture.time
@@ -74,7 +75,7 @@ class WidgetSnapshotBuilderTests {
 
     @Test fun cancelledDayCarriesItsNote() {
         val base = SampleScenarios.elementary()
-        val override = ScheduleOverride(newID(), Items.meta, base.timetables[0].id, wednesday, OverrideChange.CancelDay("  Výlet  "))
+        val override = ScheduleOverride(newID(), ReminderFixture.meta, base.timetables[0].id, wednesday, OverrideChange.CancelDay("  Výlet  "))
         val day = W.build(base.copy(overrides = base.overrides + override)).day(wednesday)!!
         expect(day.kind == WidgetSnapshot.Day.Kind.cancelled && day.note == "Výlet")
         expect(day.lessons.none { it.takesPlace })
@@ -215,7 +216,7 @@ class WidgetOverdueSnapshotTests {
 
     @Test fun builderSkipsEndedExamsAndListsTheNextFew() {
         fun extra(day: Int, start: String, end: String?) =
-            Exam(newID(), Items.meta, title = "Extra $start", date = W.today.adding(days = day), start = start.let(::time), end = end?.let(::time))
+            Exam(newID(), ReminderFixture.meta, title = "Extra $start", date = W.today.adding(days = day), start = start.let(::time), end = end?.let(::time))
         val database = base.copy(exams = base.exams + listOf(extra(0, "09:00", "09:45"), extra(0, "11:00", null)))
         val early = W.build(database, instant(W.today, "08:00"))
         expect(early.nextExam == early.exams?.first() && early.nextExam?.title == "Extra 09:00")
