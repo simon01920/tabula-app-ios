@@ -1812,6 +1812,7 @@
     <string name="system_nextMonth" formatted="false">"Наступний місяць"</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Попередній місяць"</string>
+    <string name="system_refresh" formatted="false">"Оновити"</string>
     <string name="system_sheet" formatted="false">"Аркуш"</string>
     <string name="system_sidebar" formatted="false">"Бічна панель"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"виконано"</string>

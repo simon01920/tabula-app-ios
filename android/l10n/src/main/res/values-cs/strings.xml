@@ -1812,6 +1812,7 @@
     <string name="system_nextMonth" formatted="false">"Další měsíc"</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Předchozí měsíc"</string>
+    <string name="system_refresh" formatted="false">"Obnovit"</string>
     <string name="system_sheet" formatted="false">"Okno"</string>
     <string name="system_sidebar" formatted="false">"Postranní panel"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"hotový"</string>

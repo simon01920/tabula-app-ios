@@ -1533,6 +1533,7 @@ object L10nTable {
         m["system.nextMonth"] = R.string.system_nextMonth
         m["system.ok"] = R.string.system_ok
         m["system.previousMonth"] = R.string.system_previousMonth
+        m["system.refresh"] = R.string.system_refresh
         m["system.sheet"] = R.string.system_sheet
         m["system.sidebar"] = R.string.system_sidebar
         m["tasks.a11y.subtask.done"] = R.string.tasks_a11y_subtask_done
@@ -1711,9 +1712,9 @@ object L10nTable {
         m["timetable.options"] = R.string.timetable_options
         m["timetable.options.addLesson"] = R.string.timetable_options_addLesson
         m["timetable.options.changeDay"] = R.string.timetable_options_changeDay
-        m["timetable.options.density"] = R.string.timetable_options_density
     }
     private fun part4(m: MutableMap<String, Int>) {
+        m["timetable.options.density"] = R.string.timetable_options_density
         m["timetable.options.editTimetable"] = R.string.timetable_options_editTimetable
         m["timetable.options.showWeek"] = R.string.timetable_options_showWeek
         m["timetable.options.view"] = R.string.timetable_options_view

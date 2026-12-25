@@ -1578,6 +1578,7 @@
     <string name="system_nextMonth" formatted="false">"下个月"</string>
     <string name="system_ok" formatted="false">"好"</string>
     <string name="system_previousMonth" formatted="false">"上个月"</string>
+    <string name="system_refresh" formatted="false">"刷新"</string>
     <string name="system_sheet" formatted="false">"面板"</string>
     <string name="system_sidebar" formatted="false">"边栏"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"已完成"</string>

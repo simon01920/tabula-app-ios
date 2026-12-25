@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.core.theme.ColorValue
+import sk.simondev.tabula.logic.theme.LessonTileStyle
 
 private val rainbow = listOf(0xFFFF3B30, 0xFFFFCC00, 0xFF34C759, 0xFF00C7BE, 0xFF007AFF, 0xFFAF52DE, 0xFFFF2D55, 0xFFFF3B30).map { Color(it) }
 

@@ -59,7 +59,7 @@ fun ExamsReplica() = Tabs(3) {
 
 @Composable
 fun NewTaskReplica() {
-    Box(Modifier.background(DesignTokens.Surface.page))
+    Box(Modifier.background(Surface.page))
     Sheet(true, {}, listOf(Detent.Large), showsGrabber = true) {
         NavigationPage("New Task", leading = { ToolbarButton(null, "Cancel", {}) }, trailing = { ToolbarButton(null, "Add", {}, enabled = false, bold = true) }) {
             Form {
@@ -77,7 +77,7 @@ fun NewTaskReplica() {
 
 @Composable
 fun EditLessonReplica() {
-    Box(Modifier.background(DesignTokens.Surface.page))
+    Box(Modifier.background(Surface.page))
     Sheet(true, {}) {
         NavigationPage("Edit Lesson", leading = { ToolbarButton(null, "Cancel", {}) }, trailing = { ToolbarButton(null, "Save", {}, bold = true) }) {
             Form {
@@ -104,6 +104,11 @@ fun OverlaySample(kind: String) {
     NavigationStack(navigator) {
         SettingsPage()
         when (kind) {
+            "editor" -> Sheet(shown, { shown = false }) {
+                EditorScaffold("Edit Subject", "Physics", { it.isNotBlank() }, { shown = false }) { draft, edit ->
+                    Section { EditorTitleField("Subject name", draft, edit, missingHint = "Enter a name to save.") }
+                }
+            }
             "alert" -> Alert("Delete this lesson?", shown, { shown = false }, "It is removed from every week.", listOf(AlertAction("Cancel", AlertAction.Role.Cancel), AlertAction("Delete", AlertAction.Role.Destructive)))
             "dialog" -> ConfirmationDialog("Discard your changes?", shown, { shown = false }, "Your edits will be lost.", listOf(AlertAction("Discard Changes", AlertAction.Role.Destructive), AlertAction("Keep Editing", AlertAction.Role.Cancel)))
             "medium" -> Sheet(shown, { shown = false }, listOf(Detent.Medium, Detent.Large)) { NavigationPage("Add Lesson", leading = { ToolbarButton(null, "Cancel", { shown = false }) }) { Form { Section { repeat(12) { Text("Subject $it") } } } } }

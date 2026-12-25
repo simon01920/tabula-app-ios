@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.core.model.SubjectSymbol
 import sk.simondev.tabula.core.theme.ColorValue
+import sk.simondev.tabula.logic.theme.LessonTileStyle
 
 /** A rounded square in the subject colour with its emoji or symbol, else its short name or initial. Decorative. */
 @Composable

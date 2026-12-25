@@ -195,7 +195,7 @@ fun SwipeActions(
                 }
             }),
     ) {
-        if (x.value != 0f) Box(Modifier.matchParentSize().background(DesignTokens.Surface.page)) {
+        if (x.value != 0f) Box(Modifier.matchParentSize().background(Surface.page)) {
             val side = if (x.value > 0) leading else trailing
             // The first action is the outermost one, as on iOS.
             Row(
@@ -219,7 +219,7 @@ fun SwipeActions(
         }
         Box(
             Modifier.offset { IntOffset(x.value.roundToInt(), 0) }.fillMaxWidth()
-                .background(DesignTokens.Surface.card, if (x.value != 0f) ContinuousShape(20.dp) else androidx.compose.ui.graphics.RectangleShape)
+                .background(Surface.card, if (x.value != 0f) ContinuousShape(20.dp) else androidx.compose.ui.graphics.RectangleShape)
                 .then(if (padded) Modifier.heightIn(min = 52.dp).padding(RowInsets) else Modifier),
         ) {
             content()
@@ -262,7 +262,7 @@ fun <T> ReorderableRows(
             Box(
                 Modifier.listRowInsets().fillMaxWidth().zIndex(if (id == dragged) 1f else 0f).onSizeChanged { heights[id] = it.height }
                     .graphicsLayer { translationY = if (id == dragged) shift else if (from >= 0) slide else 0f }
-                    .background(if (id == dragged) DesignTokens.Surface.nestedCard else Color.Transparent)
+                    .background(if (id == dragged) Surface.nestedCard else Color.Transparent)
                     .semantics {
                         if (editing) customActions = listOfNotNull(
                             if (index > 0) CustomAccessibilityAction(up) { move(index, index - 1); true } else null,

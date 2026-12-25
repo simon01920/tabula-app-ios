@@ -1578,6 +1578,7 @@
     <string name="system_nextMonth" formatted="false">"次の月"</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"前の月"</string>
+    <string name="system_refresh" formatted="false">"更新"</string>
     <string name="system_sheet" formatted="false">"シート"</string>
     <string name="system_sidebar" formatted="false">"サイドバー"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"完了"</string>

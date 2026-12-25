@@ -1734,6 +1734,7 @@
     <string name="system_nextMonth" formatted="false">"Luna următoare"</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Luna precedentă"</string>
+    <string name="system_refresh" formatted="false">"Reîmprospătați"</string>
     <string name="system_sheet" formatted="false">"Foaie"</string>
     <string name="system_sidebar" formatted="false">"Bară laterală"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"finalizată"</string>

@@ -1656,6 +1656,7 @@
     <string name="system_nextMonth" formatted="false">"Következő hónap"</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Előző hónap"</string>
+    <string name="system_refresh" formatted="false">"Frissítés"</string>
     <string name="system_sheet" formatted="false">"Lap"</string>
     <string name="system_sidebar" formatted="false">"Oldalsáv"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"kész"</string>

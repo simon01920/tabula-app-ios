@@ -343,7 +343,7 @@ fun Chip(text: String, modifier: Modifier = Modifier, icon: String? = null, font
 /** A card with an icon, text and optional close button or actions (tips, notices). */
 @Composable
 fun Banner(title: String?, message: String?, modifier: Modifier = Modifier, icon: String? = null, iconColor: Color = Color.ink, onClose: (() -> Unit)? = null, actions: (@Composable () -> Unit)? = null) =
-    Row(modifier.fillMaxWidth().background(DesignTokens.Surface.card, ContinuousShape(20.dp)).padding(start = 16.dp, top = 14.dp, bottom = 14.dp, end = if (onClose == null) 16.dp else 4.dp), Arrangement.spacedBy(12.dp)) {
+    Row(modifier.fillMaxWidth().background(Surface.card, ContinuousShape(20.dp)).padding(start = 16.dp, top = 14.dp, bottom = 14.dp, end = if (onClose == null) 16.dp else 4.dp), Arrangement.spacedBy(12.dp)) {
         if (icon != null) Icon(icon, font = Font.title2, color = iconColor)
         Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
             if (title != null) Text(title, font = Font.headline)

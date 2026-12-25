@@ -116,7 +116,7 @@ Every new dependency needs a permissive licence, a line in "Dependencies" and a 
 
 ## Dependencies
 AndroidX, kotlinx (serialization, coroutines), ML Kit, Play services: platform equivalents of Apple frameworks.
-Haze (Apache-2.0): real-time glass. ZXing core (Apache-2.0): QR drawing. JUnit: tests only.
+Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (ISC), Inter, Open Runde, JetBrains Mono (OFL). ZXing core (Apache-2.0): QR drawing. JUnit: tests only.
 
 ## Deviations
 (Each: what differs, why, what the user sees.)
@@ -135,3 +135,8 @@ Haze (Apache-2.0): real-time glass. ZXing core (Apache-2.0): QR drawing. JUnit: 
 - `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
 - Import needs a text that only Latin script can be read (new key, 13 languages).
 - Android system terms were written from memory: a native speaker should check them.
+- Fonts and symbols are our own set (Inter, Open Runde, own drawings): SF may not ship on Android. Letters differ slightly.
+- Text size: Android goes to 200 % (body 34pt), iOS to 53pt. Layouts stack from 150 %, as from iOS AX1.
+- Tapping the label of a toggle row switches it too (TalkBack reads one control); on iOS only the switch reacts.
+- Confirmation dialogs are a card at the bottom that always has a Cancel button.
+- Submenus open inside the menu instead of next to it.
