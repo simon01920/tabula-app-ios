@@ -83,7 +83,14 @@ fun Text(
     strikethrough: Boolean = false,
     minScale: Float = 1f,
     overflow: TextOverflow = TextOverflow.Ellipsis,
-) = Text(AnnotatedString(text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
+) = Text(AnnotatedString(if (maxLines > 1 && !AdaptiveLayout.isStacked) keepingLastWords(text) else text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
+
+/** iOS never leaves one short word alone on the last line: it takes the word before along. */
+internal fun keepingLastWords(text: String): String {
+    val last = text.lastIndexOf(' ')
+    val before = text.lastIndexOf(' ', last - 1)
+    return if (last <= 0 || before <= 0 || text.length - before > 24 || text.indexOf(' ') == before) text else text.replaceRange(last, last + 1, "\u00A0")
+}
 
 /** `.font(…)` and `.foregroundStyle(…)` on a container. */
 @Composable

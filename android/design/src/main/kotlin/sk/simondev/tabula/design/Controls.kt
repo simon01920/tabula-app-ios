@@ -223,7 +223,7 @@ fun <T> SegmentedPicker(options: List<T>, selection: T, onSelect: (T) -> Unit, m
                 ) { Text(title(o), font = Font.system(13.dp).let { if (o == selection) it.semibold() else it.medium() }.copy(letterSpacing = androidx.compose.ui.unit.TextUnit(-.03f, androidx.compose.ui.unit.TextUnitType.Em)), color = if (enabled) Color.primary else Color.tertiary, maxLines = 1, minScale = .8f) }
             }
         },
-        modifier.fillMaxWidth().height(32.dp).background(Color.fill, CapsuleShape).selectableGroup(),
+        modifier.fillMaxWidth().wrapContentHeight().height(32.dp).background(Color.fill, CapsuleShape).selectableGroup(),
     ) { measurables, constraints ->
         val gap = 2.dp.roundToPx(); val w = (constraints.maxWidth - 2f * gap) / options.size.coerceAtLeast(1)
         val knob = measurables[0].measure(Constraints.fixed(w.roundToInt(), constraints.maxHeight - 2 * gap))

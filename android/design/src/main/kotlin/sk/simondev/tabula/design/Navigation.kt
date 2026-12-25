@@ -314,7 +314,7 @@ fun NavigationPage(
                 trailing = { trailing?.invoke() },
             ) }
             if (bottomBar != null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { bottomHeight = it.height }) {
-                Column(Modifier.fillMaxWidth().barMaterial(background).padding(start = outer.start, end = outer.end)) { bottomBar(); Box(Modifier.height(outer.bottom)) }
+                Column(Modifier.fillMaxWidth().barMaterial(if (LocalTraits.current.isDark) Color(0xFF121212) else Color(0xFFF9F9FC)).padding(start = outer.start, end = outer.end)) { bottomBar(); Box(Modifier.height(outer.bottom)) }
             }
         }
     }
