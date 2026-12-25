@@ -11,7 +11,6 @@ import sk.simondev.tabula.core.support.LocalizedArgument
 import sk.simondev.tabula.core.support.LocalizedText
 import sk.simondev.tabula.logic.EnglishCatalog
 import sk.simondev.tabula.logic.newID
-import sk.simondev.tabula.logic.reminders.ui.*
 
 class ReminderRuleEditingTests {
     private fun minutes(value: Int) = ReminderOffset.MinutesBefore(value)

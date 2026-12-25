@@ -61,10 +61,13 @@ data class PendingNotificationInfo(val id: String, val nextTriggerDate: Instant?
 
 /** The notification permission. Android 12 has no prompt: there it is [authorized] or [denied]. */
 enum class NotificationAuthorization {
-    notDetermined, denied, authorized, unknown;
+    notDetermined, denied, authorized,
+    /** Only on iOS. */
+    provisional, ephemeral,
+    unknown;
 
-    /** True when the system delivers our notifications. */
-    val allowsDelivery: Boolean get() = this == authorized
+    /** True when the system delivers our notifications in some form. */
+    val allowsDelivery: Boolean get() = this == authorized || this == provisional || this == ephemeral
 }
 
 /** One notification setting of the system (a channel's, for Time Sensitive). */

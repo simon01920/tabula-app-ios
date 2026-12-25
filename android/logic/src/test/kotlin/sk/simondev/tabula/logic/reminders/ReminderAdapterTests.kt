@@ -353,7 +353,7 @@ class ReminderSupportTests {
 }
 
 class ReminderHealthCheckTests {
-    private val everything = ReminderHealthCheck.Usage(hasReminders = true, usesTimeSensitive = true, usesLoudAlarms = true)
+    private val everything = ReminderHealthCheck.Usage(any = true, timeSensitive = true, loudAlarms = true)
 
     private fun evaluate(
         authorization: NotificationAuthorization = NotificationAuthorization.authorized,
@@ -389,11 +389,11 @@ class ReminderHealthCheckTests {
     }
 
     @Test fun tierRowsOnlyWhenUsed() {
-        val kinds = evaluate(usage = ReminderHealthCheck.Usage(hasReminders = true)).map { it.kind }
+        val kinds = evaluate(usage = ReminderHealthCheck.Usage(any = true)).map { it.kind }
         expect(kinds.none { it == ReminderHealthItem.Kind.timeSensitive || it == ReminderHealthItem.Kind.alarms || it == ReminderHealthItem.Kind.hiddenApp })
         val off = evaluate(timeSensitive = NotificationSettingState.notSupported).item(ReminderHealthItem.Kind.timeSensitive)!!
         off.status shouldBe ReminderHealthStatus.warning
-        off.detailKey shouldBe "health.timeSensitive.notSupported"
+        off.detail.key shouldBe "health.timeSensitive.notSupported"
     }
 
     @Test fun deviceStateRows() {
@@ -417,7 +417,7 @@ class ReminderHealthCheckTests {
 
     @Test fun usageIsDerivedFromRulesAndOverrides() {
         ReminderHealthCheck.usage(F.database()) shouldBe everything
-        expect(!ReminderHealthCheck.usage(F.database(alarmsOn = false)).usesLoudAlarms)
+        expect(!ReminderHealthCheck.usage(F.database(alarmsOn = false)).loudAlarms)
         ReminderHealthCheck.usage(null) shouldBe ReminderHealthCheck.Usage()
     }
 

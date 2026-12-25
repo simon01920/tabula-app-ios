@@ -243,20 +243,23 @@ class QuietHoursDraftTests {
     private val stored = QuietHours(time("22:00"), time("07:00"))
 
     @Test fun editsAreShownAndWrittenOnce() {
-        val fresh = QuietHoursDraft()
-        expect(fresh.shown(stored) == stored && !fresh.isPending)
+        val draft = QuietHoursDraft()
+        expect(draft.shown(stored) == stored && !draft.isPending)
         val second = stored.copy(start = time("21:30"))
-        val draft = fresh.editing(stored.copy(start = time("21:00"))).editing(second)
+        draft.edit(stored.copy(start = time("21:00")))
+        draft.edit(second)
         expect(draft.isPending)
         draft.shown(stored) shouldBe second
-        draft.commit(stored) shouldBe QuietHoursDraft.Commit.Write(second)
-        draft.commit(second) shouldBe QuietHoursDraft.Commit.None // idempotent: a second commit writes nothing
-        fresh.commit(stored) shouldBe QuietHoursDraft.Commit.None
-        fresh.editing(null).commit(stored) shouldBe QuietHoursDraft.Commit.Write(null)
+        draft.take(stored) shouldBe QuietHoursDraft.Commit.Write(second)
+        expect(!draft.isPending)
+        draft.take(second) shouldBe QuietHoursDraft.Commit.None // idempotent: a second commit writes nothing
     }
 
     @Test fun anEditBackToTheStoredValueWritesNothing() {
-        QuietHoursDraft().editing(stored.copy(start = time("20:00"))).editing(stored).commit(stored) shouldBe QuietHoursDraft.Commit.None
+        val draft = QuietHoursDraft()
+        draft.edit(stored.copy(start = time("20:00")))
+        draft.edit(stored)
+        draft.take(stored) shouldBe QuietHoursDraft.Commit.None
     }
 }
 

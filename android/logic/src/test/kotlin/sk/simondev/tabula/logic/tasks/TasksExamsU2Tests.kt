@@ -198,7 +198,7 @@ class ExamWhenTests {
     }
 
     @Test fun modesMapOntoTheExistingFields() {
-        var draft = ExamDraft.new(today, null)
+        var draft = ExamDraft.new(newID(), today, null)
         expect(draft.timeMode == ExamTimeMode.allDay && !draft.hasStart)
         draft = draft.withTimeMode(ExamTimeMode.custom, choices)
         expect(draft.timeMode == ExamTimeMode.custom && draft.hasStart)
@@ -215,7 +215,7 @@ class ExamWhenTests {
     }
 
     @Test fun lessonModeIsOnlyOfferedWithLessons() {
-        val draft = ExamDraft.new(today, null)
+        val draft = ExamDraft.new(newID(), today, null)
         draft.availableTimeModes(emptyList()) shouldBe listOf(ExamTimeMode.custom, ExamTimeMode.allDay)
         draft.availableTimeModes(choices) shouldBe ExamTimeMode.entries
         draft.withTimeMode(ExamTimeMode.lesson, emptyList()).timeMode shouldBe ExamTimeMode.allDay // nothing to take times from: unchanged

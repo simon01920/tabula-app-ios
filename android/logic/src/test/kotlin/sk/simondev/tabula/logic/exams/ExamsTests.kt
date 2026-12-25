@@ -166,7 +166,7 @@ class ExamTextTests {
 }
 
 class ExamDraftTests {
-    private val new = ExamDraft.new(today, null)
+    private val new = ExamDraft.new(newID(), today, null)
 
     @Test fun newDraftNeedsATitleAndDefaultsToNextWeek() {
         new.date shouldBe date("2026-10-21")
