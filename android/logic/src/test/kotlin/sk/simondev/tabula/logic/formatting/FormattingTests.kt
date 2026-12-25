@@ -142,6 +142,8 @@ class DynamicL10nKeyTests {
         val found = RepositoryFile.file("android/logic/src/main/kotlin").walk().filter { it.extension == "kt" && it.name != "AppSymbol.kt" }
             .flatMap { file -> literal.findAll(file.readText()).map { it.groupValues[1] } }.filter { it.substringBefore('.') in families }.toSet()
         expect(found.size > 100, "only ${found.size} literals")
-        EnglishCatalog.missing(found.sorted()) shouldBe DynamicL10nKeys.termBases.sorted()
+        // Symbol, diagnostic and route names that only look like keys.
+        val notKeys = setOf("alarm.fill", "alarm.failed", "alarm.limit", "alarm.notAuthorized", "alarm.sent", "editor.lesson", "editor.subject")
+        EnglishCatalog.missing((found - notKeys).sorted()) shouldBe DynamicL10nKeys.termBases.sorted()
     }
 }
