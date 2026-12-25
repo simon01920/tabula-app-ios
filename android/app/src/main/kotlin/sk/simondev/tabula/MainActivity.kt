@@ -17,7 +17,8 @@ import sk.simondev.tabula.logic.LaunchArguments
 import sk.simondev.tabula.logic.launch.LaunchOptions
 import sk.simondev.tabula.logic.routing.ItemLinkURL
 import sk.simondev.tabula.routing.RouteRegistry
-import sk.simondev.tabula.sharing.ShareInbound
+import sk.simondev.tabula.logic.sharing.ShareInbound
+import sk.simondev.tabula.sharing.parsedShare
 
 class MainActivity : ComponentActivity() {
     private val services: AppServices get() = (application as TabulaApplication).services
@@ -53,7 +54,7 @@ class MainActivity : ComponentActivity() {
         // Reopened from the list of recent apps: the link was already handled.
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         val url = intent.dataString ?: return
-        val inbound = ShareInbound.parse(url)
+        val inbound = ShareInbound.parseAppLink(url) ?: if (url.startsWith("https:")) parsedShare(url) else null
         if (inbound != null) services.navigation.openImport(inbound) else services.navigation.open(ItemLinkURL.link(url))
     }
 

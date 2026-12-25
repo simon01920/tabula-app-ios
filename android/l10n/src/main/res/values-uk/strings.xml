@@ -712,6 +712,8 @@
     <string name="export_file_week" formatted="false">"тиждень %1$d"</string>
     <string name="export_image_footer" formatted="false">"Зображення вміщує щонайбільше 6 сторінок. Для більшого обсягу скористайся PDF."</string>
     <string name="export_menu" formatted="false">"Експортувати…"</string>
+    <string name="export_output_save" formatted="false">"Зберегти як файл…"</string>
+    <string name="export_output_share" formatted="false">"Поділитися…"</string>
     <string name="export_pro_footer" formatted="false">"Експорт входить до Tabula Pro."</string>
     <string name="export_range_custom" formatted="false">"Власні дати"</string>
     <string name="export_range_from" formatted="false">"З"</string>
@@ -799,6 +801,7 @@
     <string name="import_capture_file" formatted="false">"Вибрати файл"</string>
     <string name="import_capture_footer" formatted="false">"Текст розпізнається на цьому пристрої. Нічого не надсилається."</string>
     <string name="import_capture_headline" formatted="false">"Від фото до розкладу"</string>
+    <string name="import_capture_latinOnly" formatted="false">"Можна розпізнати лише латинські літери. Розклади кирилицею, грецькою, китайською, японською та іншими писемностями потрібно вводити вручну."</string>
     <string name="import_capture_message" formatted="false">"Відскануйте надрукований розклад або виберіть знімок екрана чи PDF. Ви все перевірите перед збереженням."</string>
     <string name="import_capture_photo" formatted="false">"Вибрати фото"</string>
     <string name="import_capture_scan" formatted="false">"Сканувати документ"</string>
@@ -1648,6 +1651,7 @@
     <string name="share_import_error_title" formatted="false">"Не вдається відкрити цей розклад"</string>
     <string name="share_import_link_footer" formatted="false">"Скопіювали посилання Tabula з повідомлення? Вставте його тут."</string>
     <string name="share_import_link_header" formatted="false">"Посилання"</string>
+    <string name="share_import_link_paste" formatted="false">"Вставити"</string>
     <string name="share_import_loading" formatted="false">"Відкриваємо розклад…"</string>
     <string name="share_import_menu" formatted="false">"Імпортувати розклад…"</string>
     <string name="share_import_photo" formatted="false">"Вибрати фото QR-коду"</string>

@@ -114,7 +114,7 @@ The shell (`appshell`, `environment`, `routing`, `state`) is done; a feature fil
    `model.environment.storeDirectory`; both are throwaway in seed runs. Nothing may reach the system when `model.environment.seed != null`
    (except reminders with `launchOptions.liveReminders`).
 5. A receiver or worker gets the services with `(context.applicationContext as TabulaApplication).services` and calls `model.load()` first.
-6. Placeholder types to delete once `:logic` has them: `tasks.TaskSegment`, `sharing.ShareInbound`.
+6. Placeholder types to delete once `:logic` has them: `tasks.TaskSegment`.
 Look: `THEMES="light dark ax" bash android/tools/shot.sh <out> <id>@<seed>` then `compare.py`. An unknown id shows the normal shell (and logs it).
 
 ## Proof
@@ -157,6 +157,16 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Attachments: "Preview" opens another app (or the share sheet when none fits), Android has no built-in Quick Look. Reordering is in the
   row's menu and the TalkBack actions, not by dragging. A recording stops when the app leaves the screen (Android would record silence).
 - `ShareError`: the localized text is `.text` (`.message` belongs to `Throwable`).
+- Widgets: the snapshot builder uses the plain size check (encode, trim, encode again); iOS counts bytes to save encodes. Same result.
+- Widgets: `localeID` is a language tag (`sk-SK`). The watch gets the snapshot bytes as one data item.
+- Loud alarms: task and exam alarms always offer Done (iOS only when its build has App Intents). `IntentHost` is not needed: receivers run
+  in the app's process after `TabulaApplication.onCreate`.
+- Live updates: the running ones are stored as JSON (`LiveActivityExisting.json`), because a posted notification cannot be read back.
+- Photo import: ML Kit reads Latin script only; the capture screen says so. The document scanner needs Play services: without them its row is
+  hidden, as on an iPhone without a camera scanner.
+- Share: the message and the link are one text, because the Android share sheet has no separate fields.
+- Export: after "Export" a dialog offers Share or Save as File (the Android share sheet has no "Save to Files"). Shared files stay in the
+  cache for an hour, because Android does not tell when the other app has finished reading.
 
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
@@ -164,7 +174,6 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - `settings.language.footer`, `onboarding.language.hint`: per-app language exists from Android 13; hide the row and the
   hint on Android 12. `reminders.permission.why`: Android 12 has no permission prompt; do not show the pre-explainer there.
 - `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
-- Import needs a text that only Latin script can be read (new key, 13 languages).
 - Android system terms were written from memory: a native speaker should check them.
 - Fonts and symbols are our own set (Inter, Open Runde, own drawings): SF may not ship on Android. Letters differ slightly.
 - Text size: Android goes to 200 % (body 34pt), iOS to 53pt. Layouts stack from 150 %, as from iOS AX1.

@@ -24,4 +24,11 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.coroutines.android)
     implementation(libs.play.auth) // Google Drive sync: AuthorizationClient
+    implementation(libs.mlkit.text)
+    implementation(libs.mlkit.barcode)
+    implementation(libs.mlkit.docscan)
+    implementation(libs.zxing.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.compose)
 }

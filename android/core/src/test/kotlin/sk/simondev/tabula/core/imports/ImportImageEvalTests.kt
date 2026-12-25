@@ -4,6 +4,7 @@ import java.io.File
 import java.time.Duration
 import org.junit.jupiter.api.Assertions.assertTimeout
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable
 import sk.simondev.tabula.core.*
 import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.*
@@ -11,7 +12,7 @@ import sk.simondev.tabula.core.share.ShareLessonSlot
 import sk.simondev.tabula.core.support.*
 
 /**
- * Realistic pictures: `ocr/<name>.json` is what the iOS app's reader saw in them and `truth.json` is what is printed.
+ * Realistic pictures: `ocr/<name>.json` is what a reader saw in them and `truth.json` is what is printed.
  * Scores the parser on real OCR, by day and clock time as the user sees it.
  */
 class ImportImageEvalTests {
@@ -38,36 +39,62 @@ class ImportImageEvalTests {
 
     private fun same(a: String?, b: String?) = ImportText.fold(a.orEmpty()) == ImportText.fold(b.orEmpty())
 
-    @Test fun realOCR() {
-        var expected = 0
+    private class Score(val truth: Int, val slot: Int, val correct: Int, val extra: Int, val wrong: List<String>)
+
+    /** Scores `<name>.json` in [ocr] for every picture that has one. */
+    private fun score(ocr: File): Map<String, Score> = truth().filterKeys { File(ocr, "$it.json").exists() }.mapValues { (name, truth) ->
         var slot = 0
         var correct = 0
-        var extra = 0
-        for ((name, truth) in truth()) {
-            val table = TabulaJSON.decode(RecognizedTable, File(directory, "ocr/$name.json").readBytes())
-            // Names are "sk-…" or "blind-ro-…": the picture's language, as the app's language would be.
-            val language = name.split('-').firstOrNull { it.length == 2 }
-            val candidate = TimetableImportParser.parse(table, ImportParserOptions(language = language))
-            val periods = candidate.periods.associateBy { it.number }
-            val left = candidate.lessons.toMutableList()
-            for (lesson in truth) {
-                val found = left
-                    .filter { it.day.rawValue == lesson.day && (it.times?.start ?: periods[it.period]?.start)?.minuteOfDay == lesson.start }
-                    .minByOrNull { (if (same(it.subject, lesson.subject)) 0 else 2) + (if (same(it.teacher, lesson.teacher)) 0 else 1) } ?: continue
-                left.remove(found)
-                val last = periods[found.period + maxOf(1, found.span) - 1]
-                val end = if (lesson.end == null) found.span == (lesson.span ?: 1) else (found.times?.end ?: last?.end)?.minuteOfDay == lesson.end
-                slot += 1
-                if (end && same(found.subject, lesson.subject) && same(found.room, lesson.room) && same(found.teacher, lesson.teacher)) correct += 1
+        val wrong = ArrayList<String>()
+        val table = TabulaJSON.decode(RecognizedTable, File(ocr, "$name.json").readBytes())
+        // Names are "sk-…" or "blind-ro-…": the picture's language, as the app's language would be.
+        val language = name.split('-').firstOrNull { it.length == 2 }
+        val candidate = TimetableImportParser.parse(table, ImportParserOptions(language = language))
+        val periods = candidate.periods.associateBy { it.number }
+        val left = candidate.lessons.toMutableList()
+        for (lesson in truth) {
+            val expected = "${lesson.day} ${lesson.start / 60}:${lesson.start % 60} ${lesson.subject}|${lesson.room}|${lesson.teacher}"
+            val found = left
+                .filter { it.day.rawValue == lesson.day && (it.times?.start ?: periods[it.period]?.start)?.minuteOfDay == lesson.start }
+                .minByOrNull { (if (same(it.subject, lesson.subject)) 0 else 2) + (if (same(it.teacher, lesson.teacher)) 0 else 1) }
+            if (found == null) {
+                wrong += "missing $expected"
+                continue
             }
-            expected += truth.size
-            extra += left.size
+            left.remove(found)
+            val last = periods[found.period + maxOf(1, found.span) - 1]
+            val end = if (lesson.end == null) found.span == (lesson.span ?: 1) else (found.times?.end ?: last?.end)?.minuteOfDay == lesson.end
+            slot += 1
+            if (end && same(found.subject, lesson.subject) && same(found.room, lesson.room) && same(found.teacher, lesson.teacher)) correct += 1
+            else wrong += "$expected -> ${found.subject}|${found.room}|${found.teacher}${if (end) "" else " end"}"
         }
+        Score(truth.size, slot, correct, left.size, wrong + left.map { "extra ${it.day.rawValue} ${it.period} ${it.subject}|${it.room}" })
+    }
+
+    @Test fun realOCR() {
+        val scores = score(File(directory, "ocr")).values
+        val expected = scores.sumOf { it.truth }
+        val slot = scores.sumOf { it.slot }
+        val correct = scores.sumOf { it.correct }
+        val extra = scores.sumOf { it.extra }
         println("IMPORT-IMAGES truth $expected slot $slot correct $correct extra $extra")
         // Measured with Swift: 417 of 417 slots, 405 fully right, nothing invented (docs/eval/IMPORT_EVAL.md).
+        expect(scores.size == 21)
         expect(slot * 100 >= expected * 97)
         expect(correct * 100 >= expected * 93)
         expect(extra <= 3)
+    }
+
+    /** Prints the score of what the Android app read: `TABULA_OCR=<dir of android/tools/import-eval.sh>`. */
+    @Test @EnabledIfEnvironmentVariable(named = "TABULA_OCR", matches = ".+")
+    fun androidOCR() {
+        val scores = score(File(System.getenv("TABULA_OCR")))
+        for ((name, score) in scores) {
+            println("PICTURE | $name | ${score.truth} | ${score.slot} | ${score.correct} | ${score.extra} |")
+            for (line in score.wrong) println("WRONG $name: $line")
+        }
+        val all = scores.values
+        println("PICTURE | all ${scores.size} | ${all.sumOf { it.truth }} | ${all.sumOf { it.slot }} | ${all.sumOf { it.correct }} | ${all.sumOf { it.extra }} |")
     }
 }
 

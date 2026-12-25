@@ -4,4 +4,5 @@
     <files-path name="attachments" path="Tabula/Attachments/" />
     <!-- Sample data of debug runs. -->
     <cache-path name="sample-attachments" path="TabulaSeed/Attachments/" />
+    <cache-path name="exports" path="exports/" />
 </paths>

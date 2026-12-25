@@ -664,6 +664,8 @@
     <string name="export_file_week" formatted="false">"semaine %1$d"</string>
     <string name="export_image_footer" formatted="false">"Une image contient au plus 6 pages. Pour en exporter davantage, utilise le PDF."</string>
     <string name="export_menu" formatted="false">"Exporter…"</string>
+    <string name="export_output_save" formatted="false">"Enregistrer comme fichier…"</string>
+    <string name="export_output_share" formatted="false">"Partager…"</string>
     <string name="export_pro_footer" formatted="false">"L’export fait partie de Tabula Pro."</string>
     <string name="export_range_custom" formatted="false">"Dates personnalisées"</string>
     <string name="export_range_from" formatted="false">"Du"</string>
@@ -751,6 +753,7 @@
     <string name="import_capture_file" formatted="false">"Choisir un fichier"</string>
     <string name="import_capture_footer" formatted="false">"Le texte est lu sur cet appareil. Rien n’est envoyé."</string>
     <string name="import_capture_headline" formatted="false">"De la photo à l’emploi du temps"</string>
+    <string name="import_capture_latinOnly" formatted="false">"Seuls les caractères latins peuvent être lus. Les emplois du temps en cyrillique, grec, chinois, japonais ou d’autres écritures doivent être saisis à la main."</string>
     <string name="import_capture_message" formatted="false">"Scannez votre emploi du temps imprimé, ou choisissez une capture d’écran ou un PDF. Vous vérifiez tout avant l’enregistrement."</string>
     <string name="import_capture_photo" formatted="false">"Choisir une photo"</string>
     <string name="import_capture_scan" formatted="false">"Scanner un document"</string>
@@ -1516,6 +1519,7 @@
     <string name="share_import_error_title" formatted="false">"Impossible d’ouvrir cet emploi du temps"</string>
     <string name="share_import_link_footer" formatted="false">"Vous avez copié un lien Tabula depuis un message ? Collez-le ici."</string>
     <string name="share_import_link_header" formatted="false">"Lien"</string>
+    <string name="share_import_link_paste" formatted="false">"Coller"</string>
     <string name="share_import_loading" formatted="false">"Ouverture de l’emploi du temps…"</string>
     <string name="share_import_menu" formatted="false">"Importer un emploi du temps…"</string>
     <string name="share_import_photo" formatted="false">"Choisir une photo du code QR"</string>

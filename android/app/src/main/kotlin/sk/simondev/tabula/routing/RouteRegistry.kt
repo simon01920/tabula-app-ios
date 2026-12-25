@@ -2,6 +2,7 @@ package sk.simondev.tabula.routing
 
 import android.util.Log
 import sk.simondev.tabula.absences.AbsencesRoutes
+import sk.simondev.tabula.debug.debugRoutes
 import sk.simondev.tabula.debug.debugScreens
 import sk.simondev.tabula.editors.EditorRoutes
 import sk.simondev.tabula.exams.ExamsRoutes
@@ -20,7 +21,7 @@ object RouteRegistry {
     )
 
     /** All routes in registration order (the first registration of an id wins). */
-    val routes: List<AppRoute> by lazy { providers.flatMap { it.routes } + debugScreens.map { (id, view) -> AppRoute(id, RoutePlacement.Standalone, view) } }
+    val routes: List<AppRoute> by lazy { providers.flatMap { it.routes } + debugRoutes + debugScreens.map { (id, view) -> AppRoute(id, RoutePlacement.Standalone, view) } }
 
     /** The route with [id], e.g. a deep link's `tasks.detail`; null while no feature registered it. */
     fun route(id: String): AppRoute? = routes.firstOrNull { it.id == id }

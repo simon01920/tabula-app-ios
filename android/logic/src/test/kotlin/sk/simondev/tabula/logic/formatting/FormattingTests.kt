@@ -147,6 +147,7 @@ class DynamicL10nKeyTests {
         val routes = EditorContext.RouteID::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }.toSet()
         expect("editor.lesson" in routes)
         expect(found.size > 100, "only ${found.size} literals")
-        EnglishCatalog.missing((found - symbols - routes).sorted()) shouldBe DynamicL10nKeys.termBases.sorted()
+        val alarmResults = setOf("alarm.failed", "alarm.limit", "alarm.notAuthorized", "alarm.sent") // reminder diagnostics
+        EnglishCatalog.missing((found - symbols - routes - alarmResults).sorted()) shouldBe DynamicL10nKeys.termBases.sorted()
     }
 }

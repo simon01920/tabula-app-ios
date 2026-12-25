@@ -688,6 +688,8 @@
     <string name="export_file_week" formatted="false">"săptămâna %1$d"</string>
     <string name="export_image_footer" formatted="false">"O imagine cuprinde cel mult 6 pagini. Pentru mai multe, folosește PDF."</string>
     <string name="export_menu" formatted="false">"Exportă…"</string>
+    <string name="export_output_save" formatted="false">"Salvează ca fișier…"</string>
+    <string name="export_output_share" formatted="false">"Partajează…"</string>
     <string name="export_pro_footer" formatted="false">"Exportul face parte din Tabula Pro."</string>
     <string name="export_range_custom" formatted="false">"Date personalizate"</string>
     <string name="export_range_from" formatted="false">"De la"</string>
@@ -775,6 +777,7 @@
     <string name="import_capture_file" formatted="false">"Alege un fișier"</string>
     <string name="import_capture_footer" formatted="false">"Textul este citit pe acest dispozitiv. Nimic nu este încărcat."</string>
     <string name="import_capture_headline" formatted="false">"Din fotografie în orar"</string>
+    <string name="import_capture_latinOnly" formatted="false">"Pot fi citite doar literele latine. Orarele în chirilică, greacă, chineză, japoneză și alte scrieri trebuie introduse manual."</string>
     <string name="import_capture_message" formatted="false">"Scanează orarul tipărit sau alege o captură de ecran ori un PDF. Verifici totul înainte de salvare."</string>
     <string name="import_capture_photo" formatted="false">"Alege o fotografie"</string>
     <string name="import_capture_scan" formatted="false">"Scanează documentul"</string>
@@ -1582,6 +1585,7 @@
     <string name="share_import_error_title" formatted="false">"Acest orar nu poate fi deschis"</string>
     <string name="share_import_link_footer" formatted="false">"Ai copiat un link Tabula dintr-un mesaj? Lipește-l aici."</string>
     <string name="share_import_link_header" formatted="false">"Link"</string>
+    <string name="share_import_link_paste" formatted="false">"Lipește"</string>
     <string name="share_import_loading" formatted="false">"Se deschide orarul…"</string>
     <string name="share_import_menu" formatted="false">"Importă orarul…"</string>
     <string name="share_import_photo" formatted="false">"Alege o fotografie cu codul QR"</string>
