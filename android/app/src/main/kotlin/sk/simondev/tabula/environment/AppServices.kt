@@ -3,6 +3,7 @@ package sk.simondev.tabula.environment
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import sk.simondev.tabula.attachments.AttachmentCleanupRunner
 import sk.simondev.tabula.onboarding.SampleContentController
 import sk.simondev.tabula.reminders.ReminderCoordinator
 import sk.simondev.tabula.routing.AppNavigation
@@ -15,6 +16,7 @@ class AppServices(val environment: AppEnvironment) {
     val navigation = AppNavigation()
     // Each installs itself on the model with `model.observe { change -> … }`, in this order.
     val reminders = ReminderCoordinator(model, navigation)
+    val attachments = AttachmentCleanupRunner(model)
     val sampleContent = SampleContentController(model)
     val widgets = WidgetSnapshotWriter(model)
 }
