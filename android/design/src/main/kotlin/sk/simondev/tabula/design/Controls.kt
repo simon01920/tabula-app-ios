@@ -135,7 +135,7 @@ fun Toggle(checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = M
         modifier.toggleable(checked, null, null, enabled, Role.Switch) { haptics.impact(); onChange(it) },
         { CompositionLocalProvider(LocalContentColor provides if (enabled) LocalContentColor.current else Color.tertiary, content = label) },
         // The switch hangs 2dp over the row inset, as on iOS.
-        { Box(Modifier.offset(x = 2.dp)) { Switch(checked, enabled) } },
+        { Box(Modifier.offset(x = 2.dp).overhangs()) { Switch(checked, enabled) } },
     )
 }
 
@@ -145,8 +145,8 @@ fun Switch(checked: Boolean, enabled: Boolean = true) {
     val x by animateFloatAsState(if (checked) 1f else 0f, spring(.8f, 700f))
     val off = if (LocalTraits.current.isDark) Color(0xFF5B5B5F) else Color(0xFFC5C5C7)
     val track by animateColorAsState(if (checked) Color.ink else off)
-    Box(Modifier.size(64.dp, 28.dp).alpha(if (enabled) 1f else .5f).background(track, CapsuleShape)) {
-        Box(Modifier.offset { androidx.compose.ui.unit.IntOffset((2.dp.toPx() + 21.dp.toPx() * x).roundToInt(), 2.dp.roundToPx()) }.size(39.dp, 24.dp).background(Color.White, CapsuleShape))
+    Box(Modifier.size(63.dp, 28.dp).alpha(if (enabled) 1f else .5f).background(track, CapsuleShape)) {
+        Box(Modifier.offset { androidx.compose.ui.unit.IntOffset((2.dp.toPx() + 22.dp.toPx() * x).roundToInt(), 2.dp.roundToPx()) }.size(37.dp, 24.dp).background(Color.White, CapsuleShape))
     }
 }
 
@@ -155,7 +155,7 @@ fun Switch(checked: Boolean, enabled: Boolean = true) {
 fun Stepper(
     onDecrement: () -> Unit, onIncrement: () -> Unit, modifier: Modifier = Modifier, canDecrement: Boolean = true, canIncrement: Boolean = true,
     valueText: String = "", label: @Composable () -> Unit,
-) = SpreadRow(modifier, label) { StepperButtons(onDecrement, onIncrement, canDecrement, canIncrement, valueText) }
+) = SpreadRow(modifier, label) { Box(Modifier.overhangs()) { StepperButtons(onDecrement, onIncrement, canDecrement, canIncrement, valueText) } }
 
 @Composable
 fun StepperButtons(onDecrement: () -> Unit, onIncrement: () -> Unit, canDecrement: Boolean = true, canIncrement: Boolean = true, valueText: String = "") {
@@ -212,7 +212,7 @@ fun <T> SegmentedPicker(options: List<T>, selection: T, onSelect: (T) -> Unit, m
     Layout(
         {
             Box(
-                Modifier.alpha(if (index < 0) 0f else 1f).dropShadow(CapsuleShape, Shadow(radius = 6.dp, color = Color.Black, offset = androidx.compose.ui.unit.DpOffset(0.dp, 2.dp), alpha = if (dark) 0f else .06f))
+                Modifier.alpha(if (index < 0) 0f else 1f).dropShadow(CapsuleShape, Shadow(radius = 6.dp, color = Color.Black, offset = androidx.compose.ui.unit.DpOffset(0.dp, 2.dp), alpha = if (dark) 0f else .03f))
                     .background(if (dark) Color(0xFF6C6C71) else Color.White, CapsuleShape),
             )
             options.forEach { o ->
@@ -227,7 +227,7 @@ fun <T> SegmentedPicker(options: List<T>, selection: T, onSelect: (T) -> Unit, m
         val gap = 2.dp.roundToPx(); val w = (constraints.maxWidth - 2f * gap) / options.size.coerceAtLeast(1)
         val knob = measurables[0].measure(Constraints.fixed(w.roundToInt(), constraints.maxHeight - 2 * gap))
         val items = measurables.drop(1).map { it.measure(Constraints.fixed(w.roundToInt(), constraints.maxHeight)) }
-        layout(constraints.maxWidth, constraints.maxHeight) {
+        layout(constraints.maxWidth, constraints.maxHeight, mapOf(TextLeading to 0)) {
             knob.place(gap + (w * position).roundToInt(), gap)
             items.forEachIndexed { i, p -> p.place(gap + (w * i).roundToInt(), 0) }
         }
@@ -269,7 +269,7 @@ fun MenuValue(text: String, enabled: Boolean = true) {
     val color = if (enabled) Color.ink else Color.tertiary
     Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(text, Modifier.weight(1f, fill = false), color = color, align = TextAlign.End)
-        Icon("chevron.up.chevron.down", color = color)
+        Icon("chevron.up.chevron.down", font = LocalFont.current.let { it.copy(fontSize = it.fontSize * .84f) }, color = color)
     }
 }
 

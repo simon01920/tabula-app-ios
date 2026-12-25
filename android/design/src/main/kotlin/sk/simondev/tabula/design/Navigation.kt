@@ -61,6 +61,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.CancellationException
@@ -321,7 +322,7 @@ private fun ToolbarLayout(modifier: Modifier, leadingTitle: Boolean, leading: @C
 /** A glass capsule around several toolbar items (`ToolbarItemGroup`); items inside use [ToolbarItem]. */
 @Composable
 fun ToolbarGroup(modifier: Modifier = Modifier, content: @Composable () -> Unit) =
-    Row(modifier.height(44.dp).glass().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) { content() }
+    Row(modifier.height(44.dp).glass(), Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { content() }
 
 /** One item inside a [ToolbarGroup]: an icon (with [label] for TalkBack) or, without [icon], the text itself. */
 @Composable
@@ -329,7 +330,7 @@ fun ToolbarItem(icon: String?, label: String, onClick: () -> Unit, modifier: Mod
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     Box(
-        modifier.height(44.dp).widthIn(min = if (icon != null) 48.dp else 44.dp)
+        modifier.height(44.dp).widthIn(min = 43.dp)
             .clickable(source, null, enabled, role = Role.Button, onClick = onClick)
             .then(if (icon != null) Modifier.semantics { contentDescription = label } else Modifier)
             .alpha(if (pressed) .4f else 1f).padding(horizontal = if (icon != null) 0.dp else 12.dp),
@@ -339,7 +340,7 @@ fun ToolbarItem(icon: String?, label: String, onClick: () -> Unit, modifier: Mod
 
 @Composable
 private fun ToolbarLabel(icon: String?, label: String, enabled: Boolean, bold: Boolean, color: Color) {
-    val tint = if (enabled) color else Color.tertiary
+    val tint = if (enabled) color else Color.secondary.copy(alpha = .42f)
     if (icon != null) Icon(icon, font = Font.system(17.dp), color = tint)
     else Text(label, font = Font.system(17.dp).let { if (bold) it.semibold() else it }, color = tint, maxLines = 1)
 }
@@ -432,21 +433,21 @@ private fun TabBar(tabs: List<TabItem>, selection: Int, onSelect: (Int) -> Unit,
                 val color = if (i == selection) Color.ink else Color.primary.copy(alpha = .94f)
                 Column(Modifier.tab(tab.title, i == selection) { onSelect(i) }, Arrangement.Top, Alignment.CenterHorizontally) {
                     Box(Modifier.padding(top = 7.dp).height(26.dp), Alignment.Center) { Icon(tab.icon, font = Font.system(18.6.dp), color = color) }
-                    Text(tab.title, Modifier.padding(top = 2.5.dp), Font.system(10.dp).semibold(), color, maxLines = 1, minScale = .7f)
+                    Text(tab.title, Modifier.padding(top = 2.5.dp), Font.system(10.dp).semibold().copy(letterSpacing = .025.em), color, maxLines = 1, minScale = .7f)
                 }
             }
         },
         modifier.widthIn(max = 420.dp).fillMaxWidth().height(62.dp).glass(),
     ) { measurables, constraints ->
-        val inset = 4.dp.roundToPx(); val w = minOf(pill.roundToPx(), (constraints.maxWidth - 2 * inset) / tabs.size + 14.dp.roundToPx()); val h = constraints.maxHeight - 2 * inset
-        val pitch = (constraints.maxWidth - 2f * inset - w) / (tabs.size - 1).coerceAtLeast(1)
+        val inset = 4.dp.roundToPx(); val side = 5.2.dp.roundToPx(); val w = minOf(pill.roundToPx(), (constraints.maxWidth - 2 * side) / tabs.size + 14.dp.roundToPx()); val h = constraints.maxHeight - 2 * inset
+        val pitch = (constraints.maxWidth - 2f * side - w) / (tabs.size - 1).coerceAtLeast(1)
         // Neighbouring pills overlap, the touch areas do not.
         val touch = minOf(w, pitch.toInt())
         val background = measurables[0].measure(androidx.compose.ui.unit.Constraints.fixed(w, h))
         val items = measurables.drop(1).map { it.measure(androidx.compose.ui.unit.Constraints.fixed(touch, h)) }
         layout(constraints.maxWidth, constraints.maxHeight) {
-            background.place(inset + (pitch * position).roundToInt(), inset)
-            items.forEachIndexed { i, p -> p.place(inset + (pitch * i).roundToInt() + (w - touch) / 2, inset) }
+            background.place(side + (pitch * position).roundToInt(), inset)
+            items.forEachIndexed { i, p -> p.place(side + (pitch * i).roundToInt() + (w - touch) / 2, inset) }
         }
     }
 }

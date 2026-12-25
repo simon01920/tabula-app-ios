@@ -70,7 +70,7 @@ private fun PickerCapsule(text: String, label: String, enabled: Boolean, panel: 
     val anchor = remember { arrayOf(Rect.Zero) }
     Box(
         Modifier.onGloballyPositioned { anchor[0] = it.boundsInRoot() }.clickable(null, null, enabled, role = Role.Button) { open = true }
-            .semantics { contentDescription = "$label, $text" }.background(Color.fill, CapsuleShape).heightIn(min = 34.dp).padding(horizontal = 11.dp, vertical = 5.dp),
+            .semantics { contentDescription = "$label, $text" }.background(Color.fill, CapsuleShape).heightIn(min = 36.dp).padding(horizontal = 12.dp, vertical = 5.dp),
         Alignment.Center,
     ) { Text(text, Modifier.clearAndSetSemantics {}, color = if (!enabled) Color.tertiary else if (open) Color.ink else Color.primary, maxLines = 1) }
     AnchoredPanel(open, { anchor[0] }, { open = false }, width = null) { panel() }

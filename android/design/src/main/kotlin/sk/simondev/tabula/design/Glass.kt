@@ -47,12 +47,12 @@ fun Modifier.glass(shape: ContinuousRoundedCornerShape = CapsuleShape, tint: Col
         GlassStyle.regular.then {
             shape(shape)
             backgroundColor(if (traits.isDark) Color(0xFF1C1C1E) else Color.White)
-            tint(if (tint != Color.Unspecified) tint else if (traits.isDark) Color(0xA63A3A3E) else Color(0xC7FCFCFD))
+            tint(if (tint != Color.Unspecified) tint else if (traits.isDark) Color(0xA63A3A3E) else Color(0x99FCFCFF))
+            edgeOutline(if (traits.isDark) Color.White.copy(alpha = .14f) else Color.Black.copy(alpha = .22f), .5.dp, .45f)
             optics { copy(blurRadius = OpticalSizeValue.Fixed(5.dp)) }
         }
     }
     return shadowed.hazeGlass(HazeInput.Backdrop(source), style)
-        .border(.5.dp, if (traits.isDark) Color.White.copy(alpha = .16f) else Color.Black.copy(alpha = .16f), shape)
 }
 
 /** The blurred material behind a bar when content scrolls under it. */

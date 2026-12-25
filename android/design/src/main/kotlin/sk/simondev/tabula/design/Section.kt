@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.HorizontalAlignmentLine
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
@@ -47,6 +48,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.glass.ContinuousRoundedCornerShape
 import kotlinx.coroutines.launch
+
+/** Reports at most one text line of height, so icons and switches do not make a row taller than its text does. */
+@Composable
+internal fun Modifier.overhangs(): Modifier {
+    val line = LocalFont.current.lineHeight
+    return layout { m, c -> val p = m.measure(c.copy(minHeight = 0)); val h = minOf(p.height, line.roundToPx()); layout(p.width, h) { p.place(0, (h - p.height) / 2) } }
+}
 
 /** True for the content of a list row ([Label] and the pickers look different there). */
 internal val LocalInRow = staticCompositionLocalOf { false }

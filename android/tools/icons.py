@@ -132,11 +132,11 @@ def arrowhead(x, y, rot, s=1.0): return F("M0,-3.4 L4.6,0 a.0 .0 0 0 1 0 0 L0,3.
 repeat = P("M-9.6,1.2 V-1.2 a3.8 3.8 0 0 1 3.8 -3.8 H3.4") + arrowhead(3.4, -5, 0) + P("M9.6,-1.2 V1.2 a3.8 3.8 0 0 1 -3.8 3.8 H-3.4") + arrowhead(-3.4, 5, 180)
 def gear(fill):
     n, r1, r2, g = 8, 7.9, 10.6, C(0, 0, 8.3)
-    for i in range(n): g = g + R(-2.3, -10.8, 4.6, 6, 1.5).t(1, 0, 0, i * 360 / n)
+    for i in range(n): g = g + R(-2.6, -10.9, 5.2, 6, 2.1).t(1, 0, 0, i * 360 / n)
     return g - C(0, 0, 3.7) if fill else (g - (C(0, 0, 6.8) + sum((R(-.9, -9.3, 1.8, 6, .6).t(1, 0, 0, i * 45) for i in range(8)), G()))) + O(0, 0, 3.2)
 def sun(fill):
     g = C(0, 0, 5.1) if fill else O(0, 0, 4.4)
-    for i in range(8): g = g + L("0,-8.7 0,-10.9", 1.9 if fill else 1.7).t(1, 0, 0, i * 45)
+    for i in range(8): g = g + L("0,-8.6 0,-10.5", 1.9 if fill else 1.7).t(1, 0, 0, i * 45)
     return g
 pencil = F("M-9.4,9.4 C-9.9,9.6 -10.2,9.2 -10,8.7 L-8.4,5 L4.7,-8 L7.5,-5.2 L-5.6,7.8 Z").out(.2) + F("M5.6,-8.9 L7.2,-10.4 a1.98 1.98 0 0 1 2.8 2.8 L8.5,-6 Z").out(.1)
 pencil = pencil.t(.82)

@@ -171,7 +171,7 @@ fun Label(
     val inRow = LocalInRow.current
     Row(modifier, Arrangement.spacedBy(if (inRow) 16.dp else 6.dp), Alignment.CenterVertically) {
         // Icons are centred on one column; wide ones hang over it on both sides, so every title starts at the same x.
-        Box(if (inRow) Modifier.width(24.dp).wrapContentWidth(unbounded = true) else Modifier, Alignment.Center) { icon() }
+        Box(if (inRow) Modifier.width(24.dp).overhangs().wrapContentWidth(unbounded = true) else Modifier, Alignment.Center) { icon() }
         Box(Modifier.marksLeading(LabelTitleLeading)) { title() }
     }
 }

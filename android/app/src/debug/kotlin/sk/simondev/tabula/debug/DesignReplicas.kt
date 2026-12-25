@@ -61,7 +61,7 @@ fun ExamsReplica() = Tabs(3) {
 fun NewTaskReplica() {
     Box(Modifier.background(DesignTokens.Surface.page))
     Sheet(true, {}, listOf(Detent.Large), showsGrabber = true) {
-        NavigationPage("New Task", leading = { ToolbarButton(null, "Cancel", {}) }, trailing = { ToolbarButton(null, "Add", {}, enabled = false) }) {
+        NavigationPage("New Task", leading = { ToolbarButton(null, "Cancel", {}) }, trailing = { ToolbarButton(null, "Add", {}, enabled = false, bold = true) }) {
             Form {
                 Section { EditorTitleField("What do you need to do?", "", {}, missingHint = "Enter a title to save.") }
                 Section {
