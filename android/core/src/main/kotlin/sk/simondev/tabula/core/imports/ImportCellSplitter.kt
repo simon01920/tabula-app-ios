@@ -77,7 +77,7 @@ object ImportCellSplitter {
 
     private val bracketed = Regex("""[(\[]([^)\]]{1,12})[)\]]""")
     private val roomToken = Regex("""[A-Za-zÀ-ž]{0,2}[-.]?[0-9][A-Za-z0-9./-]{0,6}""")
-    private val ordinalToken = Regex("""\p{Nd}{1,2}\.""")
+    private val ordinalToken = Regex("""$DIGIT{1,2}\.""")
     private val personName =
         Regex("""\p{Lu}\p{Ll}+($WS\p{Lu}\p{Ll}+){1,2}|\p{Lu}\.$WS?\p{Lu}\p{Ll}+|\p{Lu}\p{Ll}+,?$WS\p{L}\.?""")
     private val teacherCode = Regex("""\p{Lu}\p{Ll}+""")
