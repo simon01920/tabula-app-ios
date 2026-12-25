@@ -49,6 +49,7 @@ object CalendarEnvironment {
 
     /** The locale's first weekday, including the system's "First day of week" preference (the `fw` keyword, Android 14+). */
     fun firstWeekday(of: Locale): Weekday = Weekday.of(weekdayKeywords.indexOf(of.getUnicodeLocaleType("fw")) + 1)
+        ?: Weekday.sunday.takeIf { of.country == "CN" } // as on iOS; newer ICU data says Monday
         ?: Weekday.of(WeekFields.of(of).firstDayOfWeek.value)!!
 
     /** The context for [settings] on a device in [deviceTimeZone] with [locale]. */

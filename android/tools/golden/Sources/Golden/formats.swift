@@ -62,3 +62,45 @@ func formats() -> [String: [String]] {
     }
     return result
 }
+
+/// Apple's ICU data has its own date patterns (sk "EEEE, d. MMMM y" instead of CLDR's "EEEE d. MMMM y"), so the Android app
+/// carries them for its languages. Kotlin source of `ApplePatterns`; "-h12" and "-h24" are the skeletons with a forced clock.
+func applePatterns() -> String {
+    let dates = ["yMd", "yMMMd", "yMMMMEEEEd", "MMMEEEd", "EEEd", "MMMd", "MMMMEEEEd", "yMMMEEEd"]
+    func pattern(_ skeleton: String, _ locale: Locale) -> String {
+        let pattern = DateFormatter.dateFormat(fromTemplate: skeleton, options: 0, locale: locale)!
+        return pattern.unicodeScalars.map { $0.value == 0xA0 || (0x2000...0x202F).contains($0.value) ? "\\u" + String(format: "%04x", $0.value) : String($0) }.joined()
+    }
+    var kotlin = """
+        // Written by android/tools/golden (run.sh formats). Do not edit.
+        package sk.simondev.tabula.logic.formatting
+
+        /** The date patterns of iOS per locale and ICU skeleton, where Apple's data can differ from Android's. */
+        internal object ApplePatterns {
+            val table: Map<String, Map<String, String>> = mapOf(
+
+        """
+    for name in formatLocales {
+        let locale = Locale(identifier: name)
+        kotlin += "        \"\(name.replacingOccurrences(of: "_", with: "-"))\" to mapOf(\n"
+        for skeleton in dates { kotlin += "            \"\(skeleton)\" to \"\(pattern(skeleton, locale))\",\n" }
+        for skeleton in ["yMMMdjmm", "yMMMMdjmm"] {
+            for cycle in [HourCycle.auto, .h12, .h24] {
+                let suffix = cycle == .auto ? "" : "-" + cycle.rawValue
+                let timed = TimetableFormatter.applying(cycle, to: locale)
+                // `Date.FormatStyle` keeps the hour as short as asked for where the template API pads it: 02:30 tells which.
+                let sample = Date(timeIntervalSince1970: 9_000).formatted(Date.FormatStyle(date: .long, time: .shortened, locale: timed, timeZone: TimeZone(identifier: "UTC")!))
+                let hours = sample.contains("02:30") ? "HH" : "H"
+                kotlin += "            \"\(skeleton)\(suffix)\" to \"\(pattern(skeleton, timed).replacingOccurrences(of: "HH", with: hours))\",\n"
+            }
+        }
+        kotlin += "        ),\n"
+    }
+    return kotlin + "    )\n}\n"
+}
+
+func writeFormats() throws {
+    try json(formats()).write(to: out.appending(path: "formats.json"))
+    try applePatterns().write(to: repo.appending(path: "android/logic/src/main/kotlin/sk/simondev/tabula/logic/formatting/ApplePatterns.kt"),
+                              atomically: true, encoding: .utf8)
+}
