@@ -133,7 +133,7 @@ Every new dependency needs a permissive licence, a line in "Dependencies" and a 
 
 ## Dependencies
 AndroidX, kotlinx (serialization, coroutines), ML Kit, Play services: platform equivalents of Apple frameworks.
-Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (ISC), Inter, Open Runde, JetBrains Mono (OFL). ZXing core (Apache-2.0): QR drawing. JUnit: tests only.
+Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (ISC), Inter, Open Runde, JetBrains Mono (OFL). ZXing core (Apache-2.0): QR drawing. JUnit: tests only. icu4j (Unicode/ICU licence): tests only, stands in for `android.icu`.
 
 ## Deviations
 (Each: what differs, why, what the user sees.)
@@ -146,6 +146,12 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Package names: `TimetableCore/Import` is `core.imports` and `TimetableUI/Import` is `logic.imports` (`import` is a Kotlin keyword).
 - Import: recognised text is normalised to NFC first, so results equal Swift's canonical string equality. A period header with an
   unreadable start but a readable end ("25:00-8:45") is handled; the Swift engine crashes on it (`ImportBellInference.printedLengths`).
+- Date, number and size texts: iOS 26 patterns are built in (`ApplePatterns.kt`), so they equal iOS where the phone's ICU is recent.
+  Kept differences: Japanese "12 KB" / "1 バイト" (iOS "12 kB", "1バイト"), no spaces round the dash of a Polish 12-hour range over noon.
+  Android 12 (ICU 69) also writes Hungarian 1234 as "1 234", Serbian 12-hour times with "пре подне", and other space characters.
+- Web links: a host that Java would change silently ("ß" to "ss") is refused instead of opened as another site.
+- `StrandedStoreMigration` does not exist here (there is only one store). `SampleContentRecord.stamps` is never missing.
+- Demo and sample tables also exist in release builds (iOS strips the translations there).
 - `ShareError`: the localized text is `.text` (`.message` belongs to `Throwable`).
 
 ## Open points from the wording pass (owner: whoever ports the screen)

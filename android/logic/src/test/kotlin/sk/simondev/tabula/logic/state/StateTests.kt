@@ -358,7 +358,7 @@ class DerivedStateTests {
         needed(null, same) shouldBe everything
         needed(same, inputs(database)) shouldBe nothing
         val otherData = database.copy(
-            tasks = database.tasks + TaskItem(newID(), Items.meta, "New"), exams = emptyList(),
+            tasks = database.tasks + TaskItem(newID(), ReminderFixture.meta, "New"), exams = emptyList(),
             settings = database.settings.copy(globalQuietHours = QuietHours(time("21:00"), time("07:00"))),
         )
         needed(same, inputs(otherData)) shouldBe nothing
@@ -383,7 +383,7 @@ class DerivedStateTests {
     }
 
     @Test fun keptResolversResolveTheNewDataIdentically() {
-        val after = database.copy(tasks = database.tasks + TaskItem(newID(), Items.meta, "Essay"))
+        val after = database.copy(tasks = database.tasks + TaskItem(newID(), ReminderFixture.meta, "Essay"))
         expect(!needed(inputs(database), inputs(after)).resolvers)
         val (old, new) = listOf(database, after).map { ScheduleResolver.all(it, inputs(after).context) }
         old.map { it.timetable.id } shouldBe new.map { it.timetable.id }

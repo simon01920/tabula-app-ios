@@ -66,25 +66,6 @@ class Store(var database: TabulaDatabase, node: Long = 0xA11, var now: Instant =
     }
 }
 
-/** Fixtures of the Swift reminder tests, also used by the editor tests. */
-object Items {
-    val today = SampleScenarios.today
-    val now = SampleScenarios.referenceNow // Tue 2026-10-13 10:20 Bratislava
-    val meta = EntityMeta.created(at = HLCTimestamp.zero)
-
-    fun uuid(n: Int): UUID = UUID.fromString("00000000-0000-4000-8000-%012d".format(Locale.ROOT, n))
-
-    val homework = TaskItem(EntityID(uuid(1)), meta, "Essay", TaskKind.homework, due = TaskDue.DateTime(today.adding(days = 3), time("08:00")))
-    val weekly = TaskItem(
-        EntityID(uuid(2)), meta, "Vocabulary", TaskKind.homework, due = TaskDue.Date(today.adding(days = 2)),
-        repeatRule = RepeatRule(RepeatFrequency.weekly),
-    )
-    val exam = Exam(EntityID(uuid(3)), meta, title = "Maths test", date = today.adding(days = 5), start = time("08:00"), room = "204")
-
-    fun database(tasks: List<TaskItem> = listOf(homework, weekly), exams: List<Exam> = listOf(exam)): TabulaDatabase =
-        SampleScenarios.secondary().database.copy(tasks = tasks, exams = exams)
-}
-
 /** Runs [body] with a new directory that is deleted afterwards. */
 fun <T> withTempDirectory(body: (File) -> T): T {
     val directory = Files.createTempDirectory("tabula-logic").toFile()

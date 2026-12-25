@@ -273,8 +273,10 @@ object ReminderHealthPresentation {
     }
 
     internal val keys = ReminderHealthStatus.entries.flatMap { listOf(statusKey(it), summaryKey(it)) } +
-        listOf("notification.sent", "notification.failed", "alarm.sent", "alarm.limit", "alarm.notAuthorized", "alarm.failed")
-            .map { "health.test.$it" }
+        listOf(
+            "health.test.notification.sent", "health.test.notification.failed", "health.test.alarm.sent", "health.test.alarm.limit",
+            "health.test.alarm.notAuthorized", "health.test.alarm.failed",
+        )
 }
 
 object ReminderUIKeys {
