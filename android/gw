@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Gradle wrapper for this PC: right JDK (JAVA_HOME points at Java 8) and at most two builds at once across worktrees.
+# Usage: bash android/gw :core:test
+export JAVA_HOME="${TABULA_JDK:-/c/Program Files/Android/Android Studio/jbr}"
+export ANDROID_HOME="${ANDROID_HOME:-$(cygpath -m "$LOCALAPPDATA")/Android/Sdk}"
+locks="${TMPDIR:-/tmp}/tabula-gradle"; mkdir -p "$locks"; slot=""
+while [ -z "$slot" ]; do
+  for i in 1 2; do
+    d="$locks/$i"
+    if mkdir "$d" 2>/dev/null; then echo $$ > "$d/pid"; slot="$d"; break; fi
+    p=$(cat "$d/pid" 2>/dev/null); if [ -n "$p" ] && ! kill -0 "$p" 2>/dev/null; then rm -f "$d/pid"; rmdir "$d" 2>/dev/null; fi
+  done
+  [ -z "$slot" ] && sleep 2
+done
+trap 'rm -f "$slot/pid"; rmdir "$slot"' EXIT
+cd "$(dirname "$0")" && ./gradlew --console=plain -q "$@"

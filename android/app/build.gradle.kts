@@ -1,0 +1,23 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+}
+android {
+    namespace = "sk.simondev.tabula"
+    compileSdk { version = release(37) }
+    defaultConfig {
+        applicationId = "sk.simondev.tabula"
+        minSdk = 31
+        targetSdk = 36
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+    buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }
+    buildFeatures { compose = true; buildConfig = true }
+}
+dependencies {
+    implementation(project(":design"))
+    implementation(libs.core.ktx)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.coroutines.android)
+}

@@ -1,0 +1,64 @@
+# Tabula for Android: porting contract
+
+A 1:1 native port of the iOS app (`App/`, `Packages/`, `WidgetExtension/`, `WatchApp/`) to Kotlin and Jetpack Compose.
+The Swift code is the spec. Same features, layout, texts, defaults, edge cases and file formats. When Swift and
+`docs/specs/` disagree, follow the Swift code and add a line to "Deviations". Never change anything outside `android/`.
+
+## Decisions (human, 2026-12-25)
+- `minSdk 31`, application ID `sk.simondev.tabula`. Work stays on local branch `android-port`; nothing is pushed.
+- Look: the iOS look (grouped lists, glass bars, sheets, wheels), NOT Material. No Material dependency on the phone.
+- iCloud sync becomes a private Google Drive app-data folder. It needs an OAuth client the human creates later; until
+  then the sync screen says honestly that it is not available. Backup files stay compatible with iOS.
+- SF Pro and SF Symbols may only ship on Apple platforms. We ship Inter (OFL) and our own vector icons.
+
+## Modules
+| Module | Ports | Kind |
+|---|---|---|
+| `:core` `sk.simondev.tabula.core.<folder>` | `TimetableCore/<Folder>` and its tests | JVM |
+| `:logic` `sk.simondev.tabula.logic.<folder>` | the files of `TimetableUI` without SwiftUI/UIKit, and their tests | JVM |
+| `:l10n` | generated from `Resources/Localizable.xcstrings` | Android |
+| `:design` `sk.simondev.tabula.design` | Theme, shared controls, iOS-style components, icons | Compose |
+| `:app` `sk.simondev.tabula.<folder>` | `App/Sources/<Folder>`, widgets, live updates | app |
+| `:wear` `sk.simondev.tabula.wear` | `WatchApp/` | Wear OS app |
+
+One Kotlin file per Swift file, same file and type names, so both sides stay easy to compare.
+Keep the why-comments that still apply; drop Apple API notes and phase history.
+
+## Swift to Kotlin
+| Swift | Kotlin |
+|---|---|
+| value `struct` | `data class` with `val`s, changed through `copy` |
+| `enum` with payload | `sealed interface` |
+| open vocabulary (keeps unknown raw values) | same semantics: unknown values survive decode and encode |
+| `Date` | `java.time.Instant` (milliseconds on the wire) |
+| `TimeZone` | `java.time.ZoneId` |
+| `UUID` | `java.util.UUID`; JSON text is UPPERCASE as in Swift |
+| typed `throws` | an exception class per Swift error type |
+| `@Observable` model | class with Compose `mutableStateOf` in `:app`; plain classes in `:logic` |
+| `Task`, `async` | coroutines; main thread = `Dispatchers.Main.immediate` |
+| ICU date formats | the interface in `:logic` Formatting: `android.icu` in the app, `icu4j` in tests |
+| `LocalizedText`, `String(localized:)` | the iOS catalog key through `context.l10n("key", args)`; never a literal text |
+
+Texts that name Apple things ("iCloud", "iPhone", "Siri") get Android wording in `android/l10n/overrides/<lang>.json`
+for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never edit generated files.
+
+## Proof
+- Port the Swift tests with the code: same names, same cases, same expected values. Do not weaken or skip one; if a case
+  cannot apply on Android, list it in your report with the reason.
+- `android/golden/` holds output of the real Swift engine (`android/tools/golden`). JSON, share text and plans must match.
+- UI: compare with the iOS screenshots at the same seed, language, theme and size. `android/tools/shot.sh` takes them on
+  the `Tabula_Ref` emulator, which has the iPhone's 1320x2868 at 3x. References: `android/reference-ios/screenshots`
+  (current) and `docs/ux-review/screens` (older, more screens; the Swift code wins).
+- A report without command output is not accepted. Say plainly what is not done or not checked.
+
+## Builds
+`bash android/gw <tasks>` (right JDK, at most two builds at once on this PC; it waits for a free slot). Build only the
+modules you changed. Do not start more daemons, do not raise memory, do not stop programs you did not start.
+Every new dependency needs a permissive licence, a line in "Dependencies" and a real reason.
+
+## Dependencies
+AndroidX, kotlinx (serialization, coroutines), ML Kit, Play services: platform equivalents of Apple frameworks.
+Haze (Apache-2.0): real-time glass. ZXing core (Apache-2.0): QR drawing. JUnit: tests only.
+
+## Deviations
+(Each: what differs, why, what the user sees.)
