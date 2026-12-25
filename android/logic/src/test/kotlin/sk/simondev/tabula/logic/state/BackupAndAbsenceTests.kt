@@ -8,6 +8,7 @@ import sk.simondev.tabula.core.calendar.*
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.presets.*
 import sk.simondev.tabula.core.schedule.*
+import sk.simondev.tabula.core.share.ShareExport
 import sk.simondev.tabula.core.support.*
 import sk.simondev.tabula.core.sync.*
 import sk.simondev.tabula.core.theme.*
@@ -23,6 +24,7 @@ import sk.simondev.tabula.logic.reminders.*
 import sk.simondev.tabula.logic.routing.*
 import sk.simondev.tabula.logic.samples.*
 import sk.simondev.tabula.logic.settings.*
+import sk.simondev.tabula.logic.sharing.importShared
 import sk.simondev.tabula.logic.state.*
 import sk.simondev.tabula.logic.tasks.*
 import sk.simondev.tabula.logic.theme.*
@@ -227,5 +229,12 @@ class AbsenceMutationTests {
         val marked = marked()
         SampleContent.impact(record, marked).addedByUser shouldBe 1 // the user's own record
         expect(apply(SampleContent.removalMutation(record, marked)!!, marked).absences.single().isDeleted)
+    }
+
+    /** Share import "Replace" deletes the replaced timetable, so its absences go with it. */
+    @Test fun replacingOnImportRemovesTheAbsences() {
+        val marked = marked()
+        val payload = ShareExport.makePayload(marked, tt, includeTasks = false).payload
+        expect(apply(DatabaseMutation.importShared(payload, replacing = tt), marked).absences.single().isDeleted)
     }
 }

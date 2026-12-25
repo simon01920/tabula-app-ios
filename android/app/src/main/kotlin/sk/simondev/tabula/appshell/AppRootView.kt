@@ -39,6 +39,7 @@ import sk.simondev.tabula.routing.LaunchRoute
 import sk.simondev.tabula.routing.RoutePlacement
 import sk.simondev.tabula.settings.SettingsRootView
 import sk.simondev.tabula.sync.FirstSyncAlert
+import sk.simondev.tabula.tasks.RescuedTaskEditor
 import sk.simondev.tabula.tasks.TasksRootView
 import sk.simondev.tabula.timetable.TimetableRootView
 import sk.simondev.tabula.today.TodayRootView
@@ -75,6 +76,7 @@ fun AppRootView(launchRoute: LaunchRoute) {
             LaunchedEffect(Unit) { appeared = true }
             LaunchView(onSwipeFinished = { held = true })
         }
+        if (model.phase == ShellPhase.Main) RescuedTaskEditor()
         LocalServices.current.cloudSync?.let { FirstSyncAlert(it) }
     }
 }

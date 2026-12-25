@@ -10,6 +10,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import sk.simondev.tabula.attachments.AttachmentsHost
+import sk.simondev.tabula.attachments.AttachmentsSection
+import sk.simondev.tabula.attachments.attachmentsBanner
+import sk.simondev.tabula.attachments.rememberAttachmentEditorSession
 import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.design.*
@@ -66,20 +70,23 @@ fun TaskEditorView(mode: TaskEditorMode, prefill: TaskPrefill? = null, prefillTi
 @Composable
 fun TaskEditorBody(initial: TaskDraft, startsDirty: Boolean = false) {
     val model = appModel
-    val attachments = remember { AttachmentEditorSession() }
+    val attachments = rememberAttachmentEditorSession()
     var showsReminderExplainer by remember { mutableStateOf(false) }
-    EditorScaffold(
+    AttachmentsHost(attachments, initial.attachments) { EditorScaffold(
         title = l10n(if (initial.isNew) "tasks.editor.title.new" else "tasks.editor.title.edit"),
         initial = initial,
         canSave = { it.canSave },
         save = { draft -> saveTask(draft, model) },
         isBusy = attachments.importingCount > 0,
         startsDirty = startsDirty,
+        bottomBar = attachmentsBanner(attachments),
         presentations = { _, _ ->
-            AttachmentsHost(attachments, initial.attachments)
             ReminderPermissionSheetHost(showsReminderExplainer) { showsReminderExplainer = false }
         },
-    ) { draft, edit -> TaskFormContent(draft, edit) { showsReminderExplainer = true } }
+    ) { draft, edit ->
+        SideEffect { attachments.draft = draft }
+        TaskFormContent(draft, edit) { showsReminderExplainer = true }
+    } }
 }
 
 /**

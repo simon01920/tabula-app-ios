@@ -225,6 +225,15 @@ class CycleWeekSelectionTests {
         logic.toggling(9, setOf(1), 4) shouldBe setOf(1)
     }
 
+    @Test fun listSelectionRoundTripsThroughTheModel() {
+        val three = timetable.copy(rotation = RotationScheme.WeekCycle(WeekCycle(3, WeekCycleAnchor.ReferenceWeek(later, 1))))
+        val draft = LessonDraft.of(anyLesson.copy(occurrence = anyLesson.occurrence.copy(cycleWeeks = null)), later)
+        val made = draft.copy(cycleWeeks = logic.toggling(1, logic.toggling(3, draft.cycleWeeks, 3), 3)).makeLesson(three)!!
+        made.occurrence.cycleWeeks shouldBe setOf(1, 3)
+        val reopened = LessonDraft.of(made, later).cycleWeeks
+        (1..3).map { logic.isChecked(it, reopened, 3) } shouldBe listOf(true, false, true)
+    }
+
     @Test fun weekNamesAreFullPhrasesNotConcatenations() {
         logic.name(1, listOf("A", "B")) shouldBe CycleWeekSelection.WeekName.Named("A")
         logic.name(2, listOf("Nepárny", "Párny")) shouldBe CycleWeekSelection.WeekName.Verbatim("Párny")

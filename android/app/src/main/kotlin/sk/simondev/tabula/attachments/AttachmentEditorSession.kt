@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -41,6 +42,8 @@ import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.logic.attachments.*
 import sk.simondev.tabula.logic.editors.EditorEntities
 import sk.simondev.tabula.logic.editors.EditorText
+import sk.simondev.tabula.logic.tasks.TaskDraft
+import sk.simondev.tabula.logic.tasks.TaskDraftRescue
 import sk.simondev.tabula.state.AppModel
 import java.io.File
 import java.time.Instant
@@ -89,6 +92,12 @@ class AttachmentEditorSession(private val context: Context, private val model: A
     internal var importError by mutableStateOf<String?>(null)
     /** A recording whose copy failed: kept until the user retries or deletes it. */
     internal var pendingVoiceNote by mutableStateOf<File?>(null)
+
+    /** The editor's current draft, kept in a file while another app (picker, viewer) is in front. */
+    var draft: TaskDraft? = null
+    private val rescue = draftRescue(model)
+    internal fun keepDraft() { draft?.let { rescue.keep(it, model.now) } }
+    internal fun forgetDraft() = rescue.forget()
 
     private var target: AttachmentsUpdate? = null
     private var refs: List<AttachmentRef> = emptyList()
@@ -168,6 +177,7 @@ class AttachmentEditorSession(private val context: Context, private val model: A
     /** Shows the stored file in another app (read access to this one file). Without a viewer for its type, the share sheet. */
     fun open(file: File) {
         player.stop()
+        keepDraft()
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
         val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(AttachmentFileName.pathExtension(file.name)) ?: "application/octet-stream"
         val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK
@@ -204,6 +214,7 @@ class AttachmentEditorSession(private val context: Context, private val model: A
     }
 
     internal fun openLink(url: String) = try {
+        keepDraft()
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: ActivityNotFoundException) {
     }
@@ -314,6 +325,8 @@ class AttachmentEditorSession(private val context: Context, private val model: A
     }
 }
 
+internal fun draftRescue(model: AppModel) = TaskDraftRescue(File(model.environment.storeDirectory, "draft-rescue.json"))
+
 /** The session of the hosting editor; null when `AttachmentsSection` is used without [AttachmentsHost]. */
 val LocalAttachmentEditorSession = staticCompositionLocalOf<AttachmentEditorSession?> { null }
 
@@ -340,19 +353,25 @@ fun attachmentsBanner(session: AttachmentEditorSession): (@Composable () -> Unit
 fun AttachmentsHost(session: AttachmentEditorSession, initial: List<AttachmentRef>, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalAttachmentEditorSession provides session, content = content)
 
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(session) {
         session.begin(initial)
-        onDispose { session.end() }
+        onDispose {
+            // Closed by the user, not taken down with the activity behind another app.
+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) session.forgetDraft()
+            session.end()
+        }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { session.player.stop() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { session.forgetDraft() }   // back from the other app
 
     val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let(session::importPhoto) }
     val documents = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { it.forEach(session::importFile) }
     LaunchedEffect(session.showPhotoPicker) {
-        if (session.showPhotoPicker) { session.showPhotoPicker = false; photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+        if (session.showPhotoPicker) { session.showPhotoPicker = false; session.keepDraft(); photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     }
     LaunchedEffect(session.showFilePicker) {
-        if (session.showFilePicker) { session.showFilePicker = false; runCatching { documents.launch(arrayOf("*/*")) } }   // no document picker installed
+        if (session.showFilePicker) { session.showFilePicker = false; session.keepDraft(); runCatching { documents.launch(arrayOf("*/*")) } }   // no document picker installed
     }
 
     Sheet(session.showRecorder, { session.showRecorder = false }) { VoiceNoteRecorderSheet(session::importVoiceNote) }
