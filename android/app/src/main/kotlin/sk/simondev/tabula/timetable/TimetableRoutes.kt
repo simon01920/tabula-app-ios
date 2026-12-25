@@ -16,6 +16,7 @@ import sk.simondev.tabula.routing.RoutePlacement
 import sk.simondev.tabula.routing.RouteProvider
 import sk.simondev.tabula.state.AppModel
 import sk.simondev.tabula.timetable.export.ExportSheet
+import sk.simondev.tabula.timetable.export.exportDetents
 
 object TimetableRoutes : RouteProvider {
     private val tab = RoutePlacement.TabRoot(AppTab.timetable)
@@ -35,7 +36,7 @@ object TimetableRoutes : RouteProvider {
         AppRoute("timetable.lesson-absent", sheet) { LessonDetailRoute(LessonDetailTarget.absentSample(appModel)) },
         AppRoute("timetable.grid-selected", tab) { TimetableRootView(TimetableViewKind.grid, opensSampleLesson = true) },
         AppRoute("timetable.quick-add", RoutePlacement.Sheet(AppTab.timetable, quickAddDetents)) { QuickAddRoute() },
-        AppRoute("export.sheet", sheet) { ExportSheet() },
+        AppRoute("export.sheet", RoutePlacement.Sheet(AppTab.timetable, exportDetents)) { ExportSheet() },
     )
 }
 

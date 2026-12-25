@@ -1,9 +1,11 @@
 package sk.simondev.tabula.debug
 
 import androidx.compose.runtime.Composable
+import sk.simondev.tabula.imports.ImportEval
 
 /** Routes for `android/tools/shot.sh`. The design gallery's parts can be opened one by one. */
 val debugScreens: Map<String, @Composable () -> Unit> = mapOf(
+    "debug.import-eval" to { ImportEval() },
     "debug.design" to { DesignGallery(0) },
     "debug.design.controls" to { DesignGallery(1) },
     "debug.design.icons" to { DesignGallery(2) },

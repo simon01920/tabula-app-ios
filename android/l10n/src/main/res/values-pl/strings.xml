@@ -712,6 +712,8 @@
     <string name="export_file_week" formatted="false">"tydzień %1$d"</string>
     <string name="export_image_footer" formatted="false">"Obraz mieści najwyżej 6 stron. Aby wyeksportować więcej, użyj PDF."</string>
     <string name="export_menu" formatted="false">"Eksportuj…"</string>
+    <string name="export_output_save" formatted="false">"Zapisz jako plik…"</string>
+    <string name="export_output_share" formatted="false">"Udostępnij…"</string>
     <string name="export_pro_footer" formatted="false">"Eksport jest częścią Tabula Pro."</string>
     <string name="export_range_custom" formatted="false">"Własne daty"</string>
     <string name="export_range_from" formatted="false">"Od"</string>
@@ -799,6 +801,7 @@
     <string name="import_capture_file" formatted="false">"Wybierz plik"</string>
     <string name="import_capture_footer" formatted="false">"Tekst jest odczytywany na tym urządzeniu. Nic nie jest wysyłane."</string>
     <string name="import_capture_headline" formatted="false">"Ze zdjęcia plan lekcji"</string>
+    <string name="import_capture_latinOnly" formatted="false">"Można odczytać tylko alfabet łaciński. Plany lekcji w cyrylicy, grece, chińskim, japońskim i innych pismach trzeba wpisać ręcznie."</string>
     <string name="import_capture_message" formatted="false">"Zeskanuj wydrukowany plan albo wybierz zrzut ekranu lub PDF. Wszystko sprawdzisz przed zapisaniem."</string>
     <string name="import_capture_photo" formatted="false">"Wybierz zdjęcie"</string>
     <string name="import_capture_scan" formatted="false">"Skanuj dokument"</string>
@@ -1648,6 +1651,7 @@
     <string name="share_import_error_title" formatted="false">"Nie można otworzyć tego planu"</string>
     <string name="share_import_link_footer" formatted="false">"Skopiowano link Tabuli z wiadomości? Wklej go tutaj."</string>
     <string name="share_import_link_header" formatted="false">"Link"</string>
+    <string name="share_import_link_paste" formatted="false">"Wklej"</string>
     <string name="share_import_loading" formatted="false">"Otwieranie planu…"</string>
     <string name="share_import_menu" formatted="false">"Importuj plan…"</string>
     <string name="share_import_photo" formatted="false">"Wybierz zdjęcie kodu QR"</string>

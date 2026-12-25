@@ -640,6 +640,8 @@
     <string name="export_file_week" formatted="false">"第%1$d周"</string>
     <string name="export_image_footer" formatted="false">"一张图片最多包含6页。如需更多，请使用PDF。"</string>
     <string name="export_menu" formatted="false">"导出…"</string>
+    <string name="export_output_save" formatted="false">"存储为文件…"</string>
+    <string name="export_output_share" formatted="false">"共享…"</string>
     <string name="export_pro_footer" formatted="false">"导出属于 Tabula Pro。"</string>
     <string name="export_range_custom" formatted="false">"自定义日期"</string>
     <string name="export_range_from" formatted="false">"从"</string>
@@ -727,6 +729,7 @@
     <string name="import_capture_file" formatted="false">"选择文件"</string>
     <string name="import_capture_footer" formatted="false">"文字在这台设备上识别，不会上传任何内容。"</string>
     <string name="import_capture_headline" formatted="false">"从照片到课程表"</string>
+    <string name="import_capture_latinOnly" formatted="false">"只能识别拉丁字母。中文、日文、西里尔文、希腊文等文字的课程表需要手动输入。"</string>
     <string name="import_capture_message" formatted="false">"扫描打印的课程表，或选择截屏或 PDF。保存前你可以检查所有内容。"</string>
     <string name="import_capture_photo" formatted="false">"选择照片"</string>
     <string name="import_capture_scan" formatted="false">"扫描文稿"</string>
@@ -1450,6 +1453,7 @@
     <string name="share_import_error_title" formatted="false">"无法打开此课程表"</string>
     <string name="share_import_link_footer" formatted="false">"从消息中复制了 Tabula 链接？请粘贴到这里。"</string>
     <string name="share_import_link_header" formatted="false">"链接"</string>
+    <string name="share_import_link_paste" formatted="false">"粘贴"</string>
     <string name="share_import_loading" formatted="false">"正在打开课程表…"</string>
     <string name="share_import_menu" formatted="false">"导入课程表…"</string>
     <string name="share_import_photo" formatted="false">"选择二维码照片"</string>

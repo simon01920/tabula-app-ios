@@ -54,7 +54,7 @@ fun OnboardingRootView(step: OnboardingStep = OnboardingStep.schoolType, prefill
         }
     }) { SchoolTypeStep(flow) }
     Alert(l10n("onboarding.error.title"), flow.failureShown, { flow.failureShown = false }, l10n("onboarding.error.message"), listOf(AlertAction(l10n("onboarding.error.ok"))))
-    ShareImportDuringOnboarding()
+    ShareImportDuringOnboarding(flow.draft.profile)
 }
 
 /**
@@ -62,7 +62,7 @@ fun OnboardingRootView(step: OnboardingStep = OnboardingStep.schoolType, prefill
  * taken out at once, so the tabs never show it again after the import finished onboarding. A newer link replaces an open one.
  */
 @Composable
-private fun ShareImportDuringOnboarding() {
+private fun ShareImportDuringOnboarding(profile: UserProfile?) {
     val navigation = appNavigation
     var pending by remember { mutableStateOf<AppNavigation.PendingImport?>(null) }
     LaunchedEffect(navigation.pendingImport?.id) {
@@ -70,7 +70,7 @@ private fun ShareImportDuringOnboarding() {
         navigation.dropPendingImport()
         pending = next
     }
-    Sheet(pending, { pending = null }) { androidx.compose.runtime.key(it.id) { ShareImportView(it.inbound) } }
+    Sheet(pending, { pending = null }) { androidx.compose.runtime.key(it.id) { ShareImportView(it.inbound, profile) } }
 }
 
 @Composable
@@ -136,5 +136,5 @@ private fun StartStep(flow: OnboardingFlow) {
             OnboardingTextButton(l10n("onboarding.start.importPhoto"), { importingPhoto = true }, "doc.viewfinder", Font.subheadline, l10n("onboarding.start.importPhoto.detail"))
         }
     }
-    Sheet(importingPhoto, { importingPhoto = false }) { PhotoImportView() }
+    Sheet(importingPhoto, { importingPhoto = false }) { PhotoImportView(flow.draft.profile) }
 }
