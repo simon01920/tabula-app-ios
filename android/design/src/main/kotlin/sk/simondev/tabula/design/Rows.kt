@@ -96,7 +96,7 @@ fun DisclosureChevron(modifier: Modifier = Modifier, color: Color = Color.tertia
 
 /** `NavigationLink { destination } label: { label }`. Needs a [NavigationStack] around it. */
 @Composable
-fun NavigationLink(destination: @Composable () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, label: @Composable () -> Unit) {
+fun NavigationLink(destination: @Composable () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, label: @Composable () -> Unit) {
     val navigator = LocalNavigator.current
     val page = navigator?.rememberPage(destination)
     NavigationRow({ if (page != null) navigator.push(page) }, modifier, enabled, label = label)
@@ -104,7 +104,7 @@ fun NavigationLink(destination: @Composable () -> Unit, modifier: Modifier = Mod
 
 /** A row with a chevron that runs [onClick] (`Button` styled as a link, `NavigationLink(value:)`). */
 @Composable
-fun NavigationRow(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, onLongClick: (() -> Unit)? = null, label: @Composable () -> Unit) =
+fun NavigationRow(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, onLongClick: (() -> Unit)? = null, label: @Composable () -> Unit) =
     TapRow(onClick, modifier, enabled, onLongClick = onLongClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { label() }
@@ -115,7 +115,7 @@ fun NavigationRow(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: B
 /** `Button` as a whole row: tinted text, or red with [destructive]. */
 @Composable
 fun ButtonRow(
-    title: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: String? = null, enabled: Boolean = true,
+    title: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: String? = null, enabled: Boolean = LocalEnabled.current,
     destructive: Boolean = false, centered: Boolean = false, font: TextStyle = LocalFont.current,
 ) {
     val color = if (!enabled) Color.tertiary else if (destructive) Color.red else Color.ink
@@ -143,7 +143,7 @@ fun DisclosureGroup(expanded: Boolean, onExpandedChange: (Boolean) -> Unit, labe
 internal var openSwipeRow by mutableStateOf<Any?>(null)
 
 /** One button of [SwipeActions]; also a TalkBack action and usable for a context menu. */
-data class SwipeAction(val title: String, val icon: String, val color: Color, val onClick: () -> Unit)
+data class SwipeAction(val title: String, val icon: String?, val color: Color, val onClick: () -> Unit)
 
 /**
  * `.swipeActions(edge:allowsFullSwipe:)`. Direct child of a [Section]; the content is the whole row (use [TapRow] or
@@ -210,8 +210,8 @@ fun SwipeActions(
                         Alignment.Center,
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(a.icon, font = Font.system(15.dp), color = Color.White)
-                            Text(a.title, font = Font.system(11.dp).medium(), color = Color.White, maxLines = 1, minScale = .7f)
+                            if (a.icon != null) Icon(a.icon, font = Font.system(15.dp), color = Color.White)
+                            Text(a.title, font = Font.system(if (a.icon == null) 15.dp else 11.dp).medium(), color = Color.White, maxLines = 1, minScale = .7f)
                         }
                     }
                 }

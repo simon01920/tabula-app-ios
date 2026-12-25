@@ -16,7 +16,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 
-/** The iOS text styles: point size at each Dynamic Type step (xS, S, M, L, xL, xxL, xxxL, AX1 … AX5) and the line height at L. */
+/** The iOS text styles: point size at each Dynamic Type step (xS, S, M, L, xL, xxL, xxxL, AX1 … AX5) and the distance between the lines of a paragraph at L.
+ * One line is only as high as the font (1.193 x size): SwiftUI adds the rest of the leading between lines, not around them. */
 enum class FontRole(val lineHeight: Float, val weight: FontWeight, vararg val sizes: Int) {
     LargeTitle(41f, FontWeight.Normal, 31, 32, 33, 34, 36, 38, 40, 44, 48, 52, 56, 60),
     Title(34f, FontWeight.Normal, 25, 26, 27, 28, 30, 32, 34, 38, 43, 48, 53, 58),
@@ -62,7 +63,7 @@ internal class FontTable(private val density: Density, private val typeSize: Dyn
             fontSize = size.dp.toSp(), lineHeight = (lineHeight / size).em, fontWeight = weight,
             fontFamily = inter(size), letterSpacing = tracking(size).em,
             platformStyle = PlatformTextStyle(includeFontPadding = false),
-            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+            lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both),
         )
     }
 }

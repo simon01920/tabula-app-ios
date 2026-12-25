@@ -199,6 +199,10 @@ private fun ContentDrawScope.drawRows(rows: RowLines, fill: Color, line: Color, 
     }
 }
 
+/** `.frame(minHeight: 44)` on the content of a row: for plain rows, and for the tappable ones ([TapRow], [ButtonRow], [NavigationRow]). */
+val TallRow = Modifier.heightIn(min = 44.dp)
+val TallTapRow = Modifier.heightIn(min = 74.dp)
+
 /** iOS row highlight while a finger is on it. */
 internal object PressHighlight : IndicationNodeFactory {
     override fun create(interactionSource: InteractionSource): DelegatableNode = HighlightNode(interactionSource)
@@ -226,7 +230,7 @@ private class HighlightNode(private val source: InteractionSource) : Modifier.No
 fun TapRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true,
+    enabled: Boolean = LocalEnabled.current,
     role: Role? = Role.Button,
     insets: PaddingValues = RowInsets,
     onLongClick: (() -> Unit)? = null,

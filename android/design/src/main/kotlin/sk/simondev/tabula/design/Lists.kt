@@ -46,6 +46,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -53,6 +54,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
@@ -78,6 +80,15 @@ private fun Modifier.trimsFirstSection(largeTitle: Boolean) = layout { measurabl
     layout(p.width, (p.height - trim).coerceAtLeast(0)) { p.place(0, -trim) }
 }
 
+/** Tapping the selected tab again scrolls its visible root page up. */
+@Composable
+private fun ScrollsToTop(scroll: suspend () -> Unit) {
+    val taps = LocalTabReselect.current
+    val active = LocalIsActive.current
+    val seen = remember { intArrayOf(taps) }
+    LaunchedEffect(taps) { if (seen[0] != taps) { seen[0] = taps; if (active) scroll() } }
+}
+
 /** SwiftUI `ScrollView` as the content of a page: free content, the large title scrolls with it. */
 @Composable
 fun ScrollView(
@@ -89,6 +100,7 @@ fun ScrollView(
 ) {
     val page = LocalPageScroll.current
     val safe = listArea()
+    ScrollsToTop { state.animateScrollTo(0) }
     if (page != null) LaunchedEffect(page, state) { snapshotFlow { state.value }.collect { page.offset.intValue = it; openSwipeRow = null } }
     Column(modifier.fillMaxSize().verticalScroll(state).padding(safe.start, safe.top, safe.end, safe.bottom)) {
         page?.largeTitle?.invoke()
@@ -109,7 +121,7 @@ fun Form(modifier: Modifier = Modifier, state: ScrollState = rememberScrollState
 /** A column that trims its first non-empty child. */
 @Composable
 private fun FirstTrimColumn(largeTitle: Boolean, content: @Composable () -> Unit) =
-    androidx.compose.ui.layout.Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
+    Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
         val placeables = measurables.map { it.measure(constraints.copy(minHeight = 0)) }
         val first = placeables.firstOrNull { it.height > 0 }
         val header = first?.get(FirstSectionTrim) ?: AlignmentLine.Unspecified
@@ -126,6 +138,7 @@ private fun FirstTrimColumn(largeTitle: Boolean, content: @Composable () -> Unit
 fun GroupedList(modifier: Modifier = Modifier, state: LazyListState = rememberLazyListState(), content: ListScope.() -> Unit) {
     val page = LocalPageScroll.current
     val safe = listArea()
+    ScrollsToTop { state.animateScrollToItem(0) }
     if (page != null) LaunchedEffect(page, state) {
         snapshotFlow { if (state.firstVisibleItemIndex == 0) state.firstVisibleItemScrollOffset else 100_000 }.collect { page.offset.intValue = it; openSwipeRow = null }
     }
@@ -175,6 +188,26 @@ class ListScope internal constructor(private val lazy: LazyListScope, private va
     /** Content outside any card (a banner, a full-width button). */
     fun item(key: Any? = null, content: @Composable () -> Unit) { count++; lazy.item(key) { content() } }
 }
+
+/** `.disabled(_:)` on a container. */
+@Composable
+fun Disabled(disabled: Boolean, content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalEnabled provides (LocalEnabled.current && !disabled), content = content)
+
+/** `LazyVGrid(columns: [GridItem(.adaptive(minimum:))])` for a few items: as many equal columns as fit. */
+@Composable
+fun AdaptiveGrid(minimum: Dp, modifier: Modifier = Modifier, spacing: Dp = 8.dp, content: @Composable () -> Unit) =
+    Layout(content, modifier.fillMaxWidth()) { measurables, constraints ->
+        val gap = spacing.roundToPx()
+        val columns = ((constraints.maxWidth + gap) / (minimum.roundToPx() + gap)).coerceAtLeast(1)
+        val width = (constraints.maxWidth - gap * (columns - 1)) / columns
+        val rows = measurables.map { it.measure(Constraints(width, width)) }.chunked(columns)
+        val heights = rows.map { row -> row.maxOf { it.height } }
+        layout(constraints.maxWidth, heights.sum() + gap * (rows.size - 1).coerceAtLeast(0)) {
+            var y = 0
+            rows.forEachIndexed { r, row -> row.forEachIndexed { c, p -> p.place(c * (width + gap), y) }; y += heights[r] + gap }
+        }
+    }
 
 /** `Divider()`. */
 @Composable

@@ -77,7 +77,7 @@ enum class ControlSize { Regular, Large }
 @Composable
 fun Button(
     onClick: () -> Unit, modifier: Modifier = Modifier, style: ButtonStyle = ButtonStyle.Borderless, size: ControlSize = ControlSize.Regular,
-    enabled: Boolean = true, destructive: Boolean = false, tint: Color = Color.Unspecified, label: @Composable () -> Unit,
+    enabled: Boolean = LocalEnabled.current, destructive: Boolean = false, tint: Color = Color.Unspecified, label: @Composable () -> Unit,
 ) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
@@ -106,12 +106,12 @@ fun Button(
 @Composable
 fun Button(
     title: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: String? = null, style: ButtonStyle = ButtonStyle.Borderless,
-    size: ControlSize = ControlSize.Regular, enabled: Boolean = true, destructive: Boolean = false, font: TextStyle = LocalFont.current,
+    size: ControlSize = ControlSize.Regular, enabled: Boolean = LocalEnabled.current, destructive: Boolean = false, font: TextStyle = LocalFont.current,
 ) = Button(onClick, modifier, style, size, enabled, destructive) { if (icon == null) Text(title, font = font, align = TextAlign.Center) else Label(title, icon, font = font) }
 
 /** An icon button without glass inside content (`Button { } label: { Image }.buttonStyle(.borderless)`): 44dp target. */
 @Composable
-fun IconButton(icon: String, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, color: Color = Color.ink, font: TextStyle = LocalFont.current) {
+fun IconButton(icon: String, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, color: Color = Color.ink, font: TextStyle = LocalFont.current) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     Box(
@@ -125,11 +125,11 @@ fun IconButton(icon: String, label: String, onClick: () -> Unit, modifier: Modif
 
 /** `Toggle(isOn:) { label }`. */
 @Composable
-fun Toggle(title: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier, icon: String? = null, enabled: Boolean = true) =
+fun Toggle(title: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier, icon: String? = null, enabled: Boolean = LocalEnabled.current) =
     Toggle(checked, onChange, modifier, enabled) { if (icon == null) Text(title) else Label(title, icon) }
 
 @Composable
-fun Toggle(checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, label: @Composable () -> Unit) {
+fun Toggle(checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, label: @Composable () -> Unit) {
     val haptics = rememberHaptics()
     SpreadRow(
         modifier.toggleable(checked, null, null, enabled, Role.Switch) { haptics.impact(); onChange(it) },
@@ -159,11 +159,12 @@ fun Stepper(
 
 @Composable
 fun StepperButtons(onDecrement: () -> Unit, onIncrement: () -> Unit, canDecrement: Boolean = true, canIncrement: Boolean = true, valueText: String = "") {
+    val enabled = LocalEnabled.current
     val less = l10n("system.decrease"); val more = l10n("system.increase")
     Row(Modifier.size(93.dp, 32.dp).background(Color.fill, CapsuleShape), verticalAlignment = Alignment.CenterVertically) {
-        StepButton("minus", less, valueText, canDecrement, onDecrement, Modifier.weight(1f))
+        StepButton("minus", less, valueText, enabled && canDecrement, onDecrement, Modifier.weight(1f))
         Box(Modifier.size(1.dp, 24.dp).background(Color.tertiary))
-        StepButton("plus", more, valueText, canIncrement, onIncrement, Modifier.weight(1f))
+        StepButton("plus", more, valueText, enabled && canIncrement, onIncrement, Modifier.weight(1f))
     }
 }
 
@@ -204,7 +205,7 @@ fun ValueStepper(title: String, value: Int, onChange: (Int) -> Unit, range: IntR
 
 /** `Picker(.segmented)`. Never scales with the text size; use [AdaptiveSegmentedPicker] for translated words. */
 @Composable
-fun <T> SegmentedPicker(options: List<T>, selection: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, title: (T) -> String) {
+fun <T> SegmentedPicker(options: List<T>, selection: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, title: (T) -> String) {
     val index = options.indexOf(selection)
     val position by animateFloatAsState(index.coerceAtLeast(0).toFloat(), spring(.85f, 600f))
     val haptics = rememberHaptics()
@@ -246,7 +247,7 @@ fun <T> AdaptiveSegmentedPicker(label: String, options: List<T>, selection: T, o
 /** `Picker(.menu)` in a form row: label left, tinted value with up/down chevrons right. [icon]: symbol before an option. */
 @Composable
 fun <T> MenuPicker(
-    label: String, options: List<T>, selection: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+    label: String, options: List<T>, selection: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current,
     labelIcon: String? = null, showsLabel: Boolean = true, optionIcon: ((T) -> String?)? = null, title: (T) -> String,
 ) {
     val value: @Composable () -> Unit = {
@@ -258,14 +259,14 @@ fun <T> MenuPicker(
 
 /** The value part of a menu picker, e.g. alone in a row (`labelsHidden()`). */
 @Composable
-fun <T> PickerMenu(options: List<T>, selection: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, optionIcon: ((T) -> String?)? = null, title: (T) -> String) =
+fun <T> PickerMenu(options: List<T>, selection: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, optionIcon: ((T) -> String?)? = null, title: (T) -> String) =
     Menu({ options.forEach { o -> MenuItem(title(o), optionIcon?.invoke(o), checked = o == selection) { onSelect(o) } } }, modifier, enabled) {
         MenuValue(title(selection), enabled)
     }
 
 /** Tinted text with the up/down chevrons (the look of a menu picker's value). */
 @Composable
-fun MenuValue(text: String, enabled: Boolean = true) {
+fun MenuValue(text: String, enabled: Boolean = LocalEnabled.current) {
     val color = if (enabled) Color.ink else Color.tertiary
     Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(text, Modifier.weight(1f, fill = false), color = color, align = if (AdaptiveLayout.isStacked) TextAlign.Start else TextAlign.End)
@@ -275,12 +276,12 @@ fun MenuValue(text: String, enabled: Boolean = true) {
 
 /** `Picker(.inline)`: one row per option with a checkmark. Use as content of a [Section]. */
 @Composable
-fun <T> InlinePicker(options: List<T>, selection: T, onSelect: (T) -> Unit, enabled: Boolean = true, optionIcon: ((T) -> String?)? = null, title: (T) -> String) =
+fun <T> InlinePicker(options: List<T>, selection: T, onSelect: (T) -> Unit, enabled: Boolean = LocalEnabled.current, optionIcon: ((T) -> String?)? = null, title: (T) -> String) =
     options.forEach { o -> CheckRow(o == selection, { onSelect(o) }, enabled = enabled) { val i = optionIcon?.invoke(o); if (i == null) Text(title(o)) else Label(title(o), i) } }
 
 /** A row with a trailing checkmark when [checked]. */
 @Composable
-fun CheckRow(checked: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable () -> Unit) =
+fun CheckRow(checked: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, content: @Composable () -> Unit) =
     TapRow(onClick, modifier.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = checked }, enabled, Role.RadioButton) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { content() }
@@ -290,7 +291,7 @@ fun CheckRow(checked: Boolean, onClick: () -> Unit, modifier: Modifier = Modifie
 
 /** `Picker(.navigationLink)`: value in grey with a chevron, options on a pushed page. */
 @Composable
-fun <T> LinkPicker(label: String, options: List<T>, selection: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, title: (T) -> String) =
+fun <T> LinkPicker(label: String, options: List<T>, selection: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, title: (T) -> String) =
     NavigationLink({
         val navigator = LocalNavigator.current
         NavigationPage(label) { GroupedList { rows(options, { options.indexOf(it) }) { o -> CheckRow(o == selection, { onSelect(o); navigator?.pop() }) { Text(title(o)) } } } }
