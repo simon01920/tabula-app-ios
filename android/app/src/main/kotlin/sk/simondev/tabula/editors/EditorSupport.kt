@@ -147,16 +147,16 @@ fun EditorUnavailableView(message: String, embedded: Boolean = false) {
 
 /** A time-of-day row with the app's 12/24-hour clock. */
 @Composable
-fun TimeRow(title: String, time: LocalTime, onChange: (LocalTime) -> Unit) =
-    TimePicker(title, time, onChange, appModel.formatter.is24Hour, shown = appModel.formatter.time(time))
+fun TimeRow(title: String, time: LocalTime, onChange: (LocalTime) -> Unit, modifier: Modifier = Modifier) =
+    TimePicker(title, time, onChange, modifier = modifier, is24Hour = appModel.formatter.is24Hour, shown = appModel.formatter.time(time))
 
 /** Whether the app shows a 24-hour clock (setting, else the device). */
 val TimetableFormatter.is24Hour: Boolean get() = formats.pattern("jmm", locale).any { it == 'H' || it == 'k' }
 
 /** A date row; the calendar starts with the app's first weekday. */
 @Composable
-fun DateRow(title: String, date: LocalDate, onChange: (LocalDate) -> Unit, range: ClosedRange<LocalDate>? = null) =
-    DatePicker(title, date, onChange, appModel.calendarContext.firstWeekday, range = range, shown = appModel.formatter.date(date))
+fun DateRow(title: String, date: LocalDate, onChange: (LocalDate) -> Unit, range: ClosedRange<LocalDate>? = null, modifier: Modifier = Modifier) =
+    DatePicker(title, date, onChange, modifier = modifier, firstWeekday = appModel.calendarContext.firstWeekday, range = range, shown = appModel.formatter.date(date))
 
 /** The rows of a time slot (period picker + span, or start / end). [schedule]: the default bell schedule, null for free-form. */
 @Composable

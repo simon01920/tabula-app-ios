@@ -116,7 +116,7 @@ See everything: `bash android/tools/shot.sh <out> debug.design` (more routes: `a
 | `NowMarker(size: .small)`, `HighlighterStroke()` | `NowMarker(size = NowMarkerSize.Small)`, the `Shape` `HighlighterStroke` |
 | `SubjectBadge(subject:size:)`, `LessonStatusBadge`, `ProBadge()` | `SubjectBadge(color, symbol, name, shortName, size = 32.dp)`, `LessonStatusBadge(text, symbol, tint)`, `ProBadge()` |
 | chip, notice card | `Chip(text, icon = "checklist")`, `Banner(title, text, icon = "bell.badge", onClose = { })` |
-| `AdaptiveStack(spacing: 12) { }` | `AdaptiveStack(spacing = 12.dp) { }` |
+| `AdaptiveStack(spacing: 12) { }` | `AdaptiveStack(spacing = 12.dp) { }`; a child with `maxWidth: .infinity`: `Modifier.expands()` |
 | `.glassEffect()` | `Modifier.glass(ContinuousShape(20.dp))` |
 | `.sensoryFeedback(.success, trigger:)` | `SensoryFeedback(added)`; `rememberHaptics().impact()` |
 
