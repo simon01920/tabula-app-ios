@@ -5,7 +5,12 @@ import sk.simondev.tabula.core.model.EntityID
 import sk.simondev.tabula.core.model.Exam as ExamEntity
 import sk.simondev.tabula.core.model.OccurrenceID
 import sk.simondev.tabula.core.model.TaskItem
+import sk.simondev.tabula.core.reminders.ReminderAction
 import sk.simondev.tabula.core.reminders.ReminderSource
+import sk.simondev.tabula.logic.state.DatabaseMutation
+import sk.simondev.tabula.logic.state.completeExam
+import sk.simondev.tabula.logic.state.completeTask
+import java.time.Instant
 
 /** The item a notification or a deep link points to. */
 sealed interface ItemLink {
@@ -25,5 +30,49 @@ sealed interface ItemLink {
             is ReminderSource.Lesson -> Lesson(source.occurrenceID)
             is ReminderSource.PackTonight -> PackTonight(source.date)
         }
+    }
+}
+
+/** Which button the user pressed. */
+sealed interface NotificationResponseAction {
+    /** The notification itself was tapped. */
+    data object Open : NotificationResponseAction
+    data object Dismiss : NotificationResponseAction
+    /** One of our [ReminderAction]s (or an unknown identifier). */
+    data class Custom(val identifier: String) : NotificationResponseAction
+}
+
+/** What the app should do. */
+sealed interface ReminderResponseCommand {
+    /** Complete the task/exam, which triggers a re-plan. */
+    data class MarkDone(val source: ReminderSource) : ReminderResponseCommand
+    /** Add the snooze request. */
+    data class Snooze(val delivered: DeliveredNotification, val action: ReminderAction) : ReminderResponseCommand
+    /** Open the item; null = just open the app. */
+    data class Open(val link: ItemLink?) : ReminderResponseCommand
+    data object None : ReminderResponseCommand
+}
+
+object ReminderResponseInterpreter {
+    fun command(action: NotificationResponseAction, delivered: DeliveredNotification): ReminderResponseCommand {
+        val source = delivered.source
+        val open = ReminderResponseCommand.Open(source?.let(ItemLink::of))
+        return when (action) {
+            NotificationResponseAction.Open -> open
+            NotificationResponseAction.Dismiss -> ReminderResponseCommand.None
+            is NotificationResponseAction.Custom -> when (val reminder = ReminderAction.entries.firstOrNull { it.rawValue == action.identifier }) {
+                null -> open
+                ReminderAction.markDone ->
+                    if (source?.isCompletable == true) ReminderResponseCommand.MarkDone(source) else ReminderResponseCommand.None
+                ReminderAction.snoozeOneHour, ReminderAction.snoozeTomorrow -> ReminderResponseCommand.Snooze(delivered, reminder)
+            }
+        }
+    }
+
+    /** The mutation for `MarkDone` (completed at [now]; a repeating task gets its successor). */
+    fun mutation(source: ReminderSource, now: Instant): DatabaseMutation? = when (source) {
+        is ReminderSource.Task -> DatabaseMutation.completeTask(source.id, now)
+        is ReminderSource.Exam -> DatabaseMutation.completeExam(source.id, now)
+        is ReminderSource.Lesson, is ReminderSource.PackTonight -> null
     }
 }
