@@ -23,6 +23,13 @@ func raw(_ line: RecognizedTextObservation) -> RawLine? {
     line.topCandidates(1).first.map { RawLine(text: $0.string, box: box(line.boundingBox), confidence: Double($0.confidence)) }
 }
 
+/// CI virtual machines have no Neural Engine: every stage that can run on the CPU does.
+func useCPU(_ request: inout some VisionRequest) {
+    for (stage, devices) in request.supportedComputeStageDevices {
+        if let cpu = devices.first(where: { if case .cpu = $0 { true } else { false } }) { request.setComputeDevice(cpu, for: stage) }
+    }
+}
+
 let arguments = CommandLine.arguments
 let input = URL(fileURLWithPath: arguments[1]), output = URL(fileURLWithPath: arguments[2])
 try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
@@ -30,6 +37,9 @@ let encoder = JSONEncoder()
 encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
 
 print("documents languages:", RecognizeDocumentsRequest().supportedRecognitionLanguages.map(\.minimalIdentifier).joined(separator: " "))
+var defaults = RecognizeTextRequest()
+print("default recognition languages:", defaults.recognitionLanguages.map(\.minimalIdentifier), "stages:", defaults.supportedComputeStageDevices)
+print("documents defaults:", RecognizeDocumentsRequest().textRecognitionOptions, RecognizeDocumentsRequest().supportedComputeStageDevices)
 print("text languages:", RecognizeTextRequest().supportedRecognitionLanguages.map(\.minimalIdentifier).joined(separator: " "))
 print("foundation model:", SystemLanguageModel.default.availability, "languages:",
       SystemLanguageModel.default.supportedLanguages.map(\.minimalIdentifier).sorted().joined(separator: " "))
@@ -47,10 +57,26 @@ where url.pathExtension == "jpg" {
         result.seconds[key] = Double(spent.components.seconds) + Double(spent.components.attoseconds) / 1e18
         return value
     }
-    do {
-        let table = try await timed("app") { try await VisionTableReader.read(image) }
-        try encoder.encode(table).write(to: output.appending(path: "\(name).json"))
-        let documents = try await RecognizeDocumentsRequest().perform(on: image, orientation: .up)
+    func attempt(_ step: String, _ work: () async throws -> Void) async {
+        do { try await work() } catch { print(name, step, "FAILED", error) }
+    }
+    let language = String(name.prefix(2))
+    for (key, languages, correction) in [("default", [], false), ("own", [language == "sk" ? "cs" : language, "en"], false),
+                                         ("own-corrected", [language == "sk" ? "cs" : language, "en"], true)] {
+        await attempt("text-\(key)") {
+            var request = RecognizeTextRequest()
+            request.recognitionLevel = .accurate
+            request.usesLanguageCorrection = correction
+            if !languages.isEmpty { request.recognitionLanguages = languages.map(Locale.Language.init(identifier:)) }
+            useCPU(&request)
+            let lines = try await timed("text-\(key)") { try await request.perform(on: image, orientation: .up) }
+            result.textLines[key] = lines.compactMap(raw)
+        }
+    }
+    await attempt("documents") {
+        var request = RecognizeDocumentsRequest()
+        useCPU(&request)
+        let documents = try await timed("documents") { try await request.perform(on: image, orientation: .up) }
         for document in documents {
             result.documentLines += document.document.text.lines.compactMap(raw)
             for table in document.document.tables {
@@ -62,18 +88,12 @@ where url.pathExtension == "jpg" {
                 }))
             }
         }
-        for correction in [false, true] {
-            var request = RecognizeTextRequest()
-            request.recognitionLevel = .accurate
-            request.usesLanguageCorrection = correction
-            request.automaticallyDetectsLanguage = true
-            let lines = try await timed("text-\(correction)") { try await request.perform(on: image, orientation: .up) }
-            result.textLines["correction-\(correction)"] = lines.compactMap(raw)
-        }
-        print(name, "tables:", result.tables.map { "\($0.rows)x\($0.cells.count)" }, "document lines:", result.documentLines.count,
-              "text lines:", result.textLines.values.map(\.count), result.seconds)
-    } catch {
-        print(name, "FAILED", error)
     }
+    await attempt("app") {
+        let table = try await timed("app") { try await VisionTableReader.read(image) }
+        try encoder.encode(table).write(to: output.appending(path: "\(name).json"))
+    }
+    print(name, "tables:", result.tables.map { "\($0.rows)x\($0.cells.count)" }, "document lines:", result.documentLines.count,
+          "text lines:", result.textLines.mapValues(\.count), result.seconds)
     try encoder.encode(result).write(to: output.appending(path: "\(name).raw.json"))
 }
