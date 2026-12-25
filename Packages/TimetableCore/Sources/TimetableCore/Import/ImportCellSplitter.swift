@@ -127,12 +127,20 @@ enum ImportCellSplitter {
             }
             line = line.split(separator: " ").joined(separator: " ")
             guard !line.isEmpty else { continue }
+            // "(M4)", "(Studio)" on its own line under the subject.
+            let isBracketed = line.count > 2 && "([".contains(line.first!) && ")]".contains(line.last!)
+            if isBracketed { line = String(line.dropFirst().dropLast()) }
+            line = fixInitials(line)
             if part.teacher == nil, let (before, teacher) = teacherSpan(line) {
                 part.teacher = teacher
                 line = before
                 guard !line.isEmpty else { continue }
             }
             let firstContent = subjectParts.isEmpty
+            if isBracketed, !firstContent, part.room == nil {
+                part.room = line
+                continue
+            }
             // "204" above "M": the room comes first when something other than a room follows.
             if firstContent, part.room == nil, isRoomToken(line), lines[(index + 1)...].contains(where: { !isRoomPhrase($0) }) {
                 part.room = line
@@ -232,6 +240,16 @@ enum ImportCellSplitter {
         }
         return nil
     }
+
+    /// "lonescu M." and "Varga l.": OCR reads a capital I as a small L.
+    private static func fixInitials(_ line: String) -> String {
+        if line.wholeMatch(of: smallLName) != nil { return "I" + line.dropFirst() }
+        if line.wholeMatch(of: smallLInitial) != nil { return line.replacing(/l\.?$/) { "I" + $0.output.dropFirst() } }
+        return line
+    }
+
+    nonisolated(unsafe) private static let smallLName: Regex<Substring> = /l[b-df-hj-np-tv-z]\p{Ll}+,?\s\p{Lu}\.?|lo\p{Ll}+,?\s\p{Lu}\./
+    nonisolated(unsafe) private static let smallLInitial: Regex<Substring> = /\p{Lu}\p{Ll}+,?\sl\.?/
 
     /// Room look-alikes: O/o → 0 and l/I → 1 next to a digit ("2O4" → "204").
     static func fixLookAlikes(_ room: String) -> String {

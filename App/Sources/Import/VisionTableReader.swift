@@ -6,7 +6,8 @@
 // Vision's own tables (`RecognizeDocumentsRequest`) are not used: measured on real pictures they ignore merged cells and
 // join neighbours (docs/eval/IMPORT_EVAL.md). Also compiled by Tools/import-ocr on macOS CI, so no UIKit here.
 // APIs: RecognizeTextRequest .recognitionLevel, .usesLanguageCorrection, .perform(on: CGImage, orientation:) →
-// [RecognizedTextObservation] .topCandidates(_:), .boundingBox (NormalizedRect, lower-left origin), .recognitionLanguages.
+// [RecognizedTextObservation] .topCandidates(_:), .boundingBox (NormalizedRect, lower-left origin), .topLeft / .topRight
+// (corners in reading direction), .recognitionLanguages.
 import CoreGraphics
 import Foundation
 import TimetableCore
@@ -41,7 +42,9 @@ enum VisionTableReader {
         let observations = try await request.perform(on: image, orientation: .up)
         try Task.checkCancellation()
         let lines = observations.compactMap { observation -> RecognizedLine? in
-            guard let best = observation.topCandidates(1).first, !best.string.isEmpty else { return nil }
+            // Vision sometimes reads a crop upside down ("History" → "AIOSIH"): such a line runs right to left.
+            guard observation.topLeft.x < observation.topRight.x,
+                  let best = observation.topCandidates(1).first, !best.string.isEmpty else { return nil }
             return RecognizedLine(text: best.string, box: topLeft(observation.boundingBox), confidence: Double(best.confidence))
         }
         return (lines, languages(observations))

@@ -263,9 +263,12 @@ public struct ImportParserOptions: Hashable, Sendable, Codable {
     public var enabledFields: Set<LessonField>
     /// Subject names the user already has; a short subject matching one ("Bio" → "Biology") becomes a question.
     public var knownSubjects: [String]
+    /// The app's language ("sk"): what a code such as "(C)" means depends on it, and OCR cannot tell reliably.
+    public var language: String?
 
     public init(enabledFields: Set<LessonField> = [.room, .teacher, .lessonType, .building, .notes],
-                knownSubjects: [String] = []) {
+                knownSubjects: [String] = [], language: String? = nil) {
+        self.language = language
         self.enabledFields = enabledFields
         self.knownSubjects = knownSubjects
     }

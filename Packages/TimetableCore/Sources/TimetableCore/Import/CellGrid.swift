@@ -45,6 +45,7 @@ enum CellGrid {
     static func reading(_ lines: [RecognizedLine]) -> [RecognizedLine] {
         let ordered = lines.sorted { ($0.box.midY, $0.box.minX) < ($1.box.midY, $1.box.minX) }
         guard let subject = ordered.indices.max(by: { ordered[$0].box.height < ordered[$1].box.height }),
+              ordered[subject].text.contains(where: \.isLetter),
               ordered[..<subject].allSatisfy({ $0.text.count <= 4 && $0.box.height * 1.15 < ordered[subject].box.height }) else { return ordered }
         return [ordered[subject]] + ordered[..<subject] + ordered[(subject + 1)...]
     }

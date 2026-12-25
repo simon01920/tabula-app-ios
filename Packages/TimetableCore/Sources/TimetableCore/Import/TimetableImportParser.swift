@@ -13,6 +13,8 @@ import Foundation
 ///    covering several period columns is a multi-period lesson. Nothing is invented.
 public enum TimetableImportParser {
     public static func parse(_ table: RecognizedTable, options: ImportParserOptions = .init()) -> ImportCandidate {
+        var table = table
+        if let language = options.language { table.languages = [language] + table.languages.filter { $0 != language } }
         if table.cells.isEmpty, let timed = TimedLayout.parse(RecognizedTable.Bounds.lines(table.lines), options: options, languages: table.languages) {
             return timed
         }

@@ -89,7 +89,10 @@ struct ImportImageEvalTests {
             if let dir = ProcessInfo.processInfo.environment["IMPORT_EVAL_PPM"] {
                 table = CellRegions.attach(to: table, pixels: try Self.ppm(URL(fileURLWithPath: dir).appending(path: "\(name).ppm")))
             }
-            let candidate = TimetableImportParser.parse(table)
+            // Names are "sk-…" or "blind-ro-…": the picture's language, as the app's language would be.
+            let language = name.split(separator: "-").first { $0.count == 2 }.map(String.init)
+            let candidate = TimetableImportParser.parse(table, options: ImportParserOptions(language: language))
+            if debug == name { print("PERIODS", candidate.periods.map { "\($0.number) \($0.start.isoString)-\($0.end.isoString)" }) }
             if debug == name { for cell in table.gridCells { print("CELL r\(cell.row) c\(cell.column) \(cell.rowSpan)x\(cell.columnSpan) \(cell.text.debugDescription)") } }
             let score = Self.score(candidate, truth[name]!, name: name, verbose: debug == name || debug == "all")
             print(name.padding(toLength: 26, withPad: " ", startingAt: 0), "truth \(score.truth) slot \(score.slot) all-correct \(score.correct) subject \(score.subject)",
