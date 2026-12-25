@@ -1,18 +1,27 @@
 package sk.simondev.tabula.timetable.shared
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.model.TabulaDatabase
 import sk.simondev.tabula.core.schedule.ScheduleResolver
-import sk.simondev.tabula.design.Chip
+import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.logic.components.AbsencePresentation
 import sk.simondev.tabula.logic.components.LessonBadges
@@ -23,12 +32,12 @@ val LocalLessonWork = compositionLocalOf { LessonWorkIndex.empty }
 
 /** "Absent", "2 tasks", "Exam" as chips, in one line or below each other. The lesson's TalkBack sentence says the same. */
 @Composable
-fun LessonWorkBadgeRow(badges: LessonBadges, modifier: Modifier = Modifier) {
+fun LessonWorkBadgeRow(badges: LessonBadges, modifier: Modifier = Modifier, inList: Boolean = false) {
     val renderer = appModel.renderer
     val chips = @Composable {
-        badges.absentText(renderer)?.let { Chip(it, icon = LessonBadges.absentSymbol, fill = materialFill()) }
-        badges.tasksText(renderer)?.let { Chip(it, icon = LessonBadges.taskSymbol, fill = materialFill()) }
-        badges.examText(renderer)?.let { Chip(it, icon = LessonBadges.examSymbol, fill = materialFill()) }
+        badges.absentText(renderer)?.let { LabelChip(it, LessonBadges.absentSymbol, inList = inList) }
+        badges.tasksText(renderer)?.let { LabelChip(it, LessonBadges.taskSymbol, inList = inList) }
+        badges.examText(renderer)?.let { LabelChip(it, LessonBadges.examSymbol, inList = inList) }
     }
     ViewThatFits(
         Orientation.Horizontal,
@@ -37,6 +46,25 @@ fun LessonWorkBadgeRow(badges: LessonBadges, modifier: Modifier = Modifier) {
         modifier = modifier.clearAndSetSemantics {},
     )
 }
+
+/**
+ * `Label` with an explicit `.labelStyle(.titleAndIcon)`: a smaller icon in a narrower column than the automatic style of list rows; iOS
+ * keeps the wide gap of a list ([inList]).
+ */
+@Composable
+fun TitleAndIconLabel(
+    title: String, symbol: String, modifier: Modifier = Modifier, font: TextStyle = LocalFont.current, iconColor: Color = LocalContentColor.current, maxLines: Int = Int.MAX_VALUE, inList: Boolean = false,
+) = Row(modifier, Arrangement.spacedBy(if (inList) 16.dp else 7.5.dp), Alignment.CenterVertically) {
+    val column = with(LocalDensity.current) { font.fontSize.toDp() } * 1.1f
+    Box(Modifier.widthIn(min = column), Alignment.Center) { Icon(symbol, font = font, color = iconColor, scale = mediumScale) }
+    Text(title, Modifier.weight(1f, fill = false), font, maxLines = maxLines)
+}
+
+/** A [TitleAndIconLabel] in a capsule that is legible on every subject colour. */
+@Composable
+fun LabelChip(title: String, symbol: String, modifier: Modifier = Modifier, inList: Boolean = false, outline: Color = Color.Transparent) = Box(
+    modifier.background(materialFill(), CapsuleShape).border(1.5.dp, outline, CapsuleShape).padding(horizontal = 8.dp, vertical = 3.dp),
+) { Styled(color = Color.primary) { TitleAndIconLabel(title, symbol, font = Font.caption.semibold(), inList = inList) } }
 
 object LessonWorkSupport {
     /** The index for every occurrence on [dates] in the timetable of [resolver] (whole days, as the matching rule needs). */

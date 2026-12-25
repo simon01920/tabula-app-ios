@@ -78,7 +78,7 @@ fun LessonTileView(
                     lesson.periodNumber?.let { PeriodNumberBadge(it, foreground, Modifier.alignByBaseline()) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(AppSymbol.time, font = bodyFont, scale = .8f)
+                    Icon(AppSymbol.time, font = bodyFont, scale = .64f)
                     Text(model.formatter.timeRange(lesson.startTime, lesson.endTime), font = bodyFont.timeStyle(), strikethrough = cancelled)
                 }
                 LessonFieldLinesView(
@@ -94,14 +94,13 @@ fun LessonTileView(
 
 /** The badge of a changed, cancelled or added lesson: icon and word in an outlined capsule. */
 @Composable
-fun LessonStatusBadge(model: LessonStatusBadgeModel, modifier: Modifier = Modifier) = LessonStatusBadge(
-    l10n(model.titleKey), model.symbolName,
+fun LessonStatusBadge(model: LessonStatusBadgeModel, modifier: Modifier = Modifier, inList: Boolean = false) = LabelChip(
+    l10n(model.titleKey), model.symbolName, modifier, inList,
     when (model.kind) {
         LessonStatusBadgeModel.Kind.modified -> Color.orange
         LessonStatusBadgeModel.Kind.cancelled -> Color.correction
         LessonStatusBadgeModel.Kind.added -> Color.green
     },
-    modifier,
 )
 
 @Composable
@@ -124,10 +123,10 @@ fun PeriodNumberBadge(number: Int, foreground: Color, modifier: Modifier = Modif
 
 /** Room, building, teacher … as icon + text, one line each. Children of the caller's column. */
 @Composable
-fun LessonFieldLinesView(lines: List<LessonFieldLine>, font: TextStyle = Font.subheadline, quietIcons: Boolean = false) = lines.forEach { line ->
-    Label(
-        line.text(appModel.renderer), line.symbol, font = font, iconColor = if (quietIcons) Color.secondary else LocalContentColor.current,
-        maxLines = if (line.field == LessonField.notes) 3 else 2,
+fun LessonFieldLinesView(lines: List<LessonFieldLine>, font: TextStyle = Font.subheadline, quietIcons: Boolean = false, inList: Boolean = false) = lines.forEach { line ->
+    TitleAndIconLabel(
+        line.text(appModel.renderer), line.symbolName, font = font, iconColor = if (quietIcons) Color.secondary else LocalContentColor.current,
+        maxLines = if (line.field == LessonField.notes) 3 else 2, inList = inList,
     )
 }
 
@@ -144,9 +143,9 @@ fun LessonRowView(
             if (isCurrent) NowMarker(size = NowMarkerSize.Small)
             Text(lesson.subject.name, font = TypeScale.rowTitle, strikethrough = cancelled)
             Text(appModel.formatter.timeRange(lesson.startTime, lesson.endTime), font = Font.subheadline.timeStyle())
-            LessonFieldLinesView(LessonFieldLines.make(lesson, visibility), quietIcons = true)
-            LessonStatusBadgeModel.make(lesson.status, reasons)?.let { LessonStatusBadge(it) }
-            if (badges != null) LessonWorkBadgeRow(badges)
+            LessonFieldLinesView(LessonFieldLines.make(lesson, visibility), quietIcons = true, inList = true)
+            LessonStatusBadgeModel.make(lesson.status, reasons)?.let { LessonStatusBadge(it, inList = true) }
+            if (badges != null) LessonWorkBadgeRow(badges, inList = true)
             if (isInConflict) Label(l10n("timetable.conflict.badge"), AppSymbol.warning, font = Font.caption.semibold(), color = Color.secondary)
         }
     }

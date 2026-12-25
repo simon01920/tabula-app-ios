@@ -23,6 +23,7 @@ import sk.simondev.tabula.logic.components.GridPresentation
 import sk.simondev.tabula.logic.theme.AppSymbol
 import sk.simondev.tabula.timetable.shared.LessonRowView
 import sk.simondev.tabula.timetable.shared.lessonRowLabel
+import sk.simondev.tabula.timetable.shared.mediumScale
 
 /** The week as a list, one section per day: accessibility text sizes and very narrow screens. */
 @Composable
@@ -78,8 +79,8 @@ private fun FreeRow(content: GridContent, item: GridListItem.Free, column: GridL
     val hint = l10n("timetable.a11y.addHint")
     val add = { content.add(item.column, item.row.index) }
     TapRow(add, Modifier.clearAndSetSemantics { contentDescription = label; role = Role.Button; onClick(hint) { add(); true } }) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon("plus.circle", font = Font.title3, color = Color.ink)
+        Row(Modifier.heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            Icon("plus.circle", font = Font.title3, color = Color.ink, scale = mediumScale)
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(l10n("timetable.list.free"))
                 Text(model.formatter.timeRange(item.row.start, item.row.end), font = Font.subheadline.monospacedDigit(), color = Color.secondary)

@@ -28,6 +28,9 @@ import kotlinx.coroutines.delay
 import sk.simondev.tabula.environment.appModel
 import java.time.Instant
 
+/** `Image(systemName:)` outside a list label is drawn at the medium image scale; our drawings have the large one of list labels. */
+const val mediumScale = .84f
+
 /**
  * SwiftUI `ViewThatFits(in:)`: the first of [options] whose natural size along [axis] fits, else the last. In a horizontal one only the
  * last option may hold a text with `minScale` (its natural width is asked for, which auto-sized text cannot answer).

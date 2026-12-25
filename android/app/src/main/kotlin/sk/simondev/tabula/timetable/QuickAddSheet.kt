@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,7 +65,7 @@ fun QuickAddSheet(target: QuickAddTarget) {
                     val hint = l10n("timetable.quickAdd.subjectHint")
                     subjects.forEach { subject ->
                         TapRow({ add(subject) }, Modifier.semantics(mergeDescendants = true) { onClick(hint) { add(subject); true } }) {
-                            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                            Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                                 SubjectBadge(SubjectSummary(subject), size = 36.dp)
                                 Text(subject.name)
                             }

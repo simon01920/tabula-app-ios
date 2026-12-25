@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -207,7 +208,7 @@ fun GridDayLabel(date: LocalDate, day: WeekStripDay?, modifier: Modifier = Modif
     ) {
         Text(formatter.weekdayName(date.weekday, TimetableFormatter.WeekdayWidth.abbreviated).uppercase(formatter.locale), font = Font.subheadline.bold(), color = color, maxLines = 1, minScale = .6f)
         Text(date.day.toString(), font = Font.caption2.monospacedDigit(), color = if (isToday) Color.ink else Color.secondary, maxLines = 1)
-        if (day?.hasChanges == true) Icon("exclamationmark.circle", font = Font.caption2.semibold(), color = Color.secondary)
+        if (day?.hasChanges == true) Icon("exclamationmark.circle", font = Font.caption2.semibold(), color = Color.secondary, scale = .79f)
     }
 }
 
@@ -265,5 +266,16 @@ internal fun CellSurface(style: LessonTileStyle, dim: Float, isCurrent: Boolean,
 @Composable
 internal fun CellTitle(subject: SubjectSummary, cancelled: Boolean, withEmoji: Boolean) = Column(verticalArrangement = Arrangement.spacedBy(1.dp), horizontalAlignment = Alignment.CenterHorizontally) {
     if (withEmoji) GridPresentation.emoji(subject)?.let { Text(it, font = Font.caption, maxLines = 1) }
-    Text(GridPresentation.cellTitle(subject), font = Font.caption.bold(), align = TextAlign.Center, maxLines = 2, minScale = .6f, strikethrough = cancelled)
+    CellName(GridPresentation.cellTitle(subject), cancelled)
+}
+
+/** Up to two lines; the text shrinks (to 60 %) before a word is broken. */
+@Composable
+private fun CellName(name: String, cancelled: Boolean) = BoxWithConstraints(contentAlignment = Alignment.Center) {
+    val font = Font.caption.bold()
+    val measurer = rememberTextMeasurer()
+    val widest = remember(name, font) { name.split(' ').maxOf { measurer.measure(it, font, softWrap = false).size.width } }
+    val scale = if (widest <= constraints.maxWidth) 1f else constraints.maxWidth * .99f / widest
+    if (scale < .6f) Text(name, font = font, align = TextAlign.Center, maxLines = 2, minScale = .6f, strikethrough = cancelled)
+    else Text(name, font = font.copy(fontSize = font.fontSize * scale), align = TextAlign.Center, maxLines = 2, strikethrough = cancelled)
 }

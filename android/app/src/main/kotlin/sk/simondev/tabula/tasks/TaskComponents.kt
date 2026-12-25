@@ -53,8 +53,10 @@ import sk.simondev.tabula.logic.tasks.TaskSection
 import sk.simondev.tabula.logic.theme.AppSymbol
 import sk.simondev.tabula.state.AppModel
 import sk.simondev.tabula.state.ApplyResult
+import sk.simondev.tabula.timetable.shared.LabelChip
 import sk.simondev.tabula.timetable.shared.SubjectBadge
 import sk.simondev.tabula.timetable.shared.materialFill
+import sk.simondev.tabula.timetable.shared.mediumScale
 import java.time.Instant
 
 /** The round completion button of a task: an outline, or a filled circle with a checkmark. */
@@ -80,7 +82,7 @@ fun TaskCompletionControl(isCompleted: Boolean, action: () -> Unit, modifier: Mo
 @Composable
 fun TaskPriorityBadge(row: TaskRowModel, modifier: Modifier = Modifier) {
     val key = row.priorityBadgeKey ?: return
-    Chip(l10n(key), modifier.border(1.5.dp, if (row.priority == TaskPriority.urgent) Color.ink else Color.secondary, CapsuleShape), row.prioritySymbolName, fill = materialFill())
+    LabelChip(l10n(key), row.prioritySymbolName, modifier, inList = true, outline = if (row.priority == TaskPriority.urgent) Color.ink else Color.secondary)
 }
 
 @Composable
@@ -108,8 +110,8 @@ fun TaskRowText(row: TaskRowModel, modifier: Modifier = Modifier, section: TaskS
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 TaskPriorityBadge(row)
                 if (row.subtasksTotal > 0) Label(model.renderer.format("tasks.row.subtasks", row.subtasksDone, row.subtasksTotal), AppSymbol.subtasks)
-                if (row.attachmentCount > 0) Icon(AppSymbol.attachment)
-                if (row.repeats) Icon(AppSymbol.repeats)
+                if (row.attachmentCount > 0) Icon(AppSymbol.attachment, scale = mediumScale)
+                if (row.repeats) Icon(AppSymbol.repeats, scale = mediumScale)
             }
         }
     }

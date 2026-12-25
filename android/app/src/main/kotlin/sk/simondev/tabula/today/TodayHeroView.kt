@@ -108,13 +108,13 @@ private fun HeroTitle(lesson: ResolvedLesson) =
 /** Room and building (and the teacher at ordinary sizes). */
 @Composable
 private fun Places(lesson: ResolvedLesson, visibility: FieldVisibility, includesTeacher: Boolean) = LessonFieldLinesView(
-    LessonFieldLines.make(lesson, visibility, setOfNotNull(LessonField.room, LessonField.building, LessonField.teacher.takeIf { includesTeacher })), TypeScale.detail,
+    LessonFieldLines.make(lesson, visibility, setOfNotNull(LessonField.room, LessonField.building, LessonField.teacher.takeIf { includesTeacher })), TypeScale.detail, inList = true,
 )
 
 @Composable
 private fun StatusBadge(lesson: ResolvedLesson, state: TodayState) {
-    LessonStatusBadgeModel.make(lesson.status, state.reasonsByOccurrence[lesson.id].orEmpty())?.let { LessonStatusBadge(it) }
-    if (LocalLessonWork.current.badges(lesson.id)?.isAbsent == true) LessonWorkBadgeRow(LessonBadges(openTasks = 0, hasExam = false, isAbsent = true))
+    LessonStatusBadgeModel.make(lesson.status, state.reasonsByOccurrence[lesson.id].orEmpty())?.let { LessonStatusBadge(it, inList = true) }
+    if (LocalLessonWork.current.badges(lesson.id)?.isAbsent == true) LessonWorkBadgeRow(LessonBadges(openTasks = 0, hasExam = false, isAbsent = true), inList = true)
 }
 
 /** "Next   10:55 · Biology · 214", stacked at accessibility sizes. */

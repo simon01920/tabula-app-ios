@@ -44,7 +44,7 @@ fun GapSeparatorView(gap: TodayItem.Gap) {
     }
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Box(Modifier.weight(1f).height(1.dp).background(Color.secondary.copy(alpha = .18f)))
-        Label(model.renderer.format(key, duration(gap.gapMinutes, model.formatter.locale)), symbol, font = Font.footnote, color = Color.secondary)
+        Styled(color = Color.secondary) { TitleAndIconLabel(model.renderer.format(key, duration(gap.gapMinutes, model.formatter.locale)), symbol, font = Font.footnote) }
         Box(Modifier.weight(1f).height(1.dp).background(Color.secondary.copy(alpha = .18f)))
     }
 }

@@ -181,12 +181,12 @@ private fun DayCard(lesson: ResolvedLesson, fields: VisibleLessonFields, cancell
             val room = fields.room
             if (room == null) time() else ViewThatFits(
                 Orientation.Horizontal,
-                { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { time(); LessonFieldLine.Room(room).let { Label(room, it.symbol, font = Font.subheadline, maxLines = 1) } } },
+                { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { time(); TitleAndIconLabel(room, LessonFieldLine.Room(room).symbolName, font = Font.subheadline, maxLines = 1) } },
                 time,
             )
         }
         val teacher = fields.teacher
-        if (height >= 64.dp && teacher != null) Label(teacher, LessonFieldLine.Teacher(teacher).symbol, font = Font.footnote, maxLines = 1)
+        if (height >= 64.dp && teacher != null) TitleAndIconLabel(teacher, LessonFieldLine.Teacher(teacher).symbolName, font = Font.footnote, maxLines = 1)
         if (height >= 88.dp && badges != null) LessonWorkBadgeRow(badges)
     }
 

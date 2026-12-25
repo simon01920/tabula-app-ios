@@ -166,7 +166,7 @@ private fun DueTodaySection(work: TodayWork, now: Instant, actions: TodayActions
         if (work.overdueCount > 0) {
             val hint = l10n("today.tasks.overdue.hint")
             TapRow(actions.showOverdue, Modifier.semantics(mergeDescendants = true) { onClick(hint) { actions.showOverdue(); true } }) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                     Label(TodayHeroText(model.renderer, FieldVisibility.all).overdue(work.overdueCount), AppSymbol.overdue, Modifier.weight(1f), color = Color.correction)
                     Icon("chevron.forward", font = Font.footnote.semibold(), color = Color.secondary)
                 }
@@ -185,15 +185,15 @@ private fun TodayLessonRow(item: TodayItem.Lesson, visibility: FieldVisibility, 
     val cancelled = lesson.status == ResolvedLesson.Status.cancelled
     val label = LessonAccessibilityLabel.make(lesson, visibility, item.reasons, badges, model.renderer)
     TapRow(onOpen, Modifier.clearAndSetSemantics { contentDescription = label; role = Role.Button; onClick(hint) { onOpen(); true } }) {
-        AdaptiveStack(Modifier.alpha(if (cancelled) .6f else 1f), Alignment.Top, spacing = 12.dp) {
+        AdaptiveStack(Modifier.heightIn(min = 44.dp).alpha(if (cancelled) .6f else 1f), Alignment.Top, spacing = 12.dp) {
             Text(model.formatter.time(lesson.startTime), if (stacked) Modifier else Modifier.widthIn(min = scaledMetric(48.dp)), TypeScale.detail.timeStyle(), maxLines = 1)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (!stacked) SubjectBadge(lesson.subject, size = 28.dp)
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(lesson.subject.name, font = TypeScale.detail, strikethrough = cancelled)
-                    LessonFieldLinesView(LessonFieldLines.make(lesson, visibility, setOf(LessonField.room, LessonField.building)), quietIcons = true)
-                    LessonStatusBadgeModel.make(lesson.status, item.reasons)?.let { LessonStatusBadge(it) }
-                    if (badges != null) LessonWorkBadgeRow(badges)
+                    LessonFieldLinesView(LessonFieldLines.make(lesson, visibility, setOf(LessonField.room, LessonField.building)), quietIcons = true, inList = true)
+                    LessonStatusBadgeModel.make(lesson.status, item.reasons)?.let { LessonStatusBadge(it, inList = true) }
+                    if (badges != null) LessonWorkBadgeRow(badges, inList = true)
                 }
             }
         }
@@ -206,7 +206,7 @@ private fun TodayExamRow(row: ExamRow, onOpen: () -> Unit) {
     val visibility = model.database?.let { ExamFacts.visibility(row.exam, it) } ?: FieldVisibility.all
     val label = ExamTexts(model.renderer).accessibilityLabel(row, ExamFacts.of(row.exam, visibility))
     TapRow(onOpen, Modifier.clearAndSetSemantics { contentDescription = label; role = Role.Button; onClick { onOpen(); true } }) {
-        AdaptiveStack(spacing = 12.dp) {
+        AdaptiveStack(Modifier.heightIn(min = 44.dp), spacing = 12.dp) {
             ExamBadge(row.subject, size = 32.dp)
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(row.exam.title, font = TypeScale.rowTitle)

@@ -101,8 +101,8 @@ private fun HeaderSection(detail: LessonDetailModel, timetable: Timetable, work:
         SubjectBadge(lesson.subject, size = 52.dp)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(lesson.subject.name, font = Font.title2.semibold(), strikethrough = lesson.status == ResolvedLesson.Status.cancelled)
-            LessonStatusBadgeModel.make(lesson.status, detail.reasons)?.let { LessonStatusBadge(it) }
-            if (badges != null) LessonWorkBadgeRow(badges)
+            LessonStatusBadgeModel.make(lesson.status, detail.reasons)?.let { LessonStatusBadge(it, inList = true) }
+            if (badges != null) LessonWorkBadgeRow(badges, inList = true)
         }
     }
 }
@@ -155,7 +155,7 @@ private fun TasksSection(
         })
     }
     val add = EditorPresentation.make(EditorContext.RouteID.newTask, EditorContext(target.timetableID, EditorContext.Target.NewTask(TaskPrefill(detail.lesson))))
-    ButtonRow(l10n("timetable.detail.addHomework"), { present(add) }, icon = "plus.circle.fill", enabled = add != null)
+    ButtonRow(l10n("timetable.detail.addHomework"), { present(add) }, Modifier.heightIn(min = 74.dp), "plus.circle.fill", add != null)
 }
 
 @Composable
