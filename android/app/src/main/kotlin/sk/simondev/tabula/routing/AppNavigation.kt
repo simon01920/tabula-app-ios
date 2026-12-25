@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import sk.simondev.tabula.logic.reminders.ItemLink
 import sk.simondev.tabula.logic.routing.RootPresentationPolicy
-import sk.simondev.tabula.tasks.TaskSegment
+import sk.simondev.tabula.logic.tasks.TaskSegment
 import sk.simondev.tabula.sharing.ShareInbound
 import java.time.Duration
 import java.time.Instant
