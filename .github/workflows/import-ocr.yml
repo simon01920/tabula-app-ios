@@ -7,7 +7,7 @@ on:
     paths:
       - App/Sources/Import/VisionTableReader.swift
       - Packages/TimetableCore/Tests/Fixtures/import-images/*.jpg
-      - tools/import-ocr/**
+      - Tools/import-ocr/**
       - .github/workflows/import-ocr.yml
 permissions:
   contents: read
@@ -24,8 +24,8 @@ jobs:
         env:
           DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
         run: |
-          cp App/Sources/Import/VisionTableReader.swift tools/import-ocr/Sources/ImportOCR/
-          swift run -c release --package-path tools/import-ocr ImportOCR Packages/TimetableCore/Tests/Fixtures/import-images "$RUNNER_TEMP/ocr"
+          cp App/Sources/Import/VisionTableReader.swift Tools/import-ocr/Sources/ImportOCR/
+          swift run -c release --package-path Tools/import-ocr ImportOCR Packages/TimetableCore/Tests/Fixtures/import-images "$RUNNER_TEMP/ocr"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
