@@ -99,7 +99,7 @@
     <string name="attachments_delete_message" formatted="false">"Este eliminat din sarcină când salvezi. Anulează editarea sarcinii pentru a-l păstra."</string>
     <string name="attachments_delete_title" formatted="false">"Ștergi acest atașament?"</string>
     <string name="attachments_empty" formatted="false">"Niciun atașament încă"</string>
-    <string name="attachments_error_folder" formatted="false">"Dosarele și pachetele nu pot fi atașate. Alege un singur fișier sau comprimă mai întâi dosarul."</string>
+    <string name="attachments_error_folder" formatted="false">"Dosarele nu pot fi atașate. Alege un singur fișier sau comprimă mai întâi dosarul."</string>
     <string name="attachments_error_generic" formatted="false">"Fișierul nu a putut fi copiat în Tabula. Încearcă din nou."</string>
     <string name="attachments_error_quota" formatted="false">"Acest fișier necesită %1$s, dar mai sunt disponibili doar %2$s pentru atașamente."</string>
     <string name="attachments_error_title" formatted="false">"Atașamentul nu a putut fi adăugat"</string>
@@ -710,44 +710,44 @@
     <string name="health_action_openSettings" formatted="false">"Deschide Setările"</string>
     <string name="health_alarmOverflow_title" formatted="false">"Limita de alarme sonore"</string>
     <string name="health_alarms_authorized" formatted="false">"Permise."</string>
-    <string name="health_alarms_denied" formatted="false">"Dezactivate în Setări. În locul alarmelor sonore sosesc notificări: urgente, dacă este posibil, altfel obișnuite."</string>
+    <string name="health_alarms_denied" formatted="false">"Dezactivate în Setări. În locul alarmelor sonore sosesc notificări: prioritare, dacă este posibil, altfel obișnuite."</string>
     <string name="health_alarms_notDetermined" formatted="false">"Încă nepermise. Tabula te întreabă când alegi o alarmă sonoră."</string>
     <string name="health_alarms_title" formatted="false">"Alarme sonore"</string>
     <string name="health_alarms_unavailable" formatted="false">"Indisponibile pe acest dispozitiv."</string>
     <string name="health_backgroundRefresh_available" formatted="false">"Activată."</string>
-    <string name="health_backgroundRefresh_denied" formatted="false">"Dezactivată: Tabula actualizează reamintirile doar când o folosești. Activează reîmprospătarea în fundal în Setări."</string>
+    <string name="health_backgroundRefresh_denied" formatted="false">"Dezactivată: Tabula actualizează reamintirile doar când o folosești. Permite în Setări utilizarea bateriei în fundal."</string>
     <string name="health_backgroundRefresh_restricted" formatted="false">"Restricționată pe acest dispozitiv."</string>
-    <string name="health_backgroundRefresh_title" formatted="false">"Reîmprospătare în fundal"</string>
+    <string name="health_backgroundRefresh_title" formatted="false">"Activitate în fundal"</string>
     <string name="health_checks_title" formatted="false">"Verificări"</string>
-    <string name="health_focus_detail" formatted="false">"Pentru a primi reamintiri în timpul unei Concentrări, adaugă Tabula la aplicațiile permise în Setări → Concentrare. Alarmele sonore sună întotdeauna."</string>
-    <string name="health_focus_title" formatted="false">"Concentrare"</string>
-    <string name="health_hiddenApp_detail" formatted="false">"Alarmele sonore nu sună dacă Tabula este ascunsă sau blocată cu Face ID."</string>
-    <string name="health_hiddenApp_title" formatted="false">"Aplicație ascunsă sau blocată"</string>
+    <string name="health_focus_detail" formatted="false">"Pentru a primi reamintiri în modul Nu deranja, permite Tabula în setările acestuia. Alarmele sonore sună dacă nu dezactivezi alarmele acolo."</string>
+    <string name="health_focus_title" formatted="false">"Nu deranja"</string>
+    <string name="health_hiddenApp_detail" formatted="false">"Alarmele sonore nu sună dacă Tabula este oprită forțat sau se află într-un spațiu privat blocat."</string>
+    <string name="health_hiddenApp_title" formatted="false">"Aplicație oprită sau blocată"</string>
     <string name="health_lowPower_off" formatted="false">"Dezactivat."</string>
     <string name="health_lowPower_on" formatted="false">"Activat: actualizările în fundal sunt întrerupte. Deschide Tabula din când în când ca reamintirile să rămână actualizate."</string>
     <string name="health_lowPower_title" formatted="false">"Mod consum redus"</string>
     <string name="health_notifications_authorized" formatted="false">"Permise."</string>
     <string name="health_notifications_denied" formatted="false">"Dezactivate în Setări. Tabula nu poate trimite reamintiri."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Încă nepermise. Tabula întreabă o singură dată, când salvezi prima dată o sarcină sau un examen cu reamintire. Poți permite notificările și de aici."</string>
-    <string name="health_notifications_provisional" formatted="false">"Livrate discret în Centrul de notificări, fără sunet și bannere."</string>
+    <string name="health_notifications_provisional" formatted="false">"Livrate discret în panoul de notificări, fără sunet și ferestre pop-up."</string>
     <string name="health_notifications_title" formatted="false">"Notificări"</string>
-    <string name="health_pending_detail" formatted="false">"Programate: %1$d (limita iOS: %2$d)"</string>
+    <string name="health_pending_detail" formatted="false">"Programate: %1$d (limită: %2$d)"</string>
     <string name="health_pending_title" formatted="false">"Reamintiri programate"</string>
     <string name="health_saturation_title" formatted="false">"Limita de reamintiri"</string>
-    <string name="health_silentMode_detail" formatted="false">"În modul silențios, notificările nu emit sunet. Sună doar alarmele sonore. Comută modul silențios cu butonul Acțiune sau din Centrul de control."</string>
+    <string name="health_silentMode_detail" formatted="false">"În modul silențios, notificările nu emit sunet. Sună doar alarmele sonore. Comută modul silențios cu butoanele de volum sau din Setări rapide."</string>
     <string name="health_silentMode_title" formatted="false">"Modul silențios"</string>
     <string name="health_status_info" formatted="false">"Info"</string>
     <string name="health_status_ok" formatted="false">"OK"</string>
     <string name="health_status_problem" formatted="false">"Problemă"</string>
     <string name="health_status_warning" formatted="false">"De verificat"</string>
-    <string name="health_summary_footer" formatted="false">"În final decide iOS. Trimite un test ca să fii sigur."</string>
+    <string name="health_summary_footer" formatted="false">"În final decide Android. Trimite un test ca să fii sigur."</string>
     <string name="health_summary_ok" formatted="false">"Reamintirile ar trebui să funcționeze"</string>
     <string name="health_summary_problem" formatted="false">"Reamintirile ar putea să nu ajungă"</string>
     <string name="health_summary_warning" formatted="false">"Unele lucruri trebuie verificate"</string>
     <string name="health_technical_title" formatted="false">"Detalii tehnice"</string>
     <string name="health_test_alarm" formatted="false">"Trimite o alarmă de test"</string>
     <string name="health_test_alarm_failed" formatted="false">"Alarma de test nu a putut fi programată."</string>
-    <string name="health_test_alarm_limit" formatted="false">"iOS nu mai are loc pentru o altă alarmă acum."</string>
+    <string name="health_test_alarm_limit" formatted="false">"Android nu mai are loc pentru o altă alarmă acum."</string>
     <string name="health_test_alarm_notAuthorized" formatted="false">"Alarmele sonore nu sunt încă permise."</string>
     <string name="health_test_alarm_sent" formatted="false">"Programată. Va suna în aproximativ un minut."</string>
     <string name="health_test_notification" formatted="false">"Trimite o notificare de test"</string>
@@ -755,15 +755,15 @@
     <string name="health_test_notification_sent" formatted="false">"Trimisă. Ajunge în câteva secunde."</string>
     <string name="health_tests_footer" formatted="false">"Notificarea de test ajunge în câteva secunde. Blochează telefonul ca să vezi cum arată pe ecranul de blocare. Alarma de test sună într-un minut."</string>
     <string name="health_tests_title" formatted="false">"Test"</string>
-    <string name="health_timeSensitive_disabled" formatted="false">"Dezactivate: reamintirile urgente sosesc ca reamintiri obișnuite."</string>
-    <string name="health_timeSensitive_enabled" formatted="false">"Permise: reamintirile importante pot trece de Concentrare."</string>
-    <string name="health_timeSensitive_notSupported" formatted="false">"Indisponibile în această versiune a aplicației: reamintirile urgente sosesc ca reamintiri obișnuite."</string>
-    <string name="health_timeSensitive_title" formatted="false">"Urgente"</string>
-    <string name="import_ai_footer_available" formatted="false">"Tabula folosește Apple Intelligence pe acest dispozitiv pentru a verifica celulele de care nu e sigură."</string>
-    <string name="import_ai_footer_device" formatted="false">"Acest dispozitiv nu acceptă Apple Intelligence. Importul funcționează oricum; verifici singur celulele nesigure."</string>
-    <string name="import_ai_footer_language" formatted="false">"Apple Intelligence nu acceptă încă această limbă. Importul funcționează oricum; verifici singur celulele nesigure."</string>
-    <string name="import_ai_footer_notEnabled" formatted="false">"Activează Apple Intelligence în aplicația Setări ca Tabula să o poată folosi. Importul funcționează și fără ea."</string>
-    <string name="import_ai_footer_notReady" formatted="false">"Apple Intelligence încă se pregătește pe acest dispozitiv. Între timp, importul funcționează fără ea."</string>
+    <string name="health_timeSensitive_disabled" formatted="false">"Dezactivate: reamintirile prioritare sosesc ca reamintiri obișnuite."</string>
+    <string name="health_timeSensitive_enabled" formatted="false">"Permise: reamintirile importante pot trece de modul Nu deranja."</string>
+    <string name="health_timeSensitive_notSupported" formatted="false">"Indisponibile în această versiune a aplicației: reamintirile prioritare sosesc ca reamintiri obișnuite."</string>
+    <string name="health_timeSensitive_title" formatted="false">"Prioritare"</string>
+    <string name="import_ai_footer_available" formatted="false">"Tabula folosește AI pe dispozitiv pentru a verifica celulele de care nu e sigură."</string>
+    <string name="import_ai_footer_device" formatted="false">"AI pe dispozitiv nu este disponibilă pe acest dispozitiv. Importul funcționează oricum; verifici singur celulele nesigure."</string>
+    <string name="import_ai_footer_language" formatted="false">"AI pe dispozitiv nu acceptă încă această limbă. Importul funcționează oricum; verifici singur celulele nesigure."</string>
+    <string name="import_ai_footer_notEnabled" formatted="false">"Activează AI pe dispozitiv în aplicația Setări ca Tabula să o poată folosi. Importul funcționează și fără ea."</string>
+    <string name="import_ai_footer_notReady" formatted="false">"AI pe dispozitiv încă se pregătește. Între timp, importul funcționează fără ea."</string>
     <string name="import_ai_status_available" formatted="false">"Disponibilă"</string>
     <string name="import_ai_status_device" formatted="false">"Nu pe acest dispozitiv"</string>
     <string name="import_ai_status_language" formatted="false">"Limbă neacceptată"</string>
@@ -771,7 +771,7 @@
     <string name="import_ai_status_notReady" formatted="false">"Se pregătește"</string>
     <string name="import_approve_title" formatted="false">"Adaugă orarul"</string>
     <string name="import_camera_denied" formatted="false">"Permite accesul Tabula la cameră în Setări sau alege în schimb o fotografie ori un fișier."</string>
-    <string name="import_capture_ai" formatted="false">"Folosește Apple Intelligence pe acest dispozitiv"</string>
+    <string name="import_capture_ai" formatted="false">"Folosește AI pe acest dispozitiv"</string>
     <string name="import_capture_file" formatted="false">"Alege un fișier"</string>
     <string name="import_capture_footer" formatted="false">"Textul este citit pe acest dispozitiv. Nimic nu este încărcat."</string>
     <string name="import_capture_headline" formatted="false">"Din fotografie în orar"</string>
@@ -820,7 +820,7 @@
     <string name="import_pdf_pages_failed_title" formatted="false">"Paginile nu pot fi afișate"</string>
     <string name="import_pdf_pages_title" formatted="false">"Alege o pagină"</string>
     <string name="import_processing_footer" formatted="false">"Totul se întâmplă pe acest dispozitiv."</string>
-    <string name="import_processing_footer_ai" formatted="false">"Folosește Apple Intelligence pe acest dispozitiv. Nimic nu este încărcat."</string>
+    <string name="import_processing_footer_ai" formatted="false">"Folosește AI pe acest dispozitiv. Nimic nu este încărcat."</string>
     <string name="import_processing_title" formatted="false">"Se citește orarul"</string>
     <string name="import_question_abbreviation" formatted="false">"„%1$s” înseamnă %2$s?"</string>
     <plurals name="import_question_appliesTo">
@@ -840,7 +840,7 @@
     <string name="import_question_weekA_this" formatted="false">"Săptămâna aceasta"</string>
     <string name="import_reason_abbreviation" formatted="false">"Materia poate fi o prescurtare."</string>
     <string name="import_reason_ambiguousSplit" formatted="false">"Textul nu a putut fi împărțit în materie, sală și profesor."</string>
-    <string name="import_reason_normaliser" formatted="false">"Apple Intelligence a sugerat o modificare. Verific-o."</string>
+    <string name="import_reason_normaliser" formatted="false">"AI pe dispozitiv a sugerat o modificare. Verific-o."</string>
     <string name="import_reason_ocrConfusion" formatted="false">"Literele și cifrele asemănătoare s-ar putea să fie încurcate."</string>
     <string name="import_reason_ocrLow" formatted="false">"Textul a fost greu de citit."</string>
     <string name="import_reason_timeConflict" formatted="false">"Se suprapune cu altă oră sau nu se potrivește cu orele."</string>
@@ -1170,13 +1170,13 @@
     <string name="reminder_test_alarmTitle" formatted="false">"Alarmă de test Tabula"</string>
     <string name="reminder_test_body" formatted="false">"Dacă vezi acest mesaj, reamintirile din Tabula funcționează."</string>
     <string name="reminder_test_title" formatted="false">"Reamintire de test"</string>
-    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Sunt setate prea multe alarme, așa că aceasta va ajunge ca notificare urgentă."</string>
-    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Alarmele sunt dezactivate în Setări, așa că această reamintire va ajunge ca notificare urgentă."</string>
-    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula nu are permisiunea de a seta alarme, așa că această reamintire va ajunge ca notificare urgentă."</string>
+    <string name="reminder_tierChange_alarmLimitReached" formatted="false">"Sunt setate prea multe alarme, așa că aceasta va ajunge ca notificare prioritară."</string>
+    <string name="reminder_tierChange_alarmsDisabled" formatted="false">"Alarmele sunt dezactivate în Setări, așa că această reamintire va ajunge ca notificare prioritară."</string>
+    <string name="reminder_tierChange_alarmsUnavailable" formatted="false">"Tabula nu are permisiunea de a seta alarme, așa că această reamintire va ajunge ca notificare prioritară."</string>
     <string name="reminder_tierChange_followUpNeverAlarm" formatted="false">"Reamintirile de urmărire nu sună niciodată ca alarmă."</string>
     <string name="reminder_tierChange_leadTimeTooLong" formatted="false">"Această reamintire vine cu mult înainte de eveniment, așa că va ajunge ca notificare obișnuită."</string>
-    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Reamintirile sugerate nu sună niciodată ca alarmă, așa că aceasta va ajunge ca notificare urgentă."</string>
-    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Notificările urgente sunt dezactivate, așa că această reamintire va ajunge ca notificare obișnuită."</string>
+    <string name="reminder_tierChange_presetRuleAlarm" formatted="false">"Reamintirile sugerate nu sună niciodată ca alarmă, așa că aceasta va ajunge ca notificare prioritară."</string>
+    <string name="reminder_tierChange_timeSensitiveDisabled" formatted="false">"Notificările prioritare sunt dezactivate, așa că această reamintire va ajunge ca notificare obișnuită."</string>
     <string name="reminder_tierChange_unknownTier" formatted="false">"Această reamintire folosește o setare dintr-o versiune mai nouă a aplicației Tabula, așa că va ajunge ca notificare obișnuită."</string>
     <plurals name="reminders_followUp_afterHours">
         <item quantity="few">"%1$d ore"</item>
@@ -1239,13 +1239,13 @@
     <string name="reminders_permission_allow" formatted="false">"Permite notificările"</string>
     <string name="reminders_permission_delivered_title" formatted="false">"Ce vei primi"</string>
     <string name="reminders_permission_denied" formatted="false">"Notificările sunt dezactivate pentru Tabula. Deschide Setările ca să le activezi."</string>
-    <string name="reminders_permission_footer" formatted="false">"Poți schimba asta oricând în Setările iOS."</string>
+    <string name="reminders_permission_footer" formatted="false">"Poți schimba asta oricând în Setările Android."</string>
     <string name="reminders_permission_notNow" formatted="false">"Nu acum"</string>
     <string name="reminders_permission_point_control" formatted="false">"Doar ce alegi în Setări. Fără reclame, nimic altceva."</string>
     <string name="reminders_permission_point_due" formatted="false">"Reamintiri pentru teme, lucrări și sarcini înainte de termen"</string>
     <string name="reminders_permission_point_exams" formatted="false">"Reamintiri înainte de examene și, dacă le activezi, înainte de lecții"</string>
     <string name="reminders_permission_title" formatted="false">"Permite notificările"</string>
-    <string name="reminders_permission_why" formatted="false">"Pentru a te reaminti la timp, Tabula are nevoie de permisiunea de a trimite notificări. iOS te va întreba imediat după."</string>
+    <string name="reminders_permission_why" formatted="false">"Pentru a te reaminti la timp, Tabula are nevoie de permisiunea de a trimite notificări. Android te va întreba imediat după."</string>
     <string name="reminders_quiet_end" formatted="false">"Până la"</string>
     <string name="reminders_quiet_rule" formatted="false">"Ore de liniște pentru acest tip"</string>
     <string name="reminders_quiet_rule_footer" formatted="false">"Reamintirile din acest interval sunt mutate la sfârșitul lui. Dacă asta ar fi după termen, reamintirea este omisă."</string>
@@ -1262,13 +1262,13 @@
     </plurals>
     <string name="reminders_tier_alarm_footer" formatted="false">"Sună doar la orele pe care le setezi aici și doar pentru reamintirile create de tine. Are nevoie de propria permisiune. Reamintirile ulterioare nu sunt niciodată alarme sonore, iar orele de liniște ale acestui tip se aplică în continuare."</string>
     <string name="reminders_tier_proOnly" formatted="false">"Inclus în Tabula Pro."</string>
-    <string name="reminders_tier_timeSensitive_off" formatted="false">"Urgentele sunt dezactivate în setările reamintirilor, așa că acestea ajung ca standard."</string>
+    <string name="reminders_tier_timeSensitive_off" formatted="false">"Prioritarele sunt dezactivate în setările reamintirilor, așa că acestea ajung ca standard."</string>
     <plurals name="reminders_tier_timeSensitive_policy">
         <item quantity="few">"Folosită doar cu cel mult %1$d minute înainte de element. Reamintirile mai devreme ajung ca standard."</item>
         <item quantity="one">"Folosită doar cu cel mult %1$d minut înainte de element. Reamintirile mai devreme ajung ca standard."</item>
         <item quantity="other">"Folosită doar cu cel mult %1$d de minute înainte de element. Reamintirile mai devreme ajung ca standard."</item>
     </plurals>
-    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Această reamintire a fost setată ca Urgentă, dar această versiune Tabula nu o oferă. Va ajunge ca Standard."</string>
+    <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Această reamintire a fost setată ca Prioritară, dar această versiune Tabula nu o oferă. Va ajunge ca Standard."</string>
     <string name="reminders_tier_title" formatted="false">"Cum ajunge"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Ascunde acest banner și păstrează datele exemplu."</string>
     <string name="sample_banner_remove" formatted="false">"Elimină"</string>
@@ -1337,7 +1337,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Mulțumiri"</string>
     <string name="settings_about_build" formatted="false">"Versiune de build"</string>
     <string name="settings_about_feedback" formatted="false">"Trimite feedback"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Orarele tale rămân pe dispozitivul tău și, dacă activezi sincronizarea iCloud, în propriul tău iCloud. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Orarele tale rămân pe dispozitivul tău și, dacă activezi sincronizarea Google Drive, într-un dosar privat al aplicației din propriul tău Google Drive. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."</string>
     <string name="settings_about_privacy_title" formatted="false">"Confidențialitate"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Politica de confidențialitate"</string>
     <string name="settings_about_rate" formatted="false">"Evaluează Tabula"</string>
@@ -1362,7 +1362,7 @@
     <string name="settings_absences_title" formatted="false">"Absențe"</string>
     <string name="settings_appearance_palette_pro" formatted="false">"Pro"</string>
     <string name="settings_appearance_preview_title" formatted="false">"Previzualizare"</string>
-    <string name="settings_backup_automatic_footer" formatted="false">"Tabula salvează aici o copie a datelor tale înainte ca o restaurare să le înlocuiască. Tabula păstrează cel puțin cele mai noi 5 copii de fiecare tip și le șterge pe cele mai vechi după 30 de zile. Atinge o copie pentru a o partaja sau a o salva în Fișiere; pentru a reveni la ea, folosește Restaurează din backup…."</string>
+    <string name="settings_backup_automatic_footer" formatted="false">"Tabula salvează aici o copie a datelor tale înainte ca o restaurare să le înlocuiască. Tabula păstrează cel puțin cele mai noi 5 copii de fiecare tip și le șterge pe cele mai vechi după 30 de zile. Atinge o copie pentru a o partaja sau a o salva ca fișier; pentru a reveni la ea, folosește Restaurează din backup…."</string>
     <string name="settings_backup_automatic_header" formatted="false">"Copii automate"</string>
     <string name="settings_backup_done_merged" formatted="false">"Backupul a fost combinat cu datele de pe acest dispozitiv."</string>
     <string name="settings_backup_done_replaced" formatted="false">"Acest dispozitiv are acum datele din backup. O copie a datelor anterioare se află în Copii automate."</string>
@@ -1438,23 +1438,23 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Ore pe rânduri"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"Zilele sunt pe orizontală, sus, iar orele pe verticală."</string>
     <string name="settings_gridLayout_title" formatted="false">"Aspectul grilei"</string>
-    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Datele Tabula din iCloud au fost șterse. Datele de pe acest dispozitiv sunt păstrate. Activează Sincronizare iCloud pentru a le încărca din nou."</string>
-    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Unele elemente sunt prea mari pentru iCloud și rămân doar pe acest dispozitiv."</string>
+    <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Datele Tabula din Google Drive au fost șterse. Datele de pe acest dispozitiv sunt păstrate. Activează Sincronizare Google Drive pentru a le încărca din nou."</string>
+    <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Unele elemente sunt prea mari pentru Google Drive și rămân doar pe acest dispozitiv."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Alt dispozitiv folosește o versiune mai nouă a Tabula. Actualizează Tabula pentru a sincroniza tot."</string>
-    <string name="settings_icloud_status_noAccount" formatted="false">"Conectează-te la iCloud în aplicația Setări pentru a sincroniza cu celelalte dispozitive."</string>
+    <string name="settings_icloud_status_noAccount" formatted="false">"Conectează-te la Contul Google pentru a sincroniza cu celelalte dispozitive."</string>
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Nesincronizat încă."</string>
-    <string name="settings_icloud_status_off" formatted="false">"Datele tale rămân pe acest dispozitiv și nu sunt copiate în iCloud."</string>
-    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Spațiul tău iCloud este plin. Eliberează spațiu în aplicația Setări pentru a continua sincronizarea."</string>
+    <string name="settings_icloud_status_off" formatted="false">"Datele tale rămân pe acest dispozitiv și nu sunt copiate în Google Drive."</string>
+    <string name="settings_icloud_status_quotaExceeded" formatted="false">"Spațiul tău Google Drive este plin. Eliberează spațiu în Contul Google pentru a continua sincronizarea."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Ultima sincronizare: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Se sincronizează…"</string>
-    <string name="settings_icloud_title" formatted="false">"Sincronizare iCloud"</string>
-    <string name="settings_icloud_unavailable_footer" formatted="false">"Sincronizarea iCloud vine odată cu versiunea din App Store. Până atunci, datele tale rămân pe acest dispozitiv."</string>
+    <string name="settings_icloud_title" formatted="false">"Sincronizare Google Drive"</string>
+    <string name="settings_icloud_unavailable_footer" formatted="false">"Sincronizarea Google Drive nu este încă disponibilă în această versiune. Datele tale rămân pe acest dispozitiv; le poți muta cu un fișier de rezervă."</string>
     <string name="settings_icloud_unavailable_value" formatted="false">"Indisponibil"</string>
-    <string name="settings_import_ai_header" formatted="false">"Apple Intelligence"</string>
+    <string name="settings_import_ai_header" formatted="false">"AI pe dispozitiv"</string>
     <string name="settings_import_ai_status" formatted="false">"Stare"</string>
     <string name="settings_import_footer" formatted="false">"Citește un orar tipărit, o captură de ecran sau un PDF."</string>
     <string name="settings_import_model_download" formatted="false">"Descarcă"</string>
-    <string name="settings_import_model_explanation" formatted="false">"Un model lingvistic mic care rulează pe acest dispozitiv și ajută la citirea orarelor în orice limbă, inclusiv cele pe care Apple Intelligence nu le acceptă."</string>
+    <string name="settings_import_model_explanation" formatted="false">"Un model lingvistic mic care rulează pe acest dispozitiv și ajută la citirea orarelor în orice limbă."</string>
     <string name="settings_import_model_footer" formatted="false">"Se descarcă doar când alegi tu, de preferință prin Wi-Fi. Imaginile tale nu părăsesc niciodată acest dispozitiv."</string>
     <string name="settings_import_model_header" formatted="false">"Model de recunoaștere"</string>
     <string name="settings_import_model_size" formatted="false">"Dimensiunea descărcării"</string>
@@ -1462,15 +1462,15 @@
     <string name="settings_import_model_status" formatted="false">"Stare"</string>
     <string name="settings_import_model_status_later" formatted="false">"Disponibil într-o versiune ulterioară"</string>
     <string name="settings_import_title" formatted="false">"Import"</string>
-    <string name="settings_language_footer" formatted="false">"Tabula folosește limba pe care o alegi pentru ea în aplicația Setări din iOS."</string>
+    <string name="settings_language_footer" formatted="false">"Tabula folosește limba pe care o alegi pentru ea în Setările Android."</string>
     <string name="settings_language_title" formatted="false">"Limbă"</string>
     <string name="settings_liveActivities_autoStart" formatted="false">"Pornește automat"</string>
-    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Cât timp aplicația Tabula este deschisă, programează următoarea activitate live, ca să pornească singură cu 15 minute înainte de prima oră sau în dimineața unui examen. iOS anunță fiecare pornire ca pe o notificare."</string>
-    <string name="settings_liveActivities_disabled" formatted="false">"Activitățile live sunt dezactivate pentru Tabula. Le poți activa în aplicația Setări."</string>
+    <string name="settings_liveActivities_autoStart_footer" formatted="false">"Cât timp aplicația Tabula este deschisă, programează următoarea actualizare live, ca să pornească singură cu 15 minute înainte de prima oră sau în dimineața unui examen. Fiecare pornire sosește ca o notificare."</string>
+    <string name="settings_liveActivities_disabled" formatted="false">"Actualizările live sunt dezactivate pentru Tabula. Le poți activa în aplicația Setări."</string>
     <string name="settings_liveActivities_exam" formatted="false">"Ziua examenului"</string>
-    <string name="settings_liveActivities_footer" formatted="false">"Pe ecranul de blocare și în Dynamic Island afișează ora curentă cu timpul rămas, iar în ziua unui examen o numărătoare inversă până la începerea lui. Pornesc când deschizi aplicația Tabula cu puțin înainte de ore sau în timpul lor."</string>
+    <string name="settings_liveActivities_footer" formatted="false">"Pe ecranul de blocare și în bara de stare afișează ora curentă cu timpul rămas, iar în ziua unui examen o numărătoare inversă până la începerea lui. Pornesc când deschizi aplicația Tabula cu puțin înainte de ore sau în timpul lor."</string>
     <string name="settings_liveActivities_lesson" formatted="false">"Ora curentă"</string>
-    <string name="settings_liveActivities_title" formatted="false">"Activități live"</string>
+    <string name="settings_liveActivities_title" formatted="false">"Actualizări live"</string>
     <string name="settings_pro_active" formatted="false">"Activ"</string>
     <string name="settings_pro_active_detail" formatted="false">"Toate funcțiile sunt deblocate"</string>
     <string name="settings_pro_tier_free" formatted="false">"Gratuit"</string>
@@ -1481,9 +1481,9 @@
     <string name="settings_profile_secondary" formatted="false">"Gimnaziu / liceu"</string>
     <string name="settings_profile_university" formatted="false">"Universitate / facultate"</string>
     <string name="settings_reminder_health_title" formatted="false">"Verificare reamintiri"</string>
-    <string name="settings_reminders_alarm_detail" formatted="false">"Sună ca un ceas deșteptător, chiar și când telefonul e pe silențios sau în Concentrare. Necesită permisiunea ta și este o funcție Pro."</string>
+    <string name="settings_reminders_alarm_detail" formatted="false">"Sună ca un ceas deșteptător, chiar și când telefonul e pe silențios sau în modul Nu deranja. Necesită permisiunea ta și este o funcție Pro."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Alarmă sonoră"</string>
-    <string name="settings_reminders_alarms_footer" formatted="false">"O alarmă sonoră sună chiar și cu comutatorul silențios și în Concentrare, doar la orele pe care le alegi. iOS cere permisiunea separat. Alege-o pentru fiecare tip sau pentru fiecare element."</string>
+    <string name="settings_reminders_alarms_footer" formatted="false">"O alarmă sonoră sună chiar și în modul silențios și Nu deranja, doar la orele pe care le alegi. Android poate cere permisiunea separat. Alege-o pentru fiecare tip sau pentru fiecare element."</string>
     <string name="settings_reminders_alarms_toggle" formatted="false">"Permite alarmele sonore"</string>
     <string name="settings_reminders_delivery_row" formatted="false">"Testează reamintirile și remediază problemele"</string>
     <string name="settings_reminders_delivery_title" formatted="false">"Verificarea livrării"</string>
@@ -1491,22 +1491,22 @@
     <string name="settings_reminders_later" formatted="false">"Reamintirile se configurează într-o actualizare ulterioară. Nimic nu este programat încă, iar Tabula nu a cerut nicio permisiune."</string>
     <string name="settings_reminders_quiet_footer" formatted="false">"Reamintirile din orele de liniște sunt reținute până la sfârșitul lor. Alarmele sonore ignoră aceste ore."</string>
     <string name="settings_reminders_quiet_toggle" formatted="false">"Ore de liniște pentru toate reamintirile"</string>
-    <string name="settings_reminders_standard_detail" formatted="false">"O notificare obișnuită. Este livrată ca orice altă notificare de aplicație și poate fi reținută de Concentrare."</string>
+    <string name="settings_reminders_standard_detail" formatted="false">"O notificare obișnuită. Este livrată ca orice altă notificare de aplicație și poate fi reținută de modul Nu deranja."</string>
     <string name="settings_reminders_standard_title" formatted="false">"Standard"</string>
     <plurals name="settings_reminders_summary_on">
         <item quantity="few">"Activate: %1$d"</item>
         <item quantity="one">"Activate: %1$d"</item>
         <item quantity="other">"Activate: %1$d"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Urgentele pot trece prin Concentrare, dar nu prin comutatorul silențios. Reamintirile mai devreme decât această limită ajung ca standard."</string>
+    <string name="settings_reminders_timeSensitive_footer" formatted="false">"Prioritarele pot trece, cu permisiune, de modul Nu deranja, dar nu de modul silențios. Reamintirile mai devreme decât această limită ajung ca standard."</string>
     <plurals name="settings_reminders_timeSensitive_lead">
         <item quantity="few">"Doar cu cel mult %1$d minute înainte de element"</item>
         <item quantity="one">"Doar cu cel mult %1$d minut înainte de element"</item>
         <item quantity="other">"Doar cu cel mult %1$d de minute înainte de element"</item>
     </plurals>
-    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Permite urgentele"</string>
-    <string name="settings_reminders_timesensitive_detail" formatted="false">"Livrată imediat și poate trece prin Concentrare sau prin rezumatul notificărilor, dacă permiți notificările urgente pentru Tabula în Setările iOS."</string>
-    <string name="settings_reminders_timesensitive_title" formatted="false">"Urgentă"</string>
+    <string name="settings_reminders_timeSensitive_toggle" formatted="false">"Permite prioritarele"</string>
+    <string name="settings_reminders_timesensitive_detail" formatted="false">"Livrată imediat și poate trece de modul Nu deranja, dacă permiți asta pentru notificările prioritare Tabula în Setările Android."</string>
+    <string name="settings_reminders_timesensitive_title" formatted="false">"Prioritară"</string>
     <string name="settings_reminders_title" formatted="false">"Reamintiri"</string>
     <string name="settings_schooltype_title" formatted="false">"Tip de școală"</string>
     <string name="settings_section_general" formatted="false">"General"</string>
@@ -1704,17 +1704,17 @@
     <string name="store_banner_restored_title" formatted="false">"Date restaurate dintr-o copie de rezervă"</string>
     <string name="store_banner_saveFailed_message" formatted="false">"Modificările tale sunt păstrate cât timp Tabula e deschisă, iar salvarea se reîncearcă la următoarea modificare. Verifică dacă dispozitivul are spațiu liber."</string>
     <string name="store_banner_saveFailed_title" formatted="false">"Nu s-a putut salva"</string>
-    <string name="store_problem_newerVersion_message" formatted="false">"Datele tale au fost salvate de o versiune mai nouă a aplicației Tabula. Actualizează aplicația din App Store pentru a le deschide."</string>
+    <string name="store_problem_newerVersion_message" formatted="false">"Datele tale au fost salvate de o versiune mai nouă a aplicației Tabula. Actualizează aplicația din Google Play pentru a le deschide."</string>
     <string name="store_problem_newerVersion_title" formatted="false">"Actualizează Tabula"</string>
     <string name="store_problem_other_message" formatted="false">"Ceva nu a mers bine la citirea orarului tău. Nu s-a șters nimic. Încearcă să repornești Tabula."</string>
     <string name="store_problem_other_title" formatted="false">"Datele nu pot fi încărcate"</string>
-    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula nu a putut citi orarul tău sau copia lui de rezervă. Nu s-a șters nimic. Restaurarea din iCloud sau dintr-un fișier de rezervă va fi posibilă într-o versiune ulterioară."</string>
+    <string name="store_problem_unrecoverable_message" formatted="false">"Tabula nu a putut citi orarul tău sau copia lui de rezervă. Nu s-a șters nimic. Restaurarea din Google Drive sau dintr-un fișier de rezervă va fi posibilă într-o versiune ulterioară."</string>
     <string name="store_problem_unrecoverable_title" formatted="false">"Datele nu pot fi deschise"</string>
     <string name="sync_firstSync_keepThisDevice" formatted="false">"Păstrează acest dispozitiv"</string>
     <string name="sync_firstSync_merge" formatted="false">"Îmbină"</string>
     <string name="sync_firstSync_message" formatted="false">"Îmbină păstrează tot ce există pe ambele părți. Celelalte opțiuni șterg elementele care există doar pe cealaltă parte."</string>
-    <string name="sync_firstSync_title" formatted="false">"Date pe acest dispozitiv și în iCloud"</string>
-    <string name="sync_firstSync_useICloud" formatted="false">"Folosește iCloud"</string>
+    <string name="sync_firstSync_title" formatted="false">"Date pe acest dispozitiv și în Google Drive"</string>
+    <string name="sync_firstSync_useICloud" formatted="false">"Folosește Google Drive"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"finalizată"</string>
     <string name="tasks_a11y_subtask_open" formatted="false">"nefinalizată"</string>
     <string name="tasks_action_complete" formatted="false">"Marchează ca finalizată"</string>
@@ -2033,8 +2033,8 @@
     <string name="validation_schoolDaysMismatch" formatted="false">"Zilele de școală ale alternării nu se potrivesc cu zilele afișate de acest orar."</string>
     <string name="validation_unknownValue" formatted="false">"Acest element folosește ceva dintr-o versiune mai nouă a aplicației Tabula."</string>
     <string name="validation_unsupportedSchemaVersion" formatted="false">"Aceste date au fost create de o altă versiune a aplicației."</string>
-    <string name="watch_open_noSnapshot" formatted="false">"Orarul apare aici după ce iPhone-ul îl trimite."</string>
-    <string name="watch_open_title" formatted="false">"Deschide Tabula pe iPhone"</string>
+    <string name="watch_open_noSnapshot" formatted="false">"Orarul apare aici după ce telefonul îl trimite."</string>
+    <string name="watch_open_title" formatted="false">"Deschide Tabula pe telefon"</string>
     <string name="widget_countdown_inPhrase" formatted="false">"în %1$s"</string>
     <string name="widget_countdown_left" formatted="false">"rămas"</string>
     <string name="widget_countdown_leftPhrase" formatted="false">"mai sunt %1$s"</string>
