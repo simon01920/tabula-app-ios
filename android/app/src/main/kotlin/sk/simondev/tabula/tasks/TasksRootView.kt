@@ -126,14 +126,14 @@ fun TasksRootView(initialSegment: TaskSegment? = null, initialSelection: EntityI
             }
             val selected = selectedTaskID
             val row: @Composable (TaskItem, TaskSection?) -> Unit = { task, section ->
-                val model_ = TaskRowModel.of(task, subjects, now)
-                val complete = l10n(if (model_.isCompleted) "tasks.action.reopen" else "tasks.action.complete")
+                val shown = TaskRowModel.of(task, subjects, now)
+                val complete = l10n(if (shown.isCompleted) "tasks.action.reopen" else "tasks.action.complete")
                 SwipeActions(
                     if (selected == task.id) Modifier.listRowBackground(Color.systemGray5) else Modifier,
-                    leading = listOf(SwipeAction(complete, (if (model_.isCompleted) AppSymbol.notCompleted else AppSymbol.completed).rawValue, Color.ink) { toggle(model_) }),
+                    leading = listOf(SwipeAction(complete, (if (shown.isCompleted) AppSymbol.notCompleted else AppSymbol.completed).rawValue, Color.ink) { toggle(shown) }),
                     trailing = listOf(SwipeAction(l10n("tasks.action.delete"), AppSymbol.delete.rawValue, Color.red) { pendingDelete = task.id }),
                 ) {
-                    TaskRowView(model_, onOpen = { open(task.id) }, onToggle = { toggle(model_) }, section = section)
+                    TaskRowView(shown, onOpen = { open(task.id) }, onToggle = { toggle(shown) }, section = section)
                 }
             }
             Box(Modifier.fillMaxSize()) {

@@ -161,3 +161,16 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Tapping the label of a toggle row switches it too (TalkBack reads one control); on iOS only the switch reacts.
 - Confirmation dialogs are a card at the bottom that always has a Cancel button.
 - Submenus open inside the menu instead of next to it.
+
+## Settings, Tasks and Exams (SCREENS-B)
+Differences:
+- Backup: Export writes into a document the user picks (no share sheet); tapping an automatic copy saves it as a file.
+- Acknowledgments lists the bundled notices (`assets/licenses`), since Android ships third-party fonts and libraries.
+- Loud alarms have no permission prompt: switching them on opens the system page for exact or full-screen alarms.
+- Quick entry: "More Options" opens the full editor as a large sheet on top (the sheet cannot resize itself).
+Open for the owners:
+- `ReminderCoordinator` must implement `reminders.ReminderDelivery` (test buttons stay disabled until then, and the
+  health check knows no plan, pending count or channel).
+- The live-update engine reads `settings.LiveActivityPreferences.load(model)`.
+- Loud alarms also need the exact-alarm and full-screen-intent permissions in the manifest.
+- `tasks/AttachmentsPlaceholder.kt`: delete when `attachments/AttachmentsSection` is ported.

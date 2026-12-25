@@ -35,7 +35,7 @@ fun TaskDetailView(taskID: EntityID<TaskItem>, pane: DetailPane? = null) {
     val leave = { if (pane != null) pane.close() else dismiss() }
     // Deleted in the editor above (or on another device) while the detail is open: close it.
     var existed by remember { mutableStateOf(task != null) }
-    LaunchedEffect(task == null) {
+    LaunchedEffect(task == null, editing) {
         if (task != null) existed = true
         else if (existed && !editing) leave()
     }

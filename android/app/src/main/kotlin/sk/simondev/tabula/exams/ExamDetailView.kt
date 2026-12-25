@@ -35,9 +35,9 @@ fun ExamDetailContent(examID: EntityID<Exam>, pane: DetailPane? = null) {
     val exam = model.database?.exams?.firstOrNull { it.id == examID && !it.isDeleted }
     // Deleted from the editor: leave the detail (pop / dismiss) instead of showing an empty page.
     var existed by remember { mutableStateOf(exam != null) }
-    LaunchedEffect(exam == null) {
+    LaunchedEffect(exam == null, editing) {
         if (exam != null) existed = true
-        else if (existed) { if (pane != null) pane.close() else dismiss() }
+        else if (existed && !editing) { if (pane != null) pane.close() else dismiss() }
     }
 
     NavigationPage(
