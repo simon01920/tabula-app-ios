@@ -137,3 +137,7 @@ internal class EntityCollection<E : SyncEntity>(
         )
     }
 }
+
+/** The coder of the entities of this type. */
+internal val EntityType.type: SyncEntityType<*>
+    get() = if (this == EntityType.settings) AppSettings else EntityCollection.all.first { it.type.entityType == this }.type
