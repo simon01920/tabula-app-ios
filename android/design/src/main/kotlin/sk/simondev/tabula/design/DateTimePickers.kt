@@ -76,20 +76,20 @@ private fun PickerCapsule(text: String, label: String, enabled: Boolean, panel: 
     AnchoredPanel(open, { anchor[0] }, { open = false }, width = null) { panel() }
 }
 
-/** `DatePicker(displayedComponents: .date)`, compact: label left, date capsule right, a month calendar on tap. */
+/** `DatePicker(displayedComponents: .date)`, compact: label left, date capsule right, a month calendar on tap. [shown]: the text in the capsule (`formatter.date(date)`). */
 @Composable
-fun DatePicker(label: String, date: LocalDate, onChange: (LocalDate) -> Unit, firstWeekday: Weekday, modifier: Modifier = Modifier, range: ClosedRange<LocalDate>? = null, enabled: Boolean = true, showsLabel: Boolean = true) {
+fun DatePicker(label: String, date: LocalDate, onChange: (LocalDate) -> Unit, firstWeekday: Weekday, modifier: Modifier = Modifier, range: ClosedRange<LocalDate>? = null, enabled: Boolean = LocalEnabled.current, showsLabel: Boolean = true, shown: String? = null) {
     val locale = l10nContext.resources.configuration.locales[0]
-    val text = remember(date, locale) { DateFormat.getDateInstance(DateFormat.MEDIUM, locale).apply { timeZone = utc }.format(date.icu()) }
+    val text = shown ?: remember(date, locale) { DateFormat.getDateInstance(DateFormat.MEDIUM, locale).apply { timeZone = utc }.format(date.icu()) }
     val control: @Composable () -> Unit = { PickerCapsule(text, label, enabled) { CalendarPicker(date, onChange, firstWeekday, Modifier.padding(16.dp).width(320.dp), range) } }
     if (showsLabel) LabeledContent(label, modifier, content = control) else Box(modifier) { control() }
 }
 
 /** `DatePicker(displayedComponents: .hourAndMinute)`, compact: time capsule, wheels on tap. */
 @Composable
-fun TimePicker(label: String, time: LocalTime, onChange: (LocalTime) -> Unit, is24Hour: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, showsLabel: Boolean = true, minuteStep: Int = 1) {
+fun TimePicker(label: String, time: LocalTime, onChange: (LocalTime) -> Unit, is24Hour: Boolean, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, showsLabel: Boolean = true, minuteStep: Int = 1, shown: String? = null) {
     val locale = l10nContext.resources.configuration.locales[0]
-    val text = remember(time, locale, is24Hour) { skeleton(if (is24Hour) "Hm" else "hma", locale).format(time.icu()) }
+    val text = shown ?: remember(time, locale, is24Hour) { skeleton(if (is24Hour) "Hm" else "hma", locale).format(time.icu()) }
     val control: @Composable () -> Unit = { PickerCapsule(text, label, enabled) { TimeWheels(time, onChange, is24Hour, Modifier.padding(horizontal = 12.dp).width(260.dp), minuteStep) } }
     if (showsLabel) LabeledContent(label, modifier, content = control) else Box(modifier) { control() }
 }

@@ -1,10 +1,12 @@
 package sk.simondev.tabula.timetable
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,7 +68,10 @@ fun QuickAddSheet(target: QuickAddTarget) {
                     subjects.forEach { subject ->
                         TapRow({ add(subject) }, Modifier.semantics(mergeDescendants = true) { onClick(hint) { add(subject); true } }) {
                             Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                                SubjectBadge(SubjectSummary(subject), size = 36.dp)
+                                Box {
+                                    Text("", Modifier.padding(start = 5.dp))   // iOS starts the separator at the badge's emoji
+                                    SubjectBadge(SubjectSummary(subject), size = 36.dp)
+                                }
                                 Text(subject.name)
                             }
                         }

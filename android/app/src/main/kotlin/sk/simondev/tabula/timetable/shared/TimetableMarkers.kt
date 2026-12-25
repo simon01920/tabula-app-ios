@@ -108,7 +108,7 @@ private val legendRows = listOf(
 /** What the symbols in the cells mean; shown above a week with changes until it is closed once. */
 @Composable
 fun ChangeLegendTip(onClose: () -> Unit, modifier: Modifier = Modifier) = Column(
-    modifier.fillMaxWidth().background(if (LocalTraits.current.isDark) Surface.card else Surface.page, ContinuousShape(13.dp))
+    modifier.fillMaxWidth().background(if (LocalTraits.current.isDark) Surface.card else Surface.page, ContinuousShape(26.dp))
         .padding(start = 14.dp, end = 2.dp, top = 6.dp, bottom = 6.dp),
     Arrangement.spacedBy(8.dp),
 ) {
@@ -117,6 +117,6 @@ fun ChangeLegendTip(onClose: () -> Unit, modifier: Modifier = Modifier) = Column
         IconButton("xmark", l10n("timetable.legend.close"), onClose, color = Color.secondary, font = Font.footnote.semibold())
     }
     legendRows.forEach { (symbol, key) ->
-        Label(l10n(key), symbol, font = Font.subheadline, iconColor = if (symbol == AppSymbol.cancelled) Color.correction else Color.primary)
+        TitleAndIconLabel(l10n(key), symbol.rawValue, font = Font.subheadline, iconColor = if (symbol == AppSymbol.cancelled) Color.correction else Color.primary)
     }
 }
