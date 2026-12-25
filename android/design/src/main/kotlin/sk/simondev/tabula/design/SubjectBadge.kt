@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -25,10 +26,12 @@ fun SubjectBadge(color: ColorValue, symbol: SubjectSymbol?, name: String, shortN
             .then(if (style.needsOutline(LocalTraits.current.isDark)) Modifier.border(1.dp, Color.secondary.copy(alpha = .3f), shape) else Modifier),
         Alignment.Center,
     ) {
-        when (symbol) {
-            is SubjectSymbol.Emoji -> Text(symbol.value, font = Font.system(size * .55f), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Visible)
-            is SubjectSymbol.SystemImage -> Icon(symbol.value, font = Font.system(size * .5f), color = Color(style.foreground))
-            null -> Text(subjectFallbackLabel(name, shortName), Modifier.padding(2.dp), Font.system(size * .38f).bold(), Color(style.foreground), maxLines = 1, minScale = .5f)
+        CompositionLocalProvider(LocalMarksText provides false) {
+            when (symbol) {
+                is SubjectSymbol.Emoji -> Text(symbol.value, font = Font.system(size * .55f), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Visible)
+                is SubjectSymbol.SystemImage -> Icon(symbol.value, font = Font.system(size * .5f), color = Color(style.foreground))
+                null -> Text(subjectFallbackLabel(name, shortName), Modifier.padding(2.dp), Font.system(size * .38f).bold(), Color(style.foreground), maxLines = 1, minScale = .5f)
+            }
         }
     }
 }

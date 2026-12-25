@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.widthIn
@@ -126,7 +128,7 @@ class Navigator internal constructor(private val scope: CoroutineScope, private 
 
 private val pageSpring = spring<Float>(dampingRatio = 1f, stiffness = 260f, visibilityThreshold = .0005f)
 internal val LocalNavigator = compositionLocalOf<Navigator?> { null }
-private val LocalPageDepth = compositionLocalOf { 0 }
+internal val LocalPageDepth = compositionLocalOf { 0 }
 
 @Composable
 fun rememberNavigator(): Navigator {
@@ -141,6 +143,7 @@ fun NavigationStack(navigator: Navigator = rememberNavigator(), root: @Composabl
     val scope = rememberCoroutineScope()
     val active = LocalIsActive.current
     val pages = navigator.pages
+    val safe = LocalSafeArea.current
     var width by remember { mutableIntStateOf(1) }
     val dim = if (LocalTraits.current.isDark) .4f else .1f
 
@@ -169,7 +172,8 @@ fun NavigationStack(navigator: Navigator = rememberNavigator(), root: @Composabl
                 ) {
                     val page: @Composable () -> Unit = {
                         CompositionLocalProvider(LocalIsActive provides (active && above == null), LocalPageDepth provides index + 1, LocalNavigator provides navigator) {
-                            if (entry == null) root() else entry.content()
+                            // Not what the pushing row had around it.
+                            if (entry == null) root() else Fresh(LocalTraits.current.isElevated, safe, entry.content)
                         }
                     }
                     entry?.locals?.let { CompositionLocalProvider(it, page) } ?: page()
@@ -230,8 +234,10 @@ fun NavigationPage(
     content: @Composable () -> Unit,
 ) {
     val haze = rememberHazeState()
-    val outer = LocalSafeArea.current
     val density = LocalDensity.current
+    // The keyboard lifts the page's content and bottom bar; the tab bar stays under it.
+    val keyboard = WindowInsets.ime.getBottom(density) > 0
+    val outer = LocalSafeArea.current.let { if (keyboard) it.copy(bottom = 0.dp) else it }
     val navigator = LocalNavigator.current
     var bottomHeight by remember { mutableIntStateOf(0) }
     val largeTitle: (@Composable () -> Unit)? = if (mode == TitleMode.Large) { { LargeTitle(title, subtitle) } } else null
@@ -240,7 +246,7 @@ fun NavigationPage(
     val hasBack = LocalPageDepth.current > 0 && !hidesBack && navigator != null
     val safe = SafeArea(outer.top + barHeight, if (bottomBar == null) outer.bottom else with(density) { bottomHeight.toDp() })
 
-    Box(Modifier.fillMaxSize().background(background)) {
+    Box(Modifier.fillMaxSize().background(background).imePadding()) {
         Box(Modifier.fillMaxSize().hazeSource(haze).background(background)) {
             CompositionLocalProvider(LocalSafeArea provides safe, LocalPageScroll provides scroll, content = content)
         }
@@ -251,7 +257,7 @@ fun NavigationPage(
             if (bar > 0f) Box(Modifier.fillMaxWidth().height(safe.top).alpha(bar).barMaterial(background)) {
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.dp).background(Color.separator))
             }
-            ToolbarLayout(
+            CompositionLocalProvider(LocalGlassOnBar provides collapsed) { ToolbarLayout(
                 Modifier.padding(top = outer.top).height(44.dp).fillMaxWidth(), leadingTitle,
                 leading = {
                     if (hasBack) ToolbarButton("chevron.backward", l10n("system.back"), { navigator!!.pop() }, color = Color.primary)
@@ -264,7 +270,7 @@ fun NavigationPage(
                     }
                 },
                 trailing = { trailing?.invoke() },
-            )
+            ) }
             if (bottomBar != null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { bottomHeight = it.height }) {
                 Column(Modifier.fillMaxWidth().barMaterial(background)) { bottomBar(); Box(Modifier.height(outer.bottom)) }
             }

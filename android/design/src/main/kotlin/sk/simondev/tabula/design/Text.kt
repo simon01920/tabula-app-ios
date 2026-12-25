@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -35,6 +36,9 @@ import androidx.compose.ui.unit.dp
 internal val LabelTitleLeading = VerticalAlignmentLine(::minOf)
 internal val TextLeading = VerticalAlignmentLine(::minOf)
 
+/** False inside badges: their letters are a picture, a separator does not start at them. */
+internal val LocalMarksText = staticCompositionLocalOf { true }
+
 internal fun Modifier.marksLeading(line: VerticalAlignmentLine) = layout { measurable, constraints ->
     val placeable = measurable.measure(constraints)
     layout(placeable.width, placeable.height, mapOf(line to 0)) { placeable.place(0, 0) }
@@ -57,7 +61,7 @@ fun Text(
     overflow: TextOverflow = TextOverflow.Ellipsis,
 ) {
     BasicText(
-        text, modifier.marksLeading(TextLeading),
+        text, if (LocalMarksText.current) modifier.marksLeading(TextLeading) else modifier,
         style = font.copy(
             color = color.takeOrElse { LocalContentColor.current }, textAlign = align,
             textDecoration = if (strikethrough) TextDecoration.LineThrough else null,

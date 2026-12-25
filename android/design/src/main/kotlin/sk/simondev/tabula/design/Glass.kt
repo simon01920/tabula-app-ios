@@ -25,6 +25,9 @@ import dev.chrisbanes.haze.glass.hazeGlass
 /** What glass refracts: the content of the page, of the tab or of the whole window, set by the containers. */
 val LocalGlassSource = compositionLocalOf<HazeState?> { null }
 
+/** Glass on a bar that already covers scrolled content: denser, so no sharp letters shine through. */
+internal val LocalGlassOnBar = compositionLocalOf { false }
+
 /** `RoundedRectangle(cornerRadius:style: .continuous)`. */
 fun ContinuousShape(radius: Dp) = ContinuousRoundedCornerShape(radius)
 /** `Capsule()`. */
@@ -43,11 +46,12 @@ fun Modifier.glass(shape: ContinuousRoundedCornerShape = CapsuleShape, tint: Col
         val solid = if (tint != Color.Unspecified) tint else if (traits.isDark) Color(0xFF2C2C2E) else Color.White
         return shadowed.background(solid, shape).border(if (traits.increasedContrast) 1.5.dp else .5.dp, Color.tertiary, shape)
     }
-    val style = remember(traits.isDark, shape, tint) {
+    val dense = LocalGlassOnBar.current
+    val style = remember(traits.isDark, shape, tint, dense) {
         GlassStyle.regular.then {
             shape(shape)
             backgroundColor(if (traits.isDark) Color(0xFF1C1C1E) else Color.White)
-            tint(if (tint != Color.Unspecified) tint else if (traits.isDark) Color(0xA63A3A3E) else Color(0x80FCFCFF))
+            tint(if (tint != Color.Unspecified) tint else if (traits.isDark) Color(if (dense) 0xE03A3A3E else 0xA63A3A3E) else Color(if (dense) 0xE0FCFCFF else 0x80FCFCFF))
             edgeOutline(if (traits.isDark) Color.White.copy(alpha = .14f) else Color.Black.copy(alpha = .22f), .5.dp, .45f)
             optics { copy(blurRadius = OpticalSizeValue.Fixed(5.dp)) }
         }

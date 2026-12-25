@@ -111,7 +111,7 @@ internal fun OverlayHost(content: @Composable () -> Unit) {
                 key(layer) {
                     val top = i == host.layers.lastIndex
                     Box(Modifier.fillMaxSize().hazeSource(haze, i + 1f).then(if (top) Modifier else Modifier.clearAndSetSemantics {})) {
-                        layer.locals?.let { CompositionLocalProvider(it) { CompositionLocalProvider(LocalIsActive provides top) { layer.content() } } }
+                        layer.locals?.let { CompositionLocalProvider(it) { CompositionLocalProvider(LocalIsActive provides top, LocalNavigator provides null, LocalPageDepth provides 0) { layer.content() } } }
                     }
                 }
             }
@@ -129,13 +129,13 @@ internal fun Overlay(content: @Composable () -> Unit) {
     DisposableEffect(host) { host.layers += layer; onDispose { host.layers -= layer } }
 }
 
-/** The outer environment for a new layer: no navigator, page or row of the presenting screen. */
+/** The environment of a new page or layer: no page or row of the presenting screen. */
 @Composable
-private fun Fresh(elevated: Boolean = true, safe: SafeArea, content: @Composable () -> Unit) {
+internal fun Fresh(elevated: Boolean = true, safe: SafeArea, content: @Composable () -> Unit) {
     val traits = LocalTraits.current
     CompositionLocalProvider(LocalTraits provides traits.copy(isElevated = elevated)) {
         CompositionLocalProvider(
-            LocalNavigator provides null, LocalPageScroll provides null, LocalInRow provides false, LocalSafeArea provides safe,
+            LocalPageScroll provides null, LocalInRow provides false, LocalSafeArea provides safe,
             LocalFont provides Font.body, LocalContentColor provides Color.primary, LocalEnabled provides true, LocalGlassSource provides null, content = content,
         )
     }
@@ -249,7 +249,7 @@ fun <T : Any> Sheet(
                         .semantics { paneTitle = title; if (!dismissDisabled) dismiss { close(); true } }
                         .then(blocksTouches()),
                 ) {
-                    Box(Modifier.fillMaxSize().imePadding()) {
+                    Box(Modifier.fillMaxSize()) {
                         content(current)
                         if (showsGrabber) Box(Modifier.align(Alignment.TopCenter).padding(top = 5.5.dp).size(58.dp, 4.dp).background(Color.tertiary, CapsuleShape))
                     }

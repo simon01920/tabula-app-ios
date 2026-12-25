@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -138,6 +139,9 @@ fun DisclosureGroup(expanded: Boolean, onExpandedChange: (Boolean) -> Unit, labe
     if (expanded) content()
 }
 
+/** The one row whose swipe buttons are open; scrolling, or opening another row, closes it. */
+internal var openSwipeRow by mutableStateOf<Any?>(null)
+
 /** One button of [SwipeActions]; also a TalkBack action and usable for a context menu. */
 data class SwipeAction(val title: String, val icon: String, val color: Color, val onClick: () -> Unit)
 
@@ -161,8 +165,10 @@ fun SwipeActions(
     var width by remember { mutableIntStateOf(1) }
     val step = with(density) { 74.dp.toPx() }
     val haptics = rememberHaptics()
-    fun settle(to: Float) { scope.launch { x.animateTo(to, spring(dampingRatio = .85f, stiffness = Spring.StiffnessMediumLow)) } }
+    val me = remember { Any() }
+    fun settle(to: Float) { if (to != 0f) openSwipeRow = me else if (openSwipeRow === me) openSwipeRow = null; scope.launch { x.animateTo(to, spring(dampingRatio = .85f, stiffness = Spring.StiffnessMediumLow)) } }
     val all = leading + trailing
+    LaunchedEffect(openSwipeRow) { if (openSwipeRow !== me && x.value != 0f) settle(0f) }
     val drag = rememberDraggableState { delta ->
         val limitLeft = if (trailing.isEmpty()) 0f else -width.toFloat()
         val limitRight = if (leading.isEmpty()) 0f else width.toFloat()
@@ -215,8 +221,10 @@ fun SwipeActions(
             Modifier.offset { IntOffset(x.value.roundToInt(), 0) }.fillMaxWidth()
                 .background(DesignTokens.Surface.card, if (x.value != 0f) ContinuousShape(20.dp) else androidx.compose.ui.graphics.RectangleShape)
                 .then(if (padded) Modifier.heightIn(min = 52.dp).padding(RowInsets) else Modifier),
-            propagateMinConstraints = false,
-        ) { content() }
+        ) {
+            content()
+            if (openSwipeRow === me) Box(Modifier.matchParentSize().clickable(null, null) { settle(0f) })
+        }
     }
 }
 

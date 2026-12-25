@@ -65,7 +65,7 @@ fun ScrollView(
 ) {
     val page = LocalPageScroll.current
     val safe = LocalSafeArea.current
-    if (page != null) LaunchedEffect(page, state) { snapshotFlow { state.value }.collect { page.offset.intValue = it } }
+    if (page != null) LaunchedEffect(page, state) { snapshotFlow { state.value }.collect { page.offset.intValue = it; openSwipeRow = null } }
     Column(modifier.fillMaxSize().verticalScroll(state).padding(top = safe.top, bottom = safe.bottom)) {
         page?.largeTitle?.invoke()
         Column(Modifier.fillMaxWidth().padding(contentPadding), Arrangement.spacedBy(spacing)) { content() }
@@ -103,7 +103,7 @@ fun GroupedList(modifier: Modifier = Modifier, state: LazyListState = rememberLa
     val page = LocalPageScroll.current
     val safe = LocalSafeArea.current
     if (page != null) LaunchedEffect(page, state) {
-        snapshotFlow { if (state.firstVisibleItemIndex == 0) state.firstVisibleItemScrollOffset else 100_000 }.collect { page.offset.intValue = it }
+        snapshotFlow { if (state.firstVisibleItemIndex == 0) state.firstVisibleItemScrollOffset else 100_000 }.collect { page.offset.intValue = it; openSwipeRow = null }
     }
     LazyColumn(modifier.fillMaxSize(), state, PaddingValues(top = safe.top, bottom = safe.bottom + 24.dp)) {
         item(key = "page.title") { Box { page?.largeTitle?.invoke() } }
