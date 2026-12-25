@@ -55,7 +55,7 @@ private fun lesson(
 private fun task(
     title: String, subject: SubjectSummary?, due: TaskDue?, link: LessonLink? = null, completed: Boolean = false, priority: TaskPriority = TaskPriority.normal,
 ) = TaskItem(
-    newID(), Items.meta, title, subjectID = subject?.id, due = due, linkedLesson = link, priority = priority,
+    newID(), ReminderFixture.meta, title, subjectID = subject?.id, due = due, linkedLesson = link, priority = priority,
     completedAt = if (completed) Instant.EPOCH else null,
 )
 private fun state(now: Instant, database: TabulaDatabase = SampleScenarios.secondary().database) = TodayState.make(now, resolver(database), database)
@@ -209,7 +209,7 @@ class LessonWorkIndexTests {
     @Test fun completedTombstonedUndatedAndOtherSubjectsDoNotCount() {
         val done = task("Done", maths, dueToday, completed = true)
         val others = listOf(
-            task("Deleted", maths, dueToday).copy(meta = Items.meta.copy(isDeleted = true)), task("Someday", maths, null),
+            task("Deleted", maths, dueToday).copy(meta = ReminderFixture.meta.copy(isDeleted = true)), task("Someday", maths, null),
             task("Newer", maths, TaskDue.Unknown(JSONValue.Text("x"))), task("Pack", null, dueToday), task("Physics", physics, dueToday),
             task("Tomorrow", maths, TaskDue.Date(today.adding(days = 1))),
         )
@@ -229,8 +229,8 @@ class LessonWorkIndexTests {
     }
 
     @Test fun examsGoToTheLessonContainingTheirStartElseTheAnchor() {
-        val atEleven = Exam(newID(), Items.meta, subjectID = maths.id, title = "Test", date = today, start = time("11:05"))
-        val noTime = Exam(newID(), Items.meta, subjectID = maths.id, title = "Oral", date = today)
+        val atEleven = Exam(newID(), ReminderFixture.meta, subjectID = maths.id, title = "Test", date = today, start = time("11:05"))
+        val noTime = Exam(newID(), ReminderFixture.meta, subjectID = maths.id, title = "Oral", date = today)
         val index = index(listOf(first, second), exams = listOf(atEleven, noTime))
         index.byOccurrence.getValue(second.id).examIDs shouldBe listOf(atEleven.id)
         index.byOccurrence.getValue(first.id).examIDs shouldBe listOf(noTime.id)
@@ -268,7 +268,7 @@ class LessonWorkIndexTests {
         val tasks = database.tasks + List(240) { i ->
             val day = today.adding(days = i % 40 - 30)
             TaskItem(
-                EntityID(Items.uuid(1_000 + i)), Items.meta.copy(isDeleted = i % 17 == 0), "T${i % 7}", subjectID = if (i % 11 == 0) null else subjects[i % subjects.size],
+                EntityID(ReminderFixture.uuid(1_000 + i)), ReminderFixture.meta.copy(isDeleted = i % 17 == 0), "T${i % 7}", subjectID = if (i % 11 == 0) null else subjects[i % subjects.size],
                 due = if (i % 13 == 0) null else if (i % 2 == 0) TaskDue.Date(day) else TaskDue.DateTime(day, LocalTime.of(7 + i % 9, 0)!!),
                 linkedLesson = if (i % 5 == 0) links[i % links.size] else null, priority = TaskPriority.entries[i % 4],
                 completedAt = if (i % 3 == 0) Instant.EPOCH else null,
@@ -276,7 +276,7 @@ class LessonWorkIndexTests {
         }
         val exams = database.exams + List(40) { i ->
             Exam(
-                EntityID(Items.uuid(5_000 + i)), Items.meta.copy(isDeleted = i % 9 == 0), subjectID = if (i % 7 == 0) null else subjects[i % subjects.size],
+                EntityID(ReminderFixture.uuid(5_000 + i)), ReminderFixture.meta.copy(isDeleted = i % 9 == 0), subjectID = if (i % 7 == 0) null else subjects[i % subjects.size],
                 title = "E${i % 3}", date = today.adding(days = i % 12 - 4), start = if (i % 2 == 0) LocalTime.of(8 + i % 6, 15) else null,
             )
         }
@@ -549,7 +549,7 @@ class TodayStateTests {
         holiday.name shouldBe "Jesenné prázdniny"
         holiday.next?.date shouldBe date("2026-11-02")
         val elementary = SampleScenarios.elementary()
-        val trip = ScheduleOverride(newID(), Items.meta, elementary.timetables[0].id, date("2026-10-14"), OverrideChange.CancelDay("  Výlet  "))
+        val trip = ScheduleOverride(newID(), ReminderFixture.meta, elementary.timetables[0].id, date("2026-10-14"), OverrideChange.CancelDay("  Výlet  "))
         val cancelled = state(instant(date("2026-10-14"), "09:00"), elementary.copy(overrides = elementary.overrides + trip))
         (cancelled.header as TodayState.Header.DayCancelled).note shouldBe "Výlet"
         (state(now, SampleScenarios.university()).header as TodayState.Header.Current).lesson.subject.shortName shouldBe "DBS"

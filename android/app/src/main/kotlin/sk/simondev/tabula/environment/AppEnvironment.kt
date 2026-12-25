@@ -18,6 +18,8 @@ import sk.simondev.tabula.core.sync.HybridLogicalClock
 import sk.simondev.tabula.core.sync.InMemoryRepository
 import sk.simondev.tabula.l10n.L10nTable
 import sk.simondev.tabula.l10n.catalogText
+import sk.simondev.tabula.logic.attachments.AttachmentStore
+import sk.simondev.tabula.logic.attachments.FileAttachmentStore
 import sk.simondev.tabula.logic.formatting.CatalogArgument
 import sk.simondev.tabula.logic.formatting.CatalogLookup
 import sk.simondev.tabula.logic.launch.ClockOverride
@@ -65,6 +67,9 @@ class AppEnvironment(
     /** Delay between the last change and the save (coalesces bursts of edits). */
     val saveDebounce: Duration,
 ) {
+    /** Attachment files, next to the database. */
+    val attachments: AttachmentStore = FileAttachmentStore(FileAttachmentStore.root(storeDirectory))
+
     /** Catalog texts for `LocalizedTextRenderer`. */
     val catalogLookup = CatalogLookup { key, arguments ->
         val values = arguments.map { if (it is CatalogArgument.Integer) it.value else (it as CatalogArgument.Text).value }

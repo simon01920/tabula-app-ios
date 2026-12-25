@@ -15,9 +15,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import sk.simondev.tabula.absences.AbsencesSettingsView
 import sk.simondev.tabula.appshell.ClosesForDeepLink
 import sk.simondev.tabula.debug.DeveloperSettingsLink
 import sk.simondev.tabula.core.entitlements.Limit
@@ -25,6 +26,12 @@ import sk.simondev.tabula.core.entitlements.ProFeature
 import sk.simondev.tabula.core.model.UserProfile
 import sk.simondev.tabula.core.model.absenceSettings
 import sk.simondev.tabula.design.*
+import sk.simondev.tabula.editors.BellScheduleEditorView
+import sk.simondev.tabula.editors.NewTimetableSheet
+import sk.simondev.tabula.editors.SubjectsListView
+import sk.simondev.tabula.editors.TermsEditorView
+import sk.simondev.tabula.editors.TimetableEditorView
+import sk.simondev.tabula.editors.TimetablesManagerView
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.logic.settings.PalettePackChoice
 import sk.simondev.tabula.logic.settings.ProfileChoices
@@ -85,7 +92,7 @@ private fun TimetableSection(onAdd: () -> Unit, onImport: () -> Unit) {
     val number = NumberFormat.getIntegerInstance(model.formatter.locale)
     Section(header = l10n("settings.section.timetable")) {
         if (timetable != null && database != null) {
-            NavigationLink({ TimetableEditorView() }) {
+            NavigationLink({ TimetableEditorView(embedded = true) }) {
                 val emojiSide = scaledMetric(29.dp, FontRole.Body)
                 LabeledContent({
                     Label(icon = {
@@ -98,19 +105,19 @@ private fun TimetableSection(onAdd: () -> Unit, onImport: () -> Unit) {
             SettingsLink(
                 l10n("editor.subjects.title"), "books.vertical.fill", Color.indigo,
                 number.format(SettingsSummaries.subjectCount(timetable.id, database)),
-            ) { SubjectsListView() }
+            ) { SubjectsListView(embedded = true) }
             SettingsLink(
                 l10n("settings.bell.row"), "bell.fill", Color.pink,
                 SettingsSummaries.periodCount(timetable, database)?.let { l10n("settings.bell.periods", it) },
-            ) { BellScheduleEditorView() }
-            SettingsLink(l10n("settings.terms.row"), "calendar", Color.teal) { TermsEditorView() }
+            ) { BellScheduleEditorView(embedded = true) }
+            SettingsLink(l10n("settings.terms.row"), "calendar", Color.teal) { TermsEditorView(embedded = true) }
             SettingsLink(
                 l10n("settings.absences.title"), AppSymbol.absent.rawValue, Color.orange,
                 l10n(if (model.settings.absenceSettings.isEnabled) "settings.absences.on" else "settings.absences.off"),
             ) { AbsencesSettingsView() }
         }
         if (count >= 2) {
-            SettingsLink(l10n("settings.timetables.manage"), "square.stack.3d.up.fill", Color.gray, number.format(count)) { TimetablesManagerView() }
+            SettingsLink(l10n("settings.timetables.manage"), "square.stack.3d.up.fill", Color.gray, number.format(count)) { TimetablesManagerView(embedded = true) }
         }
         val limit = model.entitlements.limit(Limit.maxTimetables)
         ButtonRow(
@@ -125,7 +132,6 @@ private fun TimetableSection(onAdd: () -> Unit, onImport: () -> Unit) {
 private fun NotificationsSection() {
     val model = appModel
     val reminders = SettingsSummaries.enabledReminderKinds(model.database?.reminderRules.orEmpty())
-    // Read again on every visit: the choice is device-local, not observed.
     val live = LiveActivityPreferences.load(model)
     val liveOn = model.entitlements.isAllowed(ProFeature.liveActivity) && (live.lessonEnabled || live.examEnabled)
     Section(header = l10n("settings.section.notifications")) {
@@ -170,7 +176,7 @@ private fun GeneralSection() {
             val name = locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
             TapRow({
                 context.startSafely(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null)))
-            }, Modifier.semantics { contentDescription = hint }) {
+            }, Modifier.semantics { stateDescription = hint }) {
                 LabeledContent({ SettingsRowLabel(l10n("settings.language.title"), "globe", Color.teal) }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(name, color = Color.secondary)

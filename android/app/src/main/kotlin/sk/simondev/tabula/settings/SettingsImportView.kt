@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
+import sk.simondev.tabula.imports.PhotoImportView
 
 // Settings › Import: start the photo import; the honest AI status (Android has no Apple Intelligence: always "not on this
 // device", the deterministic parser runs alone); the recognition-model rows in the same disabled state as iOS.

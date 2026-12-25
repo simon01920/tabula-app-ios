@@ -7,4 +7,12 @@
         <item name="android:windowSplashScreenBackground">@color/launch_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_mark</item>
     </style>
+    <style name="Tabula.Alarm">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+    <!-- Only the dialog is seen, over the Home Screen. -->
+    <style name="Tabula.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
 </resources>

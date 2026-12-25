@@ -699,6 +699,8 @@ object L10nTable {
         m["export.file.week"] = R.string.export_file_week
         m["export.image.footer"] = R.string.export_image_footer
         m["export.menu"] = R.string.export_menu
+        m["export.output.save"] = R.string.export_output_save
+        m["export.output.share"] = R.string.export_output_share
         m["export.pro.footer"] = R.string.export_pro_footer
         m["export.range.custom"] = R.string.export_range_custom
         m["export.range.from"] = R.string.export_range_from
@@ -786,6 +788,7 @@ object L10nTable {
         m["import.capture.file"] = R.string.import_capture_file
         m["import.capture.footer"] = R.string.import_capture_footer
         m["import.capture.headline"] = R.string.import_capture_headline
+        m["import.capture.latinOnly"] = R.string.import_capture_latinOnly
         m["import.capture.message"] = R.string.import_capture_message
         m["import.capture.photo"] = R.string.import_capture_photo
         m["import.capture.scan"] = R.string.import_capture_scan
@@ -905,11 +908,11 @@ object L10nTable {
         m["lessonType.seminar"] = R.string.lessonType_seminar
         m["lessonType.tutorial"] = R.string.lessonType_tutorial
         m["liveActivity.alert.at"] = R.string.liveActivity_alert_at
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["liveActivity.exam.finished"] = R.string.liveActivity_exam_finished
         m["liveActivity.exam.inProgress"] = R.string.liveActivity_exam_inProgress
         m["liveActivity.exam.today"] = R.string.liveActivity_exam_today
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["now.marker"] = R.string.now_marker
         m["onboarding.absences.dontTrack"] = R.string.onboarding_absences_dontTrack
         m["onboarding.absences.header"] = R.string.onboarding_absences_header
@@ -1307,11 +1310,11 @@ object L10nTable {
         m["settings.calendar.timezone.zone"] = R.string.settings_calendar_timezone_zone
         m["settings.calendar.weekstart.system"] = R.string.settings_calendar_weekstart_system
         m["settings.calendar.weekstart.title"] = R.string.settings_calendar_weekstart_title
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["settings.colors.applied"] = R.plurals.settings_colors_applied
         m["settings.colors.apply"] = R.string.settings_colors_apply
         m["settings.colors.apply.confirm.message"] = R.plurals.settings_colors_apply_confirm_message
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["settings.colors.apply.confirm.title"] = R.string.settings_colors_apply_confirm_title
         m["settings.colors.apply.footer"] = R.string.settings_colors_apply_footer
         m["settings.colors.palette.footer"] = R.string.settings_colors_palette_footer
@@ -1429,6 +1432,7 @@ object L10nTable {
         m["share.import.error.title"] = R.string.share_import_error_title
         m["share.import.link.footer"] = R.string.share_import_link_footer
         m["share.import.link.header"] = R.string.share_import_link_header
+        m["share.import.link.paste"] = R.string.share_import_link_paste
         m["share.import.loading"] = R.string.share_import_loading
         m["share.import.menu"] = R.string.share_import_menu
         m["share.import.photo"] = R.string.share_import_photo
@@ -1708,12 +1712,12 @@ object L10nTable {
         m["timetable.list.break"] = R.string.timetable_list_break
         m["timetable.list.free"] = R.string.timetable_list_free
         m["timetable.list.lunch"] = R.string.timetable_list_lunch
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["timetable.list.todayTag"] = R.string.timetable_list_todayTag
         m["timetable.options"] = R.string.timetable_options
         m["timetable.options.addLesson"] = R.string.timetable_options_addLesson
         m["timetable.options.changeDay"] = R.string.timetable_options_changeDay
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["timetable.options.density"] = R.string.timetable_options_density
         m["timetable.options.editTimetable"] = R.string.timetable_options_editTimetable
         m["timetable.options.showWeek"] = R.string.timetable_options_showWeek

@@ -26,6 +26,7 @@ import sk.simondev.tabula.logic.settings.*
 import sk.simondev.tabula.logic.state.*
 import sk.simondev.tabula.logic.tasks.*
 import sk.simondev.tabula.logic.theme.*
+import sk.simondev.tabula.logic.widgets.ExamDisplay
 import java.io.File
 import java.time.Duration
 import java.time.Instant
@@ -141,7 +142,12 @@ class DynamicL10nKeyTests {
         val literal = Regex("\"([a-zA-Z0-9]+(?:\\.[a-zA-Z0-9]+)+)\"")
         val found = RepositoryFile.file("android/logic/src/main/kotlin").walk().filter { it.extension == "kt" && it.name != "AppSymbol.kt" }
             .flatMap { file -> literal.findAll(file.readText()).map { it.groupValues[1] } }.filter { it.substringBefore('.') in families }.toSet()
+        // Dotted names that are not texts, each by its origin: symbols and route ids.
+        val symbols = (AppSymbol.entries.map { it.rawValue } + ExamDisplay.Escalation.entries.map { it.symbolName }).toSet()
+        val routes = EditorContext.RouteID::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }.toSet()
+        expect("editor.lesson" in routes)
         expect(found.size > 100, "only ${found.size} literals")
-        EnglishCatalog.missing(found.sorted()) shouldBe DynamicL10nKeys.termBases.sorted()
+        val alarmResults = setOf("alarm.failed", "alarm.limit", "alarm.notAuthorized", "alarm.sent") // reminder diagnostics
+        EnglishCatalog.missing((found - symbols - routes - alarmResults).sorted()) shouldBe DynamicL10nKeys.termBases.sorted()
     }
 }

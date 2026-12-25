@@ -25,6 +25,7 @@ import sk.simondev.tabula.design.Sheet
 import sk.simondev.tabula.design.TabItem
 import sk.simondev.tabula.design.TabView
 import sk.simondev.tabula.design.l10n
+import sk.simondev.tabula.environment.LocalServices
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.environment.appNavigation
 import sk.simondev.tabula.exams.ExamsRootView
@@ -37,6 +38,7 @@ import sk.simondev.tabula.routing.AppTab
 import sk.simondev.tabula.routing.LaunchRoute
 import sk.simondev.tabula.routing.RoutePlacement
 import sk.simondev.tabula.settings.SettingsRootView
+import sk.simondev.tabula.sync.FirstSyncAlert
 import sk.simondev.tabula.tasks.TasksRootView
 import sk.simondev.tabula.timetable.TimetableRootView
 import sk.simondev.tabula.today.TodayRootView
@@ -73,6 +75,7 @@ fun AppRootView(launchRoute: LaunchRoute) {
             LaunchedEffect(Unit) { appeared = true }
             LaunchView(onSwipeFinished = { held = true })
         }
+        LocalServices.current.cloudSync?.let { FirstSyncAlert(it) }
     }
 }
 

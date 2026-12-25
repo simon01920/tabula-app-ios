@@ -57,7 +57,7 @@ object DynamicL10nKeys {
         "onboarding.time.preview.row", "onboarding.reminders.target",
     )
 
-    /** Keys of the files ported so far. CORE-B adds IntentL10nKeys, ImportL10n and the keys of the Export, Sharing and Widgets files. */
+    /** Keys built at runtime. Files that only use whole key literals are not listed: `everyKeyLiteralInTheSourcesExists` checks those. */
     val allKeys: List<String>
         get() = listOf(
             UserProfile.knownValues.map(::profile), PeriodKind.knownValues.map(::periodKind), BreakKind.knownValues.map(::breakKind),

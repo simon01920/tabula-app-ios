@@ -35,7 +35,7 @@ import sk.simondev.tabula.state.ApplyResult
  *
  * [save] applies the draft; null = nothing to apply. An applied change closes the editor, after an acknowledgement when it
  * introduced validation warnings. [isBusy]: work outside the draft still runs (an attachment copy). [startsDirty]: the
- * initial draft already holds typed input. [presentations]: sheets of the form that read or write the draft.
+ * initial draft already holds typed input. [bottomBar]: as in `NavigationPage`. [presentations]: sheets of the form that read or write the draft.
  */
 @Composable
 fun <Draft : Any> EditorScaffold(
@@ -47,6 +47,7 @@ fun <Draft : Any> EditorScaffold(
     isBusy: Boolean = false,
     startsDirty: Boolean = false,
     confirmTitle: String = l10n("editor.common.save"),
+    bottomBar: (@Composable () -> Unit)? = null,
     presentations: @Composable (draft: Draft, edit: ((Draft) -> Draft) -> Unit) -> Unit = { _, _ -> },
     content: @Composable (draft: Draft, edit: ((Draft) -> Draft) -> Unit) -> Unit,
 ) {
@@ -79,7 +80,7 @@ fun <Draft : Any> EditorScaffold(
     ProtectsUnsavedWork(guarded)
     val page: @Composable () -> Unit = {
         NavigationPage(
-            title, hidesBack = embedded && guarded,
+            title, hidesBack = embedded && guarded, bottomBar = bottomBar,
             leading = if (embedded && !guarded) null else ({
                 ToolbarButton(null, l10n("editor.common.cancel"), { if (guarded) confirmingDiscard = true else dismiss() })
             }),

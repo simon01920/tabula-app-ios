@@ -46,6 +46,7 @@ import sk.simondev.tabula.routing.RouteRegistry
 import sk.simondev.tabula.sharing.ShareTimetableSheet
 import sk.simondev.tabula.tasks.TaskDetailView
 import sk.simondev.tabula.timetable.export.ExportSheet
+import sk.simondev.tabula.timetable.export.exportDetents
 import sk.simondev.tabula.timetable.shared.*
 import java.time.Instant
 import kotlin.math.abs
@@ -153,7 +154,7 @@ fun TimetableRootView(initialView: TimetableViewKind? = null, weekOffset: Int = 
     EditorSheet(editor) { editor = null }
     RouteSheet(management) { management = null }
     Sheet(sharing, { sharing = null }) { ShareTimetableSheet(it) }
-    Sheet(showsExport, { showsExport = false }) { ExportSheet() }
+    Sheet(showsExport, { showsExport = false }, exportDetents) { ExportSheet() }
     Sheet(importingPhoto, { importingPhoto = false }) { PhotoImportView() }
     ClosesForDeepLink {
         showsExport = false; importingPhoto = false; detail = null; inspectedTask = null; quickAdd = null; management = null; sharing = null

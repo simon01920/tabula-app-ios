@@ -11,11 +11,14 @@ import androidx.core.content.ContextCompat
 import sk.simondev.tabula.environment.AppEnvironment
 import sk.simondev.tabula.environment.AppServices
 import sk.simondev.tabula.logic.launch.LaunchOptions
+import sk.simondev.tabula.reminders.ReminderSchedule
 
 /** Owns [AppServices] from before any activity, receiver or worker of the process runs. */
 class TabulaApplication : Application() {
     lateinit var services: AppServices
         private set
+    /** The pending reminders and alarms; its own, because receivers need it before the timetable is loaded. */
+    val schedule by lazy { ReminderSchedule(this) }
     /** Language forced by a screenshot run; null = the app's own. */
     var forcedLanguage: String? = null
         private set
@@ -24,7 +27,9 @@ class TabulaApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         locales = resources.configuration.locales
-        services = AppServices(AppEnvironment.live(this))
+        services = AppServices(this, AppEnvironment.live(this))
+        // After a force stop Android has forgotten the alarms.
+        schedule.arm()
         // Zone, clock, date, 24-hour and language changes while the process lives.
         val filter = IntentFilter().apply {
             for (action in listOf(Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_DATE_CHANGED, Intent.ACTION_LOCALE_CHANGED)) addAction(action)
@@ -39,7 +44,7 @@ class TabulaApplication : Application() {
         if (!BuildConfig.DEBUG || services.environment.launchOptions == options && forcedLanguage == language) return
         forcedLanguage = language
         val seed = options.seed
-        services = AppServices(if (seed != null) AppEnvironment.seed(this, seed, options, language) else AppEnvironment.live(this, options))
+        services = AppServices(this, if (seed != null) AppEnvironment.seed(this, seed, options, language) else AppEnvironment.live(this, options))
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
