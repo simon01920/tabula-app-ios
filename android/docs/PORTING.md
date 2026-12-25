@@ -100,6 +100,23 @@ for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never 
 | Settings > App | Android app settings, notification channel settings |
 | WatchConnectivity | Wearable Data Layer |
 
+## Adding a screen (`:app`)
+The shell (`appshell`, `environment`, `routing`, `state`) is done; a feature fills only its own folder. `App/Sources/Import` is `imports` here
+(`import` is a keyword); every other folder has the Swift name in lower case.
+1. Port `<Feature>RootView.kt` etc. over the placeholder. Read state with `val model = appModel`, `appNavigation`, `LocalServices.current.reminders`;
+   change data only with `model.apply(DatabaseMutation.…)`; texts from the core with `model.renderer`, dates with `model.formatter`.
+2. Add the routes to `<Feature>Routes.kt`, ids and placements as in Swift: `AppRoute("tasks.editor", RoutePlacement.Sheet(AppTab.tasks)) { … }`.
+   `.presentationDetents` of a screen shown by a route: `RoutePlacement.Sheet(tab, listOf(Detent.Medium, Detent.Large))`. The registry, `shot.sh`,
+   deep links (`tasks.detail`, `exams.detail`, `tasks.editor-new`) and `EditorPresentation` find it by id; nothing else to register.
+3. A tab root with sheets calls `ClosesForDeepLink { sheet = null }`; an editor or recorder with unsaved work calls `ProtectsUnsavedWork(dirty)`.
+4. A service that follows the data (reminders, widgets, sync, attachment cleanup) is a class created in `AppServices`, which calls
+   `model.observe { change -> … }` in its `init`. Device-local state goes to `model.environment.preferences`, files next to the store to
+   `model.environment.storeDirectory`; both are throwaway in seed runs. Nothing may reach the system when `model.environment.seed != null`
+   (except reminders with `launchOptions.liveReminders`).
+5. A receiver or worker gets the services with `(context.applicationContext as TabulaApplication).services` and calls `model.load()` first.
+6. Placeholder types to delete once `:logic` has them: `tasks.TaskSegment`, `sharing.ShareInbound`.
+Look: `THEMES="light dark ax" bash android/tools/shot.sh <out> <id>@<seed>` then `compare.py`. An unknown id shows the normal shell (and logs it).
+
 ## Proof
 - Port the Swift tests with the code: same names, same cases, same expected values. Do not weaken or skip one; if a case
   cannot apply on Android, list it in your report with the reason.

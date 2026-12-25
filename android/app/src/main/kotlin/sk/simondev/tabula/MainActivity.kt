@@ -1,29 +1,78 @@
 package sk.simondev.tabula
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import sk.simondev.tabula.debug.debugScreens
-import sk.simondev.tabula.design.NavigationPage
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import sk.simondev.tabula.appshell.AppRootView
 import sk.simondev.tabula.design.TabulaTheme
-
-/** What a screenshot run asks for (the iOS launch arguments `-TabulaScreen`, `-TabulaSeed`, `-TabulaLanguage`). */
-data class LaunchOptions(val screen: String?, val seed: String?, val language: String?)
+import sk.simondev.tabula.environment.AppServices
+import sk.simondev.tabula.environment.LocalServices
+import sk.simondev.tabula.logic.LaunchArguments
+import sk.simondev.tabula.logic.launch.LaunchOptions
+import sk.simondev.tabula.logic.routing.ItemLinkURL
+import sk.simondev.tabula.routing.RouteRegistry
+import sk.simondev.tabula.sharing.ShareInbound
 
 class MainActivity : ComponentActivity() {
+    private val services: AppServices get() = (application as TabulaApplication).services
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         window.isNavigationBarContrastEnforced = false
+        val app = application as TabulaApplication
         // Only debug builds obey the extras: any app can start an exported activity.
-        val options = if (BuildConfig.DEBUG) LaunchOptions(intent.getStringExtra("TabulaScreen"), intent.getStringExtra("TabulaSeed"), intent.getStringExtra("TabulaLanguage"))
-            else LaunchOptions(null, null, null)
+        val options = LaunchOptions.of(
+            LaunchArguments(LaunchOptions.keys.flatMap { key -> intent.getStringExtra(key)?.let { listOf("-$key", it) }.orEmpty() }), BuildConfig.DEBUG,
+        )
+        if (BuildConfig.DEBUG) app.useLaunchOptions(options, intent.getStringExtra("TabulaLanguage"))
+        val services = services
+        val route = RouteRegistry.resolve(options.screen)
+        lifecycleScope.launch { services.model.load() }
+        if (savedInstanceState == null) open(intent)
         setContent {
-            TabulaTheme(language = options.language) {
-                val screen = debugScreens[options.screen]
-                if (screen != null) screen() else NavigationPage("Tabula") {}
+            TabulaTheme(language = app.forcedLanguage) {
+                CompositionLocalProvider(LocalServices provides services) { AppRootView(route) }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        open(intent)
+    }
+
+    /** Widget, notification and shortcut taps (`tabula://open/…`) and share links. Anything else is ignored: every app can send us a link. */
+    private fun open(intent: Intent) {
+        // Reopened from the list of recent apps: the link was already handled.
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        val url = intent.dataString ?: return
+        val inbound = ShareInbound.parse(url)
+        if (inbound != null) services.navigation.openImport(inbound) else services.navigation.open(ItemLinkURL.link(url))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        services.model.sceneDidBecomeActive()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        lifecycleScope.launch { services.model.flush() }
+        services.widgets.flushNow()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        services.model.sceneDidEnterBackground()
+        services.reminders.sceneDidEnterBackground()
+        // The process may be killed any time after this returns, so the last edit must be on disk (nothing to do when onPause saved it).
+        runBlocking { services.model.flush() }
     }
 }
