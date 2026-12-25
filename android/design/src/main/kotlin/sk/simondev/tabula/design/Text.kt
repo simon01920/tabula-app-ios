@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.logic.theme.AppSymbol
+import sk.simondev.tabula.logic.theme.keepingLastWords
 
 /** Where a row's separator starts: at the title of a [Label], else at the first text (iOS does the same). */
 internal val LabelTitleLeading = VerticalAlignmentLine(::minOf)
@@ -83,7 +84,7 @@ fun Text(
     strikethrough: Boolean = false,
     minScale: Float = 1f,
     overflow: TextOverflow = TextOverflow.Ellipsis,
-) = Text(AnnotatedString(text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
+) = Text(AnnotatedString(if (maxLines > 1 && !AdaptiveLayout.isStacked) keepingLastWords(text) else text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
 
 /** `.font(…)` and `.foregroundStyle(…)` on a container. */
 @Composable
@@ -147,7 +148,8 @@ fun Label(
     val tint = if (iconColor.isSpecified) iconColor else if (color.isSpecified) color
         else if (LocalInRow.current && LocalContentColor.current == Color.primary) Color.ink else LocalContentColor.current
     Styled(font, color.takeOrElse { LocalContentColor.current }) {
-        Label(icon = { Icon(icon, color = tint) }, modifier = modifier, style = style) { Text(title, maxLines = maxLines) }
+        val scale = if (LocalInRow.current) 1f else .84f   // the drawings have the size of list icons
+        Label(icon = { Icon(icon, color = tint, scale = scale) }, modifier = modifier, style = style) { Text(title, maxLines = maxLines) }
     }
 }
 
@@ -176,7 +178,7 @@ fun Label(
         return
     }
     val inRow = LocalInRow.current
-    Row(modifier, Arrangement.spacedBy(if (inRow) 16.dp else 6.dp), Alignment.CenterVertically) {
+    Row(modifier, Arrangement.spacedBy(if (inRow) 16.dp else 8.dp), Alignment.CenterVertically) {
         // Icons are centred on one column; wide ones hang over it on both sides, so every title starts at the same x.
         Box(if (inRow) Modifier.width(minOf(scaledMetric(24.dp), 48.dp)).overhangs().wrapContentWidth(unbounded = true) else Modifier, Alignment.Center) { icon() }
         Box(Modifier.marksLeading(LabelTitleLeading)) { title() }

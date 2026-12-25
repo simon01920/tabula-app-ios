@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import dev.chrisbanes.haze.glass.ContinuousRoundedCornerShape
 import kotlinx.coroutines.launch
 
@@ -132,7 +133,7 @@ internal fun SectionHeader(content: @Composable () -> Unit) =
 @Composable
 internal fun SectionFooter(content: @Composable () -> Unit) =
     Box(Modifier.fillMaxWidth().padding(horizontal = CardMargin * 2)) {
-        CompositionLocalProvider(LocalInRow provides false) { Styled(Font.footnote, Color.secondary, content) }
+        CompositionLocalProvider(LocalInRow provides false) { Styled(Font.footnote.copy(lineHeight = (16f / 13).em), Color.secondary, content) }   // tighter than other footnotes
     }
 
 private class RowLines { var tops = IntArray(0); var bottoms = IntArray(0); var starts = IntArray(0); var data = emptyList<RowData>() }

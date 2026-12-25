@@ -47,7 +47,7 @@ internal fun OnboardingDraft.term(base: String): String = l10n(DynamicL10nKeys.t
 internal fun StepScaffold(
     step: OnboardingStep, title: String, subtitle: String? = null, actionTitle: String, actionEnabled: Boolean, action: () -> Unit, content: @Composable () -> Unit,
 ) = NavigationPage(
-    appModel.renderer.format("onboarding.progress", step.index + 1, OnboardingStep.count),
+    appModel.renderer.format("onboarding.progress", step.index + 1, OnboardingStep.count), leadingTitle = true,
     bottomBar = {
         Button(action, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp), ButtonStyle.BorderedProminent, ControlSize.Large, actionEnabled) {
             Box(Modifier.fillMaxWidth().heightIn(min = 44.dp), Alignment.Center) { Text(actionTitle, align = TextAlign.Center) }

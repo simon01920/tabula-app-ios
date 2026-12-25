@@ -34,6 +34,7 @@ import sk.simondev.tabula.logic.onboarding.OnboardingDraft
 import sk.simondev.tabula.logic.onboarding.OnboardingStep
 import sk.simondev.tabula.logic.onboarding.StartChoice
 import sk.simondev.tabula.routing.AppNavigation
+import sk.simondev.tabula.settings.startSafely
 import sk.simondev.tabula.sharing.ShareImportView
 
 /**
@@ -87,9 +88,10 @@ private fun SchoolTypeStep(flow: OnboardingFlow) = StepScaffold(
         }
     }
     if (flow.draft.profile != null) OnboardingAbsenceCard(flow)
-    AppLanguageRow(flow)
+    if (Build.VERSION.SDK_INT >= 33) AppLanguageRow(flow)   // Android 12 has no language per app
 }
 
+@androidx.annotation.RequiresApi(33)
 /** "App language: English · Change": opens the system's language page of this app. The school type is remembered first. */
 @Composable
 private fun AppLanguageRow(flow: OnboardingFlow) {
@@ -100,10 +102,7 @@ private fun AppLanguageRow(flow: OnboardingFlow) {
         Modifier.fillMaxWidth().heightIn(min = 44.dp)
             .clickable(null, null, onClickLabel = l10n("onboarding.language.hint"), role = Role.Button) {
                 flow.rememberProgressForLanguageChange()
-                if (model.environment.seed == null) context.startActivity(
-                    // Android 12 has no language per app: there it is the system's.
-                    if (Build.VERSION.SDK_INT >= 33) Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null)) else Intent(Settings.ACTION_LOCALE_SETTINGS),
-                )
+                if (model.environment.seed == null) context.startSafely(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null)))
             }.padding(horizontal = 4.dp),
         Alignment.CenterStart,
     ) {

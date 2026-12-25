@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.appshell.ClosesForDeepLink
+import sk.simondev.tabula.debug.DeveloperSettingsLink
 import sk.simondev.tabula.core.entitlements.Limit
 import sk.simondev.tabula.core.entitlements.ProFeature
 import sk.simondev.tabula.core.model.UserProfile
@@ -55,6 +56,7 @@ fun SettingsRootView() {
                 Section {
                     NavigationLink({ SettingsAboutView() }) { SettingsRowLabel(l10n("settings.aboutfeedback.title"), "info.circle.fill", Color.gray) }
                 }
+                DeveloperSettingsLink()
             }
         }
     }

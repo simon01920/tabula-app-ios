@@ -27,7 +27,7 @@ enum class FontRole(val lineHeight: Float, val weight: FontWeight, vararg val si
     Body(22f, FontWeight.Normal, 14, 15, 16, 17, 19, 21, 23, 28, 33, 40, 47, 53),
     Callout(21f, FontWeight.Normal, 13, 14, 15, 16, 18, 20, 22, 26, 32, 38, 44, 51),
     Subheadline(20f, FontWeight.Normal, 12, 13, 14, 15, 17, 19, 21, 25, 30, 36, 42, 49),
-    Footnote(16f, FontWeight.Normal, 12, 12, 12, 13, 15, 17, 19, 23, 27, 33, 38, 44),
+    Footnote(18f, FontWeight.Normal, 12, 12, 12, 13, 15, 17, 19, 23, 27, 33, 38, 44),
     Caption(16f, FontWeight.Normal, 11, 11, 11, 12, 14, 16, 18, 22, 26, 32, 37, 43),
     Caption2(13f, FontWeight.Normal, 11, 11, 11, 11, 13, 15, 17, 20, 24, 29, 34, 40);
 

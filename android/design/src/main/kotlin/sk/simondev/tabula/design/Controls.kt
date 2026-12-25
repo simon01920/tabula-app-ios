@@ -82,14 +82,17 @@ fun Button(
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val color = if (destructive) Color.red else tint.takeOrElse { Color.ink }
+    // On the bottom bar a disabled button almost melts into the bar.
+    val melts = LocalOnBottomBar.current
+    val dark = LocalTraits.current.isDark
     val content = when (style) {
         ButtonStyle.Plain -> LocalContentColor.current
-        ButtonStyle.BorderedProminent -> if (!enabled) Color.pencil else if (destructive) Color.White else Color.onInk
+        ButtonStyle.BorderedProminent -> if (!enabled) (if (melts && !dark) Color(0xFFE6E6E8) else Color.pencil) else if (destructive) Color.White else Color.onInk
         else -> if (enabled) color else Color.tertiary
     }
     val fill = when (style) {
         ButtonStyle.Bordered -> if (enabled) color.copy(alpha = .15f) else Color.fill
-        ButtonStyle.BorderedProminent -> if (enabled) color else Color.fill
+        ButtonStyle.BorderedProminent -> if (enabled) color else if (melts) (if (dark) Color.Black else Color(0xFFFCFCFE)) else Color.fill
         else -> Color.Transparent
     }
     val framed = style == ButtonStyle.Bordered || style == ButtonStyle.BorderedProminent
@@ -223,7 +226,7 @@ fun <T> SegmentedPicker(options: List<T>, selection: T, onSelect: (T) -> Unit, m
                 ) { Text(title(o), font = Font.system(13.dp).let { if (o == selection) it.semibold() else it.medium() }.copy(letterSpacing = androidx.compose.ui.unit.TextUnit(-.03f, androidx.compose.ui.unit.TextUnitType.Em)), color = if (enabled) Color.primary else Color.tertiary, maxLines = 1, minScale = .8f) }
             }
         },
-        modifier.fillMaxWidth().height(32.dp).background(Color.fill, CapsuleShape).selectableGroup(),
+        modifier.fillMaxWidth().wrapContentHeight().height(32.dp).background(Color.fill, CapsuleShape).selectableGroup(),
     ) { measurables, constraints ->
         val gap = 2.dp.roundToPx(); val w = (constraints.maxWidth - 2f * gap) / options.size.coerceAtLeast(1)
         val knob = measurables[0].measure(Constraints.fixed(w.roundToInt(), constraints.maxHeight - 2 * gap))
