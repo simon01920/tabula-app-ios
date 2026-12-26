@@ -2,6 +2,8 @@ package sk.simondev.tabula.wear
 
 import android.content.Context
 import android.content.Intent
+import com.google.android.gms.wearable.PutDataMapRequest
+import com.google.android.gms.wearable.Wearable
 import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.entitlements.Tier
 import sk.simondev.tabula.logic.launch.ClockOverride
@@ -10,6 +12,7 @@ import sk.simondev.tabula.logic.launch.LaunchOptions
 import sk.simondev.tabula.logic.launch.SeedKind
 import sk.simondev.tabula.logic.samples.SampleScenarios
 import sk.simondev.tabula.logic.samples.ScenarioLocalization
+import sk.simondev.tabula.logic.widgets.WatchSnapshotTransfer
 import sk.simondev.tabula.logic.widgets.WidgetPreviewSample
 import sk.simondev.tabula.logic.widgets.WidgetSnapshot
 import sk.simondev.tabula.logic.widgets.WidgetSnapshotBuilder
@@ -22,7 +25,8 @@ import java.util.Locale
  * Debug screenshot seed, as the Apple Watch's: `--es TabulaSeed secondary` (with `TabulaNow`, `TabulaTimeZone`, `TabulaLanguage`) shows the
  * phone's snapshot of that scenario at its reference instant, with no phone. Never written to the cache; data layer deliveries are ignored while
  * it is shown. Extra: `TabulaShownAt` (look at it later: the outdated state), `TabulaTier free` (the Pro state).
- * `--es TabulaStore sample` instead writes a "lesson running now" snapshot through the real receive path (for the complications).
+ * `--es TabulaStore sample` instead puts a "lesson running now" snapshot into the data layer exactly as the phone does; the watch's own
+ * listener gets it back, so the real receive path and the complications run without a phone.
  */
 object WatchSeed {
     class Frozen(val snapshot: WidgetSnapshot?, val now: Instant, val zone: ZoneId, val language: String?)
@@ -54,6 +58,8 @@ object WatchSeed {
         val locale = language?.let(Locale::forLanguageTag) ?: context.resources.configuration.locales[0]
         val strings = WatchCache.lookup(context, language)
         val sample = WidgetPreviewSample.snapshot(Instant.now(), ZoneId.systemDefault(), locale) { strings.text(it, emptyList()) ?: it }
-        WatchModel.receive(context, WidgetSnapshotStore.encode(sample))
+        val request = PutDataMapRequest.create(WatchSnapshotTransfer.path)
+        request.dataMap.putByteArray(WatchSnapshotTransfer.key, WidgetSnapshotStore.encode(sample))
+        Wearable.getDataClient(context).putDataItem(request.asPutDataRequest().setUrgent())
     }
 }

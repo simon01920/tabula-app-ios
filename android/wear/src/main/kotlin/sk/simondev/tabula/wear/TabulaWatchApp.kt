@@ -83,8 +83,9 @@ internal object WatchModel {
 class WatchSessionReceiver : WearableListenerService() {
     override fun onDataChanged(events: DataEventBuffer) {
         for (event in events) {
-            if (event.type == DataEvent.TYPE_CHANGED && event.dataItem.uri.path == WatchSnapshotTransfer.path)
-                WatchModel.receive(this, WatchModel.bytes(event.dataItem))
+            if (event.type != DataEvent.TYPE_CHANGED || event.dataItem.uri.path != WatchSnapshotTransfer.path) continue
+            Log.i("Tabula", "snapshot from the data layer")
+            WatchModel.receive(this, WatchModel.bytes(event.dataItem))
         }
     }
 }

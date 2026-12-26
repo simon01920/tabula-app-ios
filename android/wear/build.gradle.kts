@@ -16,6 +16,7 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     testOptions { unitTests.all { it.useJUnitPlatform() } }
     buildFeatures { compose = true; buildConfig = true }
+    bundle { language { enableSplit = false } } // the watch shows the phone app's language, which may not be its own
 }
 dependencies {
     implementation(project(":design")) // colours, fonts, symbols, NowMarker, SubjectBadge, catalog texts

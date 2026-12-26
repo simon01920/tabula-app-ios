@@ -171,6 +171,16 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Export: after "Export" a dialog offers Share or Save as File (the Android share sheet has no "Save to Files"). Shared files stay in the
   cache for an hour, because Android does not tell when the other app has finished reading.
 
+## Watch (Wear OS)
+- Look: a round screen, so the title and the time are centred, the unit word of the countdown sits beside the value (it wraps under it when
+  it does not fit) and a long room, or any room on a small screen, goes under the lesson name. From 1.15x text the name has its own line.
+- Ambient mode (Wear OS 6): no seconds, fills, badges or progress bar. Wear OS 3 to 5 show the system's own dimmed picture.
+- Complications: one data source with short text, ranged value (the lesson's remaining time) and long text, for the Apple families circular,
+  corner, rectangular and inline. The ring moves only from Android 13 (Wear OS 4); there is no Smart Stack and no relevance score.
+- The live countdown in a complication is written by the watch face, in the watch's language, not the app's.
+- Not standalone (`com.google.android.wearable.standalone` false), as the Apple Watch app: it only shows what the phone sends.
+- Shared with `:wear` and therefore moved: `IcuTextFormats` and the launcher icon are in `:design` (minSdk 30), `WidgetPreviewSample` in `:logic`.
+
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
   battery optimisation. `health.hiddenApp.*` means force-stopped or in the locked private space.
