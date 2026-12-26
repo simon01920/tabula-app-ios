@@ -84,6 +84,6 @@ private fun SmallExam(scene: WidgetScene, display: ExamDisplay, info: ExamDispla
     } else Row(verticalAlignment = Alignment.CenterVertically) {
         Symbol(info.escalation.symbolName, 22.dp)
         Spacer(GlanceModifier.width(8.dp))
-        Digits(info.whenText, 20)
+        WText(info.whenText, 20, weight = FontWeight.Bold)
     }
 }

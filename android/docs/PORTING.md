@@ -173,6 +173,15 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Export: after "Export" a dialog offers Share or Save as File (the Android share sheet has no "Save to Files"). Shared files stay in the
   cache for an hour, because Android does not tell when the other app has finished reading.
 
+- Reminders: Android keeps no pending requests for an app, so `ReminderSchedule` does (device-only preferences, not in backups) and arms two system
+  alarms, for the next notification and the next loud alarm. One that comes late (phone off, clock moved) is still shown on its day, a lesson's only
+  within 10 minutes; a late loud alarm becomes a notification. After a reboot reminders come back once the phone was unlocked (no direct boot).
+- Loud alarms stop by themselves after 10 minutes and stay as a notification.
+- Widgets: a one-row or one-cell Home Screen widget takes the place of the Lock Screen sizes (and is Pro like them); higher cells show more rows.
+  Texts use the system font: a launcher cannot load ours. While a countdown shows, the minutes and the bar move once a minute, only with the screen on.
+- Live updates: Android draws the notification, so there is no "NOW" marker; the chip shows the minutes left, or the time when that is too long.
+- "What's Next?" answers in a dialog over the Home Screen (iOS: Siri's dialog); the caption texts are the same.
+
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
   battery optimisation. `health.hiddenApp.*` means force-stopped or in the locked private space.

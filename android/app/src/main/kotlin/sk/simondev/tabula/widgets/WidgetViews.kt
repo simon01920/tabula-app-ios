@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.ViewGroup
 import android.widget.RemoteViews
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
@@ -105,15 +106,6 @@ internal fun WText(
     text, modifier, TextStyle(color, size.sp, weight, textDecoration = if (isCancelled) TextDecoration.LineThrough else null), maxLines,
 )
 
-/** Big digits. In the system font: a launcher does not load fonts of ours, and Glance has no ticking text. */
-@Composable
-internal fun Digits(text: String, size: Int) =
-    AndroidRemoteViews(digits(LocalContext.current, R.layout.widget_digits, size).apply { setTextViewText(R.id.widget_digits, text) })
-
-private fun digits(context: Context, layout: Int, size: Int) = RemoteViews(context.packageName, layout).apply {
-    setTextViewTextSize(R.id.widget_digits, TypedValue.COMPLEX_UNIT_SP, size.toFloat())
-}
-
 @Composable
 internal fun Symbol(name: String, size: Dp, color: ColorProvider = WidgetColor.primary, modifier: GlanceModifier = GlanceModifier) =
     Image(ImageProvider(symbolDrawable(name)), null, modifier = modifier.size(size), colorFilter = ColorFilter.tint(color))
@@ -154,17 +146,22 @@ internal fun Countdown(scene: WidgetScene, countdown: WidgetCountdown, size: Int
     fun Value() {
         if (ticks && !scene.isGallery) {
             val base = SystemClock.elapsedRealtime() + Duration.between(Instant.now(), countdown.end).toMillis()
-            AndroidRemoteViews(digits(context, R.layout.widget_chronometer, size).apply {
+            // Glance has no ticking text.
+            AndroidRemoteViews(RemoteViews(context.packageName, R.layout.widget_chronometer).apply {
+                setTextViewTextSize(R.id.widget_digits, TypedValue.COMPLEX_UNIT_SP, size.toFloat())
+                // In a column as wide as the column: Android 16 would cut it to the width of the text next to it.
+                if (layout != CountdownLayout.Inline) setViewLayoutWidth(R.id.widget_digits, ViewGroup.LayoutParams.MATCH_PARENT.toFloat(), TypedValue.COMPLEX_UNIT_PX)
+                if (layout == CountdownLayout.ValueOnly) setInt(R.id.widget_digits, "setGravity", Gravity.CENTER_HORIZONTAL)
                 setChronometer(R.id.widget_digits, base, null, true)
                 setChronometerCountDown(R.id.widget_digits, true)
             })
         } else {
             val from = maxOf(scene.now, countdown.start)
-            Digits(if (ticks) CountdownFormat.string(Duration.between(from, countdown.end).toMillis() / 1000.0) else countdown.durationText, size)
+            WText(if (ticks) CountdownFormat.string(Duration.between(from, countdown.end).toMillis() / 1000.0) else countdown.durationText, size, weight = FontWeight.Bold)
         }
     }
     when (layout) {
-        CountdownLayout.Stacked -> Column { Value(); WText(countdown.unitLabel, 11, color = WidgetColor.secondary) }
+        CountdownLayout.Stacked -> Column(GlanceModifier.fillMaxWidth()) { Value(); WText(countdown.unitLabel, 11, color = WidgetColor.secondary) }
         CountdownLayout.Inline -> Row(verticalAlignment = Alignment.Bottom) {
             Value()
             WText(countdown.unitLabel, 11, GlanceModifier.padding(start = 4.dp, bottom = 2.dp), color = WidgetColor.secondary)
@@ -223,7 +220,7 @@ internal fun ProPlaceholder(family: WidgetFamilyKind, title: String, short: Stri
 @Composable
 internal fun LabelOverValue(label: @Composable () -> Unit, value: String) = Column(horizontalAlignment = Alignment.CenterHorizontally) {
     label()
-    Digits(value, if (value.length > 5) 13 else 17)
+    WText(value, if (value.length > 5) 13 else 17, weight = FontWeight.Bold)
 }
 
 @Composable

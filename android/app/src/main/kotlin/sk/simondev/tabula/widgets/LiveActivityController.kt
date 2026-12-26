@@ -238,6 +238,7 @@ internal fun liveNotification(
     val subject = display.subject
     val color = subject?.let { LessonTileStyle.of(it.color).background.argb }
     val text = listOfNotNull(display.caption, display.detail).joinToString(" · ")
+    val ticks = display.countdown?.mode == WidgetCountdown.Mode.timer
     val isOver = display.phase == LiveActivityDisplay.Phase.finished
     val builder = NotificationCompat.Builder(context, ReminderNotifications.liveChannel)
         .setSmallIcon(R.drawable.ic_notification)
@@ -255,15 +256,15 @@ internal fun liveNotification(
     if (color != null) builder.setColor(color)
     if (timeout != null) builder.setTimeoutAfter(timeout.toMillis())
     display.countdown?.let { countdown ->
-        // Seconds only under an hour and never for an exam: then Android shows the minutes until the time.
-        val ticks = countdown.mode == WidgetCountdown.Mode.timer
-        builder.setWhen(countdown.end.toEpochMilli()).setShowWhen(true).setUsesChronometer(ticks).setChronometerCountDown(ticks)
+        // Seconds only under an hour and never for an exam: then our "in 1 h 30 min", drawn again every minute (Android would say "in 1h").
+        if (ticks) builder.setWhen(countdown.end.toEpochMilli()).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
         // The chip has room for about 7 characters.
         builder.setShortCriticalText(countdown.durationText.takeIf { it.length <= 7 } ?: display.compactText)
     }
     // The next lesson: beside the app's name where the progress line takes the style, else as a second line.
-    if (display.next != null) if (Build.VERSION.SDK_INT >= 36) builder.setSubText(display.next)
-        else builder.setStyle(NotificationCompat.BigTextStyle().bigText("$text\n${display.next}"))
+    val besideName = Build.VERSION.SDK_INT >= 36
+    builder.setSubText(listOfNotNull(display.countdown?.phrase.takeIf { !ticks }, display.next.takeIf { besideName }).joinToString(" · ").ifEmpty { null })
+    if (display.next != null && !besideName) builder.setStyle(NotificationCompat.BigTextStyle().bigText("$text\n${display.next}"))
     if (display.progress != null) {
         val done = (display.progressValue(now) * progressSteps).toInt()
         if (Build.VERSION.SDK_INT >= 36) builder.setStyle(
