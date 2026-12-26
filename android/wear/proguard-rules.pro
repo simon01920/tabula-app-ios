@@ -1,0 +1,1 @@
+-keep class sk.simondev.tabula.l10n.R$* { *; }

@@ -13,6 +13,7 @@ import sk.simondev.tabula.routing.AppNavigation
 import sk.simondev.tabula.state.AppModel
 import sk.simondev.tabula.sync.CloudSyncController
 import sk.simondev.tabula.widgets.LiveActivityController
+import sk.simondev.tabula.widgets.WatchSnapshotSender
 import sk.simondev.tabula.widgets.WidgetSnapshotWriter
 
 /** The objects that live as long as the process. Created before any activity, receiver or worker runs (`TabulaApplication`). */
@@ -23,7 +24,7 @@ class AppServices(context: Context, val environment: AppEnvironment) {
     val reminders = ReminderCoordinator(context, model, navigation)
     val attachments = AttachmentCleanupRunner(model)
     val sampleContent = SampleContentController(model)
-    val widgets = WidgetSnapshotWriter(context, model)
+    val widgets = WidgetSnapshotWriter(context, model, WatchSnapshotSender(context))
     val liveActivities = LiveActivityController(context, model, widgets.source)
     /** Null in builds without Google Drive sync and in seed runs. */
     val cloudSync = CloudSyncController.install(context, model)

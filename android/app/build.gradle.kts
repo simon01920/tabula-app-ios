@@ -25,6 +25,7 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.coroutines.android)
     implementation(libs.play.auth) // Google Drive sync: AuthorizationClient
+    implementation(libs.play.wearable) // the snapshot for a Wear OS watch
     implementation(libs.mlkit.text)
     implementation(libs.mlkit.barcode)
     implementation(libs.mlkit.docscan)

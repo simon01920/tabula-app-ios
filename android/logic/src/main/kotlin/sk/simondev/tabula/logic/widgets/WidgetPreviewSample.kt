@@ -1,4 +1,4 @@
-package sk.simondev.tabula.widgets
+package sk.simondev.tabula.logic.widgets
 
 import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.calendar.LocalTime
@@ -10,7 +10,6 @@ import sk.simondev.tabula.core.model.SubjectSummary
 import sk.simondev.tabula.core.model.SubjectSymbol
 import sk.simondev.tabula.core.model.parseUUID
 import sk.simondev.tabula.core.theme.ColorValue
-import sk.simondev.tabula.logic.widgets.WidgetSnapshot
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale

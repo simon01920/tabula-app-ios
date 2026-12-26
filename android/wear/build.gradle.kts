@@ -12,12 +12,16 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
-    buildFeatures { compose = true }
+    buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    testOptions { unitTests.all { it.useJUnitPlatform() } }
+    buildFeatures { compose = true; buildConfig = true }
 }
 dependencies {
-    implementation(project(":logic"))
-    implementation(project(":l10n"))
-    implementation(platform(libs.compose.bom))
-    implementation(libs.activity.compose)
+    implementation(project(":design")) // colours, fonts, symbols, NowMarker, SubjectBadge, catalog texts
     implementation(libs.wear.compose.material3)
+    implementation(libs.wear.complications)
+    implementation(libs.play.wearable)
+    testImplementation(libs.junit)
+    testRuntimeOnly(libs.junit.launcher)
 }

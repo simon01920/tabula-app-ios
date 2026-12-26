@@ -5,7 +5,7 @@ plugins {
 android {
     namespace = "sk.simondev.tabula.design"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
-    defaultConfig { minSdk = 31 }
+    defaultConfig { minSdk = 30 }
     buildFeatures { compose = true }
 }
 dependencies {
