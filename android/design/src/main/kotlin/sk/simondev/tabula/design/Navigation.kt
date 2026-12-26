@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.CompositionLocalContext
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -328,13 +330,16 @@ private fun LargeTitle(title: String, subtitle: String?) = Column(
     if (subtitle != null) Text(subtitle, font = Font.caption, color = Color.secondary)
 }
 
-/** The bar's text does not follow the text size setting, as on iOS. */
+/** The bar's text grows with the text size setting only a little, as on iOS (17 to 21 pt). */
+@Composable @ReadOnlyComposable
+private fun barFont(size: Dp) = Font.system(size * LocalTraits.current.typeSize.scale.coerceIn(1f, 1.22f))
+
 @Composable
 private fun InlineTitle(title: String, subtitle: String?, leading: Boolean, menu: (@Composable MenuScope.() -> Unit)?) {
     val body: @Composable () -> Unit = {
         Column(horizontalAlignment = if (leading) Alignment.Start else Alignment.CenterHorizontally) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f, fill = false).semantics { heading() }, Font.system(if (leading && subtitle != null) 15.dp else 17.dp).semibold(), maxLines = 1)
+                Text(title, Modifier.weight(1f, fill = false).semantics { heading() }, barFont(if (leading && subtitle != null) 15.dp else 17.dp).semibold(), maxLines = 1)
                 if (menu != null) Icon("chevron.down", Modifier.padding(start = 5.dp), Font.system(11.dp), Color.secondary)
             }
             if (subtitle != null) Text(subtitle, font = Font.system(12.dp), color = Color.secondary, maxLines = 1)
@@ -389,8 +394,8 @@ fun ToolbarItem(icon: String?, label: String, onClick: () -> Unit, modifier: Mod
 @Composable
 private fun ToolbarLabel(icon: String?, label: String, enabled: Boolean, bold: Boolean, color: Color) {
     val tint = if (enabled) color else Color.secondary.copy(alpha = .42f)
-    if (icon != null) Icon(icon, font = Font.system(17.dp), color = tint)
-    else Text(label, font = Font.system(17.dp).let { if (bold) it.semibold() else it.medium() }, color = tint, maxLines = 1)
+    if (icon != null) Icon(icon, font = barFont(17.dp), color = tint)
+    else Text(label, font = barFont(17.dp).let { if (bold) it.semibold() else it.medium() }, color = tint, maxLines = 1)
 }
 
 /** [spoken]: another TalkBack text. A toolbar button on its own glass: `ToolbarButton("plus", l10n("a11y"), …)` or `ToolbarButton(null, "Save", …, bold = true)`. */

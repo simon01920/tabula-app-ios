@@ -84,7 +84,7 @@ internal fun OnboardingChoiceRow(title: String, detail: String?, icon: String, s
             if (detail != null) Text(detail, font = Font.subheadline, color = Color.pencil)
         }
     }
-    ScaledIcon(if (selected) AppSymbol.completed else AppSymbol.notCompleted, base = 20.dp, maximum = 31.dp, color = if (selected) Color.ink else Color.secondary)
+    ScaledIconFrame(23.5.dp, 36.dp) { ScaledIcon(if (selected) AppSymbol.completed else AppSymbol.notCompleted, base = 20.dp, maximum = 31.dp, color = if (selected) Color.ink else Color.secondary) }
 }
 
 /** Whole minutes with a stepper and direct entry (45 → 90 is common). The stored value always stays in [range]. */
