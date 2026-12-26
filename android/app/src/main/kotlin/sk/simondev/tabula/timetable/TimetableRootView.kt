@@ -333,7 +333,8 @@ private fun Modifier.pagesSideways(onPage: (Int) -> Unit): Modifier {
                 // The final pass comes after the children, so a scroll that started has consumed the change already.
                 val change = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
                 val moved = change.position - down.position
-                if (!claimed && change.isConsumed) return@awaitEachGesture
+                // (The tile under the finger consumes the touch down itself; that is not a scroll.)
+                if (!claimed && change.isConsumed && change.previousPressed) return@awaitEachGesture
                 if (!claimed && abs(moved.x) > 40.dp.toPx() && abs(moved.x) > abs(moved.y) * 2) claimed = true
                 if (claimed) change.consume()
                 if (!change.pressed) {

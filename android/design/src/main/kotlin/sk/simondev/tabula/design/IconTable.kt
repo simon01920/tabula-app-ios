@@ -128,6 +128,7 @@ internal val iconTable: Map<String, Int> = mapOf(
     "mic.fill" to R.drawable.ic_mic_fill,
     "minus" to R.drawable.ic_minus,
     "minus.circle.fill" to R.drawable.ic_minus_circle_fill,
+    "moon.zzz" to R.drawable.ic_moon_zzz,
     "music.note" to R.drawable.ic_music_note,
     "note.text" to R.drawable.ic_note_text,
     "number" to R.drawable.ic_number,
