@@ -137,6 +137,8 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 
 ## Deviations
 (Each: what differs, why, what the user sees.)
+- Symbols: bell, calendar, person, graduation cap, backpack, map pin, stethoscope, checklist, books and clipboard (with their filled and
+  badge variants) are Lucide shapes (ISC) and look different from iOS on purpose: our earlier drawings came too close to Apple's artwork.
 - Core numbers: Swift `Int` is 64-bit, ours 32-bit. A backup holding a number beyond ±2 147 483 647 in an `Int` field (only
   possible in crafted files) is refused as damaged instead of imported.
 - Core strings: Swift treats precomposed and decomposed accents (é, e + ´) as equal, Kotlin compares the characters. An edit
