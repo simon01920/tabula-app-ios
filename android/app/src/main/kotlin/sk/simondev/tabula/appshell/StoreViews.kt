@@ -23,6 +23,7 @@ import sk.simondev.tabula.design.Text
 import sk.simondev.tabula.design.l10n
 import sk.simondev.tabula.design.secondary
 import sk.simondev.tabula.design.semibold
+import sk.simondev.tabula.design.bar
 import sk.simondev.tabula.design.systemBackground
 import sk.simondev.tabula.logic.state.StoreBanner
 import sk.simondev.tabula.logic.state.StoreProblem
@@ -30,7 +31,7 @@ import sk.simondev.tabula.logic.state.StoreProblem
 /** One banner above the app: what happened to the data. Never blocks. */
 @Composable
 fun StoreBannerView(banner: StoreBanner, dismiss: () -> Unit) = Row(
-    Modifier.fillMaxWidth().background(Color.systemBackground).padding(top = LocalSafeArea.current.top).padding(horizontal = 16.dp, vertical = 8.dp),
+    Modifier.fillMaxWidth().background(Color.bar).padding(top = LocalSafeArea.current.top).padding(horizontal = 16.dp, vertical = 8.dp),
     Arrangement.spacedBy(12.dp),
 ) {
     Icon(banner.symbolName, font = Font.body.semibold())

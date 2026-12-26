@@ -71,6 +71,8 @@ val Color.Companion.separator: Color
 val Color.Companion.fill: Color @Composable @ReadOnlyComposable get() = pick(0x1F767680, 0x3D767680)
 val Color.Companion.quaternaryFill: Color @Composable @ReadOnlyComposable get() = pick(0x14747480, 0x2E767680)
 val Color.Companion.systemGray: Color get() = Color(0xFF8E8E93)
+/** `.bar`: banners and bottom bars. */
+val Color.Companion.bar: Color @Composable @ReadOnlyComposable get() = pick(0xFFF9F9FC, 0xFF121212)
 val Color.Companion.systemGray5: Color @Composable @ReadOnlyComposable get() = pick(0xFFE5E5EA, 0xFF2C2C2E)
 val Color.Companion.systemGray6: Color @Composable @ReadOnlyComposable get() = pick(0xFFF2F2F7, 0xFF1C1C1E)
 
