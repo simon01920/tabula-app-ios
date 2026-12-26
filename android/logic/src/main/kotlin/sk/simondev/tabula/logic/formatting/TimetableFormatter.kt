@@ -158,18 +158,19 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
     private fun format(skeleton: String, instant: Instant, zone: ZoneId): String =
         formats.date(applePattern(skeleton) ?: formats.pattern(skeleton, locale), instant, zone, locale)
 
-    /** What iOS uses in the app's languages, so the texts are the same on every Android version; null for other locales. */
+    /** What iOS uses in the app's languages, so the texts are the same on every Android version; null for other languages. */
     private fun applePattern(skeleton: String): String? {
-        val language = if (locale.script.isEmpty()) locale.language else "${locale.language}-${locale.script}"
-        val table = ApplePatterns.table["$language-${locale.country}"]
-            // Languages with regional patterns fall back to ICU, the others to their own country's.
-            ?: if (locale.language in regionalLanguages) null else ApplePatterns.table.entries.firstOrNull { it.key.startsWith("$language-") }?.value
+        // "sr-Latn" and "sr" (Cyrillic) are two languages; every other has one table.
+        val table = ApplePatterns.table.entries.firstOrNull { it.key == "${locale.language}-${locale.script}" }
+            ?: ApplePatterns.table.entries.firstOrNull { it.key.substringBefore('-') == locale.language }
         val clock = when (locale.getUnicodeLocaleType("hc")) {
             "h11", "h12" -> "-h12"
             "h23", "h24" -> "-h24"
             else -> ""
         }
-        return table?.let { it[skeleton + clock] ?: it[skeleton] }
+        val patterns = table?.value?.value?.let { it[skeleton + clock] ?: it[skeleton] } ?: return null
+        val region = locale.country.ifEmpty { "ZZ" }
+        return (patterns.firstOrNull { region in it.second.split(' ') } ?: patterns.first()).first
     }
 
     private fun date(date: LocalDate, skeleton: String): String =
@@ -184,7 +185,6 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
 
     companion object {
         private const val timeSkeleton = "jmm"
-        private val regionalLanguages = setOf("en", "de", "fr")
         private val spacedRanges = setOf("en", "fr", "sk", "zh")
         private val rangeDash = Regex("[\\s\\u2009\\u202F]*–[\\s\\u2009\\u202F]*")
         private val relativeUnits = listOf(
