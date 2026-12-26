@@ -34,7 +34,7 @@ class AppIntentHost(
             model.flush()   // first: the process may be gone any moment
             reminders.engine.removeDelivered(action.source)
             reminders.replanNow(ReplanReason.intentAction)
-            liveActivities.refreshNow()
+            liveActivities.refresh()
         }
         widgets.flushAndWait()
         Log.i("Tabula", "${action.source.rawValue}: $outcome")
@@ -45,7 +45,7 @@ class AppIntentHost(
     suspend fun whatsNextAnswer(): String {
         model.load()
         val environment = model.environment
-        return WhatsNextAnswer.display(widgets.source.current(), model.now, environment.deviceTimeZone(), environment.catalogLookup, IcuTextFormats)
+        return WhatsNextAnswer.display(widgets.source.prepared(), model.now, environment.deviceTimeZone(), environment.catalogLookup, IcuTextFormats)
             .accessibilityLabel
     }
 }

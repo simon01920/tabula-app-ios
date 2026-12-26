@@ -32,14 +32,14 @@ class AppServices(context: Context, val environment: AppEnvironment) {
 
     init {
         reminders.additionalRefreshDate = { liveActivities.backgroundRefreshHint }
-        reminders.afterCompletion = { liveActivities.refreshNow(); widgets.flushAndWait() }
+        reminders.afterCompletion = { liveActivities.refresh(); widgets.flushAndWait() }
     }
 
     /** Everything outside the app's screens, planned and drawn anew: the background worker, a reboot, a new clock, zone or language. */
     suspend fun refreshAll(reason: ReplanReason = ReplanReason.environment) {
         model.load()
         model.refreshEnvironment(forceEnvironment = true)
-        liveActivities.refreshNow()   // first: the re-plan asks it for the next wake-up
+        liveActivities.refresh()   // first: the re-plan asks it for the next wake-up
         reminders.replanNow(reason)
         widgets.flushAndWait()
     }
