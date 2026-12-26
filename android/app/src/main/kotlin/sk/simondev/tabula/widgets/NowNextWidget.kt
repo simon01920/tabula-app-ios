@@ -154,7 +154,7 @@ private fun CircularView(scene: WidgetScene, display: NowNextDisplay) {
         is NowNextDisplay.Kind.Current -> Box(contentAlignment = Alignment.Center) {
             val ring = gaugeRing(LocalContext.current, (1 - display.progress(scene.now)).toFloat(), 64f)
             Image(ImageProvider(ring), null, modifier = GlanceModifier.size(64.dp), colorFilter = ColorFilter.tint(WidgetColor.ink))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(GlanceModifier.width(52.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Name(kind.lesson.shortName)
                 display.countdown?.let { Countdown(scene, it, 12, CountdownLayout.ValueOnly) }
             }
