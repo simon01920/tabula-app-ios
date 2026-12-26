@@ -148,6 +148,7 @@ fun GroupedList(modifier: Modifier = Modifier, state: LazyListState = rememberLa
     }
 }
 
+/** Keys go to the lazy list as text: Compose saves them in a `Bundle`, and an `EntityID` there crashes the app when the row leaves the screen. */
 class ListScope internal constructor(private val lazy: LazyListScope, private val largeTitle: Boolean) {
     private var count = 0
     private fun trim(): Modifier = if (count++ == 0) Modifier.trimsFirstSection(largeTitle) else Modifier
@@ -161,7 +162,7 @@ class ListScope internal constructor(private val lazy: LazyListScope, private va
         content: @Composable () -> Unit,
     ) {
         val trim = trim()
-        lazy.item(key) { Section(modifier = trim, headerContent = headerContent, footerContent = footerContent, background = background, content = content) }
+        lazy.item(key?.toString()) { Section(modifier = trim, headerContent = headerContent, footerContent = footerContent, background = background, content = content) }
     }
 
     /** One section whose rows are composed only when visible (`ForEach` over a long list). */
@@ -186,7 +187,7 @@ class ListScope internal constructor(private val lazy: LazyListScope, private va
     }
 
     /** Content outside any card (a banner, a full-width button). */
-    fun item(key: Any? = null, content: @Composable () -> Unit) { count++; lazy.item(key) { content() } }
+    fun item(key: Any? = null, content: @Composable () -> Unit) { count++; lazy.item(key?.toString()) { content() } }
 }
 
 /** `.disabled(_:)` on a container. */
