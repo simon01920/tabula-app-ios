@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.focusGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalContext
 import androidx.compose.runtime.CompositionLocalProvider
@@ -50,6 +51,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -359,7 +362,12 @@ private fun Dialog(isPresented: Boolean, onDismiss: () -> Unit, title: String, m
                         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 18.dp), Arrangement.spacedBy(6.dp)) {
                             Text(title, Modifier.semantics { heading() }, Font.headline)
                             if (message != null) Text(message, font = Font.subheadline, color = Color.secondary)
-                            if (fields != null) Column(Modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp)) { fields() }
+                            if (fields != null) {
+                                // The first field has the cursor from the start, as in an iOS alert: else typing goes to the field behind it.
+                                val focus = remember { FocusRequester() }
+                                LaunchedEffect(Unit) { focus.requestFocus() }
+                                Column(Modifier.padding(top = 8.dp).focusRequester(focus).focusGroup(), Arrangement.spacedBy(8.dp)) { fields() }
+                            }
                         }
                         val buttons: @Composable (Modifier) -> Unit = { m ->
                             // Two buttons: Cancel left. Stacked: Cancel last.
