@@ -19,7 +19,7 @@ import sk.simondev.tabula.core.reminders.ReminderCategory
 import sk.simondev.tabula.core.reminders.ReminderSource
 import sk.simondev.tabula.core.support.TabulaJSON
 import sk.simondev.tabula.l10n.l10n
-import sk.simondev.tabula.logic.intents.IntentAction
+import sk.simondev.tabula.logic.intents.AlarmSecondaryAction
 import sk.simondev.tabula.logic.reminders.AlarmSpec
 import sk.simondev.tabula.logic.reminders.ItemLink
 import sk.simondev.tabula.logic.reminders.NotificationInterruption
@@ -27,6 +27,7 @@ import sk.simondev.tabula.logic.reminders.NotificationRequestSpec
 import sk.simondev.tabula.logic.reminders.PendingNotificationInfo
 import sk.simondev.tabula.logic.reminders.ReminderUserInfo
 import sk.simondev.tabula.logic.routing.ItemLinkURL
+import sk.simondev.tabula.logic.theme.DesignTokens
 import java.time.Instant
 import java.util.UUID
 
@@ -63,11 +64,12 @@ object ReminderNotifications {
 
     fun post(context: Context, request: NotificationRequestSpec) {
         val userInfo = Bundle().apply { request.userInfo.forEach { (key, value) -> putString(key, value) } }
-        val lines = listOfNotNull(request.subtitle, request.body).joinToString("\n")
+        val lines = listOfNotNull(request.subtitle, request.body)
         val channel = if (request.interruption == NotificationInterruption.timeSensitive) priorityChannel else standardChannel
         val builder = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(request.title).setContentText(lines).setStyle(NotificationCompat.BigTextStyle().bigText(lines))
+            .setSmallIcon(R.drawable.ic_notification).setColor(DesignTokens.ink.light.argb)
+            .setContentTitle(request.title).setContentText(lines.joinToString(" · "))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(lines.joinToString("\n")))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setWhen(request.fireDate.toEpochMilli()).setShowWhen(true)
             .setContentIntent(openIntent(context, request.userInfo[ReminderUserInfo.source]?.let(ReminderSource::parse)?.let(ItemLink::of)))
@@ -95,10 +97,13 @@ object ReminderNotifications {
         notify(context, alarmTag(alarm.id), builder.build().apply { flags = flags or Notification.FLAG_INSISTENT })
     }
 
-    /** The answers an alarm offers: Done for a task or exam, Snooze, Stop. */
+    /** The answers an alarm offers, as catalog key and broadcast action: Done or Snooze, then Stop. */
     fun alarmButtons(alarm: AlarmSpec): List<Pair<String, String>> = listOfNotNull(
-        ("alarm.button.done" to ReminderReceiver.completeAlarm).takeIf { IntentAction.ofAlarm(alarm.sourceRawValue) != null },
-        ("alarm.button.snooze" to ReminderReceiver.snoozeAlarm).takeIf { alarm.snoozeSeconds != null },
+        when (AlarmSecondaryAction.make(alarm.sourceRawValue, alarm.snoozeSeconds != null)) {
+            is AlarmSecondaryAction.MarkDone -> "alarm.button.done" to ReminderReceiver.completeAlarm
+            AlarmSecondaryAction.Snooze -> "alarm.button.snooze" to ReminderReceiver.snoozeAlarm
+            AlarmSecondaryAction.None -> null
+        },
         "alarm.button.stop" to ReminderReceiver.stopAlarm,
     )
 
@@ -124,7 +129,7 @@ object ReminderNotifications {
     private fun alarmTag(id: UUID) = "alarm.${id.uuidString}"
 
     private fun alarmBuilder(context: Context, alarm: AlarmSpec, channel: String) = NotificationCompat.Builder(context, channel)
-        .setSmallIcon(R.drawable.ic_notification).setContentText(alarm.subtitle)
+        .setSmallIcon(R.drawable.ic_notification).setColor(DesignTokens.ink.light.argb).setContentText(alarm.subtitle)
         .addExtras(Bundle().apply { putString(ReminderUserInfo.source, alarm.sourceRawValue) })
 
     fun alarmIntent(context: Context, action: String, alarm: AlarmSpec): PendingIntent =
@@ -148,7 +153,10 @@ object ReminderNotifications {
 
     /** [id] keeps the intents of different items apart (extras do not count). */
     fun broadcast(context: Context, action: String, id: String, extras: Intent.() -> Unit = {}): PendingIntent = PendingIntent.getBroadcast(
-        context, 0, Intent(context, ReminderReceiver::class.java).setAction(action).setData(Uri.fromParts("tabula", id, null)).apply(extras),
+        context, 0,
+        // The user waits for the answer: not behind other apps' background broadcasts.
+        Intent(context, ReminderReceiver::class.java).setAction(action).setData(Uri.fromParts("tabula", id, null))
+            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND).apply(extras),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 }

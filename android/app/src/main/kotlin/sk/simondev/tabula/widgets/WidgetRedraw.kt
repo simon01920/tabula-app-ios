@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import sk.simondev.tabula.TabulaApplication
 import sk.simondev.tabula.environment.devicePreferences
@@ -21,6 +22,9 @@ import java.time.ZoneId
  * countdown or a lesson's progress is on screen, every minute. The alarm does not wake the phone; one that is due arrives when the screen goes on.
  */
 object WidgetRedraw {
+    /** The alarm comes this much earlier (ms) and waits: starting the process takes seconds, in which a countdown would run below zero. */
+    const val lead = 3000L
+
     /** Changes with every redraw. A running Glance session composes again only when something it reads changes. */
     val revision = MutableStateFlow(0)
 
@@ -36,14 +40,15 @@ object WidgetRedraw {
         val now = Instant.now()
         val dates = placedDates(context, now) + listOfNotNull((context.applicationContext as TabulaApplication).services.liveActivities.nextDraw(now))
         val alarms = context.getSystemService(AlarmManager::class.java)
-        val intent = PendingIntent.getBroadcast(
-            context, 0, Intent(context, WidgetRedrawReceiver::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
         val next = dates.minOrNull()
+        val intent = PendingIntent.getBroadcast(
+            context, 0, Intent(context, WidgetRedrawReceiver::class.java).putExtra("at", (next ?: now).toEpochMilli()).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val at = (next ?: now).toEpochMilli() - lead
         when {
             next == null -> alarms.cancel(intent)
-            alarms.canScheduleExactAlarms() -> alarms.setExact(AlarmManager.RTC, next.toEpochMilli(), intent)
-            else -> alarms.setWindow(AlarmManager.RTC, next.toEpochMilli(), Duration.ofMinutes(10).toMillis(), intent)
+            alarms.canScheduleExactAlarms() -> alarms.setExact(AlarmManager.RTC, at, intent)
+            else -> alarms.setWindow(AlarmManager.RTC, at, Duration.ofMinutes(10).toMillis(), intent)
         }
         Log.d("Tabula", "next redraw $next")
     }
@@ -71,7 +76,10 @@ internal fun nextMinute(now: Instant, target: Instant): Instant {
 }
 
 class WidgetRedrawReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) = async { WidgetRedraw.now(context) }
+    override fun onReceive(context: Context, intent: Intent) = async {
+        delay((intent.getLongExtra("at", 0) - System.currentTimeMillis()).coerceIn(0, WidgetRedraw.lead))
+        WidgetRedraw.now(context)
+    }
 }
 
 /** Which timetable a placed *Now & Next* or *Today* widget shows (null = the active one). */

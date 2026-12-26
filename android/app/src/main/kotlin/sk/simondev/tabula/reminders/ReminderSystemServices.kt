@@ -38,7 +38,7 @@ fun Context.submitBackgroundRefresh(earliestBeginDate: Instant, fromWorker: Bool
 
 class PreferencesReminderStateStore(private val preferences: SharedPreferences) : ReminderStateStore {
     override fun load() = AppliedReminderState.decode(preferences.getString(key, null))
-    override fun save(state: AppliedReminderState) = preferences.edit(commit = true) { putString(key, TabulaJSON.encodeToString(state)) }
+    override fun save(state: AppliedReminderState) = preferences.edit { putString(key, TabulaJSON.encodeToString(state)) }
 
     private companion object { const val key = "tabula.reminders.state.v1" }
 }

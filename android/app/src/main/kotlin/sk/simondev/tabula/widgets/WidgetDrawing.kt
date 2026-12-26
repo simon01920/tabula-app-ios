@@ -62,7 +62,8 @@ internal fun nowMarker(context: Context, label: String): Bitmap {
     val unit = metrics.density * context.resources.configuration.fontScale
     val text = label.uppercase(context.resources.configuration.locales[0])
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        typeface = Typeface.create(context.resources.getFont(DesignR.font.inter), 800, false)
+        typeface = context.resources.getFont(DesignR.font.inter)
+        fontVariationSettings = "'wght' 800"
         textSize = 12 * unit
         letterSpacing = .035f
     }
