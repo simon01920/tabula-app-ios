@@ -68,12 +68,8 @@ internal fun nextRedraw(now: Instant, entries: List<Instant>, reloadDate: Instan
     return maxOf(now.plusSeconds(1), if (countdownTo == null) boundary else minOf(boundary, nextMinute(now, countdownTo)))
 }
 
-/** The next instant at which the minutes left until [target] change. */
-internal fun nextMinute(now: Instant, target: Instant): Instant {
-    val left = Duration.between(now, target).toMillis()
-    val step = Math.floorMod(left, 60_000L)
-    return now.plusMillis(if (step == 0L) 60_000 else step)
-}
+/** The next instant at which the minutes left until [target] change: a whole number of minutes before it. */
+internal fun nextMinute(now: Instant, target: Instant): Instant = target.minus(Duration.ofMinutes(Duration.between(now, target).minusNanos(1).toMinutes()))
 
 class WidgetRedrawReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = async {

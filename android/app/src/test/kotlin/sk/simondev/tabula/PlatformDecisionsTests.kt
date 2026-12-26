@@ -42,6 +42,8 @@ class PlatformDecisionsTests {
         assertEquals(reload, nextRedraw(now, listOf(now), reload, null))
         assertEquals(now.plusSeconds(1), nextRedraw(now, listOf(now), now, null))   // never a loop
         assertEquals(at("2026-10-13T08:21:00Z"), nextMinute(at("2026-10-13T08:20:00Z"), end))
+        assertEquals(at("2026-10-13T08:21:00Z"), nextMinute(at("2026-10-13T08:20:00.000000744Z"), end))   // not a moment early: it would still say "25 min"
+        assertEquals(end, nextMinute(at("2026-10-13T08:44:30Z"), end))
     }
 
     @Test fun everyIosSizeHasAWidgetSize() {
