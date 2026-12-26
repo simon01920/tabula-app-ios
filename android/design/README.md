@@ -124,5 +124,7 @@ See everything: `bash android/tools/shot.sh <out> debug.design` (more routes: `a
 Symbols: `py -3 android/tools/icons.py [preview.png]`. Rounded digits: `android/tools/rounded_font.py`. System words (Cancel, Done, Close …):
 `l10n/overrides/design/<lang>.json`, keys `system.*`. Font and icon licences ship in `assets/licenses` (show them under Acknowledgments).
 
-Origin of the 176 symbols: 45 are built from Lucide paths (`LUCIDE` in `icons.py`), 131 are our own shapes typed by hand there. None come from
-Material Symbols or SF Symbols files, and none were auto-traced. New ones: Lucide or your own geometry, never an Apple outline.
+Origin of the 184 symbols: 66 are built from Lucide 1.96.0 paths (ISC, `LUCIDE` in `icons.py`), 118 are our own shapes typed by
+hand there. None come from Material Symbols or SF Symbols files, and none were auto-traced. The families bell, calendar, person, cap,
+backpack, map pin, stethoscope, checklist, books and clipboard are Lucide shapes on purpose, so they look different from iOS; their filled
+variants fill the same outline. New ones: Lucide or your own geometry, never an Apple outline.

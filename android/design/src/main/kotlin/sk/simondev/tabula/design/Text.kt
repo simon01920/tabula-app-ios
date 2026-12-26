@@ -38,6 +38,8 @@ import sk.simondev.tabula.logic.theme.keepingLastWords
 internal val LabelTitleLeading = VerticalAlignmentLine(::minOf)
 internal val TextLeading = VerticalAlignmentLine(::minOf)
 
+/** False in section footers: iOS breaks them line by line. */
+internal val LocalKeepsLastWords = staticCompositionLocalOf { true }
 /** False inside badges: their letters are a picture, a separator does not start at them. */
 internal val LocalMarksText = staticCompositionLocalOf { true }
 
@@ -84,7 +86,7 @@ fun Text(
     strikethrough: Boolean = false,
     minScale: Float = 1f,
     overflow: TextOverflow = TextOverflow.Ellipsis,
-) = Text(AnnotatedString(if (maxLines > 1 && !AdaptiveLayout.isStacked) keepingLastWords(text) else text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
+) = Text(AnnotatedString(if (maxLines > 1 && LocalKeepsLastWords.current && !AdaptiveLayout.isStacked) keepingLastWords(text) else text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
 
 /** `.font(…)` and `.foregroundStyle(…)` on a container. */
 @Composable

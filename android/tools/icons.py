@@ -1,7 +1,7 @@
 """Generates the app's own symbols (vector drawables, one closed fill path each) and IconTable.kt.
 Run: py -3 android/tools/icons.py [preview.png]     needs: pip install skia-pathops fonttools (skia-python for the preview)
-Our own shapes, typed by hand to match the meaning, stroke weight and overall size seen in the iOS screenshots; no outline was
-extracted or auto-traced. Recipes that use LUCIDE start from Lucide 1.96.0 paths (ISC, see
+Our own shapes, typed by hand; the stroke weight and overall size suit the text next to them. No outline was extracted or
+auto-traced. Recipes that use LUCIDE start from Lucide 1.96.0 paths, their filled variants fill the same outline (ISC, see
 design/src/main/assets/licenses). Unit: 1 = 1pt when the text next to it is 17pt. Never paste Apple outlines here."""
 import math, pathlib, sys
 import pathops
@@ -79,9 +79,24 @@ LUCIDE = {
  "heart": "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5z",
  "brain": "M12 18V5|M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4|M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294|M17.996 5.125a4 4 0 0 1 2.526 5.77|M18 18a4 4 0 0 0 2-7.465|M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517|M6 18a4 4 0 0 1-2-7.465|M6.004 5.125a4 4 0 0 0-2.526 5.77",
  "cup": "M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1",
+ "cap": "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z|M22 10v6|M6 12.5V16a6 3 0 0 0 12 0v-3.5",
+ "backpack": "M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z|M8 10h8|M8 18h8|M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6|M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2",
+ "map-pin": "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
+ "stethoscope": "M11 2v2|M5 2v2|M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1|M8 15a6 6 0 0 0 12 0v-3",
+ "list-todo": "M13 5h8|M13 12h8|M13 19h8|m3 17 2 2 4-4|M4 4h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z",
+ "library-big": "M4 3h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z|M7 3v18|M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z",
+ "clipboard-pen-line": "M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z|M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5|M16 4h2a2 2 0 0 1 1.73 1|M8 18h1|M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z",
+ "clipboard-paste": "M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z|M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37|M16 4h2a2 2 0 0 1 2 2v2.37|M12 14h8|m17 17 3-3-3-3",
+ "bell": "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326z|M10.268 21a2 2 0 0 0 3.464 0",
+ "calendar-days": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z|M8 2v3|M16 2v3|M3 9h18",
+ "user": "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+ "users": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2|M16 3.128a4 4 0 0 1 0 7.744|M22 21v-2a4 4 0 0 0-3-3.87",
  "gauge": "m12 14 4-4|M3.34 19a10 10 0 1 1 17.32 0",
 }
 def U(name, w=W): return P(LUCIDE[name], w)
+def LU(name, s=1.0, w=W, parts=slice(None)):   # centred on 0,0 and scaled, the stroke stays [w]
+    return P("|".join(LUCIDE[name].split("|")[parts]), w / s).t(s, -12 * s, -12 * s)
+def LF(d, s=1.0): return F(d).t(s, -12 * s, -12 * s)   # the area inside a Lucide outline
 def UF(name, w=W): return F(LUCIDE[name].split("|")[0]) + U(name, w)   # filled variant
 
 # --- parts -------------------------------------------------------------------------------------------------------
@@ -97,36 +112,32 @@ def badge(base, g, x, y, r=4.7, gap=1.2): return (base - C(x, y, r + gap)) + (C(
 clockhands = L("0,-5.8 0,0.6 -5,0.6")
 clock = ring(clockhands)
 clock_fill = disc(clockhands)
-def cal_dots():
-    g = G()
-    for r in range(3):
-        for c in range(4):
-            if (r, c) not in ((0, 0), (2, 3)): g = g + R(-5.4 + c * 3.0, -1.7 + r * 3.0, 1.75, 1.75, .35)
-    return g
-calendar_shell = R(-10, -9, 20, 18, 3.4) - R(-8.5, -4, 17, 11.5, 1.9)
-calendar = calendar_shell + cal_dots()
+# Shapes of the families below: Lucide outlines; the filled ones fill the same outline.
+CAL = .96
+calendar = LU("calendar-days", CAL) + sum((C((x - 12) * CAL, (y - 12) * CAL, 1.0) for x in (8, 12, 16) for y in (13, 17)), G())
 PAGE = "M-5.6,-10.7 H1.3 L8,-4 V8 a2.7 2.7 0 0 1 -2.7 2.7 H-5.3 a2.7 2.7 0 0 1 -2.7 -2.7 V-8 a2.7 2.7 0 0 1 2.7 -2.7 Z"
 doc = P(PAGE) + P("M1.3,-10.4 V-5.4 a1.6 1.6 0 0 0 1.6 1.6 H7.7")
 doc_text = doc + L("-4,1.4 4,1.4") + L("-4,5.6 4,5.6")
-BELL = "M-8.7,5.8 C-9.3,5.8 -9.4,5.2 -9,4.6 C-7.6,2.8 -6.5,1.2 -6.4,-3.4 C-6.3,-6.6 -4.6,-8.6 -2.2,-9.3 C-2,-10.6 -1.2,-11.4 0,-11.4 C1.2,-11.4 2,-10.6 2.2,-9.3 C4.6,-8.6 6.3,-6.6 6.4,-3.4 C6.5,1.2 7.6,2.8 9,4.6 C9.4,5.2 9.3,5.8 8.7,5.8 Z"
-bell = P(BELL) + P("M-2.9,6 a2.9 3.2 0 0 0 5.8 0")
-bell_fill = F(BELL).out(.5) + F("M-3.4,8 H3.4 a3.4 2.8 0 0 1 -6.8 0 Z")
-bell_badge = (bell - C(4.9, -7.2, 4.8)) + C(4.9, -7.2, 3.6)
-bell_badge_fill = (bell_fill - C(4.9, -7.2, 4.9)) + C(4.9, -7.2, 3.7)
-person = EO(0, -5.2, 3.7, 4.2) + P("M-7.9,7.9 C-7.9,3.4 -4.4,1.4 0,1.4 C4.4,1.4 7.9,3.4 7.9,7.9 a.9 .9 0 0 1 -.9 .9 H-7 a.9 .9 0 0 1 -.9 -.9 Z")
-person_fill = E(0, -5.2, 4.5, 5) + F("M-9,8 C-9,3.4 -5,1.2 0,1.2 C5,1.2 9,3.4 9,8 a1.7 1.7 0 0 1 -1.7 1.7 H-7.3 A1.7 1.7 0 0 1 -9,8 Z")
-CAPTOP = "M-13.6,-4.9 C-14.5,-5.3 -14.5,-6.5 -13.6,-6.9 L-1.7,-11.9 a4.6 4.6 0 0 1 3.4 0 L13.6,-6.9 C14.5,-6.5 14.5,-5.3 13.6,-4.9 L1.9,1.5 a4 4 0 0 1 -3.8 0 Z"
-cap_body = F("M-9.6,-1.6 L-2.6,2.3 a5.4 5.4 0 0 0 5.2 0 L10.2,-1.8 V3.6 C10.2,6.6 5,8.6 0.2,8.6 C-4.6,8.6 -9.6,6.6 -9.6,3.6 Z")
-tassel = L("-0.4,-5.6 -8.1,-1.7 -8.1,8.4", 1.4)
-cap_fill = ((F(CAPTOP) + cap_body) - tassel.out(.55) - E(0.2, -5.5, 2.4, 1.2)) + (tassel & R(-9.6, 1.0, 3, 9, .1)) + R(-9.5, 7.2, 2.8, 5.6, 1.1) + ((L("-8.1,2 -8.1,8", 1.4)))
-cap = P(CAPTOP) + P("M-8.6,-1.2 V3.6 C-8.6,6.2 -4.4,7.8 0.2,7.8 C4.8,7.8 9.4,6.2 9.4,3.6 V-1.6") + L("12.6,-5.4 12.6,4.4", 1.5)
+BL = 1.06
+bell = LU("bell", BL)
+bell_fill = bell + LF(LUCIDE["bell"].split("|")[0], BL)
+bell_badge = (bell - C(5.6, -7.2, 4.9)) + C(5.6, -7.2, 3.7)
+bell_badge_fill = (bell_fill - C(5.6, -7.2, 4.9)) + C(5.6, -7.2, 3.7)
+def LO(x, y, r, s=1.0): return O((x - 12) * s, (y - 12) * s, r * s)   # <circle> of a Lucide symbol
+person = LU("user") + LO(12, 7, 4)
+person_x = (LF(LUCIDE["users"].split("|")[0] + "z") + C(-3, -5, 4)).out(W / 2) + cross(2.6, 1.8).t(1, 7.6, -1.6)
+CP = 1.2
+CAPTOP, CAPBODY = LUCIDE["cap"].split("|")[0], LUCIDE["cap"].split("|")[2] + "z"
+cap = LU("cap", CP)
+cap_top = LF(CAPTOP, CP) + LU("cap", CP, parts=slice(0, 1))
+cap_fill = ((LF(CAPBODY, CP) + LU("cap", CP, parts=slice(2, 3))) - cap_top.out(1.1)) + cap_top + LU("cap", CP, 1.9, slice(1, 2))
 def warn_shape(k=1.0): return F("M-1.95,-8.9 a2.25 2.25 0 0 1 3.9 0 L10,5.6 a2.25 2.25 0 0 1 -1.95 3.4 H-8.05 A2.25 2.25 0 0 1 -10,5.6 Z")
 warn_fill = warn_shape().out(.3) - bang(.92, 2.1).t(1, 0, 1.4)
 warn = P("M-1.95,-8.9 a2.25 2.25 0 0 1 3.9 0 L10,5.6 a2.25 2.25 0 0 1 -1.95 3.4 H-8.05 A2.25 2.25 0 0 1 -10,5.6 Z") + bang(.9, 1.8).t(1, 0, 1.4)
 OCT = "M-3.6,-9.6 H3.6 a1.6 1.6 0 0 1 1.13 .47 L9.13,-4.73 a1.6 1.6 0 0 1 .47 1.13 V3.6 a1.6 1.6 0 0 1 -.47 1.13 L4.73,9.13 a1.6 1.6 0 0 1 -1.13 .47 H-3.6 a1.6 1.6 0 0 1 -1.13 -.47 L-9.13,4.73 a1.6 1.6 0 0 1 -.47 -1.13 V-3.6 a1.6 1.6 0 0 1 .47 -1.13 L-4.73,-9.13 a1.6 1.6 0 0 1 1.13 -.47 Z"
 def row3(x, ys, x2, w=1.7): return sum((L(f"{x},{y} {x2},{y}", w) for y in ys), G())
 G.__radd__ = lambda self, o: self
-checklist = (C(-7.4, -6.2, 4.5) - L("-9.2,-6 -7.9,-4.6 -5.7,-7.9", 1.3)) + O(-7.4, 6.2, 3.65, 1.7) + L("-0.4,-6.2 11,-6.2", 1.7) + L("-0.4,6.2 11,6.2", 1.7)
+checklist = LU("list-todo", 1.2, 1.7)
 bullets = row3(-5.6, (-5.8, 0, 5.8), 8.4) + sum((C(-9, y, 1.25) for y in (-5.8, 0, 5.8)), G())
 indent = L("-6.5,-5.4 5,-5.4", 1.6) + L("-4.4,0 7,0", 1.6) + L("-2.4,5.4 9,5.4", 1.6) + C(-9.6, -5.4, 1.1) + C(-7.5, 0, 1.1) + C(-5.5, 5.4, 1.1)
 def arrowhead(x, y, rot, s=1.0): return F("M0,-3.4 L4.6,0 a.0 .0 0 0 1 0 0 L0,3.4 Z").out(.35).t(s, x, y, rot)
@@ -147,21 +158,18 @@ arrow_dn = L("0,-9 0,3.4") + L("-4.2,-0.6 0,3.6 4.2,-0.6")
 tray_box = P("M-4.2,-4.9 H-5.9 a2.9 2.9 0 0 0 -2.9 2.9 V7.4 a2.9 2.9 0 0 0 2.9 2.9 H5.9 a2.9 2.9 0 0 0 2.9 -2.9 V-2 a2.9 2.9 0 0 0 -2.9 -2.9 H4.2")
 share_dn = tray_box + L("0,-11.4 0,4") + L("-3.9,0.2 0,4.1 3.9,0.2")
 share_up = tray_box + L("0,3.4 0,-12") + L("-3.9,-8.3 0,-12.2 3.9,-8.3")
-backpack = P("M-7.7,-2.6 C-7.7,-7 -4.8,-9.4 0,-9.4 C4.8,-9.4 7.7,-7 7.7,-2.6 L7.9,8.4 a3.4 3.4 0 0 1 -3.4 3.4 H-4.5 a3.4 3.4 0 0 1 -3.4 -3.4 Z") + P("M-2.6,-9.6 V-10 a2.6 2.2 0 0 1 5.2 0 V-9.6") + RO(-3.8, 1.4, 7.6, 6, 1) + L("-3.8,4 3.8,4", 1.4)
+backpack = LU("backpack", 1.06)
 def tray2(x, y, s=1): return 0
 stack2 = RO(-10, -3, 13, 13, 2.8)
 search_plus = RO(-3.4, -10, 13.4, 13.4, 2.8)
 squares2 = search_plus + P("M-6.4,-3.4 H-7.2 a2.8 2.8 0 0 0 -2.8 2.8 V7.2 a2.8 2.8 0 0 0 2.8 2.8 H.6 a2.8 2.8 0 0 0 2.8 -2.8 V6.4")
 arrows_circle = P("M-9.2,-1.2 A9.3 9.3 0 0 1 7.6,-5.4") + arrowhead(7.4, -5.2, 62, .95) + P("M9.2,1.2 A9.3 9.3 0 0 1 -7.6,5.4") + arrowhead(-7.4, 5.2, 242, .95)
 history = P("M-8.6,-5 A10 10 0 1 1 -10,0.6") + arrowhead(-9.4, -5.2, 125, .85) + L("0,-5.6 0,0.6 4.2,3")
-def books(fill):
-    g = [R(-11.6, -8.6, 5.6, 17.6, 1.3), R(-5, -5, 5.6, 14, 1.3), R(1.6, -10, 5.4, 19, 1.3), R(-2.6, -9, 5.2, 17.4, 1.3).t(1, 10.4, .6, -7)]
-    if not fill: return sum((x - shr for x, shr in zip(g, [R(-10.2, -7.2, 2.8, 14.8, .3), R(-3.6, -3.6, 2.8, 11.2, .3), R(3, -8.6, 2.6, 16.2, .3), R(-1.2, -7.6, 2.4, 14.6, .3).t(1, 10.4, .6, -7)])), G())
-    return sum(g, G()) - L("-3.4,-2.4 -1,-2.4", 1.1) - L("-3.4,6.4 -1,6.4", 1.1)
-pin = C(0, -8.2, 3.4) - C(-1.1, -9.3, .95) + F("M-.8,-5.6 H.8 L.5,3.6 a.5 .5 0 0 1 -1 0 Z").out(.12) + (EO(0, 5.6, 8.0, 3.2) - R(-1.9, 0, 3.8, 4.4, .5))
+books = LU("library-big", 1.04)
+BIG = LUCIDE["library-big"].split("|")
+books_fill = (LF(BIG[0], 1.04) + LU("library-big", 1.04, parts=slice(0, 1)) - LU("library-big", 1.04, 1.1, slice(1, 2))) + LF(BIG[2], 1.04) + LU("library-big", 1.04, parts=slice(2, 3))
+pin = LU("map-pin") + LO(12, 10, 3)
 def clip(g): return g
-clipboard = RO(-8.2, -8.6, 16.4, 19.4, 2.7) - R(-4.4, -10.6, 8.8, 4.6, 1.2)
-clipboard = clipboard + (R(-4.2, -10.6, 8.4, 3.9, 1.3) + C(0, -10.8, 2)) - C(0, -10.6, .8)
 note_text = RO(-9.4, -9, 18.8, 18, 3.4) + row3(-5.4, (-4.2, 0), 5.4, 1.4) + L("-5.4,4.2 1.4,4.2", 1.4)
 grid9 = sum((RO(-9.4 + c * 6.27, -9.4 + r * 6.27, 6.27, 6.27, .3 if (r, c) not in ((0, 0), (0, 2), (2, 0), (2, 2)) else 1.6, 1.4) for r in range(3) for c in range(3)), G()) & R(-10.1, -10.1, 20.2, 20.2, 3)
 grid9_fill = sum((R(-10 + c * 7, -10 + r * 7, 6, 6, 1.1) for r in range(3) for c in range(3)), G()) & R(-10, -10, 20, 20, 3)
@@ -175,7 +183,7 @@ def viewfinder(g): return U("scan").t(1.12, -13.44, -13.44) + g
 def chev(d, w=2.2): return L({"l": "3.6,-7.4 -3.8,0 3.6,7.4", "r": "-3.6,-7.4 3.8,0 -3.6,7.4", "u": "-5,2.6 0,-2.6 5,2.6", "d": "-5,-2.6 0,2.6 5,-2.6"}[d], w)
 def arrow(rot, w=1.8): return (L("0,8 0,-7.6", w) + L("-5.6,-2.4 0,-8 5.6,-2.4", w)).t(1, 0, 0, rot)
 sliders = sum((L(f"-10.6,{y} {x-2.9},{y}") + L(f"{x+2.9},{y} 10.6,{y}") + RO(x-2.9, y-1.9, 5.8, 3.8, 1.9, 1.5) for y, x in ((-6.6, 4.4), (0, -3.6), (6.6, 4.4))), G())
-stethoscope = P("M-8.2,-8.8 H-9.4 a1.8 1.8 0 0 0 -1.8 1.8 C-11.2,-1.6 -9,4 -4.6,4 C-.2,4 2,-1.6 2,-7 a1.8 1.8 0 0 0 -1.8 -1.8 H-1", 1.7) + C(-7.8, -8.8, 1.5) + C(-1.4, -8.8, 1.5) + P("M-4.6,4 C-4.6,8 -2.6,10.4 .6,10.4 C6.4,10.4 2.8,-1 9,-1 C11.6,-1 12.6,1.6 12.6,4.6", 1.7) + O(12.6, 7, 2.2, 1.7)
+stethoscope = LU("stethoscope", 1.08) + LO(20, 10, 2, 1.08)
 umbrella_beach = (F("M-9.6,1.6 A10.2 10.2 0 0 1 9,-6.8 Z").out(.4) - P("M-3.8,-1.1 Q-3.6,-7.4 .6,-10.4", 1.1) - P("M3,-4.2 Q3.4,-8 .8,-10.4", 1.1)) + L("-.2,-3 5,9.4", 1.7) + P("M-10,9.6 H10.4", 1.7)
 umbrella = P("M-10,.6 A10.4 10.4 0 0 1 8.6,-7.8 Z") + P("M-4.2,-1.8 Q-4,-7.6 .4,-10.8", 1.4) + P("M2.8,-5 Q3.2,-8.2 .6,-10.8", 1.4) + L("-.4,-3.4 4.8,9.4") + L("-9.6,9.6 10,9.6")
 tv = lambda g: g
@@ -185,34 +193,34 @@ cup = U("cup").t(1, -11, -13)
 I = {
  "mappin.and.ellipse": pin, "building.2": U("building"), "person": person, "tag": U("tag") + C(7.5, 7.5, 1.3), "note.text": note_text, "backpack": backpack, "clock": clock,
  "clock.badge.exclamationmark": badge(clock, bang(.5, 1.5), 7.6, 6.2), "clock.badge.checkmark": badge(clock, tick(.52, 1.4), 7.6, 6.2),
- "arrow.right.square": RO(-9, -9, 18, 18, 3.4) + arrow(90, 1.7).t(.62), "person.2.badge.gearshape": ((person.t(.86, 4.6, -1) - person_fill.t(.86, -4.4, -.4).out(1)) + person.t(.86, -4.4, -.4) - C(9, 6, 5.4)) + gear(True).t(.42, 9, 6),
+ "arrow.right.square": RO(-9, -9, 18, 18, 3.4) + arrow(90, 1.7).t(.62), "person.2.badge.gearshape": (LU("users", 1.05) + LO(9, 7, 4, 1.05) - C(8.6, 7, 5.6)) + gear(True).t(.42, 8.6, 7),
  "arrow.left.arrow.right": L("-10.6,-6.4 10.6,-6.4", 1.9) + L("-4.6,-12 -10.4,-6.4 -4.6,-.8", 1.9) + L("-10.6,6.4 10.6,6.4", 1.9) + L("4.6,.8 10.4,6.4 4.6,12", 1.9),
  "asterisk.circle": ring(sum((L("0,-4.6 0,4.6", 1.7).t(1, 0, 0, a) for a in (0, 60, 120)), G())), "xmark.circle.fill": disc(cross(3.6)), "xmark.circle": ring(cross(3.4, 1.7)), "plus.circle.fill": disc(plus(4.8, 1.8)), "plus.circle": ring(plus(4.6, 1.7)),
- "calendar.badge.minus": badge(calendar, L("-2.2,0 2.2,0", 1.5), 9.6, 6.6), "calendar.badge.exclamationmark": badge(calendar, bang(.5, 1.5), 9.6, 6.6),
- "calendar.badge.clock": (calendar - C(9, 6, 6.2)) + O(9, 6, 4.3, 1.4) + L("9,3.6 9,6.2 6.9,6.2", 1.2), "calendar": calendar,
+ "calendar.badge.minus": badge(calendar, L("-2.2,0 2.2,0", 1.5), 8.2, 7), "calendar.badge.exclamationmark": badge(calendar, bang(.5, 1.5), 8.2, 7),
+ "calendar.badge.clock": (calendar - C(7.8, 6.6, 6.2)) + O(7.8, 6.6, 4.3, 1.4) + L("7.8,4.2 7.8,6.8 5.7,6.8", 1.2), "calendar": calendar,
  "calendar.day.timeline.left": RO(-3.4, -9, 13, 18, 2.8) + L("-9.6,0 -5.6,0", 1.6) + C(-9.6, 0, 1.7) + L("-.2,-3.6 6.4,-3.6", 1.4) + L("-.2,3.6 6.4,3.6", 1.4),
  "arrow.turn.up.right": P("M-8.6,8.6 V1.4 a4.2 4.2 0 0 1 4.2 -4.2 H8", 1.8) + L("3.4,-8.2 8.8,-2.8 3.4,2.6", 1.8), "exclamationmark.circle": ring(bang(.95, 1.8)), "exclamationmark.circle.fill": disc(bang(1, 2.1)),
  "checklist": checklist, "graduationcap.fill": cap_fill, "graduationcap": cap, "exclamationmark.triangle.fill": warn_fill, "exclamationmark.triangle": warn, "repeat": repeat, "paperclip": U("paperclip"), "list.bullet.indent": indent, "list.bullet": bullets,
  "exclamationmark.2": bang(1.35, 2.4).t(1, -2.6) + bang(1.35, 2.4).t(1, 2.6), "exclamationmark.3": bang(1.35, 2.4).t(1, -5.2) + bang(1.35, 2.4) + bang(1.35, 2.4).t(1, 5.2),
  "checkmark.circle.fill": disc(tick(1.02, 1.8)), "checkmark.circle": ring(tick(.98, 1.7)), "circle": O(0, 0, 10), "circle.fill": C(0, 0, 10.8), "hourglass": U("hourglass"), "beach.umbrella": umbrella,
- "person.fill.xmark": (person_fill.t(1.02, -3.6, 1)) + cross(3, 1.9).t(1, 9.6, -5.4), "gauge.with.dots.needle.100percent": U("gauge") + sum((C(12 + 6.6 * math.cos(math.radians(a)), 14 - 6.6 * math.sin(math.radians(a)), .95) for a in (0, 90, 135, 180)), G()),
+ "person.fill.xmark": person_x, "gauge.with.dots.needle.100percent": U("gauge") + sum((C(12 + 6.6 * math.cos(math.radians(a)), 14 - 6.6 * math.sin(math.radians(a)), .95) for a in (0, 90, 135, 180)), G()),
  "exclamationmark.octagon": P(OCT) + bang(.95, 1.8), "exclamationmark.octagon.fill": F(OCT).out(.7) - bang(1, 2.1), "xmark.octagon.fill": F(OCT).out(.7) - cross(3.4, 1.9),
  "bell": bell, "bell.fill": bell_fill, "bell.badge": bell_badge, "bell.badge.fill": bell_badge_fill, "alarm": alarm, "alarm.fill": alarm_fill, "sun.max": sun(False), "sun.max.fill": sun(True), "gearshape": gear(False), "gearshape.fill": gear(True),
  "lock.fill": lock_fill, "lock.iphone": RO(-6.2, -10.4, 12.4, 20.8, 2.8, 1.5) + lock_fill.t(.42, 0, .1),
- "doc.on.clipboard": RO(-9, -8.6, 13, 16.6, 2.2) - R(-6.4, -11.4, 7.8, 5, 1.4) + R(-5.4, -10.6, 5.8, 3.4, 1.2) - R(-3.4, -3.8, 13.6, 15.6, 2.8) + RO(-1.8, -2.2, 10.4, 12.4, 1.8), "lock.circle": ring(lock_fill.t(.52, 0, .2)), "plus": plus(8.2, 1.9), "minus": L("-8,0 8,0", 1.9), "pencil": pencil, "trash": U("trash"), "info.circle": ring(eye_i(1.5).t(.92)), "info.circle.fill": disc(eye_i(1.8)),
+ "doc.on.clipboard": LU("clipboard-paste", 1.0), "lock.circle": ring(lock_fill.t(.52, 0, .2)), "plus": plus(8.2, 1.9), "minus": L("-8,0 8,0", 1.9), "pencil": pencil, "trash": U("trash"), "info.circle": ring(eye_i(1.5).t(.92)), "info.circle.fill": disc(eye_i(1.8)),
  "archivebox": RO(-10.6, -8.6, 21.2, 5, 1.4) + P("M-9,-3.6 V6.4 a2.6 2.6 0 0 0 2.6 2.6 H6.4 a2.6 2.6 0 0 0 2.6 -2.6 V-3.6") + L("-3,.6 3,.6"),
  "arrow.clockwise": U("cw", 1.7), "arrow.counterclockwise": U("ccw", 1.7), "arrow.counterclockwise.circle": ring(U("ccw", 2.4).t(.5, -6, -6)), "arrow.down": arrow(180), "arrow.up": arrow(0), "arrow.down.circle": ring(arrow(180, 2.4).t(.62)), "arrow.up.forward": L("-5.4,5.4 5.2,-5.2", 1.7) + L("-3.4,-5.4 5.4,-5.4 5.4,3.4", 1.7),
  "arrow.up.forward.square": RO(-9, -9, 18, 18, 3.4) + L("-3.6,3.6 3.4,-3.4") + L("-2.2,-3.6 3.6,-3.6 3.6,2.2"), "arrow.down.doc": doc + L("0,-3 0,6.6") + L("-3.4,3.4 0,6.8 3.4,3.4"), "arrow.up.doc": doc + L("0,7 0,-2.2") + L("-3.4,1 0,-2.4 3.4,1"),
  "arrow.uturn.backward": P("M-9.4,-3.6 H4 a5.8 5.8 0 0 1 0 11.6 H-1", 1.8) + L("-4.4,-9 -9.8,-3.6 -4.4,1.8", 1.8), "arrow.uturn.backward.circle": ring((P("M-9.4,-3.6 H4 a5.8 5.8 0 0 1 0 11.6 H-1", 2.8) + L("-4.4,-9 -9.8,-3.6 -4.4,1.8", 2.8)).t(.5, 0, .2)), "arrow.triangle.2.circlepath": arrows_circle,
  "binoculars": U("binoculars"), "book.closed": U("book"), "book.closed.fill": (F("M6.5,1.2 H19 a1.8 1.8 0 0 1 1.8 1.8 V21 a1.8 1.8 0 0 1 -1.8 1.8 H6.5 A3.3 3.3 0 0 1 3.2,19.5 V4.5 A3.3 3.3 0 0 1 6.5,1.2 Z") - L("6.5,19.6 19.4,19.6", 1.9)), "book.fill": (F("M-1,-7 C-3,-9 -7,-9.4 -11.6,-8.6 V7 C-7,6.2 -3,6.8 -1,8.6 Z").out(.4) + F("M1,-7 C3,-9 7,-9.4 11.6,-8.6 V7 C7,6.2 3,6.8 1,8.6 Z").out(.4)),
- "books.vertical": books(False), "books.vertical.fill": books(True), "checkmark": tick(1.75, 2.0), "chevron.backward": chev("l"), "chevron.forward": chev("r"), "chevron.left": chev("l"), "chevron.right": chev("r"), "chevron.up": chev("u", 2), "chevron.down": chev("d", 2), "chevron.up.chevron.down": L("-4.4,-3 0,-7.2 4.4,-3", 1.6) + L("-4.4,3 0,7.2 4.4,3", 1.6),
+ "books.vertical": books, "books.vertical.fill": books_fill, "checkmark": tick(1.75, 2.0), "chevron.backward": chev("l"), "chevron.forward": chev("r"), "chevron.left": chev("l"), "chevron.right": chev("r"), "chevron.up": chev("u", 2), "chevron.down": chev("d", 2), "chevron.up.chevron.down": L("-4.4,-3 0,-7.2 4.4,-3", 1.6) + L("-4.4,3 0,7.2 4.4,3", 1.6),
  "clock.arrow.circlepath": history, "clock.fill": clock_fill, "doc": doc, "doc.text": doc_text, "doc.questionmark": doc + quest(1.6).t(.72, 0, 2.2), "doc.viewfinder": viewfinder(doc_text.t(.52)), "doc.viewfinder.fill": viewfinder((F(PAGE).out(.8) - L("-4,1.4 4,1.4", 2) - L("-4,5.6 4,5.6", 2)).t(.52)),
  "envelope": RO(-11.6, -8, 23.2, 16, 2.6) + P("M-10.8,-7 L-1.9,1 a2.9 2.9 0 0 0 3.8 0 L10.8,-7") + L("-10.8,7 -3.2,.2") + L("10.8,7 3.2,.2"),
  "externaldrive.fill": drive_fill, "externaldrive.badge.exclamationmark": badge(drive, bang(.5, 1.5), 9.4, 7), "eye": U("eye") + O(12, 12, 3.2), "folder": U("folder") + L("2,10 22,10", 1.5), "fork.knife": U("utensils", 1.7), "globe": O(12, 12, 10) + U("globe") , "globe.europe.africa.fill": C(12, 12, 10.8) - U("earth", 1.7),
  "hammer": U("hammer"), "hammer.fill": UF("hammer") + F("M21.5 11.5 L19.586 9.586 A2 2 0 0 1 19 8.172 v-.344 a2 2 0 0 0 -.586 -1.414 l-1.657 -1.657 A6 6 0 0 0 12.516 3 H9 l1.243 1.243 A6 6 0 0 1 12 8.485 V10 l2 2 h1.172 a2 2 0 0 1 1.414 .586 L18.5 14.5 Z"), "hand.raised": U("hand"), "icloud.fill": UF("cloud"), "ladybug": U("bug"), "link": U("link"), "mic": U("mic") + RO(9, 2, 6, 13, 3), "mic.fill": U("mic") + R(8.4, 1.4, 7.2, 14.2, 3.6), "minus.circle.fill": disc(L("-4.8,0 4.8,0", 1.9)),
  "number": L("-2.2,-9.8 -5.2,9.8", 1.7) + L("5,-9.8 2,9.8", 1.7) + L("-8.2,-3.6 9,-3.6", 1.7) + L("-9.2,3.6 8,3.6", 1.7), "paintpalette.fill": UF("palette") - C(13.5, 6.4, 1.7) - C(17.6, 10.5, 1.7) - C(6.6, 12.6, 1.7) - C(8.5, 7.5, 1.7),
  "pause.fill": R(-6.6, -8, 4.6, 16, 1.2) + R(2, -8, 4.6, 16, 1.2), "pause.circle.fill": disc(R(-4, -4.6, 2.6, 9.2, .8) + R(1.4, -4.6, 2.6, 9.2, .8)), "play.fill": F("M-5.4,-7.2 L7,0 L-5.4,7.2 Z").out(1.2), "play.circle.fill": disc(F("M-2.6,-4 L4.4,0 L-2.6,4 Z").out(.7)), "play.rectangle": RO(-11, -8, 22, 16, 3) + F("M-2.6,-3.4 L3.4,0 L-2.6,3.4 Z").out(.6), "stop.fill": R(-7.2, -7.2, 14.4, 14.4, 2.2), "stop.circle": ring(R(-3.8, -3.8, 7.6, 7.6, 1.2)),
- "pencil.and.list.clipboard": (clipboard + L("-4.6,-2.4 4,-2.4", 1.4) + L("-4.6,1.4 1,1.4", 1.4) + L("-4.6,5.2 -2.6,5.2", 1.4) - pencil.t(.9, 4.6, 1).out(1.1)) + pencil.t(.9, 4.6, 1), "photo": photo, "photo.on.rectangle": (photo.t(.86, 2.2, 2) + P("M-10.8,3.4 H-11 a2 2 0 0 1 -2 -2 V-6.6 a2.8 2.8 0 0 1 2.8 -2.8 H5.8 a2 2 0 0 1 2 2 V-7.2")),
+ "pencil.and.list.clipboard": LU("clipboard-pen-line", 1.06), "photo": photo, "photo.on.rectangle": (photo.t(.86, 2.2, 2) + P("M-10.8,3.4 H-11 a2 2 0 0 1 -2 -2 V-6.6 a2.8 2.8 0 0 1 2.8 -2.8 H5.8 a2 2 0 0 1 2 2 V-7.2")),
  "plus.square.on.square": squares2 + plus(3.6, 1.6).t(1, 3.3, -3.3), "qrcode.viewfinder": viewfinder(sum((RO(x, y, 3.6, 3.6, .4, 1.4) for x, y in ((-5, -5), (1.4, -5), (-5, 1.4))), G()) + R(1, 1, 1.8, 1.8, .2) + R(4, 4, 1.8, 1.8, .2) + R(4, 1, 1.8, 1.8, .2) + R(1, 4, 1.8, 1.8, .2)),
  "questionmark.circle": ring(quest(1.7).t(.98)), "questionmark.square.dashed": (RO(-9, -9, 18, 18, 3.4) - sum((R(-1, -11, 2, 4, .1).t(1, dx, 0, 0) + R(-1, 7, 2, 4, .1).t(1, dx, 0) + R(-11, -1, 4, 2, .1).t(1, 0, dx) + R(7, -1, 4, 2, .1).t(1, 0, dx) for dx in (-3.4, 3.4)), G())) + quest(1.7).t(.95),
  "rectangle.compress.vertical": L("-9,-1.9 9,-1.9") + L("-9,1.9 9,1.9") + L("0,-10.6 0,-5") + L("-2.8,-7.4 0,-4.8 2.8,-7.4") + L("0,10.6 0,5") + L("-2.8,7.4 0,4.8 2.8,7.4"), "rectangle.stack.fill": R(-10.6, -2.6, 21.2, 12.4, 2.8) + L("-8,-5.6 8,-5.6", 1.7) + L("-5.8,-9 5.8,-9", 1.7), "rectangle.grid.1x2": RO(-9.4, -9, 18.8, 7.4, 2) + RO(-9.4, 1.6, 18.8, 7.4, 2), "list.bullet.rectangle": RO(-11, -8.4, 22, 16.8, 3) + row3(-3, (-3.8, 0, 3.8), 7, 1.4) + sum((C(-6.6, y, 1) for y in (-3.8, 0, 3.8)), G()),
@@ -253,7 +261,8 @@ class SkiaPen(BasePen):   # preview only
 def res(name): return "ic_" + name.replace(".", "_")
 def main():
     folder = OUT / "res/drawable"; folder.mkdir(parents=True, exist_ok=True)
-    for old in folder.glob("ic_*.xml"): old.unlink()
+    for old in folder.glob("ic_*.xml"):
+        if not old.name.startswith("ic_launcher"): old.unlink()   # the app icon is not ours
     svgs = {}
     for name, g in I.items():
         p = pathops.Path(g.p); p.simplify(fix_winding=True)

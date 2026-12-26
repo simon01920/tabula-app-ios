@@ -79,14 +79,14 @@ fun SampleDataBanner() {
     var failed by remember { mutableStateOf(false) }
     val record = samples.activeRecord(model.database)
     if (record != null) Row(
-        Modifier.fillMaxWidth().background(Color.systemBackground).padding(top = LocalSafeArea.current.top).padding(horizontal = 16.dp, vertical = 6.dp),
+        Modifier.fillMaxWidth().background(Color.bar).padding(top = LocalSafeArea.current.top).padding(horizontal = 16.dp, vertical = 6.dp),
         Arrangement.spacedBy(8.dp),
     ) {
         AdaptiveStack(Modifier.weight(1f), spacing = 10.dp) {
             Label(l10n("sample.banner.title"), "sparkles", Modifier.expands(), Font.subheadline.semibold())
             Button({ confirming = true }, style = ButtonStyle.Bordered) { Text(l10n("sample.banner.remove"), TallRow.padding(vertical = 12.dp)) }
         }
-        IconButton("xmark", l10n("store.banner.dismiss"), { samples.remember(null) }, Modifier.align(Alignment.Top))
+        IconButton("xmark", l10n("store.banner.dismiss"), { samples.remember(null) }, Modifier.align(Alignment.Top), font = Font.subheadline)
     }
     ConfirmationDialog(
         l10n("sample.remove.title"), confirming, { confirming = false }, record?.let { r -> model.database?.let { removalMessage(SampleContent.impact(r, it), model.renderer) } },
