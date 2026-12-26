@@ -111,13 +111,13 @@ fun Section(
         },
         modifier = modifier.fillMaxWidth(),
     ) { measurables, constraints ->
-        // Measured on the iOS screenshots: 35 between cards, 27 above and 10 below a header, 10 above a footer.
+        // Measured on the iOS screenshots: 35 between cards, 27 above and 10 below a header, 7.7 above a footer.
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val (head, card, foot) = measurables.map { it.measure(if (it === measurables[1]) constraints.copy(minHeight = 0) else loose) }
         val top = (if (hasHeader) 26.7f else 35f).dp.roundToPx()
         val cardTop = top + if (hasHeader) head.height + 10.dp.roundToPx() else 0
-        val footTop = cardTop + card.height + if (hasFooter) 10.dp.roundToPx() else 0
-        val height = (footTop + foot.height - if (hasFooter) 13.7.dp.roundToPx() else 0).coerceAtLeast(0)
+        val footTop = cardTop + card.height + if (hasFooter) 7.7.dp.roundToPx() else 0
+        val height = (footTop + foot.height - if (hasFooter) 10.5.dp.roundToPx() else 0).coerceAtLeast(0)
         layout(constraints.maxWidth, height, mapOf(FirstSectionTrim to (if (hasHeader) 18f else 0f).dp.roundToPx())) {
             head.place(0, top); card.place(0, cardTop); foot.place(0, footTop)
         }

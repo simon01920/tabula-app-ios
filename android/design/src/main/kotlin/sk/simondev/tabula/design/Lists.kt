@@ -181,7 +181,7 @@ class ListScope internal constructor(private val lazy: LazyListScope, private va
         }
         if (footerContent != null) lazy.item("footer." + key(items.first())) {
             // The next section starts closer after a footer, see Section.
-            Box(Modifier.layout { m, c -> val p = m.measure(c); layout(p.width, p.height - 3.7.dp.roundToPx()) { p.place(0, 10.dp.roundToPx()) } }) { SectionFooter(footerContent) }
+            Box(Modifier.layout { m, c -> val p = m.measure(c); layout(p.width, p.height - 2.8.dp.roundToPx()) { p.place(0, 7.7.dp.roundToPx()) } }) { SectionFooter(footerContent) }
         }
     }
 
