@@ -189,9 +189,3 @@ Differences:
 - Acknowledgments lists the bundled notices (`assets/licenses`), since Android ships third-party fonts and libraries.
 - Loud alarms have no permission prompt: switching them on opens the system page for exact or full-screen alarms.
 - Quick entry: "More Options" opens the full editor as a large sheet on top (the sheet cannot resize itself).
-Open for the owners:
-- `ReminderCoordinator` must implement `reminders.ReminderDelivery` (test buttons stay disabled until then, and the
-  health check knows no plan, pending count or channel).
-- The live-update engine reads `settings.LiveActivityPreferences.load(model)`.
-- Loud alarms also need the exact-alarm and full-screen-intent permissions in the manifest.
-- `tasks/AttachmentsPlaceholder.kt`: delete when `attachments/AttachmentsSection` is ported.
