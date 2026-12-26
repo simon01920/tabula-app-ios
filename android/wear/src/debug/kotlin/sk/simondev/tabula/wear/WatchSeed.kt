@@ -2,6 +2,7 @@ package sk.simondev.tabula.wear
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import sk.simondev.tabula.core.calendar.CalendarContext
@@ -61,5 +62,7 @@ object WatchSeed {
         val request = PutDataMapRequest.create(WatchSnapshotTransfer.path)
         request.dataMap.putByteArray(WatchSnapshotTransfer.key, WidgetSnapshotStore.encode(sample))
         Wearable.getDataClient(context).putDataItem(request.asPutDataRequest().setUrgent())
+            .addOnSuccessListener { Log.i("Tabula", "sample put into the data layer: ${it.uri}") }
+            .addOnFailureListener { Log.w("Tabula", "sample not put into the data layer", it) }
     }
 }
