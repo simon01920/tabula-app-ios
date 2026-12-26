@@ -87,6 +87,16 @@ struct ImportHardeningTests {
         #expect(periods.map(\.start.isoString) == ["11:00", "12:00", "13:00", "14:00"])
     }
 
+    /// "25:00-8:45" has no start but a readable end: it used to trap; the start is interpolated and the end kept.
+    @Test func unreadableStartWithReadableEndIsInterpolated() {
+        let headers = ["25:00-8:45", "8:55-9:40", "9:50-10:35"].map(ImportBellInference.header)
+        #expect(headers[0].start == nil && headers[0].end == LocalTime("08:45"))
+        let (periods, notices) = ImportBellInference.periods(numbers: [1, 2, 3], headers: headers)
+        #expect(periods.map { "\($0.start)-\($0.end)" } == ["08:00-08:45", "08:55-09:40", "09:50-10:35"])
+        #expect(periods.map(\.timeSource) == [.assumed, .printed, .printed])
+        #expect(notices == [.timesAssumed])
+    }
+
     /// More than 28 columns without times used to clamp to 23:00 and duplicate periods.
     @Test func manyAssumedPeriodsStayDistinct() throws {
         let (periods, notices) = ImportBellInference.periods(numbers: Array(1...40), headers: Array(repeating: .init(), count: 40))

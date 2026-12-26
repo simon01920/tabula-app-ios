@@ -108,7 +108,7 @@ enum ImportBellInference {
         guard !known.isEmpty else { return (assumed(numbers), [.timesAssumed]) }
         var gaps: [Int] = []
         for (a, b) in zip(known, known.dropFirst()) { gaps.append(starts[a]!.minutes(to: starts[b]!) / (b - a)) }
-        let printedLengths = starts.indices.compactMap { index in ends[index].map { starts[index]!.minutes(to: $0) } }
+        let printedLengths = starts.indices.compactMap { index in ends[index].flatMap { starts[index]?.minutes(to: $0) } }
         let step = gaps.min() ?? 55
         let length: Int
         if let common = mostCommon(printedLengths) {
