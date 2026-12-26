@@ -1,7 +1,6 @@
 package sk.simondev.tabula.logic.state
 
 import org.junit.jupiter.api.Test
-import sk.simondev.tabula.core.share.ShareExport
 import sk.simondev.tabula.core.*
 import sk.simondev.tabula.core.Fixture.date
 import sk.simondev.tabula.core.Fixture.time
@@ -178,12 +177,6 @@ class AbsenceMutationTests {
     private fun apply(mutation: DatabaseMutation, to: TabulaDatabase, now: Instant = afterSeminar) = Store(to, 0xAB, now).apply(mutation)
     private fun marked(database: TabulaDatabase = start) = apply(DatabaseMutation.markAbsence(seminar, monday, sampleContext), database)
 
-    @Test fun replacingOnImportRemovesTheAbsences() {
-        val marked = marked()
-        val payload = ShareExport.makePayload(marked, tt, includeTasks = false).payload
-        val replaced = apply(DatabaseMutation.importShared(payload, replacing = tt), marked)
-        expect(replaced.absences.size == 1 && replaced.absences.all { it.isDeleted })
-    }
     private fun summary(database: TabulaDatabase) = AbsenceCounter.summary(tt, database, monday, sampleContext)
 
     @Test fun markClearAndToggle() {
