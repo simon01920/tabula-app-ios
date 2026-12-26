@@ -132,7 +132,7 @@ modules you changed. Do not start more daemons, do not raise memory, do not stop
 Every new dependency needs a permissive licence, a line in "Dependencies" and a real reason.
 
 ## Dependencies
-AndroidX, kotlinx (serialization, coroutines), ML Kit, Play services: platform equivalents of Apple frameworks.
+AndroidX (with Wear Compose, complications, Tiles/ProtoLayout and concurrent-futures on the watch), kotlinx (serialization, coroutines), ML Kit, Play services: platform equivalents of Apple frameworks.
 Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (ISC), Inter, Open Runde, JetBrains Mono (OFL). ZXing core (Apache-2.0): QR drawing. JUnit: tests only. icu4j (Unicode/ICU licence): tests only, stands in for `android.icu`.
 
 ## Deviations
@@ -181,6 +181,17 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
   Texts use the system font: a launcher cannot load ours. While a countdown shows, the minutes and the bar move once a minute, only with the screen on.
 - Live updates: Android draws the notification, so there is no "NOW" marker; the chip shows the minutes left, or the time when that is too long.
 - "What's Next?" answers in a dialog over the Home Screen (iOS: Siri's dialog); the caption texts are the same.
+## Watch (Wear OS)
+- Look: a round screen, so the title and the time are centred, the unit word of the countdown sits beside the value (it wraps under it when
+  it does not fit) and a long room, or any room on a small screen, goes under the lesson name. From 1.15x text the name has its own line.
+- Ambient mode (Wear OS 6): no seconds, fills, badges or progress bar. Wear OS 3 to 5 show the system's own dimmed picture.
+- Complications: one data source with short text, ranged value (the lesson's remaining time) and long text, for the Apple families circular,
+  corner, rectangular and inline. The ring moves only from Android 13 (Wear OS 4). Wear OS draws no curved corner line.
+- Smart Stack: a tile (the rectangle's three lines). Wear OS tiles are ordered by the user, so there is no relevance score. Its countdown
+  counts from Wear OS 4; after an hour or more it reads whole minutes ("90 min left", not "1 h 30 min"). The tile picker shows the app icon.
+- The live countdown in a complication is written by the watch face, in the watch's language, not the app's.
+- Not standalone (`com.google.android.wearable.standalone` false), as the Apple Watch app: it only shows what the phone sends.
+- Shared with `:wear` and therefore moved: `IcuTextFormats` and the launcher icon are in `:design` (minSdk 30), `WidgetPreviewSample` in `:logic`.
 
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and

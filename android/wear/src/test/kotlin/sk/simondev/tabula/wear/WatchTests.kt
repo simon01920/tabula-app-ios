@@ -61,6 +61,16 @@ class ComplicationContentTests {
         assertEquals("^1 left", content.countdownTemplate)
         assertFalse(content.countsMinutes)   // under an hour: mm:ss
         assertTrue(content.longText.endsWith("12"))
+        assertNull(content.minutesTemplate)
+        assertTrue(content.after != null)   // the next lesson, for the tile's third line
+    }
+
+    @Test fun aLongLessonCountsWholeMinutes() {
+        val day = snapshot.days.first()
+        val long = day.lessons.first().copy(endTime = sk.simondev.tabula.core.calendar.LocalTime.of(12, 0)!!)
+        val content = content(now, snapshot.copy(days = listOf(day.copy(lessons = listOf(long))) + snapshot.days.drop(1)))
+        assertTrue(content.countsMinutes)
+        assertEquals("widget.duration.min", content.minutesTemplate)   // the test catalog only echoes the key
     }
 
     @Test fun beforeALessonShowsItsStartTime() {
@@ -87,6 +97,23 @@ class ComplicationContentTests {
         assertEquals(dates.drop(1), spans.dropLast(1).map { it.second })
         assertEquals(now.plusSeconds(1800), spans.first().second)   // the lesson's end is the next update
         assertTrue(spans.last().second > dates.last().plus(300, ChronoUnit.DAYS))
+    }
+}
+
+class TileLayoutTests {
+    /** The builders validate what they are given; drawing and counting happen in the watch's renderer. */
+    @Test fun everyStateBuildsATileAndOnlyALessonCounts() {
+        fun lines(content: ComplicationContent): List<androidx.wear.protolayout.LayoutElementBuilders.Text> {
+            val box = tileLayout(content, "sk.simondev.tabula") as androidx.wear.protolayout.LayoutElementBuilders.Box
+            val column = box.contents.single() as androidx.wear.protolayout.LayoutElementBuilders.Column
+            return column.contents.map { it as androidx.wear.protolayout.LayoutElementBuilders.Text }
+        }
+        val running = lines(content(now))
+        assertEquals(3, running.size)   // countdown, "MAT · 12", the next lesson
+        assertTrue(running.first().text?.dynamicValue != null)
+        for (other in listOf(content(now.plusSeconds(35 * 60)), content(now.plusSeconds(3 * 3600)), content(now, data = null))) {
+            assertTrue(lines(other).all { it.text?.dynamicValue == null })
+        }
     }
 }
 

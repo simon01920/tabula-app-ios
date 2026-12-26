@@ -5,13 +5,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -100,7 +101,7 @@ private fun Card(ambient: Boolean, modifier: Modifier, spoken: String?, content:
                 if (spoken == null) Modifier.semantics(mergeDescendants = true) {}
                 else Modifier.clearAndSetSemantics { contentDescription = spoken },
             )
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 10.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
         content = content,
     )
@@ -184,16 +185,20 @@ private fun MainColumn(display: NowNextDisplay, now: Instant, ambient: Boolean) 
     }
 }
 
-/** The value with its unit word under it: "24:59 left" under an hour, "1 h 30 min until start" from an hour on; minutes only in ambient. */
+/**
+ * "24:59 left" under an hour, "1 h 30 min until start" from an hour on; minutes only in ambient. The unit word sits beside the value, where
+ * a round screen still shows it on the first view, and wraps under it when it does not fit.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Countdown(display: NowNextDisplay, now: Instant, ambient: Boolean) {
     val countdown = display.countdown ?: return
     val value = if (countdown.mode == WidgetCountdown.Mode.timer && !ambient) {
         CountdownFormat.string(Duration.between(maxOf(now, countdown.start), countdown.end).toMillis() / 1000.0)
     } else countdown.durationText
-    Column(Modifier.padding(top = 6.dp)) {
-        Text(value, font = Font.largeTitle.rounded().bold().monospacedDigit(), maxLines = 1, minScale = .5f)
-        Text(countdown.unitLabel, font = Font.subheadline, color = Color.secondary, maxLines = 1)
+    FlowRow(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(value, Modifier.alignByBaseline(), Font.largeTitle.rounded().bold().monospacedDigit(), maxLines = 1, minScale = .5f)
+        Text(countdown.unitLabel, Modifier.alignByBaseline(), Font.subheadline, Color.secondary, maxLines = 1)
     }
 }
 
@@ -212,40 +217,47 @@ private fun NextLesson(line: NowNextDisplay.LessonLine, separator: String, ambie
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         if (!ambient) Badge(line, 20.dp)
         Column {
-            Text(line.name, font = Font.subheadline.semibold(), maxLines = 1)
+            Text(line.name, font = Font.subheadline.semibold(), maxLines = 2)
             Text(
                 listOfNotNull(line.whenText, line.room).joinToString(separator), font = Font.footnote.monospacedDigit(), color = Color.secondary,
-                maxLines = 1,
+                maxLines = 2,
             )
         }
     }
 }
 
-/** One lesson of a day. */
+/**
+ * One lesson of a day: time, badge, name, room. The name must never give way: a long room moves to the second line, and at large text the
+ * name gets a line of its own.
+ */
 @Composable
 private fun LessonRow(row: TodayDisplay.Row, ambient: Boolean) {
     val line = row.line
     val scale = LocalConfiguration.current.fontScale
+    val stacked = scale > 1.15f
     // Time column and badge scale with the text size instead of being fixed widths.
-    val timeWidth = (42 * scale).dp
-    val markSize = (18 * scale).dp
+    val timeWidth = (36 * scale).dp
+    val markSize = (16 * scale).dp
+    // A long room, or a small round screen, would leave the name no space.
+    val small = LocalConfiguration.current.screenWidthDp < 210
+    val roomBelow = line.room != null && (small || line.room!!.length > 4) && !stacked
+    val name = @Composable { modifier: Modifier ->
+        Text(line.name, modifier, Font.footnote.semibold(), maxLines = 2, strikethrough = row.isCancelled, minScale = if (stacked) 1f else .85f)
+    }
+    val room = @Composable { value: String -> Text(value, font = Font.footnote.monospacedDigit(), color = Color.secondary, maxLines = 1) }
     Column(Modifier.alpha(if (row.isPast) .5f else 1f)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(line.startText, Modifier.width(timeWidth), Font.footnote.monospacedDigit(), maxLines = 1, minScale = .7f)
             if (!ambient) Badge(line, markSize)
-            Text(
-                line.name, Modifier.weight(1f), Font.subheadline.semibold(), maxLines = if (scale > 1.15f) 2 else 1,
-                strikethrough = row.isCancelled,
-            )
+            if (stacked) Spacer(Modifier.weight(1f)) else name(Modifier.weight(1f))
             row.badgeSymbolName?.let { Icon(it, font = Font.footnote.bold()) }
-            line.room?.let { Text(it, font = Font.footnote.monospacedDigit(), color = Color.secondary, maxLines = 1) }
+            if (!roomBelow) line.room?.let { room(it) }
         }
-        line.badgeText?.let {
-            Row {
-                Spacer(Modifier.width(timeWidth + 6.dp))
-                Spacer(Modifier.size(if (ambient) 0.dp else markSize + 6.dp, 0.dp))
-                Text(it, font = Font.footnote, color = Color.secondary, maxLines = 1)
-            }
+        if (stacked) name(Modifier)
+        val indent = if (stacked) 0.dp else timeWidth + 5.dp + if (ambient) 0.dp else markSize + 5.dp
+        Column(Modifier.padding(start = indent)) {
+            if (roomBelow) room(line.room!!)
+            line.badgeText?.let { Text(it, font = Font.footnote, color = Color.secondary, maxLines = 2) }
         }
     }
 }

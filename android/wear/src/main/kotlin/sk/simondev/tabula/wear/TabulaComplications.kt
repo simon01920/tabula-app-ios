@@ -8,6 +8,7 @@ import android.content.Intent
 import android.graphics.drawable.Icon
 import android.os.Build
 import androidx.wear.protolayout.expression.DynamicBuilders.DynamicInstant
+import androidx.wear.tiles.TileService
 import androidx.wear.watchface.complications.data.ComplicationData
 import androidx.wear.watchface.complications.data.ComplicationText
 import androidx.wear.watchface.complications.data.ComplicationType
@@ -50,8 +51,11 @@ import java.util.Locale
  */
 class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationDataTimeline? {
-        val snapshot = withContext(Dispatchers.IO) { WatchCache.read(filesDir) }
-        val planned = plan(snapshot, Instant.now())
+        // Nothing cached yet (the app never ran): ask the data layer for what the phone already sent.
+        val snapshot = withContext(Dispatchers.IO) {
+            WatchCache.read(filesDir) ?: run { WatchModel.fetch(this@NowNextComplication); WatchCache.read(filesDir) }
+        }
+        val planned = plannedContent(this, snapshot, Instant.now())
         val data = planned.map { (_, content) -> data(request.complicationType, content, live = true) ?: return null }
         return ComplicationDataTimeline(
             data.first(),
@@ -63,18 +67,7 @@ class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
     override fun getPreviewData(type: ComplicationType): ComplicationData? {
         val strings = WatchCache.lookup(this, null)
         val sample = WidgetPreviewSample.snapshot(Instant.now(), ZoneId.systemDefault(), Locale.getDefault()) { strings.text(it, emptyList()) ?: it }
-        return data(type, plan(sample, Instant.now()).first().second, live = false)
-    }
-
-    /** The planned entries of [snapshot] from [now]: when each starts and what it shows. */
-    private fun plan(snapshot: WidgetSnapshot?, now: Instant): List<Pair<Instant, ComplicationContent>> {
-        val plan = WidgetTimelinePlanner.plan(snapshot, now, ZoneId.systemDefault())
-        val context = plan.context ?: CalendarContext(ZoneId.systemDefault(), Weekday.monday)
-        val renderer = NowNextPresenter.renderer(snapshot, context, WatchCache.lookup(this, WatchCache.language(snapshot)), IcuTextFormats)
-        val presenter = NowNextPresenter(renderer, context)
-        val pro = if (snapshot == null || FeaturePolicy.standard.isAllowed(ProFeature.watchApp, snapshot.tier)) null
-        else WidgetUnavailableText.pro(renderer)
-        return plan.entries.map { it.date to complicationContent(presenter.display(it), renderer, pro) }
+        return data(type, plannedContent(this, sample, Instant.now()).first().second, live = false)
     }
 
     private fun data(type: ComplicationType, content: ComplicationContent, live: Boolean): ComplicationData? {
@@ -91,7 +84,7 @@ class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
         val title = content.title?.let(::plain)
         return when (type) {
             ComplicationType.SHORT_TEXT -> ShortTextComplicationData.Builder(text, description).setTitle(title).setMonochromaticImage(image).setTapAction(tap).build()
-            ComplicationType.LONG_TEXT -> LongTextComplicationData.Builder(plain(content.longText), description)
+            ComplicationType.LONG_TEXT -> LongTextComplicationData.Builder(plain(listOfNotNull(content.longText, content.after).joinToString(content.separator)), description)
                 .setTitle(counting(content.countdownTemplate) ?: content.longTitle?.let(::plain)).setMonochromaticImage(image).setTapAction(tap).build()
             // The ring is the lesson's remaining time, as on the Apple Watch; empty outside a lesson.
             ComplicationType.RANGED_VALUE -> ring(content.lesson, live, description).setText(text).setTitle(title).setMonochromaticImage(image)
@@ -114,10 +107,23 @@ class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
     private fun plain(text: String) = PlainComplicationText.Builder(text).build()
 
     companion object {
-        /** New data, a new zone or clock: the watch face asks for the timeline again. */
-        fun refresh(context: Context) =
+        /** New data, a new zone or clock: the watch face and the tile ask for their timeline again. */
+        fun refresh(context: Context) {
             ComplicationDataSourceUpdateRequester.create(context, ComponentName(context, NowNextComplication::class.java)).requestUpdateAll()
+            TileService.getUpdater(context).requestUpdate(NowNextTile::class.java)
+        }
     }
+}
+
+/** The planned entries of [snapshot] from [now] for the complication and the tile: when each starts and what it shows. */
+internal fun plannedContent(context: Context, snapshot: WidgetSnapshot?, now: Instant): List<Pair<Instant, ComplicationContent>> {
+    val plan = WidgetTimelinePlanner.plan(snapshot, now, ZoneId.systemDefault())
+    val calendar = plan.context ?: CalendarContext(ZoneId.systemDefault(), Weekday.monday)
+    val renderer = NowNextPresenter.renderer(snapshot, calendar, WatchCache.lookup(context, WatchCache.language(snapshot)), IcuTextFormats)
+    val presenter = NowNextPresenter(renderer, calendar)
+    val pro = if (snapshot == null || FeaturePolicy.standard.isAllowed(ProFeature.watchApp, snapshot.tier)) null
+    else WidgetUnavailableText.pro(renderer)
+    return plan.entries.map { it.date to complicationContent(presenter.display(it), renderer, pro) }
 }
 
 class ComplicationRefresh : BroadcastReceiver() {
