@@ -22,6 +22,9 @@ dependencies {
     implementation(project(":design")) // colours, fonts, symbols, NowMarker, SubjectBadge, catalog texts
     implementation(libs.wear.compose.material3)
     implementation(libs.wear.complications)
+    implementation(libs.wear.tiles) // the Smart Stack card of the Apple Watch
+    implementation(libs.wear.protolayout)
+    implementation(libs.concurrent.futures) // the ListenableFuture a tile returns
     implementation(libs.play.wearable)
     testImplementation(libs.junit)
     testRuntimeOnly(libs.junit.launcher)

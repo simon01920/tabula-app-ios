@@ -53,6 +53,22 @@
                 android:value="21600" />
         </service>
 
+        <!-- The Apple Watch's Smart Stack card. The preview in the tile picker is the app icon. -->
+        <service
+            android:name=".NowNextTile"
+            android:description="@string/widget_nowNext_description"
+            android:exported="true"
+            android:icon="@drawable/ic_calendar"
+            android:label="@string/widget_nowNext_name"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data
+                android:name="androidx.wear.tiles.PREVIEW"
+                android:resource="@mipmap/ic_launcher" />
+        </service>
+
         <!-- Lesson instants are computed in the zone that applies now; texts follow the clock and language. -->
         <receiver
             android:name=".ComplicationRefresh"

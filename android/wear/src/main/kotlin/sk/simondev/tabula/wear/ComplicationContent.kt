@@ -9,6 +9,7 @@ import java.time.Instant
 /**
  * What the complication shows during one timeline entry, without Android classes. The families of the Apple Watch map to the types of Wear OS:
  * circular and corner → SHORT_TEXT and RANGED_VALUE (small [title] over [text]), rectangular and inline → LONG_TEXT ([longTitle] over [longText]).
+ * The tile (the Smart Stack card) shows [longTitle], [longText] and [after].
  */
 data class ComplicationContent(
     val text: String,
@@ -17,12 +18,18 @@ data class ComplicationContent(
     val symbol: String? = null,
     val longTitle: String? = null,
     val longText: String,
+    /** The rectangle's third line during a lesson: "Next: BIO, 10:55". */
+    val after: String? = null,
+    /** Joins [longText] and [after] where there is room for one line only ("·", Japanese "・"). */
+    val separator: String = " · ",
     /** The lesson in progress: the ring drains over it, and [text] and [longTitle] count down to its end. */
     val lesson: ClosedRange<Instant>? = null,
     /** Whole minutes ("1 h 5 min") instead of mm:ss, chosen at the entry's start as on iOS. */
     val countsMinutes: Boolean = false,
     /** [longTitle] while counting: "^1 left", where ^1 is the live time. */
     val countdownTemplate: String? = null,
+    /** The tile's live whole minutes while [countsMinutes]: the catalog's "%d min" with 7771 where the number goes. */
+    val minutesTemplate: String? = null,
     /** TalkBack. */
     val description: String,
 )
@@ -39,7 +46,9 @@ fun complicationContent(display: NowNextDisplay, renderer: LocalizedTextRenderer
                 countdown.durationText, title = kind.lesson.shortName, longTitle = countdown.phrase,
                 longText = joined(kind.lesson.shortName, kind.lesson.room), lesson = display.timer,
                 countsMinutes = countdown.mode == WidgetCountdown.Mode.minutes,
-                countdownTemplate = renderer.format("widget.countdown.leftPhrase", "^1"), description = description,
+                countdownTemplate = renderer.format("widget.countdown.leftPhrase", "^1"),
+                minutesTemplate = if (countdown.mode == WidgetCountdown.Mode.minutes) renderer.format("widget.duration.min", 7771) else null,
+                after = display.nextCompact, separator = display.detailSeparator, description = description,
             )
         }
         is NowNextDisplay.Kind.Upcoming -> ComplicationContent(
