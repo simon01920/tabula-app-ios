@@ -97,7 +97,9 @@ fun TimetableRootView(initialView: TimetableViewKind? = null, weekOffset: Int = 
                 if (editor == null) management = RouteRegistry.route("editor.lesson-new")
             }
             NavigationPage(
-                title(timetable), subtitle = subtitle(timetable, resolver, current), leadingTitle = true, background = Color.systemBackground,
+                title(timetable), subtitle = subtitle(timetable, resolver, current), leadingTitle = true,
+                // At accessibility sizes the week views are a grouped list.
+                background = if (AdaptiveLayout.isStacked && !dayBased) Surface.page else Color.systemBackground,
                 titleMenu = if (model.timetables.size < 2) null else { {
                     model.timetables.forEach { other ->
                         MenuItem(other.name, checked = other.id == timetable.id) { selection = null; model.apply(DatabaseMutation.settings { it.copy(activeTimetableID = other.id) }) }

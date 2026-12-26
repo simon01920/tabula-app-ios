@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
@@ -54,10 +55,13 @@ fun LessonWorkBadgeRow(badges: LessonBadges, modifier: Modifier = Modifier, inLi
 @Composable
 fun TitleAndIconLabel(
     title: String, symbol: String, modifier: Modifier = Modifier, font: TextStyle = LocalFont.current, iconColor: Color = LocalContentColor.current, maxLines: Int = Int.MAX_VALUE, inList: Boolean = false,
-) = Row(modifier, Arrangement.spacedBy(if (inList) 16.dp else 7.5.dp), Alignment.CenterVertically) {
-    val column = with(LocalDensity.current) { font.fontSize.toDp() } * 1.1f
-    Box(Modifier.widthIn(min = column), Alignment.Center) { Icon(symbol, font = font, color = iconColor, scale = mediumScale) }
-    Text(title, Modifier.weight(1f, fill = false), font, maxLines = maxLines)
+) {
+    val size = with(LocalDensity.current) { font.fontSize.toDp() }
+    // The symbol makes the line slightly taller than text alone.
+    Row(modifier.heightIn(min = if (AdaptiveLayout.isStacked) 0.dp else size * 1.26f), Arrangement.spacedBy(if (inList) 16.dp else 7.5.dp), Alignment.CenterVertically) {
+        Box(Modifier.widthIn(min = size * 1.1f), Alignment.Center) { Icon(symbol, font = font, color = iconColor, scale = mediumScale) }
+        Text(title, Modifier.weight(1f, fill = false), font, maxLines = maxLines)
+    }
 }
 
 /** A [TitleAndIconLabel] in a capsule that is legible on every subject colour. */
