@@ -288,7 +288,7 @@ fun CheckRow(checked: Boolean, onClick: () -> Unit, modifier: Modifier = Modifie
     TapRow(onClick, modifier.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = checked }, enabled, Role.RadioButton) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { content() }
-            Box(Modifier.padding(start = 12.dp).width(18.dp), Alignment.Center) { if (checked) Icon("checkmark", color = Color.ink) }
+            Box(Modifier.padding(start = 12.dp).width(scaledMetric(18.dp)), Alignment.Center) { if (checked) Icon("checkmark", color = Color.ink) }
         }
     }
 
