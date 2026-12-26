@@ -28,7 +28,7 @@ object TableReader {
     /** Reads [image]. Throws [NothingFound] when there is no text. */
     suspend fun read(image: Bitmap): RecognizedTable = withContext(Dispatchers.Default) {
         val readings = readings(image)
-        val lines = OCRTiles.merge(readings.first().second.recognizedLines(), readings.drop(1).map { (area, reading) -> area to reading.recognizedLines() })
+        val lines = OCRReading.lines(readings.first().second, readings.drop(1))
         if (lines.isEmpty()) throw NothingFound()
         val table = RecognizedTable(pageWidth = image.width.toDouble(), pageHeight = image.height.toDouble(), lines = lines)
         ensureActive()
