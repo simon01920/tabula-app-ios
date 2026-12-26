@@ -243,6 +243,33 @@ class WidgetTimelinePlannerTests {
     }
 }
 
+class WidgetPipelinePlannerTests {
+    /** Eight days of ten lessons; the first also has two lessons with the same start, one that ends before it starts and a cancelled one. */
+    private val dense = W.snapshot(*Array(8) { offset ->
+        val day = today.adding(days = offset)
+        fun clock(minute: Int) = "%02d:%02d".format(minute / 60, minute % 60)
+        val lessons = List(10) { W.lesson("L$it", day, clock(420 + it * 50), clock(465 + it * 50)) }
+        val awkward = listOf(
+            W.lesson("Same", day, "07:00", "07:30"), W.lesson("Backwards", day, "09:00", "08:30"),
+            W.lesson("Gone", day, "08:00", "09:00", status = ResolvedLesson.Status.cancelled),
+        )
+        W.school(day, *(if (offset == 0) lessons + awkward else lessons).reversed().toTypedArray())
+    })
+
+    @Test fun eightDaysOfTenLessonsPlanQuickly() {
+        val start = System.nanoTime()
+        val plan = WidgetTimelinePlanner.plan(dense, instant(today, "06:00"), bratislava, includeCancelledBoundaries = true, includeTaskDueBoundaries = true)
+        expect(System.nanoTime() - start < 1_000_000_000 && plan.entries.size in 2..WidgetTimelinePlanner.maxEntries)
+    }
+
+    @Test fun awkwardLessonsAreOrderedAndNeverEndBeforeTheyStart() {
+        TimedLessons.active(dense.days[0], context).take(6).map { it.lesson.id.split(':')[1] } shouldBe listOf("Same", "L0", "L1", "L2", "Backwards", "L3")
+        // Same start: the one that ends first is current; a lesson without length never is.
+        (state(dense, instant(today, "07:10")) as NowNextState.Current).lesson.id shouldBe "lesson:Same:2026-10-13"
+        (state(dense, instant(today, "09:00")) as NowNextState.Current).lesson.id shouldBe "lesson:L2:2026-10-13"
+    }
+}
+
 class NowNextPresentationTests {
     private val presenter = NowNextPresenter(renderer(), context)
     private val a = W.lesson("a", today, "08:00", "08:45")

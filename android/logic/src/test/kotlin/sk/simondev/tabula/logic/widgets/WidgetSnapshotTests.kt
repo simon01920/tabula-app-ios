@@ -370,6 +370,20 @@ class WidgetSnapshotBuildCacheTests {
         }
     }
 
+    /** The builder's only comparison within a day: an exam ending at 10:45 is listed for the whole 10:44 minute and gone for the whole 10:45 one. */
+    @Test fun examEndAndTaskDueFlipOnlyAtMinuteBoundaries() {
+        val base = W.secondary
+        val exam = base.exams[0].copy(id = newID(), date = W.today, start = time("10:00"), end = time("10:45"), completedAt = null)
+        val task = base.tasks[0].copy(id = newID(), due = TaskDue.DateTime(W.today, time("10:44")), completedAt = null)
+        val database = base.copy(exams = base.exams + exam, tasks = base.tasks + task)
+        fun build(millis: Long) = W.build(database, instant(W.today, "10:44").plusMillis(millis))
+        fun listed(millis: Long) = build(millis).upcomingExams.any { it.id == exam.id.uuid }
+        listOf(0L, 59_999, 60_000, 119_999).map(::listed) shouldBe listOf(true, true, false, false)
+        build(0).contentOnly shouldBe build(59_999).contentOnly
+        build(60_000).contentOnly shouldBe build(119_999).contentOnly
+        expect(build(60_000).overdueTaskCount == build(0).overdueTaskCount + 1)
+    }
+
     /** The repeated hour of the DST end is a new key although its local minute is the same. */
     @Test fun aRepeatedLocalMinuteIsANewBuild() {
         val cache = WidgetSnapshotBuildCache()
