@@ -15,6 +15,7 @@ class WatchSnapshotSender(private val context: Context) {
         if (!WatchSnapshotTransfer.canSend(data)) return
         val request = PutDataMapRequest.create(WatchSnapshotTransfer.path).apply { dataMap.putByteArray(WatchSnapshotTransfer.key, data) }
         Wearable.getDataClient(context).putDataItem(request.asPutDataRequest().setUrgent())
+            .addOnSuccessListener { Log.d("Tabula", "snapshot in the data layer for a watch") }
             .addOnFailureListener { Log.i("Tabula", "snapshot not sent to a watch: ${it.message}") }
     }
 }
