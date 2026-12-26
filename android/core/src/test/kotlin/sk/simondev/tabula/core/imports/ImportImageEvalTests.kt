@@ -39,12 +39,14 @@ class ImportImageEvalTests {
 
     private fun same(a: String?, b: String?) = ImportText.fold(a.orEmpty()) == ImportText.fold(b.orEmpty())
 
-    private class Score(val truth: Int, val slot: Int, val correct: Int, val extra: Int, val wrong: List<String>)
+    private class Score(val truth: Int, val slot: Int, val correct: Int, val extra: Int, val flagged: Int, val flaggedWrong: Int, val wrong: List<String>)
 
     /** Scores `<name>.json` in [ocr] for every picture that has one. */
     private fun score(ocr: File): Map<String, Score> = truth().filterKeys { File(ocr, "$it.json").exists() }.mapValues { (name, truth) ->
         var slot = 0
         var correct = 0
+        var flagged = 0
+        var flaggedWrong = 0
         val wrong = ArrayList<String>()
         val table = TabulaJSON.decode(RecognizedTable, File(ocr, "$name.json").readBytes())
         // Names are "sk-…" or "blind-ro-…": the picture's language, as the app's language would be.
@@ -65,10 +67,14 @@ class ImportImageEvalTests {
             val last = periods[found.period + maxOf(1, found.span) - 1]
             val end = if (lesson.end == null) found.span == (lesson.span ?: 1) else (found.times?.end ?: last?.end)?.minuteOfDay == lesson.end
             slot += 1
+            if (found.needsReview) flagged += 1
             if (end && same(found.subject, lesson.subject) && same(found.room, lesson.room) && same(found.teacher, lesson.teacher)) correct += 1
-            else wrong += "$expected -> ${found.subject}|${found.room}|${found.teacher}${if (end) "" else " end"}"
+            else {
+                if (found.needsReview) flaggedWrong += 1
+                wrong += "$expected -> ${found.subject}|${found.room}|${found.teacher}${if (end) "" else " end"}"
+            }
         }
-        Score(truth.size, slot, correct, left.size, wrong + left.map { "extra ${it.day.rawValue} ${it.period} ${it.subject}|${it.room}" })
+        Score(truth.size, slot, correct, left.size, flagged, flaggedWrong, wrong + left.map { "extra ${it.day.rawValue} ${it.period} ${it.subject}|${it.room}" })
     }
 
     @Test fun realOCR() {
@@ -90,11 +96,11 @@ class ImportImageEvalTests {
     fun androidOCR() {
         val scores = score(File(System.getenv("TABULA_OCR")))
         for ((name, score) in scores) {
-            println("PICTURE | $name | ${score.truth} | ${score.slot} | ${score.correct} | ${score.extra} |")
+            println("PICTURE | $name | ${score.truth} | ${score.slot} | ${score.correct} | ${score.extra} | ${score.flagged} | ${score.flaggedWrong} |")
             for (line in score.wrong) println("WRONG $name: $line")
         }
         val all = scores.values
-        println("PICTURE | all ${scores.size} | ${all.sumOf { it.truth }} | ${all.sumOf { it.slot }} | ${all.sumOf { it.correct }} | ${all.sumOf { it.extra }} |")
+        println("PICTURE | all ${scores.size} | ${all.sumOf { it.truth }} | ${all.sumOf { it.slot }} | ${all.sumOf { it.correct }} | ${all.sumOf { it.extra }} | ${all.sumOf { it.flagged }} | ${all.sumOf { it.flaggedWrong }} |")
     }
 }
 

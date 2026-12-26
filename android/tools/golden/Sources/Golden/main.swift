@@ -205,6 +205,10 @@ if arguments.count == 4, arguments[2] == "verify" {
         guard payload == golden else { fatalError("\(name): payload differs") }
         print("\(name): decoded, payload equal")
     }
+} else if arguments.count == 4, arguments[2] == "decode" {
+    let text = try String(contentsOfFile: arguments[3], encoding: .utf8)
+    guard case .envelope(let envelope) = try ShareInbound.parse(pasted: text, configuration: ShareService.configuration) else { fatalError("no inline link") }
+    print(String(decoding: try ShareCodec.canonicalJSON(ShareImport.decode(envelope)), as: UTF8.self))
 } else if arguments.count == 4, arguments[2] == "cells" {
     let folder = URL(fileURLWithPath: arguments[3])
     for name in try names(in: folder, suffix: ".ppm") {
