@@ -359,9 +359,9 @@ class ReminderHealthCheckTests {
         authorization: NotificationAuthorization = NotificationAuthorization.authorized,
         timeSensitive: NotificationSettingState = NotificationSettingState.enabled, alarms: AlarmAuthorization = AlarmAuthorization.authorized,
         lowPower: Boolean = false, refresh: BackgroundRefreshState = BackgroundRefreshState.available, plan: ReminderPlan? = null,
-        usage: ReminderHealthCheck.Usage = everything,
+        usage: ReminderHealthCheck.Usage = everything, exact: Boolean = true,
     ) = ReminderHealthCheck.evaluate(ReminderHealthInput(
-        NotificationSettingsSnapshot(authorization, timeSensitive), alarms, DeviceReminderState(lowPower, refresh), pendingCount = 12, lastPlan = plan,
+        NotificationSettingsSnapshot(authorization, timeSensitive), alarms, DeviceReminderState(lowPower, refresh, exact), pendingCount = 12, lastPlan = plan,
         usage = usage,
     ))
 
@@ -386,6 +386,18 @@ class ReminderHealthCheckTests {
         fresh.item(ReminderHealthItem.Kind.notifications)!!.action shouldBe ReminderHealthAction.requestNotifications
         fresh.item(ReminderHealthItem.Kind.notifications)!!.status shouldBe ReminderHealthStatus.warning
         fresh.item(ReminderHealthItem.Kind.alarms)!!.action shouldBe ReminderHealthAction.requestAlarms
+    }
+
+    /** Android 12 with exact alarms switched off: also said to somebody without loud alarms. */
+    @Test fun lateRemindersAreAWarningOnlyWithoutExactAlarms() {
+        val late = evaluate(usage = ReminderHealthCheck.Usage(any = true), exact = false).item(ReminderHealthItem.Kind.notifications)!!
+        late shouldBe ReminderHealthItem(
+            ReminderHealthItem.Kind.notifications, ReminderHealthStatus.warning, LocalizedText("health.notifications.late"),
+            ReminderHealthAction.openAppSettings,
+        )
+        evaluate().item(ReminderHealthItem.Kind.notifications)!!.detail.key shouldBe "health.notifications.authorized"
+        evaluate(NotificationAuthorization.denied, exact = false).item(ReminderHealthItem.Kind.notifications)!!.detail.key shouldBe
+            "health.notifications.denied"
     }
 
     @Test fun tierRowsOnlyWhenUsed() {

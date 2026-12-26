@@ -682,6 +682,7 @@
     <string name="health_lowPower_title" formatted="false">"低電力モード"</string>
     <string name="health_notifications_authorized" formatted="false">"許可されています。"</string>
     <string name="health_notifications_denied" formatted="false">"設定でオフになっています。Tabulaはリマインダーを届けられません。"</string>
+    <string name="health_notifications_late" formatted="false">"許可されていますが、リマインダーが数分遅れて届くことがあります。時間どおりに受け取るには、設定でTabulaにアラームとリマインダーを許可してください。"</string>
     <string name="health_notifications_notDetermined" formatted="false">"まだ許可されていません。リマインダー付きのタスクや試験を初めて保存したときに、Tabulaが一度だけ確認します。ここから通知を許可することもできます。"</string>
     <string name="health_notifications_provisional" formatted="false">"サウンドやポップアップなしで、通知パネルに目立たないように届きます。"</string>
     <string name="health_notifications_title" formatted="false">"通知"</string>

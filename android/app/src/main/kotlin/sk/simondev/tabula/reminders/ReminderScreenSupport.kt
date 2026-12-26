@@ -103,6 +103,7 @@ object ReminderSystemState {
                 context.getSystemService(PowerManager::class.java).isPowerSaveMode,
                 if (context.getSystemService(ActivityManager::class.java).isBackgroundRestricted) BackgroundRefreshState.denied
                 else BackgroundRefreshState.available,
+                context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms(),
             ),
             delivery?.pendingCount ?: 0, lastPlan = delivery?.lastPlan, database = database,
         )

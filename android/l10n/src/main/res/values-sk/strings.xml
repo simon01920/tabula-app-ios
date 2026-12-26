@@ -754,6 +754,7 @@
     <string name="health_lowPower_title" formatted="false">"Režim nízkej spotreby"</string>
     <string name="health_notifications_authorized" formatted="false">"Povolené."</string>
     <string name="health_notifications_denied" formatted="false">"Vypnuté v Nastaveniach. Tabula nemôže doručovať pripomienky."</string>
+    <string name="health_notifications_late" formatted="false">"Povolené, ale Android môže pripomienky doručiť o niekoľko minút neskôr. Aby chodili načas, povoľte pre Tabulu v Nastaveniach budíky a pripomienky."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Zatiaľ nepovolené. Tabula sa spýta raz, keď prvýkrát uložíte úlohu alebo skúšku s pripomienkou. Oznámenia môžete povoliť aj tu."</string>
     <string name="health_notifications_provisional" formatted="false">"Doručujú sa potichu do panela oznámení, bez zvuku a vyskakovacích okien."</string>
     <string name="health_notifications_title" formatted="false">"Oznámenia"</string>

@@ -754,6 +754,7 @@
     <string name="health_lowPower_title" formatted="false">"Режим енергозбереження"</string>
     <string name="health_notifications_authorized" formatted="false">"Дозволено."</string>
     <string name="health_notifications_denied" formatted="false">"Вимкнено в Налаштуваннях. Tabula не може надсилати нагадування."</string>
+    <string name="health_notifications_late" formatted="false">"Дозволено, але Android може доставляти нагадування із запізненням на кілька хвилин. Щоб отримувати їх вчасно, дозвольте для Tabula будильники й нагадування в Налаштуваннях."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Ще не дозволено. Tabula запитає один раз, коли ви вперше збережете завдання або іспит із нагадуванням. Сповіщення також можна дозволити тут."</string>
     <string name="health_notifications_provisional" formatted="false">"Надходять тихо на панель сповіщень, без звуку й спливаючих вікон."</string>
     <string name="health_notifications_title" formatted="false">"Сповіщення"</string>

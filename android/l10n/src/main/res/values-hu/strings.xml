@@ -706,6 +706,7 @@
     <string name="health_lowPower_title" formatted="false">"Alacsony fogyasztású mód"</string>
     <string name="health_notifications_authorized" formatted="false">"Engedélyezve."</string>
     <string name="health_notifications_denied" formatted="false">"Kikapcsolva a Beállításokban. A Tabula nem tud emlékeztetőket küldeni."</string>
+    <string name="health_notifications_late" formatted="false">"Engedélyezve, de az Android néhány perc késéssel is kézbesítheti az emlékeztetőket. Hogy időben érkezzenek, engedélyezd a Tabulának az ébresztéseket és emlékeztetőket a Beállításokban."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Még nincs engedélyezve. A Tabula egyszer rákérdez, amikor először mentesz egy emlékeztetővel rendelkező feladatot vagy vizsgát. Az értesítéseket itt is engedélyezheted."</string>
     <string name="health_notifications_provisional" formatted="false">"Csendben érkeznek az értesítési felületre, hang és felugró ablak nélkül."</string>
     <string name="health_notifications_title" formatted="false">"Értesítések"</string>

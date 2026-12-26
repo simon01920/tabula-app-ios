@@ -9,7 +9,7 @@ import sk.simondev.tabula.core.support.LocalizedArgument
 import sk.simondev.tabula.core.support.LocalizedText
 
 // The Reminders health check: derived from permission states, device state and the last applied plan. Rows, in display order:
-//   notifications     permission (problem when denied / not asked while reminders exist)
+//   notifications     permission (problem when denied / not asked while reminders exist, warning when Android may be late)
 //   timeSensitive     only when a rule asks for it (warning when the system setting is off / unsupported)
 //   alarms            only when a loud-alarm rule is enabled (problem when denied, warning when not asked yet)
 //   focus, silentMode info
@@ -29,7 +29,7 @@ enum class ReminderHealthAction(/** Catalog key of the button title. */ val titl
     openNotificationSettings("health.action.openSettings"),
     /** Only while not determined. */
     requestAlarms("health.action.allowAlarms"),
-    /** Alarms, background activity. */
+    /** Alarms, exact reminders, background activity. */
     openAppSettings("health.action.openSettings"),
 }
 
@@ -70,7 +70,7 @@ object ReminderHealthCheck {
 
     /** Catalog keys used by the rows. */
     val allKeys: List<String> = ReminderHealthItem.Kind.entries.map { "health.$it.title" } + ReminderHealthAction.entries.map { it.titleKey } +
-        listOf("authorized", "denied", "notDetermined", "provisional").map { "health.notifications.$it" } +
+        listOf("authorized", "late", "denied", "notDetermined", "provisional").map { "health.notifications.$it" } +
         listOf("enabled", "disabled", "notSupported").map { "health.timeSensitive.$it" } +
         listOf("authorized", "denied", "notDetermined", "unavailable").map { "health.alarms.$it" } +
         listOf("available", "denied", "restricted").map { "health.backgroundRefresh.$it" } +
@@ -88,7 +88,8 @@ object ReminderHealthCheck {
         return listOfNotNull(
             when (input.notifications.authorization) {
                 NotificationAuthorization.authorized, NotificationAuthorization.ephemeral ->
-                    row(ReminderHealthItem.Kind.notifications, ReminderHealthStatus.ok, "authorized")
+                    if (input.device.isExact) row(ReminderHealthItem.Kind.notifications, ReminderHealthStatus.ok, "authorized")
+                    else row(ReminderHealthItem.Kind.notifications, ReminderHealthStatus.warning, "late", ReminderHealthAction.openAppSettings)
                 NotificationAuthorization.provisional -> row(
                     ReminderHealthItem.Kind.notifications, ReminderHealthStatus.warning, "provisional",
                     ReminderHealthAction.openNotificationSettings,

@@ -706,6 +706,7 @@
     <string name="health_lowPower_title" formatted="false">"Mode Économie d’énergie"</string>
     <string name="health_notifications_authorized" formatted="false">"Autorisées."</string>
     <string name="health_notifications_denied" formatted="false">"Désactivées dans les Paramètres. Tabula ne peut pas envoyer de rappels."</string>
+    <string name="health_notifications_late" formatted="false">"Autorisées, mais Android peut envoyer les rappels avec quelques minutes de retard. Pour les recevoir à l’heure, autorisez les alarmes et les rappels pour Tabula dans les Paramètres."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Pas encore autorisées. Tabula le demande une seule fois, lorsque vous enregistrez pour la première fois une tâche ou un examen avec un rappel. Vous pouvez aussi autoriser les notifications ici."</string>
     <string name="health_notifications_provisional" formatted="false">"Distribuées discrètement dans le volet des notifications, sans son ni fenêtre pop-up."</string>
     <string name="health_notifications_title" formatted="false">"Notifications"</string>

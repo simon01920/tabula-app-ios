@@ -682,6 +682,7 @@
     <string name="health_lowPower_title" formatted="false">"低电量模式"</string>
     <string name="health_notifications_authorized" formatted="false">"已允许。"</string>
     <string name="health_notifications_denied" formatted="false">"已在“设置”中关闭。Tabula 无法发送提醒。"</string>
+    <string name="health_notifications_late" formatted="false">"已允许，但 Android 可能会晚几分钟送达提醒。要准时收到提醒，请在“设置”中允许 Tabula 使用闹钟和提醒。"</string>
     <string name="health_notifications_notDetermined" formatted="false">"尚未允许。当你首次保存带有提醒的任务或考试时，Tabula 会询问一次。你也可以在此处允许通知。"</string>
     <string name="health_notifications_provisional" formatted="false">"以静默方式发送到通知栏，没有声音和弹出提示。"</string>
     <string name="health_notifications_title" formatted="false">"通知"</string>
