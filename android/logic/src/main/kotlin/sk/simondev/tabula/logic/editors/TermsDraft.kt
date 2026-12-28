@@ -2,8 +2,10 @@ package sk.simondev.tabula.logic.editors
 
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.calendar.LocalDateRange
+import sk.simondev.tabula.core.holidays.HolidayCandidate
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.logic.state.DatabaseMutation
+import java.util.UUID
 
 /**
  * The terms & breaks editor's state. A term that lessons are limited to cannot be deleted (the lessons would silently stop occurring);
@@ -31,6 +33,14 @@ data class TermsDraft(
     /** Adds a break starting at [start] (default length 7 days). */
     fun addingBreak(name: String, kind: BreakKind, start: LocalDate, id: EntityID<CalendarBreak>): TermsDraft = copy(
         breaks = breaks + CalendarBreak(id, EditorEntities.placeholderMeta, timetableID, name, LocalDateRange(start, start.adding(days = 6)), kind),
+    )
+
+    /** Appends looked-up holidays, except those whose dates a break of the draft already has. */
+    fun addingBreaks(holidays: List<HolidayCandidate>): TermsDraft = copy(
+        breaks = holidays.fold(breaks) { all, holiday ->
+            if (all.any { it.range == holiday.range }) all
+            else all + CalendarBreak(EntityID(UUID.randomUUID()), EditorEntities.placeholderMeta, timetableID, holiday.name, holiday.range, holiday.kind)
+        },
     )
 
     /** Problems that block saving. */

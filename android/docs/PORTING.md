@@ -148,6 +148,11 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Package names: `TimetableCore/Import` is `core.imports` and `TimetableUI/Import` is `logic.imports` (`import` is a Kotlin keyword).
 - Import: recognised text is normalised to NFC first, so results equal Swift's canonical string equality. A period header with an
   unreadable start but a readable end ("25:00-8:45") is handled; the Swift engine crashes on it (`ImportBellInference.printedLengths`).
+- Calendar import (`ICS*.kt`): names and rooms are stored in NFC (Swift keeps the file's form of an accent). `TZID=EST`, `MST`, `HST`, `PST`, `CST`,
+  `IST` get a named zone with Foundation's offset, because `java.time` does not know them; "BST" stays unknown (Bangladesh or Britain),
+  with the "unknown time zone" notice. A link's host follows the "Web links" rule below.
+- `HolidayLookupModel`: Swift's `mutating` functions return the new model (`selectingCountry`, `selectingRegion`, `receivingRegions`, `toggling`);
+  `finding()` and `receiving(…)` return `Step(model, requests)`. Send `requests` and call `receiving` again until they are empty.
 - Debug screens: only `debug-developer`, `launch` and `debug.design` exist. `DebugScreen` (Phase 0) shows nothing but probes of Apple
   frameworks (App Group, String Catalogs, macros, Vision, Foundation Models, AlarmKit, App Intents), so it has no Android version.
 - Onboarding: the typed minutes are stored while typing (iOS: when the field loses the focus), always inside the allowed range.

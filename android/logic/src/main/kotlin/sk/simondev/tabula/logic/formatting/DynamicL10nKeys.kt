@@ -68,6 +68,7 @@ object DynamicL10nKeys {
             TimetableViewKind.knownValues.map(TimetableViewChoice::nameKey), DayChangeDraft.Kind.entries.map { it.l10nKey },
             DayChangeDraft.Issue.entries.map { it.l10nKey }, SlotDraft.Issue.entries.map { it.l10nKey }, LessonDraft.Issue.entries.map { it.l10nKey },
             SubjectDraft.Issue.entries.map { it.l10nKey }, TimetableDraft.Issue.entries.map { it.l10nKey },
+            HolidayLookupModel.Notice.entries.map { it.l10nKey },
             ProfilePreset.Terminology.entries.map { it.l10nKey }, ProfileChoices.offered.map(ProfileChoices::terminologyKey),
             LessonField.knownValues.map(::lessonDetailField), managementTitleKeys,
             // Known lesson types only: an unknown type has no key and shows its raw text.
