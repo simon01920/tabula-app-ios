@@ -8,6 +8,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -23,7 +25,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -38,6 +42,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
@@ -56,6 +63,7 @@ import androidx.compose.ui.zIndex
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CancellationException
 
 /** `LabeledContent(label) { value }`: label left, grey value right; stacked at accessibility sizes. */
 @Composable
@@ -228,14 +236,51 @@ fun SwipeActions(
     }
 }
 
+/** True in a row that is being dragged ([ReorderableRows] with `lifts`). */
+val LocalRowIsLifted = compositionLocalOf { false }
+
+/**
+ * A long press and then a move, seen before the row's own gestures (`Initial`): they get the long press too (it opens the context menu), and
+ * nothing of the move.
+ */
+private suspend fun PointerInputScope.detectLift(onStart: () -> Unit, onDrag: (Float) -> Unit, onEnd: () -> Unit, onCancel: () -> Unit) = awaitEachGesture {
+    val down = awaitFirstDown(requireUnconsumed = false, PointerEventPass.Initial)
+    /** The finger's next position, null when it is up. */
+    suspend fun AwaitPointerEventScope.next() = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id && it.pressed }
+    val slop = viewConfiguration.touchSlop
+    val leftEarly = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+        while (true) { val change = next(); if (change == null || (change.position - down.position).getDistance() > slop) break }
+        true
+    }
+    if (leftEarly != null) return@awaitEachGesture
+    var last: Float? = null
+    try {
+        while (true) {
+            val change = next() ?: break
+            val y = change.position.y
+            if (last == null) { if (abs(y - down.position.y) <= slop) continue; onStart(); last = down.position.y }
+            change.consume()
+            onDrag(y - last)
+            last = y
+        }
+    } catch (error: CancellationException) {
+        if (last != null) onCancel()
+        throw error
+    }
+    if (last != null) onEnd()
+}
+
 /**
  * `ForEach(items) { … }.onMove(…).onDelete(…)` in a [Section]. While [editing], rows get a red delete button (if
  * [onDelete]) and a drag handle. [onMove]: the row at `from` ends up at index `to` of the new order.
+ *
+ * [lifts]: the row can also be pulled out of the list after a long press, as in every iOS list with `onMove`; a [ContextMenu] in it closes
+ * then. Such a row brings its own insets and its own TalkBack actions for moving.
  */
 @Composable
 fun <T> ReorderableRows(
     items: List<T>, key: (T) -> Any, editing: Boolean, onMove: (from: Int, to: Int) -> Unit,
-    onDelete: ((Int) -> Unit)? = null, row: @Composable (T) -> Unit,
+    onDelete: ((Int) -> Unit)? = null, lifts: Boolean = false, row: @Composable (T) -> Unit,
 ) {
     var dragged by remember { mutableStateOf<Any?>(null) }
     var shift by remember { mutableFloatStateOf(0f) }
@@ -251,6 +296,8 @@ fun <T> ReorderableRows(
         while (to > 0 && -rest > (heights[key(current[to - 1])] ?: 0) / 2f) { rest += heights[key(current[to - 1])] ?: 0; to-- }
         return to
     }
+    fun lift(id: Any) { dragged = id; shift = 0f; haptics.impact() }
+    fun drop(id: Any) { val f = current.indexOfFirst { key(it) == id }; val t = target(f); dragged = null; shift = 0f; if (f != t) move(f, t) }
     val from = items.indexOfFirst { key(it) == dragged }
     val to = if (from >= 0) target(from) else -1
     items.forEachIndexed { index, item ->
@@ -261,10 +308,12 @@ fun <T> ReorderableRows(
             val slide by animateFloatAsState(aside, if (from < 0) spring(stiffness = Spring.StiffnessHigh) else spring(stiffness = Spring.StiffnessMediumLow))
             Box(
                 Modifier.listRowInsets().fillMaxWidth().zIndex(if (id == dragged) 1f else 0f).onSizeChanged { heights[id] = it.height }
+                    // Outside the moving layer, so positions do not move with the row.
+                    .then(if (lifts) Modifier.pointerInput(id) { detectLift({ lift(id) }, { shift += it }, { drop(id) }) { dragged = null; shift = 0f } } else Modifier)
                     .graphicsLayer { translationY = if (id == dragged) shift else if (from >= 0) slide else 0f }
                     .background(if (id == dragged) Surface.nestedCard else Color.Transparent)
                     .semantics {
-                        if (editing) customActions = listOfNotNull(
+                        if (editing && !lifts) customActions = listOfNotNull(
                             if (index > 0) CustomAccessibilityAction(up) { move(index, index - 1); true } else null,
                             if (index < items.lastIndex) CustomAccessibilityAction(down) { move(index, index + 1); true } else null,
                         )
@@ -274,13 +323,16 @@ fun <T> ReorderableRows(
                     AnimatedVisibility(editing && onDelete != null) {
                         Icon("minus.circle.fill", Modifier.padding(start = 16.dp).clickable(role = Role.Button) { onDelete?.invoke(index) }.padding(10.dp), color = Color.red, label = remove)
                     }
-                    Box(Modifier.weight(1f)) { Box(Modifier.heightIn(min = 52.dp).padding(RowInsets), Alignment.CenterStart) { row(item) } }
+                    Box(Modifier.weight(1f)) {
+                        if (lifts) CompositionLocalProvider(LocalRowIsLifted provides (id == dragged)) { row(item) }
+                        else Box(Modifier.heightIn(min = 52.dp).padding(RowInsets), Alignment.CenterStart) { row(item) }
+                    }
                     AnimatedVisibility(editing) {
                         Box(
                             Modifier.size(44.dp).pointerInput(id) {
                                 detectDragGestures(
-                                    onDragStart = { dragged = id; shift = 0f; haptics.impact() },
-                                    onDragEnd = { val f = current.indexOfFirst { key(it) == id }; val t = target(f); dragged = null; shift = 0f; if (f != t) move(f, t) },
+                                    onDragStart = { lift(id) },
+                                    onDragEnd = { drop(id) },
                                     onDragCancel = { dragged = null; shift = 0f },
                                 ) { change, amount -> change.consume(); shift += amount.y }
                             },

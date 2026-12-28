@@ -1,6 +1,9 @@
 package sk.simondev.tabula.attachments
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -11,6 +14,7 @@ import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import sk.simondev.tabula.core.model.AttachmentRef
@@ -151,12 +155,16 @@ class VoiceNoteRecorder(private val context: Context) {
 }
 
 /** Plays one voice note at a time. Main thread only. */
-class VoiceNotePlayer(context: Context) {
+class VoiceNotePlayer(private val context: Context) {
     /** The attachment playing now. */
     var playingID by mutableStateOf<EntityID<AttachmentRef>?>(null)
         private set
     private var player: MediaPlayer? = null
     private val focus = AudioFocus(context) { stop() }
+    /** Headphones were unplugged: never go on over the loudspeaker. Registered while playing. */
+    private val unplugged = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = stop()
+    }
 
     /** Plays [file] for [id], or stops when [id] is already playing. */
     fun toggle(id: EntityID<AttachmentRef>, file: File) {
@@ -179,9 +187,11 @@ class VoiceNotePlayer(context: Context) {
         }
         player = new
         playingID = id
+        ContextCompat.registerReceiver(context, unplugged, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 
     fun stop() {
+        if (player != null) context.unregisterReceiver(unplugged)
         player?.release()
         player = null
         playingID = null

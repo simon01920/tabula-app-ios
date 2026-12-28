@@ -516,6 +516,8 @@ fun MenuScope.Submenu(title: String, icon: String? = null, value: String? = null
 @Composable
 fun ContextMenu(items: @Composable MenuScope.() -> Unit, modifier: Modifier = Modifier, content: @Composable (openMenu: () -> Unit) -> Unit) {
     var open by remember { mutableStateOf(false) }
+    val lifted = LocalRowIsLifted.current
+    LaunchedEffect(lifted) { if (lifted) open = false }
     val anchor = remember { arrayOf(Rect.Zero) }
     val haptics = rememberHaptics()
     Box(modifier.onGloballyPositioned { anchor[0] = it.boundsInRoot() }) { content { haptics.impact(); open = true } }
