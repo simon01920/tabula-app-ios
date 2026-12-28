@@ -219,7 +219,7 @@ fun SwipeActions(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             if (a.icon != null) Icon(a.icon, font = Font.system(15.dp), color = Color.White)
-                            Text(a.title, font = Font.system(if (a.icon == null) 15.dp else 11.dp).medium(), color = Color.White, maxLines = 1, minScale = .7f)
+                            Text(a.title, font = Font.system(if (a.icon == null) 15.dp else 11.dp).medium(), color = Color.White, align = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, minScale = .7f)
                         }
                     }
                 }
