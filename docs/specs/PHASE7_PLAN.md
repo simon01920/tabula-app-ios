@@ -9,7 +9,7 @@ Status: started 2026-10-31 under the human's /goal. Follow `ponytail` (token red
 Free tier (PRODUCT/MONETIZATION).
 
 ## Decisions
-1. **Domain** stays the placeholder `tabula.simondev.sk` in one constant and one config file. The real domain, DNS, the Cloudflare account and `wrangler deploy` are **human steps**, listed in `docs/SHARING_DEPLOY.md`. The Cloudflare free tier is not a paid service.
+1. **Domain** stays the placeholder `tabula.simondev.app` in one constant and one config file. The real domain, DNS, the Cloudflare account and `wrangler deploy` are **human steps**, listed in `docs/SHARING_DEPLOY.md`. The Cloudflare free tier is not a paid service.
 2. **Universal links need the paid account** (Associated Domains). Until then:
    - a custom scheme `tabula://import#…` plus the manual code entry screen;
    - the AASA file is served by the Worker and ready for when the account exists.

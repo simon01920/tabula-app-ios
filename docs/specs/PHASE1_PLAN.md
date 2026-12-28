@@ -156,7 +156,7 @@ Scope per ROADMAP: models with sync metadata, rotation/override resolver, grid, 
 - `ShortCode`:
   - 8 characters from `23456789ABCDEFGHJKMNPQRSTUVWXYZ` (no 0/O/1/I/L), generated with an injected RNG.
   - `normalize(_:)` uppercases and strips spaces and dashes, then validates.
-- `ShareLink`: build/parse `https://<domain>/t#<payload>` and `/c/<code>`. The domain comes from a configuration value (placeholder `tabula.simondev.sk`).
+- `ShareLink`: build/parse `https://<domain>/t#<payload>` and `/c/<code>`. The domain comes from a configuration value (placeholder `tabula.simondev.app`).
 - Tests:
   - Round-trip; determinism (same input gives the same bytes).
   - Size budget with a large university timetable.

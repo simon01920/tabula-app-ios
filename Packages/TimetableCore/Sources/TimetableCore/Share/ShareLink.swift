@@ -2,8 +2,8 @@ import Foundation
 
 /// Where share links point. The domain is configuration, not code: the real domain does not exist yet.
 public struct ShareConfiguration: Hashable, Sendable {
-    /// Placeholder domain until the share service is deployed (docs/specs/SHARING.md).
-    public static let defaultDomain = "tabula.simondev.sk"
+    /// The website's domain; the share service takes only its own paths there (docs/specs/SHARING.md).
+    public static let defaultDomain = "tabula.simondev.app"
     /// Configuration with `defaultDomain`.
     public static let `default` = ShareConfiguration(checkedDomain: defaultDomain)
 

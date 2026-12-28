@@ -30,7 +30,7 @@ TABULA_BUNDLE_ID_PREFIX = sk.simondev
 TABULA_BUNDLE_ID = sk.simondev.tabula
 TABULA_APP_GROUP = group.sk.simondev.tabula
 TABULA_ICLOUD_CONTAINER = iCloud.sk.simondev.tabula
-TABULA_SHARE_DOMAIN = tabula.simondev.sk
+TABULA_SHARE_DOMAIN = tabula.simondev.app
 
 // --- Entitlements selection (Xcode nested-macro indirection on TABULA_PAID_ACCOUNT) -------------------------
 TABULA_APP_ENTITLEMENTS_0 = Config/Tabula.entitlements

@@ -35,8 +35,8 @@ struct ShareInboundTests {
     }
 
     @Test func pastedTextAcceptsLinksAndCodes() throws {
-        #expect(try ShareInbound.parse(pasted: " https://tabula.simondev.sk/t#1.abc\n") == .envelope("1.abc"))
-        #expect(try ShareInbound.parse(pasted: "https://tabula.simondev.sk/c/7KX2M9QH?utm=x") == .code(ShortCode("7KX2M9QH")!))
+        #expect(try ShareInbound.parse(pasted: " https://tabula.simondev.app/t#1.abc\n") == .envelope("1.abc"))
+        #expect(try ShareInbound.parse(pasted: "https://tabula.simondev.app/c/7KX2M9QH?utm=x") == .code(ShortCode("7KX2M9QH")!))
         #expect(try ShareInbound.parse(pasted: "tabula://import?code=7KX2M9QH") == .code(ShortCode("7KX2M9QH")!))
         #expect(try ShareInbound.parse(pasted: "7kx2-m9qh") == .code(ShortCode("7KX2M9QH")!))
     }
@@ -81,7 +81,7 @@ struct SharePlanTests {
     @Test func secondaryFitsInline() throws {
         let env = try envelope(SampleScenarios.secondary().database)
         guard case .inline(let link) = SharePlan.make(for: env) else { Issue.record("expected inline"); return }
-        #expect(link.urlString().hasPrefix("https://tabula.simondev.sk/t#1."))
+        #expect(link.urlString().hasPrefix("https://tabula.simondev.app/t#1."))
         #expect(link.urlString().utf8.count <= SharePlan.qrByteCapacity)
     }
 
@@ -111,8 +111,8 @@ struct SharePlanTests {
 @Suite("Share service contract (H1/H2)")
 struct ShareServiceTests {
     @Test func urlsAndBody() throws {
-        #expect(ShareService.uploadURL.absoluteString == "https://tabula.simondev.sk/v1/share")
-        #expect(ShareService.fetchURL(for: ShortCode("7KX2M9QH")!).absoluteString == "https://tabula.simondev.sk/v1/share/7KX2M9QH")
+        #expect(ShareService.uploadURL.absoluteString == "https://tabula.simondev.app/v1/share")
+        #expect(ShareService.fetchURL(for: ShortCode("7KX2M9QH")!).absoluteString == "https://tabula.simondev.app/v1/share/7KX2M9QH")
         #expect(String(decoding: ShareService.uploadBody(envelope: "1.ab"), as: UTF8.self) == #"{"payload":"1.ab","v":1}"#)
     }
 

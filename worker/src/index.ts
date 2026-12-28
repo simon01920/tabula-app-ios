@@ -26,6 +26,8 @@ export interface Env {
   PUBLIC_ORIGIN: string;
   APPLE_TEAM_ID: string;
   APP_BUNDLE_ID: string;
+  /** SHA-256 fingerprint(s) of the Android signing certificate, comma-separated ("AB:CD:…"). */
+  ANDROID_CERT_SHA256: string;
 }
 
 /** A uniform code from a CSPRNG: bytes ≥ 248 (= 8 × 31) are rejected, so there is no modulo bias. */
@@ -142,13 +144,28 @@ function aasa(env: Env): Response {
         {
           appIDs: [`${env.APPLE_TEAM_ID}.${env.APP_BUNDLE_ID}`],
           components: [
-            { "/": "/t*", comment: "Inline share link; the payload is in the fragment" },
+            { "/": "/t", comment: "Inline share link; the payload is in the fragment" },
             { "/": "/c/*", comment: "Short-code share link" },
           ],
         },
       ],
     },
   };
+  return new Response(JSON.stringify(body), {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=3600", ...SECURITY_HEADERS },
+  });
+}
+
+/** Android App Links: the same two paths are in the app's manifest. Not served until the signing certificate is known. */
+function assetLinks(env: Env): Response {
+  const fingerprints = (env.ANDROID_CERT_SHA256 ?? "").split(",").map((f) => f.trim()).filter(Boolean);
+  if (!fingerprints.length || !fingerprints.every((f) => /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(f))) return notFound();
+  const body = [
+    {
+      relation: ["delegate_permission/common.handle_all_urls"],
+      target: { namespace: "android_app", package_name: env.APP_BUNDLE_ID, sha256_cert_fingerprints: fingerprints },
+    },
+  ];
   return new Response(JSON.stringify(body), {
     headers: { "content-type": "application/json", "cache-control": "public, max-age=3600", ...SECURITY_HEADERS },
   });
@@ -161,6 +178,7 @@ export async function handle(req: Request, env: Env, makeCode: () => string = ne
   if (api) return req.method === "GET" ? readShare(req, env, api[1]) : methodNotAllowed("GET");
   if (req.method !== "GET" && req.method !== "HEAD") return methodNotAllowed("GET, HEAD");
   if (path === "/.well-known/apple-app-site-association") return aasa(env);
+  if (path === "/.well-known/assetlinks.json") return assetLinks(env);
   if (path === "/t") return landingPage(null);
   const landing = /^\/c\/([^/]+)$/.exec(path);
   if (landing && CODE_RE.test(landing[1])) return landingPage(landing[1]);
