@@ -80,5 +80,6 @@ class MainActivity : ComponentActivity() {
         services.reminders.sceneDidEnterBackground()
         // The process may be killed any time after this returns, so the last edit must be on disk (nothing to do when onPause saved it).
         runBlocking { services.model.flush() }
+        services.cloudSync?.sceneDidEnterBackground()
     }
 }

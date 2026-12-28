@@ -1390,6 +1390,7 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Stunden in Zeilen"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"Die Tage laufen oben quer, die Stunden nach unten."</string>
     <string name="settings_gridLayout_title" formatted="false">"Raster-Layout"</string>
+    <string name="settings_icloud_signIn" formatted="false">"Bei Google anmelden"</string>
     <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Die Daten von Tabula in Google Drive wurden gelöscht. Deine Daten auf diesem Gerät bleiben erhalten. Aktiviere „Google-Drive-Synchronisierung“, um sie erneut hochzuladen."</string>
     <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Einige Objekte sind zu groß für Google Drive und bleiben nur auf diesem Gerät."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Ein anderes Gerät verwendet eine neuere Version von Tabula. Aktualisiere Tabula, um alles zu synchronisieren."</string>

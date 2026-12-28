@@ -1334,6 +1334,7 @@ object L10nTable {
         m["settings.gridLayout.periodsAsRows"] = R.string.settings_gridLayout_periodsAsRows
         m["settings.gridLayout.periodsAsRows.detail"] = R.string.settings_gridLayout_periodsAsRows_detail
         m["settings.gridLayout.title"] = R.string.settings_gridLayout_title
+        m["settings.icloud.signIn"] = R.string.settings_icloud_signIn
         m["settings.icloud.status.iCloudDataDeleted"] = R.string.settings_icloud_status_iCloudDataDeleted
         m["settings.icloud.status.itemsTooLarge"] = R.string.settings_icloud_status_itemsTooLarge
         m["settings.icloud.status.newerAppVersion"] = R.string.settings_icloud_status_newerAppVersion

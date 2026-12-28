@@ -244,7 +244,7 @@ private fun TaskFormContent(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -
     ReminderOverrideSection(
         draft.reminderOverride, { value -> edit { it.copy(reminderOverride = value) } }, ReminderTarget(draft.kind.rawValue), onExplain,
     )
-    AttachmentsSection(draft.attachments, { value -> edit { it.copy(attachments = value) } }, draft.taskID)
+    AttachmentsSection(draft.attachments, { value -> edit { it.copy(attachments = value) } }, draft.taskID, editing = reordering && draft.subtasks.size > 1)
     if (!draft.isNew) {
         Section {
             ButtonRow(l10n("tasks.action.delete"), { confirmingDelete = true }, Modifier.heightIn(min = 44.dp), icon = "trash", destructive = true)

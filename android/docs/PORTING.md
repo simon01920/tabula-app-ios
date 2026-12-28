@@ -161,9 +161,14 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - `StrandedStoreMigration` does not exist here (there is only one store). `SampleContentRecord.stamps` is never missing.
 - Demo and sample tables also exist in release builds (iOS strips the translations there).
 - Sync: Drive cannot refuse an outdated write, so each phone writes one file of its own and merges the others' (`CloudSyncEngine`); iCloud
-  has one record per item. The two clouds never meet. No background sync yet: Drive has no silent push without a server.
-- Attachments: "Preview" opens another app (or the share sheet when none fits), Android has no built-in Quick Look. Reordering is in the
-  row's menu and the TalkBack actions, not by dragging. A recording stops when the app leaves the screen (Android would record silence).
+  has one record per item. The two clouds never meet. Drive has no silent push without a server: in the background a job syncs once after the
+  app was left and then every hour. The settings have a "Sign In to Google" button while no account is chosen (iOS uses the system's account).
+- Sync identity (clock node, ledger) belongs to one phone: it is not backed up, and is made anew when `ANDROID_ID` differs from the one noted
+  with it (`DeviceIdentity`). A restored phone is therefore asked the first-sync question again.
+- Android's cloud backup leaves attachments and the automatic archives out (it stops for the whole app above 25 MB); a restored attachment
+  says "Not available on this device". A transfer from phone to phone takes them along.
+- Attachments: "Preview" opens another app (or the share sheet when none fits), Android has no built-in Quick Look. A recording stops when
+  the app leaves the screen (Android would record silence).
 - `ShareError`: the localized text is `.text` (`.message` belongs to `Throwable`).
 - Widgets: the snapshot builder uses the plain size check (encode, trim, encode again); iOS counts bytes to save encodes. Same result.
 - Widgets: `localeID` is a language tag (`sk-SK`). The watch gets the snapshot bytes as one data item.

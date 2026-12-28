@@ -1390,6 +1390,7 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Periods in rows"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"Days run across the top, periods down the side."</string>
     <string name="settings_gridLayout_title" formatted="false">"Grid layout"</string>
+    <string name="settings_icloud_signIn" formatted="false">"Sign In to Google"</string>
     <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Tabula's data in Google Drive was deleted. Your data on this device is kept. Turn on Google Drive Sync to upload it again."</string>
     <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Some items are too large for Google Drive and stay on this device only."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Another device uses a newer version of Tabula. Update Tabula to sync everything."</string>

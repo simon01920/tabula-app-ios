@@ -44,4 +44,9 @@ A sign-in that closes at once almost always means a wrong SHA-1 or package name 
 - **Audience › Publish app**, otherwise only test users can sign in.
 - Mention Google Drive in the privacy policy and in Play's Data safety form (data is stored in the user's own account).
 - Google asks for a way to disconnect the account inside the app: `AuthorizationClient.revokeAccess`. Not built yet.
-- Sync runs while the app is open. A background job should be added first (note in `CloudSyncController`).
+- In the background a job syncs once after the app was left and then every hour (`CloudSyncWorker`).
+
+## Trying it without Google
+
+`android/tools/fake-drive.sh` runs the fake Drive of the tests on this computer; its head says how to build a debug app that talks to it. Release
+builds cannot (`DRIVE_TEST_SERVER` is empty there).
