@@ -179,12 +179,14 @@ class AttachmentEditorSession(private val context: Context, private val model: A
         player.stop()
         keepDraft()
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
-        val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(AttachmentFileName.pathExtension(file.name)) ?: "application/octet-stream"
+        val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(AttachmentFileName.pathExtension(file.name))
         val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK
         try {
+            // Play services takes "application/octet-stream" for a Wallet pass and closes without a word.
+            if (type == null) throw ActivityNotFoundException()
             context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, type).addFlags(flags))
         } catch (_: ActivityNotFoundException) {
-            val send = Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, uri).addFlags(flags)
+            val send = Intent(Intent.ACTION_SEND).setType(type ?: "application/octet-stream").putExtra(Intent.EXTRA_STREAM, uri).addFlags(flags)
             send.clipData = ClipData.newRawUri(null, uri)   // carries the grant through the chooser
             context.startActivity(Intent.createChooser(send, null).addFlags(flags))
         }
