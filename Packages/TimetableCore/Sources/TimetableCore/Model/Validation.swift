@@ -155,6 +155,7 @@ private struct Validator {
     let bellSchedules: [BellSchedule.ID: BellSchedule]
     let lessons: [Lesson.ID: Lesson]
     let terms: [Term.ID: Term]
+    let exams: [Exam.ID: Exam]
 
     init(db: TabulaDatabase) {
         self.db = db
@@ -163,6 +164,7 @@ private struct Validator {
         bellSchedules = Self.index(db.bellSchedules)
         lessons = Self.index(db.lessons)
         terms = Self.index(db.terms)
+        exams = Self.index(db.exams)
     }
 
     private static func index<T: SyncEntity>(_ items: [T]) -> [T.ID: T] {
@@ -190,6 +192,7 @@ private struct Validator {
         for exam in db.exams where !exam.isDeleted { check(exam) }
         for rule in db.reminderRules where !rule.isDeleted { check(rule) }
         checkAbsences()
+        for grade in db.grades where !grade.isDeleted { check(grade) }
     }
 
     // MARK: Helpers
@@ -245,6 +248,7 @@ private struct Validator {
         all += db.exams.map { (.exam, $0.id.uuid) }
         all += db.reminderRules.map { (.reminderRule, $0.id.uuid) }
         all += db.absences.map { (.absence, $0.id.uuid) }
+        all += db.grades.map { (.grade, $0.id.uuid) }
         var seen = Set<UUID>()
         for (type, id) in all where !seen.insert(id).inserted {
             add(.error, .duplicateID, Owner(type: type, id: id), field: "id")
@@ -292,6 +296,7 @@ private struct Validator {
         for item in db.exams { issues += check(item.meta, owner(item)) }
         for item in db.reminderRules { issues += check(item.meta, owner(item)) }
         for item in db.absences { issues += check(item.meta, owner(item)) }
+        for item in db.grades { issues += check(item.meta, owner(item)) }
     }
 
     // MARK: Settings
@@ -374,6 +379,34 @@ private struct Validator {
             if !absence.hasDerivedID { add(.error, .invalidValue, me, field: "id") }
             unknown(absence.lessonType, me, field: "lessonType")
         }
+    }
+
+    // MARK: Grades
+
+    /// Like an absence: a missing timetable is an error; a missing or deleted subject and a missing or deleted exam are
+    /// warnings, so one record that arrives before its subject cannot make a whole sync merge fail.
+    private mutating func check(_ grade: Grade) {
+        let me = owner(grade)
+        reference(grade.timetableID, timetables, owner: me, field: "timetableID")
+        softReference(grade.subjectID, subjects, owner: me, field: "subjectID")
+        if let subject = subjects[grade.subjectID], !subject.isDeleted, subject.timetableID != grade.timetableID {
+            add(.warning, .crossTimetableReference, me, field: "subjectID", related: grade.subjectID.uuid)
+        }
+        if let examID = grade.examID { softReference(examID, exams, owner: me, field: "examID") }
+        if !Grade.valueRange.contains(grade.valueHundredths) {
+            add(.error, .invalidValue, me, field: "valueHundredths", value: String(grade.valueHundredths))
+        }
+        if !Grade.weightRange.contains(grade.weightHundredths) {
+            add(.error, .invalidValue, me, field: "weightHundredths", value: String(grade.weightHundredths))
+        }
+    }
+
+    /// `reference`, but a missing target is only a warning.
+    private mutating func softReference<T: SyncEntity>(_ id: T.ID, _ index: [T.ID: T], owner: Owner, field: String) {
+        guard let target = index[id] else {
+            return add(.warning, .danglingReference, owner, field: field, related: id.uuid)
+        }
+        if target.isDeleted { add(.warning, .referencesDeletedEntity, owner, field: field, related: id.uuid) }
     }
 
     // MARK: Timetable
@@ -629,6 +662,10 @@ private struct Validator {
         if let subjectID = task.subjectID { reference(subjectID, subjects, owner: me, field: "subjectID") }
         if let timetableID = task.timetableID { reference(timetableID, timetables, owner: me, field: "timetableID") }
         if let link = task.linkedLesson { reference(link.lessonID, lessons, owner: me, field: "linkedLesson") }
+        if let examID = task.examID { softReference(examID, exams, owner: me, field: "examID") }
+        if let minutes = task.durationMinutes, !TaskItem.studyDurations.contains(minutes) {
+            add(.error, .invalidValue, me, field: "durationMinutes", value: String(minutes))
+        }
         unknown(task.kind, me, field: "kind")
         if case .unknown(let raw)? = task.due { add(.info, .unknownValue, me, field: "due", value: raw["kind"]?.stringValue) }
         if let rule = task.repeatRule {

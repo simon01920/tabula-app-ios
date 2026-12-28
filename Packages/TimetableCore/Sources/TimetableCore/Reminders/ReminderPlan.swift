@@ -218,7 +218,7 @@ public enum TierChangeReason: String, CaseIterable, Hashable, Sendable, Codable 
 public enum DropReason: String, CaseIterable, Hashable, Sendable, Codable {
     /// Later than the budget allows (`ReminderPlan.isSaturated`).
     case budget
-    /// Quiet hours moved it past the item's due/start time.
+    /// Quiet hours or a lesson ("Quiet During Lessons") moved it past the item's due/start time.
     case quietHoursAfterDue
     /// Its own time is already past the item's due/start time (e.g. a follow-up after the deadline).
     case afterDue
@@ -334,14 +334,16 @@ public struct PlannedNotification: Identifiable, Hashable, Sendable, Codable {
     public var ruleID: ReminderRule.ID?
     /// `true` for a follow-up ("still not done").
     public var isFollowUp: Bool
-    /// `true` when quiet hours moved it later.
+    /// `true` when quiet hours or a lesson ("Quiet During Lessons") moved it later.
     public var movedByQuietHours: Bool
+    /// The kind of item (Focus filter, STUDENT_TOOLS §2). Optional: a plan saved before it existed decodes as `nil`.
+    public var target: ReminderTarget?
 
     /// Creates a planned notification.
     public init(id: ReminderID, fireDate: Date, localFireTime: LocalDateTime, requestedTier: DeliveryTier,
                 effectiveTier: DeliveryTier, tierChanges: [TierChangeReason], content: ReminderContent,
                 threadID: String, categoryID: ReminderCategory, source: ReminderSource, ruleID: ReminderRule.ID?,
-                isFollowUp: Bool, movedByQuietHours: Bool) {
+                isFollowUp: Bool, movedByQuietHours: Bool, target: ReminderTarget? = nil) {
         self.id = id
         self.fireDate = fireDate
         self.localFireTime = localFireTime
@@ -355,6 +357,7 @@ public struct PlannedNotification: Identifiable, Hashable, Sendable, Codable {
         self.ruleID = ruleID
         self.isFollowUp = isFollowUp
         self.movedByQuietHours = movedByQuietHours
+        self.target = target
     }
 }
 

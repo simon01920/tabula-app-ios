@@ -37,10 +37,13 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - Core: `AppSettings.quietDuringLessons: Bool?` (nil = off). When on, `ReminderPlanner` treats every non-cancelled lesson of
   the live timetables as a quiet window `[start, end)`: standard and time-sensitive reminders move to the lesson's end (chained
   windows as in `QuietHoursShift`); past the item's deadline → dropped as `quietHoursAfterDue`. Loud alarms ignore it, as they
-  ignore global quiet hours. Works with rotations, overrides, breaks, DST.
+  ignore global quiet hours. Works with rotations, overrides, breaks, DST. A lesson reminder that falls into the previous
+  lesson comes at that lesson's end; when the next lesson starts right then it is dropped. Windows:
+  `LessonIntervals.merged(resolvers:in:)` (Android uses the same for Do Not Disturb).
 - iOS: `SetFocusFilterIntent` (`TABULA_APP_INTENTS` builds only, RISKS #19): parameter "Allow reminders": all / exams only /
   none; `FocusFilterAppContext(notificationFilterPredicate:)` over `UNNotificationContent.filterCriteria` = the reminder's
-  target raw value (set on every request on all builds).
+  target raw value (set on every request on all builds): `NotificationRequestSpec.filterCriteria`, carried in `userInfo`
+  (`tabula.target`) so snoozes keep it; `study` for revision sessions.
 - Settings › Notifications › "Quiet During Lessons": the switch, its footer (reminders wait until the lesson ends, loud alarms
   still ring), and on iOS a short "Silence the whole iPhone" section with the steps for a Focus schedule and the Tabula filter
   (the filter step only on builds that have it).
@@ -53,18 +56,21 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - `TaskKind.study` ("study"), `TaskItem.examID: Exam.ID?`, `TaskItem.durationMinutes: Int?` (5…600). A session is a task:
   `due = .dateTime(date, end)`, so it is overdue only after it ended; start = due − duration. Its reminder is a per-task
   override at the start (`minutesBefore(duration)`, standard tier); no homework/to-do rule applies to `.study`.
-  Not offered in the kind picker of the task editor; editing a session keeps kind, link and length. Not in share links.
+  Not offered in the kind picker of the task editor (`TaskKind.selectableValues`); editing a session keeps kind, link and
+  length. Not in share links. Not counted in a lesson's task badge (it is beside the lessons, not for one).
 - Options: number of sessions 1…20 (default: topics, else 5, never more than fit), minutes 25/45/60/90 (default 45), use free
   periods (on), after school (on), days off (off), latest end 20:00.
 - Slots, today (from now) … the day before the exam: *free period* = a gap between two consecutive non-cancelled lessons of the
   day ≥ the session length, session at the gap's start; *after school* = 60 min after the last lesson, not before 15:00; *days
-  off* (no lessons) = 10:00. Occupied time (other exams with times, other exams' sessions) is skipped. At most two sessions a
-  day, one per slot.
+  off* (no lessons) = 10:00. Lessons of every live timetable count. Occupied time (other exams with times, 60 min without
+  an end; other exams' sessions; finished sessions of this exam) is skipped: the session moves behind it if it still fits.
+  Today starts at now, rounded up to 5 minutes. At most two sessions a day, one per slot (two gaps are two slots). Only the
+  last 366 days before the exam are planned.
 - Spreading: days chosen evenly over the available days, always including the last one; free periods win over after school; a
   second session on a day only when every available day has one. Deterministic. Returns the sessions and how many did not fit.
 - Topics are dealt in order, round robin; a session without a topic revises the whole exam.
 - `DatabaseMutation.setStudyPlan(examID, sessions)`: replaces the exam's open sessions, keeps finished ones. Deleting the exam
-  deletes its open sessions (impact text says so).
+  (`DatabaseMutation.deleteExam`) deletes its open sessions (impact text says so); finished ones lose the link.
 - UI: exam detail, upcoming exams: section "Revision" with the sessions (tick, weekday/date, time range, topic) and "Plan
   Revision" / "Change Plan" → sheet with the options and a live preview; swipe removes a session; "Add N Sessions". Task
   rows, detail, Today and widgets show the time range instead of "due".
@@ -91,8 +97,10 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
   Integers, so bytes and averages are equal on both platforms. Synced and in backups; never in share links or exports.
 - Any numeric scale works (1–5, 1–6, 0–20, percent); no letters, no "best" direction, no colours for good or bad.
 - `GradeAverage`: weighted mean per subject, rounded half up to 2 decimals; overall = plain mean of the unrounded subject means.
-  Period: this term (default when a term contains today) / school year (1 Sep–31 Aug) / all; a view choice, not stored.
-- Deleting a subject or timetable deletes its grades (impact text); deleting an exam clears `examID`.
+  Period: this term (default, and offered only, when a term contains today) / school year (1 Sep–31 Aug) / all; a view
+  choice, not stored. Values out of range (damaged foreign data) are left out.
+- Deleting a subject or timetable deletes its grades (impact text); deleting an exam clears `examID`. A grade added on one
+  device while another deleted its subject or timetable is tombstoned after the sync (like orphaned absences).
 - UI: first row of the Exams tab "Grades" with the overall average (also when there are no exams) → page: average, period,
   subjects (`SubjectOrder`) with average and count → subject page: grades by date, swipe to delete, tap to edit. "+" and, on a
   finished exam, "Add Grade" → editor: subject, name, grade, weight, date. Decimal comma and point both accepted.

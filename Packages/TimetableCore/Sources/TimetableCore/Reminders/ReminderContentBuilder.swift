@@ -22,6 +22,8 @@ public enum ReminderL10n {
     /// `dueInDays` (days, date); `dueInDaysAt` (days, date, time).
     public static let taskBodies = ["dueToday", "dueTodayAt", "dueTomorrow", "dueTomorrowAt", "dueInDays", "dueInDaysAt"]
         .map { "reminder.task.\($0)" }
+    /// Revision session bodies (STUDENT_TOOLS §3): `today` (start, end), `tomorrow` (start, end), `inDays` (date, start, end).
+    public static let studyBodies = ["today", "tomorrow", "inDays"].map { "reminder.study.\($0)" }
     /// Exam bodies, same pattern and arguments: "Today", "Today at %@", "Tomorrow", "Tomorrow at %@",
     /// "In %lld days, on %@", "In %lld days, on %@ at %@".
     public static let examBodies = ["today", "todayAt", "tomorrow", "tomorrowAt", "inDays", "inDaysAt"]
@@ -41,7 +43,7 @@ public enum ReminderL10n {
     /// Every key the planner can emit (content, notices, tier-change and drop explanations, action titles).
     public static var allKeys: [String] {
         [taskTitle, examTitle, lessonTitle, followUpTitle, packTonightTitle, room]
-            + taskBodies + examBodies + lessonBodies + packTonightBodies
+            + taskBodies + studyBodies + examBodies + lessonBodies + packTonightBodies
             + [noticeSaturated, noticeAlarmLimit]
             + TierChangeReason.allCases.map(\.l10nKey)
             + DropReason.allCases.map(\.l10nKey)
@@ -65,9 +67,20 @@ enum ReminderContentBuilder {
         }
     }
 
-    static func task(title: String, due: LocalDate, time: LocalTime?, fire: LocalDate, isFollowUp: Bool) -> ReminderContent {
+    /// `start` is set for a revision session, which runs from `start` to `time`.
+    static func task(title: String, due: LocalDate, start: LocalTime? = nil, time: LocalTime?, fire: LocalDate,
+                     isFollowUp: Bool) -> ReminderContent {
         let titleText = LocalizedText(key: isFollowUp ? ReminderL10n.followUpTitle : ReminderL10n.taskTitle,
                                       args: [.string(title)])
+        if let start, let time {
+            let body: LocalizedText
+            switch RelativeDay(fire: fire, item: due) {
+            case .today: body = LocalizedText(key: "reminder.study.today", args: [.time(start), .time(time)])
+            case .tomorrow: body = LocalizedText(key: "reminder.study.tomorrow", args: [.time(start), .time(time)])
+            case .inDays: body = LocalizedText(key: "reminder.study.inDays", args: [.date(due), .time(start), .time(time)])
+            }
+            return ReminderContent(title: titleText, body: body)
+        }
         return ReminderContent(title: titleText, body: datedBody(prefix: "reminder.task.", names: ("dueToday", "dueTomorrow", "dueInDays"),
                                                                  date: due, time: time, fire: fire))
     }

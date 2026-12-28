@@ -13,7 +13,7 @@ Source of truth for the code: `Packages/TimetableCore/Sources/TimetableCore/{Cal
 
 Contents: 1 Encoding conventions · 2 Root and sync metadata · 3 Entities · 4 Embedded value types ·
 5 Vocabularies · 6 Invariants and validation · 7 Forward compatibility · 8 Not persisted · 9 Calendar semantics ·
-Appendix A localisation keys · Appendix B decisions and open questions · Appendix C absences (2026-11-27).
+Appendix A localisation keys · Appendix B decisions and open questions · Appendix C absences (2026-11-27) · Appendix D student tools (2026-12-28).
 
 ---
 
@@ -60,6 +60,7 @@ All persisted JSON goes through `TabulaJSON.makeEncoder()` / `makeDecoder()`.
 | `exams` | [`Exam`] | |
 | `reminderRules` | [`ReminderRule`] | |
 | `absences` | [`Absence`] | | Added 2026-11-27 (Appendix C). **Omitted while empty** (unlike the other arrays), so stores without absences stay byte-identical to older builds' files; an older build keeps the array as an unknown root key |
+| `grades` | [`Grade`] | | Added 2026-12-28 (Appendix D). **Omitted while empty**, like `absences` |
 
 Tombstoned entities (`meta.isDeleted == true`) stay in their array until a future garbage collection; every
 consumer must skip them. The same holds for **tombstoned children** (`TaskItem.subtasks` / `.attachments` whose
@@ -167,6 +168,7 @@ that settings created independently on two devices merge field by field. It is n
 | `syncEnabled` | Bool | | default `true` |
 | `gridLayout` | `GridLayoutStyle` | opt | `daysAsRows` · `periodsAsRows` (open; absent or unknown → `daysAsRows`). Added 2026-11-02 (human-approved schema change); older builds keep it as an unknown key |
 | `absenceTrackingEnabled`, `absenceMode`, `absenceDefaultAllowance`, `absencePeriod`, `absenceTypeAllowances`, `absenceUntrackedTypes`, `absenceSettingsCustomized` | Bool, `AbsenceMode`, Int, `AbsencePeriod`, {String: Int}, [String], Bool | opt | Absence tracking, added 2026-11-27 (human-approved). All omitted when unset; read through `absenceSettings`, written with `setAbsenceSettings(_:)` — Appendix C |
+| `quietDuringLessons` | Bool | opt | \"Quiet During Lessons\" (Appendix D); omitted when unset = off |
 
 Example (encoder output, pretty-printed; `meta` abbreviated):
 ```json
@@ -404,7 +406,7 @@ rules as `Lesson`.
 | Key | Type | Opt | Notes |
 |---|---|---|---|
 | `title` | String | | user text |
-| `kind` | `TaskKind` | | `homework` · `assignment` · `todo` (open) |
+| `kind` | `TaskKind` | | `homework` · `assignment` · `todo` · `study` (open); `study` = a revision session (Appendix D) |
 | `subjectID` | Subject.ID | opt | |
 | `timetableID` | Timetable.ID | opt | |
 | `due` | `TaskDue` | opt | `{"date":"2026-10-08","kind":"date"}` or `{"date":"2026-10-08","kind":"dateTime","time":"08:00"}`; **open** union: an unknown kind is kept and the task is treated as **undated** (no reminders, no next repetition, shared without a due date) |
@@ -416,6 +418,8 @@ rules as `Lesson`.
 | `subtasks` | [`Subtask`] | | children, written sorted by (`sortIndex`, `id`) |
 | `attachments` | [`AttachmentRef`] | | children, written sorted by (`sortIndex`, `id`) |
 | `reminderOverride` | `ReminderOverride` | opt | absent = follow matching rules |
+| `examID` | Exam.ID | opt | the exam a revision session prepares for (Appendix D) |
+| `durationMinutes` | Int | opt | length of a revision session, 5…600; it ends at `due` (Appendix D) |
 
 **Repetition (normative — `Model/TaskRepetition.swift`; changing it is a breaking change).** When a repeating task
 is completed, the app creates the next task with `TaskItem.nextOccurrence(createdAt:)`:
@@ -591,7 +595,7 @@ on users' devices, so it is a breaking change).** Let `L = max(1, length)`, `mod
 | `TimetableViewKind` | `grid`, `timeBlocks`, `day`, `tiles`, `agenda` |
 | `PeriodKind` | `lesson`, `break`, `lunch` |
 | `BreakKind` | `holiday`, `vacation`, `examPeriod`, `noSchool` |
-| `TaskKind` | `homework`, `assignment`, `todo` |
+| `TaskKind` | `homework`, `assignment`, `todo`, `study` |
 | `ExamKind` | `written`, `oral`, `test`, `quiz`, `practical`, `midterm`, `final` |
 | `AttachmentKind` | `photo`, `file`, `link`, `voiceNote` |
 | `ReminderTarget` | `homework`, `assignment`, `exam`, `lesson`, `packTonight`, `todo` |
@@ -769,6 +773,7 @@ sentence** (B15).
 | `entityType.reminderRule` | Reminder rule | " |
 | `entityType.settings` | Settings | " |
 | `entityType.absence` | Missed lesson | a record that one lesson occurrence was missed (Appendix C) |
+| `entityType.grade` | Grade | a school grade (Appendix D) |
 
 ### A.2 Validation messages — no arguments (neutral phrasing; the entity type is the separate A.1 label)
 
@@ -885,6 +890,9 @@ A.1–A.6 are Stage 1 (A.2 gained `validation.cycleWeekOutOfRange` and `validati
 | `reminder.task.dueTomorrowAt` | 1 time | Due tomorrow at %@ |
 | `reminder.task.dueInDays` | 1 days, 2 date | one: Due in %1$lld day, on %2$@<br>other: Due in %1$lld days, on %2$@ |
 | `reminder.task.dueInDaysAt` | 1 days, 2 date, 3 time | one: Due in %1$lld day, on %2$@ at %3$@<br>other: Due in %1$lld days, on %2$@ at %3$@ |
+| `reminder.study.today` | 1 start, 2 end | Revision from %1$@ to %2$@ |
+| `reminder.study.tomorrow` | 1 start, 2 end | Revision tomorrow from %1$@ to %2$@ |
+| `reminder.study.inDays` | 1 date, 2 start, 3 end | Revision on %1$@ from %2$@ to %3$@ |
 | `reminder.exam.today` | — | Today |
 | `reminder.exam.todayAt` | 1 time | Today at %@ |
 | `reminder.exam.tomorrow` | — | Tomorrow |
@@ -978,7 +986,7 @@ A.1–A.6 are Stage 1 (A.2 gained `validation.cycleWeekOutOfRange` and `validati
 | `import.notice.endTimesInferred` | — | End times were worked out from the start times. |
 | `import.notice.weekRotationDetected` | — | The days repeat, so this was read as Week A and Week B. Check which week is A. |
 
-Total: 218 keys (A.1–A.6: 106 = 12 + 13 + 5 + 2 + 52 + 22 · A.7: 18 · A.8: 43 · A.9: 27 · A.10: 24).
+Total: 222 keys (A.1–A.6: 107 = 13 + 13 + 5 + 2 + 52 + 22 · A.7: 18 · A.8: 46 · A.9: 27 · A.10: 24).
 
 ---
 
@@ -1091,3 +1099,37 @@ profile change never overwrites a choice. `Subject.absenceAllowances` ({type key
 type's raw value, `""` for no type. Allowance of a group: subject × type → (type not tracked → untracked) → type default →
 app default → unset. Validation: allowances outside 0…999 are errors; an empty `absencePeriod` range is
 `invalidDateRange`; a missing `term` is `danglingReference`.
+
+## Appendix D — Student tools (added 2026-12-28, human-approved schema change; spec: `STUDENT_TOOLS.md`)
+
+Additive and optional; `schemaVersion` stays `1`. Every key is omitted while empty or unset, so stores without it stay
+byte-identical; an older build keeps it as an unknown key. Synced and in backups; never in share payloads or exports.
+
+### D.1 `Grade` (`grade`) — root key `grades`
+
+| Key | Type | Opt | Notes |
+|---|---|---|---|
+| `timetableID` | Timetable.ID | | the subject's timetable |
+| `subjectID` | Subject.ID | | |
+| `title` | String | | user text, may be empty |
+| `valueHundredths` | Int | | the grade × 100, 0…100000; any numeric scale |
+| `weightHundredths` | Int | | the weight × 100, 1…10000 (100 = weight 1) |
+| `date` | LocalDate | | |
+| `examID` | Exam.ID | opt | the exam it was given for |
+
+- Deleting a timetable or subject tombstones its grades; deleting an exam removes the key. A grade added on one device
+  while another deleted its timetable or subject is tombstoned by `DatabaseMutation.mergeRemote`.
+- Validation: value or weight out of range and a missing timetable are errors; a missing or deleted subject or exam is a
+  warning.
+
+### D.2 Revision sessions — `TaskItem` with `kind == "study"`
+
+`due` is a `dateTime` at the session's **end** (so it is overdue only after it ended), `durationMinutes` its length,
+`examID` its exam; the start is derived (`TaskItem.studyStart`). The reminder is a `reminderOverride` with
+`minutesBefore(durationMinutes)`; no reminder rule has the target `study`. `nextOccurrence` copies both keys. Validation:
+`durationMinutes` outside 5…600 is an error, a missing or deleted exam a warning. Deleting the exam tombstones its open
+sessions; finished ones lose `examID`.
+
+### D.3 `AppSettings.quietDuringLessons`
+
+`true` = the reminder planner holds reminders until the lesson ends (`LessonIntervals`); loud alarms are exempt.

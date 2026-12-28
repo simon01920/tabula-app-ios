@@ -85,7 +85,12 @@ public struct TaskKind: OpenVocabulary {
     public static let assignment = TaskKind(rawValue: "assignment")
     public static let todo = TaskKind(rawValue: "todo")
 
-    public static let knownValues: [TaskKind] = [.homework, .assignment, .todo]
+    /// A revision session for an exam (STUDENT_TOOLS §3); made by the planner, never offered in a picker.
+    public static let study = TaskKind(rawValue: "study")
+
+    public static let knownValues: [TaskKind] = [.homework, .assignment, .todo, .study]
+    /// The kinds a user can choose for a task.
+    public static let selectableValues: [TaskKind] = [.homework, .assignment, .todo]
 }
 
 /// Kind of an exam. Open.

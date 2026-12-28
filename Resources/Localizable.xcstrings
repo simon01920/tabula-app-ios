@@ -1,6 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "a11y.grades.average" : {
+      "comment" : "VoiceOver: part of a subject's sentence on the Grades page. 1 = number such as 1.50.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "average %@"
+          }
+        }
+      }
+    },
     "a11y.lesson.absent" : {
       "comment" : "VoiceOver phrase appended to a lesson's spoken description (comma-separated list): the student marked this lesson as missed. Lowercase mid-sentence where the language allows.",
       "extractionState" : "manual",
@@ -25243,6 +25255,30 @@
         }
       }
     },
+    "editor.impact.grades" : {
+      "comment" : "Delete confirmation row (plural on arg 1): grades deleted with a subject or timetable.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld grade will be deleted"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld grades will be deleted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "editor.impact.lessons" : {
       "comment" : "Confirmation line. Plural on the number of lessons.",
       "extractionState" : "manual",
@@ -26793,6 +26829,30 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "将会发生什么"
+          }
+        }
+      }
+    },
+    "editor.impact.sessions" : {
+      "comment" : "Message when deleting an exam (plural on arg 1): its planned revision sessions that are not done yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld open revision session will be deleted too."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld open revision sessions will be deleted too."
+                }
+              }
+            }
           }
         }
       }
@@ -44899,6 +44959,18 @@
         }
       }
     },
+    "entityType.grade" : {
+      "comment" : "Name of a data type in the data check (a school grade / mark).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade"
+          }
+        }
+      }
+    },
     "entityType.lesson" : {
       "comment" : "Entity type name shown as a standalone label (e.g. next to a data-check message); never inserted into a sentence.",
       "extractionState" : "manual",
@@ -51577,6 +51649,282 @@
         }
       }
     },
+    "exams.revision.add" : {
+      "comment" : "Button that saves the plan (plural on arg 1).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Add %lld Session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Add %lld Sessions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exams.revision.afterSchool" : {
+      "comment" : "Switch: place revision sessions after the last lesson of the day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After school"
+          }
+        }
+      }
+    },
+    "exams.revision.change" : {
+      "comment" : "Button on an exam that already has planned revision sessions; opens the plan again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Plan"
+          }
+        }
+      }
+    },
+    "exams.revision.daysOff" : {
+      "comment" : "Switch: place revision sessions on days without lessons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days off"
+          }
+        }
+      }
+    },
+    "exams.revision.empty" : {
+      "comment" : "Revision section of an exam without a plan; explains the Plan Revision button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split your revision into short sessions in your free time."
+          }
+        }
+      }
+    },
+    "exams.revision.footer" : {
+      "comment" : "Footer of the plan page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessions are added to your tasks, with a reminder when each one starts. Changing the plan keeps the sessions you have finished."
+          }
+        }
+      }
+    },
+    "exams.revision.freePeriods" : {
+      "comment" : "Switch: place revision sessions in gaps between lessons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free periods"
+          }
+        }
+      }
+    },
+    "exams.revision.latestEnd" : {
+      "comment" : "Time picker label: revision sessions end at this time at the latest.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish by"
+          }
+        }
+      }
+    },
+    "exams.revision.length" : {
+      "comment" : "Picker label: how long each revision session is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Length"
+          }
+        }
+      }
+    },
+    "exams.revision.minutes" : {
+      "comment" : "Length of a revision session (plural on arg 1).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exams.revision.noTime" : {
+      "comment" : "Plan preview when not a single revision session fits.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No free time was found before the exam. Allow more times above."
+          }
+        }
+      }
+    },
+    "exams.revision.plan" : {
+      "comment" : "Button and page title: split revision for an exam into sessions in free time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan Revision"
+          }
+        }
+      }
+    },
+    "exams.revision.preview" : {
+      "comment" : "Section header above the live preview of the planned revision sessions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Plan"
+          }
+        }
+      }
+    },
+    "exams.revision.remove" : {
+      "comment" : "Swipe action on a planned revision session of an exam.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Session"
+          }
+        }
+      }
+    },
+    "exams.revision.sessions" : {
+      "comment" : "Stepper value: how many revision sessions to plan (plural on arg 1).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sessions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exams.revision.title" : {
+      "comment" : "Section of an exam's page: planned revision (study) sessions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revision"
+          }
+        }
+      }
+    },
+    "exams.revision.unplaced" : {
+      "comment" : "Notice below the plan preview (plural on arg 1): no free time was found for these.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld session doesn't fit before the exam."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sessions don't fit before the exam."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exams.revision.when" : {
+      "comment" : "Section header above the switches for free periods, after school and days off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When"
+          }
+        }
+      }
+    },
+    "exams.revision.wholeExam" : {
+      "comment" : "Preview of a revision session that has no topic: revise everything.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole exam"
+          }
+        }
+      }
+    },
     "exams.segment.history" : {
       "comment" : "Segment title on the Exams tab: past and completed exams.",
       "extractionState" : "manual",
@@ -56109,6 +56457,402 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "视图"
+          }
+        }
+      }
+    },
+    "grades.add" : {
+      "comment" : "Button: add a grade (Grades page, a subject's page, a finished exam).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Grade"
+          }
+        }
+      }
+    },
+    "grades.average" : {
+      "comment" : "Label of one subject's weighted average.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average"
+          }
+        }
+      }
+    },
+    "grades.count" : {
+      "comment" : "Number of grades of a subject (plural on arg 1).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld grade"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld grades"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "grades.editor.date" : {
+      "comment" : "Date picker label in the grade editor.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
+          }
+        }
+      }
+    },
+    "grades.editor.delete" : {
+      "comment" : "Destructive button in the grade editor.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Grade"
+          }
+        }
+      }
+    },
+    "grades.editor.delete.title" : {
+      "comment" : "Confirmation title. The buttons are Delete and Cancel.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this grade?"
+          }
+        }
+      }
+    },
+    "grades.editor.issue.noSubject" : {
+      "comment" : "Why the grade cannot be saved yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a subject to save the grade."
+          }
+        }
+      }
+    },
+    "grades.editor.issue.value" : {
+      "comment" : "Why the grade cannot be saved: the grade field is empty or invalid.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a number from 0 to 1000 with up to two decimals."
+          }
+        }
+      }
+    },
+    "grades.editor.issue.weight" : {
+      "comment" : "Why the grade cannot be saved: the weight field is empty or invalid.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a weight from 0.01 to 100."
+          }
+        }
+      }
+    },
+    "grades.editor.name" : {
+      "comment" : "Text field label: what the grade was for (optional).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "grades.editor.name.prompt" : {
+      "comment" : "Placeholder of the optional grade name: examples.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test, oral exam, project"
+          }
+        }
+      }
+    },
+    "grades.editor.subject" : {
+      "comment" : "Picker label in the grade editor.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subject"
+          }
+        }
+      }
+    },
+    "grades.editor.subject.none" : {
+      "comment" : "Subject picker of the grade editor before a choice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a subject"
+          }
+        }
+      }
+    },
+    "grades.editor.title.edit" : {
+      "comment" : "Page title when editing a grade.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Grade"
+          }
+        }
+      }
+    },
+    "grades.editor.title.new" : {
+      "comment" : "Page title when adding a grade.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Grade"
+          }
+        }
+      }
+    },
+    "grades.editor.unavailable" : {
+      "comment" : "Shown when a grade was deleted while its editor opens.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This grade can't be edited because it no longer exists."
+          }
+        }
+      }
+    },
+    "grades.editor.value" : {
+      "comment" : "Number field label: the grade itself, such as 1.5 or 92.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade"
+          }
+        }
+      }
+    },
+    "grades.editor.weight" : {
+      "comment" : "Number field label: how much the grade counts in the average.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight"
+          }
+        }
+      }
+    },
+    "grades.editor.weight.footer" : {
+      "comment" : "Footer below the weight field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A grade with weight 2 counts twice."
+          }
+        }
+      }
+    },
+    "grades.empty.message" : {
+      "comment" : "Empty state text of the Grades page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add your grades to see the average of each subject."
+          }
+        }
+      }
+    },
+    "grades.empty.period" : {
+      "comment" : "Shown when grades exist, but none in the chosen period.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No grades in this period."
+          }
+        }
+      }
+    },
+    "grades.empty.title" : {
+      "comment" : "Empty state title of the Grades page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Grades Yet"
+          }
+        }
+      }
+    },
+    "grades.overall" : {
+      "comment" : "Label of the average over all subjects.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overall Average"
+          }
+        }
+      }
+    },
+    "grades.overall.footer" : {
+      "comment" : "Footer below the overall average: it is the plain mean of the subject averages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every subject counts the same."
+          }
+        }
+      }
+    },
+    "grades.period" : {
+      "comment" : "Picker label: which grades are averaged.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Period"
+          }
+        }
+      }
+    },
+    "grades.period.all" : {
+      "comment" : "Period choice: every grade.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All"
+          }
+        }
+      }
+    },
+    "grades.period.schoolYear" : {
+      "comment" : "Period choice: grades from 1 September to 31 August.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "School Year"
+          }
+        }
+      }
+    },
+    "grades.period.term" : {
+      "comment" : "Period choice: grades of the current term or semester.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Term"
+          }
+        }
+      }
+    },
+    "grades.subjects" : {
+      "comment" : "Section header above the subjects with their averages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subjects"
+          }
+        }
+      }
+    },
+    "grades.title" : {
+      "comment" : "Row on the Exams tab and page title: the student's grades (school marks).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grades"
+          }
+        }
+      }
+    },
+    "grades.untitled" : {
+      "comment" : "Title of a grade the student gave no name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade"
+          }
+        }
+      }
+    },
+    "grades.weight" : {
+      "comment" : "A grade's weight in the average, shown when it is not 1. 1 = number such as 2 or 0.5.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight %@"
           }
         }
       }
@@ -91645,6 +92389,42 @@
         }
       }
     },
+    "reminder.study.inDays" : {
+      "comment" : "Notification body several days before a revision session. 1 = date, 2 = start time, 3 = end time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revision on %1$@ from %2$@ to %3$@"
+          }
+        }
+      }
+    },
+    "reminder.study.today" : {
+      "comment" : "Notification body at the start of a revision session for an exam. 1 = start time, 2 = end time. The title is the topic.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revision from %1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "reminder.study.tomorrow" : {
+      "comment" : "Notification body the day before a revision session. 1 = start time, 2 = end time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revision tomorrow from %1$@ to %2$@"
+          }
+        }
+      }
+    },
     "reminder.task.dueInDays" : {
       "comment" : "Task reminder body; plural on arg 1 (days), arg 2 = formatted date. Args: 1 days, 2 date.",
       "extractionState" : "manual",
@@ -117307,6 +118087,102 @@
         }
       }
     },
+    "settings.quiet.focus.header" : {
+      "comment" : "Section header: how to set up an iPhone Focus for school hours. Tabula cannot do this itself.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silence the Whole iPhone"
+          }
+        }
+      }
+    },
+    "settings.quiet.focus.intro" : {
+      "comment" : "Intro above the steps. Focus is the iOS feature name; use Apple's term in your language.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps can't silence your iPhone. A Focus with a schedule can:"
+          }
+        }
+      }
+    },
+    "settings.quiet.focus.step1" : {
+      "comment" : "Step 1. Use Apple's names for Settings and Focus in your language.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the Settings app, tap Focus and choose or create one."
+          }
+        }
+      }
+    },
+    "settings.quiet.focus.step2" : {
+      "comment" : "Step 2 of setting up a Focus.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a schedule with your school hours."
+          }
+        }
+      }
+    },
+    "settings.quiet.focus.step3" : {
+      "comment" : "Step 3, only in builds with the Focus filter. Focus Filters is the iOS name; use Apple's term.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under Focus Filters, add Tabula and choose which reminders may arrive."
+          }
+        }
+      }
+    },
+    "settings.quiet.footer" : {
+      "comment" : "Footer of the Quiet During Lessons switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders wait until the lesson ends. If that is after the due time, the reminder is skipped. Loud alarms still ring."
+          }
+        }
+      }
+    },
+    "settings.quiet.title" : {
+      "comment" : "Settings row and page title: hold reminders back while a lesson is on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiet During Lessons"
+          }
+        }
+      }
+    },
+    "settings.quiet.toggle" : {
+      "comment" : "Switch on the Quiet During Lessons page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold reminders during lessons"
+          }
+        }
+      }
+    },
     "settings.reminder-health.title" : {
       "comment" : "Navigation title of the reminders health check screen.",
       "extractionState" : "manual",
@@ -127173,6 +128049,30 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "替换"
+          }
+        }
+      }
+    },
+    "share.preview.replace.grades" : {
+      "comment" : "Added to the Replace message (plural on arg 1): grades of the replaced timetable are deleted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This also deletes %lld grade."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This also deletes %lld grades."
+                }
+              }
+            }
           }
         }
       }
@@ -141831,6 +142731,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "为某节课准备的内容"
+          }
+        }
+      }
+    },
+    "tasks.kind.study" : {
+      "comment" : "Type of a task: a planned revision (study) session for an exam.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revision"
           }
         }
       }
