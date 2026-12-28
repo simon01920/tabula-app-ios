@@ -58,7 +58,10 @@ val LocalExportAvailableHeight = compositionLocalOf<Dp?> { null }
 fun ExportAwareScroll(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     if (LocalIsExportRendering.current) BoxWithConstraints(modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalExportAvailableHeight provides maxHeight) { Column(content = content) }
-    } else Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = LocalSafeArea.current.bottom), content = content)
+    } else rememberScrollState().let { scroll ->
+        ScrollsToTop { scroll.animateScrollTo(0) }
+        Column(modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = LocalSafeArea.current.bottom), content = content)
+    }
 }
 
 /**

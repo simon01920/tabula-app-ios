@@ -82,7 +82,7 @@ private fun Modifier.trimsFirstSection(largeTitle: Boolean) = layout { measurabl
 
 /** Tapping the selected tab again scrolls its visible root page up. */
 @Composable
-private fun ScrollsToTop(scroll: suspend () -> Unit) {
+fun ScrollsToTop(scroll: suspend () -> Unit) {
     val taps = LocalTabReselect.current
     val active = LocalIsActive.current
     val seen = remember { intArrayOf(taps) }

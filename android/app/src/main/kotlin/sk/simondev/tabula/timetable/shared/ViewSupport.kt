@@ -54,7 +54,8 @@ fun ViewThatFits(axis: Orientation, vararg options: @Composable () -> Unit, modi
 fun everyMinute(): State<Instant> {
     val model = appModel
     val owner = LocalLifecycleOwner.current
-    return produceState(model.now, model, owner) {
+    // A clock change refreshes the environment: read the new time at once, not after the old minute.
+    return produceState(model.now, model, owner, model.lastEnvironmentRefreshAt) {
         if (model.isClockFixed) return@produceState
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {

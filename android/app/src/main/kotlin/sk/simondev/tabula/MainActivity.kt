@@ -27,6 +27,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The system would fade its icon out first and leave a blank frame before LaunchView's identical mark.
+        splashScreen.setOnExitAnimationListener { it.animate().alpha(0f).setDuration(150).withEndAction(it::remove) }
         enableEdgeToEdge()
         window.isNavigationBarContrastEnforced = false
         val app = application as TabulaApplication

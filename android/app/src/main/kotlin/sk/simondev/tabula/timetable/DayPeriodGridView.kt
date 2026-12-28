@@ -134,8 +134,8 @@ private fun PeriodHeader(content: GridContent, grid: DayPeriodGrid, period: Dp, 
         val current = grid.isCurrent(index, content.today, content.nowMinute)
         val label = if (row.periodID != null) GridPresentation.rowLabel(row) else null
         Column(Modifier.size(period, height), Arrangement.spacedBy(1.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-            if (label != null) { PeriodLabel(label, Font.callout.bold(), current); TimeText(row.start) }
-            else { PeriodLabel(formatter.time(row.start), Font.caption.bold(), current); TimeText(row.end) }
+            if (label != null) { PeriodLabel(label, Font.callout.bold(), current); TimeText(row.start, Modifier.padding(horizontal = 1.5.dp)) }
+            else { PeriodLabel(formatter.time(row.start), Font.caption.bold(), current); TimeText(row.end, Modifier.padding(horizontal = 1.5.dp)) }
         }
     }
 }
@@ -148,8 +148,8 @@ internal fun PeriodLabel(text: String, font: TextStyle, current: Boolean) = Text
 )
 
 @Composable
-internal fun TimeText(time: LocalTime, color: Color = Color.secondary) =
-    Text(appModel.formatter.time(time), font = Font.caption2.monospacedDigit(), color = color, maxLines = 1, minScale = .6f)
+internal fun TimeText(time: LocalTime, modifier: Modifier = Modifier, color: Color = Color.secondary) =
+    Text(appModel.formatter.time(time), modifier, font = Font.caption2.monospacedDigit(), color = color, maxLines = 1, minScale = .6f)
 
 @Composable
 private fun Table(content: GridContent, grid: DayPeriodGrid, period: Dp, row: Dp) = Box(
