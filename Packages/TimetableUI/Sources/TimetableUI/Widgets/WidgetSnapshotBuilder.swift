@@ -153,7 +153,8 @@ public enum WidgetSnapshotBuilder {
             guard let dueDate = task.due?.date else { return nil }
             return WidgetSnapshot.DueTask(id: task.id.uuid, title: shortened(task.title),
                                           subject: task.subjectID.flatMap { subjects[$0] }.map(shortened),
-                                          dueDate: dueDate, dueTime: task.due?.time, priority: task.priority)
+                                          dueDate: dueDate, dueTime: task.due?.time, startTime: task.studyStart,
+                                          priority: task.priority)
         }
         snapshot.tasks = due.compactMap { task in dueTask(task).flatMap { $0.dueDate <= horizon ? $0 : nil } }
             .prefix(maxTasks).map { $0 }

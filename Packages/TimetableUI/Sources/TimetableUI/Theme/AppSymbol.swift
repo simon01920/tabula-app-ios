@@ -66,6 +66,10 @@ public enum AppSymbol: String, CaseIterable, Sendable {
     case task = "checklist"
     /// An exam and the Exams tab.
     case exam = "graduationcap.fill"
+    /// A revision session of an exam (SF Symbols 1 / iOS 13).
+    case study = "book"
+    /// Grades (SF Symbols 1 / iOS 13).
+    case grade = "chart.bar"
     /// Overdue.
     case overdue = "exclamationmark.triangle.fill"
     /// A date: due date, exam date, calendar (also the Timetable tab).
@@ -101,6 +105,8 @@ public enum AppSymbol: String, CaseIterable, Sendable {
     // MARK: Reminders
     /// A reminder (notification).
     case reminder = "bell"
+    /// Reminders wait ("Quiet During Lessons"; SF Symbols 1 / iOS 13).
+    case quiet = "moon"
     /// A loud alarm (AlarmKit).
     case alarm = "alarm"
 

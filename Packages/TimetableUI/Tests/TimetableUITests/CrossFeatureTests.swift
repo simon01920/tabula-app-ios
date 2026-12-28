@@ -192,7 +192,7 @@ struct CrossFeatureSeedTests {
         let tasks = scenario.database.tasks
         let now = LocalDateTime(date: SampleScenarios.today, time: time(10, 20))
         let counts = TaskListModel.counts(of: tasks, now: now)
-        #expect(counts == TaskSegmentCounts(today: 1, upcoming: 4, overdue: 1, completed: 2))
+        #expect(counts == TaskSegmentCounts(today: 1, upcoming: 7, overdue: 1, completed: 3))
         let repeating = try #require(tasks.first { $0.repeatRule != nil })
         #expect(repeating.subtasks.count == 5 && repeating.subtasks.filter { $0.completedAt != nil }.count == 2)
         #expect(tasks.contains { $0.linkedLesson != nil && $0.priority == .high && $0.kind == .assignment })

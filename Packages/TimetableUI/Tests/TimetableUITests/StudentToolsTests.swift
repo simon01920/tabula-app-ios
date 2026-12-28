@@ -1,0 +1,256 @@
+import Foundation
+import Testing
+import TimetableCore
+@testable import TimetableUI
+
+// STUDENT_TOOLS §2, §3, §5 above core: deletions, the plan sheet, session texts, the grade pages and the grade editor.
+
+private func renderer(_ locale: String = "en_GB") -> LocalizedTextRenderer {
+    LocalizedTextRenderer(formatter: TimetableFormatter(locale: Locale(identifier: locale), hourCycle: .h24,
+                                                        timeZone: SampleScenarios.timeZone), lookup: EnglishCatalog.lookup)
+}
+
+private let context = CalendarContext(timeZone: SampleScenarios.timeZone, firstWeekday: .monday)
+private let today = SampleScenarios.today   // Tue 2026-10-13
+private let now = LocalDateTime(date: today, time: LocalTime("10:20")!)
+
+private func apply(_ mutation: DatabaseMutation, to database: TabulaDatabase) throws -> TabulaDatabase {
+    var clock = HybridLogicalClock(node: 0xAB)
+    clock.receive(database.latestTimestamp, now: SampleScenarios.referenceNow)
+    return try mutation.apply(to: database, clock: &clock, now: SampleScenarios.referenceNow)
+}
+
+private func subject(_ short: String, _ database: TabulaDatabase) -> Subject { database.subjects.first { $0.shortName == short }! }
+private func chemistryTest(_ database: TabulaDatabase) -> Exam {
+    database.exams.first { $0.subjectID == subject("CHE", database).id }!
+}
+
+@Suite("Revision plan")
+struct StudyPlanUITests {
+    let database = SampleScenarios.secondary().database
+
+    private func draft(_ exam: Exam, _ database: TabulaDatabase) -> StudyPlanDraft {
+        StudyPlanDraft(exam: exam, database: database, resolvers: ScheduleResolver.all(database: database, context: context), now: now)
+    }
+
+    @Test func changingThePlanReplacesOpenSessionsOnly() throws {
+        let exam = chemistryTest(database)
+        #expect(StudySessions.openCount(of: exam.id, in: database) == 3)
+        var draft = draft(exam, database)
+        #expect(draft.replacesPlan && draft.options.sessionCount == 3 && draft.options.minutes == 45)
+        draft.options.sessionCount = 5
+        draft.options.minutes = 60
+        let plan = draft.plan
+        #expect(plan.sessions.count == 5 && plan.sessions.last?.date == LocalDate("2026-10-21"))
+        let changed = try apply(try #require(draft.mutation), to: database)
+        let sessions = StudySessions.tasks(of: exam.id, in: changed)
+        #expect(sessions.filter(\.isCompleted).count == 1 && sessions.filter { !$0.isCompleted }.count == 5)
+        #expect(sessions.filter { !$0.isCompleted }.allSatisfy { $0.durationMinutes == 60 && $0.title.hasPrefix("alk") })
+        #expect(!changed.validate().contains { $0.severity == .error })
+        #expect(throws: MutationError.self) { try apply(.setStudyPlan(Exam.ID(UUID()), sessions: []), to: database) }
+    }
+
+    @Test func aNewPlanHasOneSessionPerTopic() {
+        let biology = database.exams.first { $0.subjectID == subject("BIO", database).id }!
+        let first = draft(biology, database)
+        #expect(!first.replacesPlan && first.options.sessionCount == 5)   // no topics
+        #expect(StudySessions.rows(of: first.plan, renderer: renderer()).first?.title == "Whole exam")
+        var history = biology
+        history.date = today
+        #expect(draft(history, database).mutation == nil)
+    }
+
+    @Test func deletingTheExamDeletesOpenSessionsAndUnlinksTheRest() throws {
+        let exam = chemistryTest(database)
+        var linked = database.grades.first { $0.subjectID == exam.subjectID }!
+        linked.examID = exam.id
+        let start = try apply(.upsert(linked), to: database)
+        let deleted = try apply(.deleteExam(exam.id), to: start)
+        #expect(StudySessions.tasks(of: exam.id, in: deleted).isEmpty)
+        #expect(deleted.tasks.filter { $0.kind == .study && !$0.isDeleted }.map(\.isCompleted) == [true])
+        #expect(deleted.grades.first { $0.id == linked.id }.map { $0.examID == nil && !$0.isDeleted } == true)
+        #expect(deleted.validate().allSatisfy { $0.field != "examID" })
+    }
+
+    @Test func aSessionShowsItsRangeEverywhereAndIsNotOverdueBeforeItsEnd() throws {
+        let exam = chemistryTest(database)
+        let session = StudySession(date: today, start: LocalTime("10:00")!, end: LocalTime("10:45")!, topic: "alkány")
+            .task(id: TaskItem.ID(UUID()), meta: EditorEntities.placeholderMeta, exam: exam)
+        func at(_ time: String) -> LocalDateTime { LocalDateTime(date: today, time: LocalTime(time)!) }
+        #expect(TaskListModel.segment(of: session, now: at("10:20")) == .today)
+        #expect(TaskListModel.segment(of: session, now: at("10:45")) == .today)
+        #expect(TaskListModel.segment(of: session, now: at("10:46")) == .overdue)
+
+        let range = renderer().formatter.timeRange(LocalTime("10:00")!, LocalTime("10:45")!)
+        let row = TaskRowModel(task: session, subjects: [:], now: now)
+        #expect(row.due?.text(renderer: renderer()) == "Today, \(range)")
+        #expect(row.dueLine(in: .today) == .timeOnly(LocalTime("10:45")!, from: LocalTime("10:00")!))
+        #expect(row.accessibilityParts(renderer: renderer()) == ["alkány", "Today, \(range)"])   // no "due"
+        let detail = TaskDetailModel(task: session, subjects: [:], now: now)
+        #expect(detail.kindKey == "tasks.kind.study" && detail.row.due?.start == LocalTime("10:00"))
+
+        var db = database
+        db.tasks.append(session)
+        let snapshot = WidgetSnapshotBuilder.build(database: db, now: SampleScenarios.referenceNow, context: context, tier: .free,
+                                                   locale: Locale(identifier: "en_GB"), languageCode: "en").snapshot
+        let due = try #require(snapshot.tasks.first { $0.id == session.id.uuid })
+        let line = HomeworkPresenter(renderer: renderer(), context: context).taskLine(due, isOverdue: false, today: today)
+        #expect(line.dueText == "Today, \(range)" && !line.accessibilityLabel.contains("due"))
+        #expect(try JSONDecoder().decode(WidgetSnapshot.DueTask.self, from: JSONEncoder().encode(due)) == due)
+        // Revision is no work "for" the lesson of that subject and day.
+        let lessons = try #require(ScheduleResolver(database: db, timetableID: db.timetables[0].id, context: context)).day(today).entries
+        #expect(LessonWorkIndex.make(lessons: lessons, tasks: [session], exams: []) == .empty)
+    }
+
+    @Test func rowsNameTopicDateAndState() {
+        let rows = StudySessions.rows(of: chemistryTest(database).id, in: database, now: now, renderer: renderer())
+        #expect(rows.map(\.title) == ["alkány", "alkény", "alkány", "alkény"])
+        #expect(rows.map(\.isCompleted) == [true, false, false, false] && rows.allSatisfy { !$0.isOverdue })
+        #expect(rows[0].accessibilityLabel.hasSuffix("completed") && rows[0].taskID != nil)
+    }
+
+    @Test func theEditorKeepsKindLinkAndLength() throws {
+        let session = StudySessions.tasks(of: chemistryTest(database).id, in: database)[1]
+        var draft = TaskDraft(task: session, today: today)
+        draft.title = "alkény a alkíny"
+        let saved = try #require(draft.makeTask(now: SampleScenarios.referenceNow))
+        #expect(saved.kind == .study && saved.examID == session.examID && saved.studyStart == session.studyStart)
+        #expect(!TaskQuickEntry.kinds.contains(.study) && TaskL10nKeys.kindHint(.study) == nil)
+    }
+}
+
+@Suite("Grades")
+struct GradeUITests {
+    let database = SampleScenarios.secondary().database
+
+    @Test func pageAndSubjectPage() throws {
+        let id = database.timetables[0].id
+        let model = GradesModel.make(database: database, timetableID: id, today: today, renderer: renderer())
+        #expect(model.period == .term && model.periods == GradePeriod.allCases && model.hasAnyGrade)
+        #expect(model.rows.map { $0.subject.shortName } == ["ANJ", "BIO", "CHE", "DEJ", "FYZ", "MAT", "SJL"])
+        #expect(model.rows.map(\.averageText) == ["1.00", "1.00", "2.33", "1.00", "2.33", "1.33", "1.67"])
+        #expect(model.overallText == "1.52")   // (5/3 + 4/3 + 1 + 7/3 + 7/3 + 1 + 1) / 7
+        #expect(model.rows[5].accessibilityLabel == "Matematika, average 1.33, 2 grades")
+        let german = GradesModel.make(database: database, timetableID: id, period: .all, today: today, renderer: renderer("de_DE"))
+        #expect(german.overallText == "1,52" && german.period == .all)
+
+        let page = SubjectGradesModel.make(database: database, subject: subject("MAT", database), period: .term, today: today,
+                                           renderer: renderer())
+        #expect(page.averageText == "1.33" && page.rows.map(\.title) == ["Ústna odpoveď", "Písomka 1"])
+        #expect(page.rows.map(\.valueText) == ["2", "1"] && page.rows.map(\.weightText) == [nil, "Weight 2"])
+        // After the term: no "This Term", and nothing in the new school year.
+        let later = GradesModel.make(database: database, timetableID: id, period: .term, today: LocalDate("2027-09-10")!, renderer: renderer())
+        #expect(later.period == .schoolYear && later.rows.isEmpty && later.overallText == nil && later.hasAnyGrade)
+    }
+
+    @Test func numbersParseWithCommaAndPoint() {
+        let good: [(String, Int)] = [("1", 100), ("1.5", 150), ("1,25", 125), (" 92 ", 9200), ("0", 0), ("1000", 100_000), ("１，５", 150)]
+        for (text, value) in good { #expect(GradeDraft.hundredths(from: text) == value, "\(text)") }
+        for text in ["", " ", "a", "1.", ".5", "1.234", "1,000.5", "-1", "1 5", "99999999999999999999", "½"] {
+            #expect(GradeDraft.hundredths(from: text) == nil, "\(text)")
+        }
+        for locale in ["en_GB", "sk_SK", "de_CH", "fr_FR", "ja_JP"] {
+            for value in [0, 5, 150, 125, 9150, 100_000] {
+                #expect(GradeDraft.hundredths(from: renderer(locale).formatter.hundredths(value)) == value, "\(locale) \(value)")
+            }
+        }
+    }
+
+    @Test func draftValidatesAndSaves() throws {
+        var draft = GradeDraft(newOn: today)
+        #expect(draft.issues == [.noSubject, .value] && draft.makeGrade() == nil)
+        draft.setSubject(subject("MAT", database))
+        draft.valueText = "1,5"
+        draft.weightText = "0"
+        #expect(draft.issues == [.weight])
+        draft.weightText = "0.5"
+        let grade = try #require(draft.makeGrade())
+        #expect(grade.valueHundredths == 150 && grade.weightHundredths == 50 && grade.title.isEmpty && grade.date == today)
+        let stored = try apply(.upsert(grade), to: database)
+        #expect(stored.grades.count == database.grades.count + 1 && !stored.validate().contains { $0.severity == .error })
+
+        // From a finished exam: its title, date and link.
+        let exam = database.exams.first { $0.date < today }!
+        let fromExam = GradeDraft(newOn: today, subject: subject("DEJ", database), exam: exam)
+        #expect(fromExam.title == exam.title && fromExam.date == exam.date && fromExam.examID == exam.id)
+
+        // Edit: numbers in the language's format; deleted meanwhile is not resurrected.
+        var linked = grade
+        linked.examID = exam.id
+        var edit = GradeDraft(grade: linked, formatter: renderer("sk_SK").formatter)
+        #expect(edit.valueText == "1,5" && edit.canSave && !edit.isNew)
+        edit.title = " Ústna "
+        guard case .save(let merged)? = edit.gradeForSave(stored: grade) else { Issue.record("save"); return }
+        #expect(merged.title == "Ústna" && merged.examID == nil)   // the exam was deleted meanwhile
+        var gone = grade
+        gone.meta.isDeleted = true
+        #expect(edit.gradeForSave(stored: gone) == .deletedMeanwhile && edit.gradeForSave(stored: nil) == .deletedMeanwhile)
+    }
+
+    @Test func subjectAndTimetableDeletionTakeTheGrades() throws {
+        let maths = subject("MAT", database)
+        #expect(TimetableManagement.subjectImpact(of: maths.id, in: database).grades == 2)
+        let noMaths = try apply(TimetableManagement.deleteSubjectMutation(maths.id, in: database), to: database)
+        #expect(noMaths.grades.filter(\.isDeleted).count == 2 && noMaths.grades.count == database.grades.count)
+
+        var two = database
+        var second = database.timetables[0]
+        second.id = Timetable.ID(UUID())
+        two.timetables.append(second)
+        let id = database.timetables[0].id
+        #expect(TimetableManagement.impact(of: id, in: two).grades == database.grades.count)
+        let deleted = try apply(try #require(TimetableManagement.deleteMutation(id, in: two)), to: two)
+        #expect(deleted.grades.allSatisfy(\.isDeleted) && !deleted.validate().contains { $0.severity == .error })
+    }
+
+    /// One device deletes the subject while another adds a grade to it.
+    @Test func syncCleansUpGradesOfADeletedSubject() throws {
+        let maths = subject("MAT", database)
+        let remote = try apply(TimetableManagement.deleteSubjectMutation(maths.id, in: database), to: database)
+        let grade = Grade(id: Grade.ID(UUID()), meta: EditorEntities.placeholderMeta, timetableID: maths.timetableID, subjectID: maths.id,
+                          valueHundredths: 100, date: today)
+        let local = try apply(.upsert(grade), to: database)
+        let merged = try apply(.mergeRemote(remote), to: local)
+        #expect(merged.grades.first { $0.id == grade.id }?.isDeleted == true)
+        #expect(try apply(.mergeRemote(remote), to: merged) == merged)
+    }
+
+    @Test func removingTheSampleTakesGradesAndSessions() throws {
+        let id = database.timetables[0].id
+        var bare = database
+        bare.grades = []
+        bare.tasks.removeAll { $0.kind == .study }
+        let record = SampleContent.record(for: id, in: bare)
+        let impact = SampleContent.impact(of: record, in: database)
+        // 11 grades and 3 open sessions go; the finished one stays without its links.
+        #expect(impact.addedByUser == database.grades.count + 3 && impact.unlinkedItems == 1)
+        let removed = try apply(try #require(SampleContent.removalMutation(record, in: database)), to: database)
+        #expect(!removed.grades.contains { !$0.isDeleted })
+        let left = removed.tasks.filter { !$0.isDeleted }
+        #expect(left.count == 1 && left[0].isCompleted && left[0].examID == nil && left[0].subjectID == nil)
+    }
+}
+
+@Suite("Focus filter target")
+struct ReminderTargetTests {
+    @Test func requestsAndSnoozesCarryTheTarget() throws {
+        let database = SampleScenarios.secondary().database
+        let plan = ReminderPlanner.plan(ReminderInputBuilder.input(database: database, context: context, now: SampleScenarios.referenceNow,
+                                                                   options: ReminderPlanningOptions(canScheduleAlarms: false)))
+        let builder = ReminderRequestBuilder(renderer: renderer(), context: context)
+        let requests = plan.notifications.map { builder.request(for: $0) }
+        #expect(requests.allSatisfy { $0.filterCriteria != nil } && Set(requests.map(\.filterCriteria)).isSuperset(of: ["exam", "study"]))
+        let study = try #require(requests.first { $0.filterCriteria == "study" })
+        #expect(study.title == "alkény" && study.body.hasPrefix("Revision from 15:00 to 15:45"))
+        let delivered = DeliveredNotification(requestID: study.id, title: study.title, subtitle: nil, body: study.body, interruption: .active,
+                                              threadID: study.threadID, categoryID: study.categoryID, userInfo: study.userInfo)
+        #expect(builder.snooze(delivered, until: SampleScenarios.referenceNow).filterCriteria == "study")
+        #expect(builder.testNotification(now: SampleScenarios.referenceNow).filterCriteria == nil)
+        // A plan applied by an older version has no target.
+        var old = plan.notifications[0]
+        old.target = nil
+        let json = try TabulaJSON.makeEncoder().encode(old)
+        #expect(!String(decoding: json, as: UTF8.self).contains("target"))
+        #expect(try TabulaJSON.makeDecoder().decode(PlannedNotification.self, from: json) == old)
+    }
+}

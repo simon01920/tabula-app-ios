@@ -258,13 +258,18 @@ private struct ExamFormContent: View {
             // On the one row, not the Section (a Section modifier is applied to each row, footer included).
             .confirmationDialog("exams.editor.delete.title", isPresented: $confirmingDelete, titleVisibility: .visible) {
                 Button("exams.editor.delete.confirm", role: .destructive) {
-                    if case .applied = model.apply(.delete(draft.examID)) {
+                    if case .applied = model.apply(.deleteExam(draft.examID)) {
                         dismiss()
                     } else {
                         deleteFailed = true
                     }
                 }
                 Button("editor.common.cancel", role: .cancel) {}
+            } message: {
+                let sessions = model.database.map { StudySessions.openCount(of: draft.examID, in: $0) } ?? 0
+                if sessions > 0 {
+                    Text(verbatim: model.renderer.format(key: "editor.impact.sessions", arguments: [.integer(Int64(sessions))]))
+                }
             }
         } footer: {
             if deleteFailed { Text("editor.error.failed").foregroundStyle(.red) }

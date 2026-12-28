@@ -19,6 +19,8 @@ public struct DeletionImpact: Equatable, Sendable {
     public var overrides = 0
     /// Recorded absences (deleted with the timetable).
     public var absences = 0
+    /// Grades (deleted with the timetable).
+    public var grades = 0
     /// Tasks and exams that keep existing but lose their link.
     public var linkedTasks = 0
     public var linkedExams = 0
@@ -75,6 +77,7 @@ public enum TimetableManagement {
         impact.breaks = scope.breaks.count
         impact.overrides = scope.overrides.count
         impact.absences = database.absences.filter { !$0.isDeleted && $0.timetableID == id }.count
+        impact.grades = database.grades.filter { !$0.isDeleted && $0.timetableID == id }.count
         impact.linkedTasks = database.tasks.filter { !$0.isDeleted && scope.touches(task: $0) }.count
         impact.linkedExams = database.exams.filter { !$0.isDeleted && scope.touches(exam: $0) }.count
         return impact
@@ -106,8 +109,10 @@ public enum TimetableManagement {
         for term in scope.terms { steps.append(.delete(term.id)) }
         for item in scope.breaks { steps.append(.delete(item.id)) }
         for item in scope.overrides { steps.append(.delete(item.id)) }
-        // Absences only mean something inside their timetable, so they go with it (ABSENCES.md); tasks and exams stay.
+        // Absences and grades only mean something inside their timetable, so they go with it (ABSENCES.md); tasks and
+        // exams stay.
         for item in database.absences where !item.isDeleted && item.timetableID == id { steps.append(.delete(item.id)) }
+        for item in database.grades where !item.isDeleted && item.timetableID == id { steps.append(.delete(item.id)) }
         for task in database.tasks where !task.isDeleted && scope.touches(task: task) {
             var edited = task
             if edited.timetableID == id { edited.timetableID = nil }
@@ -387,16 +392,18 @@ public enum TimetableManagement {
         return .batch(plan.renumbered.map { .upsert($0) } + [.upsert(edited)], label: "add subject")
     }
 
-    /// What deleting a subject removes: its lessons, the changes that refer to it; tasks/exams lose the link.
-    public static func subjectImpact(of id: Subject.ID, in database: TabulaDatabase) -> (lessons: Int, changes: Int, linkedItems: Int) {
+    /// What deleting a subject removes: its lessons, the changes that refer to it, its grades; tasks/exams lose the link.
+    public static func subjectImpact(of id: Subject.ID, in database: TabulaDatabase)
+        -> (lessons: Int, changes: Int, linkedItems: Int, grades: Int) {
         let lessonIDs = Set(database.lessons.filter { !$0.isDeleted && $0.subjectID == id }.map(\.id))
         let changes = database.overrides.filter { !$0.isDeleted && (refersToLesson($0.change, in: lessonIDs) || refersToSubject($0.change, id)) }
         let tasks = database.tasks.filter { !$0.isDeleted && ($0.subjectID == id || ($0.linkedLesson.map { lessonIDs.contains($0.lessonID) } ?? false)) }
         let exams = database.exams.filter { !$0.isDeleted && $0.subjectID == id }
-        return (lessonIDs.count, changes.count, tasks.count + exams.count)
+        let grades = database.grades.filter { !$0.isDeleted && $0.subjectID == id }
+        return (lessonIDs.count, changes.count, tasks.count + exams.count, grades.count)
     }
 
-    /// Deletes a subject together with its lessons and the changes that refer to it.
+    /// Deletes a subject together with its lessons, the changes that refer to it and its grades.
     public static func deleteSubjectMutation(_ id: Subject.ID, in database: TabulaDatabase) -> DatabaseMutation {
         let lessonIDs = Set(database.lessons.filter { !$0.isDeleted && $0.subjectID == id }.map(\.id))
         var steps = lessonRemovalSteps(lessonIDs, in: database, clearingSubject: id)
@@ -409,6 +416,7 @@ public enum TimetableManagement {
             edited.subjectID = nil
             steps.append(.upsert(edited))
         }
+        for grade in database.grades where !grade.isDeleted && grade.subjectID == id { steps.append(.delete(grade.id)) }
         steps.append(.delete(id))
         return .batch(steps, label: "delete subject")
     }
