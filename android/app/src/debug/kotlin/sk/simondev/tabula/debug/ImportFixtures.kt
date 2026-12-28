@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
 import sk.simondev.tabula.core.imports.*
+import sk.simondev.tabula.core.model.GridLayoutStyle
 import sk.simondev.tabula.core.support.TabulaJSON
 import sk.simondev.tabula.design.ButtonRow
 import sk.simondev.tabula.design.Section
@@ -91,6 +92,8 @@ val debugRoutes: List<AppRoute> = listOf(
         val review = ImportFixtures.review(context)
         ImportLessonEditor(review.lessons.firstOrNull { it.subject == "SAL" && it.span == 2 } ?: review.lessons[0], review.periods, 1) {}
     },
+    AppRoute("timetable.grid-long-names", RoutePlacement.TabRoot(AppTab.timetable)) { LongNamesRoute(GridLayoutStyle.daysAsRows) },
+    AppRoute("timetable.grid-periods-long-names", RoutePlacement.TabRoot(AppTab.timetable)) { LongNamesRoute(GridLayoutStyle.periodsAsRows) },
     // The iOS capture screen's "Use Sample Picture": the real pipeline on the fixture picture.
     route("import.sample") { context ->
         PhotoImportView { start -> Section { ButtonRow("Use Sample Picture (Debug)", { start(PhotoImportModel.Source.Image(ImportFixtures.image(context))) }, icon = "ladybug") } }

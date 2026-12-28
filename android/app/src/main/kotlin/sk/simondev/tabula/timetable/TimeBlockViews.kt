@@ -173,7 +173,7 @@ private fun DayCard(lesson: ResolvedLesson, fields: VisibleLessonFields, cancell
     Column(Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true).padding(end = if (hasStatus) 24.dp else 0.dp), Arrangement.spacedBy(2.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
             SubjectSymbolText(lesson.subject, Font.subheadline)
-            Text(lesson.subject.name, font = Font.subheadline.semibold(), maxLines = if (height >= 72.dp) 2 else 1, minScale = .8f, strikethrough = cancelled)
+            Text(lesson.subject.name, font = Font.subheadline.semibold(), maxLines = if (height >= 72.dp) 2 else 1, minScale = .8f, strikethrough = cancelled, hyphenates = true)
         }
         if (height >= 40.dp) {
             val range = appModel.formatter.timeRange(lesson.startTime, lesson.endTime)

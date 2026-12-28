@@ -3,6 +3,7 @@ package sk.simondev.tabula.design
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -12,6 +13,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,10 +28,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.logic.theme.AppSymbol
@@ -57,7 +62,7 @@ internal fun Modifier.marksLeading(line: VerticalAlignmentLine) = layout { measu
 
 /**
  * SwiftUI `Text(verbatim:)`; for a catalog key pass `l10n("key")`. Font and colour come from the parent when not given.
- * [minScale] is `minimumScaleFactor`, for one-line text only. [hyphenates]: a word wider than the text is divided ("Program-ming"), as SwiftUI does.
+ * [minScale] is `minimumScaleFactor`. [hyphenates]: for names in narrow places, see [DividedText].
  */
 @Composable
 fun Text(
@@ -72,13 +77,56 @@ fun Text(
     overflow: TextOverflow = TextOverflow.Ellipsis,
     hyphenates: Boolean = false,
 ) {
+    if (hyphenates && maxLines > 1) return DividedText(text, modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
+    PlainText(text, modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
+}
+
+/**
+ * A word wider than the text is divided with a hyphen ("Mathe-matics"), as SwiftUI does; it shrinks (to [minScale]) only when the lines are not enough.
+ * A word that Android cannot divide (a code, a language without patterns) shrinks until it fits.
+ */
+@Composable
+private fun DividedText(
+    text: AnnotatedString, modifier: Modifier, font: TextStyle, color: Color, align: TextAlign, maxLines: Int, strikethrough: Boolean, minScale: Float,
+    overflow: TextOverflow,
+) = BoxWithConstraints(modifier, propagateMinConstraints = true) {
+    val width = constraints.maxWidth
+    val measurer = rememberTextMeasurer()
+    val locale = LocaleList(l10nContext.resources.configuration.locales.toLanguageTags())
+    val fitted = remember(text, font, width, locale) {
+        fun layout(text: AnnotatedString, style: TextStyle) = measurer.measure(text, style, constraints = Constraints(maxWidth = width))
+        fun ends(style: TextStyle) = layout(text, style).run { List(lineCount) { getLineEnd(it) } }
+        fun scales(first: Float, step: Float) = generateSequence(first) { it - step }.takeWhile { it > minScale }.plus(minScale)
+        val words = text.text.split(' ', '\n').map(::AnnotatedString)
+        fun breaksWord(style: TextStyle) = words.any { layout(it, style).lineCount > 1 }
+        if (!breaksWord(font)) return@remember font
+        // Compose does not count the hyphen: a line that is too wide by it would lose it.
+        fun fitsWithHyphens(style: TextStyle) = ends(style).let { ends ->
+            (listOf(0) + ends).zip(ends).all { (start, end) -> measurer.measure(text.text.substring(start, end).trimEnd() + "-", style, softWrap = false).size.width <= width }
+        }
+        // The same line ends as without hyphens: Android broke the word anywhere.
+        scales(1f, .05f).map { font.copy(fontSize = font.fontSize * it, hyphens = Hyphens.Auto, localeList = locale) }
+            .firstOrNull { ends(it) != ends(it.copy(hyphens = Hyphens.None)) && fitsWithHyphens(it) }?.let { return@remember it }
+        val widest = words.maxOf { measurer.measure(it, font, softWrap = false).size.width }
+        scales(width * .99f / widest, .01f).map { font.copy(fontSize = font.fontSize * it) }.firstOrNull { !breaksWord(it) } ?: font
+    }
+    val fits = remember(fitted, text, constraints) {
+        measurer.measure(text, fitted, constraints = Constraints(maxWidth = width)).let { it.lineCount <= maxLines && it.size.height <= constraints.maxHeight }
+    }
+    PlainText(text, Modifier, fitted, color, align, maxLines, strikethrough, if (fits) 1f else minOf(1f, minScale * font.fontSize.value / fitted.fontSize.value), overflow)
+}
+
+@Composable
+private fun PlainText(
+    text: AnnotatedString, modifier: Modifier, font: TextStyle, color: Color, align: TextAlign, maxLines: Int, strikethrough: Boolean, minScale: Float,
+    overflow: TextOverflow,
+) {
     BasicText(
         text, if (LocalMarksText.current) modifier.marksLeading(TextLeading) else modifier,
         style = font.copy(
             color = color.takeOrElse { LocalContentColor.current }, textAlign = align,
             textDecoration = if (strikethrough) TextDecoration.LineThrough else null,
             fontFeatureSettings = if (LocalPlainGlyphs.current) "-calt" else font.fontFeatureSettings,
-            hyphens = if (hyphenates) Hyphens.Auto else Hyphens.Unspecified,
         ),
         maxLines = maxLines, overflow = overflow, softWrap = maxLines > 1,
         autoSize = if (minScale < 1f) TextAutoSize.StepBased(font.fontSize * minScale, font.fontSize, font.fontSize * .04f) else null,

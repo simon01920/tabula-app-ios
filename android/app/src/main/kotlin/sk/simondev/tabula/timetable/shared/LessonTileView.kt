@@ -62,7 +62,7 @@ fun LessonTileView(
     ) {
         Styled(color = foreground) {
             Column(Modifier.fillMaxWidth().padding(scaledMetric(14.dp) * if (large) 1.25f else 1f), Arrangement.spacedBy(if (compact) 4.dp else 6.dp)) {
-                val name = @Composable { m: Modifier -> Text(lesson.subject.name, m, if (large) Font.title2.semibold() else Font.headline, strikethrough = cancelled) }
+                val name = @Composable { m: Modifier -> Text(lesson.subject.name, m, if (large) Font.title2.semibold() else Font.headline, strikethrough = cancelled, hyphenates = true) }
                 if (AdaptiveLayout.isStacked) {
                     // Symbol, period number and "NOW" on their own row; the name below gets the full width.
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -141,7 +141,7 @@ fun LessonRowView(
         SubjectBadge(lesson.subject, size = 40.dp)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (isCurrent) NowMarker(size = NowMarkerSize.Small)
-            Text(lesson.subject.name, font = TypeScale.rowTitle, strikethrough = cancelled)
+            Text(lesson.subject.name, font = TypeScale.rowTitle, strikethrough = cancelled, hyphenates = true)
             Text(appModel.formatter.timeRange(lesson.startTime, lesson.endTime), font = Font.subheadline.timeStyle())
             LessonFieldLinesView(LessonFieldLines.make(lesson, visibility), quietIcons = true, inList = true)
             LessonStatusBadgeModel.make(lesson.status, reasons)?.let { LessonStatusBadge(it, inList = true) }
