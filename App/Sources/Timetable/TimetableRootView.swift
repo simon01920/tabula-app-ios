@@ -405,7 +405,7 @@ struct TimetableRootView: View {
                 exportMenuItem
                 // Phase 9 I2: the photo / PDF import (Add as new by default, never saved without approval).
                 Button { importingPhoto = true } label: {
-                    Label { Text("import.menu.photo") } icon: { Image(systemName: "doc.viewfinder") }
+                    Label { Text("import.entry.any") } icon: { Image(systemName: "doc.viewfinder") }
                 }
                 .disabled(model.isReadOnly)
             }

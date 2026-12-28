@@ -20,6 +20,8 @@ final class PhotoImportModel {
         case choosingPage(Data, pageCount: Int)
         case processing
         case review
+        /// A calendar file or link was read (`calendar`): the import preview.
+        case calendar
     }
 
     /// Where the picture comes from.
@@ -36,10 +38,12 @@ final class PhotoImportModel {
     /// What Vision saw (cell boxes for the highlights on the image).
     private(set) var table: RecognizedTable?
     var review: ImportReview?
+    /// What a calendar file or link holds (STUDENT_TOOLS.md §4).
+    private(set) var calendar: CalendarImport?
     private(set) var usedAppleIntelligence = false
     /// Catalog key of a problem to show (the capture screen stays).
     var problemKey: String?
-    /// A picked file is being read or inspected (capture screen spinner).
+    /// A picked file or a calendar is being read or inspected (spinner over the capture choices or the link page).
     private(set) var isOpeningFile = false
     /// A/B weeks: the user's answer to "Which week is A?" (`true` = this week); `nil` until answered. Approve needs it.
     var weekAIsThisWeek: Bool?
@@ -57,6 +61,12 @@ final class PhotoImportModel {
         self.image = image
         self.table = table
         self.review = review
+    }
+
+    /// A calendar that was already read (DEBUG screenshot route).
+    init(calendar: CalendarImport) {
+        stage = .calendar
+        self.calendar = calendar
     }
 
     /// The import's own pipeline; `knownSubjects` are the user's subject names (abbreviation questions).
@@ -101,6 +111,25 @@ final class PhotoImportModel {
             case .pages(let count):
                 isOpeningFile = false
                 stage = .choosingPage(data, pageCount: count)
+            }
+        }
+    }
+
+    /// A calendar file or link, straight to the import preview.
+    func open(calendar source: CalendarImport.Source, options: CalendarImport.Options) {
+        task?.cancel()
+        problemKey = nil
+        isOpeningFile = true
+        task = Task {
+            let outcome = await CalendarImport.read(source, options: options)
+            guard !Task.isCancelled else { return }
+            isOpeningFile = false
+            switch outcome {
+            case .success(let read):
+                calendar = read
+                stage = .calendar
+            case .failure(let problem):
+                problemKey = problem.key
             }
         }
     }
