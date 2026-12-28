@@ -1,10 +1,10 @@
 package sk.simondev.tabula.logic.attachments
 
+import sk.simondev.tabula.core.support.WebAddress
 import sk.simondev.tabula.core.support.characters
 import sk.simondev.tabula.core.support.isSpaceOrNewline
 import sk.simondev.tabula.core.support.characterCount
 import sk.simondev.tabula.core.support.trimBlank
-import java.net.IDN
 import java.text.Normalizer
 import java.time.Instant
 import java.time.ZoneId
@@ -115,9 +115,6 @@ object AttachmentLink {
     /** Longest accepted URL (characters). */
     const val maxLength = 2_048
 
-    private val webLink = Regex("(https?)://([^/?#]*)([^?#]*)(\\?[^#]*)?(#.*)?", RegexOption.IGNORE_CASE)
-    private val authority = Regex("(\\[[0-9A-Fa-f:.]+]|[^:\\[\\]@]+)(:[0-9]*)?")
-    private val hostName = Regex("[A-Za-z0-9_~!$&'()*+,;=-][A-Za-z0-9._~!$&'()*+,;=-]*|\\[.*]")
     private val foreignScheme = Regex("([\\p{L}\\p{M}+.-]+):(.*)")
     private val port = Regex("[0-9]+(/.*)?")
 
@@ -131,42 +128,11 @@ object AttachmentLink {
         if (text.isEmpty() || text.characterCount > maxLength) return null
         if (text.any { isSpaceOrNewline(it) || Character.getType(it).toByte().let { type -> type == Character.CONTROL || type == Character.FORMAT } }) return null
         val candidate = if ("://" in text) text else if (hasForeignScheme(text)) return null else "https://$text"
-        val (scheme, server, path, query, fragment) = webLink.matchEntire(candidate)?.destructured ?: return null
-        val (host, port) = authority.matchEntire(server)?.destructured ?: return null
-        return "$scheme://${asciiHost(host) ?: return null}$port${encoded(path)}" +
-            (if (query.isEmpty()) "" else "?" + encoded(query.drop(1))) + if (fragment.isEmpty()) "" else "#" + encoded(fragment.drop(1))
+        return WebAddress.normalized(candidate)
     }
 
     /** The host of a stored link (`"https://www.example.com/a"` → `"www.example.com"`), or null. */
-    fun host(of: String?): String? {
-        val server = of?.let { webLink.matchEntire(it) }?.groupValues?.get(2)?.substringAfterLast('@') ?: return null
-        val host = authority.matchEntire(server)?.groupValues?.get(1) ?: return null
-        return if (host.contains("xn--", ignoreCase = true)) IDN.toUnicode(host) else host
-    }
-
-    /** The host as the network uses it; null for an invalid one, or one Java would silently map to another name ("ß" → "ss"). */
-    private fun asciiHost(host: String): String? {
-        val ascii = if (host.all { it.code < 128 }) host else {
-            val normalized = Normalizer.normalize(host, Normalizer.Form.NFKC).lowercase(Locale.ROOT).replace('。', '.')
-            try {
-                IDN.toASCII(normalized).takeIf { IDN.toUnicode(it) == normalized } ?: return null
-            } catch (_: IllegalArgumentException) {
-                return null
-            }
-        }
-        return ascii.takeIf(hostName::matches)
-    }
-
-    private fun encoded(text: String): String {
-        val keepsPercent = Regex("%(?![0-9A-Fa-f]{2})").find(text) == null
-        return buildString {
-            for (byte in text.toByteArray()) {
-                val c = byte.toInt().toChar()
-                val isAllowed = c in 'a'..'z' || c in 'A'..'Z' || c in '0'..'9' || c in "-._~!$&'()*+,;=:@/?" || c == '%' && keepsPercent
-                if (isAllowed) append(c) else append("%%%02X".format(Locale.ROOT, byte))
-            }
-        }
-    }
+    fun host(of: String?): String? = of?.let(WebAddress::host)
 
     /** True when [text] starts with `<scheme>:` that is not `<host>:<port>` (e.g. `mailto:x`). */
     private fun hasForeignScheme(text: String): Boolean {
