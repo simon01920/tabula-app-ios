@@ -1,4 +1,5 @@
 // Files per scenario <s>: <s>.database.json (canonical), <s>.tabulabackup, <s>.plan.json (ReminderPlan as Codable),
+// <s>.plan-quiet.json (the same with "Quiet During Lessons"),
 // <s>.share.txt (envelope with tasks), <s>.share.json (its canonical payload), <s>.csv, <s>.ics, <s>.xlsx and
 // <s>.results.json. The last one and import.json hold results without a stable Codable form in ONE shape: an object of
 // sections, each an array of lines "TAG|field|field…". Missing = empty field, Bool = 0/1, list = joined with ";",
@@ -85,6 +86,39 @@ func absences(_ s: AbsenceSummary) -> [String] {
             }
             return line("G", group.group.subjectID.uuidString, group.group.lessonType?.rawValue, group.count, group.allowance, state)
         }
+}
+
+/// Per period: P|period|overall, S per subject average, G per grade in display order.
+func grades(_ id: Timetable.ID, _ database: TabulaDatabase, _ today: LocalDate) -> [String] {
+    GradePeriod.allCases.flatMap { period -> [String] in
+        let grades = GradeAverage.grades(of: id, in: database, period: period, today: today)
+        let summary = GradeAverage.summary(of: grades)
+        return [line("P", period.rawValue, summary.overallHundredths)]
+            + summary.subjects.map { line("S", $0.subjectID.uuidString, $0.averageHundredths, $0.count) } + grades.map { line("G", $0.id.uuidString) }
+    }
+}
+
+/// Every upcoming exam with several options: E per exam and its days, O|options|capacity|unplaced|default count, S per session.
+func studyPlans(_ database: TabulaDatabase, _ resolvers: [ScheduleResolver], _ now: LocalDateTime) -> [String] {
+    var options: [StudyPlanOptions] = []
+    for count in [1, 3, 7, 20] {
+        for minutes in StudyPlanOptions.minuteChoices {
+            options.append(StudyPlanOptions(sessionCount: count, minutes: minutes))
+            options.append(StudyPlanOptions(sessionCount: count, minutes: minutes, usesAfterSchool: false, usesDaysOff: true,
+                                            latestEnd: LocalTime(hour: 17, minute: 30)!))
+        }
+    }
+    func spans(_ spans: [Range<Int>]) -> [String] { spans.map { "\($0.lowerBound)-\($0.upperBound)" } }
+    return database.exams.filter { !$0.isDeleted && $0.date > now.date }.flatMap { exam -> [String] in
+        let days = StudyPlanner.days(for: exam, in: database, resolvers: resolvers, today: now.date)
+        return [line("E", exam.id.uuidString)] + days.map { line("D", $0.date, spans($0.lessons), spans($0.busy)) }
+            + options.flatMap { option -> [String] in
+                let plan = StudyPlanner.plan(topics: exam.topics, options: option, days: days, now: now)
+                return [line("O", option.sessionCount, option.minutes, option.usesAfterSchool, option.usesDaysOff, option.latestEnd, plan.capacity,
+                             plan.unplacedCount, StudyPlanner.defaultSessionCount(topics: exam.topics, capacity: plan.capacity))]
+                    + plan.sessions.map { line("S", $0.date, $0.start, $0.end, $0.topic) }
+            }
+    }
 }
 
 func rect(_ r: NormalizedRect?) -> String { r.map { [$0.x, $0.y, $0.width, $0.height].map(text).joined(separator: ",") } ?? "" }
@@ -263,10 +297,25 @@ if arguments.count == 4, arguments[2] == "verify" {
             "nowNext": [line("N", nowNext.at, "\(nowNext.state)", nowNext.current?.id.rawValue, nowNext.remaining,
                              nowNext.next?.id.rawValue, nowNext.untilNext)],
             "absences": absences(AbsenceCounter.summary(of: id, in: database, today: scenario.today, context: context)),
+            "grades": grades(id, database, scenario.today),
+            "studyPlans": studyPlans(database, ScheduleResolver.all(database: database, context: context), context.local(from: now)),
+            "lessonIntervals": LessonIntervals.merged(resolvers: ScheduleResolver.all(database: database, context: context),
+                                                      in: DateInterval(start: now, end: context.date(start.adding(days: 21), .midnight)))
+                .map { line("L", $0.start, $0.end) },
         ]
 
         let input = ReminderInputBuilder.input(database: database, context: context, now: now, options: .init(canScheduleAlarms: true))
         try write(TabulaJSON.makeEncoder().encode(ReminderPlanner.plan(input)), "plan.json")
+        // More reminders inside lessons than the seeds have: every kind also 100 minutes before.
+        var quiet = input
+        quiet.settings.quietDuringLessons = true
+        quiet.settings.globalQuietHours = QuietHours(start: LocalTime(hour: 6, minute: 30)!, end: LocalTime(hour: 8, minute: 10)!)
+        quiet.rules = input.rules.map { rule in
+            var rule = rule
+            rule.offsets += [.minutesBefore(100), .minutesBefore(5)]
+            return rule
+        }
+        try write(TabulaJSON.makeEncoder().encode(ReminderPlanner.plan(quiet)), "plan-quiet.json")
 
         let share = try ShareExport.makePayload(from: database, timetableID: id, includeTasks: true)
         let envelope = try ShareCodec.encode(share.payload)

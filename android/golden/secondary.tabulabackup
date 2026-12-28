@@ -1,5 +1,5 @@
 TABULA-BACKUP
-{"createdAt":1791879600000,"databaseByteCount":54937,"entityCounts":{"absence":0,"bellSchedule":2,"calendarBreak":1,"exam":3,"lesson":32,"reminderRule":4,"scheduleOverride":4,"settings":1,"subject":12,"task":8,"term":1,"timetable":1},"format":"tabula.backup","formatVersion":1,"schemaVersion":1,"sha256":"d76fe18e09fae21ab7aa858d2106badb5cea17d91dcb995e8dd03217d356b5a1"}
+{"createdAt":1791879600000,"databaseByteCount":65111,"entityCounts":{"absence":0,"bellSchedule":2,"calendarBreak":1,"exam":3,"grade":11,"lesson":32,"reminderRule":4,"scheduleOverride":4,"settings":1,"subject":12,"task":12,"term":1,"timetable":1},"format":"tabula.backup","formatVersion":1,"schemaVersion":1,"sha256":"cce032c4965df03fbd18c4626814664ccbd03d3778b5b494819b2b72f0ae6ffe"}
 {
   "bellSchedules" : [
     {
@@ -221,6 +221,195 @@ TABULA-BACKUP
         "Samova ríša",
         "Cyril a Metod"
       ]
+    }
+  ],
+  "grades" : [
+    {
+      "date" : "2026-09-22",
+      "id" : "7AB0DE30-0000-4000-8000-000000000056",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000025-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000025-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000010",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Ústna odpoveď",
+      "valueHundredths" : 100,
+      "weightHundredths" : 100
+    },
+    {
+      "date" : "2026-10-01",
+      "id" : "7AB0DE30-0000-4000-8000-000000000057",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000026-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000026-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000010",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Písomka 1",
+      "valueHundredths" : 200,
+      "weightHundredths" : 200
+    },
+    {
+      "date" : "2026-09-24",
+      "id" : "7AB0DE30-0000-4000-8000-000000000058",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000027-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000027-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000011",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Písomka 1",
+      "valueHundredths" : 100,
+      "weightHundredths" : 200
+    },
+    {
+      "date" : "2026-10-07",
+      "id" : "7AB0DE30-0000-4000-8000-000000000059",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000028-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000028-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000011",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Ústna odpoveď",
+      "valueHundredths" : 200,
+      "weightHundredths" : 100
+    },
+    {
+      "date" : "2026-09-28",
+      "id" : "7AB0DE30-0000-4000-8000-00000000005A",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000029-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000029-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000012",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Písomka 1",
+      "valueHundredths" : 100,
+      "weightHundredths" : 200
+    },
+    {
+      "date" : "2026-10-05",
+      "id" : "7AB0DE30-0000-4000-8000-00000000005B",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000030-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000030-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000013",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Písomka 1",
+      "valueHundredths" : 300,
+      "weightHundredths" : 200
+    },
+    {
+      "date" : "2026-10-09",
+      "id" : "7AB0DE30-0000-4000-8000-00000000005C",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000031-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000031-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000013",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Laboratórne cvičenie",
+      "valueHundredths" : 100,
+      "weightHundredths" : 100
+    },
+    {
+      "date" : "2026-09-29",
+      "id" : "7AB0DE30-0000-4000-8000-00000000005D",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000032-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000032-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000014",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Písomka 1",
+      "valueHundredths" : 200,
+      "weightHundredths" : 200
+    },
+    {
+      "date" : "2026-10-08",
+      "id" : "7AB0DE30-0000-4000-8000-00000000005E",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000033-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000033-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000014",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Ústna odpoveď",
+      "valueHundredths" : 300,
+      "weightHundredths" : 100
+    },
+    {
+      "date" : "2026-10-02",
+      "id" : "7AB0DE30-0000-4000-8000-00000000005F",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000034-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000034-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000015",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Ústna odpoveď",
+      "valueHundredths" : 100,
+      "weightHundredths" : 100
+    },
+    {
+      "date" : "2026-10-12",
+      "id" : "7AB0DE30-0000-4000-8000-000000000060",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000035-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000035-000000000000de30"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000016",
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "Referát – Veľká Morava",
+      "valueHundredths" : 100,
+      "weightHundredths" : 100
     }
   ],
   "lessons" : [
@@ -2033,6 +2222,175 @@ TABULA-BACKUP
       ],
       "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
       "title" : "Prečítať kapitolu Bunka"
+    },
+    {
+      "attachments" : [
+
+      ],
+      "completedAt" : 1791824400000,
+      "due" : {
+        "date" : "2026-10-12",
+        "kind" : "dateTime",
+        "time" : "15:45"
+      },
+      "durationMinutes" : 45,
+      "examID" : "7AB0DE30-0000-4000-8000-000000000046",
+      "id" : "7AB0DE30-0000-4000-8000-000000000052",
+      "kind" : "study",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000021-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000021-000000000000de30"
+      },
+      "priority" : "normal",
+      "reminderOverride" : {
+        "followUp" : {
+          "kind" : "none"
+        },
+        "isEnabled" : true,
+        "offsets" : [
+          {
+            "kind" : "minutesBefore",
+            "minutes" : 45
+          }
+        ],
+        "tier" : "standard"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000014",
+      "subtasks" : [
+
+      ],
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "alkány"
+    },
+    {
+      "attachments" : [
+
+      ],
+      "due" : {
+        "date" : "2026-10-16",
+        "kind" : "dateTime",
+        "time" : "15:45"
+      },
+      "durationMinutes" : 45,
+      "examID" : "7AB0DE30-0000-4000-8000-000000000046",
+      "id" : "7AB0DE30-0000-4000-8000-000000000053",
+      "kind" : "study",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000022-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000022-000000000000de30"
+      },
+      "priority" : "normal",
+      "reminderOverride" : {
+        "followUp" : {
+          "kind" : "none"
+        },
+        "isEnabled" : true,
+        "offsets" : [
+          {
+            "kind" : "minutesBefore",
+            "minutes" : 45
+          }
+        ],
+        "tier" : "standard"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000014",
+      "subtasks" : [
+
+      ],
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "alkény"
+    },
+    {
+      "attachments" : [
+
+      ],
+      "due" : {
+        "date" : "2026-10-19",
+        "kind" : "dateTime",
+        "time" : "15:45"
+      },
+      "durationMinutes" : 45,
+      "examID" : "7AB0DE30-0000-4000-8000-000000000046",
+      "id" : "7AB0DE30-0000-4000-8000-000000000054",
+      "kind" : "study",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000023-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000023-000000000000de30"
+      },
+      "priority" : "normal",
+      "reminderOverride" : {
+        "followUp" : {
+          "kind" : "none"
+        },
+        "isEnabled" : true,
+        "offsets" : [
+          {
+            "kind" : "minutesBefore",
+            "minutes" : 45
+          }
+        ],
+        "tier" : "standard"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000014",
+      "subtasks" : [
+
+      ],
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "alkány"
+    },
+    {
+      "attachments" : [
+
+      ],
+      "due" : {
+        "date" : "2026-10-21",
+        "kind" : "dateTime",
+        "time" : "15:45"
+      },
+      "durationMinutes" : 45,
+      "examID" : "7AB0DE30-0000-4000-8000-000000000046",
+      "id" : "7AB0DE30-0000-4000-8000-000000000055",
+      "kind" : "study",
+      "meta" : {
+        "createdAt" : "001791783000000-0000000024-000000000000de30",
+        "fieldClocks" : {
+
+        },
+        "isDeleted" : false,
+        "updatedAt" : "001791783000000-0000000024-000000000000de30"
+      },
+      "priority" : "normal",
+      "reminderOverride" : {
+        "followUp" : {
+          "kind" : "none"
+        },
+        "isEnabled" : true,
+        "offsets" : [
+          {
+            "kind" : "minutesBefore",
+            "minutes" : 45
+          }
+        ],
+        "tier" : "standard"
+      },
+      "subjectID" : "7AB0DE30-0000-4000-8000-000000000014",
+      "subtasks" : [
+
+      ],
+      "timetableID" : "7AB0DE30-0000-4000-8000-000000000001",
+      "title" : "alkény"
     }
   ],
   "terms" : [

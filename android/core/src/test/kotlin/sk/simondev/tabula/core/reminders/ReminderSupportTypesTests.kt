@@ -78,7 +78,7 @@ class ReminderSupportTypesTests {
     @Test fun l10nKeysAreUniqueAndCoverEverythingEmitted() {
         val keys = ReminderL10n.allKeys
         keys.toSet().size shouldBe keys.size
-        keys.size shouldBe 43
+        keys.size shouldBe 46
         expect(keys.all { it.startsWith("reminder.") })
         val maths = F.subject(1, "Math")
         val lessons = listOf(F.lesson(1, date = "2026-10-08", start = "08:00", end = "08:45", subject = maths, room = "1", bring = listOf("x")),

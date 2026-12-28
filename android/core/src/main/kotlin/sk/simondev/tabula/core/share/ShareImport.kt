@@ -41,7 +41,7 @@ data class ShareImportedTimetable(
         val db = into
         val existing = (
             listOf(db.settings) + db.timetables + db.subjects + db.bellSchedules + db.lessons + db.terms + db.breaks + db.overrides +
-                db.tasks + db.exams + db.reminderRules + db.absences
+                db.tasks + db.exams + db.reminderRules + db.absences + db.grades
             ).mapTo(HashSet()) { it.id.uuid }
         if (!allIDs.all(existing::add)) throw ShareError.IdCollision
         return db.copy(

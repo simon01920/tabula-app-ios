@@ -108,7 +108,8 @@ object ShareExport {
 
             fun belongs(timetableID: EntityID<Timetable>?, subjectID: EntityID<Subject>?) =
                 timetableID == ttID || (timetableID == null && subjectID != null && subjectID in subjectIndex)
-            val tasks = own(db.tasks) { !it.isCompleted && belongs(it.timetableID, it.subjectID) }
+            // Revision sessions are the sender's own plan.
+            val tasks = own(db.tasks) { !it.isCompleted && it.kind != TaskKind.study && belongs(it.timetableID, it.subjectID) }
             val exams = own(db.exams) { !it.isCompleted && belongs(it.timetableID, it.subjectID) }
             limit(ShareCollection.tasks, tasks)
             limit(ShareCollection.exams, exams)

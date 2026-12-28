@@ -29,6 +29,8 @@ data class TabulaDatabase(
     val reminderRules: List<ReminderRule> = emptyList(),
     /** Missed lessons. Synced and backed up; never shared or exported. */
     val absences: List<Absence> = emptyList(),
+    /** Grades. Synced and backed up; never shared or exported. */
+    val grades: List<Grade> = emptyList(),
     /** Keys written by a newer app version. Entries of entities that are no longer in the database are ignored on encode. */
     val unknownFields: UnknownFields = UnknownFields(),
 ) : JSONEncodable {
@@ -50,8 +52,8 @@ data class TabulaDatabase(
         members["settings"] = json(settings)
         for (collection in EntityCollection.all) {
             val entities = collection.get(this)
-            // Absent while empty, so stores without absences stay byte-identical to those of older builds.
-            if (collection.key == "absences" && entities.isEmpty()) continue
+            // Absent while empty, so stores without them stay byte-identical to those of older builds.
+            if (collection.key in omittedWhenEmpty && entities.isEmpty()) continue
             members[collection.key] = JSONValue.Array(entities.sortedBy { it.id }.map(::json))
         }
         return JSONValue.Object(members)
@@ -87,6 +89,8 @@ data class TabulaDatabase(
     companion object : JSONDecodable<TabulaDatabase> {
         /** The schema version written by this app version. */
         const val currentSchemaVersion = TimetableCoreInfo.schemaVersion
+
+        private val omittedWhenEmpty = setOf("absences", "grades")
 
         /** The root keys this version knows. */
         internal val rootKeys: Set<String> = setOf("schemaVersion", "settings") + EntityCollection.all.map { it.key }
@@ -140,6 +144,7 @@ class EntityCollection<E : SyncEntity> internal constructor(
             EntityCollection(Exam::class, "exams", Exam, { it.exams }, { db, items -> db.copy(exams = items) }),
             EntityCollection(ReminderRule::class, "reminderRules", ReminderRule, { it.reminderRules }, { db, items -> db.copy(reminderRules = items) }),
             EntityCollection(Absence::class, "absences", Absence, { it.absences }, { db, items -> db.copy(absences = items) }),
+            EntityCollection(Grade::class, "grades", Grade, { it.grades }, { db, items -> db.copy(grades = items) }),
         )
     }
 }

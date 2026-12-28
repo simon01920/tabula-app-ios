@@ -115,6 +115,7 @@ private class Validator(private val db: TabulaDatabase) {
     private val bellSchedules = index(db.bellSchedules)
     private val lessons = index(db.lessons)
     private val terms = index(db.terms)
+    private val exams = index(db.exams)
 
     /** The first entity per ID wins. */
     private fun <T : SyncEntity> index(items: List<T>): Map<UUID, T> = items.asReversed().associateBy { it.id.uuid }
@@ -138,6 +139,7 @@ private class Validator(private val db: TabulaDatabase) {
         db.exams.live().forEach(::check)
         db.reminderRules.live().forEach(::check)
         checkAbsences()
+        db.grades.live().forEach(::check)
     }
 
     // Helpers
@@ -286,6 +288,32 @@ private class Validator(private val db: TabulaDatabase) {
             if (!absence.hasDerivedID) add(error, Code.invalidValue, me, "id")
             unknown(absence.lessonType, me, "lessonType")
         }
+    }
+
+    // Grades
+
+    /**
+     * Like an absence: a missing timetable is an error; a missing or deleted subject and a missing or deleted exam are warnings, so one
+     * record that arrives before its subject cannot make a whole sync merge fail.
+     */
+    private fun check(grade: Grade) {
+        val me = owner(grade)
+        reference(grade.timetableID, timetables, me, "timetableID")
+        softReference(grade.subjectID, subjects, me, "subjectID")
+        val subject = subjects[grade.subjectID.uuid]
+        if (subject != null && !subject.isDeleted && subject.timetableID != grade.timetableID) {
+            add(warning, Code.crossTimetableReference, me, "subjectID", related = grade.subjectID)
+        }
+        grade.examID?.let { softReference(it, exams, me, "examID") }
+        if (grade.valueHundredths !in Grade.valueRange) add(error, Code.invalidValue, me, "valueHundredths", value = grade.valueHundredths)
+        if (grade.weightHundredths !in Grade.weightRange) add(error, Code.invalidValue, me, "weightHundredths", value = grade.weightHundredths)
+    }
+
+    /** [reference], but a missing target is only a warning. */
+    private fun <T : SyncEntity> softReference(id: EntityID<T>, index: Map<UUID, T>, owner: Owner, field: String) {
+        val target = index[id.uuid]
+        if (target == null) add(warning, Code.danglingReference, owner, field, related = id)
+        else if (target.isDeleted) add(warning, Code.referencesDeletedEntity, owner, field, related = id)
     }
 
     // Timetable
@@ -512,6 +540,8 @@ private class Validator(private val db: TabulaDatabase) {
         task.subjectID?.let { reference(it, subjects, me, "subjectID") }
         task.timetableID?.let { reference(it, timetables, me, "timetableID") }
         task.linkedLesson?.let { reference(it.lessonID, lessons, me, "linkedLesson") }
+        task.examID?.let { softReference(it, exams, me, "examID") }
+        task.durationMinutes?.let { if (it !in TaskItem.studyDurations) add(error, Code.invalidValue, me, "durationMinutes", value = it) }
         unknown(task.kind, me, "kind")
         (task.due as? TaskDue.Unknown)?.let { add(info, Code.unknownValue, me, "due", value = it.raw["kind"]?.stringValue) }
         task.repeatRule?.let {

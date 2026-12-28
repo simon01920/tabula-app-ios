@@ -79,7 +79,8 @@ fun TaskItem.nextOccurrence(createdAt: HLCTimestamp): TaskItem? {
                 meta, it.title, completedAt = null, sortIndex = it.sortIndex,
             )
         },
-        reminderOverride = reminderOverride,
+        reminderOverride = reminderOverride, examID = examID,
+        durationMinutes = durationMinutes,
     )
 }
 

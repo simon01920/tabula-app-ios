@@ -99,7 +99,11 @@ value class TaskKind(override val rawValue: String) : OpenVocabulary {
         val homework = TaskKind("homework")
         val assignment = TaskKind("assignment")
         val todo = TaskKind("todo")
-        override val knownValues = listOf(homework, assignment, todo)
+        /** A revision session for an exam; made by the planner, never offered in a picker. */
+        val study = TaskKind("study")
+        override val knownValues = listOf(homework, assignment, todo, study)
+        /** The kinds a user can choose for a task. */
+        val selectableValues = listOf(homework, assignment, todo)
     }
 }
 

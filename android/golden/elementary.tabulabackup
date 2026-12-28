@@ -1,5 +1,5 @@
 TABULA-BACKUP
-{"createdAt":1791879600000,"databaseByteCount":32368,"entityCounts":{"absence":0,"bellSchedule":1,"calendarBreak":0,"exam":1,"lesson":23,"reminderRule":4,"scheduleOverride":2,"settings":1,"subject":9,"task":1,"term":1,"timetable":1},"format":"tabula.backup","formatVersion":1,"schemaVersion":1,"sha256":"dcde771cb819012081a3a6b7cd8f3aba99139ec330f13b53471a068e87f684de"}
+{"createdAt":1791879600000,"databaseByteCount":32368,"entityCounts":{"absence":0,"bellSchedule":1,"calendarBreak":0,"exam":1,"grade":0,"lesson":23,"reminderRule":4,"scheduleOverride":2,"settings":1,"subject":9,"task":1,"term":1,"timetable":1},"format":"tabula.backup","formatVersion":1,"schemaVersion":1,"sha256":"dcde771cb819012081a3a6b7cd8f3aba99139ec330f13b53471a068e87f684de"}
 {
   "bellSchedules" : [
     {

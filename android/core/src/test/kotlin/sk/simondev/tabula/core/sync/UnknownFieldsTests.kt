@@ -95,7 +95,8 @@ class UnknownFieldsTests {
         fun properties(type: Class<*>) = type.declaredFields.filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }.map { it.name }.toSet() - notPersisted
         val db = Fixture.fullDatabase()
         val absence = Absence(Fixture.meta(), db.timetables[0].id, db.lessons[0].id, date("2026-10-05"), db.subjects[0].id)
-        val entities = db.copy(absences = listOf(absence)).allEntities.toList()
+        val grade = Grade(SyncFixture.id(950), Fixture.meta(), db.timetables[0].id, db.subjects[0].id, valueHundredths = 150, date = date("2026-10-05"))
+        val entities = db.copy(absences = listOf(absence), grades = listOf(grade)).allEntities.toList()
         entities.map { it.entityType }.toSet() shouldBe EntityType.entries.toSet()
         for (entity in entities) {
             val catalog = EntityFieldCatalog.fieldKeys(entity.entityType) + EntityFieldCatalog.identityKeys

@@ -35,7 +35,7 @@ class DomainModelDocTests {
         all shouldBe lists.flatten()
         all.toSet().size shouldBe all.size
         expect("Total: ${all.size} keys" in doc, "Appendix A total must be ${all.size}")
-        listOf(ScheduleL10n.allKeys.size, ReminderL10n.allKeys.size, CoreL10n.shareKeys.size) shouldBe listOf(18, 43, 27)
+        listOf(ScheduleL10n.allKeys.size, ReminderL10n.allKeys.size, CoreL10n.shareKeys.size) shouldBe listOf(18, 46, 27)
     }
 
     @Test fun everyEntityTypeAndUnionKindIsDocumented() {
