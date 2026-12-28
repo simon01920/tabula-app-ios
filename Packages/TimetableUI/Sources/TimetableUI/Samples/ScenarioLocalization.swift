@@ -82,6 +82,7 @@ public enum ScenarioLocalization {
             db.tasks[i].notes = opt(db.tasks[i].notes)
             for s in db.tasks[i].subtasks.indices { db.tasks[i].subtasks[s].title = text(db.tasks[i].subtasks[s].title) }
         }
+        for i in db.grades.indices { db.grades[i].title = text(db.grades[i].title) }
         for i in db.exams.indices {
             db.exams[i].title = text(db.exams[i].title)
             db.exams[i].room = opt(db.exams[i].room)

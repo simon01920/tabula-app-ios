@@ -171,7 +171,7 @@ public struct HomeworkPresenter: Sendable {
             parts.append(spokenDue)   // "2 days overdue"
         } else {
             if isOverdue { parts.append(renderer.string(forKey: "a11y.task.overdue")) }
-            parts.append(renderer.format(key: "a11y.task.due", arguments: [.text(spokenDue)]))
+            parts.append(task.startTime == nil ? renderer.format(key: "a11y.task.due", arguments: [.text(spokenDue)]) : spokenDue)
         }
         if task.priority >= .high { parts.append(renderer.string(forKey: TaskL10nKeys.priorityAccessibility(task.priority))) }
         return HomeworkDisplay.TaskLine(id: task.id, title: task.title, subject: task.subject, dueText: visible,
@@ -184,7 +184,7 @@ public struct HomeworkPresenter: Sendable {
     func dueText(_ task: WidgetSnapshot.DueTask, isOverdue: Bool, today: LocalDate, spoken: Bool) -> String {
         let formatter = renderer.formatter
         let delta = today.days(to: task.dueDate)
-        let time = task.dueTime.map { [CatalogArgument.text(formatter.time($0))] }
+        let time = task.dueTime.map { [CatalogArgument.text(formatter.time($0, from: task.startTime))] }
         if delta < 0 {
             return renderer.format(key: "tasks.due.overdueDays", arguments: [.integer(Int64(-delta))])
         }

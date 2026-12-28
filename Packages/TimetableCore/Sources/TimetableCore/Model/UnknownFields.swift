@@ -29,7 +29,7 @@ public enum EntityFieldCatalog {
                     "timeZoneMode", "appearance", "palettePackID", "globalQuietHours", "timeSensitivePolicy",
                     "alarmPolicy", "syncEnabled", "gridLayout", "absenceTrackingEnabled", "absenceMode",
                     "absenceDefaultAllowance", "absencePeriod", "absenceTypeAllowances", "absenceUntrackedTypes",
-                    "absenceSettingsCustomized"]
+                    "absenceSettingsCustomized", "quietDuringLessons"]
         case .timetable:
             return ["name", "emoji", "enabledDays", "rotation", "rotationWeekStart", "timeStructure", "fieldVisibility",
                     "defaultView", "density", "palettePackID", "sortIndex"]
@@ -49,7 +49,8 @@ public enum EntityFieldCatalog {
             return ["timetableID", "date", "change"]
         case .task:
             return ["title", "kind", "subjectID", "timetableID", "due", "linkedLesson", "priority", "notes",
-                    "repeatRule", "completedAt", "subtasks", "attachments", "reminderOverride"]
+                    "repeatRule", "completedAt", "subtasks", "attachments", "reminderOverride", "examID",
+                    "durationMinutes"]
         case .exam:
             return ["timetableID", "subjectID", "title", "kind", "date", "start", "end", "room", "building",
                     "topics", "notes", "reminderOverride", "completedAt"]
@@ -57,6 +58,8 @@ public enum EntityFieldCatalog {
             return ["target", "offsets", "followUp", "tier", "quietHours", "isEnabled", "origin"]
         case .absence:
             return ["timetableID", "lessonID", "date", "subjectID", "lessonType"]
+        case .grade:
+            return ["timetableID", "subjectID", "title", "valueHundredths", "weightHundredths", "date", "examID"]
         }
     }
 
@@ -301,6 +304,7 @@ extension TabulaDatabase {
         case .exam: return Set(exams.map(\.id.uuid))
         case .reminderRule: return Set(reminderRules.map(\.id.uuid))
         case .absence: return Set(absences.map(\.id.uuid))
+        case .grade: return Set(grades.map(\.id.uuid))
         }
     }
 

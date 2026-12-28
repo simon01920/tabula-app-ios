@@ -96,6 +96,11 @@ public struct TimetableFormatter: Sendable {
                                                                   calendar: utcCalendar, timeZone: utc))
     }
 
+    /// `end` alone, or the range from `start` (a revision session).
+    func time(_ end: LocalTime, from start: LocalTime?) -> String {
+        start.map { timeRange($0, end) } ?? time(end)
+    }
+
     // MARK: Dates
 
     /// A calendar date.

@@ -175,12 +175,14 @@ struct ShareImportPreview: View {
         model.renderer.format(key: key, arguments: [.integer(Int64(value))])
     }
 
-    /// The Replace message, plus a full sentence when the replaced timetable's recorded absences go with it.
+    /// The Replace message, plus a full sentence when the replaced timetable's recorded absences or grades go with it.
     private var replaceMessage: String {
         let message = replaceText("share.preview.replace.message")
         guard let id = replaceTarget?.id, let database = model.database else { return message }
-        let absences = TimetableManagement.impact(of: id, in: database).absences
-        return absences == 0 ? message : message + "\n\n" + count("share.preview.replace.absences", absences)
+        let impact = TimetableManagement.impact(of: id, in: database)
+        return ([message]
+            + (impact.absences == 0 ? [] : [count("share.preview.replace.absences", impact.absences)])
+            + (impact.grades == 0 ? [] : [count("share.preview.replace.grades", impact.grades)])).joined(separator: "\n\n")
     }
 
     private func replaceText(_ key: String) -> String {

@@ -218,6 +218,29 @@ extension SampleScenarios {
                              start: periods[4].start, end: periods[4].end, room: "214",
                              topics: ["Samova ríša", "Cyril a Metod"]))
 
+        // 8. Student tools (STUDENT_TOOLS §3, §5), appended for the same reason: a revision plan for the Chemistry test
+        // (four sessions after school, the first one done) and the term's grades (1 is best; tests count twice).
+        let chemistry = db.exams.first { $0.subjectID == subjects["CHE"]!.id }!
+        for (day, topic) in [(12, "alkány"), (16, "alkény"), (19, "alkány"), (21, "alkény")] {
+            var session = StudySession(date: d(2026, 10, day), start: t(15), end: t(15, 45), topic: topic)
+                .task(id: ids.next(), meta: meta(), exam: chemistry)
+            if day == 12 { session.completedAt = eveningBefore }
+            db.tasks.append(session)
+        }
+        let grades: [(short: String, title: String, value: Int, weight: Int, date: LocalDate)] = [
+            ("SJL", "Ústna odpoveď", 1, 1, d(2026, 9, 22)), ("SJL", "Písomka 1", 2, 2, d(2026, 10, 1)),
+            ("MAT", "Písomka 1", 1, 2, d(2026, 9, 24)), ("MAT", "Ústna odpoveď", 2, 1, d(2026, 10, 7)),
+            ("ANJ", "Písomka 1", 1, 2, d(2026, 9, 28)), ("FYZ", "Písomka 1", 3, 2, d(2026, 10, 5)),
+            ("FYZ", "Laboratórne cvičenie", 1, 1, d(2026, 10, 9)), ("CHE", "Písomka 1", 2, 2, d(2026, 9, 29)),
+            ("CHE", "Ústna odpoveď", 3, 1, d(2026, 10, 8)), ("BIO", "Ústna odpoveď", 1, 1, d(2026, 10, 2)),
+            ("DEJ", "Referát – Veľká Morava", 1, 1, yesterday),
+        ]
+        for grade in grades {
+            db.grades.append(Grade(id: ids.next(), meta: meta(), timetableID: timetable.id,
+                                   subjectID: subjects[grade.short]!.id, title: grade.title,
+                                   valueHundredths: grade.value * 100, weightHundredths: grade.weight * 100, date: grade.date))
+        }
+
         return SecondaryScenario(answers: answers, onboardedDatabase: onboarded, database: db, context: context,
                                  timetable: timetable, regularBell: regularBell, shortBell: shortBell,
                                  overrideDate: overrideDate, onboardingInstant: onboardingInstant)

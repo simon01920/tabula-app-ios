@@ -264,7 +264,7 @@ struct HomeworkPresentationTests {
         #expect(shown.lines.first?.isOverdue == true)
         #expect(shown.lines.first?.title.hasPrefix("Laboratórny protokol") == true)
         #expect(shown.lines.dropFirst().allSatisfy { !$0.isOverdue })
-        #expect(shown.lines.count == 5)
+        #expect(shown.lines.count == 7)   // two revision sessions within the week
     }
 }
 

@@ -5,8 +5,8 @@
 // What "Remove" deletes (`SampleContent.removalMutation`):
 //   - the sample timetable and its children: subjects, bell schedules, lessons, terms, timetable-scoped holidays and
 //     changes (everything whose `timetableID` is the sample timetable);
-//   - the sample task and exam onboarding created (by recorded ID);
-//   - absences recorded on the sample timetable (always the user's own: counted in `addedByUser`).
+//   - the sample task and exam onboarding created (by recorded ID), the exam with its open revision sessions;
+//   - absences and grades recorded on the sample timetable (always the user's own: counted in `addedByUser`).
 // What it never deletes: other timetables and their children, global holidays (no timetable), reminder rules, the
 // settings, and every task / exam the user created. A user task or exam that points at the sample timetable, one of
 // its subjects or lessons keeps existing and only loses that link (the same rule as deleting a timetable in the
@@ -154,7 +154,11 @@ public enum SampleContent {
     public static func impact(of record: SampleContentRecord, in database: TabulaDatabase) -> RemovalImpact {
         let scope = Scope(timetableID: Timetable.ID(record.timetableID), database: database)
         var impact = RemovalImpact()
-        impact.addedByUser = scope.childIDs.subtracting(record.childIDs).count
+        // Open revision sessions of a sample exam go with it (`deleteExam`).
+        let sessions = Set(record.examIDs.flatMap { id in
+            StudySessions.tasks(of: Exam.ID(id), in: database).filter { !$0.isCompleted }.map(\.id.uuid)
+        }).subtracting(record.taskIDs)
+        impact.addedByUser = scope.childIDs.subtracting(record.childIDs).count + sessions.count
         if let recorded = record.stamps {
             var current = scope.stamps
             for task in database.tasks where !task.isDeleted && record.taskIDs.contains(task.id.uuid) {
@@ -166,7 +170,7 @@ public enum SampleContent {
             impact.changedByUser = current.filter { id, stamp in recorded[id].map { $0 != stamp } ?? false }.count
         }
         impact.unlinkedItems = database.tasks.filter {
-            !$0.isDeleted && !record.taskIDs.contains($0.id.uuid) && scope.touches(task: $0)
+            !$0.isDeleted && !record.taskIDs.contains($0.id.uuid) && !sessions.contains($0.id.uuid) && scope.touches(task: $0)
         }.count + database.exams.filter {
             !$0.isDeleted && !record.examIDs.contains($0.id.uuid) && scope.touches(exam: $0)
         }.count
@@ -187,6 +191,7 @@ public enum SampleContent {
         for item in scope.breaks { steps.append(.delete(item.id)) }
         for item in scope.overrides { steps.append(.delete(item.id)) }
         for item in scope.absences { steps.append(.delete(item.id)) }
+        for item in scope.grades { steps.append(.delete(item.id)) }
         for task in database.tasks where !task.isDeleted {
             if record.taskIDs.contains(task.id.uuid) {
                 steps.append(.delete(task.id))
@@ -200,7 +205,7 @@ public enum SampleContent {
         }
         for exam in database.exams where !exam.isDeleted {
             if record.examIDs.contains(exam.id.uuid) {
-                steps.append(.delete(exam.id))
+                steps.append(.deleteExam(exam.id))
             } else if scope.touches(exam: exam) {
                 var edited = exam
                 if edited.timetableID == timetableID { edited.timetableID = nil }
@@ -226,6 +231,8 @@ public enum SampleContent {
         let overrides: [ScheduleOverride]
         /// Absences are always the user's own (onboarding creates none), so they count as `addedByUser`.
         let absences: [Absence]
+        /// Grades: like absences.
+        let grades: [Grade]
         let timetableID: Timetable.ID
         let lessonIDs: Set<Lesson.ID>
         let subjectIDs: Set<Subject.ID>
@@ -239,6 +246,7 @@ public enum SampleContent {
             breaks = database.breaks.filter { !$0.isDeleted && $0.timetableID == timetableID }
             overrides = database.overrides.filter { !$0.isDeleted && $0.timetableID == timetableID }
             absences = database.absences.filter { !$0.isDeleted && $0.timetableID == timetableID }
+            grades = database.grades.filter { !$0.isDeleted && $0.timetableID == timetableID }
             lessonIDs = Set(lessons.map(\.id))
             subjectIDs = Set(subjects.map(\.id))
         }
@@ -255,6 +263,7 @@ public enum SampleContent {
             for item in breaks { result[item.id.uuid] = item.meta.updatedAt }
             for item in overrides { result[item.id.uuid] = item.meta.updatedAt }
             for item in absences { result[item.id.uuid] = item.meta.updatedAt }
+            for item in grades { result[item.id.uuid] = item.meta.updatedAt }
             return result
         }
 

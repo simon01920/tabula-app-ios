@@ -182,6 +182,7 @@ public struct LessonWorkIndex: Equatable, Sendable {
     /// The occurrence `task` belongs to (rules 1 and 2), if it is among the indexed lessons.
     static func occurrence(of task: TaskItem, byLink: [LessonLink: OccurrenceID],
                            anchor: (LocalDate, Subject.ID) -> OccurrenceID?) -> OccurrenceID? {
+        if task.kind == .study { return nil }   // revision happens beside the lessons, not for one
         if let link = task.linkedLesson, let linked = byLink[link] { return linked }
         guard let subjectID = task.subjectID, let date = task.due?.date else { return nil }
         return anchor(date, subjectID)

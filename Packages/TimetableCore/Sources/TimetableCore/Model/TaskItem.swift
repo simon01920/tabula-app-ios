@@ -38,13 +38,20 @@ public struct TaskItem: SyncEntity {
     public var attachments: [AttachmentRef]
     /// Per-task reminder override; `nil` = follow the matching `ReminderRule`s.
     public var reminderOverride: ReminderOverride?
+    /// The exam a revision session prepares for (`kind == .study`, STUDENT_TOOLS §3); omitted when `nil`.
+    public var examID: Exam.ID?
+    /// Length of a revision session, which ends at `due` (`studyDurations`); omitted when `nil`.
+    public var durationMinutes: Int?
+
+    /// Valid values of `durationMinutes`.
+    public static let studyDurations = 5...600
 
     /// Creates a task.
     public init(id: ID, meta: EntityMeta, title: String, kind: TaskKind = .homework, subjectID: Subject.ID? = nil,
                 timetableID: Timetable.ID? = nil, due: TaskDue? = nil, linkedLesson: LessonLink? = nil,
                 priority: TaskPriority = .normal, notes: String? = nil, repeatRule: RepeatRule? = nil,
                 completedAt: Date? = nil, subtasks: [Subtask] = [], attachments: [AttachmentRef] = [],
-                reminderOverride: ReminderOverride? = nil) {
+                reminderOverride: ReminderOverride? = nil, examID: Exam.ID? = nil, durationMinutes: Int? = nil) {
         self.id = id
         self.meta = meta
         self.title = title
@@ -60,14 +67,23 @@ public struct TaskItem: SyncEntity {
         self.subtasks = subtasks
         self.attachments = attachments
         self.reminderOverride = reminderOverride
+        self.examID = examID
+        self.durationMinutes = durationMinutes
     }
 
     /// `true` when `completedAt` is set.
     public var isCompleted: Bool { completedAt != nil }
 
+    /// When a revision session starts: its length before the due time. `nil` for every other task, and when the length is
+    /// invalid or reaches back over midnight (the session then shows its end as a plain due time).
+    public var studyStart: LocalTime? {
+        guard kind == .study, let minutes = durationMinutes, Self.studyDurations.contains(minutes) else { return nil }
+        return due?.time?.adding(minutes: -minutes)
+    }
+
     private enum CodingKeys: String, CodingKey {
         case id, meta, title, kind, subjectID, timetableID, due, linkedLesson, priority, notes, repeatRule,
-             completedAt, subtasks, attachments, reminderOverride
+             completedAt, subtasks, attachments, reminderOverride, examID, durationMinutes
     }
 
     /// Encodes with children in canonical order (`sortIndex`, then `id`).
@@ -89,6 +105,8 @@ public struct TaskItem: SyncEntity {
         try container.encode(attachments.sorted { ($0.sortIndex, $0.id) < ($1.sortIndex, $1.id) },
                              forKey: .attachments)
         try container.encodeIfPresent(reminderOverride, forKey: .reminderOverride)
+        try container.encodeIfPresent(examID, forKey: .examID)
+        try container.encodeIfPresent(durationMinutes, forKey: .durationMinutes)
     }
 }
 

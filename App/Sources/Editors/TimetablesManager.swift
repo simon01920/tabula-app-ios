@@ -275,7 +275,8 @@ struct TimetablesManagerView: View {
                        ImpactRow(id: "changes", key: "editor.impact.dayChanges", count: impact.overrides),
                        ImpactRow(id: "tasks", key: "editor.impact.linkedTasks", count: impact.linkedTasks),
                        ImpactRow(id: "exams", key: "editor.impact.linkedExams", count: impact.linkedExams),
-                       ImpactRow(id: "absences", key: "editor.impact.absences", count: impact.absences)],
+                       ImpactRow(id: "absences", key: "editor.impact.absences", count: impact.absences),
+                       ImpactRow(id: "grades", key: "editor.impact.grades", count: impact.grades)],
                 note: "editor.timetables.delete.note", action: "editor.timetables.delete") {
                     if let mutation = TimetableManagement.deleteMutation(id, in: database) { run(mutation) }
                 }

@@ -22,18 +22,21 @@ public struct TaskDueDescription: Equatable, Sendable {
     public let kind: Kind
     /// The due time of a `dateTime` due (not shown for overdue-by-days).
     public let time: LocalTime?
+    /// Start of a revision session (`TaskItem.studyStart`): `text` then shows the range from it to `time`.
+    public let start: LocalTime?
     /// The day it was described from: an `onDate` in this year drops the year (Opus L1 / D15: "Oct 21", not
     /// "Oct 21, 2026"). `nil` keeps the full date.
     public let today: LocalDate?
 
-    public init(kind: Kind, time: LocalTime?, today: LocalDate? = nil) {
+    public init(kind: Kind, time: LocalTime?, start: LocalTime? = nil, today: LocalDate? = nil) {
         self.kind = kind
         self.time = kind.isOverdueDays ? nil : time
+        self.start = self.time == nil ? nil : start
         self.today = today
     }
 
     /// `nil` for a task without a (known) due date.
-    public static func make(due: TaskDue?, today: LocalDate) -> TaskDueDescription? {
+    public static func make(due: TaskDue?, start: LocalTime? = nil, today: LocalDate) -> TaskDueDescription? {
         guard let due, let date = due.date else { return nil }
         let delta = today.days(to: date)
         let kind: Kind
@@ -44,7 +47,7 @@ public struct TaskDueDescription: Equatable, Sendable {
         case 2...6: kind = .inDays(delta)
         default: kind = .onDate(date)
         }
-        return TaskDueDescription(kind: kind, time: due.time, today: today)
+        return TaskDueDescription(kind: kind, time: due.time, start: start, today: today)
     }
 
     /// The catalog key of the phrase (see `TaskL10nKeys.dueKeys`).
@@ -64,7 +67,7 @@ public struct TaskDueDescription: Equatable, Sendable {
 
     /// The arguments of `catalogKey`'s format.
     public func arguments(formatter: TimetableFormatter) -> [CatalogArgument] {
-        let timeText = time.map { [CatalogArgument.text(formatter.time($0))] } ?? []
+        let timeText = time.map { [CatalogArgument.text(formatter.time($0, from: start))] } ?? []
         switch kind {
         case .today, .tomorrow: return timeText
         case .inDays(let days): return [.integer(Int64(days))] + timeText
@@ -85,13 +88,14 @@ public struct TaskDueDescription: Equatable, Sendable {
     /// date-only due of that day shows nothing and a timed one only the time. Everything else keeps the full phrase.
     public enum Line: Equatable, Sendable {
         case full(TaskDueDescription)
-        case timeOnly(LocalTime)
+        /// `from`: the start of a revision session.
+        case timeOnly(LocalTime, from: LocalTime? = nil)
     }
 
     /// The line to show under `section` (`nil` section = no grouping: always the full phrase); `nil` = show nothing.
     public func line(in section: TaskSection?) -> Line? {
         switch (section, kind) {
-        case (.today?, .today), (.tomorrow?, .tomorrow): return time.map(Line.timeOnly)
+        case (.today?, .today), (.tomorrow?, .tomorrow): return time.map { .timeOnly($0, from: start) }
         default: return .full(self)
         }
     }
@@ -134,7 +138,7 @@ public struct TaskRowModel: Identifiable, Equatable, Sendable {
         isCompleted = task.isCompleted
         isOverdue = TaskListModel.segment(of: task, now: now) == .overdue
         subject = task.subjectID.flatMap { subjects[$0] }.flatMap { $0.isDeleted ? nil : SubjectSummary($0) }
-        due = TaskDueDescription.make(due: task.due, today: now.date)
+        due = TaskDueDescription.make(due: task.due, start: task.studyStart, today: now.date)
         priority = task.priority
         let liveSubtasks = task.subtasks.filter { !$0.meta.isDeleted }
         subtasksTotal = liveSubtasks.count
@@ -172,7 +176,7 @@ public struct TaskRowModel: Identifiable, Equatable, Sendable {
                 parts.append(text)
             } else {
                 if isOverdue { parts.append(renderer.string(forKey: "a11y.task.overdue")) }
-                parts.append(renderer.format(key: "a11y.task.due", arguments: [.text(text)]))
+                parts.append(due.start == nil ? renderer.format(key: "a11y.task.due", arguments: [.text(text)]) : text)
             }
         }
         if showsPriorityBadge { parts.append(renderer.string(forKey: TaskL10nKeys.priorityAccessibility(priority))) }
