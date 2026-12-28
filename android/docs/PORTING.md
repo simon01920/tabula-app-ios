@@ -192,6 +192,11 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - The live countdown in a complication is written by the watch face, in the watch's language, not the app's.
 - Not standalone (`com.google.android.wearable.standalone` false), as the Apple Watch app: it only shows what the phone sends.
 - Shared with `:wear` and therefore moved: `IcuTextFormats` and the launcher icon are in `:design` (minSdk 30), `WidgetPreviewSample` in `:logic`.
+- Shell: changing Android's "Display size" recreates the activity (Compose keeps old measurements otherwise). Saved data stays, an open sheet
+  closes and an unsaved draft in it is lost. Rotation, folding, text size, theme and language keep everything open.
+- Timetable: a sideways swipe that a scrolling grid already uses does not also turn the week (iOS does both).
+- Share links (`https://<domain>/t`, `/c/…`) open the import screen directly. Android verifies the domain only after it serves
+  `/.well-known/assetlinks.json` with the signing key; until then such links open in the browser.
 
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
