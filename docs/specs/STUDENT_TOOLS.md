@@ -15,11 +15,15 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - Sources. OpenHolidays (`https://openholidaysapi.org`: `/PublicHolidays`, `/SchoolHolidays`, `/Subdivisions`, parameters
   `countryIsoCode`, `languageIsoCode`, `validFrom`, `validTo`) for AD AL AT BE BG BR BY CH CZ DE EE ES FR HR HU IE IT LI LT
   LU LV MC MD MT MX NL PL PT RO RS SE SI SK SM VA ZA. Nager.Date (`https://date.nager.at/api/v3/PublicHolidays/{year}/{cc}`)
-  for its other countries (204 codes, static list in core), public holidays only.
+  for its other countries (204 codes, static list in core), public holidays only. It is also asked when OpenHolidays fails or
+  has no public holidays (Spain had none for 2027 in December 2026).
 - Window: today … today + 12 months (Nager: both calendar years, then cut). No hemisphere or school-year assumption.
-- Country preselected from the device region. A region picker appears when `/Subdivisions` returns any. A holiday matches the
-  chosen region when it is nationwide or one of its subdivision codes equals the region or is an ancestor (`code + "-"`
-  prefix). Without a chosen region, regional entries are listed unticked.
+- Country preselected from the device region. A region picker appears when `/Subdivisions` returns any (two levels; Belgium:
+  `/Groups`, its communities). A holiday matches the chosen region when it is nationwide or one of its codes equals the region
+  or is an ancestor (`code + "-"` prefix). Listed unticked: regional entries without a chosen region, entries for only a part of
+  the region (Czech districts, Dutch municipalities), for some schools (`groups` such as "DE-MV-BBS", `comment`; both are
+  added to the name) and half days. Entries of other regions are left out. Not days off, so skipped: types other than
+  Public/School ("EndOfLessons", "BackToSchool", "Optional").
 - Result `HolidayCandidate`: name, `LocalDateRange`, kind (`.holiday` public, `.vacation` school), `isRegional`,
   `isSelected`, `isAlreadyAdded` (a live break of this timetable or a global one has the same range). Entries that touch no
   enabled weekday of the timetable are left out (footer says so). Sorted by start, end, name. Names are cleaned and cut to the
@@ -73,17 +77,22 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - RFC 5545 reader: folding, escapes, `DTSTART/DTEND/DURATION`, `TZID` (IANA, common Windows names, VTIMEZONE
   `X-LIC-LOCATION`; unknown → the timetable's zone + notice), UTC, floating, `RRULE` DAILY/WEEKLY (INTERVAL, BYDAY, UNTIL, COUNT,
   WKST), `RDATE`, `EXDATE`, `RECURRENCE-ID` replacements, `STATUS:CANCELLED`. Other frequencies: the first occurrence only + notice.
-  All-day events are left out and counted. Limits: 5 MB, 20 000 occurrences, 200 000 lines, 3 years; over → typed error.
-  Hostile input never crashes or hangs.
+  All-day events are left out and counted. Limits: 5 MB, 20 000 occurrences, 200 000 lines; over → typed error. Period: one year
+  before today to two years after it (a rule without an end needs a last date); what lies outside is left out + notice. A cut-off
+  or wrongly nested file is an error, never half a timetable. Hostile input never crashes or hangs.
+- Times become wall-clock times of the timetable's zone. A `TZID` with another offset is converted + notice.
 - Occurrences → `SharePayloadV1` (free-form times): group by subject, type, place, weekday, start, end. Lesson type words
   (existing `ImportVocabulary`) are taken out of the title. Weekly run → one lesson with a date range; strictly alternating ISO
-  weeks → week A/B; days on which every expected lesson is missing → a "No school" break; other holes → split the range.
-  **Invariant (property-tested): the imported timetable resolves to exactly the occurrences of the file.** An event over midnight
+  weeks (at least three dates) → week A/B, by ISO number or strictly every second week, whichever needs fewer lessons (they
+  differ after a 53-week year); days on which every expected lesson is missing and no other takes place → a "No school" break
+  (expected = a lesson present in more than two thirds of its weeks); other holes → split the range.
+  **Invariant (property-tested): the imported timetable resolves to exactly the occurrences of the file in the period.** The
+  description (teacher) is not read. An event over midnight
   is left out + counted. Colours from the classic palette.
 - Then the existing `ShareImportPreview` (Add as New / Replace with backup). Nothing is saved before it.
 - UI: `ImportCaptureChoices` gets a section "Calendar" with "Calendar File (.ics)" and "Calendar Link", so every import entry has
   it. Link sheet: paste field, `webcal://` and `http://` become `https://`, same transport rules as §1 with 5 MB; the link may be private: never
-  logged or stored. Footer: this is a one-time copy; later changes at the university do not arrive by themselves.
+  logged or stored. A link with a user name or password is refused. Footer: this is a one-time copy; later changes at the university do not arrive by themselves.
 
 ## 5. Grades — `TimetableCore/Model/Grade.swift`, `Schedule/GradeAverage.swift`
 - `Grade: SyncEntity` (`EntityType.grade`, root key `grades`): `timetableID`, `subjectID`, `title` (may be empty),

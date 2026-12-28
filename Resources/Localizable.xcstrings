@@ -60649,6 +60649,54 @@
         }
       }
     },
+    "holidays.notice.noPublic" : {
+      "comment" : "Find Holidays page: the service answered with an empty list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No public holidays were found for the next 12 months."
+          }
+        }
+      }
+    },
+    "holidays.notice.noSchool" : {
+      "comment" : "Find Holidays page: no source has school holidays of this country. %@ = country name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No school holidays are available for %@. Add them by hand."
+          }
+        }
+      }
+    },
+    "holidays.notice.publicFailed" : {
+      "comment" : "Find Holidays page: the service for public holidays did not answer; what arrived is shown below.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public holidays could not be loaded completely. Try again later."
+          }
+        }
+      }
+    },
+    "holidays.notice.schoolFailed" : {
+      "comment" : "Find Holidays page: the service for school holidays did not answer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "School holidays could not be loaded. Try again later."
+          }
+        }
+      }
+    },
     "import.ai.footer.available" : {
       "comment" : "Settings › Import, footer under the Apple Intelligence status when it is available.",
       "extractionState" : "manual",
@@ -61569,6 +61617,210 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "添加课程表"
+          }
+        }
+      }
+    },
+    "import.calendar.error.damaged" : {
+      "comment" : "Calendar import error: the file ends too early or its structure is broken.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar file is incomplete or damaged. Download it again."
+          }
+        }
+      }
+    },
+    "import.calendar.error.noLessons" : {
+      "comment" : "Calendar import error: the file is fine but has no event that could be a lesson.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No lessons were found in this calendar. All-day events and past years are left out."
+          }
+        }
+      }
+    },
+    "import.calendar.error.notACalendar" : {
+      "comment" : "Calendar import error: the file or link is something else, often a web page or a sign-in form.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not a calendar file. Look for an iCal, ICS or subscription link at your school. A link to a web page does not work."
+          }
+        }
+      }
+    },
+    "import.calendar.error.tooLarge" : {
+      "comment" : "Calendar file import error: over 5 MB or too many events, subjects or lessons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This calendar is too large for one timetable. Export a shorter period or fewer courses and try again."
+          }
+        }
+      }
+    },
+    "import.calendar.link.hasLogin" : {
+      "comment" : "Calendar link sheet: links such as https://name:password@school.example are refused.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link contains a user name or password. Use a calendar link without one."
+          }
+        }
+      }
+    },
+    "import.calendar.link.notALink" : {
+      "comment" : "Calendar link sheet: the pasted text is not a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not a web address. Paste the whole calendar link."
+          }
+        }
+      }
+    },
+    "import.calendar.notice.allDay" : {
+      "comment" : "Calendar import notice. Number of events (plural).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld all-day event was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld all-day events were left out."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "import.calendar.notice.convertedTimeZone" : {
+      "comment" : "Calendar import notice. %@ = time zone identifier such as Europe/London.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Times were converted from the time zone %@ to yours. Check them."
+          }
+        }
+      }
+    },
+    "import.calendar.notice.onlyPeriod" : {
+      "comment" : "Calendar import notice: the file has older lessons or repeats without an end. %1$@ = first date, %2$@ = last date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only lessons from %1$@ to %2$@ were imported."
+          }
+        }
+      }
+    },
+    "import.calendar.notice.overMidnight" : {
+      "comment" : "Calendar import notice. Number of events (plural).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld event that goes past midnight was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld events that go past midnight were left out."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "import.calendar.notice.unknownTimeZone" : {
+      "comment" : "Calendar import notice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar uses an unknown time zone, so its times were not converted. Check them."
+          }
+        }
+      }
+    },
+    "import.calendar.notice.unreadable" : {
+      "comment" : "Calendar import notice. Number of events (plural).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld event without a name, start or end was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld events without a name, start or end were left out."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "import.calendar.notice.unsupportedRepeat" : {
+      "comment" : "Calendar import notice. Number of events (plural). Daily and weekly repetition is supported.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld event repeats in a way that is not supported, for example monthly. Only its first date was imported."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld events repeat in a way that is not supported, for example monthly. Only their first dates were imported."
+                }
+              }
+            }
           }
         }
       }
