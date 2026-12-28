@@ -303,9 +303,11 @@ private fun TimetableContent(
                         else if (kind == TimetableViewKind.tiles || stacked) {
                             val bell = model.database?.bellSchedules?.firstOrNull { it.id == day.bellScheduleID && !it.isDeleted }
                             val items = remember(resolution, bell, now) { TodayState.timeline(day.entries, resolution, bell, now) }
+                            // Keyed by the day: a new day starts at its top.
+                            val scroll = key(day.date) { rememberScrollState() }
+                            ScrollsToTop { scroll.animateScrollTo(0) }
                             Column(
-                                // Keyed by the day: a new day starts at its top.
-                                key(day.date) { Modifier.fillMaxSize().verticalScroll(rememberScrollState()) }
+                                Modifier.fillMaxSize().verticalScroll(scroll)
                                     .padding(start = 16.dp + safe.start, end = 16.dp + safe.end, top = 12.dp, bottom = 12.dp + safe.bottom + 24.dp),
                                 Arrangement.spacedBy(10.dp),
                             ) { TimelineItemsView(items, timetable.fieldVisibility, onOpen, if (kind == TimetableViewKind.tiles) LessonTileSize.large else LessonTileSize.regular, timetable.density) }

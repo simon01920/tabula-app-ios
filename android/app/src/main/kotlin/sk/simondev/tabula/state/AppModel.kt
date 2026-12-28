@@ -133,7 +133,8 @@ class AppModel(val environment: AppEnvironment) {
     private var dayRolloverTask: Job? = null
     private var derivedInputs: DerivedStateInputs? = null
     private var derivedFingerprint: EnvironmentFingerprint? = null
-    private var lastEnvironmentRefreshAt: Instant? = null
+    var lastEnvironmentRefreshAt by mutableStateOf<Instant?>(null)
+        private set
     private var sceneWasInBackground = true
     private val observers = mutableListOf<(AppModelChange) -> Unit>()
 

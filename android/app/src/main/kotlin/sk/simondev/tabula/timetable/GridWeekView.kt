@@ -86,7 +86,7 @@ private fun Gutter(content: GridContent, tops: List<Dp>, heights: List<Dp>, gutt
             if (row.isLessonRow) {
                 val current = layout.columns.any { it.date == content.today } && content.nowMinute in row.start.minuteOfDay until row.end.minuteOfDay
                 GridPresentation.rowLabel(row)?.let { PeriodLabel(it, Font.callout.bold(), current) }
-                TimeText(row.start, Color.primary)
+                TimeText(row.start, color = Color.primary)
                 if (!content.isCompact) TimeText(row.end)
             } else if (row.kind == PeriodKind.lunch) Icon("fork.knife", font = Font.caption2, color = Color.secondary)
         }

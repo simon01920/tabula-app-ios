@@ -33,8 +33,9 @@ fun WeekDayStrip(strip: WeekStripModel, modifier: Modifier = Modifier, onSelect:
     strip.days.forEach { day ->
         val source = remember { MutableInteractionSource() }
         val pressed by source.collectIsPressedAsState()
+        val label = WeekStripModel.accessibilityLabel(day, appModel.renderer)
         Box(
-            Modifier.weight(1f).heightIn(min = 44.dp).selectable(day.isSelected, source, null, role = Role.Tab) { haptics.selection(); onSelect(day.date) }.alpha(if (pressed) .5f else 1f),
+            Modifier.weight(1f).heightIn(min = 44.dp).selectable(day.isSelected, source, null, role = Role.Tab) { haptics.selection(); onSelect(day.date) }.semantics { contentDescription = label }.alpha(if (pressed) .5f else 1f),
             Alignment.Center,
         ) { DayColumnHeader(day, showsSelection = true) }
     }
@@ -45,10 +46,11 @@ fun WeekDayStrip(strip: WeekStripModel, modifier: Modifier = Modifier, onSelect:
 fun DayColumnHeader(day: WeekStripDay, modifier: Modifier = Modifier, showsSelection: Boolean = false) {
     val model = appModel
     val selected = showsSelection && day.isSelected
-    val label = WeekStripModel.accessibilityLabel(day, model.renderer)
+    // In the strip the button around it has the sentence.
+    val label = if (showsSelection) null else WeekStripModel.accessibilityLabel(day, model.renderer)
     val fill = if (selected) Color.secondary.copy(alpha = .1f) else if (!showsSelection && day.isToday) Color.ink.copy(alpha = .12f) else Color.Transparent
     Column(
-        modifier.clearAndSetSemantics { contentDescription = label }.background(fill, ContinuousShape(12.dp)).padding(vertical = 4.dp),
+        modifier.clearAndSetSemantics { if (label != null) contentDescription = label }.background(fill, ContinuousShape(12.dp)).padding(vertical = 4.dp),
         Arrangement.spacedBy(3.dp), Alignment.CenterHorizontally,
     ) {
         Text(
