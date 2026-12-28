@@ -95,3 +95,10 @@ exams@secondary@hu
 exams.editor@secondary@hu
 onboarding@empty@hu
 onboarding.times@empty@hu
+grades@secondary
+grades.subject@secondary
+grades.editor@secondary
+grades@university
+exams.detail@university
+exams.plan-revision@secondary
+exams.plan-revision@university
