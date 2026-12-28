@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.util.Log
@@ -76,7 +77,8 @@ class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
         val description = plain(content.description)
         val tap = PendingIntent.getActivity(this, 0, Intent(this, WatchActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val image = (content.symbol ?: AppSymbol.date.rawValue.takeIf { content.title == null })?.let { AppSymbol.drawable(it) }
-            ?.let { MonochromaticImage.Builder(Icon.createWithResource(this, it)).build() }
+            // White: the drawings are black, and not every watch face tints what it gets.
+            ?.let { MonochromaticImage.Builder(Icon.createWithResource(this, it).setTint(Color.WHITE)).build() }
         val lesson = content.lesson.takeIf { live }
         val style = if (content.countsMinutes) TimeDifferenceStyle.SHORT_DUAL_UNIT else TimeDifferenceStyle.STOPWATCH
         fun counting(template: String? = null) = lesson?.let {
