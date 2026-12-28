@@ -142,16 +142,19 @@ private struct TaskFormContent: View {
         Section {
             EditorTitleField(promptKey: "tasks.field.title.prompt", text: $draft.title, singleLine: false,
                              missingHintKey: TaskDraft.Issue.titleEmpty.l10nKey)
-            Picker(selection: $draft.kind) {
-                ForEach(kindOptions, id: \.rawValue) { kind in
-                    if let key = TaskL10nKeys.kind(kind) {
-                        Text(LocalizedStringKey(key)).tag(kind)
-                    } else {
-                        Text(verbatim: kind.rawValue).tag(kind)
+            // A revision session stays one: its kind is not offered for change (STUDENT_TOOLS §3).
+            if draft.kind != .study {
+                Picker(selection: $draft.kind) {
+                    ForEach(kindOptions, id: \.rawValue) { kind in
+                        if let key = TaskL10nKeys.kind(kind) {
+                            Text(LocalizedStringKey(key)).tag(kind)
+                        } else {
+                            Text(verbatim: kind.rawValue).tag(kind)
+                        }
                     }
+                } label: {
+                    Text("tasks.field.kind")
                 }
-            } label: {
-                Text("tasks.field.kind")
             }
             if let key = TaskL10nKeys.kindHint(draft.kind) {   // D5 / U2-2: what the type means, in one line
                 Text(LocalizedStringKey(key)).font(.footnote).foregroundStyle(.secondary)
@@ -181,7 +184,32 @@ private struct TaskFormContent: View {
         draft.nextLesson = TaskSupport.nextLesson(subjectID: draft.subjectID, model: model)
     }
 
+    @ViewBuilder
     private var dueSection: some View {
+        if draft.kind == .study && draft.dueMode == .dateTime {
+            sessionTimeSection
+        } else {
+            plainDueSection
+        }
+    }
+
+    /// A session's due time is its END; the start follows from its length.
+    private var sessionTimeSection: some View {
+        let minutes = model.database?.tasks.first { $0.id == draft.taskID }?.durationMinutes
+        return Section {
+            DateRow(titleKey: "tasks.field.date", date: $draft.dueDate)
+            if let minutes, let start = draft.dueTime.adding(minutes: -minutes) {
+                LabeledContent {
+                    Text(verbatim: model.formatter.time(start))
+                } label: {
+                    Text("tasks.editor.study.start")
+                }
+            }
+            TimeRow(titleKey: "tasks.editor.study.end", time: $draft.dueTime)
+        }
+    }
+
+    private var plainDueSection: some View {
         Section {
             Picker(selection: Binding(get: { draft.dueMode }, set: { newMode in
                 draft.setDueMode(newMode)
