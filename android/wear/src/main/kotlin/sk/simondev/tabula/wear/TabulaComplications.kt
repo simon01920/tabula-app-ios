@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
 import android.os.Build
+import android.util.Log
 import androidx.wear.protolayout.expression.DynamicBuilders.DynamicInstant
 import androidx.wear.tiles.TileService
 import androidx.wear.watchface.complications.data.ComplicationData
@@ -51,6 +52,7 @@ import java.util.Locale
  */
 class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationDataTimeline? {
+        Log.d("Tabula", "complication requested: ${request.complicationType}")
         // Nothing cached yet (the app never ran): ask the data layer for what the phone already sent.
         val snapshot = withContext(Dispatchers.IO) {
             WatchCache.read(filesDir) ?: run { WatchModel.fetch(this@NowNextComplication); WatchCache.read(filesDir) }
@@ -127,5 +129,8 @@ internal fun plannedContent(context: Context, snapshot: WidgetSnapshot?, now: In
 }
 
 class ComplicationRefresh : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) = NowNextComplication.refresh(context)
+    override fun onReceive(context: Context, intent: Intent) {
+        Log.d("Tabula", "timelines refresh: ${intent.action}")
+        NowNextComplication.refresh(context)
+    }
 }
