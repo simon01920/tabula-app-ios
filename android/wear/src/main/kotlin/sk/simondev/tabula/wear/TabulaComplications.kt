@@ -5,8 +5,10 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.graphics.drawable.Icon
 import android.os.Build
+import android.util.Log
 import androidx.wear.protolayout.expression.DynamicBuilders.DynamicInstant
 import androidx.wear.tiles.TileService
 import androidx.wear.watchface.complications.data.ComplicationData
@@ -51,6 +53,7 @@ import java.util.Locale
  */
 class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationDataTimeline? {
+        Log.d("Tabula", "complication requested: ${request.complicationType}")
         // Nothing cached yet (the app never ran): ask the data layer for what the phone already sent.
         val snapshot = withContext(Dispatchers.IO) {
             WatchCache.read(filesDir) ?: run { WatchModel.fetch(this@NowNextComplication); WatchCache.read(filesDir) }
@@ -74,7 +77,8 @@ class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
         val description = plain(content.description)
         val tap = PendingIntent.getActivity(this, 0, Intent(this, WatchActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val image = (content.symbol ?: AppSymbol.date.rawValue.takeIf { content.title == null })?.let { AppSymbol.drawable(it) }
-            ?.let { MonochromaticImage.Builder(Icon.createWithResource(this, it)).build() }
+            // White: the drawings are black, and not every watch face tints what it gets.
+            ?.let { MonochromaticImage.Builder(Icon.createWithResource(this, it).setTint(Color.WHITE)).build() }
         val lesson = content.lesson.takeIf { live }
         val style = if (content.countsMinutes) TimeDifferenceStyle.SHORT_DUAL_UNIT else TimeDifferenceStyle.STOPWATCH
         fun counting(template: String? = null) = lesson?.let {
@@ -127,5 +131,8 @@ internal fun plannedContent(context: Context, snapshot: WidgetSnapshot?, now: In
 }
 
 class ComplicationRefresh : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) = NowNextComplication.refresh(context)
+    override fun onReceive(context: Context, intent: Intent) {
+        Log.d("Tabula", "timelines refresh: ${intent.action}")
+        NowNextComplication.refresh(context)
+    }
 }

@@ -17,6 +17,7 @@ import androidx.wear.protolayout.expression.DynamicBuilders.DynamicString
 import androidx.wear.tiles.RequestBuilders
 import androidx.wear.tiles.TileBuilders
 import androidx.wear.tiles.TileService
+import android.util.Log
 import androidx.concurrent.futures.CallbackToFutureAdapter
 import com.google.common.util.concurrent.ListenableFuture
 import sk.simondev.tabula.design.drawable
@@ -30,6 +31,7 @@ import java.time.Instant
  */
 class NowNextTile : TileService() {
     override fun onTileRequest(requestParams: RequestBuilders.TileRequest): ListenableFuture<TileBuilders.Tile> {
+        Log.d("Tabula", "tile requested")
         val planned = plannedContent(this, WatchCache.read(filesDir), Instant.now())
         val timeline = TimelineBuilders.Timeline.Builder()
         validities(planned.map { it.first }).zip(planned) { (start, end), (_, content) ->
@@ -67,7 +69,7 @@ internal fun tileLayout(content: ComplicationContent, packageName: String): Layo
     val column = LayoutElementBuilders.Column.Builder().setWidth(expand())
     content.lesson?.let { column.addContent(countdown(content, it.endInclusive, ink)) }
         ?: content.longTitle?.let { column.addContent(text(it, 18f, ink, bold = true, lines = 3)) }
-    column.addContent(text(content.longText, 16f, WHITE, bold = true, lines = 3))
+    column.addContent(text(content.longText, 16f, WHITE, bold = content.lesson != null, lines = 3))
     content.after?.let { column.addContent(text(it, 14f, GREY, bold = false, lines = 2)) }
     val open = ActionBuilders.LaunchAction.Builder().setAndroidActivity(
         ActionBuilders.AndroidActivity.Builder().setPackageName(packageName).setClassName(WatchActivity::class.java.name).build(),
