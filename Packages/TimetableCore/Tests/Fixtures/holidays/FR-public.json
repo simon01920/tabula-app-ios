@@ -1,0 +1,21 @@
+[
+{"startDate":"2027-01-01","endDate":"2027-01-01","type":"Public","name":[{"language":"EN","text":"New Year's Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-03-26","endDate":"2027-03-26","type":"Public","name":[{"language":"EN","text":"Good Friday"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"FR-GE-BR","shortName":"GE-BR"},{"code":"FR-GE-HR","shortName":"GE-HR"},{"code":"FR-GE-MO","shortName":"GE-MO"}]},
+{"startDate":"2027-03-29","endDate":"2027-03-29","type":"Public","name":[{"language":"EN","text":"Easter Monday"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-04-27","endDate":"2027-04-27","type":"Public","name":[{"language":"EN","text":"Abolition of slavery"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"FR-YT","shortName":"YT"}]},
+{"startDate":"2027-05-01","endDate":"2027-05-01","type":"Public","name":[{"language":"EN","text":"Labour Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-05-06","endDate":"2027-05-06","type":"Public","name":[{"language":"EN","text":"Ascension Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-05-08","endDate":"2027-05-08","type":"Public","name":[{"language":"EN","text":"Victory Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-05-17","endDate":"2027-05-17","type":"Public","name":[{"language":"EN","text":"Pentecost Monday"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-05-22","endDate":"2027-05-22","type":"Public","name":[{"language":"EN","text":"Abolition of slavery"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"FR-MQ","shortName":"MQ"}]},
+{"startDate":"2027-05-27","endDate":"2027-05-27","type":"Public","name":[{"language":"EN","text":"Abolition of slavery"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"FR-MF","shortName":"MF"},{"code":"FR-GP","shortName":"GP"}]},
+{"startDate":"2027-06-10","endDate":"2027-06-10","type":"Public","name":[{"language":"EN","text":"Abolition of slavery"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"FR-GY","shortName":"GY"}]},
+{"startDate":"2027-07-14","endDate":"2027-07-14","type":"Public","name":[{"language":"EN","text":"National Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-08-15","endDate":"2027-08-15","type":"Public","name":[{"language":"EN","text":"Assumption Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-10-09","endDate":"2027-10-09","type":"Public","name":[{"language":"EN","text":"Abolition of slavery"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"FR-BL","shortName":"BL"}]},
+{"startDate":"2027-11-01","endDate":"2027-11-01","type":"Public","name":[{"language":"EN","text":"All Saints Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-11-11","endDate":"2027-11-11","type":"Public","name":[{"language":"EN","text":"Armistice Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-12-20","endDate":"2027-12-20","type":"Public","name":[{"language":"EN","text":"Abolition of slavery"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"FR-RU","shortName":"RU"}]},
+{"startDate":"2027-12-25","endDate":"2027-12-25","type":"Public","name":[{"language":"EN","text":"Christmas Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-12-26","endDate":"2027-12-26","type":"Public","name":[{"language":"EN","text":"2nd day of Christmas"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"FR-GE-BR","shortName":"GE-BR"},{"code":"FR-GE-HR","shortName":"GE-HR"},{"code":"FR-GE-MO","shortName":"GE-MO"}]}
+]

@@ -1,0 +1,10 @@
+[
+{"code":"SK-BC","shortName":"BC","name":[{"language":"EN","text":"Banská Bystrica Region"}]},
+{"code":"SK-BL","shortName":"BL","name":[{"language":"EN","text":"Bratislava Region"}]},
+{"code":"SK-KI","shortName":"KI","name":[{"language":"EN","text":"Košice Region"}]},
+{"code":"SK-NI","shortName":"NI","name":[{"language":"EN","text":"Nitra Region"}]},
+{"code":"SK-PV","shortName":"PV","name":[{"language":"EN","text":"Prešov Region"}]},
+{"code":"SK-TA","shortName":"TA","name":[{"language":"EN","text":"Trnava Region"}]},
+{"code":"SK-TC","shortName":"TC","name":[{"language":"EN","text":"Trenčín Region"}]},
+{"code":"SK-ZI","shortName":"ZI","name":[{"language":"EN","text":"Žilina Region"}]}
+]
