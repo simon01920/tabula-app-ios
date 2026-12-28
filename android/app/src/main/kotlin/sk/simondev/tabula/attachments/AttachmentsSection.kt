@@ -3,7 +3,6 @@ package sk.simondev.tabula.attachments
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,10 +28,12 @@ import sk.simondev.tabula.logic.attachments.AttachmentReferences
  *     }
  *
  * Files are copied into the attachment store the moment they are added. If the editor is cancelled they are orphans and the cleanup removes
- * them after the grace period. Removing an attachment only drops the ref; the file is deleted by the cleanup after the save.
+ * them after the grace period. [editing]: the editor's edit mode, which shows the drag handles here too. Removing an attachment only drops the ref; the file is deleted by the cleanup after the save.
  */
 @Composable
-fun AttachmentsSection(attachments: List<AttachmentRef>, onChange: AttachmentsUpdate, @Suppress("UNUSED_PARAMETER") ownerID: EntityID<TaskItem>) {
+fun AttachmentsSection(
+    attachments: List<AttachmentRef>, onChange: AttachmentsUpdate, @Suppress("UNUSED_PARAMETER") ownerID: EntityID<TaskItem>, editing: Boolean = false,
+) {
     val session = LocalAttachmentEditorSession.current
     val visible = AttachmentReferences.visible(attachments)
     Section(l10n("attachments.section.title"), session?.usageText?.takeIf { visible.isNotEmpty() || (session.usage ?: 0) > 0 }) {
@@ -42,7 +43,9 @@ fun AttachmentsSection(attachments: List<AttachmentRef>, onChange: AttachmentsUp
             return@Section
         }
         if (visible.isEmpty() && session.importingCount == 0) Text(l10n("attachments.empty"), font = Font.subheadline, color = Color.secondary)
-        visible.forEachIndexed { index, ref -> key(ref.id) { AttachmentItem(ref, index, visible.lastIndex, session, onChange) } }
+        ReorderableRows(visible, { it.id }, editing, { from, to -> session.move(visible[from], to - from, onChange) }, lifts = true) { ref ->
+            AttachmentItem(ref, visible.indexOf(ref), visible.lastIndex, session, onChange)
+        }
         if (session.importingCount > 0) Row(
             Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
         ) {
@@ -73,7 +76,7 @@ private fun AttachmentItem(ref: AttachmentRef, index: Int, last: Int, session: A
         MenuItem(moveUp, "arrow.up", enabled = index > 0) { session.move(ref, -1, onChange) }
         MenuItem(moveDown, "arrow.down", enabled = index < last) { session.move(ref, 1, onChange) }
         MenuItem(delete, "trash", destructive = true) { session.requestDelete(ref, onChange) }
-    }, Modifier.listRowInsets()) { openMenu ->
+    }) { openMenu ->
         SwipeActions(
             trailing = listOf(
                 SwipeAction(delete, "trash", Color.red) { session.requestDelete(ref, onChange) },

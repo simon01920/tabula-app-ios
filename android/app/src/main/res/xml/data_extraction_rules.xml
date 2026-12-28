@@ -1,7 +1,12 @@
-<!-- Pending alarms and running live updates describe this phone only (`Context.devicePreferences`). -->
+<!-- Pending alarms, live updates and the sync identity describe this phone only (`Context.devicePreferences`). The sync ledger is in
+     no_backup, which Android never copies.
+     Cloud backup stops for the whole app above 25 MB, so attachments and the automatic archives must not cost the timetable its backup;
+     after a cloud restore an attachment says that its file is not on this device. A transfer to a new phone has no such limit. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="tabula-device.xml" />
+        <exclude domain="file" path="Tabula/Attachments" />
+        <exclude domain="file" path="Tabula/Backups" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="tabula-device.xml" />

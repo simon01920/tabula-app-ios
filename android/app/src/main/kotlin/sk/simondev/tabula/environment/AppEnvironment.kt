@@ -1,11 +1,13 @@
 package sk.simondev.tabula.environment
 
+import android.annotation.SuppressLint
 import android.app.LocaleManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
+import android.provider.Settings
 import android.text.format.DateFormat
 import android.util.Log
 import androidx.core.content.edit
@@ -28,8 +30,10 @@ import sk.simondev.tabula.logic.launch.SeedKind
 import sk.simondev.tabula.logic.samples.SampleScenarios
 import sk.simondev.tabula.logic.samples.ScenarioLocalization
 import sk.simondev.tabula.logic.state.ClockStore
+import sk.simondev.tabula.logic.state.DeviceIdentity
 import sk.simondev.tabula.logic.state.InMemoryClockStore
 import sk.simondev.tabula.logic.state.PersistenceController
+import sk.simondev.tabula.sync.CloudSyncController
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -82,11 +86,28 @@ class AppEnvironment(
         fun live(context: Context, options: LaunchOptions = LaunchOptions()): AppEnvironment {
             val preferences = context.getSharedPreferences("tabula", Context.MODE_PRIVATE)
             val directory = File(context.filesDir, "Tabula")
+            claimIdentity(context)
             return AppEnvironment(
-                { context }, PersistenceController(FileRepository(directory)), PreferencesClockStore(preferences), NowProvider.live,
+                { context }, PersistenceController(FileRepository(directory)), PreferencesClockStore(context.devicePreferences), NowProvider.live,
                 { ZoneId.systemDefault() }, { deviceLocale(context) }, AllAccessEntitlements, null, options, directory, preferences, 400.milliseconds,
             )
         }
+
+        /** Before the clock and the ledger are read. `ANDROID_ID` (per device and signing key) stays in this phone's private storage. */
+        @SuppressLint("HardwareIds")
+        private fun claimIdentity(context: Context) {
+            val device = context.devicePreferences
+            DeviceIdentity.claim(
+                Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID).orEmpty(), device.getString(ownerKey, null),
+                forget = {
+                    CloudSyncController.ledger(context).delete()
+                    device.edit(commit = true) { remove(PreferencesClockStore.key) }
+                },
+                note = { device.edit(commit = true) { putString(ownerKey, it) } },
+            )
+        }
+
+        private const val ownerKey = "tabula.identity.device"
 
         /** Sample data in memory (debug builds). [language]: null follows the app's language. */
         fun seed(context: Context, seed: SeedKind, options: LaunchOptions, language: String?): AppEnvironment {
@@ -135,7 +156,7 @@ fun deviceLocale(context: Context): Locale {
 /** The languages of the catalog (`locales_config`). */
 private val supportedLanguages = arrayOf("en", "cs", "de", "fr", "hu", "ja", "pl", "ro", "sk", "sr", "sr-Latn", "uk", "zh-Hans")
 
-/** The clock kept in the preferences as JSON under one key. */
+/** The clock kept in the preferences of this device as JSON under one key. */
 private class PreferencesClockStore(private val preferences: SharedPreferences) : ClockStore {
     override fun load(): HybridLogicalClock? = preferences.getString(key, null)?.let { text ->
         runCatching { TabulaJSON.decode(HybridLogicalClock, text.toByteArray()) }.onFailure { if (BuildConfig.DEBUG) Log.w("Tabula", "stored clock", it) }.getOrNull()
@@ -143,5 +164,5 @@ private class PreferencesClockStore(private val preferences: SharedPreferences) 
 
     override fun save(clock: HybridLogicalClock) = preferences.edit { putString(key, TabulaJSON.encodeToString(clock)) }
 
-    private companion object { const val key = "tabula.hlc.v1" }
+    companion object { const val key = "tabula.hlc.v1" }
 }

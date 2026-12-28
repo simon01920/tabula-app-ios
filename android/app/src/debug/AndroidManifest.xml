@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The fake Drive of the tests on this computer (`adb reverse`), see docs/GOOGLE_DRIVE_SETUP.md. -->
+    <application android:networkSecurityConfig="@xml/debug_network" />
+</manifest>
