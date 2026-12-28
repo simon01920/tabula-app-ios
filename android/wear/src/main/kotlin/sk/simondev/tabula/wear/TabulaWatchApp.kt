@@ -126,7 +126,7 @@ internal fun WatchRootView(seed: WatchSeed.Frozen?) {
     }
     val now = seed?.now ?: clock
 
-    TabulaTheme(isDark = true, language = seed?.language ?: WatchCache.language(snapshot)) {
+    TabulaTheme(isDark = true, language = seed?.language ?: snapshot?.languageCode) {
         val strings = l10nContext
         val zone = seed?.zone ?: ZoneId.systemDefault()
         val minute = now.truncatedTo(ChronoUnit.MINUTES)   // lesson times are whole minutes

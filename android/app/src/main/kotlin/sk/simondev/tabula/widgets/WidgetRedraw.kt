@@ -8,6 +8,8 @@ import android.content.Intent
 import android.util.Log
 import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import sk.simondev.tabula.TabulaApplication
 import sk.simondev.tabula.environment.devicePreferences
@@ -33,12 +35,17 @@ object WidgetRedraw {
         revision.value++
         for (widget in TabulaWidget.all) widget.updateAll(context)
         (context.applicationContext as TabulaApplication).services.liveActivities.draw()
-        arm(context)
+        rearm(context)
     }
 
-    fun arm(context: Context) {
+    /** [arm] with the snapshot file read off the main thread. */
+    suspend fun rearm(context: Context) {
         val now = Instant.now()
-        val dates = placedDates(context, now) + listOfNotNull((context.applicationContext as TabulaApplication).services.liveActivities.nextDraw(now))
+        arm(context, now, withContext(Dispatchers.IO) { placedDates(context, now) })
+    }
+
+    fun arm(context: Context, now: Instant = Instant.now(), placed: List<Instant> = placedDates(context, now)) {
+        val dates = placed + listOfNotNull((context.applicationContext as TabulaApplication).services.liveActivities.nextDraw(now))
         val alarms = context.getSystemService(AlarmManager::class.java)
         val next = dates.minOrNull()
         val intent = PendingIntent.getBroadcast(

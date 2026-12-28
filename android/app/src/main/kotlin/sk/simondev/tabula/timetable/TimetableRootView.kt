@@ -199,7 +199,7 @@ private fun MenuScope.OptionsMenu(
     val dayBased = TimetableViewChoice.isDayBased(kind)
     val showsToday = current.weekStart != resolver.context.startOfWeek(model.today) || dayBased && current.selectedDate != model.today
     fun available(route: String) = RouteRegistry.route(route) != null
-    if (showsToday) MenuItem(l10n("timetable.week.today"), AppSymbol.date.rawValue) { onSelect(TimetableSelection.initial(model.today, resolver)) }
+    if (showsToday) MenuItem(l10n("timetable.week.today"), AppSymbol.date.rawValue, hint = l10n(if (dayBased) "timetable.a11y.todayHint.day" else "timetable.a11y.todayHint.week")) { onSelect(TimetableSelection.initial(model.today, resolver)) }
     MenuSection(first = !showsToday) {
         TimetableViewChoice.offered.forEach { option ->
             MenuItem(l10n(TimetableViewChoice.nameKey(option)), TimetableViewChoice.symbolName(option), checked = option == kind) { onView(option) }

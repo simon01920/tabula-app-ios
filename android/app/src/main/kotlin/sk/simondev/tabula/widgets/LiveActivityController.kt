@@ -148,6 +148,7 @@ class LiveActivityController(private val context: Context, private val model: Ap
     suspend fun refresh() {
         if (isLive) snapshots.prepared()
         refreshNow()
+        if (isLive) WidgetRedraw.rearm(context)
     }
 
     /** One run: start what was scheduled, plan, carry out the steps, draw. Main thread, without suspension, so runs never overlap. */
@@ -191,7 +192,6 @@ class LiveActivityController(private val context: Context, private val model: Ap
         if (!plan.isEmpty) Log.i("Tabula", "live updates: ${plan.lessonSteps.size} lesson + ${plan.examSteps.size} exam steps, next ${plan.nextEvaluation}")
         draw(alerting = due)
         arm()
-        WidgetRedraw.arm(context)
     }
 
     private fun newID() = UUID.randomUUID().toString()

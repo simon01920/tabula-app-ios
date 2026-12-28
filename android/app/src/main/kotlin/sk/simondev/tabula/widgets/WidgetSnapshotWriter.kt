@@ -19,15 +19,18 @@ import java.io.IOException
 import kotlin.time.Duration.Companion.milliseconds
 
 /** The one snapshot build per change, shared by the widget writer and the live updates. */
-class WidgetSnapshotSource(private val model: AppModel) {
+class WidgetSnapshotSource(private val context: Context, private val model: AppModel) {
     private val cache = WidgetSnapshotBuildCache()
+
+    /** The catalog language in use; `Locale.language` is "sr" for both Serbian scripts. */
+    private val language get() = context.getString(sk.simondev.tabula.l10n.R.string.catalog_language)
 
     /** The snapshot for the model's current state; null while the store is loading or failed to load (nothing may be written or planned then). */
     fun current(): WidgetSnapshot? {
         if (model.isLoading || model.problem != null) return null
         val locale = model.environment.locale()
         return cache.snapshot(
-            model.database, model.now, model.calendarContext, model.entitlements.tier, locale, locale.language, model.resolvers.values.toList(),
+            model.database, model.now, model.calendarContext, model.entitlements.tier, locale, language, model.resolvers.values.toList(),
         )
     }
 
@@ -35,8 +38,8 @@ class WidgetSnapshotSource(private val model: AppModel) {
     suspend fun prepared(): WidgetSnapshot? {
         if (model.isLoading || model.problem != null) return null
         val locale = model.environment.locale()
-        val database = model.database; val now = model.now; val context = model.calendarContext; val resolvers = model.resolvers.values.toList()
-        return withContext(Dispatchers.Default) { cache.snapshot(database, now, context, model.entitlements.tier, locale, locale.language, resolvers) }
+        val database = model.database; val now = model.now; val context = model.calendarContext; val resolvers = model.resolvers.values.toList(); val language = language
+        return withContext(Dispatchers.Default) { cache.snapshot(database, now, context, model.entitlements.tier, locale, language, resolvers) }
     }
 }
 
@@ -46,7 +49,7 @@ class WidgetSnapshotSource(private val model: AppModel) {
  * Home Screen or the watch.
  */
 class WidgetSnapshotWriter(private val context: Context, private val model: AppModel, private val watch: WatchSnapshotSender) {
-    val source = WidgetSnapshotSource(model)
+    val source = WidgetSnapshotSource(context, model)
     private val isLive = model.environment.seed == null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var pending: Job? = null

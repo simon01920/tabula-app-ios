@@ -49,7 +49,7 @@ private fun LinkRow(title: String, icon: String, open: () -> Unit) = TapRow(open
 }
 
 /** Libraries without a notice file of their own in `assets/licenses`; their licence text is there as `Apache-2.0`. */
-private const val apacheLibraries = "AndroidX, Jetpack Compose, Kotlin, kotlinx.coroutines, Haze"
+private const val apacheLibraries = "AndroidX, Jetpack Compose, Kotlin, kotlinx.coroutines, kotlinx.serialization, Haze, ZXing"
 
 /** Unlike iOS, the Android app ships third-party fonts, symbols and libraries, so their notices are listed. */
 @Composable

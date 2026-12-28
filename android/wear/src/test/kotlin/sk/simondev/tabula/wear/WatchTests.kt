@@ -135,10 +135,4 @@ class WatchCacheTests {
         assertArrayEquals(later, WatchCache.newest(listOf("x".toByteArray(), later, bytes, null)))
         assertNull(WatchCache.newest(listOf(null)))
     }
-
-    @Test fun serbianTextsAreLatin() {
-        assertEquals("sr-Latn", WatchCache.language(snapshot.copy(languageCode = "sr")))
-        assertEquals("sk", WatchCache.language(snapshot.copy(languageCode = "sk")))
-        assertNull(WatchCache.language(null))
-    }
 }

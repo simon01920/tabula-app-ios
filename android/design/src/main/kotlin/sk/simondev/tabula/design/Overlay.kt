@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInRoot
@@ -100,6 +101,7 @@ import kotlin.math.roundToInt
 private class Layer {
     var content by mutableStateOf<@Composable () -> Unit>({})
     var locals: CompositionLocalContext? by mutableStateOf(null)
+    var isClosing by mutableStateOf(false)
 }
 private class Host(val haze: HazeState) { val layers = mutableStateListOf<Layer>() }
 private val LocalHost = staticCompositionLocalOf<Host> { error("TabulaTheme is missing") }
@@ -111,14 +113,15 @@ internal fun OverlayHost(content: @Composable () -> Unit) {
     val safe = windowSafeArea()
     CompositionLocalProvider(LocalHost provides host, LocalSafeArea provides safe) {
         Box(Modifier.fillMaxSize()) {
-            val covered = host.layers.isNotEmpty()
+            val active = host.layers.lastOrNull { !it.isClosing }
+            val covered = active != null
             Box(Modifier.fillMaxSize().hazeSource(haze, 0f).then(if (covered) Modifier.clearAndSetSemantics {} else Modifier)) {
                 CompositionLocalProvider(LocalIsActive provides !covered, content = content)
             }
             host.layers.forEachIndexed { i, layer ->
                 key(layer) {
-                    val top = i == host.layers.lastIndex
-                    Box(Modifier.fillMaxSize().hazeSource(haze, i + 1f).then(if (top) Modifier else Modifier.clearAndSetSemantics {})) {
+                    val top = layer == active
+                    Box(Modifier.fillMaxSize().hazeSource(haze, i + 1f).then(if (layer.isClosing) swallowsInput else Modifier).then(if (top) Modifier else Modifier.clearAndSetSemantics {})) {
                         layer.locals?.let { CompositionLocalProvider(it) { CompositionLocalProvider(LocalIsActive provides top, LocalNavigator provides null, LocalPageDepth provides 0, LocalReadableInset provides 0.dp) { layer.content() } } }
                     }
                 }
@@ -127,13 +130,18 @@ internal fun OverlayHost(content: @Composable () -> Unit) {
     }
 }
 
-/** Shows [content] above everything while it is composed; it sees the CompositionLocals of the caller. */
+/** A second tap on Save while its sheet slides away must not save twice. */
+private val swallowsInput = Modifier.pointerInput(Unit) {
+    awaitPointerEventScope { while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() } }
+}
+
+/** Shows [content] above everything while it is composed; it sees the CompositionLocals of the caller. [isClosing]: only its closing animation still runs. */
 @Composable
-internal fun Overlay(content: @Composable () -> Unit) {
+internal fun Overlay(isClosing: Boolean, content: @Composable () -> Unit) {
     val host = LocalHost.current
     val layer = remember { Layer() }
     val locals = currentCompositionLocalContext
-    SideEffect { layer.content = content; layer.locals = locals }
+    SideEffect { layer.content = content; layer.locals = locals; layer.isClosing = isClosing }
     DisposableEffect(host) { host.layers += layer; onDispose { host.layers -= layer } }
 }
 
@@ -198,7 +206,7 @@ fun <T : Any> Sheet(
         else if (shown != null) { if (reduce) hidden.snapTo(1f) else hidden.animateTo(1f, appear); shown = null }
     }
     val current = shown ?: return
-    Overlay {
+    Overlay(isClosing = item == null) {
         val scope = rememberCoroutineScope()
         val close by rememberUpdatedState(onDismiss)
         val safe = windowSafeArea()
@@ -304,7 +312,7 @@ fun FullScreenCover(isPresented: Boolean, onDismiss: () -> Unit, content: @Compo
     if (isPresented) composed = true
     LaunchedEffect(isPresented) { hidden.animateTo(if (isPresented) 0f else 1f, appear); if (!isPresented) composed = false }
     if (!composed) return
-    Overlay {
+    Overlay(!isPresented) {
         OnBack { onDismiss() }
         Fresh(elevated = false, safe = windowSafeArea()) {
             Box(Modifier.fillMaxSize().graphicsLayer { translationY = hidden.value * size.height }.background(Surface.page).then(blocksTouches())) { CompositionLocalProvider(LocalDismiss provides onDismiss, content = content) }
@@ -341,7 +349,7 @@ private fun Dialog(isPresented: Boolean, onDismiss: () -> Unit, title: String, m
     LaunchedEffect(isPresented) { shown.animateTo(if (isPresented) 1f else 0f, spring(1f, 600f)); if (!isPresented) composed = false }
     if (!composed) return
     val haze = LocalHost.current.haze
-    Overlay {
+    Overlay(!isPresented) {
         val cancel = actions.firstOrNull { it.role == AlertAction.Role.Cancel }
         fun run(action: AlertAction) { onDismiss(); action.onClick() }
         OnBack { if (cancel != null) run(cancel) else if (actions.size == 1) run(actions[0]) }
@@ -413,7 +421,7 @@ internal fun AnchoredPanel(
     LaunchedEffect(isPresented) { shown.animateTo(if (isPresented) 1f else 0f, if (isPresented) spring(.78f, 420f) else spring(1f, 900f)); if (!isPresented) composed = false }
     if (!composed) return
     val haze = LocalHost.current.haze
-    Overlay {
+    Overlay(!isPresented) {
         OnBack { onDismiss() }
         val safe = windowSafeArea()
         val ime = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
@@ -476,11 +484,11 @@ internal fun MenuItems(scope: MenuScope, items: @Composable MenuScope.() -> Unit
 @Composable
 fun MenuScope.MenuItem(
     title: String, icon: String? = null, enabled: Boolean = true, destructive: Boolean = false, checked: Boolean? = null,
-    subtitle: String? = null, keepsOpen: Boolean = false, onClick: () -> Unit,
+    subtitle: String? = null, keepsOpen: Boolean = false, hint: String? = null, onClick: () -> Unit,
 ) {
     val color = if (!enabled) Color.tertiary else if (destructive) Color.red else Color.primary
     Row(
-        Modifier.fillMaxWidth().clickable(enabled = enabled, role = Role.Button) { if (!keepsOpen) close(); onClick() }.heightIn(min = 44.dp)
+        Modifier.fillMaxWidth().clickable(enabled = enabled, onClickLabel = hint, role = Role.Button) { if (!keepsOpen) close(); onClick() }.heightIn(min = 44.dp)
             .then(if (checked != null) Modifier.semantics { selected = checked } else Modifier).padding(horizontal = 20.dp, vertical = 9.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {

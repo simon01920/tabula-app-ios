@@ -28,7 +28,7 @@ fun ReminderDebugSection() {
     val scope = rememberCoroutineScope()
     var message by remember { mutableStateOf<String?>(null) }
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        ReminderSystemState.markNotificationsAsked(model)
+        ReminderSystemState.markNotificationsAsked(context)
         message = "notifications: " + if (it) "granted" else "denied"
         health.refresh()
     }

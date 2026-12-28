@@ -123,7 +123,7 @@ class NowNextComplication : SuspendingTimelineComplicationDataSourceService() {
 internal fun plannedContent(context: Context, snapshot: WidgetSnapshot?, now: Instant): List<Pair<Instant, ComplicationContent>> {
     val plan = WidgetTimelinePlanner.plan(snapshot, now, ZoneId.systemDefault())
     val calendar = plan.context ?: CalendarContext(ZoneId.systemDefault(), Weekday.monday)
-    val renderer = NowNextPresenter.renderer(snapshot, calendar, WatchCache.lookup(context, WatchCache.language(snapshot)), IcuTextFormats)
+    val renderer = NowNextPresenter.renderer(snapshot, calendar, WatchCache.lookup(context, snapshot?.languageCode), IcuTextFormats)
     val presenter = NowNextPresenter(renderer, calendar)
     val pro = if (snapshot == null || FeaturePolicy.standard.isAllowed(ProFeature.watchApp, snapshot.tier)) null
     else WidgetUnavailableText.pro(renderer)

@@ -34,9 +34,6 @@ object WatchCache {
     fun newest(items: List<ByteArray?>): ByteArray? =
         items.filterNotNull().mapNotNull { data -> WidgetSnapshotStore.decode(data)?.let { it.generatedAt to data } }.maxByOrNull { it.first }?.second
 
-    /** The catalog language of the phone app's UI, as a tag our resources have (Serbian is Latin only); null: the watch's own. */
-    fun language(snapshot: WidgetSnapshot?): String? = snapshot?.languageCode?.let { if (it == "sr") "sr-Latn" else it }
-
     /** The watch's [context] in [language]. */
     fun localized(context: Context, language: String?): Context = if (language == null) context else context.createConfigurationContext(
         android.content.res.Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(language)) },

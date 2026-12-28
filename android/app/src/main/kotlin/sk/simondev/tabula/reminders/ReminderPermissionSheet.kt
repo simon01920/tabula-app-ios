@@ -66,7 +66,7 @@ fun ReminderPermissionSheet() {
                                 dismiss()
                             } else if (Build.VERSION.SDK_INT >= 33 && model.environment.seed == null) {
                                 isRequesting = true
-                                ReminderSystemState.markNotificationsAsked(model)
+                                ReminderSystemState.markNotificationsAsked(context)
                                 request.launch(Manifest.permission.POST_NOTIFICATIONS)
                             } else {
                                 dismiss()

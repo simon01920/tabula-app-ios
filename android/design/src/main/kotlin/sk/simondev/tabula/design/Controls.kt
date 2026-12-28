@@ -114,11 +114,11 @@ fun Button(
 
 /** An icon button without glass inside content (`Button { } label: { Image }.buttonStyle(.borderless)`): 44dp target. */
 @Composable
-fun IconButton(icon: String, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, color: Color = Color.ink, font: TextStyle = LocalFont.current) {
+fun IconButton(icon: String, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = LocalEnabled.current, color: Color = Color.ink, font: TextStyle = LocalFont.current, hint: String? = null) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     Box(
-        modifier.size(44.dp).clickable(source, null, enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = label }.alpha(if (pressed) .35f else 1f),
+        modifier.size(44.dp).clickable(source, null, enabled, hint, role = Role.Button, onClick = onClick).semantics { contentDescription = label }.alpha(if (pressed) .35f else 1f),
         Alignment.Center,
     ) { Icon(icon, font = font, color = if (enabled) color else Color.tertiary) }
 }

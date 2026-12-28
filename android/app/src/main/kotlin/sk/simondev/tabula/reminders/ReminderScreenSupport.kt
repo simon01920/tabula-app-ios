@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.edit
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import sk.simondev.tabula.environment.devicePreferences
 import sk.simondev.tabula.core.reminders.ReminderPlan
 import sk.simondev.tabula.environment.LocalServices
 import sk.simondev.tabula.environment.appModel
@@ -46,7 +47,8 @@ val reminderDelivery: ReminderDelivery?
 object ReminderSystemState {
     private const val askedKey = "tabula.reminders.notificationsAsked"
 
-    fun markNotificationsAsked(model: AppModel) = model.environment.preferences.edit { putBoolean(askedKey, true) }
+    /** Kept out of Android's backup: a new phone has not asked yet. */
+    fun markNotificationsAsked(context: Context) = context.devicePreferences.edit { putBoolean(askedKey, true) }
 
     fun notificationAuthorization(context: Context, model: AppModel): NotificationAuthorization {
         if (model.environment.seed != null) return NotificationAuthorization.authorized
@@ -56,7 +58,7 @@ object ReminderSystemState {
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
         return when {
             granted && manager.areNotificationsEnabled() -> NotificationAuthorization.authorized
-            !granted && !model.environment.preferences.getBoolean(askedKey, false) -> NotificationAuthorization.notDetermined
+            !granted && !context.devicePreferences.getBoolean(askedKey, false) -> NotificationAuthorization.notDetermined
             else -> NotificationAuthorization.denied
         }
     }
