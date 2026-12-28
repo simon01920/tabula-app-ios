@@ -1,0 +1,112 @@
+# STUDENT_TOOLS: holidays, quiet lessons, revision plan, calendar import, grades, quick controls
+
+Human decisions 2026-12-28: build all six for iOS and Android; **schema additions approved** (grades, task `examID` +
+`durationMinutes`, settings `quietDuringLessons`; all optional, `schemaVersion` stays 1, same pattern as ABSENCES.md);
+holidays are **looked up online** only when the user asks (OpenHolidays + Nager.Date, sending country, region, language
+and dates, nothing else); iOS screenshots come from CI on pushed work branches. Everything here is free (no Pro gate).
+
+Rules for all: pure logic in `TimetableCore` (Linux-tested), presentation and drafts in `TimetableUI`, thin views in `App`.
+Every collection/field added is **omitted from JSON while empty/nil**, so stores without it stay byte-identical. Texts
+through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING.md`).
+
+## 1. Holidays by country — `TimetableCore/Holidays/HolidayLookup.swift`
+- Pure part: request URLs, decoding, merging. Transport (URLSession / HttpURLConnection) lives in the app: HTTPS only,
+  ephemeral, 15 s timeout, 2 MB cap, no identifiers.
+- Sources. OpenHolidays (`https://openholidaysapi.org`: `/PublicHolidays`, `/SchoolHolidays`, `/Subdivisions`, parameters
+  `countryIsoCode`, `languageIsoCode`, `validFrom`, `validTo`) for AD AL AT BE BG BR BY CH CZ DE EE ES FR HR HU IE IT LI LT
+  LU LV MC MD MT MX NL PL PT RO RS SE SI SK SM VA ZA. Nager.Date (`https://date.nager.at/api/v3/PublicHolidays/{year}/{cc}`)
+  for its other countries (204 codes, static list in core), public holidays only.
+- Window: today … today + 12 months (Nager: both calendar years, then cut). No hemisphere or school-year assumption.
+- Country preselected from the device region. A region picker appears when `/Subdivisions` returns any. A holiday matches the
+  chosen region when it is nationwide or one of its subdivision codes equals the region or is an ancestor (`code + "-"`
+  prefix). Without a chosen region, regional entries are listed unticked.
+- Result `HolidayCandidate`: name, `LocalDateRange`, kind (`.holiday` public, `.vacation` school), `isRegional`,
+  `isSelected`, `isAlreadyAdded` (a live break of this timetable or a global one has the same range). Entries that touch no
+  enabled weekday of the timetable are left out (footer says so). Sorted by start, end, name. Names are cleaned and cut to the
+  share limits. Malformed entries are skipped; a fully unreadable answer is an error.
+- One source failing must not hide the other: show what arrived plus a notice. Empty school list: "No school holidays are
+  available for <country>. Add them by hand."
+- UI: Terms & Holidays editor, holiday section: button "Find Holidays for My Country" → pushed/sheet page: Country, Region,
+  "Find Holidays", list with ticks in two groups (Public holidays / School holidays), "Add N Holidays". They are appended to
+  the editor's draft (`TermsDraft.addBreaks`), saved with the editor's Save. Footer: check the dates with your school; what is
+  sent; source names. Acknowledgments get both sources (ODbL-1.0 data, MIT).
+- Lesson and pack-tonight reminders already skip breaks (add the regression test). Homework and exam reminders still come.
+
+## 2. Quiet during lessons
+- **Honest limit:** an iOS app cannot turn on Silent mode or a Focus. Never claim it does.
+- Core: `AppSettings.quietDuringLessons: Bool?` (nil = off). When on, `ReminderPlanner` treats every non-cancelled lesson of
+  the live timetables as a quiet window `[start, end)`: standard and time-sensitive reminders move to the lesson's end (chained
+  windows as in `QuietHoursShift`); past the item's deadline → dropped as `quietHoursAfterDue`. Loud alarms ignore it, as they
+  ignore global quiet hours. Works with rotations, overrides, breaks, DST.
+- iOS: `SetFocusFilterIntent` (`TABULA_APP_INTENTS` builds only, RISKS #19): parameter "Allow reminders": all / exams only /
+  none; `FocusFilterAppContext(notificationFilterPredicate:)` over `UNNotificationContent.filterCriteria` = the reminder's
+  target raw value (set on every request on all builds).
+- Settings › Notifications › "Quiet During Lessons": the switch, its footer (reminders wait until the lesson ends, loud alarms
+  still ring), and on iOS a short "Silence the whole iPhone" section with the steps for a Focus schedule and the Tabula filter
+  (the filter step only on builds that have it).
+- Android: the same page has a second, device-only switch "Silence this phone": an app-owned `AutomaticZenRule` switched with
+  exact alarms at lesson boundaries (merged when back to back), re-armed on data change, boot, time and zone change; needs Do Not
+  Disturb access, asked in context; revoked access shows the state honestly. A user who ends it by hand is not overridden.
+  Turning the switch off removes the rule. Never touch the global filter or other apps' rules.
+
+## 3. Revision plan — `TimetableCore/Study/StudyPlanner.swift`
+- `TaskKind.study` ("study"), `TaskItem.examID: Exam.ID?`, `TaskItem.durationMinutes: Int?` (5…600). A session is a task:
+  `due = .dateTime(date, end)`, so it is overdue only after it ended; start = due − duration. Its reminder is a per-task
+  override at the start (`minutesBefore(duration)`, standard tier); no homework/to-do rule applies to `.study`.
+  Not offered in the kind picker of the task editor; editing a session keeps kind, link and length. Not in share links.
+- Options: number of sessions 1…20 (default: topics, else 5, never more than fit), minutes 25/45/60/90 (default 45), use free
+  periods (on), after school (on), days off (off), latest end 20:00.
+- Slots, today (from now) … the day before the exam: *free period* = a gap between two consecutive non-cancelled lessons of the
+  day ≥ the session length, session at the gap's start; *after school* = 60 min after the last lesson, not before 15:00; *days
+  off* (no lessons) = 10:00. Occupied time (other exams with times, other exams' sessions) is skipped. At most two sessions a
+  day, one per slot.
+- Spreading: days chosen evenly over the available days, always including the last one; free periods win over after school; a
+  second session on a day only when every available day has one. Deterministic. Returns the sessions and how many did not fit.
+- Topics are dealt in order, round robin; a session without a topic revises the whole exam.
+- `DatabaseMutation.setStudyPlan(examID, sessions)`: replaces the exam's open sessions, keeps finished ones. Deleting the exam
+  deletes its open sessions (impact text says so).
+- UI: exam detail, upcoming exams: section "Revision" with the sessions (tick, weekday/date, time range, topic) and "Plan
+  Revision" / "Change Plan" → sheet with the options and a live preview; swipe removes a session; "Add N Sessions". Task
+  rows, detail, Today and widgets show the time range instead of "due".
+
+## 4. Calendar import (.ics) — `TimetableCore/Import/ICSImport.swift`
+- RFC 5545 reader: folding, escapes, `DTSTART/DTEND/DURATION`, `TZID` (IANA, common Windows names, VTIMEZONE
+  `X-LIC-LOCATION`; unknown → the timetable's zone + notice), UTC, floating, `RRULE` DAILY/WEEKLY (INTERVAL, BYDAY, UNTIL, COUNT,
+  WKST), `RDATE`, `EXDATE`, `RECURRENCE-ID` replacements, `STATUS:CANCELLED`. Other frequencies: the first occurrence only + notice.
+  All-day events are left out and counted. Limits: 5 MB, 20 000 occurrences, 200 000 lines, 3 years; over → typed error.
+  Hostile input never crashes or hangs.
+- Occurrences → `SharePayloadV1` (free-form times): group by subject, type, place, weekday, start, end. Lesson type words
+  (existing `ImportVocabulary`) are taken out of the title. Weekly run → one lesson with a date range; strictly alternating ISO
+  weeks → week A/B; days on which every expected lesson is missing → a "No school" break; other holes → split the range.
+  **Invariant (property-tested): the imported timetable resolves to exactly the occurrences of the file.** An event over midnight
+  is left out + counted. Colours from the classic palette.
+- Then the existing `ShareImportPreview` (Add as New / Replace with backup). Nothing is saved before it.
+- UI: `ImportCaptureChoices` gets a section "Calendar" with "Calendar File (.ics)" and "Calendar Link", so every import entry has
+  it. Link sheet: paste field, `webcal://` and `http://` become `https://`, same transport rules as §1 with 5 MB; the link may be private: never
+  logged or stored. Footer: this is a one-time copy; later changes at the university do not arrive by themselves.
+
+## 5. Grades — `TimetableCore/Model/Grade.swift`, `Schedule/GradeAverage.swift`
+- `Grade: SyncEntity` (`EntityType.grade`, root key `grades`): `timetableID`, `subjectID`, `title` (may be empty),
+  `valueHundredths: Int` 0…100000, `weightHundredths: Int` 1…10000 (default 100), `date: LocalDate`, `examID: Exam.ID?`.
+  Integers, so bytes and averages are equal on both platforms. Synced and in backups; never in share links or exports.
+- Any numeric scale works (1–5, 1–6, 0–20, percent); no letters, no "best" direction, no colours for good or bad.
+- `GradeAverage`: weighted mean per subject, rounded half up to 2 decimals; overall = plain mean of the unrounded subject means.
+  Period: this term (default when a term contains today) / school year (1 Sep–31 Aug) / all; a view choice, not stored.
+- Deleting a subject or timetable deletes its grades (impact text); deleting an exam clears `examID`.
+- UI: first row of the Exams tab "Grades" with the overall average (also when there are no exams) → page: average, period,
+  subjects (`SubjectOrder`) with average and count → subject page: grades by date, swipe to delete, tap to edit. "+" and, on a
+  finished exam, "Add Grade" → editor: subject, name, grade, weight, date. Decimal comma and point both accepted.
+
+## 6. Add homework from the system
+- iOS (`TABULA_APP_INTENTS` builds): `ControlWidget` "Add Homework" (Control Centre, Lock Screen, Action button) running
+  `AddHomeworkIntent`. All builds: Lock Screen widget (`accessoryCircular`) "Add Homework" opening the same screen by URL.
+- Android: Quick Settings tile "Add homework" (`TileService`), unlocking first when locked.
+
+## Screenshot routes
+`holidays.lookup` (DEBUG fixture, no network), `settings.quiet`, `exams.plan-revision`, `exams.detail` (seed exam with a plan),
+`import.capture`, `import.calendar-link`, `import.calendar-preview` (DEBUG fixture), `grades`, `grades.subject`, `grades.editor`,
+`widgets.gallery-lock` or the existing gallery for the Lock Screen widget. The secondary and university seeds get grades and one planned exam.
+
+## Not built
+Automatic refresh of a calendar link, opening .ics from other apps, letter grades, GPA scales, target grades, school-holiday data
+for countries without a source, sessions drawn inside the timetable grid.
