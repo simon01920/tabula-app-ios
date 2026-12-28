@@ -118,6 +118,7 @@ public struct BackupArchive: Hashable, Sendable {
             EntityType.exam.rawValue: live(database.exams),
             EntityType.reminderRule.rawValue: live(database.reminderRules),
             EntityType.absence.rawValue: live(database.absences),
+            EntityType.grade.rawValue: live(database.grades),
         ]
     }
 }
@@ -177,6 +178,7 @@ public enum BackupRestore {
             result.exams = try replace(current.exams, with: backup.exams, clock: &clock, now: now)
             result.reminderRules = try replace(current.reminderRules, with: backup.reminderRules, clock: &clock, now: now)
             result.absences = try replace(current.absences, with: backup.absences, clock: &clock, now: now)
+            result.grades = try replace(current.grades, with: backup.grades, clock: &clock, now: now)
             result.unknownFields = backup.unknownFields
             return result.canonicalized()
         }

@@ -80,7 +80,7 @@ extension TaskItem {
     /// - `id` = `TaskItem.nextOccurrenceID(after: id)`; `meta` = `EntityMeta.created(at: timestamp)`.
     /// - `due`: same kind and wall-clock time, on `repeatRule.nextDate(after: due.date)`.
     /// - Copied: `title`, `kind`, `subjectID`, `timetableID`, `priority`, `notes`, `repeatRule`,
-    ///   `reminderOverride`. Reset: `completedAt` (open), `linkedLesson` (it named one occurrence of a lesson),
+    ///   `reminderOverride`, `examID`, `durationMinutes`. Reset: `completedAt` (open), `linkedLesson` (it named one occurrence of a lesson),
     ///   `attachments` (empty: files belong to the completed occurrence).
     /// - `subtasks`: the live ones, reopened, same titles and `sortIndex`, IDs derived from the new task ID and
     ///   the old subtask ID (`"tabula.subtask.next.v1|<NEW-TASK>|<OLD-SUBTASK>"`), each with the same `meta`.
@@ -102,7 +102,8 @@ extension TaskItem {
         }
         return TaskItem(id: nextID, meta: meta, title: title, kind: kind, subjectID: subjectID, timetableID: timetableID,
                         due: nextDue, linkedLesson: nil, priority: priority, notes: notes, repeatRule: repeatRule,
-                        completedAt: nil, subtasks: nextSubtasks, attachments: [], reminderOverride: reminderOverride)
+                        completedAt: nil, subtasks: nextSubtasks, attachments: [], reminderOverride: reminderOverride,
+                        examID: examID, durationMinutes: durationMinutes)
     }
 }
 

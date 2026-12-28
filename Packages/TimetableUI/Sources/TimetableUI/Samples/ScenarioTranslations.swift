@@ -24,6 +24,8 @@ enum ScenarioTranslations {
     }
 
     static let en: [String: String] = [
+        // Grades
+        "Písomka 1": "Test 1", "Ústna odpoveď": "Oral answer",
         "Škola": "School", "Zvonenie": "Bell times", "Bežný deň": "Regular day", "Skrátené vyučovanie": "Short day",
         "1. polrok 2026/27": "Term 1 2026/27", "Jesenné prázdniny": "Autumn break",
         // Elementary
@@ -86,6 +88,8 @@ enum ScenarioTranslations {
     ]
 
     static let cs: [String: String] = [
+        // Grades
+        "Písomka 1": "Písemka 1", "Ústna odpoveď": "Ústní zkoušení",
         "Škola": "Škola", "Zvonenie": "Zvonění", "Bežný deň": "Běžný den", "Skrátené vyučovanie": "Zkrácené vyučování",
         "1. polrok 2026/27": "1. pololetí 2026/27", "Jesenné prázdniny": "Podzimní prázdniny",
         "ZŠ – 3.A": "ZŠ – 3.A", "3.A": "3.A", "Mgr. Novotná": "Mgr. Malá",
@@ -149,6 +153,8 @@ enum ScenarioTranslations {
     ]
 
     static let pl: [String: String] = [
+        // Grades
+        "Písomka 1": "Kartkówka 1", "Ústna odpoveď": "Odpowiedź ustna",
         "Škola": "Szkoła", "Zvonenie": "Dzwonki", "Bežný deň": "Zwykły dzień", "Skrátené vyučovanie": "Skrócone lekcje",
         "1. polrok 2026/27": "I semestr 2026/27", "Jesenné prázdniny": "Przerwa jesienna",
         "ZŠ – 3.A": "Klasa 3a", "3.A": "3a", "Mgr. Novotná": "mgr Krawczyk",
@@ -211,6 +217,8 @@ enum ScenarioTranslations {
     ]
 
     static let hu: [String: String] = [
+        // Grades
+        "Písomka 1": "1. röpdolgozat", "Ústna odpoveď": "Szóbeli felelet",
         "Škola": "Iskola", "Zvonenie": "Csengetési rend", "Bežný deň": "Normál nap",
         "Skrátené vyučovanie": "Rövidített órák", "1. polrok 2026/27": "1. félév 2026/27", "Jesenné prázdniny": "Őszi szünet",
         "ZŠ – 3.A": "3.A osztály", "3.A": "3.A", "Mgr. Novotná": "Oláh Mária",
@@ -271,6 +279,8 @@ enum ScenarioTranslations {
     ]
 
     static let ro: [String: String] = [
+        // Grades
+        "Písomka 1": "Test 1", "Ústna odpoveď": "Răspuns oral",
         "Škola": "Școala", "Zvonenie": "Program zilnic", "Bežný deň": "Program normal",
         "Skrátené vyučovanie": "Program scurtat", "1. polrok 2026/27": "Semestrul I 2026/27",
         "Jesenné prázdniny": "Vacanța de toamnă",
@@ -331,6 +341,8 @@ enum ScenarioTranslations {
     ]
 
     static let de: [String: String] = [
+        // Grades
+        "Písomka 1": "Test 1", "Ústna odpoveď": "Mündliche Note",
         "Škola": "Schule", "Zvonenie": "Klingelzeiten", "Bežný deň": "Normaler Tag", "Skrátené vyučovanie": "Kurzstunden",
         "1. polrok 2026/27": "1. Halbjahr 2026/27", "Jesenné prázdniny": "Herbstferien",
         "ZŠ – 3.A": "Klasse 3a", "3.A": "3a", "Mgr. Novotná": "Frau Fischer",
@@ -390,6 +402,8 @@ enum ScenarioTranslations {
     ]
 
     static let fr: [String: String] = [
+        // Grades
+        "Písomka 1": "Contrôle 1", "Ústna odpoveď": "Interrogation orale",
         "Škola": "École", "Zvonenie": "Horaires", "Bežný deň": "Journée normale", "Skrátené vyučovanie": "Horaires réduits",
         "1. polrok 2026/27": "1er semestre 2026/27", "Jesenné prázdniny": "Vacances de la Toussaint",
         "ZŠ – 3.A": "CE2 A", "3.A": "Salle CE2 A", "Mgr. Novotná": "Mme Girard",
@@ -450,6 +464,8 @@ enum ScenarioTranslations {
     ]
 
     static let uk: [String: String] = [
+        // Grades
+        "Písomka 1": "Самостійна 1", "Ústna odpoveď": "Усна відповідь",
         "Škola": "Школа", "Zvonenie": "Розклад дзвінків", "Bežný deň": "Звичайний день",
         "Skrátené vyučovanie": "Скорочені уроки", "1. polrok 2026/27": "I семестр 2026/27",
         "Jesenné prázdniny": "Осінні канікули",
@@ -514,6 +530,8 @@ enum ScenarioTranslations {
     ]
 
     static let sr: [String: String] = [
+        // Grades
+        "Písomka 1": "Контролни 1", "Ústna odpoveď": "Усмено одговарање",
         "Škola": "Школа", "Zvonenie": "Распоред звона", "Bežný deň": "Редован дан",
         "Skrátené vyučovanie": "Скраћени часови", "1. polrok 2026/27": "Прво полугодиште 2026/27",
         "Jesenné prázdniny": "Јесењи распуст",
@@ -575,6 +593,8 @@ enum ScenarioTranslations {
     ]
 
     static let ja: [String: String] = [
+        // Grades
+        "Písomka 1": "小テスト 1", "Ústna odpoveď": "口頭試問",
         "Škola": "学校", "Zvonenie": "時程", "Bežný deň": "通常日課", "Skrátené vyučovanie": "短縮授業",
         "1. polrok 2026/27": "2026年度 後期", "Jesenné prázdniny": "秋休み",
         "ZŠ – 3.A": "3年1組", "3.A": "3年1組教室", "Mgr. Novotná": "井上先生",
@@ -630,6 +650,8 @@ enum ScenarioTranslations {
     ]
 
     static let zhHans: [String: String] = [
+        // Grades
+        "Písomka 1": "小测 1", "Ústna odpoveď": "口头回答",
         "Škola": "学校", "Zvonenie": "作息时间", "Bežný deň": "常规作息", "Skrátené vyučovanie": "短课时",
         "1. polrok 2026/27": "2026–27学年 第一学期", "Jesenné prázdniny": "秋假",
         "ZŠ – 3.A": "三年级一班", "3.A": "三（1）班教室", "Mgr. Novotná": "朱老师",

@@ -245,19 +245,22 @@ public struct WidgetSnapshot: Codable, Equatable, Sendable {
         public var dueDate: LocalDate
         /// Due time, if any.
         public var dueTime: LocalTime?
+        /// Start of a revision session that ends at `dueTime` (absent for other tasks and in older snapshots).
+        public var startTime: LocalTime?
         /// Priority.
         public var priority: TaskPriority
 
-        enum CodingKeys: String, CodingKey { case id, title = "t", subject = "s", dueDate = "d", dueTime = "tm", priority = "p" }
+        enum CodingKeys: String, CodingKey { case id, title = "t", subject = "s", dueDate = "d", dueTime = "tm", startTime = "st", priority = "p" }
 
         /// Creates a task.
         public init(id: UUID, title: String, subject: SubjectSummary?, dueDate: LocalDate, dueTime: LocalTime?,
-                    priority: TaskPriority) {
+                    startTime: LocalTime? = nil, priority: TaskPriority) {
             self.id = id
             self.title = title
             self.subject = subject
             self.dueDate = dueDate
             self.dueTime = dueTime
+            self.startTime = startTime
             self.priority = priority
         }
     }

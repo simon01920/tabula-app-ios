@@ -24,9 +24,9 @@ public enum TaskL10nKeys {
         (interval == 1 ? "tasks.repeat.every1." : "tasks.repeat.every.") + frequency.rawValue
     }
 
-    /// One-line description of a known task type, shown under the type picker (D5). Unknown kinds have none.
+    /// One-line description of a known task type, shown under the type picker (D5). Kinds the picker does not offer have none.
     public static func kindHint(_ kind: TaskKind) -> String? {
-        TaskKind.knownValues.contains(kind) ? "tasks.kind." + kind.rawValue + ".hint" : nil
+        TaskKind.selectableValues.contains(kind) ? "tasks.kind." + kind.rawValue + ".hint" : nil
     }
 
     /// Keys of the relative due phrases.
@@ -39,7 +39,7 @@ public enum TaskL10nKeys {
         keys += TaskPriority.allCases.map(priority)
         keys += [TaskPriority.high, .urgent].map(priorityAccessibility)
         keys += ["tasks.repeat.summary.weeklyOn", "tasks.repeat.summary.everyWeeksOn"]
-        keys += TaskKind.knownValues.compactMap(kindHint)
+        keys += TaskKind.selectableValues.compactMap(kindHint)
         keys += TaskSection.allCases.map(\.titleKey)
         keys += TaskSort.allCases.map(\.titleKey)
         keys += TaskDraft.DueMode.allCases.map(dueMode)

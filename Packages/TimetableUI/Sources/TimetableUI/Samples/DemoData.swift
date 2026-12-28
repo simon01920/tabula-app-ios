@@ -79,6 +79,7 @@ public enum DemoData {
             Absence(meta: $0.meta, timetableID: $0.timetableID, lessonID: $0.lessonID, date: date($0.date),
                     subjectID: $0.subjectID, lessonType: $0.lessonType)
         }
+        for index in db.grades.indices { db.grades[index].date = date(db.grades[index].date) }
         if case .range(let value)? = db.settings.absencePeriod { db.settings.absencePeriod = .range(range(value)) }
         return db
     }

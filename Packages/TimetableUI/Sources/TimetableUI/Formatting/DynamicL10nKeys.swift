@@ -92,6 +92,7 @@ public enum DynamicL10nKeys {
         keys += ReminderRuleDefaults.targets.map { ReminderKindList.titleKey($0, terminology: .classLecture) }
         keys += IntentL10nKeys.allKeys   // Phase 4 B3: App Intent titles / parameters, checkbox + alarm "Done"
         keys += TaskL10nKeys.allKeys
+        keys += GradesModel.catalogKeys + StudySessions.catalogKeys   // STUDENT_TOOLS §3, §5
         keys += SubjectDraft.symbolSuggestions.compactMap(subjectSymbol)   // Phase 10 U10
         keys += AttachmentKind.knownValues.map(attachmentKind) + [attachmentKind(AttachmentKind(rawValue: "future"))]
         keys += widgetKeys
