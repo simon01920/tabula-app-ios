@@ -4,7 +4,9 @@ import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.support.*
 import sk.simondev.tabula.logic.editors.TimetableManagement
 import sk.simondev.tabula.logic.editors.TimetableScope
+import sk.simondev.tabula.logic.exams.StudySessions
 import sk.simondev.tabula.logic.state.DatabaseMutation
+import sk.simondev.tabula.logic.state.deleteExam
 import java.util.UUID
 
 /**
@@ -105,10 +107,12 @@ object SampleContent {
         val scope = TimetableScope(EntityID(of.timetableID), database)
         val (sampleTasks, ownTasks) = database.tasks.filter { !it.isDeleted }.partition { it.id.uuid in of.taskIDs }
         val (sampleExams, ownExams) = database.exams.filter { !it.isDeleted }.partition { it.id.uuid in of.examIDs }
+        // Open revision sessions of a sample exam go with it (`deleteExam`).
+        val sessions = of.examIDs.flatMap { StudySessions.open(EntityID(it), database) }.map { it.id.uuid }.toSet() - of.taskIDs
         return RemovalImpact(
-            addedByUser = (uuids(scope.children) - of.childIDs).size,
+            addedByUser = (uuids(scope.children) - of.childIDs).size + sessions.size,
             changedByUser = stamps(scope.children + sampleTasks + sampleExams).count { (id, stamp) -> of.stamps[id].let { it != null && it != stamp } },
-            unlinkedItems = ownTasks.count { scope.unlinked(it) != null } + ownExams.count { scope.unlinked(it) != null },
+            unlinkedItems = ownTasks.count { it.id.uuid !in sessions && scope.unlinked(it) != null } + ownExams.count { scope.unlinked(it) != null },
         )
     }
 
@@ -124,7 +128,7 @@ object SampleContent {
             if (task.id.uuid in record.taskIDs) DatabaseMutation.delete(task.id) else scope.unlinked(task)?.let { DatabaseMutation.upsert(it) }
         }
         val exams = database.exams.filter { !it.isDeleted }.mapNotNull { exam ->
-            if (exam.id.uuid in record.examIDs) DatabaseMutation.delete(exam.id) else scope.unlinked(exam)?.let { DatabaseMutation.upsert(it) }
+            if (exam.id.uuid in record.examIDs) DatabaseMutation.deleteExam(exam.id) else scope.unlinked(exam)?.let { DatabaseMutation.upsert(it) }
         }
         return DatabaseMutation.batch(
             scope.children.map { DatabaseMutation.delete(it) } + tasks + exams + TimetableManagement.deletingTimetable(timetableID, database),

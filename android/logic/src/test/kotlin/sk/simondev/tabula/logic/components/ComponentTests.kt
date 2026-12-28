@@ -332,7 +332,7 @@ class CrossFeatureSeedTests {
 
     @Test fun seedShapes() {
         val tasks = scenario.database.tasks
-        TaskListModel.counts(tasks, LocalDateTime(today, time("10:20"))) shouldBe TaskSegmentCounts(today = 1, upcoming = 4, overdue = 1, completed = 2)
+        TaskListModel.counts(tasks, LocalDateTime(today, time("10:20"))) shouldBe TaskSegmentCounts(today = 1, upcoming = 7, overdue = 1, completed = 3)
         val repeating = tasks.first { it.repeatRule != null }
         expect(repeating.subtasks.size == 5 && repeating.subtasks.count { it.completedAt != null } == 2)
         expect(tasks.any { it.linkedLesson != null && it.priority == TaskPriority.high && it.kind == TaskKind.assignment })

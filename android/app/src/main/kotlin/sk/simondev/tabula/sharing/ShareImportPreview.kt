@@ -111,12 +111,15 @@ fun ShareImportPreview(title: String, resolved: ResolvedShare, profile: UserProf
         }
     }
     val name = target?.name.orEmpty()
-    // Plus a full sentence when the replaced timetable's recorded absences go with it.
-    val absences = if (confirmingReplace && target != null) model.database?.let { TimetableManagement.impact(target.id, it).absences } ?: 0 else 0
+    // Plus a full sentence when the replaced timetable's recorded absences or grades go with it.
+    val impact = if (confirmingReplace && target != null) model.database?.let { TimetableManagement.impact(target.id, it) } else null
+    val absences = impact?.absences ?: 0
+    val grades = impact?.grades ?: 0
     Alert(
         renderer.format("share.preview.replace.title", name), confirmingReplace, { confirmingReplace = false },
         listOfNotNull(
             renderer.format("share.preview.replace.message", name), if (absences > 0) renderer.format("share.preview.replace.absences", absences) else null,
+            if (grades > 0) renderer.format("share.preview.replace.grades", grades) else null,
         ).joinToString("\n\n"),
         listOf(
             AlertAction(l10n("share.preview.replace.confirm"), AlertAction.Role.Destructive) { importShared(target?.id) },

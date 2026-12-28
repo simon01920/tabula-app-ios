@@ -100,7 +100,8 @@ data class LessonWorkIndex(val byOccurrence: Map<OccurrenceID, LessonWork> = emp
                 result[occurrence] = (result[occurrence] ?: LessonWork()).change()
             }
             // Match first, then sort only the matched items: the completed history of other days is never sorted.
-            tasks.filter { !it.isDeleted }.mapNotNull { task ->
+            // Revision happens beside the lessons, not for one.
+            tasks.filter { !it.isDeleted && it.kind != TaskKind.study }.mapNotNull { task ->
                 val occurrence = task.linkedLesson?.let(byLink::get) ?: task.due?.date?.let { sameDay(it, task.subjectID).anchor()?.id }
                 occurrence?.let { task to it }
             }.sortedWith(compareBy(taskOrder) { it.first }).forEach { (task, occurrence) ->

@@ -237,7 +237,7 @@ fun SubjectDeleteConfirmation(subjectID: EntityID<Subject>, name: String, onDele
     val impact = model.database?.let { TimetableManagement.subjectImpact(subjectID, it) }
     ImpactConfirmation(
         l10n("editor.subject.delete.title"), name,
-        listOf(ImpactRow("editor.impact.lessons", impact?.lessons ?: 0), ImpactRow("editor.impact.dayChanges", impact?.changes ?: 0), ImpactRow("editor.impact.linkedItems", impact?.linkedItems ?: 0)),
+        listOf(ImpactRow("editor.impact.lessons", impact?.lessons ?: 0), ImpactRow("editor.impact.dayChanges", impact?.changes ?: 0), ImpactRow("editor.impact.grades", impact?.grades ?: 0), ImpactRow("editor.impact.linkedItems", impact?.linkedItems ?: 0)),
         l10n("editor.subject.delete.note"), l10n("editor.subject.delete"),
     ) {
         val database = model.database ?: return@ImpactConfirmation

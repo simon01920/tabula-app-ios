@@ -27,6 +27,8 @@ enum class AppSymbol(val rawValue: String) {
     dayHasChanges("exclamationmark.circle"),
     task("checklist"),
     exam("graduationcap.fill"),
+    study("book"),
+    grade("chart.bar"),
     overdue("exclamationmark.triangle.fill"),
     date("calendar"),
     repeats("repeat"),
@@ -43,6 +45,8 @@ enum class AppSymbol(val rawValue: String) {
     absenceLimitReached("gauge.with.dots.needle.100percent"),
     absenceLimitExceeded("exclamationmark.octagon"),
     reminder("bell"),
+    /** Reminders wait ("Quiet During Lessons"). */
+    quiet("moon"),
     alarm("alarm"),
     today("sun.max"),
     settings("gearshape"),

@@ -144,7 +144,7 @@ class HomeworkWidgetTests {
 
     @Test fun seededSecondaryShowsTheOverdueTaskFirst() {
         val lines = display(scenes[0].snapshot, scenes[0].date).lines
-        expect(lines.size == 5 && lines[0].isOverdue && lines[0].title.startsWith("Laboratórny protokol") && lines.drop(1).none { it.isOverdue })
+        expect(lines.size == 7 && lines[0].isOverdue && lines[0].title.startsWith("Laboratórny protokol") && lines.drop(1).none { it.isOverdue })
     }
 
     @Test fun dueTimeBoundaryAcrossTheAutumnDSTChange() {

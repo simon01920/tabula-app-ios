@@ -24,17 +24,28 @@ object L10nTable {
         "editor.impact.bellSchedules" to 0,
         "editor.impact.breaks" to 0,
         "editor.impact.dayChanges" to 0,
+        "editor.impact.grades" to 0,
         "editor.impact.lessons" to 0,
         "editor.impact.lessons.count" to 0,
         "editor.impact.linkedExams" to 0,
         "editor.impact.linkedItems" to 0,
         "editor.impact.linkedTasks" to 0,
+        "editor.impact.sessions" to 0,
         "editor.impact.subjects" to 0,
         "editor.impact.terms" to 0,
         "editor.warning.periodInFreeForm" to 0,
         "exams.period.count" to 0,
+        "exams.revision.add" to 0,
+        "exams.revision.minutes" to 0,
+        "exams.revision.sessions" to 0,
+        "exams.revision.unplaced" to 0,
         "exams.when.daysAgo" to 0,
         "exams.when.inDays" to 0,
+        "grades.count" to 0,
+        "import.calendar.notice.allDay" to 0,
+        "import.calendar.notice.overMidnight" to 0,
+        "import.calendar.notice.unreadable" to 0,
+        "import.calendar.notice.unsupportedRepeat" to 0,
         "import.edit.applyToIdentical" to 0,
         "import.question.appliesTo" to 0,
         "import.review.count.lessons" to 0,
@@ -81,6 +92,7 @@ object L10nTable {
         "share.preview.exams" to 0,
         "share.preview.lessons" to 0,
         "share.preview.replace.absences" to 0,
+        "share.preview.replace.grades" to 0,
         "share.preview.subjects" to 0,
         "share.preview.tasks" to 0,
         "share.warning.charactersRemoved" to 0,
@@ -106,6 +118,7 @@ object L10nTable {
         "widget.more" to 0,
     )
     private fun part0(m: MutableMap<String, Int>) {
+        m["a11y.grades.average"] = R.string.a11y_grades_average
         m["a11y.lesson.absent"] = R.string.a11y_lesson_absent
         m["a11y.lesson.added"] = R.string.a11y_lesson_added
         m["a11y.lesson.bring"] = R.string.a11y_lesson_bring
@@ -374,12 +387,14 @@ object L10nTable {
         m["editor.impact.bellSchedules"] = R.plurals.editor_impact_bellSchedules
         m["editor.impact.breaks"] = R.plurals.editor_impact_breaks
         m["editor.impact.dayChanges"] = R.plurals.editor_impact_dayChanges
+        m["editor.impact.grades"] = R.plurals.editor_impact_grades
         m["editor.impact.lessons"] = R.plurals.editor_impact_lessons
         m["editor.impact.lessons.count"] = R.plurals.editor_impact_lessons_count
         m["editor.impact.linkedExams"] = R.plurals.editor_impact_linkedExams
         m["editor.impact.linkedItems"] = R.plurals.editor_impact_linkedItems
         m["editor.impact.linkedTasks"] = R.plurals.editor_impact_linkedTasks
         m["editor.impact.removes"] = R.string.editor_impact_removes
+        m["editor.impact.sessions"] = R.plurals.editor_impact_sessions
         m["editor.impact.subjects"] = R.plurals.editor_impact_subjects
         m["editor.impact.terms"] = R.plurals.editor_impact_terms
         m["editor.lesson.conflict.dayWeek"] = R.string.editor_lesson_conflict_dayWeek
@@ -503,11 +518,11 @@ object L10nTable {
         m["editor.subjects.empty.message"] = R.string.editor_subjects_empty_message
         m["editor.subjects.empty.title"] = R.string.editor_subjects_empty_title
         m["editor.subjects.footer.single"] = R.string.editor_subjects_footer_single
+    }
+    private fun part1(m: MutableMap<String, Int>) {
         m["editor.subjects.moveDown"] = R.string.editor_subjects_moveDown
         m["editor.subjects.moveUp"] = R.string.editor_subjects_moveUp
         m["editor.subjects.moved"] = R.string.editor_subjects_moved
-    }
-    private fun part1(m: MutableMap<String, Int>) {
         m["editor.subjects.reorder"] = R.string.editor_subjects_reorder
         m["editor.subjects.reorder.done"] = R.string.editor_subjects_reorder_done
         m["editor.subjects.title"] = R.string.editor_subjects_title
@@ -590,6 +605,7 @@ object L10nTable {
         m["entityType.bellSchedule"] = R.string.entityType_bellSchedule
         m["entityType.calendarBreak"] = R.string.entityType_calendarBreak
         m["entityType.exam"] = R.string.entityType_exam
+        m["entityType.grade"] = R.string.entityType_grade
         m["entityType.lesson"] = R.string.entityType_lesson
         m["entityType.reminderRule"] = R.string.entityType_reminderRule
         m["entityType.scheduleOverride"] = R.string.entityType_scheduleOverride
@@ -667,6 +683,25 @@ object L10nTable {
         m["exams.period.in"] = R.string.exams_period_in
         m["exams.period.none"] = R.string.exams_period_none
         m["exams.period.range"] = R.string.exams_period_range
+        m["exams.revision.add"] = R.plurals.exams_revision_add
+        m["exams.revision.afterSchool"] = R.string.exams_revision_afterSchool
+        m["exams.revision.change"] = R.string.exams_revision_change
+        m["exams.revision.daysOff"] = R.string.exams_revision_daysOff
+        m["exams.revision.empty"] = R.string.exams_revision_empty
+        m["exams.revision.footer"] = R.string.exams_revision_footer
+        m["exams.revision.freePeriods"] = R.string.exams_revision_freePeriods
+        m["exams.revision.latestEnd"] = R.string.exams_revision_latestEnd
+        m["exams.revision.length"] = R.string.exams_revision_length
+        m["exams.revision.minutes"] = R.plurals.exams_revision_minutes
+        m["exams.revision.noTime"] = R.string.exams_revision_noTime
+        m["exams.revision.plan"] = R.string.exams_revision_plan
+        m["exams.revision.preview"] = R.string.exams_revision_preview
+        m["exams.revision.remove"] = R.string.exams_revision_remove
+        m["exams.revision.sessions"] = R.plurals.exams_revision_sessions
+        m["exams.revision.title"] = R.string.exams_revision_title
+        m["exams.revision.unplaced"] = R.plurals.exams_revision_unplaced
+        m["exams.revision.when"] = R.string.exams_revision_when
+        m["exams.revision.wholeExam"] = R.string.exams_revision_wholeExam
         m["exams.segment.history"] = R.string.exams_segment_history
         m["exams.segment.label"] = R.string.exams_segment_label
         m["exams.segment.upcoming"] = R.string.exams_segment_upcoming
@@ -718,6 +753,38 @@ object L10nTable {
         m["export.type.image"] = R.string.export_type_image
         m["export.type.pdf"] = R.string.export_type_pdf
         m["export.view.header"] = R.string.export_view_header
+        m["grades.add"] = R.string.grades_add
+        m["grades.average"] = R.string.grades_average
+        m["grades.count"] = R.plurals.grades_count
+        m["grades.editor.date"] = R.string.grades_editor_date
+        m["grades.editor.delete"] = R.string.grades_editor_delete
+        m["grades.editor.delete.title"] = R.string.grades_editor_delete_title
+        m["grades.editor.issue.noSubject"] = R.string.grades_editor_issue_noSubject
+        m["grades.editor.issue.value"] = R.string.grades_editor_issue_value
+        m["grades.editor.issue.weight"] = R.string.grades_editor_issue_weight
+        m["grades.editor.name"] = R.string.grades_editor_name
+        m["grades.editor.name.prompt"] = R.string.grades_editor_name_prompt
+        m["grades.editor.subject"] = R.string.grades_editor_subject
+        m["grades.editor.subject.none"] = R.string.grades_editor_subject_none
+        m["grades.editor.title.edit"] = R.string.grades_editor_title_edit
+        m["grades.editor.title.new"] = R.string.grades_editor_title_new
+        m["grades.editor.unavailable"] = R.string.grades_editor_unavailable
+        m["grades.editor.value"] = R.string.grades_editor_value
+        m["grades.editor.weight"] = R.string.grades_editor_weight
+        m["grades.editor.weight.footer"] = R.string.grades_editor_weight_footer
+        m["grades.empty.message"] = R.string.grades_empty_message
+        m["grades.empty.period"] = R.string.grades_empty_period
+        m["grades.empty.title"] = R.string.grades_empty_title
+        m["grades.overall"] = R.string.grades_overall
+        m["grades.overall.footer"] = R.string.grades_overall_footer
+        m["grades.period"] = R.string.grades_period
+        m["grades.period.all"] = R.string.grades_period_all
+        m["grades.period.schoolYear"] = R.string.grades_period_schoolYear
+        m["grades.period.term"] = R.string.grades_period_term
+        m["grades.subjects"] = R.string.grades_subjects
+        m["grades.title"] = R.string.grades_title
+        m["grades.untitled"] = R.string.grades_untitled
+        m["grades.weight"] = R.string.grades_weight
         m["health.action.allowAlarms"] = R.string.health_action_allowAlarms
         m["health.action.allowNotifications"] = R.string.health_action_allowNotifications
         m["health.action.openSettings"] = R.string.health_action_openSettings
@@ -773,6 +840,10 @@ object L10nTable {
         m["health.timeSensitive.enabled"] = R.string.health_timeSensitive_enabled
         m["health.timeSensitive.notSupported"] = R.string.health_timeSensitive_notSupported
         m["health.timeSensitive.title"] = R.string.health_timeSensitive_title
+        m["holidays.notice.noPublic"] = R.string.holidays_notice_noPublic
+        m["holidays.notice.noSchool"] = R.string.holidays_notice_noSchool
+        m["holidays.notice.publicFailed"] = R.string.holidays_notice_publicFailed
+        m["holidays.notice.schoolFailed"] = R.string.holidays_notice_schoolFailed
         m["import.ai.footer.available"] = R.string.import_ai_footer_available
         m["import.ai.footer.device"] = R.string.import_ai_footer_device
         m["import.ai.footer.language"] = R.string.import_ai_footer_language
@@ -784,6 +855,19 @@ object L10nTable {
         m["import.ai.status.notEnabled"] = R.string.import_ai_status_notEnabled
         m["import.ai.status.notReady"] = R.string.import_ai_status_notReady
         m["import.approve.title"] = R.string.import_approve_title
+        m["import.calendar.error.damaged"] = R.string.import_calendar_error_damaged
+        m["import.calendar.error.noLessons"] = R.string.import_calendar_error_noLessons
+        m["import.calendar.error.notACalendar"] = R.string.import_calendar_error_notACalendar
+        m["import.calendar.error.tooLarge"] = R.string.import_calendar_error_tooLarge
+        m["import.calendar.link.hasLogin"] = R.string.import_calendar_link_hasLogin
+        m["import.calendar.link.notALink"] = R.string.import_calendar_link_notALink
+        m["import.calendar.notice.allDay"] = R.plurals.import_calendar_notice_allDay
+        m["import.calendar.notice.convertedTimeZone"] = R.string.import_calendar_notice_convertedTimeZone
+        m["import.calendar.notice.onlyPeriod"] = R.string.import_calendar_notice_onlyPeriod
+        m["import.calendar.notice.overMidnight"] = R.plurals.import_calendar_notice_overMidnight
+        m["import.calendar.notice.unknownTimeZone"] = R.string.import_calendar_notice_unknownTimeZone
+        m["import.calendar.notice.unreadable"] = R.plurals.import_calendar_notice_unreadable
+        m["import.calendar.notice.unsupportedRepeat"] = R.plurals.import_calendar_notice_unsupportedRepeat
         m["import.camera.denied"] = R.string.import_camera_denied
         m["import.capture.ai"] = R.string.import_capture_ai
         m["import.capture.file"] = R.string.import_capture_file
@@ -836,6 +920,8 @@ object L10nTable {
         m["import.processing.title"] = R.string.import_processing_title
         m["import.question.abbreviation"] = R.string.import_question_abbreviation
         m["import.question.appliesTo"] = R.plurals.import_question_appliesTo
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["import.question.keep.hint"] = R.string.import_question_keep_hint
         m["import.question.none"] = R.string.import_question_none
         m["import.question.ocrReading"] = R.string.import_question_ocrReading
@@ -908,8 +994,6 @@ object L10nTable {
         m["lessonType.lab"] = R.string.lessonType_lab
         m["lessonType.lecture"] = R.string.lessonType_lecture
         m["lessonType.seminar"] = R.string.lessonType_seminar
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["lessonType.tutorial"] = R.string.lessonType_tutorial
         m["liveActivity.alert.at"] = R.string.liveActivity_alert_at
         m["liveActivity.exam.finished"] = R.string.liveActivity_exam_finished
@@ -1106,6 +1190,9 @@ object L10nTable {
         m["reminder.packTonight.today"] = R.plurals.reminder_packTonight_today
         m["reminder.packTonight.tomorrow"] = R.plurals.reminder_packTonight_tomorrow
         m["reminder.room"] = R.string.reminder_room
+        m["reminder.study.inDays"] = R.string.reminder_study_inDays
+        m["reminder.study.today"] = R.string.reminder_study_today
+        m["reminder.study.tomorrow"] = R.string.reminder_study_tomorrow
         m["reminder.task.dueInDays"] = R.plurals.reminder_task_dueInDays
         m["reminder.task.dueInDaysAt"] = R.plurals.reminder_task_dueInDaysAt
         m["reminder.task.dueToday"] = R.string.reminder_task_dueToday
@@ -1235,6 +1322,8 @@ object L10nTable {
         m["schedule.warning.missingSubject"] = R.string.schedule_warning_missingSubject
         m["schedule.warning.overrideTargetNotScheduled"] = R.string.schedule_warning_overrideTargetNotScheduled
         m["schedule.warning.periodMappedByOrdinal"] = R.string.schedule_warning_periodMappedByOrdinal
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["schedule.warning.periodNotInSchedule"] = R.string.schedule_warning_periodNotInSchedule
         m["schedule.warning.spanExceedsSchedule"] = R.string.schedule_warning_spanExceedsSchedule
         m["schedule.warning.supersededOverride"] = R.string.schedule_warning_supersededOverride
@@ -1310,8 +1399,6 @@ object L10nTable {
         m["settings.calendar.timezone.search"] = R.string.settings_calendar_timezone_search
         m["settings.calendar.timezone.title"] = R.string.settings_calendar_timezone_title
         m["settings.calendar.timezone.zone"] = R.string.settings_calendar_timezone_zone
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["settings.calendar.weekstart.system"] = R.string.settings_calendar_weekstart_system
         m["settings.calendar.weekstart.title"] = R.string.settings_calendar_weekstart_title
         m["settings.colors.applied"] = R.plurals.settings_colors_applied
@@ -1377,6 +1464,14 @@ object L10nTable {
         m["settings.profile.other"] = R.string.settings_profile_other
         m["settings.profile.secondary"] = R.string.settings_profile_secondary
         m["settings.profile.university"] = R.string.settings_profile_university
+        m["settings.quiet.focus.header"] = R.string.settings_quiet_focus_header
+        m["settings.quiet.focus.intro"] = R.string.settings_quiet_focus_intro
+        m["settings.quiet.focus.step1"] = R.string.settings_quiet_focus_step1
+        m["settings.quiet.focus.step2"] = R.string.settings_quiet_focus_step2
+        m["settings.quiet.focus.step3"] = R.string.settings_quiet_focus_step3
+        m["settings.quiet.footer"] = R.string.settings_quiet_footer
+        m["settings.quiet.title"] = R.string.settings_quiet_title
+        m["settings.quiet.toggle"] = R.string.settings_quiet_toggle
         m["settings.reminder-health.title"] = R.string.settings_reminder_health_title
         m["settings.reminders.alarm.detail"] = R.string.settings_reminders_alarm_detail
         m["settings.reminders.alarm.title"] = R.string.settings_reminders_alarm_title
@@ -1458,6 +1553,7 @@ object L10nTable {
         m["share.preview.replace"] = R.string.share_preview_replace
         m["share.preview.replace.absences"] = R.plurals.share_preview_replace_absences
         m["share.preview.replace.confirm"] = R.string.share_preview_replace_confirm
+        m["share.preview.replace.grades"] = R.plurals.share_preview_replace_grades
         m["share.preview.replace.message"] = R.string.share_preview_replace_message
         m["share.preview.replace.title"] = R.string.share_preview_replace_title
         m["share.preview.subjects"] = R.plurals.share_preview_subjects
@@ -1622,11 +1718,14 @@ object L10nTable {
         m["tasks.kind.assignment.hint"] = R.string.tasks_kind_assignment_hint
         m["tasks.kind.homework"] = R.string.tasks_kind_homework
         m["tasks.kind.homework.hint"] = R.string.tasks_kind_homework_hint
+        m["tasks.kind.study"] = R.string.tasks_kind_study
         m["tasks.kind.todo"] = R.string.tasks_kind_todo
         m["tasks.kind.todo.hint"] = R.string.tasks_kind_todo_hint
         m["tasks.options"] = R.string.tasks_options
         m["tasks.priority.high"] = R.string.tasks_priority_high
         m["tasks.priority.low"] = R.string.tasks_priority_low
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["tasks.priority.normal"] = R.string.tasks_priority_normal
         m["tasks.priority.urgent"] = R.string.tasks_priority_urgent
         m["tasks.quick.due.nextLesson"] = R.string.tasks_quick_due_nextLesson
@@ -1713,8 +1812,6 @@ object L10nTable {
         m["timetable.legend.tasks"] = R.string.timetable_legend_tasks
         m["timetable.legend.title"] = R.string.timetable_legend_title
         m["timetable.list.break"] = R.string.timetable_list_break
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["timetable.list.free"] = R.string.timetable_list_free
         m["timetable.list.lunch"] = R.string.timetable_list_lunch
         m["timetable.list.todayTag"] = R.string.timetable_list_todayTag

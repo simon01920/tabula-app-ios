@@ -12,6 +12,8 @@ object ReminderUserInfo {
     const val reminderID = "tabula.reminderID"
     /** `ReminderSource.rawValue` (`task/<UUID>`, `exam/<UUID>`, `lesson/<id>`, `packTonight/<date>`). */
     const val source = "tabula.source"
+    /** `ReminderTarget.rawValue` of the item (`exam`, `homework`, `study`, …); also on snoozes. Absent on tests and notices. */
+    const val target = "tabula.target"
     /** `planned`, `snooze`, `test` or `notice`. */
     const val kind = "tabula.kind"
     const val kindPlanned = "planned"
@@ -82,7 +84,7 @@ class ReminderRequestBuilder(private val renderer: LocalizedTextRenderer) {
         userInfo = mapOf(
             ReminderUserInfo.reminderID to planned.id.rawValue, ReminderUserInfo.source to planned.source.rawValue,
             ReminderUserInfo.kind to ReminderUserInfo.kindPlanned,
-        ),
+        ) + planned.target?.let { mapOf(ReminderUserInfo.target to it.rawValue) }.orEmpty(),
         fireDate = planned.fireDate,
     )
 

@@ -63,7 +63,7 @@ class SampleScenarioTests {
         val scenario = SampleScenarios.secondary()
         val database = scenario.database
         listOf(database.subjects.size, database.lessons.size, database.overrides.size, database.tasks.size, database.exams.size) shouldBe
-            listOf(12, 32, 4, 8, 3)
+            listOf(12, 32, 4, 12, 3) // tasks: 8 and 4 revision sessions
         scenario.context shouldBe sampleContext
         // ISO week 42 = week B → Etická výchova in period 7.
         resolver(database).day(SampleScenarios.today).entries.map { it.subject.shortName } shouldBe listOf("MAT", "CHE", "SJL", "BIO", "NEJ", "GEO", "ETV")

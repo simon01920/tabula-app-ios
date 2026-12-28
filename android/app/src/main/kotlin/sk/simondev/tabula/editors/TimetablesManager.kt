@@ -163,7 +163,7 @@ private fun DeleteConfirmation(id: EntityID<Timetable>, onResult: (ApplyResult) 
             ImpactRow("editor.impact.bellSchedules", impact.bellSchedules), ImpactRow("editor.impact.terms", impact.terms),
             ImpactRow("editor.impact.breaks", impact.breaks), ImpactRow("editor.impact.dayChanges", impact.overrides),
             ImpactRow("editor.impact.linkedTasks", impact.linkedTasks), ImpactRow("editor.impact.linkedExams", impact.linkedExams),
-            ImpactRow("editor.impact.absences", impact.absences),
+            ImpactRow("editor.impact.absences", impact.absences), ImpactRow("editor.impact.grades", impact.grades),
         ),
         l10n("editor.timetables.delete.note"), l10n("editor.timetables.delete"),
     ) { model.database?.let { TimetableManagement.deleteMutation(id, it) }?.let { onResult(model.apply(it)) } }
