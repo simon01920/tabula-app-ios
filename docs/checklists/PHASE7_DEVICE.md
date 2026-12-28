@@ -4,7 +4,7 @@ Format as in `PHASE4_DEVICE.md`: **Steps → Expected**, Observed, ✔ / ✘ / ?
 locally; everything below is unverified until run on the iPhone 16 Pro Max. Two phones (A sends, B receives) where a
 row says so; a second Tabula install is not needed for rows marked "A only".
 
-Until the Worker is deployed (H2, `docs/SHARING_DEPLOY.md`), the share domain `tabula.simondev.sk` is a placeholder:
+Until the Worker is deployed (H2, `docs/SHARING_DEPLOY.md`), the share domain `tabula.simondev.app` does not answer yet for share links:
 inline links, QR codes and `tabula://` links work offline, **short codes do not** (upload/fetch fail with "The share
 service isn't available right now"). Rows that need the service are marked **[service]**.
 
@@ -23,7 +23,7 @@ iOS version A/B: ________ · Build: xtool / TestFlight ____ · Tester: ________ 
 |---|---|---|---|---|
 | H1.1 | A only. Secondary seed → Timetable tab → ⋯ → **Share Timetable…** | Sheet "Share Timetable": QR code on a white card, "Share Link", the toggle "Include open tasks and exams" (off); no Code section (inline link); footer "Anyone with this link or QR code can import the timetable. Nothing is uploaded." | | |
 | H1.2 | Zoom into the QR code (screenshot, pinch) | Square modules with sharp edges (no blur), white border around the code in light **and** dark mode | | |
-| H1.3 | Point the **iOS Camera app** of B at A's QR | Banner for `https://tabula.simondev.sk/t#1.…`; until H2 is deployed Safari can't load it (expected) | | |
+| H1.3 | Point the **iOS Camera app** of B at A's QR | Banner for `https://tabula.simondev.app/t#1.…`; until H2 is deployed Safari can't load it (expected) | | |
 | H1.4 | Share Link → Messages to yourself | The message holds the link and "Here's my timetable in Tabula."; subject/preview uses the timetable name | | |
 | H1.5 | Toggle **Include open tasks and exams** on, off | Sheet shows "Preparing the link…" briefly and rebuilds; with many tasks it may switch to the code path | | |
 | H1.6 | **[service]** University seed (too big for inline) → Share Timetable… | "Preparing the link…", then the QR (short link), the code `XXXX-XXXX` in large monospaced type, footer "On the other phone, open Settings › Import Timetable…" | | |

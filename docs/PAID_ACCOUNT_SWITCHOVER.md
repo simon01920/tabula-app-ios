@@ -9,7 +9,7 @@ GitHub settings. Nothing secret is ever pasted into chat or committed.
 
 | Placeholder | Where | Today |
 |---|---|---|
-| Identity values (bundle ID `sk.simondev.tabula`, App Group `group.sk.simondev.tabula`, iCloud container `iCloud.sk.simondev.tabula`, share domain `tabula.simondev.sk`) | `Config/AppIdentity.xcconfig` (single source; project.yml uses `$(TABULA_*)`, xtool.yml/plists/TimetableCore are checked against it) | final values, no change needed |
+| Identity values (bundle ID `sk.simondev.tabula`, App Group `group.sk.simondev.tabula`, iCloud container `iCloud.sk.simondev.tabula`, share domain `tabula.simondev.app`) | `Config/AppIdentity.xcconfig` (single source; project.yml uses `$(TABULA_*)`, xtool.yml/plists/TimetableCore are checked against it) | final values, no change needed |
 | Team ID | `TABULA_DEVELOPMENT_TEAM =` (empty) in the xcconfig; CI passes GitHub variable `APPLE_TEAM_ID` | empty |
 | Paid-only entitlements | `Config/Entitlements/PaidAccount/Tabula.entitlements` (App Group, CloudKit container + `icloud-services`, `aps-environment`, Time Sensitive, increased memory limit, `applinks:` associated domain) and `…/TabulaWidgets.entitlements` (App Group) | **not wired**: selected only when `TABULA_PAID_ACCOUNT = 1` |
 | The switch | GitHub variable `TABULA_PAID_ACCOUNT` → release job passes it to `xcodebuild`; xcconfig picks `TABULA_APP_ENTITLEMENTS_$(TABULA_PAID_ACCOUNT)` | unset = 0 |
@@ -36,11 +36,11 @@ Rollback at any time: set `TABULA_PAID_ACCOUNT` to `0` (or delete the variable).
 
 - **Phase 6 sync (S1 built):** `UIBackgroundModes` has `remote-notification` (done). Step 8 also turns on the iCloud sync code: `TABULA_PAID_ACCOUNT = 1` sets `TABULA_CLOUDKIT` (xcconfig `TABULA_CLOUDKIT_CONDITION`), so the switch-OFF build shows "iCloud Sync · Not Available" and the switch-ON build syncs (default on). After step 8 run `docs/checklists/PHASE6_DEVICE.md` S1 on two iPhones. **Before the App Store release:** CloudKit Console → Deploy Schema Changes from Development to Production (RISKS #92). Never flip `TABULA_PAID_ACCOUNT` locally for an xtool install: `CKContainer` traps without the entitlement (`xtool-dev.sh --cloudkit build` is a compile check only).
 - **Data stranded in the Application Support fallback (RISKS #47) — needed before step 9 / any local build that newly gets the App Group.** Without a provisioned App Group (free team; xtool PR #284) the app stores its data in `<Application Support>/Tabula` (`AppEnvironment` → `StoreLocation`, Settings → Developer shows "Application Support (fallback)"). Once the group container exists, the app opens the (empty) group location and shows onboarding: the fallback data is not lost but no longer used. **Done in Phase 6 S2:** `StrandedStoreMigration` moves or merges the fallback store and its attachments into the group once at launch (backups of both first, marker file, fallback folder kept). The HLC needs no copy: `ClockBootstrap` moves the clock past the loaded data. Check rows PHASE6_DEVICE S2.7–S2.9 after the switch. TestFlight/CI builds are a different app (canonical bundle ID) and are not affected.
-- **Phase 7 universal links:** host `https://tabula.simondev.sk/.well-known/apple-app-site-association` listing `<TeamID>.sk.simondev.tabula` (backend phase).
+- **Phase 7 universal links:** host `https://tabula.simondev.app/.well-known/apple-app-site-association` listing `<TeamID>.sk.simondev.tabula` (backend phase).
 - **Phase 10 StoreKit:** create the subscription group and products in App Store Connect; In-App Purchase needs no entitlement.
 
 ## Verification after step 8 (record in docs/ENVIRONMENT.md)
 
 1. `release-testflight` log: `paid-account switch TABULA_PAID_ACCOUNT=1`, archive succeeds.
-2. On the exported app: `codesign -d --entitlements - Payload/TabulaApp.app` lists the CloudKit container, `aps-environment = production`, time-sensitive, increased-memory-limit, `applinks:tabula.simondev.sk` (Time Sensitive key name is **RESEARCH-ONLY** until this check passes: Apple has no doc page for it).
+2. On the exported app: `codesign -d --entitlements - Payload/TabulaApp.app` lists the CloudKit container, `aps-environment = production`, time-sensitive, increased-memory-limit, `applinks:tabula.simondev.app` (Time Sensitive key name is **RESEARCH-ONLY** until this check passes: Apple has no doc page for it).
 3. TestFlight build on the iPhone: debug screen App Group row PASS; `os_proc_available_memory()` row higher than on the xtool build.

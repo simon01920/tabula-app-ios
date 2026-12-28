@@ -34,14 +34,15 @@ function fakeEnv(opts: { writeLimit?: number; readLimit?: number; teamID?: strin
     },
     RL_WRITE: limiter(opts.writeLimit ?? 1000),
     RL_READ: limiter(opts.readLimit ?? 1000),
-    PUBLIC_ORIGIN: "https://tabula.simondev.sk",
+    PUBLIC_ORIGIN: "https://tabula.simondev.app",
     APPLE_TEAM_ID: opts.teamID ?? "",
+    ANDROID_CERT_SHA256: "",
     APP_BUNDLE_ID: "sk.simondev.tabula",
   };
   return { env, store, puts };
 }
 
-const ORIGIN = "https://tabula.simondev.sk";
+const ORIGIN = "https://tabula.simondev.app";
 const ENVELOPE = "1.q1YqU7JSMlTSUSpLzClNVbJSKkktLlGqBQA"; // shape only; the Worker never inflates
 const post = (body: string, headers: Record<string, string> = {}, ip = "203.0.113.7") =>
   new Request(`${ORIGIN}/v1/share`, {
@@ -175,14 +176,28 @@ test("GET: unknown or non-canonical codes are 404", async () => {
   assert.equal((await handle(get("/v1/share/7KX2M9QH"), env)).status, 200);
 });
 
-test("AASA: 404 until a Team ID is configured, then applinks for /t* and /c/*", async () => {
+test("assetlinks: 404 until the signing certificate is configured, then the app's fingerprints", async () => {
+  const path = "/.well-known/assetlinks.json";
+  const print = Array(32).fill("AB").join(":");
+  for (const bad of ["", "AB:CD", `${print},nonsense`, print.toLowerCase()]) {
+    assert.equal((await handle(get(path), { ...fakeEnv().env, ANDROID_CERT_SHA256: bad })).status, 404);
+  }
+  const res = await handle(get(path), { ...fakeEnv().env, ANDROID_CERT_SHA256: `${print}, ${print}` });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "application/json");
+  const [link] = (await res.json()) as { relation: string[]; target: Record<string, unknown> }[];
+  assert.deepEqual(link.relation, ["delegate_permission/common.handle_all_urls"]);
+  assert.deepEqual(link.target, { namespace: "android_app", package_name: "sk.simondev.tabula", sha256_cert_fingerprints: [print, print] });
+});
+
+test("AASA: 404 until a Team ID is configured, then applinks for /t and /c/*", async () => {
   assert.equal((await handle(get("/.well-known/apple-app-site-association"), fakeEnv().env)).status, 404);
   const res = await handle(get("/.well-known/apple-app-site-association"), fakeEnv({ teamID: "ABCDE12345" }).env);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("content-type"), "application/json");
   const body = (await res.json()) as { applinks: { details: { appIDs: string[]; components: { "/": string }[] }[] } };
   assert.deepEqual(body.applinks.details[0].appIDs, ["ABCDE12345.sk.simondev.tabula"]);
-  assert.deepEqual(body.applinks.details[0].components.map((c) => c["/"]), ["/t*", "/c/*"]);
+  assert.deepEqual(body.applinks.details[0].components.map((c) => c["/"]), ["/t", "/c/*"]);
 });
 
 test("landing pages: app link carries the code, fragment script, strict CSP, no external URLs", async () => {

@@ -1,37 +1,35 @@
 # Share service: deploy (human steps)
 
 The Worker in `worker/` serves `POST /v1/share`, `GET /v1/share/:code`, the landing pages `/t` and `/c/<CODE>`, and
-`/.well-known/apple-app-site-association`. Spec: `docs/specs/SHARING.md`, `PHASE7_PLAN.md` decisions 1, 2, 5, 6.
+`/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`. Spec: `docs/specs/SHARING.md`, `PHASE7_PLAN.md` decisions 1, 2, 5, 6.
 Everything below is done by the human. Never paste a Cloudflare token or password into chat; nothing here is a
 secret that belongs in the repo (CLAUDE.md rule 7).
 
-Placeholder domain: `tabula.simondev.sk` (also in `ShareConfiguration.defaultDomain`, TimetableCore).
+Domain: `tabula.simondev.app` (human decision, 2026-12-28), shared with the website (repo `tabula-web`), whose Worker owns the
+host. It is also in `ShareConfiguration.defaultDomain` (TimetableCore and Android `:core`) and in the Android manifest.
 
 ## 1. Account and tools
 1. Create a free Cloudflare account at dash.cloudflare.com (Free plan).
-2. Add the zone that will hold the share domain (for the placeholder: `simondev.sk`) and switch its nameservers at
-   the registrar to the two Cloudflare nameservers shown. Wait until the zone is "Active".
+2. The zone `simondev.app` is already active there (the website uses it).
 3. Install Node.js ≥ 22.18 (Windows or WSL), then in `worker/`: `npm install` (installs `wrangler`, dev only).
 4. `npx wrangler login` (opens a browser; the human signs in). `npx wrangler whoami` shows the account ID.
 
 ## 2. KV namespace and placeholders
 1. `npx wrangler kv namespace create SHARES` → copy the printed `id` into `worker/wrangler.toml` (`<KV_NAMESPACE_ID>`).
 2. If `whoami` lists several accounts, set `account_id` in `wrangler.toml` (or `CLOUDFLARE_ACCOUNT_ID` in your shell).
-3. Real domain: replace `tabula.simondev.sk` in `routes` and `PUBLIC_ORIGIN`, in `ShareConfiguration.defaultDomain`
-   and in `TABULA_SHARE_DOMAIN` (`Config/AppIdentity.xcconfig`).
-4. `APPLE_TEAM_ID` stays `""` until the paid account exists (the AASA route answers 404 until then; see §6).
+3. `APPLE_TEAM_ID` stays `""` until the paid account exists (the AASA route answers 404 until then; see §6).
 
 ## 3. Deploy and DNS
-1. `npm test` (12 tests, `node:test`) then `npx wrangler deploy`.
-2. `routes = [{ pattern = "<domain>", custom_domain = true }]` makes Cloudflare create the DNS record and the
-   certificate for the custom domain itself. No other DNS record is needed. `workers_dev = false`: no
-   `*.workers.dev` URL.
+1. `npm test` (13 tests, `node:test`) then `npx wrangler deploy`.
+2. `routes` takes only the share paths and runs in front of the website Worker, which keeps the host (DNS record and
+   certificate). Never deploy this Worker with `custom_domain = true` or `/*`: the website would go offline. After the deploy,
+   check that https://tabula.simondev.app still shows the website. `workers_dev = false`: no `*.workers.dev` URL.
 3. Dashboard → Workers & Pages → `tabula-share` → Settings: check that Observability/Logs are **off** and that no
    Logpush job exists (no request or IP logging).
 
 ## 4. Verify with curl
 ```sh
-D=https://tabula.simondev.sk
+D=https://tabula.simondev.app
 curl -si -X POST "$D/v1/share" -H 'content-type: application/json' -d '{"v":1,"payload":"1.AAAA"}'
 #   201 {"code":"7KX2M9QH","url":"https://…/c/7KX2M9QH","expiresAt":"…"}   (30 days ahead)
 curl -si "$D/v1/share/7KX2M9QH"      # 200 {"v":1,"payload":"1.AAAA"}
@@ -67,9 +65,15 @@ decide at a gate between Workers Paid (a paid service: ask the human; check the 
 
 ## 6. When the paid Apple account exists (universal links)
 1. Set `APPLE_TEAM_ID` in `wrangler.toml` to the 10-character Team ID (public, not a secret) and `npx wrangler deploy`.
-   `curl $D/.well-known/apple-app-site-association` now returns `applinks` for `/t*` and `/c/*` with
+   `curl $D/.well-known/apple-app-site-association` now returns `applinks` for `/t` and `/c/*` with
    `appIDs: ["<TEAM>.sk.simondev.tabula"]`, `content-type: application/json`, no redirect.
 2. The app's `com.apple.developer.associated-domains` (`Config/Entitlements/PaidAccount/Tabula.entitlements`,
    `applinks:$(TABULA_SHARE_DOMAIN)`) becomes active with `TABULA_PAID_ACCOUNT=1` (domain from `TABULA_SHARE_DOMAIN`).
 3. Apple's CDN fetches the file within 24 h; devices check about weekly. Until then (and without the paid account)
    the landing page's "Open in Tabula" button uses `tabula://import#<envelope>` / `tabula://import?code=<CODE>`.
+
+## 7. Android App Links
+1. Play Console → the app → App integrity → copy the SHA-256 fingerprint of the app signing certificate (public, not a secret)
+   into `ANDROID_CERT_SHA256` in `wrangler.toml` (several: comma-separated) and `npx wrangler deploy`.
+2. `curl $D/.well-known/assetlinks.json` answers 200 with `sk.simondev.tabula`. Android checks it when the app is installed.
+   Until then https links open the landing page, whose button opens the app through `tabula://import`.

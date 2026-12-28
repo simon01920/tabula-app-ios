@@ -30,7 +30,7 @@ TabulaDatabase ◀─inserted(into:)─ ShareImportedTimetable ◀─materialize
 | `ShareImportedTimetable.inserted(into:)` | appends to a database; never replaces; `.idCollision` if any new ID exists |
 | `ShortCode.random(using:)`, `.normalize(_:)`, `.parse(_:)`, `.formatted` | 8-character codes |
 | `ShareLink.parse(_:configuration:)`, `.urlString(configuration:)`, `.url(configuration:)` | strict link handling |
-| `ShareConfiguration(domain:)`, `.default`, `.defaultDomain` = `tabula.simondev.sk` (placeholder) | link domain |
+| `ShareConfiguration(domain:)`, `.default`, `.defaultDomain` = `tabula.simondev.app` | link domain |
 
 Everything is deterministic: no `Date()`, `UUID()` or randomness inside core (IDs, clock and RNG are injected).
 
@@ -316,7 +316,7 @@ distinct value.
 
 `ShareLink`: `.inline(envelope:)` ↔ `https://<domain>/t#<envelope>` (the fragment never reaches a server) and
 `.shortCode(ShortCode)` ↔ `https://<domain>/c/<CODE>`. Domain from `ShareConfiguration` (default placeholder
-`tabula.simondev.sk`; `init?(domain:)` accepts lowercase-able ASCII DNS names with ≥ 2 labels only).
+`tabula.simondev.app`; `init?(domain:)` accepts lowercase-able ASCII DNS names with ≥ 2 labels only).
 
 `parse` is strict and treats the text as untrusted: surrounding whitespace trimmed; only printable ASCII; total ≤
 `maxLinkBytes`; scheme `https` (any case); host exactly the configured domain (any case) — no user info, port, trailing
