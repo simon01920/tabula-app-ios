@@ -120,9 +120,11 @@ fun TasksRootView(initialSegment: TaskSegment? = null, initialSelection: EntityI
                 if (didScroll || initialSegment == null || tasks.isEmpty()) return@LaunchedEffect
                 didScroll = true
                 val anchor = TaskListModel.anchor(initialSegment, groups) ?: return@LaunchedEffect
-                // One header item plus one item per task for each group before the anchor.
-                val index = (if (isEmpty) 1 else 0) + groups.takeWhile { anchor != TaskListAnchor.Section(it.section) }.sumOf { it.tasks.size + 1 }
-                state.scrollToItem(index)
+                // Items: the page title, then per group a header and one per task. As on iOS the anchor section's first ROW goes
+                // to the top, its header under the bar.
+                val before = groups.takeWhile { anchor != TaskListAnchor.Section(it.section) }
+                val header = if (before.size < groups.size) 1 else 0
+                state.scrollToItem(1 + (if (isEmpty) 1 else 0) + before.sumOf { it.tasks.size + 1 } + header)
             }
             val selected = selectedTaskID
             val row: @Composable (TaskItem, TaskSection?) -> Unit = { task, section ->
