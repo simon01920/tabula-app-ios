@@ -192,7 +192,7 @@ private fun ExamFormContent(draft: ExamDraft, edit: ((ExamDraft) -> ExamDraft) -
 
     if (!draft.isNew) {
         Section(footerContent = if (deleteFailed) ({ Text(l10n("editor.error.failed"), color = Color.red) }) else null) {
-            ButtonRow(l10n("exams.editor.delete"), { confirmingDelete = true }, destructive = true, centered = true)
+            ButtonRow(l10n("exams.editor.delete"), { confirmingDelete = true }, Modifier.heightIn(min = 44.dp), destructive = true, centered = true)
         }
     }
     ConfirmationDialog(

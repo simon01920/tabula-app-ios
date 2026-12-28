@@ -123,9 +123,9 @@ private fun DetailList(task: TaskItem, onDelete: () -> Unit) {
         Section {
             ButtonRow(
                 l10n(if (task.isCompleted) "tasks.action.reopen" else "tasks.action.complete"), ::toggle,
-                icon = if (task.isCompleted) "arrow.uturn.backward.circle" else "checkmark.circle.fill",
+                Modifier.heightIn(min = 44.dp), icon = if (task.isCompleted) "arrow.uturn.backward.circle" else "checkmark.circle.fill",
             )
-            ButtonRow(l10n("tasks.action.delete"), onDelete, icon = "trash", destructive = true)
+            ButtonRow(l10n("tasks.action.delete"), onDelete, Modifier.heightIn(min = 44.dp), icon = "trash", destructive = true)
         }
     }
 }
@@ -136,7 +136,7 @@ private fun SubtaskCheckRow(subtask: Subtask, action: () -> Unit) {
     val done = subtask.completedAt != null
     val state = l10n(if (done) "tasks.a11y.subtask.done" else "tasks.a11y.subtask.open")
     TapRow(action, Modifier.clearAndSetSemantics { contentDescription = subtask.title; stateDescription = state; role = Role.Button; onClick { action(); true } }) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+        Row(Modifier.heightIn(min = 44.dp).wrapContentHeight(), Arrangement.spacedBy(10.dp), Alignment.Top) {
             Icon(if (done) "checkmark.circle.fill" else "circle", font = Font.title3, color = if (done) Color.ink else Color.secondary)
             Text(subtask.title, color = if (done) Color.secondary else Color.primary, strikethrough = done)
         }

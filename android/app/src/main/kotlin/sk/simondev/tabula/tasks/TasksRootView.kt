@@ -170,7 +170,7 @@ fun TasksRootView(initialSegment: TaskSegment? = null, initialSelection: EntityI
         })
     } else NavigationStack { list() }
 
-    Sheet(sheet, { sheet = null }, if (sheet is TasksSheet.New) listOf(Detent.Medium, Detent.Large) else listOf(Detent.Large)) { shown ->
+    Sheet(sheet, { sheet = null }) { shown ->
         when (shown) {
             is TasksSheet.Detail -> TaskDetailView(shown.id)
             is TasksSheet.New -> TaskQuickEntrySheet(shown.id)

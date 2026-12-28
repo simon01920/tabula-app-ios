@@ -101,9 +101,9 @@ private fun Detail(exam: Exam) {
         facts.notes?.let { notes -> Section(header = l10n("exams.detail.notes")) { Text(notes) } }
         // "I've Taken This Exam" only from the exam date on; before that "Move to History" is in the toolbar menu.
         if (exam.isCompleted) Section {
-            ButtonRow(l10n("exams.action.markNotDone"), { ExamActions.reopen(exam.id, model) }, centered = true)
+            ButtonRow(l10n("exams.action.markNotDone"), { ExamActions.reopen(exam.id, model) }, Modifier.heightIn(min = 44.dp), centered = true)
         } else if (ExamActions.completion(exam, model).isPrimaryButton) Section {
-            ButtonRow(l10n("exams.action.takenIt"), { ExamActions.markDone(exam.id, model) }, centered = true)
+            ButtonRow(l10n("exams.action.takenIt"), { ExamActions.markDone(exam.id, model) }, Modifier.heightIn(min = 44.dp), centered = true)
         }
     }
 }
