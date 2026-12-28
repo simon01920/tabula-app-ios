@@ -38,10 +38,12 @@ Presets are data in `TimetableCore` (testable), not hard-coded in views.
 Classic grid (periods × days) · weekly time-block (proportional, landscape layout) · daily · vertical tiles · Agenda/Now & Next with live countdown ring · density compact/comfortable · 5/6/7-day week · week start day · 12/24h.
 
 ## Tasks (homework, assignments, to-dos)
-Title, subject link, due date/time, priority levels (low/normal/high/urgent), notes, **attachments** (photos, files, links, voice notes), **subtasks**, repeat, completion. Tabs: Today / Upcoming / Overdue / Completed; filter by subject; sort by due/priority. Quick-add from app, widget, Watch, App Intents/Siri. No GPA/grade tracking in v1 (an optional simple average per subject may come later; keep data model open).
+Title, subject link, due date/time, priority levels (low/normal/high/urgent), notes, **attachments** (photos, files, links, voice notes), **subtasks**, repeat, completion. Tabs: Today / Upcoming / Overdue / Completed; filter by subject; sort by due/priority. Quick-add from app, widget, Watch, App Intents/Siri. No GPA tracking; simple grades with a weighted average per subject are in Grades (below).
 
 ## Exams
 Dedicated tab: upcoming prominent with date/time, subject, room, topics, countdown and escalating colour; history for past exams; reminder ladders (user-chosen); exam period view for universities.
+
+Grades and revision plans (added 2026-12-28, spec `STUDENT_TOOLS.md` §3, §5): the first row of the tab opens Grades (weighted mean per subject, overall mean, any numeric scale, no "best" direction); an upcoming exam can be split into revision sessions placed in free time, stored as tasks.
 
 ## Absences (added 2026-11-27)
 A personal record of missed lessons, not attendance: one record per missed lesson occurrence, marked from lesson detail or added for a past date. Counts per subject × lesson type against an optional allowance (default, per-type defaults, per-subject overrides, "not tracked" types), or one overall missed-lessons total, for the current term, the school year or a custom range. On by default for university (allowance 2), opt-in for other school types; user choices survive a school-type change. Spec: `ABSENCES.md`.

@@ -140299,6 +140299,30 @@
         }
       }
     },
+    "tasks.editor.study.end" : {
+      "comment" : "Task editor of a revision session: label of the editable end time of the session",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ends"
+          }
+        }
+      }
+    },
+    "tasks.editor.study.start" : {
+      "comment" : "Task editor of a revision session: label of the computed start time (the end time is editable below it)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts"
+          }
+        }
+      }
+    },
     "tasks.editor.subtask.add" : {
       "comment" : "Button in the task editor that adds the typed subtask.",
       "extractionState" : "manual",

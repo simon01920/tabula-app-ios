@@ -31,10 +31,16 @@ struct ExamDetailContent: View {
     /// Set by the Exams tab (pushed or in the split view's detail column): the tab presents the editor, so a resize that
     /// moves the detail between the stack and the column never closes it. `nil` in the deep-link sheet.
     var pane: DetailPane?
+    /// Set by the Exams tab, which then presents the plan and grade sheets (as it does the editor).
+    var present: ((ExamsSheet) -> Void)?
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.layoutWidth) private var layoutWidth
-    @State private var editor: ExamEditorTarget?
+    @State private var sheet: ExamsSheet?
+
+    private func show(_ target: ExamsSheet) {
+        if let present { present(target) } else { sheet = target }
+    }
 
     private var exam: Exam? {
         model.database?.exams.first { $0.id == examID && !$0.isDeleted }
@@ -58,7 +64,7 @@ struct ExamDetailContent: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {
-                    if let pane { pane.edit() } else { editor = .existing(examID) }
+                    if let pane { pane.edit() } else { show(.exam(.existing(examID))) }
                 } label: { Text("exams.action.edit") }
                     .disabled(exam == nil)
             }
@@ -76,10 +82,8 @@ struct ExamDetailContent: View {
                 }
             }
         }
-        .sheet(item: $editor) { target in
-            ExamEditorView(target: target)
-        }
-        .closesForDeepLink { editor = nil }   // QA fix Q6 (pushed in the Exams tab, not nested in a tab sheet)
+        .sheet(item: $sheet) { ExamsSheetView(sheet: $0) }
+        .closesForDeepLink { sheet = nil }   // QA fix Q6 (pushed in the Exams tab, not nested in a tab sheet)
         // Deleted from the editor: leave the detail (pop / dismiss) instead of showing an empty page.
         .onChange(of: exam == nil) { _, isMissing in
             if isMissing {
@@ -142,6 +146,18 @@ struct ExamDetailContent: View {
                     Text("exams.detail.notes")
                 }
             }
+            if !exam.isCompleted && exam.date >= model.today {
+                RevisionSection(exam: exam) { show(.plan(exam.id)) }
+            }
+            if exam.isCompleted || exam.date < model.today {
+                Section {
+                    Button { show(.grade(.new(subject: nil, exam: exam.id))) } label: {
+                        Label { Text("grades.add") } icon: { Image(AppSymbol.grade) }
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .disabled(model.isReadOnly)
+                }
+            }
             // H15 / D6: "I've Taken This Exam" only from the exam date on; before that "Move to History" is in the ⋯ menu.
             if exam.isCompleted {
                 Section {
@@ -184,7 +200,7 @@ struct ExamDetailRouteView: View {
 
     private var examID: Exam.ID? {
         if case .exam(let id)? = navigation.presentedItem { return id }
-        return ExamSeedPicker.sample(in: model)?.id
+        return ExamSeedPicker.planned(in: model)?.id
     }
 }
 
@@ -196,6 +212,16 @@ enum ExamSeedPicker {
         guard let database = model.database else { return nil }
         let list = ExamListModel.make(database: database, today: model.today, context: model.calendarContext)
         return list.next?.exam ?? list.history.first?.exam
+    }
+}
+
+extension ExamSeedPicker {
+    /// The first upcoming exam with a revision plan (`exams.detail`, `exams.plan-revision`), else `sample`.
+    static func planned(in model: AppModel) -> Exam? {
+        guard let database = model.database else { return nil }
+        let exams = database.exams.filter { !$0.isDeleted && !$0.isCompleted && $0.date > model.today }
+            .sorted { ($0.date, $0.id) < ($1.date, $1.id) }
+        return exams.first { !StudySessions.tasks(of: $0.id, in: database).isEmpty } ?? sample(in: model)
     }
 }
 

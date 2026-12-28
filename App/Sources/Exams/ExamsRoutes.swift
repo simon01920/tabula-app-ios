@@ -7,6 +7,7 @@
 //   exams.editor        → sheet: the editor for that same sample exam (a new exam when the seed has none)
 //   exams.editor-new    → sheet: the editor for a new exam
 //   exams.selected      → the tab with the sample exam open (detail column on wide screens, else pushed)
+//   exams.plan-revision → sheet: "Plan Revision" of the exam that `exams.detail` shows (one with a plan)
 // Seed data: every scenario of `-TabulaSeed` has at least one upcoming exam; since Phase 3 C1 `secondary` also has a
 // past History test (History segment) and `university` an exam-period break with two finals (period header).
 import SwiftUI
@@ -21,6 +22,7 @@ enum ExamsRoutes: RouteProvider {
             AppRoute("exams.editor", .sheet(over: .exams)) { ExamEditorRouteView() },
             AppRoute("exams.editor-new", .sheet(over: .exams)) { ExamEditorView(target: .new) },
             AppRoute("exams.selected", .tabRoot(.exams)) { ExamsSelectedRouteView() },
+            AppRoute("exams.plan-revision", .sheet(over: .exams)) { StudyPlanRouteView() },
         ]
     }
 }
@@ -30,7 +32,20 @@ private struct ExamsSelectedRouteView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        ExamsRootView(initialSelection: ExamSeedPicker.sample(in: model)?.id)
+        ExamsRootView(initialPath: ExamSeedPicker.sample(in: model).map { [.exam($0.id)] } ?? [])
+    }
+}
+
+/// `exams.plan-revision`: the plan sheet of an exam with a plan.
+private struct StudyPlanRouteView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let exam = ExamSeedPicker.planned(in: model) {
+            StudyPlanSheet(examID: exam.id)
+        } else {
+            ExamRouteEmptyView()
+        }
     }
 }
 
