@@ -1,0 +1,39 @@
+# On-device checklist (phone and watch)
+
+Everything here was built and tried on emulators only. Tick, or note what you saw. Best phones: one with Android 16, one with Android 12 or 13.
+
+## A. First run and look
+- [ ] A1 Install, open, finish onboarding. Start-up feels quick (about 1 s on an unloaded emulator), no "isn't responding".
+- [ ] A2 Scroll Today, Tasks and Settings, open and close sheets: smooth, glass bars look right in light and dark.
+- [ ] A3 Launch: icon screen, then our launch mark (a short dip between them is known).
+- [ ] A4 Largest font size and display size: nothing cut off. Rotate with an open editor: the draft stays.
+- [ ] A5 Android 12 or 13: the glass bars still look good (simpler glass there).
+
+## B. Reminders (the most important part)
+- [ ] B1 Add a task due tomorrow: the explainer appears, then Android's question. Allow it.
+- [ ] B2 A reminder arrives on time with the app closed and the screen off for some hours. "Mark as Done" works from the notification.
+- [ ] B3 Same after a restart (unlock once) and overnight on the charger and on battery. Samsung, Xiaomi and others may need "unrestricted" battery use.
+- [ ] B4 Loud alarm: rings over the lock screen, with the phone on silent and in Do Not Disturb (alarms allowed). Snooze and Done work.
+- [ ] B5 Android 14 or newer: Settings › Reminders asks once for full-screen alarms.
+
+## C. Widgets and live updates
+- [ ] C1 Place all four widgets, resize them, choose another timetable, tick off a homework.
+- [ ] C2 At the end of a lesson the widget changes to the next one.
+- [ ] C3 During a lesson the live update shows the minutes left (Android 16: also in the status bar).
+- [ ] C4 Long-press the app icon: the shortcuts work.
+
+## D. Import, sharing, attachments
+- [ ] D1 Photograph a real timetable (document scanner and camera): check the review screen carefully. Test pictures: 94 % right, handwriting worse.
+- [ ] D2 Share a timetable as QR from an iPhone to Android and back. Links need the deployed share service.
+- [ ] D3 Attach a photo, a PDF and a voice note; open each; reorder by dragging.
+- [ ] D4 Export PDF, Excel, calendar; open them in other apps.
+- [ ] D5 Make a backup on the iPhone and restore it on Android, and the other way round.
+
+## E. Watch (Wear OS)
+- [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
+- [ ] E2 Change a lesson on the phone with the watch app closed: the complication and the tile follow.
+- [ ] E3 Complication on your watch face, tile, dimmed screen, crown scrolling.
+
+## F. Accessibility and languages
+- [ ] F1 TalkBack: Today, the grid, a lesson, adding a task. Everything has a name and a sensible order.
+- [ ] F2 Slovak: Android's own words (Do Not Disturb, Priority, Live updates) match your phone's Settings. Other languages need a native reader.
