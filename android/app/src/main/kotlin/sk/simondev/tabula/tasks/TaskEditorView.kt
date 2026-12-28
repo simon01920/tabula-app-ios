@@ -247,7 +247,7 @@ private fun TaskFormContent(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -
     AttachmentsSection(draft.attachments, { value -> edit { it.copy(attachments = value) } }, draft.taskID)
     if (!draft.isNew) {
         Section {
-            ButtonRow(l10n("tasks.action.delete"), { confirmingDelete = true }, icon = "trash", destructive = true)
+            ButtonRow(l10n("tasks.action.delete"), { confirmingDelete = true }, Modifier.heightIn(min = 44.dp), icon = "trash", destructive = true)
         }
     }
     if (confirmingDelete) {

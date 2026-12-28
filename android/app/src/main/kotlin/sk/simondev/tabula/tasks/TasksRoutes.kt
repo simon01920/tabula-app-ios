@@ -32,9 +32,8 @@ object TasksRoutes : RouteProvider {
         tab("tasks.upcoming") { TasksRootView(initialSegment = TaskSegment.upcoming) },
         tab("tasks.overdue") { TasksRootView(initialSegment = TaskSegment.overdue) },
         tab("tasks.completed") { TasksRootView(initialSegment = TaskSegment.completed) },
-        AppRoute("tasks.quick-add", RoutePlacement.Sheet(AppTab.tasks, listOf(Detent.Medium, Detent.Large))) {
-            TaskQuickEntrySheet(remember { newID() })
-        },
+        // iOS raises its medium sheet to full height for the keyboard, which the focused title opens at once.
+        sheet("tasks.quick-add") { TaskQuickEntrySheet(remember { newID() }) },
         sheet("tasks.editor") { TaskEditorRouteView() },
         sheet("tasks.editor-new") { TaskEditorNewRouteView() },
         sheet("tasks.detail") { TaskDetailRouteView() },

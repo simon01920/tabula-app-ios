@@ -1,6 +1,7 @@
 package sk.simondev.tabula.tasks
 
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -101,6 +102,6 @@ private fun QuickForm(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -> Unit
         }) { titles.getValue(it) }
     }
     Section {
-        ButtonRow(l10n("tasks.quick.more"), { onMore(draft) })
+        ButtonRow(l10n("tasks.quick.more"), { onMore(draft) }, Modifier.heightIn(min = 44.dp))
     }
 }
