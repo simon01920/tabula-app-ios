@@ -5,7 +5,7 @@
 //   removePendingNotificationRequests(withIdentifiers:), deliveredNotifications() async, removeDeliveredNotifications(withIdentifiers:),
 //   notificationSettings() async, requestAuthorization(options:) async throws -> Bool, setNotificationCategories(_:);
 //   UNMutableNotificationContent (title, subtitle, body, sound, interruptionLevel (iOS 15), threadIdentifier,
-//   categoryIdentifier, userInfo (plist types only), targetContentIdentifier); UNNotificationSound.default;
+//   categoryIdentifier, userInfo (plist types only), targetContentIdentifier, filterCriteria (iOS 16)); UNNotificationSound.default;
 //   UNCalendarNotificationTrigger(dateMatching:repeats:) + nextTriggerDate(); UNTimeIntervalNotificationTrigger;
 //   UNNotificationRequest(identifier:content:trigger:); UNNotificationCategory(identifier:actions:intentIdentifiers:options:);
 //   UNNotificationAction(identifier:title:options:icon:) + UNNotificationActionIcon(systemImageName:) (iOS 15);
@@ -44,6 +44,7 @@ struct LiveNotificationCenterClient: NotificationCenterClient {
         content.threadIdentifier = spec.threadID
         content.categoryIdentifier = spec.categoryID
         content.userInfo = spec.userInfo
+        content.filterCriteria = spec.filterCriteria   // for the Focus filter (ReminderFocusFilter.swift)
         content.targetContentIdentifier = spec.userInfo[ReminderUserInfo.source]
         let request = UNNotificationRequest(identifier: spec.id, content: content, trigger: Self.trigger(for: spec))
         do {

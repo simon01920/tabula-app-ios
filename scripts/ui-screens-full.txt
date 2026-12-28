@@ -21,6 +21,7 @@ exams.editor@secondary
 settings.reminders@secondary
 settings.reminder-rule@secondary
 settings.reminder-health@secondary
+settings.quiet@secondary
 reminders.permission@secondary
 tasks@secondary@sk
 exams@secondary@de

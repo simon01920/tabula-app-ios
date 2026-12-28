@@ -46,3 +46,15 @@ per-app language (Slovak; German for long strings; Japanese for CJK).
 - [ ] W4 (TestFlight) Control Centre › edit › Add a Control: "Add Homework" exists. Tapping it opens the new-task editor, with
       Tabula closed and open. **If nothing happens, note it: Apple documents this path for `OpenIntent`.**
 - [ ] W5 (TestFlight) The same control on the Lock Screen (replaces torch or camera) and on the Action button (hint text is fine).
+
+## Q. Quiet During Lessons (Settings › Reminders; route `settings.quiet`)
+- [ ] Q1 The row in Reminders shows On/Off; the switch on the page changes it. Off by default.
+- [ ] Q2 On, and a reminder set for the middle of a lesson that runs now or later today: it arrives when the lesson ends; with
+      a second lesson right after it, when that one ends. In a cancelled lesson or on a holiday it arrives on time.
+- [ ] Q3 A loud alarm in a lesson rings at its time.
+- [ ] Q4 Follow the steps under Silence the Whole iPhone: the words match the Settings app in your language.
+- [ ] Q5 xtool build: two steps, no Focus filter step. (TestFlight) three steps.
+- [ ] Q6 (TestFlight) Settings › Focus › a Focus › Add Filter shows Tabula with "Allow Reminders" and three choices, translated.
+- [ ] Q7 (TestFlight) With Tabula allowed in that Focus: "Exams Only" lets an exam reminder through and holds a homework reminder;
+      "No Reminders" holds both; Focus off: both arrive. Force-quit Tabula first and repeat once.
+- [ ] Q8 AX5, German, Japanese, VoiceOver (each step is read once, in order), dark mode.

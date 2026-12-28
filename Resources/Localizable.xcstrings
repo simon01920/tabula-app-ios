@@ -72535,6 +72535,66 @@
         }
       }
     },
+    "intent.reminderFilter.all" : {
+      "comment" : "Focus filter choice: every Tabula reminder may arrive.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Reminders"
+          }
+        }
+      }
+    },
+    "intent.reminderFilter.description" : {
+      "comment" : "Focus filter in the iPhone Settings app: description.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose which Tabula reminders may arrive during this Focus."
+          }
+        }
+      }
+    },
+    "intent.reminderFilter.exams" : {
+      "comment" : "Focus filter choice: only exam reminders may arrive.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exams Only"
+          }
+        }
+      }
+    },
+    "intent.reminderFilter.none" : {
+      "comment" : "Focus filter choice: no Tabula reminder arrives.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Reminders"
+          }
+        }
+      }
+    },
+    "intent.reminderFilter.title" : {
+      "comment" : "Focus filter in the iPhone Settings app (Focus > Focus Filters > Tabula): its name and its only choice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Reminders"
+          }
+        }
+      }
+    },
     "intent.selectTimetable.description" : {
       "comment" : "Description in the widget configuration sheet (Edit Widget) of the Now & Next / Today widgets.",
       "extractionState" : "manual",
