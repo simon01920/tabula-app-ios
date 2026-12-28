@@ -22,8 +22,8 @@ object TaskL10nKeys {
     fun repeatEvery(frequency: RepeatFrequency, interval: Int): String =
         (if (interval == 1) "tasks.repeat.every1." else "tasks.repeat.every.") + frequency.rawValue
 
-    /** One-line description of a known task type, shown under the type picker. Unknown kinds have none. */
-    fun kindHint(kind: TaskKind): String? = kind(kind)?.let { "$it.hint" }
+    /** One-line description of a known task type, shown under the type picker. Kinds the picker does not offer have none. */
+    fun kindHint(kind: TaskKind): String? = if (kind in TaskKind.selectableValues) "tasks.kind.${kind.rawValue}.hint" else null
 
     /** All keys of all families. */
     val allKeys: List<String>

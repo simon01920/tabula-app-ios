@@ -123,9 +123,9 @@ struct TaskRowText: View {
             .font(.subheadline)
             .foregroundStyle(row.isOverdue ? Color.correction : Color.secondary)
             .fixedSize(horizontal: false, vertical: true)
-        case .timeOnly(let time)?:
+        case .timeOnly(let time, let start)?:
             Label {
-                Text(verbatim: model.formatter.time(time))
+                Text(verbatim: start.map { model.formatter.timeRange($0, time) } ?? model.formatter.time(time))
             } icon: {
                 Image(AppSymbol.time)
             }

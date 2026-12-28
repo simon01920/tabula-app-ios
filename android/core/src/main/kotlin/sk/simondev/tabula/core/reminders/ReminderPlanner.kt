@@ -4,9 +4,11 @@ import java.time.DateTimeException
 import java.time.Duration
 import java.time.Instant
 import sk.simondev.tabula.core.calendar.CalendarContext
+import sk.simondev.tabula.core.calendar.DateInterval
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.calendar.LocalTime
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.LessonIntervals
 import sk.simondev.tabula.core.support.EncodingError
 import sk.simondev.tabula.core.support.JSONValue
 import sk.simondev.tabula.core.support.TabulaJSON
@@ -26,6 +28,9 @@ private class Engine(private val input: PlannerInput) {
         input.rules.filter { !it.isDeleted && it.isEnabled }.sortedBy { it.id }.groupBy { it.target }
     private val lessonsByID: Map<OccurrenceID, ResolvedLesson> =
         input.lessons.filter { it.status != ResolvedLesson.Status.cancelled }.distinctBy { it.id }.associateBy { it.id }
+
+    /** Quiet windows of "Quiet During Lessons"; empty when it is off. */
+    private val lessonWindows = if (input.settings.quietDuringLessons == true) LessonIntervals.merged(input.lessons) else emptyList()
 
     private var candidates: List<Candidate> = emptyList()
     private val dropped = ArrayList<DroppedReminder>()
@@ -64,7 +69,7 @@ private class Engine(private val input: PlannerInput) {
             val link = task.linkedLesson
             val time = due.time ?: link?.takeIf { it.date == date }?.let { lessonsByID[OccurrenceID.lesson(it.lessonID, on = date)]?.startTime }
             items += item(source, target, date, time, task.reminderOverride) { fire, isFollowUp ->
-                ReminderContentBuilder.task(task.title, date, due.time, fire, isFollowUp)
+                ReminderContentBuilder.task(task.title, date, due.time, fire, isFollowUp, start = task.studyStart)
             }
         }
         for (exam in input.exams) {
@@ -195,7 +200,7 @@ private class Engine(private val input: PlannerInput) {
             }
         }
         val windows = listOfNotNull(input.settings.globalQuietHours.takeIf { tier != DeliveryTier.alarm }, rule.quietHours)
-        val (fire, moved) = QuietHoursShift.apply(nominal, windows, context)
+        val (fire, moved) = QuietHoursShift.apply(nominal, windows, context, if (tier == DeliveryTier.alarm) emptyList() else lessonWindows)
         if (fire > item.deadline) {
             if (nominal > now && nominal <= horizonEnd) {
                 val reason = if (moved && nominal <= item.deadline) DropReason.quietHoursAfterDue else DropReason.afterDue
@@ -288,7 +293,7 @@ private class Engine(private val input: PlannerInput) {
         return PlannedNotification(
             candidate.id, candidate.fire, local, candidate.requestedTier, candidate.tier, candidate.changes,
             candidate.item.content(local.date, candidate.isFollowUp), source.threadID, source.category, source, candidate.ruleID,
-            candidate.isFollowUp, candidate.moved,
+            candidate.isFollowUp, candidate.moved, candidate.item.target,
         )
     }
 
@@ -357,12 +362,15 @@ val ReminderSource.category: ReminderCategory
 // Quiet hours
 
 object QuietHoursShift {
-    /** [instant] moved to the end of every window it falls into, and whether it moved. */
-    fun apply(instant: Instant, windows: List<QuietHours>, context: CalendarContext): Pair<Instant, Boolean> {
+    /** [instant] moved to the end of every window it falls into, and whether it moved. [lessons]: merged lesson intervals, further windows. */
+    fun apply(
+        instant: Instant, windows: List<QuietHours>, context: CalendarContext, lessons: List<DateInterval> = emptyList(),
+    ): Pair<Instant, Boolean> {
         val active = windows.filter { it.start != it.end }
         var current = instant
         for (round in 0 until 8) {
             val before = current
+            lessons.firstOrNull { it.start <= current && current < it.end }?.let { current = it.end }
             for (window in active) {
                 val local = context.local(current)
                 if (local.time !in window) continue

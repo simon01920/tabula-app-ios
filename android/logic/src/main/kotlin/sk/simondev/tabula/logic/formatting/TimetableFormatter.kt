@@ -7,6 +7,7 @@ import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.AppSettings
 import sk.simondev.tabula.core.model.HourCycle
 import sk.simondev.tabula.logic.state.CalendarEnvironment
+import java.text.DecimalFormatSymbols
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
@@ -71,6 +72,9 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
         return if (locale.language in spacedRanges) range.replace(rangeDash, "\u2009–\u2009") else range
     }
 
+    /** [end] alone, or the range [from] a start (a revision session). */
+    fun time(end: LocalTime, from: LocalTime?): String = if (from == null) time(end) else timeRange(from, end)
+
     // Dates
 
     fun date(date: LocalDate, style: DateStyle = DateStyle.abbreviated): String = date(date, style.skeleton)
@@ -103,6 +107,18 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
     fun list(items: List<String>): String = formats.list(items, locale)
 
     fun number(value: Int): String = formats.number(value.toLong(), locale)
+
+    /**
+     * A number stored in hundredths: "1.5" / "1,5", at least [minimumDigits] decimals. No grouping, so an editor can parse it back
+     * (`GradeDraft.hundredths`).
+     */
+    fun hundredths(value: Int, minimumDigits: Int = 0): String {
+        val digits = (value % 100).toString().padStart(2, '0').trimEnd('0').padEnd(minimumDigits, '0')
+        return if (digits.isEmpty()) "${value / 100}" else "${value / 100}${DecimalFormatSymbols.getInstance(locale).decimalSeparator}$digits"
+    }
+
+    /** An average, always with two decimals: "1.50". */
+    fun gradeAverage(value: Int): String = hundredths(value, minimumDigits = 2)
 
     /** The language's name in the app's language ("Slovak" / "slovenčina"). */
     fun languageName(code: String): String = Locale.forLanguageTag(code).getDisplayLanguage(locale)

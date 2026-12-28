@@ -104,7 +104,7 @@ class EntityMetaTests {
 
     @Test fun entityTypesAndSingletonSettings() {
         expect(Timetable.entityType == EntityType.timetable && TaskItem.entityType == EntityType.task && AppSettings.entityType == EntityType.settings)
-        EntityType.entries.size shouldBe 12
+        EntityType.entries.size shouldBe 13
         for (type in EntityType.entries) type.type.entityType shouldBe type
         EntityType.calendarBreak.l10nKey shouldBe "entityType.calendarBreak"
         AppSettings(meta = Fixture.meta()).id shouldBe AppSettings.singletonID

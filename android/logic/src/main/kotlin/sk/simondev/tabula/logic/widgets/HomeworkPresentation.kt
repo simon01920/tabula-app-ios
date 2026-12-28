@@ -126,7 +126,7 @@ class HomeworkPresenter(val renderer: LocalizedTextRenderer, val context: Calend
         val spokenDue = dueText(task, isOverdue, today, WeekdayWidth.wide)
         val isHighPriority = task.priority >= TaskPriority.high
         val due = if (task.dueDate < today) listOf(spokenDue) // "2 days overdue"
-        else listOfNotNull(if (isOverdue) renderer.string("a11y.task.overdue") else null, renderer.format("a11y.task.due", spokenDue))
+        else listOfNotNull(if (isOverdue) renderer.string("a11y.task.overdue") else null, if (task.startTime == null) renderer.format("a11y.task.due", spokenDue) else spokenDue)
         val priority = if (isHighPriority) renderer.string(TaskL10nKeys.priorityAccessibility(task.priority)) else null
         return HomeworkDisplay.TaskLine(
             task.id, task.title, task.subject, dueText(task, isOverdue, today, WeekdayWidth.abbreviated), isOverdue, isHighPriority,
@@ -142,7 +142,7 @@ class HomeworkPresenter(val renderer: LocalizedTextRenderer, val context: Calend
     private fun dueText(task: WidgetSnapshot.DueTask, isOverdue: Boolean, today: LocalDate, weekdayWidth: WeekdayWidth): String {
         val formatter = renderer.formatter
         val delta = today.days(to = task.dueDate)
-        val time = task.dueTime?.let(formatter::time)
+        val time = task.dueTime?.let { formatter.time(it, from = task.startTime) }
         fun phrase(key: String, vararg arguments: Any) =
             if (time == null) renderer.format(key, *arguments) else renderer.format("${key}At", *arguments, time)
         return when {

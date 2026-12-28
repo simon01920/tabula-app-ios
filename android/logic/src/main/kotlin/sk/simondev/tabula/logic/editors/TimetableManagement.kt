@@ -19,6 +19,8 @@ data class DeletionImpact(
     val overrides: Int = 0,
     /** Recorded absences (deleted with the timetable). */
     val absences: Int = 0,
+    /** Grades (deleted with the timetable). */
+    val grades: Int = 0,
     /** Tasks and exams that keep existing but lose their link. */
     val linkedTasks: Int = 0,
     val linkedExams: Int = 0,
@@ -53,9 +55,10 @@ internal class TimetableScope(val timetableID: EntityID<Timetable>, database: Ta
     val terms = database.terms.filter { !it.isDeleted && it.timetableID == timetableID }
     val breaks = database.breaks.filter { !it.isDeleted && it.timetableID == timetableID }
     val overrides = database.overrides.filter { !it.isDeleted && it.timetableID == timetableID }
-    /** Absences only mean something inside their timetable, so they go with it; tasks and exams stay. */
+    /** Absences and grades only mean something inside their timetable, so they go with it; tasks and exams stay. */
     val absences = database.absences.filter { !it.isDeleted && it.timetableID == timetableID }
-    val children: List<SyncEntity> = lessons + subjects + bellSchedules + terms + breaks + overrides + absences
+    val grades = database.grades.filter { !it.isDeleted && it.timetableID == timetableID }
+    val children: List<SyncEntity> = lessons + subjects + bellSchedules + terms + breaks + overrides + absences + grades
     private val lessonIDs = lessons.mapTo(HashSet()) { it.id }
     private val subjectIDs = subjects.mapTo(HashSet()) { it.id }
 
@@ -98,7 +101,7 @@ object TimetableManagement {
         val scope = TimetableScope(of, database)
         return DeletionImpact(
             scope.lessons.size, scope.subjects.size, scope.bellSchedules.size, scope.terms.size, scope.breaks.size, scope.overrides.size,
-            scope.absences.size, database.tasks.count { !it.isDeleted && scope.unlinked(it) != null },
+            scope.absences.size, scope.grades.size, database.tasks.count { !it.isDeleted && scope.unlinked(it) != null },
             database.exams.count { !it.isDeleted && scope.unlinked(it) != null },
         )
     }
@@ -303,9 +306,9 @@ object TimetableManagement {
     }
 
     /** [linkedItems]: tasks and exams that lose the link. */
-    data class SubjectImpact(val lessons: Int, val changes: Int, val linkedItems: Int)
+    data class SubjectImpact(val lessons: Int, val changes: Int, val linkedItems: Int, val grades: Int)
 
-    /** What deleting a subject removes: its lessons and the changes that refer to it. */
+    /** What deleting a subject removes: its lessons, the changes that refer to it and its grades; tasks and exams lose the link. */
     fun subjectImpact(of: EntityID<Subject>, database: TabulaDatabase): SubjectImpact {
         val lessonIDs = lessonIDs(of, database)
         return SubjectImpact(
@@ -313,10 +316,11 @@ object TimetableManagement {
             database.overrides.count { !it.isDeleted && (refersToLesson(it.change, lessonIDs) || refersToSubject(it.change, of)) },
             database.tasks.count { !it.isDeleted && (it.subjectID == of || it.linkedLesson?.lessonID in lessonIDs) } +
                 database.exams.count { !it.isDeleted && it.subjectID == of },
+            database.grades.count { !it.isDeleted && it.subjectID == of },
         )
     }
 
-    /** Deletes a subject together with its lessons and the changes that refer to it. */
+    /** Deletes a subject together with its lessons, the changes that refer to it and its grades. */
     fun deleteSubjectMutation(id: EntityID<Subject>, database: TabulaDatabase): DatabaseMutation {
         val lessonIDs = lessonIDs(id, database)
         return DatabaseMutation.batch(
@@ -324,6 +328,7 @@ object TimetableManagement {
                 database.overrides.filter { !it.isDeleted && refersToSubject(it.change, id) && !refersToLesson(it.change, lessonIDs) }
                     .map { DatabaseMutation.delete(it.id) } +
                 database.exams.filter { !it.isDeleted && it.subjectID == id }.map { DatabaseMutation.upsert(it.copy(subjectID = null)) } +
+                database.grades.filter { !it.isDeleted && it.subjectID == id }.map { DatabaseMutation.delete(it.id) } +
                 DatabaseMutation.delete(id),
             label = "delete subject",
         )

@@ -30,10 +30,21 @@ data class TaskItem(
     val attachments: List<AttachmentRef> = emptyList(),
     /** Null = follow the matching `ReminderRule`s. */
     val reminderOverride: ReminderOverride? = null,
+    /** The exam a revision session prepares for (`kind == study`); omitted when null. */
+    val examID: EntityID<Exam>? = null,
+    /** Length of a revision session, which ends at [due] ([studyDurations]); omitted when null. */
+    val durationMinutes: Int? = null,
 ) : SyncEntity {
     override val entityType get() = EntityType.task
     override fun withMeta(meta: EntityMeta) = copy(meta = meta)
     val isCompleted: Boolean get() = completedAt != null
+
+    /**
+     * When a revision session starts: its length before the due time. Null for every other task, and when the length is invalid or reaches
+     * back over midnight (the session then shows its end as a plain due time).
+     */
+    val studyStart: LocalTime?
+        get() = durationMinutes?.takeIf { kind == TaskKind.study && it in studyDurations }?.let { due?.time?.adding(minutes = -it) }
 
     /** With children in canonical order. */
     internal fun canonicalized(): TaskItem = copy(
@@ -48,11 +59,16 @@ data class TaskItem(
             "timetableID" to timetableID, "due" to due, "linkedLesson" to linkedLesson, "priority" to priority,
             "notes" to notes, "repeatRule" to repeatRule, "completedAt" to completedAt, "subtasks" to canonical.subtasks,
             "attachments" to canonical.attachments, "reminderOverride" to reminderOverride,
+            "examID" to examID, "durationMinutes" to durationMinutes,
         )
     }
 
     companion object : SyncEntityType<TaskItem> {
         override val entityType = EntityType.task
+
+        /** Valid values of `durationMinutes`. */
+        val studyDurations = 5..600
+
         override fun fromJSON(json: JSONValue) = TaskItem(
             id = json.need("id", EntityID.json()),
             meta = json.need("meta", EntityMeta),
@@ -69,6 +85,8 @@ data class TaskItem(
             subtasks = json.need("subtasks", Decode.list(Subtask)),
             attachments = json.need("attachments", Decode.list(AttachmentRef)),
             reminderOverride = json.opt("reminderOverride", ReminderOverride),
+            examID = json.opt("examID", EntityID.json()),
+            durationMinutes = json.opt("durationMinutes", Decode.int),
         )
     }
 }

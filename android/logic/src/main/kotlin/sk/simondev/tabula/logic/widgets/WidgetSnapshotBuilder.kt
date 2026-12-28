@@ -81,7 +81,7 @@ object WidgetSnapshotBuilder {
         val counts = TaskListModel.counts(liveTasks, local)
         val subjects = database.subjects.filter { !it.isDeleted }.associate { it.id to shortened(SubjectSummary(it)) }
         fun due(segment: TaskSegment) = TaskListModel.tasks(segment, liveTasks, local).mapNotNull { task ->
-            task.due?.date?.let { WidgetSnapshot.DueTask(task.id.uuid, shortened(task.title), subjects[task.subjectID], it, task.due?.time, task.priority) }
+            task.due?.date?.let { WidgetSnapshot.DueTask(task.id.uuid, shortened(task.title), subjects[task.subjectID], it, task.due?.time, task.studyStart, task.priority) }
         }
         val horizon = today.adding(days = taskHorizonDays)
         // Overdue tasks: those due today (time passed) first, then the oldest; listed oldest first.

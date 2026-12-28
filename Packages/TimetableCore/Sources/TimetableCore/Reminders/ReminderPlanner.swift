@@ -27,7 +27,8 @@ import Foundation
 /// 5. **Quiet hours.** Global and rule quiet hours (each `[start, end)`, may span midnight) move a reminder to
 ///    the end of the window it falls in, repeatedly until it is outside all windows. Loud alarms honour only
 ///    their rule's own quiet hours: the user picked that exact time for a loud alarm, so global quiet hours
-///    must not shift a wake-up alarm.
+///    must not shift a wake-up alarm. With `settings.quietDuringLessons` every lesson that is not cancelled is one more
+///    global window (`LessonIntervals.merged`), with the same exemption for alarms.
 /// 6. **Deadline.** Later than the deadline → dropped (`quietHoursAfterDue` if quiet hours caused it,
 ///    else `afterDue`).
 /// 7. **Follow-ups** (tasks and exams only; they are the only completable items): one per surviving primary
@@ -76,6 +77,8 @@ private struct Engine {
     let replanBeforeHorizon: Date
     let rulesByTarget: [ReminderTarget: [ReminderRule]]
     let lessonsByID: [OccurrenceID: ResolvedLesson]
+    /// Quiet windows of "Quiet During Lessons"; empty when it is off.
+    let lessonWindows: [DateInterval]
 
     var candidates: [Candidate] = []
     var dropped: [DroppedReminder] = []
@@ -98,6 +101,7 @@ private struct Engine {
             lessons[lesson.id] = lesson
         }
         lessonsByID = lessons
+        lessonWindows = input.settings.quietDuringLessons == true ? LessonIntervals.merged(input.lessons) : []
     }
 
     mutating func run() -> ReminderPlan {
@@ -121,7 +125,7 @@ private struct Engine {
             // No due date, or a due kind from a newer version (`TaskDue.unknown`): undated, no reminders.
             guard let due = task.due, let dueDate = due.date else { continue }
             let source = ReminderSource.task(task.id)
-            let content = ContentSpec.task(title: task.title, due: dueDate, time: due.time)
+            let content = ContentSpec.task(title: task.title, due: dueDate, start: task.studyStart, time: due.time)
             let target = ReminderTarget(rawValue: task.kind.rawValue)
             switch due {
             case let .dateTime(date, time):
@@ -288,7 +292,8 @@ private struct Engine {
         var windows: [QuietHours] = []
         if tier != .alarm, let global = input.settings.globalQuietHours { windows.append(global) }
         if let own = rule.quietHours { windows.append(own) }
-        let (fire, moved) = QuietHoursShift.apply(nominal, windows: windows, context: context)
+        let (fire, moved) = QuietHoursShift.apply(nominal, windows: windows,
+                                                  lessons: tier == .alarm ? [] : lessonWindows, context: context)
         guard fire <= item.deadline else {
             if nominal > now && nominal <= horizonEnd {
                 let reason: DropReason = moved && nominal <= item.deadline ? .quietHoursAfterDue : .afterDue
@@ -406,7 +411,7 @@ private struct Engine {
             content: candidate.item.content.build(fire: local.date, isFollowUp: candidate.isFollowUp),
             threadID: candidate.item.source.threadID, categoryID: candidate.item.source.category,
             source: candidate.item.source, ruleID: candidate.ruleID, isFollowUp: candidate.isFollowUp,
-            movedByQuietHours: candidate.moved)
+            movedByQuietHours: candidate.moved, target: candidate.item.target)
     }
 
     private func makeAlarm(_ candidate: Candidate) -> PlannedAlarm {
@@ -450,15 +455,17 @@ private struct PlanItem {
 
 /// What to render for an item.
 private enum ContentSpec {
-    case task(title: String, due: LocalDate, time: LocalTime?)
+    /// `start` is set for a revision session (`time` is its end).
+    case task(title: String, due: LocalDate, start: LocalTime?, time: LocalTime?)
     case exam(title: String, date: LocalDate, start: LocalTime?, room: String?)
     case lesson(ResolvedLesson)
     case packTonight(PackTonightDay)
 
     func build(fire: LocalDate, isFollowUp: Bool) -> ReminderContent {
         switch self {
-        case let .task(title, due, time):
-            return ReminderContentBuilder.task(title: title, due: due, time: time, fire: fire, isFollowUp: isFollowUp)
+        case let .task(title, due, start, time):
+            return ReminderContentBuilder.task(title: title, due: due, start: start, time: time, fire: fire,
+                                               isFollowUp: isFollowUp)
         case let .exam(title, date, start, room):
             return ReminderContentBuilder.exam(title: title, date: date, start: start, room: room, fire: fire,
                                                isFollowUp: isFollowUp)
@@ -548,13 +555,20 @@ enum QuietHoursShift {
     /// Moves `instant` to the end of every window (in `context`) it falls into, until it is in none.
     /// Empty windows (`start == end`) are ignored. Bounded: windows that cover the whole day cannot be
     /// escaped, and the result then stays inside one (the deadline check usually drops it).
-    static func apply(_ instant: Date, windows: [QuietHours], context: CalendarContext) -> (Date, moved: Bool) {
+    /// `lessons`: merged lesson intervals, further windows.
+    static func apply(_ instant: Date, windows: [QuietHours], lessons: [DateInterval] = [],
+                      context: CalendarContext) -> (Date, moved: Bool) {
         let active = windows.filter { $0.start != $0.end }
-        guard !active.isEmpty else { return (instant, false) }
+        guard !active.isEmpty || !lessons.isEmpty else { return (instant, false) }
         var current = instant
         var moved = false
         for _ in 0..<8 {
             var changed = false
+            if let lesson = lessons.first(where: { $0.start <= current && current < $0.end }) {
+                current = lesson.end
+                moved = true
+                changed = true
+            }
             for window in active {
                 let local = context.local(from: current)
                 guard window.contains(local.time) else { continue }

@@ -135,7 +135,7 @@ private struct TaskFormContent: View {
     }
 
     private var kindOptions: [TaskKind] {
-        TaskKind.knownValues + (TaskKind.knownValues.contains(draft.kind) ? [] : [draft.kind])
+        TaskKind.selectableValues + (TaskKind.selectableValues.contains(draft.kind) ? [] : [draft.kind])
     }
 
     private var titleSection: some View {

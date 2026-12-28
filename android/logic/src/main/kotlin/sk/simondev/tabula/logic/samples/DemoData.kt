@@ -70,6 +70,7 @@ object DemoData {
             exams = database.exams.map { it.copy(date = date(it.date), completedAt = instant(it.completedAt)) },
             // A record's ID is derived from (lesson, date), so a moved record is rebuilt with its new ID.
             absences = database.absences.map { Absence(it.meta, it.timetableID, it.lessonID, date(it.date), it.subjectID, it.lessonType) },
+            grades = database.grades.map { it.copy(date = date(it.date)) },
             settings = when (val period = database.settings.absencePeriod) {
                 is AbsencePeriod.Range -> database.settings.copy(absencePeriod = AbsencePeriod.Range(range(period.range)))
                 else -> database.settings

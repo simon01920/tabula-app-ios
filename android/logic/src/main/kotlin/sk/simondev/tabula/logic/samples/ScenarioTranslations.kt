@@ -23,6 +23,8 @@ internal object ScenarioTranslations {
     }
 
     private fun en() = mapOf(
+        // Grades
+        "Písomka 1" to "Test 1", "Ústna odpoveď" to "Oral answer",
         "Škola" to "School", "Zvonenie" to "Bell times", "Bežný deň" to "Regular day", "Skrátené vyučovanie" to "Short day",
         "1. polrok 2026/27" to "Term 1 2026/27", "Jesenné prázdniny" to "Autumn break",
         // Elementary
@@ -85,6 +87,8 @@ internal object ScenarioTranslations {
     )
 
     private fun cs() = mapOf(
+        // Grades
+        "Písomka 1" to "Písemka 1", "Ústna odpoveď" to "Ústní zkoušení",
         "Škola" to "Škola", "Zvonenie" to "Zvonění", "Bežný deň" to "Běžný den", "Skrátené vyučovanie" to "Zkrácené vyučování",
         "1. polrok 2026/27" to "1. pololetí 2026/27", "Jesenné prázdniny" to "Podzimní prázdniny",
         "ZŠ – 3.A" to "ZŠ – 3.A", "3.A" to "3.A", "Mgr. Novotná" to "Mgr. Malá",
@@ -148,6 +152,8 @@ internal object ScenarioTranslations {
     )
 
     private fun pl() = mapOf(
+        // Grades
+        "Písomka 1" to "Kartkówka 1", "Ústna odpoveď" to "Odpowiedź ustna",
         "Škola" to "Szkoła", "Zvonenie" to "Dzwonki", "Bežný deň" to "Zwykły dzień", "Skrátené vyučovanie" to "Skrócone lekcje",
         "1. polrok 2026/27" to "I semestr 2026/27", "Jesenné prázdniny" to "Przerwa jesienna",
         "ZŠ – 3.A" to "Klasa 3a", "3.A" to "3a", "Mgr. Novotná" to "mgr Krawczyk",
@@ -210,6 +216,8 @@ internal object ScenarioTranslations {
     )
 
     private fun hu() = mapOf(
+        // Grades
+        "Písomka 1" to "1. röpdolgozat", "Ústna odpoveď" to "Szóbeli felelet",
         "Škola" to "Iskola", "Zvonenie" to "Csengetési rend", "Bežný deň" to "Normál nap",
         "Skrátené vyučovanie" to "Rövidített órák", "1. polrok 2026/27" to "1. félév 2026/27", "Jesenné prázdniny" to "Őszi szünet",
         "ZŠ – 3.A" to "3.A osztály", "3.A" to "3.A", "Mgr. Novotná" to "Oláh Mária",
@@ -270,6 +278,8 @@ internal object ScenarioTranslations {
     )
 
     private fun ro() = mapOf(
+        // Grades
+        "Písomka 1" to "Test 1", "Ústna odpoveď" to "Răspuns oral",
         "Škola" to "Școala", "Zvonenie" to "Program zilnic", "Bežný deň" to "Program normal",
         "Skrátené vyučovanie" to "Program scurtat", "1. polrok 2026/27" to "Semestrul I 2026/27",
         "Jesenné prázdniny" to "Vacanța de toamnă",
@@ -330,6 +340,8 @@ internal object ScenarioTranslations {
     )
 
     private fun de() = mapOf(
+        // Grades
+        "Písomka 1" to "Test 1", "Ústna odpoveď" to "Mündliche Note",
         "Škola" to "Schule", "Zvonenie" to "Klingelzeiten", "Bežný deň" to "Normaler Tag", "Skrátené vyučovanie" to "Kurzstunden",
         "1. polrok 2026/27" to "1. Halbjahr 2026/27", "Jesenné prázdniny" to "Herbstferien",
         "ZŠ – 3.A" to "Klasse 3a", "3.A" to "3a", "Mgr. Novotná" to "Frau Fischer",
@@ -389,6 +401,8 @@ internal object ScenarioTranslations {
     )
 
     private fun fr() = mapOf(
+        // Grades
+        "Písomka 1" to "Contrôle 1", "Ústna odpoveď" to "Interrogation orale",
         "Škola" to "École", "Zvonenie" to "Horaires", "Bežný deň" to "Journée normale", "Skrátené vyučovanie" to "Horaires réduits",
         "1. polrok 2026/27" to "1er semestre 2026/27", "Jesenné prázdniny" to "Vacances de la Toussaint",
         "ZŠ – 3.A" to "CE2 A", "3.A" to "Salle CE2 A", "Mgr. Novotná" to "Mme Girard",
@@ -449,6 +463,8 @@ internal object ScenarioTranslations {
     )
 
     private fun uk() = mapOf(
+        // Grades
+        "Písomka 1" to "Самостійна 1", "Ústna odpoveď" to "Усна відповідь",
         "Škola" to "Школа", "Zvonenie" to "Розклад дзвінків", "Bežný deň" to "Звичайний день",
         "Skrátené vyučovanie" to "Скорочені уроки", "1. polrok 2026/27" to "I семестр 2026/27",
         "Jesenné prázdniny" to "Осінні канікули",
@@ -513,6 +529,8 @@ internal object ScenarioTranslations {
     )
 
     private fun sr() = mapOf(
+        // Grades
+        "Písomka 1" to "Контролни 1", "Ústna odpoveď" to "Усмено одговарање",
         "Škola" to "Школа", "Zvonenie" to "Распоред звона", "Bežný deň" to "Редован дан",
         "Skrátené vyučovanie" to "Скраћени часови", "1. polrok 2026/27" to "Прво полугодиште 2026/27",
         "Jesenné prázdniny" to "Јесењи распуст",
@@ -574,6 +592,8 @@ internal object ScenarioTranslations {
     )
 
     private fun ja() = mapOf(
+        // Grades
+        "Písomka 1" to "小テスト 1", "Ústna odpoveď" to "口頭試問",
         "Škola" to "学校", "Zvonenie" to "時程", "Bežný deň" to "通常日課", "Skrátené vyučovanie" to "短縮授業",
         "1. polrok 2026/27" to "2026年度 後期", "Jesenné prázdniny" to "秋休み",
         "ZŠ – 3.A" to "3年1組", "3.A" to "3年1組教室", "Mgr. Novotná" to "井上先生",
@@ -629,6 +649,8 @@ internal object ScenarioTranslations {
     )
 
     private fun zhHans() = mapOf(
+        // Grades
+        "Písomka 1" to "小测 1", "Ústna odpoveď" to "口头回答",
         "Škola" to "学校", "Zvonenie" to "作息时间", "Bežný deň" to "常规作息", "Skrátené vyučovanie" to "短课时",
         "1. polrok 2026/27" to "2026–27学年 第一学期", "Jesenné prázdniny" to "秋假",
         "ZŠ – 3.A" to "三年级一班", "3.A" to "三（1）班教室", "Mgr. Novotná" to "朱老师",

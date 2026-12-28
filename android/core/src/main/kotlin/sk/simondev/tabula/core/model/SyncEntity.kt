@@ -52,7 +52,7 @@ data class EntityMeta(
 
 /** The persisted top-level entity kinds. The names are stable record-type names for sync and backups. */
 enum class EntityType {
-    timetable, subject, bellSchedule, lesson, term, calendarBreak, scheduleOverride, task, exam, reminderRule, settings, absence;
+    timetable, subject, bellSchedule, lesson, term, calendarBreak, scheduleOverride, task, exam, reminderRule, settings, absence, grade;
 
     val rawValue: String get() = name
 

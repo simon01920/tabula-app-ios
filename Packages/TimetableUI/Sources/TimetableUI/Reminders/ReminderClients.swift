@@ -83,6 +83,8 @@ public struct NotificationRequestSpec: Hashable, Sendable {
     public var categoryID: String
     /// Plist-safe `userInfo` (see `ReminderUserInfo`).
     public var userInfo: [String: String]
+    /// `UNNotificationContent.filterCriteria`: the reminder's target raw value, for the Focus filter (STUDENT_TOOLS §2).
+    public var filterCriteria: String? { userInfo[ReminderUserInfo.target] }
     /// When to deliver (absolute).
     public var fireDate: Date
     /// The calendar-trigger components for `fireDate` in the plan's zone.

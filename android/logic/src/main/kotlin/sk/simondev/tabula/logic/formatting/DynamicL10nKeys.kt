@@ -9,6 +9,8 @@ import sk.simondev.tabula.logic.exams.ExamCompletionAction
 import sk.simondev.tabula.logic.exams.ExamDraft
 import sk.simondev.tabula.logic.exams.ExamTimeMode
 import sk.simondev.tabula.logic.exams.ExamWhen
+import sk.simondev.tabula.logic.exams.StudySessions
+import sk.simondev.tabula.logic.grades.GradesModel
 import sk.simondev.tabula.logic.reminders.ReminderKindList
 import sk.simondev.tabula.logic.reminders.ReminderRuleDefaults
 import sk.simondev.tabula.logic.reminders.ReminderUIKeys
@@ -75,6 +77,7 @@ object DynamicL10nKeys {
             LessonType.knownValues.mapNotNull(VisibleLessonFields::nameKey), CycleLabel.allCatalogKeys, QuickAddScope.allCatalogKeys,
             TimetableSubtitle.catalogKeys, TodayHeroText.catalogKeys, AbsencePresentation.catalogKeys, ReminderUIKeys.allKeys,
             ReminderRuleDefaults.targets.map { ReminderKindList.titleKey(it, ProfilePreset.Terminology.classLecture) }, TaskL10nKeys.allKeys,
+            GradesModel.catalogKeys, StudySessions.catalogKeys,
             SubjectDraft.symbolSuggestions.mapNotNull(::subjectSymbol), AttachmentKind.knownValues.map(::attachmentKind),
             listOf(attachmentKind(AttachmentKind("future"))), widgetKeys, liveActivityKeys, ModificationReason.entries.map { it.l10nKey },
             listOf(ApplyWarnings.periodInFreeFormKey), TimeSensitiveAvailability.keys, ReminderHealthTriage.keys, SettingsSummaries.keys,

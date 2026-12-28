@@ -376,12 +376,14 @@ struct SubjectDeleteConfirmation: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let impact: (lessons: Int, changes: Int, linkedItems: Int) =
-            model.database.map { TimetableManagement.subjectImpact(of: subjectID, in: $0) } ?? (lessons: 0, changes: 0, linkedItems: 0)
+        let impact: (lessons: Int, changes: Int, linkedItems: Int, grades: Int) =
+            model.database.map { TimetableManagement.subjectImpact(of: subjectID, in: $0) }
+                ?? (lessons: 0, changes: 0, linkedItems: 0, grades: 0)
         ImpactConfirmation(
             title: "editor.subject.delete.title", subjectName: name,
             rows: [ImpactRow(id: "lessons", key: "editor.impact.lessons", count: impact.lessons),
                    ImpactRow(id: "changes", key: "editor.impact.dayChanges", count: impact.changes),
+                   ImpactRow(id: "grades", key: "editor.impact.grades", count: impact.grades),
                    ImpactRow(id: "linked", key: "editor.impact.linkedItems", count: impact.linkedItems)],
             note: "editor.subject.delete.note", action: "editor.subject.delete") {
                 guard let database = model.database else { return }

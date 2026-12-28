@@ -123,7 +123,7 @@ private fun TaskFormContent(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -
             l10n("tasks.field.title.prompt"), draft.title, { title -> edit { it.copy(title = title) } }, singleLine = false,
             missingHint = l10n(TaskDraft.Issue.titleEmpty.l10nKey),
         )
-        val kinds = TaskKind.knownValues + listOfNotNull(draft.kind.takeIf { it !in TaskKind.knownValues })
+        val kinds = TaskKind.selectableValues + listOfNotNull(draft.kind.takeIf { it !in TaskKind.selectableValues })
         val kindTitles = kinds.associateWith { kind -> TaskL10nKeys.kind(kind)?.let { l10n(it) } ?: kind.rawValue }
         MenuPicker(l10n("tasks.field.kind"), kinds, draft.kind, { kind -> edit { it.copy(kind = kind) } }) { kindTitles.getValue(it) }
         // What the type means, in one line.

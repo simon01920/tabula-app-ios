@@ -65,6 +65,7 @@ object ScenarioLocalization {
             tasks = database.tasks.map { task ->
                 task.copy(title = text(task.title), notes = opt(task.notes), subtasks = task.subtasks.map { it.copy(title = text(it.title)) })
             },
+            grades = database.grades.map { it.copy(title = text(it.title)) },
             exams = database.exams.map {
                 it.copy(
                     title = text(it.title), room = opt(it.room), building = opt(it.building), topics = it.topics.map(text), notes = opt(it.notes),

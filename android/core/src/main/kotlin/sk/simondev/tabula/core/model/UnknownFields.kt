@@ -25,7 +25,7 @@ object EntityFieldCatalog {
                 "profile", "onboardingCompletedAt", "activeTimetableID", "weekStartOverride", "hourCycle", "timeZoneMode",
                 "appearance", "palettePackID", "globalQuietHours", "timeSensitivePolicy", "alarmPolicy", "syncEnabled",
                 "gridLayout", "absenceTrackingEnabled", "absenceMode", "absenceDefaultAllowance", "absencePeriod",
-                "absenceTypeAllowances", "absenceUntrackedTypes", "absenceSettingsCustomized",
+                "absenceTypeAllowances", "absenceUntrackedTypes", "absenceSettingsCustomized", "quietDuringLessons",
             )
             EntityType.timetable -> setOf(
                 "name", "emoji", "enabledDays", "rotation", "rotationWeekStart", "timeStructure", "fieldVisibility",
@@ -45,7 +45,7 @@ object EntityFieldCatalog {
             EntityType.scheduleOverride -> setOf("timetableID", "date", "change")
             EntityType.task -> setOf(
                 "title", "kind", "subjectID", "timetableID", "due", "linkedLesson", "priority", "notes", "repeatRule",
-                "completedAt", "subtasks", "attachments", "reminderOverride",
+                "completedAt", "subtasks", "attachments", "reminderOverride", "examID", "durationMinutes",
             )
             EntityType.exam -> setOf(
                 "timetableID", "subjectID", "title", "kind", "date", "start", "end", "room", "building", "topics", "notes",
@@ -53,6 +53,7 @@ object EntityFieldCatalog {
             )
             EntityType.reminderRule -> setOf("target", "offsets", "followUp", "tier", "quietHours", "isEnabled", "origin")
             EntityType.absence -> setOf("timetableID", "lessonID", "date", "subjectID", "lessonType")
+            EntityType.grade -> setOf("timetableID", "subjectID", "title", "valueHundredths", "weightHundredths", "date", "examID")
         }
     }
 

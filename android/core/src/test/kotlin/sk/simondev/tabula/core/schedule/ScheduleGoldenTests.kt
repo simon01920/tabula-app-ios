@@ -4,11 +4,9 @@ import java.time.Instant
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.Golden
 import sk.simondev.tabula.core.Golden.line
-import sk.simondev.tabula.core.calendar.CalendarContext
-import sk.simondev.tabula.core.calendar.LocalDate
-import sk.simondev.tabula.core.calendar.Weekday
-import sk.simondev.tabula.core.calendar.timeZone
-import sk.simondev.tabula.core.model.ResolvedLesson
+import sk.simondev.tabula.core.calendar.*
+import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.study.*
 
 class ScheduleGoldenTests {
     private fun lesson(e: ResolvedLesson) = line(
@@ -69,6 +67,35 @@ class ScheduleGoldenTests {
             line("G", it.group.subjectID, it.group.lessonType, it.count, it.allowance, state)
         }
 
+    private fun grades(id: EntityID<Timetable>, db: TabulaDatabase, today: LocalDate): List<String> = GradePeriod.entries.flatMap { period ->
+        val grades = GradeAverage.grades(id, db, period, today)
+        val summary = GradeAverage.summary(grades)
+        listOf(line("P", period, summary.overallHundredths)) + summary.subjects.map { line("S", it.subjectID, it.averageHundredths, it.count) } +
+            grades.map { line("G", it.id) }
+    }
+
+    private fun studyPlans(db: TabulaDatabase, resolvers: List<ScheduleResolver>, now: LocalDateTime): List<String> {
+        val options = listOf(1, 3, 7, 20).flatMap { count ->
+            StudyPlanOptions.minuteChoices.flatMap { minutes ->
+                listOf(
+                    StudyPlanOptions(count, minutes),
+                    StudyPlanOptions(count, minutes, usesAfterSchool = false, usesDaysOff = true, latestEnd = LocalTime.of(17, 30)!!),
+                )
+            }
+        }
+        fun spans(spans: List<MinuteSpan>) = spans.map { "${it.start}-${it.end}" }
+        return db.exams.filter { !it.isDeleted && it.date > now.date }.flatMap { exam ->
+            val days = StudyPlanner.days(exam, db, resolvers, now.date)
+            listOf(line("E", exam.id)) + days.map { line("D", it.date, spans(it.lessons), spans(it.busy)) } + options.flatMap { option ->
+                val plan = StudyPlanner.plan(exam.topics, option, days, now)
+                listOf(line(
+                    "O", option.sessionCount, option.minutes, option.usesAfterSchool, option.usesDaysOff, option.latestEnd, plan.capacity,
+                    plan.unplacedCount, StudyPlanner.defaultSessionCount(exam.topics, plan.capacity),
+                )) + plan.sessions.map { line("S", it.date, it.start, it.end, it.topic) }
+            }
+        }
+    }
+
     @Test fun scheduleResultsEqualSwift() {
         for (name in Golden.scenarios) {
             val golden = Golden.sections("$name.results.json")
@@ -92,6 +119,11 @@ class ScheduleGoldenTests {
                     nowNext.next?.id, nowNext.untilNext,
                 )),
                 "absences" to absences(AbsenceCounter.summary(resolver.timetable.id, db, LocalDate.parse(today)!!, context)),
+                "grades" to grades(resolver.timetable.id, db, LocalDate.parse(today)!!),
+                "studyPlans" to studyPlans(db, ScheduleResolver.all(db, context), context.local(nowNext.at)),
+                "lessonIntervals" to LessonIntervals.merged(
+                    ScheduleResolver.all(db, context), DateInterval(nowNext.at, context.startOfDay(start.adding(days = 21))),
+                ).map { line("L", it.start, it.end) },
             )
             for ((section, lines) in actual) Golden.assertLines(golden.getValue(section), lines, "$name $section")
         }

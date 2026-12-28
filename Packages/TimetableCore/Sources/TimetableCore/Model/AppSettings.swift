@@ -64,6 +64,10 @@ public struct AppSettings: SyncEntity {
     /// `true` once the user (or onboarding) chose absence settings; a later `profile` change then keeps them.
     public var absenceSettingsCustomized: Bool? = nil
 
+    /// "Quiet During Lessons" (STUDENT_TOOLS §2): reminders due during a lesson wait until it ends (`ReminderPlanner`).
+    /// `nil` = off; omitted when unset.
+    public var quietDuringLessons: Bool? = nil
+
     /// The Grid layout to draw: the stored choice when known, else `.daysAsRows`.
     public var effectiveGridLayout: GridLayoutStyle { gridLayout?.effective ?? .daysAsRows }
 

@@ -1,6 +1,7 @@
 package sk.simondev.tabula.logic.state
 
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.logic.exams.StudySessions
 import java.time.Instant
 
 // Completing tasks and exams (editors and the notification "Mark done"), so the repeat rule is applied in exactly one place.
@@ -22,8 +23,15 @@ fun DatabaseMutation.Companion.completeTask(id: EntityID<TaskItem>, at: Instant)
     if (next == null || completed.tasks.any { it.id == next.id }) completed else upsert(next).step(completed, clock, now)
 }
 
-/** Marks the exam completed (already completed → no change; unknown/deleted → [MutationError.NotFound]). */
+/**
+ * Marks the exam completed and deletes its open revision sessions (already completed → no change; unknown/deleted →
+ * [MutationError.NotFound]).
+ */
 fun DatabaseMutation.Companion.completeExam(id: EntityID<Exam>, at: Instant) = DatabaseMutation("complete exam") { database, clock, now ->
     val old = database.exams.firstOrNull { it.id == id && !it.isDeleted } ?: throw MutationError.NotFound(EntityType.exam, id.uuid)
-    if (old.isCompleted) database else upsert(old.copy(completedAt = at)).step(database, clock, now)
+    if (old.isCompleted) return@DatabaseMutation database
+    // Nothing is left to revise for; open sessions would only turn overdue.
+    StudySessions.open(id, database).fold(upsert(old.copy(completedAt = at)).step(database, clock, now)) { current, session ->
+        delete(session.id).step(current, clock, now)
+    }
 }

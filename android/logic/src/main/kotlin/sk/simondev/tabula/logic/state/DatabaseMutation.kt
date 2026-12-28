@@ -3,6 +3,7 @@ package sk.simondev.tabula.logic.state
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schedule.AbsenceCounter
 import sk.simondev.tabula.core.schedule.AbsenceRecorder
+import sk.simondev.tabula.core.schedule.GradeAverage
 import sk.simondev.tabula.core.support.IDGenerator
 import sk.simondev.tabula.core.support.SystemIDGenerator
 import sk.simondev.tabula.core.sync.*
@@ -119,15 +120,16 @@ class DatabaseMutation internal constructor(
 
         /**
          * Merges data fetched from the cloud: [SyncMerge], or the user's first-sync choice. Issues no timestamps for `merge` except one
-         * case: absences marked on one device while another deleted their timetable are tombstoned here, a one-time local delete that
-         * then syncs. The clock first learns everything in [remote], so later local edits sort after it. Replacing (it may start from
+         * case: absences and grades recorded on one device while another deleted their timetable (or the grade's subject) are tombstoned
+         * here, a one-time local delete that then syncs. The clock first learns everything in [remote], so later local edits sort after it. Replacing (it may start from
          * [emptyBase] on a device that has no store yet).
          */
         fun mergeRemote(remote: TabulaDatabase, choice: FirstSyncChoice = FirstSyncChoice.merge) =
             DatabaseMutation("sync $choice", replacesDatabase = true) { database, clock, now ->
                 clock.receive(remote.latestTimestamp, now)
                 val merged = CloudFirstSync.resolve(choice, database, remote, clock, now)
-                AbsenceCounter.orphanedRecordIDs(merged).fold(merged) { current, id -> delete(id).step(current, clock, now) }
+                (AbsenceCounter.orphanedRecordIDs(merged).map { delete(it) } + GradeAverage.orphanedRecordIDs(merged).map { delete(it) })
+                    .fold(merged) { current, deletion -> deletion.step(current, clock, now) }
             }
 
         /** The database a replacing mutation starts from when nothing is stored yet (first launch). */

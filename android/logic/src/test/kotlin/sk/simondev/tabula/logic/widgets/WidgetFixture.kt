@@ -43,7 +43,7 @@ object W {
     fun school(date: LocalDate, vararg lessons: WidgetSnapshot.Lesson) = WidgetSnapshot.Day(date, WidgetSnapshot.Day.Kind.school, lessons = lessons.toList())
 
     fun task(title: String, due: LocalDate, at: String? = null, priority: TaskPriority = TaskPriority.normal) =
-        WidgetSnapshot.DueTask(UUID.randomUUID(), title, math, due, at?.let(::time), priority)
+        WidgetSnapshot.DueTask(UUID.randomUUID(), title, math, due, at?.let(::time), priority = priority)
 
     fun exam(on: LocalDate, start: String? = "10:00", end: String? = "10:45", room: String? = "Lab") =
         WidgetSnapshot.UpcomingExam(UUID.randomUUID(), "Organic chemistry", bio, on, start?.let(::time), end?.let(::time), room)

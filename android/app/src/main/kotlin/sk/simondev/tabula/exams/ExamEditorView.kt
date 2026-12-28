@@ -19,6 +19,7 @@ import sk.simondev.tabula.logic.editors.EditorText
 import sk.simondev.tabula.logic.exams.*
 import sk.simondev.tabula.logic.state.DatabaseMutation
 import sk.simondev.tabula.logic.state.MutationError
+import sk.simondev.tabula.logic.state.deleteExam
 import sk.simondev.tabula.reminders.ReminderOverrideSection
 import sk.simondev.tabula.reminders.ReminderPermissionSheetHost
 import sk.simondev.tabula.state.AppModel
@@ -195,11 +196,13 @@ private fun ExamFormContent(draft: ExamDraft, edit: ((ExamDraft) -> ExamDraft) -
             ButtonRow(l10n("exams.editor.delete"), { confirmingDelete = true }, Modifier.heightIn(min = 44.dp), destructive = true, centered = true)
         }
     }
+    val sessions = model.database?.let { StudySessions.open(draft.examID, it).size } ?: 0
     ConfirmationDialog(
-        l10n("exams.editor.delete.title"), confirmingDelete, { confirmingDelete = false }, null,
+        l10n("exams.editor.delete.title"), confirmingDelete, { confirmingDelete = false },
+        if (sessions > 0) model.renderer.format("editor.impact.sessions", sessions) else null,
         listOf(
             AlertAction(l10n("exams.editor.delete.confirm"), AlertAction.Role.Destructive) {
-                if (model.apply(DatabaseMutation.delete(draft.examID)) is ApplyResult.Applied) dismiss() else deleteFailed = true
+                if (model.apply(DatabaseMutation.deleteExam(draft.examID)) is ApplyResult.Applied) dismiss() else deleteFailed = true
             },
             AlertAction(l10n("editor.common.cancel"), AlertAction.Role.Cancel),
         ),

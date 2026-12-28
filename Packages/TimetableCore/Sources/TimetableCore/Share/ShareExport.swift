@@ -166,7 +166,10 @@ public enum ShareExport {
                 let belongs: (Timetable.ID?, Subject.ID?) -> Bool = { timetableID, subjectID in
                     timetableID == ttID || (timetableID == nil && subjectID.map { subjectIndex[$0] != nil } == true)
                 }
-                let tasks = db.tasks.filter { !$0.isDeleted && !$0.isCompleted && belongs($0.timetableID, $0.subjectID) }
+                let tasks = db.tasks.filter {
+                    // Revision sessions are the sender's own plan (STUDENT_TOOLS §3).
+                    !$0.isDeleted && !$0.isCompleted && $0.kind != .study && belongs($0.timetableID, $0.subjectID)
+                }
                     .sorted { $0.id < $1.id }
                 let exams = db.exams.filter { !$0.isDeleted && !$0.isCompleted && belongs($0.timetableID, $0.subjectID) }
                     .sorted { $0.id < $1.id }

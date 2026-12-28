@@ -6,8 +6,11 @@ import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.Golden
 import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.calendar.DateInterval
+import sk.simondev.tabula.core.calendar.LocalTime
 import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.calendar.timeZone
+import sk.simondev.tabula.core.model.QuietHours
+import sk.simondev.tabula.core.model.ReminderOffset
 import sk.simondev.tabula.core.schedule.ScheduleResolver
 import sk.simondev.tabula.core.support.TabulaJSON
 
@@ -24,12 +27,19 @@ class ReminderGoldenTests {
             val resolvers = ScheduleResolver.all(db, context)
             val lessons = resolvers.flatMap { it.occurrences(DateInterval(context.startOfDay(local.date), end)) } +
                 resolvers.flatMap { it.nextSchoolDay(context.localDate(end), horizonDays = 7)?.entries.orEmpty() }
-            val plan = ReminderPlanner.plan(PlannerInput(
+            val input = PlannerInput(
                 now, context, db.settings, db.reminderRules, db.tasks, db.exams, lessons, PackTonightDay.days(lessons),
-            ))
-            val golden = Golden.file("$name.plan.json")
-            assertEquals(String(golden), TabulaJSON.encodeToString(plan), name)
-            assertEquals(plan, TabulaJSON.decode(ReminderPlan, golden), name)
+            )
+            val quiet = input.copy(
+                settings = db.settings.copy(quietDuringLessons = true, globalQuietHours = QuietHours(LocalTime.of(6, 30)!!, LocalTime.of(8, 10)!!)),
+                rules = db.reminderRules.map { it.copy(offsets = it.offsets + ReminderOffset.MinutesBefore(100) + ReminderOffset.MinutesBefore(5)) },
+            )
+            for ((file, planned) in listOf("plan" to input, "plan-quiet" to quiet)) {
+                val plan = ReminderPlanner.plan(planned)
+                val golden = Golden.file("$name.$file.json")
+                assertEquals(String(golden), TabulaJSON.encodeToString(plan), "$name $file")
+                assertEquals(plan, TabulaJSON.decode(ReminderPlan, golden), "$name $file")
+            }
         }
     }
 }

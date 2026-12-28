@@ -17,6 +17,8 @@ object ReminderL10n {
     const val room = "reminder.room"
 
     val taskBodies = listOf("dueToday", "dueTodayAt", "dueTomorrow", "dueTomorrowAt", "dueInDays", "dueInDaysAt").map { "reminder.task.$it" }
+    /** Revision sessions: `today` (start, end), `tomorrow` (start, end), `inDays` (date, start, end). */
+    val studyBodies = listOf("today", "tomorrow", "inDays").map { "reminder.study.$it" }
     val examBodies = listOf("today", "todayAt", "tomorrow", "tomorrowAt", "inDays", "inDaysAt").map { "reminder.exam.$it" }
     val lessonBodies = listOf("todayAt", "tomorrowAt", "inDaysAt").map { "reminder.lesson.$it" }
     val packTonightBodies = listOf("today", "tomorrow", "inDays").map { "reminder.packTonight.$it" }
@@ -26,15 +28,17 @@ object ReminderL10n {
 
     val allKeys: List<String>
         get() = listOf(taskTitle, examTitle, lessonTitle, followUpTitle, packTonightTitle, room) +
-            taskBodies + examBodies + lessonBodies + packTonightBodies + listOf(noticeSaturated, noticeAlarmLimit) +
+            taskBodies + studyBodies + examBodies + lessonBodies + packTonightBodies + listOf(noticeSaturated, noticeAlarmLimit) +
             TierChangeReason.entries.map { it.l10nKey } + DropReason.entries.map { it.l10nKey } + ReminderAction.entries.map { it.l10nKey }
 }
 
 /** The texts of reminders, relative to the day they fire. */
 internal object ReminderContentBuilder {
-    fun task(title: String, due: LocalDate, time: LocalTime?, fire: LocalDate, isFollowUp: Boolean) = ReminderContent(
+    /** [start] is set for a revision session, which runs from [start] to [time]. */
+    fun task(title: String, due: LocalDate, time: LocalTime?, fire: LocalDate, isFollowUp: Boolean, start: LocalTime? = null) = ReminderContent(
         title(if (isFollowUp) ReminderL10n.followUpTitle else ReminderL10n.taskTitle, title),
-        body = datedBody("reminder.task.", listOf("dueToday", "dueTomorrow", "dueInDays"), due, time, fire),
+        body = if (start != null && time != null) studyBody(due, start, time, fire)
+        else datedBody("reminder.task.", listOf("dueToday", "dueTomorrow", "dueInDays"), due, time, fire),
     )
 
     fun exam(title: String, date: LocalDate, start: LocalTime?, room: String?, fire: LocalDate, isFollowUp: Boolean) = ReminderContent(
@@ -57,6 +61,16 @@ internal object ReminderContentBuilder {
             else -> LocalizedText("reminder.packTonight.inDays", args + LocalizedArgument.Date(day.date))
         }
         return ReminderContent(LocalizedText(ReminderL10n.packTonightTitle), body = body)
+    }
+
+    private fun studyBody(date: LocalDate, start: LocalTime, end: LocalTime, fire: LocalDate): LocalizedText {
+        val times = listOf(LocalizedArgument.Time(start), LocalizedArgument.Time(end))
+        val days = fire.days(date)
+        return when {
+            days <= 0 -> LocalizedText("reminder.study.today", times)
+            days == 1 -> LocalizedText("reminder.study.tomorrow", times)
+            else -> LocalizedText("reminder.study.inDays", listOf(LocalizedArgument.Date(date)) + times)
+        }
     }
 
     private fun title(key: String, text: String) = LocalizedText(key, listOf(LocalizedArgument.Text(text)))

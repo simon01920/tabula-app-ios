@@ -41,6 +41,9 @@ data class NotificationRequestSpec(
     /** When to deliver (absolute). A time-zone change plans again: the same IDs get another [fireDate]. */
     val fireDate: Instant,
 ) : JSONEncodable {
+    /** The reminder's target raw value (iOS filters a Focus by it). */
+    val filterCriteria: String? get() = userInfo[ReminderUserInfo.target]
+
     override fun toJSON() = jsonObject(
         "id" to id, "title" to title, "subtitle" to subtitle, "body" to body, "interruption" to interruption, "threadID" to threadID,
         "categoryID" to categoryID, "userInfo" to userInfo, "fireDate" to fireDate,

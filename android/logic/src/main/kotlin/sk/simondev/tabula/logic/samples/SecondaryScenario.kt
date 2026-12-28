@@ -152,5 +152,22 @@ fun SampleScenarios.secondary(): SecondaryScenario {
         "Písomka – Veľká Morava", "DEJ", ExamKind.test, yesterday, periods[4].start, periods[4].end, "214",
         topics = listOf("Samova ríša", "Cyril a Metod"),
     )
+    // Student tools: a revision plan for the Chemistry test (four sessions after school, the first one done) and the term's grades (1 is
+    // best; tests count twice).
+    val chemistry = b.exams.first { it.subjectID == b.subject("CHE") }
+    for ((day, topic) in listOf(12 to "alkány", 16 to "alkény", 19 to "alkány", 21 to "alkény")) {
+        b.session(chemistry, d(2026, 10, day), t(15), 45, topic, completedAt = if (day == 12) eveningBefore else null)
+    }
+    b.grade("SJL", "Ústna odpoveď", 100, 1, d(2026, 9, 22))
+    b.grade("SJL", "Písomka 1", 200, 2, d(2026, 10, 1))
+    b.grade("MAT", "Písomka 1", 100, 2, d(2026, 9, 24))
+    b.grade("MAT", "Ústna odpoveď", 200, 1, d(2026, 10, 7))
+    b.grade("ANJ", "Písomka 1", 100, 2, d(2026, 9, 28))
+    b.grade("FYZ", "Písomka 1", 300, 2, d(2026, 10, 5))
+    b.grade("FYZ", "Laboratórne cvičenie", 100, 1, d(2026, 10, 9))
+    b.grade("CHE", "Písomka 1", 200, 2, d(2026, 9, 29))
+    b.grade("CHE", "Ústna odpoveď", 300, 1, d(2026, 10, 8))
+    b.grade("BIO", "Ústna odpoveď", 100, 1, d(2026, 10, 2))
+    b.grade("DEJ", "Referát – Veľká Morava", 100, 1, yesterday)
     return SecondaryScenario(answers, b.onboarded, b.database, context, b.timetable, regularBell, shortBell, overrideDate, onboardingInstant)
 }

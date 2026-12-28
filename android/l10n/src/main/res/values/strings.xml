@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">en</string>
+    <string name="a11y_grades_average" formatted="false">"average %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"marked absent"</string>
     <string name="a11y_lesson_added" formatted="false">"extra lesson"</string>
     <string name="a11y_lesson_bring" formatted="false">"bring %1$s"</string>
@@ -310,6 +311,10 @@
         <item quantity="one">"%1$d change for a single day will be deleted"</item>
         <item quantity="other">"%1$d changes for single days will be deleted"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="one">"%1$d grade will be deleted"</item>
+        <item quantity="other">"%1$d grades will be deleted"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="one">"%1$d lesson will be deleted"</item>
         <item quantity="other">"%1$d lessons will be deleted"</item>
@@ -331,6 +336,10 @@
         <item quantity="other">"%1$d tasks will be kept but unlinked"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"What happens"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="one">"%1$d open revision session will be deleted too."</item>
+        <item quantity="other">"%1$d open revision sessions will be deleted too."</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="one">"%1$d subject will be deleted"</item>
         <item quantity="other">"%1$d subjects will be deleted"</item>
@@ -548,6 +557,7 @@
     <string name="entityType_bellSchedule" formatted="false">"Bell schedule"</string>
     <string name="entityType_calendarBreak" formatted="false">"Holiday"</string>
     <string name="entityType_exam" formatted="false">"Exam"</string>
+    <string name="entityType_grade" formatted="false">"Grade"</string>
     <string name="entityType_lesson" formatted="false">"Lesson"</string>
     <string name="entityType_reminderRule" formatted="false">"Reminder rule"</string>
     <string name="entityType_scheduleOverride" formatted="false">"Schedule change"</string>
@@ -628,6 +638,37 @@
     <string name="exams_period_in" formatted="false">"In %1$s"</string>
     <string name="exams_period_none" formatted="false">"No exams yet"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="one">"Add %1$d Session"</item>
+        <item quantity="other">"Add %1$d Sessions"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"After school"</string>
+    <string name="exams_revision_change" formatted="false">"Change Plan"</string>
+    <string name="exams_revision_daysOff" formatted="false">"Days off"</string>
+    <string name="exams_revision_empty" formatted="false">"Split your revision into short sessions in your free time."</string>
+    <string name="exams_revision_footer" formatted="false">"Sessions are added to your tasks, with a reminder when each one starts. Changing the plan keeps the sessions you have finished."</string>
+    <string name="exams_revision_freePeriods" formatted="false">"Free periods"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"Finish by"</string>
+    <string name="exams_revision_length" formatted="false">"Length"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="one">"%1$d minute"</item>
+        <item quantity="other">"%1$d minutes"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"No free time was found before the exam. Allow more times above."</string>
+    <string name="exams_revision_plan" formatted="false">"Plan Revision"</string>
+    <string name="exams_revision_preview" formatted="false">"Your Plan"</string>
+    <string name="exams_revision_remove" formatted="false">"Remove Session"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="one">"%1$d session"</item>
+        <item quantity="other">"%1$d sessions"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"Revision"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="one">"%1$d session doesn't fit before the exam."</item>
+        <item quantity="other">"%1$d sessions don't fit before the exam."</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"When"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"Whole exam"</string>
     <string name="exams_segment_history" formatted="false">"History"</string>
     <string name="exams_segment_label" formatted="false">"Show"</string>
     <string name="exams_segment_upcoming" formatted="false">"Upcoming"</string>
@@ -685,6 +726,41 @@
     <string name="export_type_image" formatted="false">"Image"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"View"</string>
+    <string name="grades_add" formatted="false">"Add Grade"</string>
+    <string name="grades_average" formatted="false">"Average"</string>
+    <plurals name="grades_count">
+        <item quantity="one">"%1$d grade"</item>
+        <item quantity="other">"%1$d grades"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"Date"</string>
+    <string name="grades_editor_delete" formatted="false">"Delete Grade"</string>
+    <string name="grades_editor_delete_title" formatted="false">"Delete this grade?"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"Choose a subject to save the grade."</string>
+    <string name="grades_editor_issue_value" formatted="false">"Enter a number from 0 to 1000 with up to two decimals."</string>
+    <string name="grades_editor_issue_weight" formatted="false">"Enter a weight from 0.01 to 100."</string>
+    <string name="grades_editor_name" formatted="false">"Name"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"Test, oral exam, project"</string>
+    <string name="grades_editor_subject" formatted="false">"Subject"</string>
+    <string name="grades_editor_subject_none" formatted="false">"Choose a subject"</string>
+    <string name="grades_editor_title_edit" formatted="false">"Edit Grade"</string>
+    <string name="grades_editor_title_new" formatted="false">"New Grade"</string>
+    <string name="grades_editor_unavailable" formatted="false">"This grade can't be edited because it no longer exists."</string>
+    <string name="grades_editor_value" formatted="false">"Grade"</string>
+    <string name="grades_editor_weight" formatted="false">"Weight"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"A grade with weight 2 counts twice."</string>
+    <string name="grades_empty_message" formatted="false">"Add your grades to see the average of each subject."</string>
+    <string name="grades_empty_period" formatted="false">"No grades in this period."</string>
+    <string name="grades_empty_title" formatted="false">"No Grades Yet"</string>
+    <string name="grades_overall" formatted="false">"Overall Average"</string>
+    <string name="grades_overall_footer" formatted="false">"Every subject counts the same."</string>
+    <string name="grades_period" formatted="false">"Period"</string>
+    <string name="grades_period_all" formatted="false">"All"</string>
+    <string name="grades_period_schoolYear" formatted="false">"School Year"</string>
+    <string name="grades_period_term" formatted="false">"This Term"</string>
+    <string name="grades_subjects" formatted="false">"Subjects"</string>
+    <string name="grades_title" formatted="false">"Grades"</string>
+    <string name="grades_untitled" formatted="false">"Grade"</string>
+    <string name="grades_weight" formatted="false">"Weight %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"Allow Loud Alarms"</string>
     <string name="health_action_allowNotifications" formatted="false">"Allow Notifications"</string>
     <string name="health_action_openSettings" formatted="false">"Open Settings"</string>
@@ -740,6 +816,10 @@
     <string name="health_timeSensitive_enabled" formatted="false">"Allowed: important reminders can break through Do Not Disturb."</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"Not available in this version of the app: priority reminders arrive like normal ones."</string>
     <string name="health_timeSensitive_title" formatted="false">"Priority"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"No public holidays were found for the next 12 months."</string>
+    <string name="holidays_notice_noSchool" formatted="false">"No school holidays are available for %1$s. Add them by hand."</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"Public holidays could not be loaded completely. Try again later."</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"School holidays could not be loaded. Try again later."</string>
     <string name="import_ai_footer_available" formatted="false">"Tabula uses on-device AI to check the cells it is unsure about."</string>
     <string name="import_ai_footer_device" formatted="false">"On-device AI isn’t available on this device. Import still works; you check uncertain cells yourself."</string>
     <string name="import_ai_footer_language" formatted="false">"On-device AI does not support this language yet. Import still works; you check uncertain cells yourself."</string>
@@ -751,6 +831,31 @@
     <string name="import_ai_status_notEnabled" formatted="false">"Off"</string>
     <string name="import_ai_status_notReady" formatted="false">"Getting Ready"</string>
     <string name="import_approve_title" formatted="false">"Add Timetable"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"The calendar file is incomplete or damaged. Download it again."</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"No lessons were found in this calendar. All-day events and past years are left out."</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"This is not a calendar file. Look for an iCal, ICS or subscription link at your school. A link to a web page does not work."</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"This calendar is too large for one timetable. Export a shorter period or fewer courses and try again."</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"This link contains a user name or password. Use a calendar link without one."</string>
+    <string name="import_calendar_link_notALink" formatted="false">"This is not a web address. Paste the whole calendar link."</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="one">"%1$d all-day event was left out."</item>
+        <item quantity="other">"%1$d all-day events were left out."</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"Times were converted from the time zone %1$s to yours. Check them."</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"Only lessons from %1$s to %2$s were imported."</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="one">"%1$d event that goes past midnight was left out."</item>
+        <item quantity="other">"%1$d events that go past midnight were left out."</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"The calendar uses an unknown time zone, so its times were not converted. Check them."</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="one">"%1$d event without a name, start or end was left out."</item>
+        <item quantity="other">"%1$d events without a name, start or end were left out."</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="one">"%1$d event repeats in a way that is not supported, for example monthly. Only its first date was imported."</item>
+        <item quantity="other">"%1$d events repeat in a way that is not supported, for example monthly. Only their first dates were imported."</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"Allow camera access for Tabula in Settings, or choose a photo or file instead."</string>
     <string name="import_capture_ai" formatted="false">"Uses AI on this device"</string>
     <string name="import_capture_file" formatted="false">"Choose File"</string>
@@ -1119,6 +1224,9 @@
         <item quantity="other">"%1$d items to pack for tomorrow, starting with %2$s"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"Room %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"Revision on %1$s from %2$s to %3$s"</string>
+    <string name="reminder_study_today" formatted="false">"Revision from %1$s to %2$s"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"Revision tomorrow from %1$s to %2$s"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="one">"Due in %1$d day, on %2$s"</item>
         <item quantity="other">"Due in %1$d days, on %2$s"</item>
@@ -1433,6 +1541,14 @@
     <string name="settings_profile_other" formatted="false">"Other"</string>
     <string name="settings_profile_secondary" formatted="false">"Secondary / high school"</string>
     <string name="settings_profile_university" formatted="false">"University / college"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"Silence the Whole iPhone"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"Apps can't silence your iPhone. A Focus with a schedule can:"</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"Open the Settings app, tap Focus and choose or create one."</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"Add a schedule with your school hours."</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"Under Focus Filters, add Tabula and choose which reminders may arrive."</string>
+    <string name="settings_quiet_footer" formatted="false">"Reminders wait until the lesson ends. If that is after the due time, the reminder is skipped. Loud alarms still ring."</string>
+    <string name="settings_quiet_title" formatted="false">"Quiet During Lessons"</string>
+    <string name="settings_quiet_toggle" formatted="false">"Hold reminders during lessons"</string>
     <string name="settings_reminder_health_title" formatted="false">"Reminder Check"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"Rings like an alarm clock, even when the phone is on silent or in Do Not Disturb. Needs your permission and is a Pro feature."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Loud alarm"</string>
@@ -1559,6 +1675,10 @@
         <item quantity="other">"This also deletes %1$d recorded absences."</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"Replace"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="one">"This also deletes %1$d grade."</item>
+        <item quantity="other">"This also deletes %1$d grades."</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"“%1$s” and its lessons, subjects and bell schedules will be removed. Its tasks and exams stay. A copy of your data is saved first in Settings › Backup."</string>
     <string name="share_preview_replace_title" formatted="false">"Replace “%1$s”?"</string>
     <plurals name="share_preview_subjects">
@@ -1762,6 +1882,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"A larger piece of work with a deadline"</string>
     <string name="tasks_kind_homework" formatted="false">"Homework"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"Work for a lesson"</string>
+    <string name="tasks_kind_study" formatted="false">"Revision"</string>
     <string name="tasks_kind_todo" formatted="false">"To-do"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"A personal reminder"</string>
     <string name="tasks_options" formatted="false">"Filter and Sort"</string>

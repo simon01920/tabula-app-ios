@@ -44,6 +44,8 @@ data class AppSettings(
     val absenceUntrackedTypes: List<String>? = null,
     /** True once the user (or onboarding) chose absence settings; a later profile change then keeps them. */
     val absenceSettingsCustomized: Boolean? = null,
+    /** "Quiet During Lessons": reminders due during a lesson wait until it ends (`ReminderPlanner`). Null = off; omitted when unset. */
+    val quietDuringLessons: Boolean? = null,
 ) : SyncEntity {
     override val entityType get() = EntityType.settings
     override fun withMeta(meta: EntityMeta) = copy(meta = meta)
@@ -59,7 +61,7 @@ data class AppSettings(
         "syncEnabled" to syncEnabled, "gridLayout" to gridLayout, "absenceTrackingEnabled" to absenceTrackingEnabled,
         "absenceMode" to absenceMode, "absenceDefaultAllowance" to absenceDefaultAllowance, "absencePeriod" to absencePeriod,
         "absenceTypeAllowances" to absenceTypeAllowances, "absenceUntrackedTypes" to absenceUntrackedTypes,
-        "absenceSettingsCustomized" to absenceSettingsCustomized,
+        "absenceSettingsCustomized" to absenceSettingsCustomized, "quietDuringLessons" to quietDuringLessons,
     )
 
     companion object : SyncEntityType<AppSettings> {
@@ -97,6 +99,7 @@ data class AppSettings(
             absenceTypeAllowances = json.opt("absenceTypeAllowances", Decode.map(Decode.int)),
             absenceUntrackedTypes = json.opt("absenceUntrackedTypes", Decode.list(Decode.string)),
             absenceSettingsCustomized = json.opt("absenceSettingsCustomized", Decode.bool),
+            quietDuringLessons = json.opt("quietDuringLessons", Decode.bool),
         )
     }
 }

@@ -158,15 +158,17 @@ data class WidgetSnapshot(
         val subject: SubjectSummary? = null,
         val dueDate: LocalDate,
         val dueTime: LocalTime? = null,
+        /** Start of a revision session that ends at [dueTime] (absent for other tasks and in older snapshots). */
+        val startTime: LocalTime? = null,
         val priority: TaskPriority = TaskPriority.normal,
     ) : JSONEncodable {
         override fun toJSON() =
-            jsonObject("id" to id.uuidString, "t" to title, "s" to subject, "d" to dueDate, "tm" to dueTime, "p" to priority)
+            jsonObject("id" to id.uuidString, "t" to title, "s" to subject, "d" to dueDate, "tm" to dueTime, "st" to startTime, "p" to priority)
 
         companion object : JSONDecodable<DueTask> {
             override fun fromJSON(json: JSONValue) = DueTask(
                 json.need("id", uuidDecoder), json.need("t", Decode.string), json.opt("s", SubjectSummary), json.need("d", LocalDate),
-                json.opt("tm", LocalTime), json.need("p", Decode.enumeration<TaskPriority>()),
+                json.opt("tm", LocalTime), json.opt("st", LocalTime), json.need("p", Decode.enumeration<TaskPriority>()),
             )
         }
     }

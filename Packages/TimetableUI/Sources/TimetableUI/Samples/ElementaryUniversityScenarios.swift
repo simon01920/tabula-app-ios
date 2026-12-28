@@ -194,6 +194,26 @@ extension SampleScenarios {
         db.exams.append(Exam(id: ids.next(), meta: .created(at: clock.tick(now: editInstant)), timetableID: timetable.id,
                              subjectID: subjects["DBS"]!.id, title: "Skúška – Databázové systémy", kind: .oral,
                              date: d(2027, 1, 21), start: t(9), room: "4.23", building: "FIIT"))
+        // Student tools (STUDENT_TOOLS §3, §5): a revision plan for the midterm (free periods on Mondays, one session after
+        // school; the first one done) and grades in percent.
+        let midterm = db.exams.first { $0.kind == .midterm }!
+        for (day, start, topic) in [(12, t(11, 30), "limity"), (19, t(11, 30), "derivácie"), (21, t(15), "limity"),
+                                    (26, t(11, 30), "derivácie")] {
+            var session = StudySession(date: d(2026, 10, day), start: start, end: start.adding(minutes: 90)!, topic: topic)
+                .task(id: ids.next(), meta: .created(at: clock.tick(now: editInstant)), exam: midterm)
+            if day == 12 { session.completedAt = editInstant }
+            db.tasks.append(session)
+        }
+        let grades: [(short: String, title: String, hundredths: Int, weight: Int, date: LocalDate)] = [
+            ("MA", "Písomka 1", 7800, 1, d(2026, 10, 5)), ("LA", "Písomka 1", 9150, 1, d(2026, 10, 8)),
+            ("PROG", "Laboratórne cvičenie", 8800, 1, d(2026, 9, 28)), ("PROG", "Písomka 1", 9500, 2, d(2026, 10, 7)),
+            ("DBS", "Ústna odpoveď", 8400, 1, d(2026, 10, 6)), ("PS", "Písomka 1", 6700, 1, d(2026, 10, 9)),
+        ]
+        for grade in grades {
+            db.grades.append(Grade(id: ids.next(), meta: .created(at: clock.tick(now: editInstant)), timetableID: timetable.id,
+                                   subjectID: subjects[grade.short]!.id, title: grade.title, valueHundredths: grade.hundredths,
+                                   weightHundredths: grade.weight * 100, date: grade.date))
+        }
         return db
     }
 }

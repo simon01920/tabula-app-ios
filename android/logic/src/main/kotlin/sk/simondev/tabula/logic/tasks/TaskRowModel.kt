@@ -15,6 +15,8 @@ data class TaskDueDescription private constructor(
     val kind: Kind,
     /** The due time (not shown for overdue-by-days). */
     val time: LocalTime?,
+    /** Start of a revision session (`TaskItem.studyStart`): [text] then shows the range from it to [time]. */
+    val start: LocalTime?,
     /** The day it was described from: an `OnDate` in this year drops the year. Null keeps the full date. */
     val today: LocalDate?,
 ) {
@@ -48,7 +50,7 @@ data class TaskDueDescription private constructor(
             is Kind.OnDate ->
                 if (today == null) formatter.date(kind.date) else formatter.contextualDate(kind.date, today, ContextualDateStyle.dayMonth)
         },
-        time?.let(formatter::time),
+        time?.let { formatter.time(it, from = start) },
     )
 
     /** The phrase for display. */
@@ -60,20 +62,21 @@ data class TaskDueDescription private constructor(
      */
     sealed interface Line {
         data class Full(val due: TaskDueDescription) : Line
-        data class TimeOnly(val time: LocalTime) : Line
+        /** [from]: the start of a revision session. */
+        data class TimeOnly(val time: LocalTime, val from: LocalTime? = null) : Line
     }
 
     /** The line to show under [section] (null = no grouping: always the full phrase); null = show nothing. */
     fun line(section: TaskSection?): Line? =
-        if (section == TaskSection.today && kind == Kind.Today || section == TaskSection.tomorrow && kind == Kind.Tomorrow) time?.let(Line::TimeOnly)
+        if (section == TaskSection.today && kind == Kind.Today || section == TaskSection.tomorrow && kind == Kind.Tomorrow) time?.let { Line.TimeOnly(it, start) }
         else Line.Full(this)
 
     companion object {
-        fun of(kind: Kind, time: LocalTime?, today: LocalDate? = null) =
-            TaskDueDescription(kind, if (kind is Kind.OverdueDays) null else time, today)
+        fun of(kind: Kind, time: LocalTime?, today: LocalDate? = null, start: LocalTime? = null) =
+            if (kind is Kind.OverdueDays || time == null) TaskDueDescription(kind, null, null, today) else TaskDueDescription(kind, time, start, today)
 
         /** Null for a task without a (known) due date. */
-        fun make(due: TaskDue?, today: LocalDate): TaskDueDescription? {
+        fun make(due: TaskDue?, today: LocalDate, start: LocalTime? = null): TaskDueDescription? {
             val date = due?.date ?: return null
             val delta = today.days(to = date)
             val kind = when {
@@ -83,7 +86,7 @@ data class TaskDueDescription private constructor(
                 delta <= 6 -> Kind.InDays(delta)
                 else -> Kind.OnDate(date)
             }
-            return of(kind, due.time, today)
+            return of(kind, due.time, today, start)
         }
 
         /** Every catalog key [catalogKey] can return. */
@@ -133,7 +136,7 @@ data class TaskRowModel(
         return listOfNotNull(
             title, subject?.name,
             if (isOverdue && dueText != null && !saysOverdue) renderer.string("a11y.task.overdue") else null,
-            if (dueText == null || saysOverdue) dueText else renderer.format("a11y.task.due", dueText),
+            if (dueText == null || saysOverdue || due.start != null) dueText else renderer.format("a11y.task.due", dueText),
             if (showsPriorityBadge) renderer.string(TaskL10nKeys.priorityAccessibility(priority)) else null,
             if (subtasksTotal > 0) renderer.format("a11y.task.subtasks", subtasksDone, subtasksTotal) else null,
             if (attachmentCount > 0) renderer.format("a11y.task.attachments", attachmentCount) else null,
@@ -149,7 +152,7 @@ data class TaskRowModel(
             return TaskRowModel(
                 task.id, task.title, task.isCompleted, isOverdue = TaskListModel.segment(task, now) == TaskSegment.overdue,
                 subject = task.subjectID?.let(subjects::get)?.takeIf { !it.isDeleted }?.let(::SubjectSummary),
-                due = TaskDueDescription.make(task.due, now.date), priority = task.priority,
+                due = TaskDueDescription.make(task.due, now.date, task.studyStart), priority = task.priority,
                 subtasksDone = subtasks.count { it.completedAt != null }, subtasksTotal = subtasks.size,
                 attachmentCount = task.attachments.count { !it.meta.isDeleted }, repeats = task.repeatRule != null,
             )

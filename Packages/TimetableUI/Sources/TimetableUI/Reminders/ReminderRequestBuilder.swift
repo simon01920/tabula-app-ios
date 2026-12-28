@@ -11,6 +11,8 @@ public enum ReminderUserInfo {
     public static let reminderID = "tabula.reminderID"
     /// `ReminderSource.rawValue` (`task/<UUID>`, `exam/<UUID>`, `lesson/<id>`, `packTonight/<date>`).
     public static let source = "tabula.source"
+    /// `ReminderTarget.rawValue` of the item (`exam`, `homework`, `study`, …); also on snoozes. Absent on tests and notices.
+    public static let target = "tabula.target"
     /// `planned`, `snooze`, `test` or `notice`.
     public static let kind = "tabula.kind"
 
@@ -102,7 +104,11 @@ public struct ReminderRequestBuilder: Sendable {
     /// The request for a planned notification. Effective tier `.timeSensitive` → `.timeSensitive`, everything else
     /// `.active` (the planner never hands an `.alarm` tier to notifications).
     public func request(for planned: PlannedNotification) -> NotificationRequestSpec {
-        NotificationRequestSpec(
+        var userInfo = [ReminderUserInfo.reminderID: planned.id.rawValue,
+                        ReminderUserInfo.source: planned.source.rawValue,
+                        ReminderUserInfo.kind: ReminderUserInfo.kindPlanned]
+        userInfo[ReminderUserInfo.target] = planned.target?.rawValue
+        return NotificationRequestSpec(
             id: planned.id.rawValue,
             title: renderer.string(planned.content.title),
             subtitle: planned.content.subtitle.map(renderer.string),
@@ -110,9 +116,7 @@ public struct ReminderRequestBuilder: Sendable {
             interruption: planned.effectiveTier.effective == .timeSensitive ? .timeSensitive : .active,
             threadID: planned.threadID,
             categoryID: planned.categoryID.rawValue,
-            userInfo: [ReminderUserInfo.reminderID: planned.id.rawValue,
-                       ReminderUserInfo.source: planned.source.rawValue,
-                       ReminderUserInfo.kind: ReminderUserInfo.kindPlanned],
+            userInfo: userInfo,
             fireDate: planned.fireDate,
             trigger: NotificationTriggerTime(instant: planned.fireDate, zone: context.timeZone))
     }

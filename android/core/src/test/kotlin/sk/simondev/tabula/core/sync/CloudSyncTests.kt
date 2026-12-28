@@ -323,6 +323,9 @@ class CloudSyncIncrementalTests {
             absences = listOf(
                 Absence(EntityMeta.created(at = base.latestTimestamp), lesson.timetableID, lesson.id, date("2025-10-06"), lesson.subjectID, LessonType.seminar),
             ),
+            grades = listOf(
+                Grade(SyncFixture.id(950), EntityMeta.created(at = base.latestTimestamp), lesson.timetableID, lesson.subjectID, "Test", 150, date = date("2026-10-06")),
+            ),
             unknownFields = UnknownFields()
                 .withFields(EntityUnknownFields(mapOf("futureField" to jsonOf("from a newer app"))), EntityType.subject, base.subjects[0].id.uuid)
                 .withFields(

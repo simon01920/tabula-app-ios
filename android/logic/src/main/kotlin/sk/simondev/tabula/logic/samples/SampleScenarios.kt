@@ -10,6 +10,7 @@ import sk.simondev.tabula.core.presets.OnboardingAnswers
 import sk.simondev.tabula.core.presets.OnboardingBuilder
 import sk.simondev.tabula.core.support.SequentialIDGenerator
 import sk.simondev.tabula.core.support.TextValue
+import sk.simondev.tabula.core.study.StudySession
 import sk.simondev.tabula.core.support.next
 import sk.simondev.tabula.core.sync.HybridLogicalClock
 import sk.simondev.tabula.core.theme.PalettePack
@@ -110,6 +111,7 @@ internal class ScenarioBuilder(namespace: Long, node: ULong, answers: Onboarding
     val tasks = mutableListOf<TaskItem>()
     val exams = mutableListOf<Exam>()
     val absences = mutableListOf<Absence>()
+    val grades = mutableListOf<Grade>()
 
     fun onboardingMeta() = EntityMeta.created(at = clock.tick(onboardingInstant))
     fun meta() = EntityMeta.created(at = clock.tick(editInstant))
@@ -159,10 +161,20 @@ internal class ScenarioBuilder(namespace: Long, node: ULong, answers: Onboarding
         )
     }
 
+    /** A revision session for [exam]. */
+    fun session(exam: Exam, date: LocalDate, start: LocalTime, minutes: Int, topic: String, completedAt: Instant? = null) {
+        tasks += StudySession(date, start, start.adding(minutes)!!, topic).task(ids.next(), meta(), exam).copy(completedAt = completedAt)
+    }
+
+    fun grade(short: String, title: String, hundredths: Int, weight: Int, date: LocalDate) {
+        grades += Grade(ids.next(), meta(), timetable.id, subject(short), title, hundredths, weight * 100, date)
+    }
+
     val database: TabulaDatabase
         get() = onboarded.copy(
             subjects = subjects.values.toList(), bellSchedules = bellSchedules.toList(), lessons = lessons.toList(), breaks = breaks.toList(),
             overrides = overrides.toList(), tasks = tasks.toList(), exams = exams.toList(), absences = absences.toList(),
+            grades = grades.toList(),
         )
 }
 

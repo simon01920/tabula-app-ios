@@ -193,12 +193,14 @@ data class PlannedNotification(
     val ruleID: EntityID<ReminderRule>?,
     val isFollowUp: Boolean,
     val movedByQuietHours: Boolean,
+    /** The kind of item. Null in a plan saved before it existed. */
+    val target: ReminderTarget? = null,
 ) : PlannedReminder, JSONEncodable {
     override fun toJSON() = jsonObject(
         "id" to id, "fireDate" to fireDate, "localFireTime" to localFireTime.json(), "requestedTier" to requestedTier,
         "effectiveTier" to effectiveTier, "tierChanges" to tierChanges, "content" to content, "threadID" to threadID,
         "categoryID" to categoryID, "source" to source, "ruleID" to ruleID, "isFollowUp" to isFollowUp,
-        "movedByQuietHours" to movedByQuietHours,
+        "movedByQuietHours" to movedByQuietHours, "target" to target,
     )
 
     companion object : JSONDecodable<PlannedNotification> {
@@ -208,6 +210,7 @@ data class PlannedNotification(
             json.need("tierChanges", Decode.list(Decode.enumeration<TierChangeReason>())), json.need("content", ReminderContent),
             json.need("threadID", Decode.string), json.need("categoryID", ReminderCategory), json.need("source", ReminderSource),
             json.opt("ruleID", EntityID.json()), json.need("isFollowUp", Decode.bool), json.need("movedByQuietHours", Decode.bool),
+            json.opt("target", ReminderTarget),
         )
     }
 }

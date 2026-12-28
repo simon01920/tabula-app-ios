@@ -128,5 +128,18 @@ fun SampleScenarios.university(): TabulaDatabase {
         listOf("limity", "derivácie", "integrály", "rady"),
     )
     b.exam("Skúška – Databázové systémy", "DBS", ExamKind.oral, d(2027, 1, 21), t(9), room = "4.23", building = "FIIT")
+    // Student tools: a revision plan for the midterm (free periods on Mondays, one session after school; the first one done) and grades in
+    // percent.
+    val midterm = b.exams.first { it.kind == ExamKind.midterm }
+    b.session(midterm, d(2026, 10, 12), t(11, 30), 90, "limity", completedAt = bootstrapContext.date(d(2026, 10, 12), t(21)))
+    b.session(midterm, d(2026, 10, 19), t(11, 30), 90, "derivácie")
+    b.session(midterm, d(2026, 10, 21), t(15), 90, "limity")
+    b.session(midterm, d(2026, 10, 26), t(11, 30), 90, "derivácie")
+    b.grade("MA", "Písomka 1", 7800, 1, d(2026, 10, 5))
+    b.grade("LA", "Písomka 1", 9150, 1, d(2026, 10, 8))
+    b.grade("PROG", "Laboratórne cvičenie", 8800, 1, d(2026, 9, 28))
+    b.grade("PROG", "Písomka 1", 9500, 2, d(2026, 10, 7))
+    b.grade("DBS", "Ústna odpoveď", 8400, 1, d(2026, 10, 6))
+    b.grade("PS", "Písomka 1", 6700, 1, d(2026, 10, 9))
     return b.database
 }

@@ -103,7 +103,7 @@ fun TaskRowText(row: TaskRowModel, modifier: Modifier = Modifier, section: TaskS
                 line.due.text(model.renderer), if (row.isOverdue) AppSymbol.overdue else AppSymbol.date,
                 font = Font.subheadline, color = if (row.isOverdue) Color.correction else Color.secondary,
             )
-            is TaskDueDescription.Line.TimeOnly -> Label(model.formatter.time(line.time), AppSymbol.time, font = Font.subheadline, color = Color.secondary)
+            is TaskDueDescription.Line.TimeOnly -> Label(model.formatter.time(line.time, from = line.from), AppSymbol.time, font = Font.subheadline, color = Color.secondary)
             null -> {}
         }
         if (row.showsPriorityBadge || row.subtasksTotal > 0 || row.attachmentCount > 0 || row.repeats) Styled(Font.caption, Color.secondary) {
