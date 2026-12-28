@@ -151,9 +151,12 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Debug screens: only `debug-developer`, `launch` and `debug.design` exist. `DebugScreen` (Phase 0) shows nothing but probes of Apple
   frameworks (App Group, String Catalogs, macros, Vision, Foundation Models, AlarmKit, App Intents), so it has no Android version.
 - Onboarding: the typed minutes are stored while typing (iOS: when the field loses the focus), always inside the allowed range.
-- Date, number and size texts: iOS 26 patterns are built in (`ApplePatterns.kt`), so they equal iOS where the phone's ICU is recent.
+- Date, number and size texts: iOS 26 patterns are built in for every region (`ApplePatterns.kt`), so they equal iOS where the phone's ICU is
+  recent (`tools/format-check.sh` compares the emulator with Swift). In a region other than the language's own ("en-CA", "de-CH"), the am/pm
+  texts, digit separators and lists are the phone's.
   Kept differences: Japanese "12 KB" / "1 バイト" (iOS "12 kB", "1バイト"), no spaces round the dash of a Polish 12-hour range over noon.
   Android 12 (ICU 69) also writes Hungarian 1234 as "1 234", Serbian 12-hour times with "пре подне", and other space characters.
+- Reminder health: without exact alarms (Android 12) the Notifications row warns that reminders can be some minutes late; iOS has no such state.
 - Web links: a host that Java would change silently ("ß" to "ss") is refused instead of opened as another site.
 - `StrandedStoreMigration` does not exist here (there is only one store). `SampleContentRecord.stamps` is never missing.
 - Demo and sample tables also exist in release builds (iOS strips the translations there).
