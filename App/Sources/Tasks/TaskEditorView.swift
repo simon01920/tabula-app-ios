@@ -99,7 +99,7 @@ private struct TaskFormContent: View {
         dueSection
         prioritySection
         subtasksSection
-        repeatSection
+        if draft.kind != .study { repeatSection }
         ReminderOverrideSection(override: $draft.reminderOverride, target: ReminderTarget(rawValue: draft.kind.rawValue),
                                 showsExplainer: $showsReminderExplainer)
         AttachmentsSection(attachments: $draft.attachments, ownerID: draft.taskID)
