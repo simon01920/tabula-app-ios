@@ -70,7 +70,8 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
   second session on a day only when every available day has one. Deterministic. Returns the sessions and how many did not fit.
 - Topics are dealt in order, round robin; a session without a topic revises the whole exam.
 - `DatabaseMutation.setStudyPlan(examID, sessions)`: replaces the exam's open sessions, keeps finished ones. Deleting the exam
-  (`DatabaseMutation.deleteExam`) deletes its open sessions (impact text says so); finished ones lose the link.
+  (`DatabaseMutation.deleteExam`) deletes its open sessions (impact text says so); finished ones lose the link. Finishing the
+  exam also deletes its open sessions.
 - UI: exam detail, upcoming exams: section "Revision" with the sessions (tick, weekday/date, time range, topic) and "Plan
   Revision" / "Change Plan" → sheet with the options and a live preview; swipe removes a session; "Add N Sessions". Task
   rows, detail, Today and widgets show the time range instead of "due".

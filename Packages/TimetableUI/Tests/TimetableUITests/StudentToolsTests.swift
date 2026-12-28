@@ -72,6 +72,13 @@ struct StudyPlanUITests {
         #expect(deleted.validate().allSatisfy { $0.field != "examID" })
     }
 
+    @Test func finishingTheExamDeletesItsOpenSessionsOnly() throws {
+        let exam = chemistryTest(database)
+        let done = try apply(.completeExam(exam.id, at: Date(timeIntervalSince1970: 1_792_000_000)), to: database)
+        #expect(StudySessions.tasks(of: exam.id, in: done).map(\.isCompleted) == [true])
+        #expect(done.exams.first { $0.id == exam.id }?.isCompleted == true)
+    }
+
     @Test func aSessionShowsItsRangeEverywhereAndIsNotOverdueBeforeItsEnd() throws {
         let exam = chemistryTest(database)
         let session = StudySession(date: today, start: LocalTime("10:00")!, end: LocalTime("10:45")!, topic: "alkány")
