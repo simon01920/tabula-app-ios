@@ -1,6 +1,7 @@
 package sk.simondev.tabula.routing
 
 import android.util.Log
+import sk.simondev.tabula.BuildConfig
 import sk.simondev.tabula.absences.AbsencesRoutes
 import sk.simondev.tabula.debug.debugRoutes
 import sk.simondev.tabula.debug.debugScreens
@@ -28,6 +29,8 @@ object RouteRegistry {
 
     /** Resolves the launch extra `TabulaScreen`. */
     fun resolve(requested: String?): LaunchRoute {
+        // A normal start needs no route, so it does not pay for the table; tests and debug starts check it.
+        if (requested == null && !BuildConfig.DEBUG) return LaunchRoute(null, RouteTable.Resolution.None)
         val table = RouteTable(routes.map { it.id })
         check(table.problems.isEmpty()) { "route registry: ${table.problems}" }
         val resolution = table.resolve(requested)

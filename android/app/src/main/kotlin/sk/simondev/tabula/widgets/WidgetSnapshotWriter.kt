@@ -30,6 +30,14 @@ class WidgetSnapshotSource(private val model: AppModel) {
             model.database, model.now, model.calendarContext, model.entitlements.tier, locale, locale.language, model.resolvers.values.toList(),
         )
     }
+
+    /** [current], built off the main thread: a build resolves days ahead, which must not hold up the first frames of the app. */
+    suspend fun prepared(): WidgetSnapshot? {
+        if (model.isLoading || model.problem != null) return null
+        val locale = model.environment.locale()
+        val database = model.database; val now = model.now; val context = model.calendarContext; val resolvers = model.resolvers.values.toList()
+        return withContext(Dispatchers.Default) { cache.snapshot(database, now, context, model.entitlements.tier, locale, locale.language, resolvers) }
+    }
 }
 
 /**
@@ -68,7 +76,7 @@ class WidgetSnapshotWriter(private val context: Context, private val model: AppM
     }
 
     private suspend fun write() = writing.withLock {
-        val snapshot = source.current()
+        val snapshot = source.prepared()
         if (!isLive || snapshot == null) return@withLock
         withContext(Dispatchers.IO) {
             if (!hasReadPrevious) lastWritten = WidgetSnapshotStore.read(context.filesDir)

@@ -121,7 +121,7 @@ class LiveActivityController(private val context: Context, private val model: Ap
 
     private fun requestRefresh() {
         pending?.cancel()
-        pending = scope.launch { delay(600.milliseconds); refreshNow() }
+        pending = scope.launch { delay(600.milliseconds); refresh() }
     }
 
     private fun isSystemEnabled(): Boolean {
@@ -134,8 +134,14 @@ class LiveActivityController(private val context: Context, private val model: Ap
         return isEnabled
     }
 
+    /** Plans and draws now; the snapshot it reads is built off the main thread first. */
+    suspend fun refresh() {
+        if (isLive) snapshots.prepared()
+        refreshNow()
+    }
+
     /** One run: start what was scheduled, plan, carry out the steps, draw. Main thread, without suspension, so runs never overlap. */
-    fun refreshNow() {
+    private fun refreshNow() {
         if (!isLive || model.isLoading || model.problem != null) return
         val now = model.now
         val snapshot = snapshots.current() ?: return
@@ -282,7 +288,7 @@ class LiveActivityReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val services = (context.applicationContext as TabulaApplication).services
         when (intent.action) {
-            boundary -> async { services.model.load(); services.liveActivities.refreshNow() }
+            boundary -> async { services.model.load(); services.liveActivities.refresh() }
             dismissed -> services.liveActivities.dismissed(intent.data!!.schemeSpecificPart)
         }
     }

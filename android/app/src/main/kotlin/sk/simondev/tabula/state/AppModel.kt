@@ -12,6 +12,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.entitlements.EntitlementsProvider
@@ -164,15 +165,23 @@ class AppModel(val environment: AppEnvironment) {
     }
 
     private suspend fun performLoad() {
-        when (val outcome = environment.persistence.load()) {
+        val outcome = environment.persistence.load()
+        // The slow part runs beside the launch screen's first frames, not in them.
+        val stored = (outcome as? StoreLoadOutcome.Loaded)?.database
+        val zone = environment.deviceTimeZone(); val locale = environment.locale()
+        val (found, ready) = withContext(Dispatchers.Default) {
+            val context = CalendarEnvironment.context(stored?.settings ?: AppSettings.untouchedDefaults, zone, locale)
+            stored?.validate().orEmpty() to (context to stored?.let { resolvers(it, context) }.orEmpty())
+        }
+        when (outcome) {
             is StoreLoadOutcome.Loaded -> { database = outcome.database; banners = outcome.banners; isReadOnly = outcome.isReadOnly }
             StoreLoadOutcome.Empty -> database = null
             is StoreLoadOutcome.Failed -> problem = outcome.problem
         }
         clock = ClockBootstrap.resume(environment.clockStore.load(), database, now)
         environment.clockStore.save(clock)
-        issues = database?.validate().orEmpty()
-        rebuildDerived()
+        issues = found
+        rebuildDerived(ready = ready)
         isLoading = false
         report(AppModelChange.Loaded)
     }
@@ -256,8 +265,13 @@ class AppModel(val environment: AppEnvironment) {
         }
     }
 
-    /** Rebuilds only what changed. [forceEnvironment] rebuilds context and formatter even when the inputs compare equal. */
-    private fun rebuildDerived(forceEnvironment: Boolean = false) {
+    private fun resolvers(database: TabulaDatabase, context: CalendarContext) = ScheduleResolver.all(database, context).associateBy { it.timetable.id }
+
+    /**
+     * Rebuilds only what changed. [forceEnvironment] rebuilds context and formatter even when the inputs compare equal. [ready]: resolvers
+     * already built for a context.
+     */
+    private fun rebuildDerived(forceEnvironment: Boolean = false, ready: Pair<CalendarContext, Map<EntityID<Timetable>, ScheduleResolver>>? = null) {
         val settings = settings
         val zone = environment.deviceTimeZone()
         val locale = environment.locale()
@@ -272,7 +286,7 @@ class AppModel(val environment: AppEnvironment) {
         }
         today = inputs.context.localDate(of = now)
         scheduleDayRollover(inputs.context)
-        if (rebuild.resolvers) resolvers = database?.let { db -> ScheduleResolver.all(db, inputs.context).associateBy { it.timetable.id } }.orEmpty()
+        if (rebuild.resolvers) resolvers = ready?.takeIf { it.first == inputs.context }?.second ?: database?.let { resolvers(it, inputs.context) }.orEmpty()
     }
 
     /** Refreshes at the next midnight of the context's zone, which can differ from the device's. */
