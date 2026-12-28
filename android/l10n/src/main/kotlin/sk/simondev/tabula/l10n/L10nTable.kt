@@ -741,6 +741,7 @@ object L10nTable {
         m["health.lowPower.title"] = R.string.health_lowPower_title
         m["health.notifications.authorized"] = R.string.health_notifications_authorized
         m["health.notifications.denied"] = R.string.health_notifications_denied
+        m["health.notifications.late"] = R.string.health_notifications_late
         m["health.notifications.notDetermined"] = R.string.health_notifications_notDetermined
         m["health.notifications.provisional"] = R.string.health_notifications_provisional
         m["health.notifications.title"] = R.string.health_notifications_title
@@ -907,9 +908,9 @@ object L10nTable {
         m["lessonType.lecture"] = R.string.lessonType_lecture
         m["lessonType.seminar"] = R.string.lessonType_seminar
         m["lessonType.tutorial"] = R.string.lessonType_tutorial
-        m["liveActivity.alert.at"] = R.string.liveActivity_alert_at
     }
     private fun part2(m: MutableMap<String, Int>) {
+        m["liveActivity.alert.at"] = R.string.liveActivity_alert_at
         m["liveActivity.exam.finished"] = R.string.liveActivity_exam_finished
         m["liveActivity.exam.inProgress"] = R.string.liveActivity_exam_inProgress
         m["liveActivity.exam.today"] = R.string.liveActivity_exam_today
@@ -1309,9 +1310,9 @@ object L10nTable {
         m["settings.calendar.timezone.title"] = R.string.settings_calendar_timezone_title
         m["settings.calendar.timezone.zone"] = R.string.settings_calendar_timezone_zone
         m["settings.calendar.weekstart.system"] = R.string.settings_calendar_weekstart_system
-        m["settings.calendar.weekstart.title"] = R.string.settings_calendar_weekstart_title
     }
     private fun part3(m: MutableMap<String, Int>) {
+        m["settings.calendar.weekstart.title"] = R.string.settings_calendar_weekstart_title
         m["settings.colors.applied"] = R.plurals.settings_colors_applied
         m["settings.colors.apply"] = R.string.settings_colors_apply
         m["settings.colors.apply.confirm.message"] = R.plurals.settings_colors_apply_confirm_message
@@ -1711,9 +1712,9 @@ object L10nTable {
         m["timetable.legend.title"] = R.string.timetable_legend_title
         m["timetable.list.break"] = R.string.timetable_list_break
         m["timetable.list.free"] = R.string.timetable_list_free
-        m["timetable.list.lunch"] = R.string.timetable_list_lunch
     }
     private fun part4(m: MutableMap<String, Int>) {
+        m["timetable.list.lunch"] = R.string.timetable_list_lunch
         m["timetable.list.todayTag"] = R.string.timetable_list_todayTag
         m["timetable.options"] = R.string.timetable_options
         m["timetable.options.addLesson"] = R.string.timetable_options_addLesson

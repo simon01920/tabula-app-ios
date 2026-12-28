@@ -49,7 +49,7 @@ fun RemindersHealthView() {
             ReminderHealthAction.openAppSettings -> when (item.kind) {
                 // Do Not Disturb is overridden per notification channel.
                 ReminderHealthItem.Kind.focus -> context.openNotificationSettings()
-                ReminderHealthItem.Kind.alarms -> context.startSafely(ReminderSystemState.alarmSettings(context) ?: context.appDetails())
+                ReminderHealthItem.Kind.alarms, ReminderHealthItem.Kind.notifications -> context.startSafely(ReminderSystemState.alarmSettings(context) ?: context.appDetails())
                 else -> context.startSafely(context.appDetails())
             }
         }

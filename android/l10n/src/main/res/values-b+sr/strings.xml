@@ -730,6 +730,7 @@
     <string name="health_lowPower_title" formatted="false">"Режим ниске потрошње"</string>
     <string name="health_notifications_authorized" formatted="false">"Дозвољено."</string>
     <string name="health_notifications_denied" formatted="false">"Искључено у Подешавањима. Tabula не може да шаље подсетнике."</string>
+    <string name="health_notifications_late" formatted="false">"Дозвољено, али Android може да испоручи подсетнике са неколико минута закашњења. Да би стизали на време, дозволите аларме и подсетнике за Tabula у Подешавањима."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Још није дозвољено. Tabula пита једном, када први пут сачувате задатак или испит са подсетником. Обавештења можете дозволити и овде."</string>
     <string name="health_notifications_provisional" formatted="false">"Стижу тихо на панел са обавештењима, без звука и искачућих прозора."</string>
     <string name="health_notifications_title" formatted="false">"Обавештења"</string>

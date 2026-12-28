@@ -706,6 +706,7 @@
     <string name="health_lowPower_title" formatted="false">"Low Power Mode"</string>
     <string name="health_notifications_authorized" formatted="false">"Allowed."</string>
     <string name="health_notifications_denied" formatted="false">"Turned off in Settings. Tabula can't deliver reminders."</string>
+    <string name="health_notifications_late" formatted="false">"Allowed, but Android can deliver reminders a few minutes late. To get them on time, allow alarms and reminders for Tabula in Settings."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Not allowed yet. Tabula asks once, when you first save a task or exam that has a reminder. You can also allow notifications here."</string>
     <string name="health_notifications_provisional" formatted="false">"Delivered quietly to the notification shade, without sound or pop-ups."</string>
     <string name="health_notifications_title" formatted="false">"Notifications"</string>

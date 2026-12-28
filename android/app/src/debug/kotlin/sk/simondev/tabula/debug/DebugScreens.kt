@@ -12,6 +12,7 @@ val debugScreens: Map<String, @Composable () -> Unit> = mapOf(
     "debug.attachments" to { AttachmentsSample() },
     "debug.attachments.recorder" to { RecorderSample() },
     "debug.import-eval" to { ImportEval() },
+    "debug.format-check" to { FormatCheck() },
     "debug.design" to { DesignGallery(0) },
     "debug.design.controls" to { DesignGallery(1) },
     "debug.design.icons" to { DesignGallery(2) },

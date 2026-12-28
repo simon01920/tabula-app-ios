@@ -197,4 +197,9 @@ interface AlarmClient {
 enum class BackgroundRefreshState { available, denied, restricted, unknown }
 
 /** Values the health check reads from the device. */
-data class DeviceReminderState(val isLowPowerModeEnabled: Boolean, val backgroundRefresh: BackgroundRefreshState)
+data class DeviceReminderState(
+    val isLowPowerModeEnabled: Boolean,
+    val backgroundRefresh: BackgroundRefreshState,
+    /** False when Android may deliver reminders some minutes late (exact alarms are not allowed). */
+    val isExact: Boolean = true,
+)

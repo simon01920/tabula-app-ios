@@ -754,6 +754,7 @@
     <string name="health_lowPower_title" formatted="false">"Tryb niskiego zużycia energii"</string>
     <string name="health_notifications_authorized" formatted="false">"Dozwolone."</string>
     <string name="health_notifications_denied" formatted="false">"Wyłączone w Ustawieniach. Tabula nie może dostarczać przypomnień."</string>
+    <string name="health_notifications_late" formatted="false">"Dozwolone, ale Android może dostarczać przypomnienia z kilkuminutowym opóźnieniem. Aby przychodziły na czas, zezwól Tabuli w Ustawieniach na alarmy i przypomnienia."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Jeszcze niedozwolone. Tabula zapyta raz, gdy po raz pierwszy zapiszesz zadanie lub egzamin z przypomnieniem. Powiadomienia możesz też włączyć tutaj."</string>
     <string name="health_notifications_provisional" formatted="false">"Dostarczane po cichu do panelu powiadomień, bez dźwięku i wyskakujących okienek."</string>
     <string name="health_notifications_title" formatted="false">"Powiadomienia"</string>

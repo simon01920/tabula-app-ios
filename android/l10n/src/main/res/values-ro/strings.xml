@@ -730,6 +730,7 @@
     <string name="health_lowPower_title" formatted="false">"Mod consum redus"</string>
     <string name="health_notifications_authorized" formatted="false">"Permise."</string>
     <string name="health_notifications_denied" formatted="false">"Dezactivate în Setări. Tabula nu poate trimite reamintiri."</string>
+    <string name="health_notifications_late" formatted="false">"Permise, dar Android poate livra reamintirile cu câteva minute întârziere. Ca să ajungă la timp, permite în Setări alarmele și mementourile pentru Tabula."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Încă nepermise. Tabula întreabă o singură dată, când salvezi prima dată o sarcină sau un examen cu reamintire. Poți permite notificările și de aici."</string>
     <string name="health_notifications_provisional" formatted="false">"Livrate discret în panoul de notificări, fără sunet și ferestre pop-up."</string>
     <string name="health_notifications_title" formatted="false">"Notificări"</string>

@@ -706,6 +706,7 @@
     <string name="health_lowPower_title" formatted="false">"Stromsparmodus"</string>
     <string name="health_notifications_authorized" formatted="false">"Erlaubt."</string>
     <string name="health_notifications_denied" formatted="false">"In den Einstellungen deaktiviert. Tabula kann keine Erinnerungen zustellen."</string>
+    <string name="health_notifications_late" formatted="false">"Erlaubt, aber Android kann Erinnerungen einige Minuten zu spät zustellen. Damit sie pünktlich kommen, erlaube Tabula in den Einstellungen Wecker und Erinnerungen."</string>
     <string name="health_notifications_notDetermined" formatted="false">"Noch nicht erlaubt. Tabula fragt einmal, wenn du zum ersten Mal eine Aufgabe oder Prüfung mit Erinnerung sicherst. Du kannst Benachrichtigungen auch hier erlauben."</string>
     <string name="health_notifications_provisional" formatted="false">"Werden still in der Benachrichtigungsleiste zugestellt, ohne Ton und Pop-ups."</string>
     <string name="health_notifications_title" formatted="false">"Benachrichtigungen"</string>
