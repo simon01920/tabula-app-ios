@@ -1,0 +1,5 @@
+[
+{"code":"DE-BY","shortName":"BY","name":[{"language":"EN","text":"Bavaria"}],"children":[{"code":"DE-BY-AU","shortName":"BY-AU","name":[{"language":"EN","text":"Augsburg"}]}]},
+{"code":"DE-MV","shortName":"MV","name":[{"language":"EN","text":"Mecklenburg-Western Pomerania"}]},
+{"code":"DE-SH","shortName":"SH","name":[{"language":"EN","text":"Schleswig-Holstein"}]}
+]

@@ -949,7 +949,7 @@ A.1–A.6 are Stage 1 (A.2 gained `validation.cycleWeekOutOfRange` and `validati
 | `share.warning.skippedLessons` | 1 count | one: %lld lesson without a subject or period was left out.<br>other: %lld lessons without a subject or period were left out. |
 | `share.warning.valuesDropped` | 1 count | one: %lld detail that can't be shared was left out.<br>other: %lld details that can't be shared were left out. |
 
-### A.10 Photo import (Phase 9, `ImportL10n.allKeys`)
+### A.10 Photo import (Phase 9) and calendar import (`ImportL10n.allKeys`)
 
 | Key | Args | English |
 |---|---|---|
@@ -977,8 +977,21 @@ A.1–A.6 are Stage 1 (A.2 gained `validation.cycleWeekOutOfRange` and `validati
 | `import.notice.timesAssumed` | — | No lesson times were printed, so default times from 8:00 were used. Check them. |
 | `import.notice.endTimesInferred` | — | End times were worked out from the start times. |
 | `import.notice.weekRotationDetected` | — | The days repeat, so this was read as Week A and Week B. Check which week is A. |
+| `import.calendar.error.tooLarge` | — | This calendar is too large for one timetable. Export a shorter period or fewer courses and try again. |
+| `import.calendar.error.notACalendar` | — | This is not a calendar file. Look for an iCal, ICS or subscription link at your school. A link to a web page does not work. |
+| `import.calendar.error.damaged` | — | The calendar file is incomplete or damaged. Download it again. |
+| `import.calendar.error.noLessons` | — | No lessons were found in this calendar. All-day events and past years are left out. |
+| `import.calendar.link.notALink` | — | This is not a web address. Paste the whole calendar link. |
+| `import.calendar.link.hasLogin` | — | This link contains a user name or password. Use a calendar link without one. |
+| `import.calendar.notice.allDay` | event count | %lld all-day event was left out. / %lld all-day events were left out. |
+| `import.calendar.notice.overMidnight` | event count | %lld event that goes past midnight was left out. / %lld events that go past midnight were left out. |
+| `import.calendar.notice.unreadable` | event count | %lld event without a name, start or end was left out. / %lld events without a name, start or end were left out. |
+| `import.calendar.notice.unsupportedRepeat` | event count | %lld event repeats in a way that is not supported, for example monthly. Only its first date was imported. / %lld events repeat in a way that is not supported, for example monthly. Only their first dates were imported. |
+| `import.calendar.notice.unknownTimeZone` | — | The calendar uses an unknown time zone, so its times were not converted. Check them. |
+| `import.calendar.notice.convertedTimeZone` | IANA zone | Times were converted from the time zone %@ to yours. Check them. |
+| `import.calendar.notice.onlyPeriod` | first date, last date | Only lessons from %1$@ to %2$@ were imported. |
 
-Total: 218 keys (A.1–A.6: 106 = 12 + 13 + 5 + 2 + 52 + 22 · A.7: 18 · A.8: 43 · A.9: 27 · A.10: 24).
+Total: 231 keys (A.1–A.6: 106 = 12 + 13 + 5 + 2 + 52 + 22 · A.7: 18 · A.8: 43 · A.9: 27 · A.10: 37).
 
 ---
 

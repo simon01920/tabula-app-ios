@@ -1,0 +1,8 @@
+[
+{"code":"FR-GE","shortName":"GE","name":[{"language":"FR","text":"Grand Est"}],"children":[{"code":"FR-GE-AB","shortName":"GE-AB","name":[{"language":"FR","text":"Aube"}]},{"code":"FR-GE-ME","shortName":"GE-ME","name":[{"language":"FR","text":"Meuse"}]}]},
+{"code":"FR-IF","shortName":"IF","name":[{"language":"FR","text":"Île-de-France"}],"children":[{"code":"FR-IF-HS","shortName":"IF-HS","name":[{"language":"FR","text":"Hauts-de-Seine"}]},{"code":"FR-IF-SM","shortName":"IF-SM","name":[{"language":"FR","text":"Seine-et-Marne"}]}]},
+{"code":"FR-OC","shortName":"OC","name":[{"language":"FR","text":"Occitanie"}],"children":[{"code":"FR-OC-LZ","shortName":"OC-LZ","name":[{"language":"FR","text":"Lozère"}]},{"code":"FR-OC-GE","shortName":"OC-GE","name":[{"language":"FR","text":"Gers"}]}]},
+{"code":"FR-ZA","shortName":"ZA","name":[{"language":"EN","text":"Zone A"}],"children":[{"code":"FR-ZA-BE","shortName":"ZA-BE","name":[{"language":"FR","text":"Besançon"}]},{"code":"FR-ZA-BO","shortName":"ZA-BO","name":[{"language":"FR","text":"Bordeaux"}]}]},
+{"code":"FR-ZB","shortName":"ZB","name":[{"language":"EN","text":"Zone B"}],"children":[{"code":"FR-ZB-OT","shortName":"ZB-OT","name":[{"language":"FR","text":"Orléans-Tours"}]},{"code":"FR-ZB-NA","shortName":"ZB-NA","name":[{"language":"FR","text":"Nantes"}]}]},
+{"code":"FR-ZC","shortName":"ZC","name":[{"language":"EN","text":"Zone C"}],"children":[{"code":"FR-ZC-CR","shortName":"ZC-CR","name":[{"language":"FR","text":"Créteil"}]},{"code":"FR-ZC-TO","shortName":"ZC-TO","name":[{"language":"FR","text":"Toulouse"}]}]}
+]

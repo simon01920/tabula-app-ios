@@ -44,6 +44,14 @@ public struct TermsDraft: Equatable, Sendable {
                                     range: LocalDateRange(start: start, end: start.adding(days: 6)), kind: kind))
     }
 
+    /// Appends looked-up holidays, except those whose dates a break of the draft already has.
+    public mutating func addBreaks(_ holidays: [HolidayCandidate]) {
+        for holiday in holidays where !breaks.contains(where: { $0.range == holiday.range }) {
+            breaks.append(CalendarBreak(id: CalendarBreak.ID(UUID()), meta: EditorEntities.placeholderMeta,
+                                        timetableID: timetableID, name: holiday.name, range: holiday.range, kind: holiday.kind))
+        }
+    }
+
     /// Term IDs that lessons are limited to (not deletable).
     public static func lockedTerms(lessons: [Lesson], timetableID: Timetable.ID) -> Set<Term.ID> {
         var ids = Set<Term.ID>()
