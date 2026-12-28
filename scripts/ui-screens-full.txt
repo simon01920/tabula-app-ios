@@ -31,6 +31,7 @@ widgets.gallery@secondary@sk
 widgets.gallery-today@secondary
 widgets.gallery-homework@secondary
 widgets.gallery-exam@secondary
+widgets.gallery-lock@secondary
 widgets.gallery-homework@secondary@sk
 widgets.gallery-live@secondary
 widgets.gallery-live-exam@secondary
@@ -45,6 +46,7 @@ editor.subjects@secondary
 editor.day-change@secondary
 editor.timetable@secondary
 editor.terms@secondary
+holidays.lookup@secondary
 editor.timetables@secondary
 settings@secondary
 settings.colours@secondary
@@ -72,6 +74,8 @@ timetable.quick-add@secondary
 export.sheet@secondary
 export.preview@secondary
 import.capture@secondary
+import.calendar-link@secondary
+import.calendar-preview@university
 import.processing@secondary
 import.review@secondary
 import.review-questions@secondary
