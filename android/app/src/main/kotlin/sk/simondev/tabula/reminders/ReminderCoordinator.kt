@@ -60,6 +60,12 @@ class ReminderCoordinator(private val context: Context, private val model: AppMo
     var lastResult by mutableStateOf<ReminderRunResult?>(null)
         private set
 
+    /** For the developer screen: when and why the last run happened, and the background wake-up it asked for. */
+    var lastRun by mutableStateOf("not yet")
+        private set
+    var lastBackgroundRequest: String? = null
+        private set
+
     private val isLive = model.environment.let { it.seed == null || it.launchOptions.liveReminders }
     private val schedule = (context.applicationContext as TabulaApplication).schedule
     val engine = if (isLive) ReminderEngine(
@@ -165,12 +171,13 @@ class ReminderCoordinator(private val context: Context, private val model: AppMo
             ),
         ))
         lastResult = result
+        lastRun = "${Instant.now()} · ${reasons.joinToString()}"
         if (isLive) {
             Log.i("Tabula", "re-plan $reasons: ${result.plan.notifications.size} notifications, ${result.plan.alarms.size} alarms, next ${result.replanDate}; " +
                 "+${result.report.notificationsAdded} -${result.report.notificationsRemoved} =${result.report.notificationsUnchanged}")
-            context.submitBackgroundRefresh(
-                BackgroundRefreshPolicy.earliestBeginDate(result.replanDate, model.now, additionalRefreshDate()), ReplanReason.backgroundRefresh in reasons,
-            )
+            val earliest = BackgroundRefreshPolicy.earliestBeginDate(result.replanDate, model.now, additionalRefreshDate())
+            lastBackgroundRequest = "earliest $earliest"
+            context.submitBackgroundRefresh(earliest, ReplanReason.backgroundRefresh in reasons)
         }
         scheduleTimer(result.replanDate)
         if (offers && permissionOffer == null && ReminderPermissionOffer.shouldOffer(

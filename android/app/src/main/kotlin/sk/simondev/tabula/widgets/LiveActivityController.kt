@@ -1,5 +1,8 @@
 package sk.simondev.tabula.widgets
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import android.app.AlarmManager
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -105,6 +108,13 @@ class LiveActivityController(private val context: Context, private val model: Ap
         }
     }
 
+    /** For the developer screen. */
+    var lastRun by mutableStateOf("not yet")
+        private set
+    val systemEnabled get() = isSystemEnabled()
+    val nextEvaluation: Instant? get() = records.nextEvaluation
+    val hasRunningActivity get() = displays(Instant.now()).isNotEmpty()
+
     /** A background refresh should come no later than this while a live update runs. */
     val backgroundRefreshHint: Instant? get() = if (isLive) records.takeIf { !it.isEmpty }?.nextEvaluation else null
 
@@ -177,6 +187,7 @@ class LiveActivityController(private val context: Context, private val model: Ap
         }
         ledger = ledger.applying(plan.ledgerChanges)
         records = current.copy(nextEvaluation = plan.nextEvaluation)
+        lastRun = "$now · ${plan.lessonSteps.size} lesson + ${plan.examSteps.size} exam steps"
         if (!plan.isEmpty) Log.i("Tabula", "live updates: ${plan.lessonSteps.size} lesson + ${plan.examSteps.size} exam steps, next ${plan.nextEvaluation}")
         draw(alerting = due)
         arm()
