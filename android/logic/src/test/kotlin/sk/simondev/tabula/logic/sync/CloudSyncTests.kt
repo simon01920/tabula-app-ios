@@ -13,7 +13,7 @@ import sk.simondev.tabula.logic.Store
 import sk.simondev.tabula.logic.newID
 import sk.simondev.tabula.logic.reminders.ReminderFixture
 import sk.simondev.tabula.logic.samples.*
-import sk.simondev.tabula.logic.state.DatabaseMutation
+import sk.simondev.tabula.logic.state.*
 import java.io.File
 import java.net.InetSocketAddress
 import java.nio.file.Files
@@ -21,7 +21,7 @@ import java.security.MessageDigest
 import java.time.Instant
 
 /** The part of the Drive REST API the app uses, on localhost: two files per page, tokens that expire, errors on request. */
-private class FakeDrive : AutoCloseable {
+private class FakeDrive(port: Int = 0) : AutoCloseable {
     class Entry(val name: String, var content: ByteArray)
 
     val files = LinkedHashMap<String, Entry>()
@@ -33,7 +33,7 @@ private class FakeDrive : AutoCloseable {
     val writeFailures = ArrayDeque<Pair<Int, String>>()
     val requests = ArrayList<String>()
     private var nextID = 1
-    private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
+    private val server = HttpServer.create(InetSocketAddress("127.0.0.1", port), 0).apply {
         createContext("/") { exchange -> synchronized(this@FakeDrive) { handle(exchange) } }
         start()
     }
@@ -90,6 +90,12 @@ private class FakeDrive : AutoCloseable {
         responseBody.use { it.write(bytes) }
     }
     private fun HttpExchange.error(code: Int, reason: String) = answer("""{"error":{"errors":[{"reason":"$reason"}],"code":$code}}""".toByteArray(), code)
+}
+
+/** The fake Drive for a debug build on the emulator (`android/tools/fake-drive.sh`). */
+fun main() {
+    val drive = FakeDrive(8099)
+    while (true) { Thread.sleep(500); synchronized(drive) { drive.requests.forEach(::println); drive.requests.clear() } }
 }
 
 private class Tokens(var current: String? = "token-1", var next: String? = null) : AccessTokens {
@@ -311,6 +317,30 @@ class CloudSyncTests {
         a.engine.status.value shouldBe CloudSyncStatus.CloudDataDeleted // the notice stays
         a.sync() shouldBe synced // switched on again: everything is written again
         drive.files.size shouldBe 1
+    }
+
+    /** A phone restored or cloned from another one: with a copied ledger it would write into the other phone's file. */
+    @Test fun aClonedPhoneGetsAFileAndANodeOfItsOwn() {
+        val a = device(sample)
+        a.sync()
+        val clone = File(folder, "clone.json")
+        a.ledger.copyTo(clone)
+        var owner: String? = "phone a"
+        var node: ULong? = 0xD0uL
+        fun claim(phone: String) = DeviceIdentity.claim(phone, owner, { clone.delete(); node = null }) { owner = it }
+        claim("phone a")
+        expect(clone.exists() && node != null) // the same phone keeps its identity
+        claim("phone b")
+        expect(!clone.exists() && node == null && owner == "phone b")
+        val fresh = ClockBootstrap.resume(null, a.store.database, a.now)
+        expect(fresh.node != 0xD0uL && fresh.last > a.store.database.latestTimestamp!!)
+        val b = Device(drive, a.store.database, fresh.node.toLong(), clone)
+        b.sync()
+        if (b.engine.isAwaitingFirstSyncChoice.value) b.choose(FirstSyncChoice.merge)
+        setRoom(b, "B-room")
+        b.sync(); a.sync()
+        drive.files.size shouldBe 2
+        room(a) shouldBe "B-room"
     }
 
     @Test fun anotherPhonesMissingFileIsMadeUpFor() {

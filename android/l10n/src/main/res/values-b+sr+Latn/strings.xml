@@ -1442,6 +1442,7 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"Časovi u redovima"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"Dani idu vodoravno pri vrhu, časovi nadole."</string>
     <string name="settings_gridLayout_title" formatted="false">"Raspored mreže"</string>
+    <string name="settings_icloud_signIn" formatted="false">"Prijavi se na Google"</string>
     <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Podaci aplikacije Tabula na Google disku su obrisani. Vaši podaci na ovom uređaju su sačuvani. Uključite sinhronizaciju sa Google diskom da biste ih ponovo otpremili."</string>
     <string name="settings_icloud_status_itemsTooLarge" formatted="false">"Neke stavke su prevelike za Google disk i ostaju samo na ovom uređaju."</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"Drugi uređaj koristi noviju verziju aplikacije Tabula. Ažurirajte aplikaciju Tabula da biste sinhronizovali sve."</string>

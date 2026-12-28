@@ -1332,6 +1332,7 @@
     <string name="settings_gridLayout_periodsAsRows" formatted="false">"按行显示节次"</string>
     <string name="settings_gridLayout_periodsAsRows_detail" formatted="false">"日期横排在顶部，节次竖排。"</string>
     <string name="settings_gridLayout_title" formatted="false">"网格布局"</string>
+    <string name="settings_icloud_signIn" formatted="false">"登录 Google"</string>
     <string name="settings_icloud_status_iCloudDataDeleted" formatted="false">"Tabula 在 Google 云端硬盘中的数据已被删除。这台设备上的数据已保留。打开“Google 云端硬盘同步”即可重新上传。"</string>
     <string name="settings_icloud_status_itemsTooLarge" formatted="false">"部分项目对 Google 云端硬盘来说太大，仅保留在这台设备上。"</string>
     <string name="settings_icloud_status_newerAppVersion" formatted="false">"另一台设备正在使用较新版本的 Tabula。请更新 Tabula 以同步所有内容。"</string>
