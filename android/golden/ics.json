@@ -1,0 +1,361 @@
+{
+  "alternating|America/New_York" : [
+    "J|{\"h\":[{\"a\":\"2026-12-22\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-12-22\"},{\"a\":\"2026-12-29\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-12-29\"},{\"a\":\"2027-02-02\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2027-02-02\"}],\"l\":[{\"a\":\"08:00\",\"cw\":[1],\"r\":\"101\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-11-16\",\"z\":\"2027-04-19\"},\"w\":1,\"z\":\"09:30\"},{\"a\":\"08:00\",\"cw\":[2],\"r\":\"102\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2026-11-23\",\"z\":\"2027-04-26\"},\"w\":1,\"z\":\"09:30\"},{\"a\":\"08:00\",\"s\":1,\"vr\":{\"a\":\"2026-11-17\",\"z\":\"2027-03-30\"},\"w\":2,\"z\":\"09:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"MAT101\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"FYZ\",\"o\":1}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"A/B\",\"ro\":{\"a\":{\"d\":\"2026-11-16\",\"k\":\"ref\",\"w\":1},\"k\":\"w\",\"n\":2},\"ts\":{\"k\":\"f\",\"m\":90}},\"v\":1}",
+    "O|41|2026-11-16|08:00"
+  ],
+  "alternating|Asia/Tokyo" : [
+    "J|{\"h\":[{\"a\":\"2026-12-22\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-12-22\"},{\"a\":\"2026-12-29\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-12-29\"},{\"a\":\"2027-02-02\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2027-02-02\"}],\"l\":[{\"a\":\"08:00\",\"cw\":[1],\"r\":\"101\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-11-16\",\"z\":\"2027-04-19\"},\"w\":1,\"z\":\"09:30\"},{\"a\":\"08:00\",\"cw\":[2],\"r\":\"102\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2026-11-23\",\"z\":\"2027-04-26\"},\"w\":1,\"z\":\"09:30\"},{\"a\":\"08:00\",\"s\":1,\"vr\":{\"a\":\"2026-11-17\",\"z\":\"2027-03-30\"},\"w\":2,\"z\":\"09:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"MAT101\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"FYZ\",\"o\":1}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"A/B\",\"ro\":{\"a\":{\"d\":\"2026-11-16\",\"k\":\"ref\",\"w\":1},\"k\":\"w\",\"n\":2},\"ts\":{\"k\":\"f\",\"m\":90}},\"v\":1}",
+    "O|41|2026-11-16|08:00"
+  ],
+  "alternating|Europe/Bratislava" : [
+    "J|{\"h\":[{\"a\":\"2026-12-22\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-12-22\"},{\"a\":\"2026-12-29\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-12-29\"},{\"a\":\"2027-02-02\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2027-02-02\"}],\"l\":[{\"a\":\"08:00\",\"cw\":[1],\"r\":\"101\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-11-16\",\"z\":\"2027-04-19\"},\"w\":1,\"z\":\"09:30\"},{\"a\":\"08:00\",\"cw\":[2],\"r\":\"102\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2026-11-23\",\"z\":\"2027-04-26\"},\"w\":1,\"z\":\"09:30\"},{\"a\":\"08:00\",\"s\":1,\"vr\":{\"a\":\"2026-11-17\",\"z\":\"2027-03-30\"},\"w\":2,\"z\":\"09:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"MAT101\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"FYZ\",\"o\":1}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"A/B\",\"ro\":{\"a\":{\"d\":\"2026-11-16\",\"k\":\"ref\",\"w\":1},\"k\":\"w\",\"n\":2},\"ts\":{\"k\":\"f\",\"m\":90}},\"v\":1}",
+    "O|41|2026-11-16|08:00"
+  ],
+  "dst|America/New_York" : [
+    "J|{\"l\":[{\"a\":\"03:00\",\"s\":0,\"vr\":{\"a\":\"2027-03-04\",\"z\":\"2027-04-08\"},\"w\":4,\"z\":\"04:00\"},{\"a\":\"03:00\",\"s\":3,\"vr\":{\"a\":\"2027-04-01\",\"z\":\"2027-04-01\"},\"w\":4,\"z\":\"04:00\"},{\"a\":\"03:30\",\"s\":3,\"vr\":{\"a\":\"2027-04-08\",\"z\":\"2027-04-15\"},\"w\":4,\"z\":\"04:30\"},{\"a\":\"19:30\",\"s\":2,\"vr\":{\"a\":\"2027-04-03\",\"z\":\"2027-04-03\"},\"w\":6,\"z\":\"20:30\"},{\"a\":\"20:30\",\"s\":4,\"vr\":{\"a\":\"2027-10-23\",\"z\":\"2027-10-30\"},\"w\":6,\"z\":\"20:45\"},{\"a\":\"20:30\",\"s\":1,\"vr\":{\"a\":\"2027-04-03\",\"z\":\"2027-04-03\"},\"w\":6,\"z\":\"21:15\"},{\"a\":\"20:30\",\"s\":2,\"vr\":{\"a\":\"2027-03-27\",\"z\":\"2027-03-27\"},\"w\":6,\"z\":\"21:30\"},{\"a\":\"21:30\",\"s\":4,\"vr\":{\"a\":\"2027-11-06\",\"z\":\"2027-11-06\"},\"w\":6,\"z\":\"21:45\"},{\"a\":\"21:30\",\"s\":1,\"vr\":{\"a\":\"2027-03-20\",\"z\":\"2027-03-27\"},\"w\":6,\"z\":\"22:15\"},{\"a\":\"21:30\",\"s\":5,\"vr\":{\"a\":\"2027-10-30\",\"z\":\"2027-10-30\"},\"w\":6,\"z\":\"22:15\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"New York\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Gap\",\"o\":1},{\"c\":\"#FDD835\",\"ck\":\"palette.classic.color.yellow\",\"n\":\"Across the gap\",\"o\":2},{\"c\":\"#43A047\",\"ck\":\"palette.classic.color.green\",\"n\":\"Lord Howe\",\"o\":3},{\"c\":\"#00897B\",\"ck\":\"palette.classic.color.teal\",\"n\":\"Overlap\",\"o\":4},{\"c\":\"#00ACC1\",\"ck\":\"palette.classic.color.cyan\",\"n\":\"Second pass\",\"o\":5}],\"t\":{\"d\":[1,2,3,4,5,6],\"de\":\"comfortable\",\"dv\":\"grid\",\"n\":\"Import\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Bratislava\")",
+    "O|18|2027-03-04|03:00"
+  ],
+  "dst|Asia/Tokyo" : [
+    "J|{\"l\":[{\"a\":\"16:00\",\"s\":0,\"vr\":{\"a\":\"2027-03-18\",\"z\":\"2027-04-08\"},\"w\":4,\"z\":\"17:00\"},{\"a\":\"16:00\",\"s\":3,\"vr\":{\"a\":\"2027-04-01\",\"z\":\"2027-04-01\"},\"w\":4,\"z\":\"17:00\"},{\"a\":\"16:30\",\"s\":3,\"vr\":{\"a\":\"2027-04-08\",\"z\":\"2027-04-15\"},\"w\":4,\"z\":\"17:30\"},{\"a\":\"17:00\",\"s\":0,\"vr\":{\"a\":\"2027-03-04\",\"z\":\"2027-03-11\"},\"w\":4,\"z\":\"18:00\"},{\"a\":\"08:30\",\"s\":2,\"vr\":{\"a\":\"2027-04-04\",\"z\":\"2027-04-04\"},\"w\":7,\"z\":\"09:30\"},{\"a\":\"09:30\",\"s\":4,\"vr\":{\"a\":\"2027-10-24\",\"z\":\"2027-10-31\"},\"w\":7,\"z\":\"09:45\"},{\"a\":\"09:30\",\"s\":1,\"vr\":{\"a\":\"2027-04-04\",\"z\":\"2027-04-04\"},\"w\":7,\"z\":\"10:15\"},{\"a\":\"09:30\",\"s\":2,\"vr\":{\"a\":\"2027-03-28\",\"z\":\"2027-03-28\"},\"w\":7,\"z\":\"10:30\"},{\"a\":\"10:30\",\"s\":4,\"vr\":{\"a\":\"2027-11-07\",\"z\":\"2027-11-07\"},\"w\":7,\"z\":\"10:45\"},{\"a\":\"10:30\",\"s\":1,\"vr\":{\"a\":\"2027-03-21\",\"z\":\"2027-03-28\"},\"w\":7,\"z\":\"11:15\"},{\"a\":\"10:30\",\"s\":5,\"vr\":{\"a\":\"2027-10-31\",\"z\":\"2027-10-31\"},\"w\":7,\"z\":\"11:15\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"New York\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Gap\",\"o\":1},{\"c\":\"#FDD835\",\"ck\":\"palette.classic.color.yellow\",\"n\":\"Across the gap\",\"o\":2},{\"c\":\"#43A047\",\"ck\":\"palette.classic.color.green\",\"n\":\"Lord Howe\",\"o\":3},{\"c\":\"#00897B\",\"ck\":\"palette.classic.color.teal\",\"n\":\"Overlap\",\"o\":4},{\"c\":\"#00ACC1\",\"ck\":\"palette.classic.color.cyan\",\"n\":\"Second pass\",\"o\":5}],\"t\":{\"d\":[1,2,3,4,5,7],\"de\":\"comfortable\",\"dv\":\"grid\",\"n\":\"Import\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Bratislava\")",
+    "O|18|2027-03-04|17:00"
+  ],
+  "dst|Europe/Bratislava" : [
+    "J|{\"l\":[{\"a\":\"08:00\",\"s\":0,\"vr\":{\"a\":\"2027-03-18\",\"z\":\"2027-03-25\"},\"w\":4,\"z\":\"09:00\"},{\"a\":\"09:00\",\"s\":0,\"vr\":{\"a\":\"2027-03-04\",\"z\":\"2027-03-11\"},\"w\":4,\"z\":\"10:00\"},{\"a\":\"09:00\",\"s\":0,\"vr\":{\"a\":\"2027-04-01\",\"z\":\"2027-04-08\"},\"w\":4,\"z\":\"10:00\"},{\"a\":\"09:00\",\"s\":3,\"vr\":{\"a\":\"2027-04-01\",\"z\":\"2027-04-01\"},\"w\":4,\"z\":\"10:00\"},{\"a\":\"09:30\",\"s\":3,\"vr\":{\"a\":\"2027-04-08\",\"z\":\"2027-04-15\"},\"w\":4,\"z\":\"10:30\"},{\"a\":\"01:30\",\"s\":2,\"vr\":{\"a\":\"2027-04-04\",\"z\":\"2027-04-04\"},\"w\":7,\"z\":\"02:30\"},{\"a\":\"01:30\",\"s\":2,\"vr\":{\"a\":\"2027-03-28\",\"z\":\"2027-03-28\"},\"w\":7,\"z\":\"03:30\"},{\"a\":\"02:30\",\"s\":4,\"vr\":{\"a\":\"2027-10-24\",\"z\":\"2027-11-07\"},\"w\":7,\"z\":\"02:45\"},{\"a\":\"02:30\",\"s\":1,\"vr\":{\"a\":\"2027-03-21\",\"z\":\"2027-03-21\"},\"w\":7,\"z\":\"03:15\"},{\"a\":\"02:30\",\"s\":1,\"vr\":{\"a\":\"2027-04-04\",\"z\":\"2027-04-04\"},\"w\":7,\"z\":\"03:15\"},{\"a\":\"02:30\",\"s\":5,\"vr\":{\"a\":\"2027-10-31\",\"z\":\"2027-10-31\"},\"w\":7,\"z\":\"03:15\"},{\"a\":\"03:30\",\"s\":1,\"vr\":{\"a\":\"2027-03-28\",\"z\":\"2027-03-28\"},\"w\":7,\"z\":\"04:15\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"New York\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Gap\",\"o\":1},{\"c\":\"#FDD835\",\"ck\":\"palette.classic.color.yellow\",\"n\":\"Across the gap\",\"o\":2},{\"c\":\"#43A047\",\"ck\":\"palette.classic.color.green\",\"n\":\"Lord Howe\",\"o\":3},{\"c\":\"#00897B\",\"ck\":\"palette.classic.color.teal\",\"n\":\"Overlap\",\"o\":4},{\"c\":\"#00ACC1\",\"ck\":\"palette.classic.color.cyan\",\"n\":\"Second pass\",\"o\":5}],\"t\":{\"d\":[1,2,3,4,5,7],\"de\":\"comfortable\",\"dv\":\"grid\",\"n\":\"Import\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "N|import.calendar.notice.convertedTimeZone(\"America/New_York\")",
+    "O|18|2027-03-04|09:00"
+  ],
+  "google|America/New_York" : [
+    "J|{\"h\":[{\"a\":\"2026-10-07\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-10-07\"},{\"a\":\"2026-10-26\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-10-26\"}],\"l\":[{\"a\":\"04:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-09-21\",\"z\":\"2026-12-07\"},\"w\":1,\"z\":\"05:30\"},{\"a\":\"12:00\",\"s\":1,\"vr\":{\"a\":\"2026-09-22\",\"z\":\"2026-10-20\"},\"w\":2,\"z\":\"13:00\"},{\"a\":\"12:00\",\"s\":1,\"vr\":{\"a\":\"2026-11-03\",\"z\":\"2027-03-09\"},\"w\":2,\"z\":\"13:00\"},{\"a\":\"12:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-30\",\"z\":\"2027-10-26\"},\"w\":2,\"z\":\"13:00\"},{\"a\":\"12:00\",\"s\":1,\"vr\":{\"a\":\"2027-11-09\",\"z\":\"2028-03-07\"},\"w\":2,\"z\":\"13:00\"},{\"a\":\"12:00\",\"s\":1,\"vr\":{\"a\":\"2028-03-28\",\"z\":\"2028-10-24\"},\"w\":2,\"z\":\"13:00\"},{\"a\":\"12:00\",\"s\":1,\"vr\":{\"a\":\"2028-11-07\",\"z\":\"2028-12-26\"},\"w\":2,\"z\":\"13:00\"},{\"a\":\"13:00\",\"s\":1,\"vr\":{\"a\":\"2026-10-27\",\"z\":\"2026-10-27\"},\"w\":2,\"z\":\"14:00\"},{\"a\":\"13:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-16\",\"z\":\"2027-03-23\"},\"w\":2,\"z\":\"14:00\"},{\"a\":\"13:00\",\"s\":1,\"vr\":{\"a\":\"2027-11-02\",\"z\":\"2027-11-02\"},\"w\":2,\"z\":\"14:00\"},{\"a\":\"13:00\",\"s\":1,\"vr\":{\"a\":\"2028-03-14\",\"z\":\"2028-03-21\"},\"w\":2,\"z\":\"14:00\"},{\"a\":\"13:00\",\"s\":1,\"vr\":{\"a\":\"2028-10-31\",\"z\":\"2028-10-31\"},\"w\":2,\"z\":\"14:00\"},{\"a\":\"04:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-09-23\",\"z\":\"2026-10-21\"},\"w\":3,\"z\":\"05:30\"},{\"a\":\"04:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-11-04\",\"z\":\"2026-12-09\"},\"w\":3,\"z\":\"05:30\"},{\"a\":\"05:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-10-28\",\"z\":\"2026-10-28\"},\"w\":3,\"z\":\"06:30\"},{\"a\":\"08:00\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-10-08\",\"z\":\"2026-10-08\"},\"w\":4,\"z\":\"09:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Algoritmy\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Spevácky zbor 🎵\",\"o\":1}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Zimný semester 2026\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "N|import.calendar.notice.onlyPeriod(2025-12-28, 2028-12-27)",
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Bratislava\")",
+    "N|import.calendar.notice.allDay(1)",
+    "O|142|2026-09-21|04:00"
+  ],
+  "google|Asia/Tokyo" : [
+    "J|{\"l\":[{\"a\":\"17:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-09-21\",\"z\":\"2026-10-19\"},\"w\":1,\"z\":\"18:30\"},{\"a\":\"18:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-11-02\",\"z\":\"2026-12-07\"},\"w\":1,\"z\":\"19:30\"},{\"a\":\"01:00\",\"s\":1,\"vr\":{\"a\":\"2026-09-23\",\"z\":\"2026-10-21\"},\"w\":3,\"z\":\"02:00\"},{\"a\":\"01:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-31\",\"z\":\"2027-10-27\"},\"w\":3,\"z\":\"02:00\"},{\"a\":\"01:00\",\"s\":1,\"vr\":{\"a\":\"2028-03-29\",\"z\":\"2028-10-25\"},\"w\":3,\"z\":\"02:00\"},{\"a\":\"02:00\",\"s\":1,\"vr\":{\"a\":\"2026-10-28\",\"z\":\"2027-03-24\"},\"w\":3,\"z\":\"03:00\"},{\"a\":\"02:00\",\"s\":1,\"vr\":{\"a\":\"2027-11-03\",\"z\":\"2028-03-22\"},\"w\":3,\"z\":\"03:00\"},{\"a\":\"02:00\",\"s\":1,\"vr\":{\"a\":\"2028-11-01\",\"z\":\"2028-12-27\"},\"w\":3,\"z\":\"03:00\"},{\"a\":\"17:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-09-23\",\"z\":\"2026-09-30\"},\"w\":3,\"z\":\"18:30\"},{\"a\":\"17:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-10-14\",\"z\":\"2026-10-21\"},\"w\":3,\"z\":\"18:30\"},{\"a\":\"18:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-10-28\",\"z\":\"2026-12-09\"},\"w\":3,\"z\":\"19:30\"},{\"a\":\"21:00\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-10-08\",\"z\":\"2026-10-08\"},\"w\":4,\"z\":\"22:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Algoritmy\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Spevácky zbor 🎵\",\"o\":1}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Zimný semester 2026\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "N|import.calendar.notice.onlyPeriod(2025-12-28, 2028-12-27)",
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Bratislava\")",
+    "N|import.calendar.notice.allDay(1)",
+    "O|142|2026-09-21|17:00"
+  ],
+  "google|Europe/Bratislava" : [
+    "J|{\"h\":[{\"a\":\"2026-10-07\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-10-07\"},{\"a\":\"2026-10-26\",\"n\":\"Bez vyučovania\",\"t\":\"noSchool\",\"z\":\"2026-10-26\"}],\"l\":[{\"a\":\"10:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-09-21\",\"z\":\"2026-12-07\"},\"w\":1,\"z\":\"11:30\"},{\"a\":\"18:00\",\"s\":1,\"vr\":{\"a\":\"2026-09-22\",\"z\":\"2028-12-26\"},\"w\":2,\"z\":\"19:00\"},{\"a\":\"10:00\",\"r\":\"FIIT, Aula Magna\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-09-23\",\"z\":\"2026-12-09\"},\"w\":3,\"z\":\"11:30\"},{\"a\":\"14:00\",\"s\":0,\"ty\":\"lecture\",\"vr\":{\"a\":\"2026-10-08\",\"z\":\"2026-10-08\"},\"w\":4,\"z\":\"15:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Algoritmy\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Spevácky zbor 🎵\",\"o\":1}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Zimný semester 2026\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "N|import.calendar.notice.onlyPeriod(2025-12-28, 2028-12-27)",
+    "N|import.calendar.notice.allDay(1)",
+    "O|142|2026-09-21|10:00"
+  ],
+  "outlook|America/New_York" : [
+    "J|{\"l\":[{\"a\":\"17:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-08\",\"z\":\"2027-03-08\"},\"w\":1,\"z\":\"18:30\"},{\"a\":\"17:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-29\",\"z\":\"2027-04-12\"},\"w\":1,\"z\":\"18:30\"},{\"a\":\"18:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-15\",\"z\":\"2027-03-22\"},\"w\":1,\"z\":\"19:30\"},{\"a\":\"02:00\",\"cw\":[1],\"r\":\"B-204\",\"s\":0,\"ty\":\"tutorial\",\"vr\":{\"a\":\"2027-02-16\",\"z\":\"2027-03-02\"},\"w\":2,\"z\":\"03:45\"},{\"a\":\"02:00\",\"cw\":[1],\"r\":\"B-204\",\"s\":0,\"ty\":\"tutorial\",\"vr\":{\"a\":\"2027-03-30\",\"z\":\"2027-04-27\"},\"w\":2,\"z\":\"03:45\"},{\"a\":\"03:00\",\"r\":\"B-204\",\"s\":0,\"ty\":\"tutorial\",\"vr\":{\"a\":\"2027-03-16\",\"z\":\"2027-03-16\"},\"w\":2,\"z\":\"04:45\"},{\"a\":\"17:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-11\",\"z\":\"2027-03-11\"},\"w\":4,\"z\":\"18:30\"},{\"a\":\"17:00\",\"s\":1,\"vr\":{\"a\":\"2027-04-01\",\"z\":\"2027-04-15\"},\"w\":4,\"z\":\"18:30\"},{\"a\":\"18:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-18\",\"z\":\"2027-03-25\"},\"w\":4,\"z\":\"19:30\"},{\"a\":\"19:30\",\"s\":2,\"vr\":{\"a\":\"2027-03-27\",\"z\":\"2027-03-27\"},\"w\":6,\"z\":\"22:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Štatistika\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Online: Lecture second line\",\"o\":1},{\"c\":\"#FDD835\",\"ck\":\"palette.classic.color.yellow\",\"n\":\"Night shift\",\"o\":2}],\"t\":{\"d\":[1,2,3,4,5,6],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Import\",\"ro\":{\"a\":{\"k\":\"iso\",\"o\":0,\"p\":\"strict\"},\"k\":\"w\",\"n\":2},\"ts\":{\"k\":\"f\",\"m\":90}},\"v\":1}",
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Budapest\")",
+    "O|19|2027-02-16|02:00"
+  ],
+  "outlook|Asia/Tokyo" : [
+    "J|{\"l\":[{\"a\":\"06:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-30\",\"z\":\"2027-04-13\"},\"w\":2,\"z\":\"07:30\"},{\"a\":\"07:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-09\",\"z\":\"2027-03-23\"},\"w\":2,\"z\":\"08:30\"},{\"a\":\"15:00\",\"cw\":[1],\"r\":\"B-204\",\"s\":0,\"ty\":\"tutorial\",\"vr\":{\"a\":\"2027-03-30\",\"z\":\"2027-04-27\"},\"w\":2,\"z\":\"16:45\"},{\"a\":\"16:00\",\"cw\":[1],\"r\":\"B-204\",\"s\":0,\"ty\":\"tutorial\",\"vr\":{\"a\":\"2027-02-16\",\"z\":\"2027-03-16\"},\"w\":2,\"z\":\"17:45\"},{\"a\":\"06:00\",\"s\":1,\"vr\":{\"a\":\"2027-04-02\",\"z\":\"2027-04-16\"},\"w\":5,\"z\":\"07:30\"},{\"a\":\"07:00\",\"s\":1,\"vr\":{\"a\":\"2027-03-12\",\"z\":\"2027-03-26\"},\"w\":5,\"z\":\"08:30\"},{\"a\":\"08:30\",\"s\":2,\"vr\":{\"a\":\"2027-03-28\",\"z\":\"2027-03-28\"},\"w\":7,\"z\":\"11:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Štatistika\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Online: Lecture second line\",\"o\":1},{\"c\":\"#FDD835\",\"ck\":\"palette.classic.color.yellow\",\"n\":\"Night shift\",\"o\":2}],\"t\":{\"d\":[1,2,3,4,5,7],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Import\",\"ro\":{\"a\":{\"k\":\"iso\",\"o\":0,\"p\":\"strict\"},\"k\":\"w\",\"n\":2},\"ts\":{\"k\":\"f\",\"m\":90}},\"v\":1}",
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Budapest\")",
+    "O|19|2027-02-16|16:00"
+  ],
+  "outlook|Europe/Bratislava" : [
+    "J|{\"l\":[{\"a\":\"08:00\",\"cw\":[1],\"r\":\"B-204\",\"s\":0,\"ty\":\"tutorial\",\"vr\":{\"a\":\"2027-02-16\",\"z\":\"2027-04-27\"},\"w\":2,\"z\":\"09:45\"},{\"a\":\"00:30\",\"s\":1,\"vr\":{\"a\":\"2027-03-28\",\"z\":\"2027-03-28\"},\"w\":7,\"z\":\"04:30\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Štatistika\",\"o\":0},{\"c\":\"#FB8C00\",\"ck\":\"palette.classic.color.orange\",\"n\":\"Night shift\",\"o\":1}],\"t\":{\"d\":[1,2,3,4,5,7],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Import\",\"ro\":{\"a\":{\"k\":\"iso\",\"o\":0,\"p\":\"strict\"},\"k\":\"w\",\"n\":2},\"ts\":{\"k\":\"f\",\"m\":105}},\"v\":1}",
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/London\")",
+    "N|import.calendar.notice.overMidnight(1)",
+    "O|7|2027-02-16|08:00"
+  ],
+  "unicode|America/New_York" : [
+    "J|{\"l\":[{\"a\":\"08:00\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2027-01-04\",\"z\":\"2027-01-04\"},\"w\":1,\"z\":\"09:00\"},{\"a\":\"08:00\",\"r\":\"R 1�\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2027-01-05\",\"z\":\"2027-01-05\"},\"w\":2,\"z\":\"09:00\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Té\",\"o\":0}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Import\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "O|2|2027-01-04|08:00"
+  ],
+  "unicode|Asia/Tokyo" : [
+    "J|{\"l\":[{\"a\":\"08:00\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2027-01-04\",\"z\":\"2027-01-04\"},\"w\":1,\"z\":\"09:00\"},{\"a\":\"08:00\",\"r\":\"R 1�\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2027-01-05\",\"z\":\"2027-01-05\"},\"w\":2,\"z\":\"09:00\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Té\",\"o\":0}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Import\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "O|2|2027-01-04|08:00"
+  ],
+  "unicode|Europe/Bratislava" : [
+    "J|{\"l\":[{\"a\":\"08:00\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2027-01-04\",\"z\":\"2027-01-04\"},\"w\":1,\"z\":\"09:00\"},{\"a\":\"08:00\",\"r\":\"R 1�\",\"s\":0,\"ty\":\"lab\",\"vr\":{\"a\":\"2027-01-05\",\"z\":\"2027-01-05\"},\"w\":2,\"z\":\"09:00\"}],\"s\":[{\"c\":\"#E53935\",\"ck\":\"palette.classic.color.red\",\"n\":\"Té\",\"o\":0}],\"t\":{\"d\":[1,2,3,4,5],\"de\":\"comfortable\",\"dv\":\"grid\",\"fv\":[\"lessonType\",\"room\"],\"n\":\"Import\",\"ts\":{\"k\":\"f\",\"m\":60}},\"v\":1}",
+    "O|2|2027-01-04|08:00"
+  ],
+  "zone|" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone| Europe/London" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/London\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|(UTC+01:00) Bratislava, Budapest" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|+0100" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|+01:00" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|-05:00" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|../etc/passwd" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|/" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|//" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|/Europe/London" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/London\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|/a/b/c/Europe/London" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/London\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|/mozilla.org/20070129_1/Europe/Berlin" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Berlin\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|/x/America/Indiana/Knox" : [
+    "N|import.calendar.notice.convertedTimeZone(\"America/Indiana/Knox\")",
+    "O|1|2027-07-08|03:00"
+  ],
+  "zone|America/Argentina/Buenos_Aires" : [
+    "N|import.calendar.notice.convertedTimeZone(\"America/Argentina/Buenos_Aires\")",
+    "O|1|2027-07-08|01:00"
+  ],
+  "zone|America/Buenos_Aires" : [
+    "N|import.calendar.notice.convertedTimeZone(\"America/Buenos_Aires\")",
+    "O|1|2027-07-08|01:00"
+  ],
+  "zone|Asia/Calcutta" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Asia/Calcutta\")",
+    "O|1|2027-07-07|16:30"
+  ],
+  "zone|Asia/Kolkata" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Asia/Kolkata\")",
+    "O|1|2027-07-07|16:30"
+  ],
+  "zone|Asia/Tehran" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Asia/Tehran\")",
+    "O|1|2027-07-07|18:30"
+  ],
+  "zone|Australia/Lord_Howe" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Australia/Lord_Howe\")",
+    "O|1|2027-07-07|11:30"
+  ],
+  "zone|BST" : [
+    "N|import.calendar.notice.convertedTimeZone(\"BST\")",
+    "O|1|2027-07-07|16:00"
+  ],
+  "zone|Bratislava" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|CENTRAL EUROPE STANDARD TIME" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Budapest\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|CEST" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|CET" : [
+    "N|import.calendar.notice.convertedTimeZone(\"CET\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|CST" : [
+    "N|import.calendar.notice.convertedTimeZone(\"CST\")",
+    "O|1|2027-07-08|03:00"
+  ],
+  "zone|Customized Time Zone" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|EET" : [
+    "N|import.calendar.notice.convertedTimeZone(\"EET\")",
+    "O|1|2027-07-07|19:00"
+  ],
+  "zone|EST" : [
+    "N|import.calendar.notice.convertedTimeZone(\"EST\")",
+    "O|1|2027-07-08|03:00"
+  ],
+  "zone|EST5EDT" : [
+    "N|import.calendar.notice.convertedTimeZone(\"EST5EDT\")",
+    "O|1|2027-07-08|02:00"
+  ],
+  "zone|EUROPE/PRAGUE" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|Etc/GMT-2" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Etc/GMT-2\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|Etc/UTC" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Etc/UTC\")",
+    "O|1|2027-07-07|22:00"
+  ],
+  "zone|Europe/" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|Europe/Bratislava" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Bratislava\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|Europe/Kiev" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Kiev\")",
+    "O|1|2027-07-07|19:00"
+  ],
+  "zone|Europe/Kyiv" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Kyiv\")",
+    "O|1|2027-07-07|19:00"
+  ],
+  "zone|Europe/London " : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/London\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|Europe/Nowhere" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|Factory" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Factory\")",
+    "O|1|2027-07-07|22:00"
+  ],
+  "zone|GB" : [
+    "N|import.calendar.notice.convertedTimeZone(\"GB\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|GMT" : [
+    "N|import.calendar.notice.convertedTimeZone(\"GMT\")",
+    "O|1|2027-07-07|22:00"
+  ],
+  "zone|GMT+0200" : [
+    "N|import.calendar.notice.convertedTimeZone(\"GMT+0200\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|GMT+02:00" : [
+    "N|import.calendar.notice.convertedTimeZone(\"GMT+0200\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|GMT+2" : [
+    "N|import.calendar.notice.convertedTimeZone(\"GMT+0200\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|GMT0" : [
+    "N|import.calendar.notice.convertedTimeZone(\"GMT0\")",
+    "O|1|2027-07-07|22:00"
+  ],
+  "zone|HST" : [
+    "N|import.calendar.notice.convertedTimeZone(\"HST\")",
+    "O|1|2027-07-08|08:00"
+  ],
+  "zone|IST" : [
+    "N|import.calendar.notice.convertedTimeZone(\"IST\")",
+    "O|1|2027-07-07|16:30"
+  ],
+  "zone|Japan" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Japan\")",
+    "O|1|2027-07-07|13:00"
+  ],
+  "zone|MET" : [
+    "N|import.calendar.notice.convertedTimeZone(\"MET\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|MST" : [
+    "N|import.calendar.notice.convertedTimeZone(\"MST\")",
+    "O|1|2027-07-08|05:00"
+  ],
+  "zone|NZ" : [
+    "N|import.calendar.notice.convertedTimeZone(\"NZ\")",
+    "O|1|2027-07-07|10:00"
+  ],
+  "zone|PST" : [
+    "N|import.calendar.notice.convertedTimeZone(\"PST\")",
+    "O|1|2027-07-08|05:00"
+  ],
+  "zone|PST8PDT" : [
+    "N|import.calendar.notice.convertedTimeZone(\"PST8PDT\")",
+    "O|1|2027-07-08|05:00"
+  ],
+  "zone|Pacific/Apia" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Pacific/Apia\")",
+    "O|1|2027-07-07|09:00"
+  ],
+  "zone|ROC" : [
+    "N|import.calendar.notice.convertedTimeZone(\"ROC\")",
+    "O|1|2027-07-07|14:00"
+  ],
+  "zone|Romance Standard Time" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/Paris\")",
+    "O|1|2027-07-07|20:00"
+  ],
+  "zone|SystemV/EST5" : [
+    "N|import.calendar.notice.convertedTimeZone(\"SystemV/EST5\")",
+    "O|1|2027-07-08|03:00"
+  ],
+  "zone|UCT" : [
+    "N|import.calendar.notice.convertedTimeZone(\"UCT\")",
+    "O|1|2027-07-07|22:00"
+  ],
+  "zone|US/Eastern" : [
+    "N|import.calendar.notice.convertedTimeZone(\"US/Eastern\")",
+    "O|1|2027-07-08|02:00"
+  ],
+  "zone|UTC" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Etc/UTC\")",
+    "O|1|2027-07-07|22:00"
+  ],
+  "zone|UTC+01:00" : [
+    "N|import.calendar.notice.convertedTimeZone(\"GMT+0100\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|UTC+1" : [
+    "N|import.calendar.notice.convertedTimeZone(\"GMT+0100\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|Universal" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Universal\")",
+    "O|1|2027-07-07|22:00"
+  ],
+  "zone|WET" : [
+    "N|import.calendar.notice.convertedTimeZone(\"WET\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|Z" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|Zulu" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Zulu\")",
+    "O|1|2027-07-07|22:00"
+  ],
+  "zone|europe/bratislava" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|posix/Europe/London" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/London\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|right/Europe/London" : [
+    "N|import.calendar.notice.convertedTimeZone(\"Europe/London\")",
+    "O|1|2027-07-07|21:00"
+  ],
+  "zone|tzone://Microsoft/Custom" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ],
+  "zone|tzone://Microsoft/Utc" : [
+    "N|import.calendar.notice.unknownTimeZone",
+    "O|1|2027-07-07|08:00"
+  ]
+}

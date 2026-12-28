@@ -4,6 +4,7 @@
 // sections, each an array of lines "TAG|field|field…". Missing = empty field, Bool = 0/1, list = joined with ";",
 // Double = rounded to 1e-9 as an integer count of 1e-9, instants = milliseconds since 1970, week day key = w1…w7,
 // cycle day key = c1…. import-fuzz.json holds random tables: line 0 of a case is the RecognizedTable as JSON. The field order is the order in the functions below.
+// ics.json and ics-fuzz.json: see ics.swift.
 import Foundation
 import TimetableCore
 import TimetableUI
@@ -231,6 +232,8 @@ if arguments.count == 4, arguments[2] == "verify" {
     try json(try fuzz(Int(arguments[3])!, seed: UInt64(arguments[4])!)).write(to: URL(fileURLWithPath: arguments[5]))
 } else if arguments.count == 3, arguments[2] == "formats" {
     try writeFormats()
+} else if arguments.count == 3, arguments[2] == "ics" {
+    try writeICS(to: out)
 } else {
     let labels = ExportLabels(date: "Date", start: "Start", end: "End", subject: "Subject", room: "Room", teacher: "Teacher", change: "Change") {
         $0.status == .scheduled ? "" : ([$0.status.rawValue] + $0.reasons.map(\.rawValue)).joined(separator: ", ")
@@ -289,5 +292,6 @@ if arguments.count == 4, arguments[2] == "verify" {
     try json(parsed).write(to: out.appending(path: "import.json"))
     try json(try fuzz(120, seed: 1)).write(to: out.appending(path: "import-fuzz.json"))
     try writeFormats()
+    try writeICS(to: out)
     print(parsed.count, "import fixtures")
 }
