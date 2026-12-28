@@ -35,25 +35,53 @@ enum ExamEditorTarget: Identifiable, Hashable {
     }
 }
 
+/// What the tab pushes (in the split layout: the detail column's stack).
+enum ExamsPage: Hashable {
+    case exam(Exam.ID)
+    case grades
+    case gradeSubject(Subject.ID, GradePeriod)
+}
+
+/// The tab's sheets.
+enum ExamsSheet: Identifiable, Hashable {
+    case exam(ExamEditorTarget)
+    case grade(GradeEditorTarget)
+    case plan(Exam.ID)
+
+    var id: Self { self }
+}
+
+struct ExamsSheetView: View {
+    let sheet: ExamsSheet
+
+    var body: some View {
+        switch sheet {
+        case .exam(let target): ExamEditorView(target: target)
+        case .grade(let target): GradeEditorView(target: target)
+        case .plan(let id): StudyPlanSheet(examID: id)
+        }
+    }
+}
+
 struct ExamsRootView: View {
     private let initialSegment: ExamSegment
-    private let initialSelection: Exam.ID?
+    private let initialPath: [ExamsPage]
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.layoutWidth) private var layoutWidth
     @Environment(\.layoutContainerWidth) private var containerWidth
     /// `nil` = not chosen by the user yet → `initialSegment` (no `State(initialValue:)` in initialisers).
     @State private var chosenSegment: ExamSegment?
-    @State private var editor: ExamEditorTarget?
-    /// The pushed details (the featured card pushes by appending its id; rows use value links). In the split layout
-    /// the same path is the detail column's stack (a sidebar link replaces it).
-    @State private var path: [Exam.ID] = []
+    @State private var sheet: ExamsSheet?
+    /// The pushed pages (the featured card pushes by appending; rows use value links). In the split layout the same
+    /// path is the detail column's stack (a sidebar link replaces it).
+    @State private var path: [ExamsPage] = []
     @State private var didSelectInitial = false
 
-    /// `initialSelection`: an exam to open on appearing (screenshot route `exams.selected`).
-    init(initialSegment: ExamSegment = .upcoming, initialSelection: Exam.ID? = nil) {
+    /// `initialPath`: pages to open on appearing (screenshot routes).
+    init(initialSegment: ExamSegment = .upcoming, initialPath: [ExamsPage] = []) {
         self.initialSegment = initialSegment
-        self.initialSelection = initialSelection
+        self.initialPath = initialPath
     }
 
     private var segment: ExamSegment { chosenSegment ?? initialSegment }
@@ -78,25 +106,23 @@ struct ExamsRootView: View {
                         ContentUnavailableView {
                             Label { Text("exams.split.placeholder") } icon: { Image(systemName: "graduationcap") }
                         }
-                        .navigationDestination(for: Exam.ID.self) { detail($0) }
+                        .navigationDestination(for: ExamsPage.self) { page($0) }
                     }
                 }
             } else {
                 NavigationStack(path: $path) {
-                    list.navigationDestination(for: Exam.ID.self) { detail($0) }
+                    list.navigationDestination(for: ExamsPage.self) { page($0) }
                 }
             }
         }
-        // Screenshot route `exams.selected`: once the width is measured (keyed, so the closure sees the measured layout).
+        // Screenshot routes: once the width is measured (keyed, so the closure sees the measured layout).
         .task(id: containerWidth > 0) {
-            guard containerWidth > 0, !didSelectInitial, let initialSelection else { return }
+            guard containerWidth > 0, !didSelectInitial, !initialPath.isEmpty else { return }
             didSelectInitial = true
-            open(initialSelection)
+            path = initialPath
         }
-        .sheet(item: $editor) { target in
-            ExamEditorView(target: target)
-        }
-        .closesForDeepLink { editor = nil }   // QA fix Q6: a notification tap needs the screen
+        .sheet(item: $sheet) { ExamsSheetView(sheet: $0) }
+        .closesForDeepLink { sheet = nil }   // QA fix Q6: a notification tap needs the screen
     }
 
     /// The list with its title and toolbar (the stack's root, or the split view's list column).
@@ -105,32 +131,48 @@ struct ExamsRootView: View {
             .navigationTitle(Text("exams.title"))
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button { editor = .new } label: {
+                    Button { sheet = .exam(.new) } label: {
                         Label { Text("exams.add") } icon: { Image(systemName: "plus") }
                     }
                 }
             }
     }
 
-    /// The detail, with its editor presented by this tab (survives a resize between the two layouts).
-    private func detail(_ id: Exam.ID) -> some View {
-        ExamDetailContent(examID: id, pane: DetailPane(close: { path = [] }, edit: { editor = .existing(id) }))
+    /// A pushed page, with its sheets presented by this tab (they survive a resize between the two layouts).
+    @ViewBuilder
+    private func page(_ page: ExamsPage) -> some View {
+        switch page {
+        case .exam(let id):
+            ExamDetailContent(examID: id,
+                              pane: DetailPane(close: { path = [] }, edit: { sheet = .exam(.existing(id)) }),
+                              present: { sheet = $0 })
+        case .grades:
+            // In the split view's detail column Grades replaces the placeholder: no Back to an empty page.
+            GradesView(present: { sheet = $0 })
+                .navigationBarBackButtonHidden(layoutWidth.showsSplit)
+        case .gradeSubject(let id, let period):
+            GradeSubjectView(subjectID: id, period: period, present: { sheet = $0 })
+        }
     }
 
     /// Opens an exam: replaces the detail column when side by side, else pushes it (unchanged on iPhone).
     private func open(_ id: Exam.ID) {
-        if layoutWidth.showsSplit { path = [id] } else { path.append(id) }
+        if layoutWidth.showsSplit { path = [.exam(id)] } else { path.append(.exam(id)) }
     }
 
     /// The exam in the detail column stays highlighted (HIG split-views.md › Best practices); nil = default background.
     private func selectionBackground(_ id: Exam.ID) -> Color? {
-        layoutWidth.showsSplit && path.last == id ? Color(uiColor: .systemGray5) : nil
+        layoutWidth.showsSplit && path.last == .exam(id) ? Color(uiColor: .systemGray5) : nil
     }
 
-    @ViewBuilder
+    /// Always a list: "Grades" is the first row, also without exams.
     private var content: some View {
-        if let list = listModel, !list.isEmpty {
-            List {
+        List {
+            Section {
+                GradesLinkRow()
+                    .listRowBackground(layoutWidth.showsSplit && path.first == .grades ? Color(uiColor: .systemGray5) : nil)
+            }
+            if let list = listModel, !list.isEmpty {
                 if AdaptiveLayout.isStacked(typeSize) {
                     // Phase 10 screenshot review (iPhone SE, sk, AX-XXXL): the menu fallback of the segmented picker
                     // was clipped at the top and bottom in this tight, background-less row. At accessibility sizes the
@@ -171,15 +213,18 @@ struct ExamsRootView: View {
                 case .upcoming: upcoming(list)
                 case .history: history(list)
                 }
-            }
-        } else {
-            ContentUnavailableView {
-                Label { Text("exams.empty.title") } icon: { Image(systemName: "graduationcap") }
-            } description: {
-                Text("exams.empty.detail")
-            } actions: {
-                Button { editor = .new } label: { Text("exams.add").frame(minHeight: 44).onInkLabel() }
-                    .buttonStyle(.borderedProminent)
+            } else {
+                Section {
+                    ContentUnavailableView {
+                        Label { Text("exams.empty.title") } icon: { Image(systemName: "graduationcap") }
+                    } description: {
+                        Text("exams.empty.detail")
+                    } actions: {
+                        Button { sheet = .exam(.new) } label: { Text("exams.add").frame(minHeight: 44).onInkLabel() }
+                            .buttonStyle(.borderedProminent)
+                    }
+                    .listRowBackground(Color.clear)
+                }
             }
         }
     }
@@ -230,7 +275,7 @@ struct ExamsRootView: View {
     }
 
     private func upcomingRow(_ row: ExamRow, texts: ExamTexts) -> some View {
-        NavigationLink(value: row.id) {
+        NavigationLink(value: ExamsPage.exam(row.id)) {
             ExamRowView(row: row, facts: facts(for: row.exam), texts: texts)
         }
         .listRowBackground(selectionBackground(row.id))
@@ -263,7 +308,7 @@ struct ExamsRootView: View {
         } else {
             Section {
                 ForEach(list.history) { row in
-                    NavigationLink(value: row.id) {
+                    NavigationLink(value: ExamsPage.exam(row.id)) {
                         ExamRowView(row: row, facts: facts(for: row.exam), texts: texts)
                     }
                     .listRowBackground(selectionBackground(row.id))
