@@ -23,11 +23,13 @@ internal fun ImportEval() {
         val times = StringBuilder()
         for (file in directory.listFiles { file -> file.extension == "jpg" }.orEmpty().sorted()) {
             val image = ImportImageLoader.decode { ImageDecoder.createSource(file) } ?: continue
+            // "sk-…" or "blind-ro-…": the picture's language stands for the app's, as in `ImportImageEvalTests`; "auto-…" for an English app.
+            val language = file.name.split('-').firstOrNull { it.length == 2 }
             val start = System.nanoTime()
-            val table = TableReader.read(image)
+            val table = TableReader.read(image, language)
             times.append("${file.nameWithoutExtension} ${image.width}x${image.height} ${(System.nanoTime() - start) / 1_000_000}\n")
             File(directory, "${file.nameWithoutExtension}.json").writeBytes(TabulaJSON.encode(table))
-            val raw = TableReader.readings(image).map { (area, reading) -> jsonObject("area" to area, "reading" to reading) }
+            val raw = TableReader.readings(image, TableReader.script(language)).map { (area, reading) -> jsonObject("area" to area, "reading" to reading) }
             File(directory, "${file.nameWithoutExtension}.raw.json").writeBytes(TabulaJSON.encode(JSONValue.Array(raw)))
             status = file.name
         }

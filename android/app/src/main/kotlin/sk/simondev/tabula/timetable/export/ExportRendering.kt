@@ -88,7 +88,7 @@ class ExportPrintJob(
                 try {
                     // Laid out three times as fine as a point, so positions are not rounded to whole points.
                     page.canvas.scale(1 / pdfDensity, 1 / pdfDensity)
-                    draw(date, pdfDensity, page.canvas)
+                    draw(date, pdfDensity, page.canvas, isPDF = true)
                 } finally {
                     document.finishPage(page)
                 }
@@ -116,7 +116,7 @@ class ExportPrintJob(
         withContext(Dispatchers.IO) { file.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) } }
     }
 
-    private suspend fun draw(date: LocalDate, density: Float, canvas: Canvas) {
+    private suspend fun draw(date: LocalDate, density: Float, canvas: Canvas, isPDF: Boolean = false) {
         val host = activity.findViewById<ViewGroup>(android.R.id.content)
         val page = ComposeView(activity)
         page.visibility = View.INVISIBLE
@@ -124,7 +124,7 @@ class ExportPrintJob(
             val configuration = Configuration(LocalConfiguration.current).apply { fontScale = 1f }
             CompositionLocalProvider(LocalConfiguration provides configuration, LocalDensity provides Density(density, 1f)) {
                 TabulaTheme(isDark = false, (activity.application as TabulaApplication).forcedLanguage) {
-                    CompositionLocalProvider(LocalServices provides services, LocalIsExportRendering provides true, LocalSafeArea provides SafeArea()) {
+                    CompositionLocalProvider(LocalServices provides services, LocalIsExportRendering provides true, LocalPlainGlyphs provides isPDF, LocalSafeArea provides SafeArea()) {
                         ExportPage(timetable, resolver, view, date)
                     }
                 }

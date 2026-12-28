@@ -756,8 +756,8 @@
     <string name="import_capture_file" formatted="false">"Choisir un fichier"</string>
     <string name="import_capture_footer" formatted="false">"Le texte est lu sur cet appareil. Rien n’est envoyé."</string>
     <string name="import_capture_headline" formatted="false">"De la photo à l’emploi du temps"</string>
-    <string name="import_capture_latinOnly" formatted="false">"Seuls les caractères latins peuvent être lus. Les emplois du temps en cyrillique, grec, chinois, japonais ou d’autres écritures doivent être saisis à la main."</string>
     <string name="import_capture_message" formatted="false">"Scannez votre emploi du temps imprimé, ou choisissez une capture d’écran ou un PDF. Vous vérifiez tout avant l’enregistrement."</string>
+    <string name="import_capture_noCyrillic" formatted="false">"L’alphabet cyrillique ne peut pas être lu. Les emplois du temps en cyrillique doivent être saisis à la main."</string>
     <string name="import_capture_photo" formatted="false">"Choisir une photo"</string>
     <string name="import_capture_scan" formatted="false">"Scanner un document"</string>
     <string name="import_capture_title" formatted="false">"Importer un emploi du temps"</string>
@@ -792,6 +792,7 @@
     <string name="import_menu_photo" formatted="false">"Importer depuis une photo…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Aucun texte n’a été reconnu."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Les heures de fin ont été déduites des heures de début."</string>
+    <string name="import_notice_lessonsWithoutDay" formatted="false">"Le nom d’un jour n’a pas pu être lu : des cours peuvent manquer ou être au mauvais jour. Comparez avec l’image."</string>
     <string name="import_notice_noDaysFound" formatted="false">"Aucun nom de jour n’a été trouvé : rien n’a pu être importé."</string>
     <string name="import_notice_timesAssumed" formatted="false">"Aucun horaire n’était imprimé : des horaires par défaut à partir de 8:00 ont été utilisés. Vérifiez-les."</string>
     <string name="import_notice_weekRotationDetected" formatted="false">"Les jours se répètent : l’emploi du temps a été lu comme semaine A et semaine B. Vérifiez quelle semaine est A."</string>

@@ -1,4 +1,5 @@
 {
- "import.capture.latinOnly": "Można odczytać tylko alfabet łaciński. Plany lekcji w cyrylicy, grece, chińskim, japońskim i innych pismach trzeba wpisać ręcznie.",
+ "import.capture.noCyrillic": "Cyrylicy nie można odczytać. Plany lekcji w cyrylicy trzeba wpisać ręcznie.",
+ "import.notice.lessonsWithoutDay": "Nie udało się odczytać nazwy dnia, więc niektórych lekcji może brakować lub mogą być w złym dniu. Porównaj z obrazem.",
  "share.import.link.paste": "Wklej"
 }

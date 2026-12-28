@@ -789,8 +789,8 @@ object L10nTable {
         m["import.capture.file"] = R.string.import_capture_file
         m["import.capture.footer"] = R.string.import_capture_footer
         m["import.capture.headline"] = R.string.import_capture_headline
-        m["import.capture.latinOnly"] = R.string.import_capture_latinOnly
         m["import.capture.message"] = R.string.import_capture_message
+        m["import.capture.noCyrillic"] = R.string.import_capture_noCyrillic
         m["import.capture.photo"] = R.string.import_capture_photo
         m["import.capture.scan"] = R.string.import_capture_scan
         m["import.capture.title"] = R.string.import_capture_title
@@ -822,6 +822,7 @@ object L10nTable {
         m["import.menu.photo"] = R.string.import_menu_photo
         m["import.notice.emptyInput"] = R.string.import_notice_emptyInput
         m["import.notice.endTimesInferred"] = R.string.import_notice_endTimesInferred
+        m["import.notice.lessonsWithoutDay"] = R.string.import_notice_lessonsWithoutDay
         m["import.notice.noDaysFound"] = R.string.import_notice_noDaysFound
         m["import.notice.timesAssumed"] = R.string.import_notice_timesAssumed
         m["import.notice.weekRotationDetected"] = R.string.import_notice_weekRotationDetected
@@ -907,9 +908,9 @@ object L10nTable {
         m["lessonType.lab"] = R.string.lessonType_lab
         m["lessonType.lecture"] = R.string.lessonType_lecture
         m["lessonType.seminar"] = R.string.lessonType_seminar
-        m["lessonType.tutorial"] = R.string.lessonType_tutorial
     }
     private fun part2(m: MutableMap<String, Int>) {
+        m["lessonType.tutorial"] = R.string.lessonType_tutorial
         m["liveActivity.alert.at"] = R.string.liveActivity_alert_at
         m["liveActivity.exam.finished"] = R.string.liveActivity_exam_finished
         m["liveActivity.exam.inProgress"] = R.string.liveActivity_exam_inProgress
@@ -1309,9 +1310,9 @@ object L10nTable {
         m["settings.calendar.timezone.search"] = R.string.settings_calendar_timezone_search
         m["settings.calendar.timezone.title"] = R.string.settings_calendar_timezone_title
         m["settings.calendar.timezone.zone"] = R.string.settings_calendar_timezone_zone
-        m["settings.calendar.weekstart.system"] = R.string.settings_calendar_weekstart_system
     }
     private fun part3(m: MutableMap<String, Int>) {
+        m["settings.calendar.weekstart.system"] = R.string.settings_calendar_weekstart_system
         m["settings.calendar.weekstart.title"] = R.string.settings_calendar_weekstart_title
         m["settings.colors.applied"] = R.plurals.settings_colors_applied
         m["settings.colors.apply"] = R.string.settings_colors_apply
@@ -1711,9 +1712,9 @@ object L10nTable {
         m["timetable.legend.tasks"] = R.string.timetable_legend_tasks
         m["timetable.legend.title"] = R.string.timetable_legend_title
         m["timetable.list.break"] = R.string.timetable_list_break
-        m["timetable.list.free"] = R.string.timetable_list_free
     }
     private fun part4(m: MutableMap<String, Int>) {
+        m["timetable.list.free"] = R.string.timetable_list_free
         m["timetable.list.lunch"] = R.string.timetable_list_lunch
         m["timetable.list.todayTag"] = R.string.timetable_list_todayTag
         m["timetable.options"] = R.string.timetable_options

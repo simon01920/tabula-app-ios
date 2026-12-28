@@ -91,7 +91,7 @@ for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never 
 | Live Activities, Dynamic Island | Android 16 Live Updates (promoted ongoing notification with progress); plain ongoing notification on 12 to 15. Name: "Live updates" |
 | WidgetKit | Glance widgets, same four widgets, sizes and content |
 | App Shortcuts, Siri | launcher app shortcuts, same actions |
-| Vision OCR | ML Kit text recognition on the device (Latin script; no Cyrillic model exists, say so honestly) |
+| Vision OCR | ML Kit text recognition on the device (Latin, Japanese and Chinese models; no Cyrillic model exists, say so honestly) |
 | VisionKit document camera | ML Kit document scanner |
 | Apple Intelligence normaliser | not available: the deterministic parser runs alone, the AI rows show the "not available on this device" state |
 | iCloud / CKSyncEngine | Google Drive app-data folder behind the same transport seam (`CloudSync` in core) |
@@ -170,7 +170,10 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Loud alarms: task and exam alarms always offer Done (iOS only when its build has App Intents). `IntentHost` is not needed: receivers run
   in the app's process after `TabulaApplication.onCreate`.
 - Live updates: the running ones are stored as JSON (`LiveActivityExisting.json`), because a posted notification cannot be read back.
-- Photo import: ML Kit reads Latin script only; the capture screen says so. The document scanner needs Play services: without them its row is
+- Photo import: ML Kit reads Latin, Japanese and Chinese (the model of the app's language first; others when the weekdays call for them), not Cyrillic; the
+  capture screen says so. Android repairs a misread weekday and warns when lessons have no day (`WeekdayRepair.kt`, `docs/IMPORT_EVAL.md`); iOS does not.
+- PDF export: digits are the font's plain ones (not tabular), because a PDF reader cannot copy or search the tabular glyphs. The image export keeps them.
+- The document scanner needs Play services: without them its row is
   hidden, as on an iPhone without a camera scanner.
 - Share: the message and the link are one text, because the Android share sheet has no separate fields.
 - Export: after "Export" a dialog offers Share or Save as File (the Android share sheet has no "Save to Files"). Shared files stay in the

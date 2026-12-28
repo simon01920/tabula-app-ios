@@ -150,9 +150,12 @@ private fun ImportReviewList(review: ImportReview, flow: PhotoImportModel, edit:
                     review.timetableName, { flow.review = flow.review?.copy(timetableName = it.replace("\n", "")) }, l10n("import.review.name"),
                     prompt = l10n("import.review.name"), font = Font.title3.semibold(), wraps = true,
                 )
-                ImportCountsRows(review.counts)
+                ImportCountsRows(review.counts, review.hasLessonsWithoutDay)
             }
-            if (review.notices.isNotEmpty()) Section { for (notice in review.notices) Label(l10n(notice.l10nKey), AppSymbol.info) }
+            if (review.notices.isNotEmpty() || review.hasLessonsWithoutDay) Section {
+                if (review.hasLessonsWithoutDay) Label(l10n("import.notice.lessonsWithoutDay"), AppSymbol.warning, iconColor = Color.changed)
+                for (notice in review.notices) Label(l10n(notice.l10nKey), AppSymbol.info)
+            }
             val questions = review.questions
             val hasWeeks = review.candidate.weekCycleLength != null
             if (questions.isNotEmpty() || hasWeeks) Section(header = l10n("import.review.questions")) {

@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -43,6 +44,12 @@ internal val LocalKeepsLastWords = staticCompositionLocalOf { true }
 /** False inside badges: their letters are a picture, a separator does not start at them. */
 internal val LocalMarksText = staticCompositionLocalOf { true }
 
+/**
+ * True on a PDF page: the letters stay the font's plain ones. Tabular digits and the raised colon of "8:00" are other glyphs, which a PDF reader
+ * copies and searches as signs without a meaning.
+ */
+val LocalPlainGlyphs = staticCompositionLocalOf { false }
+
 internal fun Modifier.marksLeading(line: VerticalAlignmentLine) = layout { measurable, constraints ->
     val placeable = measurable.measure(constraints)
     layout(placeable.width, placeable.height, mapOf(line to 0)) { placeable.place(0, 0) }
@@ -50,7 +57,7 @@ internal fun Modifier.marksLeading(line: VerticalAlignmentLine) = layout { measu
 
 /**
  * SwiftUI `Text(verbatim:)`; for a catalog key pass `l10n("key")`. Font and colour come from the parent when not given.
- * [minScale] is `minimumScaleFactor`, for one-line text only.
+ * [minScale] is `minimumScaleFactor`, for one-line text only. [hyphenates]: a word wider than the text is divided ("Program-ming"), as SwiftUI does.
  */
 @Composable
 fun Text(
@@ -63,12 +70,15 @@ fun Text(
     strikethrough: Boolean = false,
     minScale: Float = 1f,
     overflow: TextOverflow = TextOverflow.Ellipsis,
+    hyphenates: Boolean = false,
 ) {
     BasicText(
         text, if (LocalMarksText.current) modifier.marksLeading(TextLeading) else modifier,
         style = font.copy(
             color = color.takeOrElse { LocalContentColor.current }, textAlign = align,
             textDecoration = if (strikethrough) TextDecoration.LineThrough else null,
+            fontFeatureSettings = if (LocalPlainGlyphs.current) "-calt" else font.fontFeatureSettings,
+            hyphens = if (hyphenates) Hyphens.Auto else Hyphens.Unspecified,
         ),
         maxLines = maxLines, overflow = overflow, softWrap = maxLines > 1,
         autoSize = if (minScale < 1f) TextAutoSize.StepBased(font.fontSize * minScale, font.fontSize, font.fontSize * .04f) else null,
@@ -86,7 +96,8 @@ fun Text(
     strikethrough: Boolean = false,
     minScale: Float = 1f,
     overflow: TextOverflow = TextOverflow.Ellipsis,
-) = Text(AnnotatedString(if (maxLines > 1 && LocalKeepsLastWords.current && !AdaptiveLayout.isStacked) keepingLastWords(text) else text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow)
+    hyphenates: Boolean = false,
+) = Text(AnnotatedString(if (maxLines > 1 && LocalKeepsLastWords.current && !AdaptiveLayout.isStacked) keepingLastWords(text) else text), modifier, font, color, align, maxLines, strikethrough, minScale, overflow, hyphenates)
 
 /** `.font(…)` and `.foregroundStyle(…)` on a container. */
 @Composable

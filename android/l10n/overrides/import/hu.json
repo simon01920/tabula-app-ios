@@ -1,4 +1,5 @@
 {
- "import.capture.latinOnly": "Csak a latin betűk olvashatók be. A cirill, görög, kínai, japán és más írású órarendeket kézzel kell megadni.",
+ "import.capture.noCyrillic": "A cirill betűk nem olvashatók be. A cirill betűs órarendeket kézzel kell megadni.",
+ "import.notice.lessonsWithoutDay": "Az egyik nap neve nem volt olvasható, ezért néhány óra hiányozhat vagy rossz napon lehet. Hasonlítsd össze a képpel.",
  "share.import.link.paste": "Beillesztés"
 }

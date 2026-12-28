@@ -804,8 +804,8 @@
     <string name="import_capture_file" formatted="false">"Wybierz plik"</string>
     <string name="import_capture_footer" formatted="false">"Tekst jest odczytywany na tym urządzeniu. Nic nie jest wysyłane."</string>
     <string name="import_capture_headline" formatted="false">"Ze zdjęcia plan lekcji"</string>
-    <string name="import_capture_latinOnly" formatted="false">"Można odczytać tylko alfabet łaciński. Plany lekcji w cyrylicy, grece, chińskim, japońskim i innych pismach trzeba wpisać ręcznie."</string>
     <string name="import_capture_message" formatted="false">"Zeskanuj wydrukowany plan albo wybierz zrzut ekranu lub PDF. Wszystko sprawdzisz przed zapisaniem."</string>
+    <string name="import_capture_noCyrillic" formatted="false">"Cyrylicy nie można odczytać. Plany lekcji w cyrylicy trzeba wpisać ręcznie."</string>
     <string name="import_capture_photo" formatted="false">"Wybierz zdjęcie"</string>
     <string name="import_capture_scan" formatted="false">"Skanuj dokument"</string>
     <string name="import_capture_title" formatted="false">"Importuj plan"</string>
@@ -842,6 +842,7 @@
     <string name="import_menu_photo" formatted="false">"Importuj ze zdjęcia…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nie rozpoznano tekstu."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Godziny zakończenia wyliczono z godzin rozpoczęcia."</string>
+    <string name="import_notice_lessonsWithoutDay" formatted="false">"Nie udało się odczytać nazwy dnia, więc niektórych lekcji może brakować lub mogą być w złym dniu. Porównaj z obrazem."</string>
     <string name="import_notice_noDaysFound" formatted="false">"Nie znaleziono nazw dni, więc nie można było nic zaimportować."</string>
     <string name="import_notice_timesAssumed" formatted="false">"Godziny lekcji nie były wydrukowane, więc użyto domyślnych od 8:00. Sprawdź je."</string>
     <string name="import_notice_weekRotationDetected" formatted="false">"Dni się powtarzają, więc plan odczytano jako tydzień A i tydzień B. Sprawdź, który tydzień jest A."</string>

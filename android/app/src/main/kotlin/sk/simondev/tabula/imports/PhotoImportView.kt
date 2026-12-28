@@ -91,7 +91,7 @@ private fun ImportCaptureChoices(scan: (() -> Unit)?, choosePhoto: () -> Unit, c
     Section(footerContent = {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(l10n("import.capture.footer"))
-            Text(l10n("import.capture.latinOnly"))
+            Text(l10n("import.capture.noCyrillic"))
         }
     }) {
         if (scan != null) ButtonRow(l10n("import.capture.scan"), scan, icon = "doc.viewfinder")

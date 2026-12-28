@@ -1,4 +1,5 @@
 {
- "import.capture.latinOnly": "Pot fi citite doar literele latine. Orarele în chirilică, greacă, chineză, japoneză și alte scrieri trebuie introduse manual.",
+ "import.capture.noCyrillic": "Alfabetul chirilic nu poate fi citit. Orarele în chirilică trebuie introduse manual.",
+ "import.notice.lessonsWithoutDay": "Numele unei zile nu a putut fi citit, așa că unele ore pot lipsi sau pot fi în ziua greșită. Compară cu imaginea.",
  "share.import.link.paste": "Lipește"
 }

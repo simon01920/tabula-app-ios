@@ -1,4 +1,5 @@
 {
- "import.capture.latinOnly": "読み取れるのはラテン文字だけです。日本語、中国語、キリル文字、ギリシャ文字などの時間割は手で入力してください。",
+ "import.capture.noCyrillic": "キリル文字は読み取れません。キリル文字の時間割は手で入力してください。",
+ "import.notice.lessonsWithoutDay": "読み取れない曜日があったため、授業が抜けているか、違う曜日に入っている可能性があります。画像と見比べてください。",
  "share.import.link.paste": "ペースト"
 }

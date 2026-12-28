@@ -780,8 +780,8 @@
     <string name="import_capture_file" formatted="false">"Изабери фајл"</string>
     <string name="import_capture_footer" formatted="false">"Текст се чита на овом уређају. Ништа се не отпрема."</string>
     <string name="import_capture_headline" formatted="false">"Од фотографије до распореда"</string>
-    <string name="import_capture_latinOnly" formatted="false">"Може да се прочита само латиница. Распореди на ћирилици, грчком, кинеском, јапанском и другим писмима морају да се унесу ручно."</string>
     <string name="import_capture_message" formatted="false">"Скенирајте одштампани распоред или изаберите снимак екрана или PDF. Све проверавате пре чувања."</string>
+    <string name="import_capture_noCyrillic" formatted="false">"Ћирилица не може да се прочита. Распореди на ћирилици морају да се унесу ручно."</string>
     <string name="import_capture_photo" formatted="false">"Изабери фотографију"</string>
     <string name="import_capture_scan" formatted="false">"Скенирај документ"</string>
     <string name="import_capture_title" formatted="false">"Увези распоред"</string>
@@ -817,6 +817,7 @@
     <string name="import_menu_photo" formatted="false">"Увези са фотографије…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Није препознат никакав текст."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Време завршетка је израчунато из времена почетка."</string>
+    <string name="import_notice_lessonsWithoutDay" formatted="false">"Назив једног дана није могао да се прочита, па неки часови могу да недостају или да буду у погрешном дану. Упоредите са сликом."</string>
     <string name="import_notice_noDaysFound" formatted="false">"Нису пронађени називи дана, па ништа није могло да се увезе."</string>
     <string name="import_notice_timesAssumed" formatted="false">"Време часова није било одштампано, па је коришћено подразумевано од 8:00. Проверите га."</string>
     <string name="import_notice_weekRotationDetected" formatted="false">"Дани се понављају, па је распоред прочитан као седмица A и седмица B. Проверите која је седмица A."</string>

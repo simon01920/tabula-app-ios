@@ -18,6 +18,7 @@ import sk.simondev.tabula.core.imports.ImportParserOptions
 import sk.simondev.tabula.core.imports.RecognizedTable
 import sk.simondev.tabula.core.imports.TimetableImportParser
 import sk.simondev.tabula.logic.imports.ImportReview
+import sk.simondev.tabula.logic.imports.hasLessonsWithoutDay
 import java.io.File
 import java.util.concurrent.ExecutionException
 import kotlin.coroutines.coroutineContext
@@ -140,7 +141,7 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
         image = picture
         step = ImportStep.finding
         val read = try {
-            TableReader.read(picture)
+            TableReader.read(picture, options.language)
         } catch (_: TableReader.NothingFound) {
             return fail("import.error.noText")
         } catch (_: ExecutionException) { // the recogniser failed
@@ -153,7 +154,7 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
             TimetableImportParser.parse(read, ImportParserOptions(knownSubjects = options.knownSubjects, language = options.language))
         }
         if (candidate.lessons.isEmpty()) return fail(candidate.notices.firstOrNull()?.l10nKey ?: "import.error.noLessons")
-        review = ImportReview(candidate, options.defaultName)
+        review = ImportReview(candidate, options.defaultName, hasLessonsWithoutDay = read.hasLessonsWithoutDay(candidate))
         stage = Stage.Review
     }
 

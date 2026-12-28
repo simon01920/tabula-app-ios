@@ -1,4 +1,5 @@
 {
- "import.capture.latinOnly": "Es können nur lateinische Buchstaben gelesen werden. Stundenpläne in kyrillischer, griechischer, chinesischer, japanischer oder anderer Schrift musst du von Hand eingeben.",
+ "import.capture.noCyrillic": "Kyrillische Schrift kann nicht gelesen werden. Stundenpläne in kyrillischer Schrift musst du von Hand eingeben.",
+ "import.notice.lessonsWithoutDay": "Ein Wochentag konnte nicht gelesen werden. Deshalb können Stunden fehlen oder am falschen Tag stehen. Vergleiche mit dem Bild.",
  "share.import.link.paste": "Einsetzen"
 }

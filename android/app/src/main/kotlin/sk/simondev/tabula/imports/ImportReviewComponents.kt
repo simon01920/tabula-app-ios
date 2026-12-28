@@ -49,14 +49,14 @@ import java.text.NumberFormat
 
 // Counts
 
-/** "32 lessons" · "12 subjects" · "3 need checking" (or "All checked"), one row each. */
+/** "32 lessons" · "12 subjects" · "3 need checking" (or "All checked", unless a day [isIncomplete]), one row each. */
 @Composable
-fun ImportCountsRows(counts: ImportReviewCounts) {
+fun ImportCountsRows(counts: ImportReviewCounts, isIncomplete: Boolean) {
     val renderer = appModel.renderer
     Label(renderer.format("import.review.count.lessons", counts.lessons), "square.grid.3x3")
     Label(renderer.format("import.review.count.subjects", counts.subjects), "books.vertical")
     if (counts.needsReview > 0) Label(renderer.format("import.review.count.needsReview", counts.needsReview), AppSymbol.warning, iconColor = Color.changed)
-    else Label(l10n("import.review.count.allChecked"), "checkmark.circle")
+    else if (!isIncomplete) Label(l10n("import.review.count.allChecked"), "checkmark.circle")
 }
 
 // Questions
@@ -180,7 +180,7 @@ private fun ImportCell(lesson: ImportLesson, modifier: Modifier, onClick: () -> 
             .border(if (lesson.needsReview) 2.dp else 1.dp, if (lesson.needsReview) Color.changed else Color.separator, shape).padding(6.dp),
     ) {
         Row(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
-            Text(lesson.subject, Modifier.weight(1f), Font.footnote.semibold(), maxLines = 2, minScale = .8f)
+            Text(lesson.subject, Modifier.weight(1f), Font.footnote.semibold(), maxLines = 2, minScale = .8f, hyphenates = true)
             if (lesson.needsReview) Icon(AppSymbol.warning, font = Font.caption2.bold(), color = Color.changed)
         }
         lesson.room?.let { Text(it, Modifier.fillMaxWidth(), Font.caption2, Color.secondary, TextAlign.End, maxLines = 1) }

@@ -756,8 +756,8 @@
     <string name="import_capture_file" formatted="false">"Choose File"</string>
     <string name="import_capture_footer" formatted="false">"The text is read on this device. Nothing is uploaded."</string>
     <string name="import_capture_headline" formatted="false">"From photo to timetable"</string>
-    <string name="import_capture_latinOnly" formatted="false">"Only Latin letters can be read. Timetables in Cyrillic, Greek, Chinese, Japanese and other scripts have to be entered by hand."</string>
     <string name="import_capture_message" formatted="false">"Scan your printed timetable, or choose a screenshot or PDF. You check everything before it is saved."</string>
+    <string name="import_capture_noCyrillic" formatted="false">"Cyrillic cannot be read. Timetables in Cyrillic have to be entered by hand."</string>
     <string name="import_capture_photo" formatted="false">"Choose Photo"</string>
     <string name="import_capture_scan" formatted="false">"Scan Document"</string>
     <string name="import_capture_title" formatted="false">"Import Timetable"</string>
@@ -792,6 +792,7 @@
     <string name="import_menu_photo" formatted="false">"Import from Photo…"</string>
     <string name="import_notice_emptyInput" formatted="false">"No text was recognized."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"End times were worked out from the start times."</string>
+    <string name="import_notice_lessonsWithoutDay" formatted="false">"A day name could not be read, so some lessons may be missing or on the wrong day. Compare with the image."</string>
     <string name="import_notice_noDaysFound" formatted="false">"No day names were found, so nothing could be imported."</string>
     <string name="import_notice_timesAssumed" formatted="false">"No lesson times were printed, so default times from 8:00 were used. Check them."</string>
     <string name="import_notice_weekRotationDetected" formatted="false">"The days repeat, so this was read as Week A and Week B. Check which week is A."</string>

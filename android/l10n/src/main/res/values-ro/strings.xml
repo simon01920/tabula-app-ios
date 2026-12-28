@@ -780,8 +780,8 @@
     <string name="import_capture_file" formatted="false">"Alege un fișier"</string>
     <string name="import_capture_footer" formatted="false">"Textul este citit pe acest dispozitiv. Nimic nu este încărcat."</string>
     <string name="import_capture_headline" formatted="false">"Din fotografie în orar"</string>
-    <string name="import_capture_latinOnly" formatted="false">"Pot fi citite doar literele latine. Orarele în chirilică, greacă, chineză, japoneză și alte scrieri trebuie introduse manual."</string>
     <string name="import_capture_message" formatted="false">"Scanează orarul tipărit sau alege o captură de ecran ori un PDF. Verifici totul înainte de salvare."</string>
+    <string name="import_capture_noCyrillic" formatted="false">"Alfabetul chirilic nu poate fi citit. Orarele în chirilică trebuie introduse manual."</string>
     <string name="import_capture_photo" formatted="false">"Alege o fotografie"</string>
     <string name="import_capture_scan" formatted="false">"Scanează documentul"</string>
     <string name="import_capture_title" formatted="false">"Importă orarul"</string>
@@ -817,6 +817,7 @@
     <string name="import_menu_photo" formatted="false">"Importă din fotografie…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nu s-a recunoscut niciun text."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Orele de sfârșit au fost deduse din cele de început."</string>
+    <string name="import_notice_lessonsWithoutDay" formatted="false">"Numele unei zile nu a putut fi citit, așa că unele ore pot lipsi sau pot fi în ziua greșită. Compară cu imaginea."</string>
     <string name="import_notice_noDaysFound" formatted="false">"Nu s-au găsit numele zilelor, așa că nu s-a putut importa nimic."</string>
     <string name="import_notice_timesAssumed" formatted="false">"Orele nu erau tipărite, așa că s-au folosit ore implicite de la 8:00. Verifică-le."</string>
     <string name="import_notice_weekRotationDetected" formatted="false">"Zilele se repetă, așa că orarul a fost citit ca săptămâna A și săptămâna B. Verifică care este săptămâna A."</string>
