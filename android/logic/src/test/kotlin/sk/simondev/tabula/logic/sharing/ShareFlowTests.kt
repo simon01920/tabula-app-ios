@@ -45,8 +45,8 @@ class ShareInboundTests {
     }
 
     @Test fun pastedTextAcceptsLinksAndCodes() {
-        ShareInbound.parsePasted(" https://tabula.simondev.sk/t#1.abc\n") shouldBe ShareInbound.Envelope("1.abc")
-        for (text in listOf("https://tabula.simondev.sk/c/7KX2M9QH?utm=x", "tabula://import?code=7KX2M9QH", "7kx2-m9qh")) {
+        ShareInbound.parsePasted(" https://tabula.simondev.app/t#1.abc\n") shouldBe ShareInbound.Envelope("1.abc")
+        for (text in listOf("https://tabula.simondev.app/c/7KX2M9QH?utm=x", "tabula://import?code=7KX2M9QH", "7kx2-m9qh")) {
             ShareInbound.parsePasted(text) shouldBe ShareInbound.Code(code)
         }
     }
@@ -89,7 +89,7 @@ class ShareCodeInputTests {
 class SharePlanTests {
     @Test fun secondaryFitsInline() {
         val plan = SharePlan.make(ShareCodec.encode(payload)) as SharePlan.Inline
-        expect(plan.link.urlString().startsWith("https://tabula.simondev.sk/t#1."))
+        expect(plan.link.urlString().startsWith("https://tabula.simondev.app/t#1."))
         expect(plan.link.urlString().length <= SharePlan.qrByteCapacity)
     }
 
@@ -115,8 +115,8 @@ class ShareServiceTests {
     private fun problem(request: () -> Any) = expectThrows<ShareServiceException> { request() }.problem
 
     @Test fun urlsAndBody() {
-        ShareService.uploadURL shouldBe "https://tabula.simondev.sk/v1/share"
-        ShareService.fetchURL(code) shouldBe "https://tabula.simondev.sk/v1/share/7KX2M9QH"
+        ShareService.uploadURL shouldBe "https://tabula.simondev.app/v1/share"
+        ShareService.fetchURL(code) shouldBe "https://tabula.simondev.app/v1/share/7KX2M9QH"
         String(ShareService.uploadBody("1.ab")) shouldBe """{"payload":"1.ab","v":1}"""
     }
 

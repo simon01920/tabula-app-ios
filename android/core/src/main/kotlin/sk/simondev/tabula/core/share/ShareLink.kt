@@ -3,7 +3,7 @@ package sk.simondev.tabula.core.share
 @ConsistentCopyVisibility
 data class ShareConfiguration private constructor(val domain: String) {
     companion object {
-        const val defaultDomain = "tabula.simondev.sk"
+        const val defaultDomain = "tabula.simondev.app"
         val default = ShareConfiguration(defaultDomain)
 
         /** Null unless [domain] is a plain host name with at least two labels. */

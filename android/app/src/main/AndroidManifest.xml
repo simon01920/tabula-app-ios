@@ -53,7 +53,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
-                <data android:host="tabula.simondev.sk" />
+                <data android:host="tabula.simondev.app" />
                 <data android:path="/t" />
                 <data android:pathPrefix="/c/" />
             </intent-filter>

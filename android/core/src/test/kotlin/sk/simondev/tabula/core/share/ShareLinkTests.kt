@@ -17,9 +17,9 @@ class ShareLinkTests {
     val code = ShortCode.of("7KX2M9QH")!!
 
     @Test fun buildsLinksForTheConfiguredDomain() {
-        ShareConfiguration.defaultDomain shouldBe "tabula.simondev.sk"
-        ShareLink.Short(code).urlString() shouldBe "https://tabula.simondev.sk/c/7KX2M9QH"
-        ShareLink.Inline(envelope = "1.abc-_").urlString() shouldBe "https://tabula.simondev.sk/t#1.abc-_"
+        ShareConfiguration.defaultDomain shouldBe "tabula.simondev.app"
+        ShareLink.Short(code).urlString() shouldBe "https://tabula.simondev.app/c/7KX2M9QH"
+        ShareLink.Inline(envelope = "1.abc-_").urlString() shouldBe "https://tabula.simondev.app/t#1.abc-_"
         val custom = ShareConfiguration.of("Share.Example.ORG")!!
         custom.domain shouldBe "share.example.org"
         ShareLink.Short(code).urlString(configuration = custom) shouldBe "https://share.example.org/c/7KX2M9QH"
@@ -38,10 +38,10 @@ class ShareLinkTests {
 
     @Test fun parsesShortCodeLinks() {
         for (text in listOf(
-        "https://tabula.simondev.sk/c/7KX2M9QH",
-        "HTTPS://TABULA.SIMONDEV.SK/c/7KX2M9QH",
-        "  https://tabula.simondev.sk/c/7KX2M9QH\n",
-        "https://tabula.simondev.sk/c/7KX2M9QH?utm_source=chatfbclid=x")) parsesShortCodeLinks(text)
+        "https://tabula.simondev.app/c/7KX2M9QH",
+        "HTTPS://TABULA.SIMONDEV.APP/c/7KX2M9QH",
+        "  https://tabula.simondev.app/c/7KX2M9QH\n",
+        "https://tabula.simondev.app/c/7KX2M9QH?utm_source=chatfbclid=x")) parsesShortCodeLinks(text)
     }
 
     private fun parsesShortCodeLinks(text: String) {
@@ -49,34 +49,34 @@ class ShareLinkTests {
     }
 
     @Test fun parsesInlineLinks() {
-        ShareLink.parse("https://tabula.simondev.sk/t#1.q1ZK") shouldBe ShareLink.Inline(envelope = "1.q1ZK")
-        ShareLink.parse("https://tabula.simondev.sk/t?ref=qr#2.AAAA") shouldBe ShareLink.Inline(envelope = "2.AAAA")
+        ShareLink.parse("https://tabula.simondev.app/t#1.q1ZK") shouldBe ShareLink.Inline(envelope = "1.q1ZK")
+        ShareLink.parse("https://tabula.simondev.app/t?ref=qr#2.AAAA") shouldBe ShareLink.Inline(envelope = "2.AAAA")
         val custom = ShareConfiguration.of("example.org")!!
         ShareLink.parse("https://example.org/c/7KX2M9QH", configuration = custom) shouldBe ShareLink.Short(code)
-        failsWith(ShareError.InvalidLink) { ShareLink.parse("https://tabula.simondev.sk/c/7KX2M9QH", configuration = custom) }
+        failsWith(ShareError.InvalidLink) { ShareLink.parse("https://tabula.simondev.app/c/7KX2M9QH", configuration = custom) }
     }
 
     @Test fun rejectsHostileLinks() {
         for (text in listOf(
-        "", "   ", "https://", "https:///c/7KX2M9QH", "tabula.simondev.sk/c/7KX2M9QH",
-        "http://tabula.simondev.sk/c/7KX2M9QH", "ftp://tabula.simondev.sk/c/7KX2M9QH", "javascript:alert(1)",
-        "tabula://c/7KX2M9QH", "https:/tabula.simondev.sk/c/7KX2M9QH", "https//tabula.simondev.sk/c/7KX2M9QH",
-        "https://evil.com/c/7KX2M9QH", "https://tabula.simondev.sk.evil.com/c/7KX2M9QH", "https://eviltabula.simondev.sk/c/7KX2M9QH",
-        "https://evil.com#tabula.simondev.sk/c/7KX2M9QH", "https://evil.com/https://tabula.simondev.sk/c/7KX2M9QH",
-        "https://tabula.simondev.sk@evil.com/c/7KX2M9QH", "https://evil.com@tabula.simondev.sk/c/7KX2M9QH",
-        "https://user:pass@tabula.simondev.sk/c/7KX2M9QH", "https://tabula.simondev.sk:443/c/7KX2M9QH",
-        "https://tabula.simondev.sk./c/7KX2M9QH", "https://tabula.simondev.sk\\@evil.com/c/7KX2M9QH",
-        "https://tabulа.simondev.sk/c/7KX2M9QH", // Cyrillic "а"
-        "https://tabula%2Esimondev.sk/c/7KX2M9QH", "https://[::1]/c/7KX2M9QH",
-        "https://tabula.simondev.sk/c/7kx2m9qh", "https://tabula.simondev.sk/c/7KX2-M9QH", "https://tabula.simondev.sk/c/7KX2M9Q",
-        "https://tabula.simondev.sk/c/7KX2M9QHX", "https://tabula.simondev.sk/c/7KX2M9QH/", "https://tabula.simondev.sk/c/7KX2M9QH/x",
-        "https://tabula.simondev.sk/c/7KX2M9QH#frag", "https://tabula.simondev.sk/C/7KX2M9QH", "https://tabula.simondev.sk//c/7KX2M9QH",
-        "https://tabula.simondev.sk/c/../t#1.AAAA", "https://tabula.simondev.sk/c/%37KX2M9QH", "https://tabula.simondev.sk/c/",
-        "https://tabula.simondev.sk/t", "https://tabula.simondev.sk/t#", "https://tabula.simondev.sk/t/#1.AAAA",
-        "https://tabula.simondev.sk/T#1.AAAA", "https://tabula.simondev.sk/t#1.AA%41A", "https://tabula.simondev.sk/t#1.AA AA",
-        "https://tabula.simondev.sk/t#1.AAAA#x", "https://tabula.simondev.sk/t#1.AA=", "https://tabula.simondev.sk/t#1.AA\u0000",
-        "https://tabula.simondev.sk/t#1.AAÄA", "https://tabula.simondev.sk/x#1.AAAA", "https://tabula.simondev.sk",
-        "https://tabula.simondev.sk/", "https://tabula.simondev.sk/c/7KX2M9QH\u202E", "https://tabula.simondev.sk/c/7KX2\u200BM9QH")) rejectsHostileLinks(text)
+        "", "   ", "https://", "https:///c/7KX2M9QH", "tabula.simondev.app/c/7KX2M9QH",
+        "http://tabula.simondev.app/c/7KX2M9QH", "ftp://tabula.simondev.app/c/7KX2M9QH", "javascript:alert(1)",
+        "tabula://c/7KX2M9QH", "https:/tabula.simondev.app/c/7KX2M9QH", "https//tabula.simondev.app/c/7KX2M9QH",
+        "https://evil.com/c/7KX2M9QH", "https://tabula.simondev.app.evil.com/c/7KX2M9QH", "https://eviltabula.simondev.app/c/7KX2M9QH",
+        "https://evil.com#tabula.simondev.app/c/7KX2M9QH", "https://evil.com/https://tabula.simondev.app/c/7KX2M9QH",
+        "https://tabula.simondev.app@evil.com/c/7KX2M9QH", "https://evil.com@tabula.simondev.app/c/7KX2M9QH",
+        "https://user:pass@tabula.simondev.app/c/7KX2M9QH", "https://tabula.simondev.app:443/c/7KX2M9QH",
+        "https://tabula.simondev.app./c/7KX2M9QH", "https://tabula.simondev.app\\@evil.com/c/7KX2M9QH",
+        "https://tabulа.simondev.app/c/7KX2M9QH", // Cyrillic "а"
+        "https://tabula%2Esimondev.app/c/7KX2M9QH", "https://[::1]/c/7KX2M9QH",
+        "https://tabula.simondev.app/c/7kx2m9qh", "https://tabula.simondev.app/c/7KX2-M9QH", "https://tabula.simondev.app/c/7KX2M9Q",
+        "https://tabula.simondev.app/c/7KX2M9QHX", "https://tabula.simondev.app/c/7KX2M9QH/", "https://tabula.simondev.app/c/7KX2M9QH/x",
+        "https://tabula.simondev.app/c/7KX2M9QH#frag", "https://tabula.simondev.app/C/7KX2M9QH", "https://tabula.simondev.app//c/7KX2M9QH",
+        "https://tabula.simondev.app/c/../t#1.AAAA", "https://tabula.simondev.app/c/%37KX2M9QH", "https://tabula.simondev.app/c/",
+        "https://tabula.simondev.app/t", "https://tabula.simondev.app/t#", "https://tabula.simondev.app/t/#1.AAAA",
+        "https://tabula.simondev.app/T#1.AAAA", "https://tabula.simondev.app/t#1.AA%41A", "https://tabula.simondev.app/t#1.AA AA",
+        "https://tabula.simondev.app/t#1.AAAA#x", "https://tabula.simondev.app/t#1.AA=", "https://tabula.simondev.app/t#1.AA\u0000",
+        "https://tabula.simondev.app/t#1.AAÄA", "https://tabula.simondev.app/x#1.AAAA", "https://tabula.simondev.app",
+        "https://tabula.simondev.app/", "https://tabula.simondev.app/c/7KX2M9QH\u202E", "https://tabula.simondev.app/c/7KX2\u200BM9QH")) rejectsHostileLinks(text)
     }
 
     private fun rejectsHostileLinks(text: String) {
@@ -85,12 +85,12 @@ class ShareLinkTests {
 
     @Test fun rejectsOverlongLinks() {
         val body = "A".repeat(ShareLimits.maxLinkBytes)
-        failsWith(ShareError.InvalidLink) { ShareLink.parse("https://tabula.simondev.sk/t#1." + body) }
+        failsWith(ShareError.InvalidLink) { ShareLink.parse("https://tabula.simondev.app/t#1." + body) }
         val whitespace = " ".repeat(3 * ShareLimits.maxLinkBytes)
-        failsWith(ShareError.InvalidLink) { ShareLink.parse(whitespace + "https://tabula.simondev.sk/c/7KX2M9QH") }
+        failsWith(ShareError.InvalidLink) { ShareLink.parse(whitespace + "https://tabula.simondev.app/c/7KX2M9QH") }
         // The largest envelope the codec produces still parses.
         val maximal = "1." + "A".repeat(ShareLimits.maxEnvelopeBytes - 2)
-        ShareLink.parse("https://tabula.simondev.sk/t#" + maximal) shouldBe ShareLink.Inline(envelope = maximal)
+        ShareLink.parse("https://tabula.simondev.app/t#" + maximal) shouldBe ShareLink.Inline(envelope = maximal)
     }
 
     @Test fun rejectsInvalidDomains() {
@@ -105,8 +105,8 @@ class ShareLinkTests {
 
     @Test fun fuzzedLinksNeverCrash() {
         val rng = TestRNG(seed = 0x11AA)
-        val base = "https://tabula.simondev.sk/c/7KX2M9QH?q=1#x"
-        val pool = "htps:/#?.@%-_ABCXYZ0123456789tabula.simondev.sk\\ \t\u007F"
+        val base = "https://tabula.simondev.app/c/7KX2M9QH?q=1#x"
+        val pool = "htps:/#?.@%-_ABCXYZ0123456789tabula.simondev.app\\ \t\u007F"
         var accepted = 0
         repeat(2000) {
             val text = StringBuilder(base)
@@ -121,7 +121,7 @@ class ShareLinkTests {
             val link = try { ShareLink.parse(text.toString()) } catch (_: ShareError) { return@repeat }
             accepted += 1
             // Whatever is accepted is one of the two shapes on the configured host.
-            expect(link.urlString().startsWith("https://tabula.simondev.sk/c/") || link.urlString().startsWith("https://tabula.simondev.sk/t#"))
+            expect(link.urlString().startsWith("https://tabula.simondev.app/c/") || link.urlString().startsWith("https://tabula.simondev.app/t#"))
         }
         expect(accepted < 2000)
     }
