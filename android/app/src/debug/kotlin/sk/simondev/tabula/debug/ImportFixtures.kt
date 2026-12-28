@@ -20,6 +20,7 @@ import sk.simondev.tabula.design.ButtonRow
 import sk.simondev.tabula.design.Section
 import sk.simondev.tabula.imports.*
 import sk.simondev.tabula.logic.imports.ImportReview
+import sk.simondev.tabula.logic.imports.hasLessonsWithoutDay
 import sk.simondev.tabula.routing.AppRoute
 import sk.simondev.tabula.routing.AppTab
 import sk.simondev.tabula.routing.RoutePlacement
@@ -59,10 +60,10 @@ object ImportFixtures {
     fun model(context: Context, stage: Stage, step: ImportStep = ImportStep.reading, startsAtGrid: Boolean = false) =
         PhotoImportModel(stage, step, image(context), table(context), if (stage == Stage.Review) review(context) else null).also { it.startsAtGrid = startsAtGrid }
 
-    /** A calendar week: each lesson prints its own time, and the times overlap between days. */
-    fun week(context: Context): PhotoImportModel {
+    /** A calendar week: each lesson prints its own time, and the times overlap between days. [monday]: what was read above the first column. */
+    fun week(context: Context, monday: String = "Mon"): PhotoImportModel {
         fun line(text: String, x: Double, y: Double, width: Double, cell: NormalizedRect? = null) = RecognizedLine(text, NormalizedRect(x, y, width, .02), cell = cell)
-        val days = listOf("Mon", "Tue", "Wed", "Thu", "Fri").mapIndexed { index, day -> line(day, .1 + .18 * index, .05, .08) }
+        val days = listOf(monday, "Tue", "Wed", "Thu", "Fri").mapIndexed { index, day -> line(day, .1 + .18 * index, .05, .08) }
         val lessons = listOf(
             0 to listOf("Linear Algebra", "8:00 - 9:40", "A204"), 0 to listOf("Programming", "10:00 - 11:40", "PC 1"), 1 to listOf("Physics", "9:00 - 10:40", "B12"),
             2 to listOf("Linear Algebra", "8:30 - 10:10", "A204"), 3 to listOf("Physics", "9:00 - 11:30", "Lab 3"), 4 to listOf("English", "10:00 - 11:40", "J21"),
@@ -71,8 +72,9 @@ object ImportFixtures {
             texts.mapIndexed { row, text -> line(text, cell.x + .01, cell.y + .03 * row, .12, cell) }
         }
         val table = RecognizedTable(lines = days + lessons)
-        val review = ImportReview(TimetableImportParser.parse(table), "Semester 1")
-        return PhotoImportModel(Stage.Review, image = image(context), table = table, review = review).also { it.startsAtGrid = true }
+        val candidate = TimetableImportParser.parse(table)
+        val review = ImportReview(candidate, "Semester 1", hasLessonsWithoutDay = table.hasLessonsWithoutDay(candidate))
+        return PhotoImportModel(Stage.Review, image = image(context), table = table, review = review).also { it.startsAtGrid = monday == "Mon" }
     }
 }
 
@@ -84,6 +86,7 @@ val debugRoutes: List<AppRoute> = listOf(
     route("import.review") { context -> PhotoImportView(initial = { ImportFixtures.model(context, Stage.Review, startsAtGrid = true) }) },
     route("import.review-questions") { context -> PhotoImportView(initial = { ImportFixtures.model(context, Stage.Review) }) },
     route("import.review-week") { context -> PhotoImportView(initial = { ImportFixtures.week(context) }) },
+    route("import.review-lost-day") { context -> PhotoImportView(initial = { ImportFixtures.week(context, monday = "~") }) },
     route("import.edit") { context ->
         val review = ImportFixtures.review(context)
         ImportLessonEditor(review.lessons.firstOrNull { it.subject == "SAL" && it.span == 2 } ?: review.lessons[0], review.periods, 1) {}

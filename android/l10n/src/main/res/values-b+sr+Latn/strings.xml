@@ -778,8 +778,8 @@
     <string name="import_capture_file" formatted="false">"Izaberi fajl"</string>
     <string name="import_capture_footer" formatted="false">"Tekst se čita na ovom uređaju. Ništa se ne otprema."</string>
     <string name="import_capture_headline" formatted="false">"Od fotografije do rasporeda"</string>
-    <string name="import_capture_latinOnly" formatted="false">"Može da se pročita samo latinica. Rasporedi na ćirilici, grčkom, kineskom, japanskom i drugim pismima moraju da se unesu ručno."</string>
     <string name="import_capture_message" formatted="false">"Skenirajte odštampani raspored ili izaberite snimak ekrana ili PDF. Sve proveravate pre čuvanja."</string>
+    <string name="import_capture_noCyrillic" formatted="false">"Ćirilica ne može da se pročita. Rasporedi na ćirilici moraju da se unesu ručno."</string>
     <string name="import_capture_photo" formatted="false">"Izaberi fotografiju"</string>
     <string name="import_capture_scan" formatted="false">"Skeniraj dokument"</string>
     <string name="import_capture_title" formatted="false">"Uvezi raspored"</string>
@@ -815,6 +815,7 @@
     <string name="import_menu_photo" formatted="false">"Uvezi sa fotografije…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nije prepoznat nikakav tekst."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Vreme završetka je izračunato iz vremena početka."</string>
+    <string name="import_notice_lessonsWithoutDay" formatted="false">"Naziv jednog dana nije mogao da se pročita, pa neki časovi mogu da nedostaju ili da budu u pogrešnom danu. Uporedite sa slikom."</string>
     <string name="import_notice_noDaysFound" formatted="false">"Nisu pronađeni nazivi dana, pa ništa nije moglo da se uveze."</string>
     <string name="import_notice_timesAssumed" formatted="false">"Vreme časova nije bilo odštampano, pa je korišćeno podrazumevano od 8:00. Proverite ga."</string>
     <string name="import_notice_weekRotationDetected" formatted="false">"Dani se ponavljaju, pa je raspored pročitan kao sedmica A i sedmica B. Proverite koja je sedmica A."</string>

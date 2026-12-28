@@ -44,6 +44,8 @@ data class ImportReview(
     /** The new timetable's name (the user can edit it before approving). */
     val timetableName: String,
     val emoji: String? = null,
+    /** A weekday was not read (`hasLessonsWithoutDay`): lessons may be missing or on the wrong day. */
+    val hasLessonsWithoutDay: Boolean = false,
 ) {
     // Reading
 

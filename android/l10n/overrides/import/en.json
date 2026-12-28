@@ -1,4 +1,5 @@
 {
- "import.capture.latinOnly": "Only Latin letters can be read. Timetables in Cyrillic, Greek, Chinese, Japanese and other scripts have to be entered by hand.",
+ "import.capture.noCyrillic": "Cyrillic cannot be read. Timetables in Cyrillic have to be entered by hand.",
+ "import.notice.lessonsWithoutDay": "A day name could not be read, so some lessons may be missing or on the wrong day. Compare with the image.",
  "share.import.link.paste": "Paste"
 }

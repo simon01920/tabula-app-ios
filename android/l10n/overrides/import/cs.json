@@ -1,4 +1,5 @@
 {
- "import.capture.latinOnly": "Přečíst lze jen latinku. Rozvrhy v cyrilici, řečtině, čínštině, japonštině a dalších písmech je třeba zadat ručně.",
+ "import.capture.noCyrillic": "Cyrilici přečíst nelze. Rozvrhy v cyrilici je třeba zadat ručně.",
+ "import.notice.lessonsWithoutDay": "Název jednoho dne se nepodařilo přečíst, proto mohou některé hodiny chybět nebo být ve špatný den. Porovnejte je s obrázkem.",
  "share.import.link.paste": "Vložit"
 }

@@ -802,8 +802,8 @@
     <string name="import_capture_file" formatted="false">"Vybrať súbor"</string>
     <string name="import_capture_footer" formatted="false">"Text sa číta na tomto zariadení. Nič sa neodosiela."</string>
     <string name="import_capture_headline" formatted="false">"Z fotky rozvrh"</string>
-    <string name="import_capture_latinOnly" formatted="false">"Prečítať sa dá iba latinka. Rozvrhy v cyrilike, gréčtine, čínštine, japončine a iných písmach treba zadať ručne."</string>
     <string name="import_capture_message" formatted="false">"Naskenujte vytlačený rozvrh alebo vyberte snímku obrazovky či PDF. Všetko skontrolujete pred uložením."</string>
+    <string name="import_capture_noCyrillic" formatted="false">"Cyrilika sa nedá prečítať. Rozvrhy v cyrilike treba zadať ručne."</string>
     <string name="import_capture_photo" formatted="false">"Vybrať fotku"</string>
     <string name="import_capture_scan" formatted="false">"Skenovať dokument"</string>
     <string name="import_capture_title" formatted="false">"Importovať rozvrh"</string>
@@ -840,6 +840,7 @@
     <string name="import_menu_photo" formatted="false">"Importovať z fotky…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nerozpoznal sa žiadny text."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Časy konca sa odvodili zo začiatkov."</string>
+    <string name="import_notice_lessonsWithoutDay" formatted="false">"Názov jedného dňa sa nepodarilo prečítať, preto môžu niektoré hodiny chýbať alebo byť v nesprávny deň. Porovnajte ich s obrázkom."</string>
     <string name="import_notice_noDaysFound" formatted="false">"Nenašli sa názvy dní, preto sa nedalo nič importovať."</string>
     <string name="import_notice_timesAssumed" formatted="false">"Časy hodín neboli vytlačené, preto sa použili predvolené časy od 8:00. Skontrolujte ich."</string>
     <string name="import_notice_weekRotationDetected" formatted="false">"Dni sa opakujú, preto sa rozvrh načítal ako týždeň A a týždeň B. Skontrolujte, ktorý týždeň je A."</string>

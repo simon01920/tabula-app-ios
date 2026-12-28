@@ -22,7 +22,7 @@ class ImportImageEvalTests {
 
     private val directory = File(Golden.fixtures, "import-images")
 
-    private fun truth(): Map<String, List<TruthLesson>> {
+    private fun truth(directory: File): Map<String, List<TruthLesson>> {
         val json = TabulaJSON.parse(File(directory, "truth.json").readBytes()) as JSONValue.Object
         fun minutes(value: JSONValue?) = (value as? JSONValue.Text)?.value?.split(':')?.let { (hour, minute) -> hour.toInt() * 60 + minute.toInt() }
         return json.members.toSortedMap().mapValues { (_, lessons) ->
@@ -42,7 +42,7 @@ class ImportImageEvalTests {
     private class Score(val truth: Int, val slot: Int, val correct: Int, val extra: Int, val flagged: Int, val flaggedWrong: Int, val wrong: List<String>)
 
     /** Scores `<name>.json` in [ocr] for every picture that has one. */
-    private fun score(ocr: File): Map<String, Score> = truth().filterKeys { File(ocr, "$it.json").exists() }.mapValues { (name, truth) ->
+    private fun score(ocr: File, pictures: File = directory): Map<String, Score> = truth(pictures).filterKeys { File(ocr, "$it.json").exists() }.mapValues { (name, truth) ->
         var slot = 0
         var correct = 0
         var flagged = 0
@@ -91,10 +91,10 @@ class ImportImageEvalTests {
         expect(extra <= 3)
     }
 
-    /** Prints the score of what the Android app read: `TABULA_OCR=<dir of android/tools/import-eval.sh>`. */
+    /** Prints the score of what the Android app read: `TABULA_OCR=<dir of android/tools/import-eval.sh>`, `TABULA_PICTURES=<dir with truth.json>` for other pictures. */
     @Test @EnabledIfEnvironmentVariable(named = "TABULA_OCR", matches = ".+")
     fun androidOCR() {
-        val scores = score(File(System.getenv("TABULA_OCR")))
+        val scores = score(File(System.getenv("TABULA_OCR")), System.getenv("TABULA_PICTURES")?.let(::File) ?: directory)
         for ((name, score) in scores) {
             println("PICTURE | $name | ${score.truth} | ${score.slot} | ${score.correct} | ${score.extra} | ${score.flagged} | ${score.flaggedWrong} |")
             for (line in score.wrong) println("WRONG $name: $line")

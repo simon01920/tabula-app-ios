@@ -802,8 +802,8 @@
     <string name="import_capture_file" formatted="false">"Vybrat soubor"</string>
     <string name="import_capture_footer" formatted="false">"Text se čte na tomto zařízení. Nic se neodesílá."</string>
     <string name="import_capture_headline" formatted="false">"Z fotky rozvrh"</string>
-    <string name="import_capture_latinOnly" formatted="false">"Přečíst lze jen latinku. Rozvrhy v cyrilici, řečtině, čínštině, japonštině a dalších písmech je třeba zadat ručně."</string>
     <string name="import_capture_message" formatted="false">"Naskenujte vytištěný rozvrh, nebo vyberte snímek obrazovky či PDF. Vše zkontrolujete před uložením."</string>
+    <string name="import_capture_noCyrillic" formatted="false">"Cyrilici přečíst nelze. Rozvrhy v cyrilici je třeba zadat ručně."</string>
     <string name="import_capture_photo" formatted="false">"Vybrat fotku"</string>
     <string name="import_capture_scan" formatted="false">"Skenovat dokument"</string>
     <string name="import_capture_title" formatted="false">"Importovat rozvrh"</string>
@@ -840,6 +840,7 @@
     <string name="import_menu_photo" formatted="false">"Importovat z fotky…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nebyl rozpoznán žádný text."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Časy konce byly odvozeny ze začátků."</string>
+    <string name="import_notice_lessonsWithoutDay" formatted="false">"Název jednoho dne se nepodařilo přečíst, proto mohou některé hodiny chybět nebo být ve špatný den. Porovnejte je s obrázkem."</string>
     <string name="import_notice_noDaysFound" formatted="false">"Nenašly se názvy dnů, proto nešlo nic importovat."</string>
     <string name="import_notice_timesAssumed" formatted="false">"Časy hodin nebyly vytištěny, proto se použily výchozí časy od 8:00. Zkontrolujte je."</string>
     <string name="import_notice_weekRotationDetected" formatted="false">"Dny se opakují, proto se rozvrh načetl jako týden A a týden B. Zkontrolujte, který týden je A."</string>

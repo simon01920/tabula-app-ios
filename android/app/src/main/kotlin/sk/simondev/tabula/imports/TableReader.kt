@@ -6,6 +6,9 @@ import androidx.core.graphics.scale
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizerOptionsInterface
+import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
+import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -13,31 +16,62 @@ import kotlinx.coroutines.withContext
 import sk.simondev.tabula.core.imports.*
 import sk.simondev.tabula.logic.imports.OCRReading
 import sk.simondev.tabula.logic.imports.OCRWord
+import sk.simondev.tabula.logic.imports.repairingWeekday
 import java.util.concurrent.ExecutionException
 import kotlin.math.roundToInt
 
 /**
  * The text recognition of the photo import (Swift `VisionTableReader`): one upright picture in, one [RecognizedTable] out.
- *   1. ML Kit with the Latin model shipped in the app (nothing leaves the device) → words and lines, once over the page and once per quarter
- *      ([OCRTiles]: small codes need the zoom).
+ *   1. ML Kit with a model shipped in the app (nothing leaves the device) → words and lines, once over the page and once per quarter
+ *      ([OCRTiles]: small codes need the zoom). The model is the one of the app's language; the others are tried when it finds no weekdays or
+ *      weekdays of another script.
  *   2. [CellRegions] finds the cell around every line in the pixels.
+ *   3. A misread weekday is repaired ([repairingWeekday]).
  */
 object TableReader {
     class NothingFound : Exception()
 
-    /** Reads [image]. Throws [NothingFound] when there is no text. */
-    suspend fun read(image: Bitmap): RecognizedTable = withContext(Dispatchers.Default) {
-        val readings = readings(image)
-        val lines = OCRReading.lines(readings.first().second, readings.drop(1))
+    internal enum class Script { Latin, Japanese, Chinese }
+
+    internal fun script(language: String?) = when (language?.substringBefore('-')) { "ja" -> Script.Japanese; "zh" -> Script.Chinese; else -> Script.Latin }
+
+    /** The script the weekday names are in: both models read "月" and "星期一", but each only its own form of 語 / 语. Null: any model does. */
+    private fun called(labels: List<RecognizedLine>): Script? = when {
+        labels.any { line -> line.text.any { it in "星周週礼禮" } } -> Script.Chinese
+        labels.any { line -> line.text.any { it in "月火水木金土日" } } -> Script.Japanese
+        else -> null
+    }
+
+    /** Reads [image]; [language] is the app's. Throws [NothingFound] when there is no text. */
+    suspend fun read(image: Bitmap, language: String?): RecognizedTable = withContext(Dispatchers.Default) {
+        val own = script(language)
+        var lines = emptyList<RecognizedLine>()
+        var weekdays = -1
+        val scripts = (listOf(own) + (Script.entries - own)).toMutableList()
+        while (scripts.isNotEmpty()) {
+            val script = scripts.removeAt(0)
+            val readings = readings(image, script)
+            val read = OCRReading.lines(readings.first().second, readings.drop(1))
+            val labels = ImportVocabulary.dayLabels(read).labels
+            val called = called(labels)
+            if (labels.size > weekdays || (labels.size == weekdays && script == called)) { lines = read; weekdays = labels.size }
+            if (labels.size >= 3 && called !in scripts) break
+            if (called != null && scripts.remove(called)) scripts.add(0, called)
+        }
         if (lines.isEmpty()) throw NothingFound()
         val table = RecognizedTable(pageWidth = image.width.toDouble(), pageHeight = image.height.toDouble(), lines = lines)
         ensureActive()
-        pixels(image)?.let { CellRegions.attach(table, it) } ?: table
+        (pixels(image)?.let { CellRegions.attach(table, it) } ?: table).repairingWeekday()
     }
 
     /** What the recogniser sees in the whole page (first) and in each quarter. */
-    internal suspend fun readings(image: Bitmap): List<Pair<NormalizedRect, OCRReading>> = withContext(Dispatchers.Default) {
-        TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).use { recognizer ->
+    internal suspend fun readings(image: Bitmap, script: Script): List<Pair<NormalizedRect, OCRReading>> = withContext(Dispatchers.Default) {
+        val options: TextRecognizerOptionsInterface = when (script) {
+            Script.Latin -> TextRecognizerOptions.DEFAULT_OPTIONS
+            Script.Japanese -> JapaneseTextRecognizerOptions.Builder().build()
+            Script.Chinese -> ChineseTextRecognizerOptions.Builder().build()
+        }
+        TextRecognition.getClient(options).use { recognizer ->
             fun words(bitmap: Bitmap): OCRReading {
                 val text = Tasks.await(recognizer.process(InputImage.fromBitmap(bitmap, 0)))
                 val lines = text.textBlocks.flatMap { it.lines }.map { line ->

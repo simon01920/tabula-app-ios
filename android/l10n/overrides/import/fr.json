@@ -1,4 +1,5 @@
 {
- "import.capture.latinOnly": "Seuls les caractères latins peuvent être lus. Les emplois du temps en cyrillique, grec, chinois, japonais ou d’autres écritures doivent être saisis à la main.",
+ "import.capture.noCyrillic": "L’alphabet cyrillique ne peut pas être lu. Les emplois du temps en cyrillique doivent être saisis à la main.",
+ "import.notice.lessonsWithoutDay": "Le nom d’un jour n’a pas pu être lu : des cours peuvent manquer ou être au mauvais jour. Comparez avec l’image.",
  "share.import.link.paste": "Coller"
 }

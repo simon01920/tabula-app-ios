@@ -27,6 +27,8 @@ dependencies {
     implementation(libs.play.auth) // Google Drive sync: AuthorizationClient
     implementation(libs.play.wearable) // the snapshot for a Wear OS watch
     implementation(libs.mlkit.text)
+    implementation(libs.mlkit.text.japanese)
+    implementation(libs.mlkit.text.chinese)
     implementation(libs.mlkit.barcode)
     implementation(libs.mlkit.docscan)
     implementation(libs.zxing.core)

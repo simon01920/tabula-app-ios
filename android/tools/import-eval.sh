@@ -25,7 +25,7 @@ for f in "${PICTURES:-$here/../Packages/TimetableCore/Tests/Fixtures/import-imag
 a shell "chmod 666 $tmp/*"
 app rm -rf $dir; app mkdir -p $dir; app sh -c "'cp $tmp/* $dir/'"
 a shell am start -W -n $pkg/.MainActivity --es TabulaScreen debug.import-eval --es TabulaSeed secondary > /dev/null
-for _ in $(seq 150); do
+for _ in $(seq 280); do
   if app ls $dir/done.txt > /dev/null 2>&1; then break; fi
   if [ -z "$(a shell pidof $pkg | tr -d '\r')" ]; then echo CRASHED; a logcat -d -b crash | tail -30; exit 1; fi
   sleep 2
