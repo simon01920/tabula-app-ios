@@ -78,7 +78,7 @@ private fun withSchemaVersion(version: Int): (File) -> String = { file ->
 }
 
 @Composable
-private fun Probe(title: String, value: String, isError: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+internal fun Probe(title: String, value: String, isError: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
     Text(title, font = Font.subheadline.semibold())
     Text(value, font = Font.footnote.monospaced(), color = if (isError) Color.red else Color.secondary)
 }
@@ -140,6 +140,8 @@ fun DeveloperScreen() {
                 ButtonRow("Set tabula.json back to schema v1 (→ editable)", { run(withSchemaVersion(1)) })
                 faultMessage?.let { Probe("Result", it) }
             }
+            ReminderDebugSection()
+            LiveActivityDebugSection()
         }
     }
     ConfirmationDialog(
