@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.net.Uri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -103,7 +104,7 @@ fun CalendarLinkView(isLoading: Boolean, open: (String) -> Unit, onProblem: (ICS
             Form {
                 Section(l10n("import.calendar.link.field"), l10n("import.calendar.link.footer")) {
                     TextField(
-                        text, { text = it }, l10n("import.calendar.link.field"),
+                        text, { text = it }, l10n("import.calendar.link.field"), Modifier.fillMaxWidth(),
                         keyboard = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, KeyboardType.Uri, ImeAction.Go), onSubmit = ::submit,
                     )
                     Button(l10n("share.import.link.paste"), { context.clipboardText()?.let { text = it } }, icon = "doc.on.clipboard", style = ButtonStyle.BorderedProminent)

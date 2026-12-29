@@ -246,7 +246,7 @@ Differences:
   change its settings, and a rule deleted or disabled in the system settings turns our switch off. Do Not Disturb ended by hand stays off until the next
   lesson. Without the access or (Android 12) exact alarms the phone is not silenced and the page says why.
   **Known limit:** after a force stop in the middle of a lesson nothing of the app runs, so Do Not Disturb stays on until the app is opened or the user
-  ends it. After a restart it comes back with the first unlock.
+  ends it; the same after "Clear storage", which also takes the access away. A restart keeps the state until the first unlock, then it is right again.
 - The access page of Android 12 and newer lists all apps; the page of one app is no public API.
 - `HttpsFetch` and `ShareServiceClient` share their connection. `InputStream.readNBytes` exists only from Android 13: use `readAtMost`.
 - Calendar file: the file picker shows every file, because many apps and drives name no type for `.ics`. "Paste" is a normal button (Android tells the user
