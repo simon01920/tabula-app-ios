@@ -1983,5 +1983,6 @@ object L10nTable {
         m["settings.quiet.phone.toggle"] = R.string.settings_quiet_phone_toggle
         m["settings.quiet.rule.name"] = R.string.settings_quiet_rule_name
         m["settings.quiet.rule.trigger"] = R.string.settings_quiet_rule_trigger
+        m["system.search"] = R.string.system_search
     }
 }

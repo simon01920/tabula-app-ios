@@ -29,6 +29,16 @@ Everything here was built and tried on emulators only. Tick, or note what you sa
 - [ ] D4 Export PDF, Excel, calendar; open them in other apps.
 - [ ] D5 Make a backup on the iPhone and restore it on Android, and the other way round.
 
+## G. Holidays, calendar import, quiet lessons
+- [ ] G1 Terms & Holidays › Find Holidays for My Country: Slovakia and your region. Dates match your school; Add, then Save. No lessons on those days.
+- [ ] G2 The same in flight mode: a clear message, nothing lost.
+- [ ] G3 Import › Calendar File with a real file of your university, then Calendar Link. Compare one week with the original.
+- [ ] G4 Settings › Reminders › Quiet During Lessons › Do Not Disturb during lessons: allow the access; the phone is silent in the lesson and rings in the break, with the screen off and the app closed.
+- [ ] G5 End Do Not Disturb by hand in a lesson: it stays off, and comes back with the next lesson.
+- [ ] G6 A loud alarm rings during a lesson. Calls follow your own Do Not Disturb settings.
+- [ ] G7 Restart the phone in a lesson: silent again after the first unlock. Samsung and Xiaomi: check G4 for a whole day.
+- [ ] G8 Quick Settings: add the tile "Add Homework"; tap it unlocked and on the lock screen.
+
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
 - [ ] E2 Change a lesson on the phone with the watch app closed: the complication and the tile follow.

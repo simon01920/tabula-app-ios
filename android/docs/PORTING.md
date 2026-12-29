@@ -101,6 +101,8 @@ for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never 
 | iCloud / CKSyncEngine | Google Drive app-data folder behind the same transport seam (`CloudSync` in core) |
 | Share sheet, Files, Photos picker, QuickLook | Android share sheet, document picker, photo picker, `ACTION_VIEW` |
 | Universal links | App Links with the same domain and paths |
+| Focus filter, "Silence the whole iPhone" steps | "Silence This Phone": Do Not Disturb by a rule of our own (`PhoneSilence`) |
+| Control Centre control "Add Homework" | Quick Settings tile (`AddHomeworkTileService`) |
 | Settings > App | Android app settings, notification channel settings |
 | WatchConnectivity | Wearable Data Layer |
 
@@ -237,3 +239,17 @@ Differences:
 - Acknowledgments lists the bundled notices (`assets/licenses`), since Android ships third-party fonts and libraries.
 - Loud alarms have no permission prompt: switching them on opens the system page for exact or full-screen alarms.
 - Quick entry: "More Options" opens the full editor as a large sheet on top (the sheet cannot resize itself).
+
+## Holidays, calendar import, quiet lessons
+- Silence This Phone: a device-only switch (not in backups or sync) with a Do Not Disturb rule "Lessons". Exact alarms at the lesson boundaries switch it;
+  the lessons of the next 14 days are kept beside the reminders and planned again with them. The rule is made once and then belongs to the user: we never
+  change its settings, and a rule deleted or disabled in the system settings turns our switch off. Do Not Disturb ended by hand stays off until the next
+  lesson. Without the access or (Android 12) exact alarms the phone is not silenced and the page says why.
+  **Known limit:** after a force stop in the middle of a lesson nothing of the app runs, so Do Not Disturb stays on until the app is opened or the user
+  ends it. After a restart it comes back with the first unlock.
+- The access page of Android 12 and newer lists all apps; the page of one app is no public API.
+- `HttpsFetch` and `ShareServiceClient` share their connection. `InputStream.readNBytes` exists only from Android 13: use `readAtMost`.
+- Calendar file: the file picker shows every file, because many apps and drives name no type for `.ics`. "Paste" is a normal button (Android tells the user
+  that the clipboard was read). A spinner covers the page as on iOS; Back stops the download.
+- `HolidayLookupView` gets `onAdd` instead of a binding to the draft. Country and region search ignores accents with `ImportText.fold`.
+- "Add Homework" has no Lock Screen widget: phones with Android 12 to 16 have no such place. The tile asks to unlock first.

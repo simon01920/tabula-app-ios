@@ -20,15 +20,16 @@ import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.environment.appNavigation
 import sk.simondev.tabula.routing.AppTab
+import sk.simondev.tabula.sharing.ShareImportPreview
 
 /**
  * "Import Timetable" from a photo, scan or PDF (onboarding, the timetables manager, the Timetable menu, Settings › Import):
- * capture → (PDF page) → processing → review → Approve → `ShareImportPreview`. While the review holds edits, a swipe does not close it and a deep
- * link waits. [profile]: the school type chosen in onboarding. [initial]: a later stage (screenshot routes). [extra]: more capture sections.
+ * capture → (PDF page) → processing → review → Approve → `ShareImportPreview`; capture → calendar file or link → `ShareImportPreview`. While the review holds edits, a swipe does not close it and a deep
+ * link waits. [profile]: the school type chosen in onboarding. [initial], [enteringLink]: a later stage (screenshot routes). [extra]: more capture sections.
  */
 @Composable
 fun PhotoImportView(
-    profile: UserProfile? = null, initial: () -> PhotoImportModel = { PhotoImportModel() },
+    profile: UserProfile? = null, initial: () -> PhotoImportModel = { PhotoImportModel() }, enteringLink: Boolean = false,
     extra: @Composable (start: (PhotoImportModel.Source) -> Unit) -> Unit = {},
 ) {
     val model = appModel
@@ -36,6 +37,7 @@ fun PhotoImportView(
     val dismiss = LocalDismiss.current
     val context = LocalContext.current
     val flow = remember(calculation = initial)
+    var isEnteringLink by remember { mutableStateOf(enteringLink) }
     DisposableEffect(flow) { onDispose(flow::close) }
 
     val defaultName = l10n("import.review.defaultName")
@@ -52,31 +54,50 @@ fun PhotoImportView(
         if (uri != null) flow.open(context, uri, options())
     }
 
+    val breakName = l10n("editor.breaks.kind.noSchool")
+    fun openCalendar(source: CalendarImport.Source) = flow.open(
+        context, source,
+        CalendarImport.Options(model.calendarContext, model.today, model.formatter.locale.language, defaultName, breakName),
+    )
+    val chooseCalendar = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) openCalendar(CalendarImport.Source.File(uri))
+    }
+
     val stage = flow.stage
     InteractiveDismissDisabled(stage == PhotoImportModel.Stage.Review || stage == PhotoImportModel.Stage.Processing)
     ProtectsUnsavedWork(stage == PhotoImportModel.Stage.Review)
     val cancel: @Composable () -> Unit = {
         ToolbarButton(null, l10n("editor.common.cancel"), { if (flow.stage == PhotoImportModel.Stage.Processing) flow.cancel() else dismiss() })
     }
+    val finish = { imported: Boolean ->
+        if (imported) navigation.selectedTab = AppTab.timetable
+        dismiss()
+    }
     NavigationStack {
+        NavigationDestination(if (isEnteringLink && stage == PhotoImportModel.Stage.Capture) Unit else null, {
+            isEnteringLink = false
+            if (flow.isOpeningFile) flow.cancel()   // Back stops the download
+        }) {
+            CalendarLinkView(flow.isOpeningFile, { openCalendar(CalendarImport.Source.Link(it)) }) { flow.problemKey = it.l10nKey }
+        }
         when (stage) {
             PhotoImportModel.Stage.Capture -> NavigationPage(l10n("import.capture.title"), leading = cancel) {
                 Disabled(flow.isOpeningFile) {
                     ImportCaptureChoices(
                         scan, { choosePhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                         { chooseFile.launch(arrayOf("image/*", "application/pdf")) },
+                        // Many apps and drives name no type for an .ics file, so every file can be chosen; the reader says when it is none.
+                        { chooseCalendar.launch(arrayOf("text/calendar", "*/*")) }, { isEnteringLink = true },
                     ) { extra(::start) }
                 }
-                if (flow.isOpeningFile) Box(Modifier.fillMaxSize(), Alignment.Center) { ProgressView(size = ControlSize.Large) }
+                if (flow.isOpeningFile && !isEnteringLink) Box(Modifier.fillMaxSize(), Alignment.Center) { ProgressView(size = ControlSize.Large) }
             }
             is PhotoImportModel.Stage.ChoosingPage -> NavigationPage(l10n("import.pdf.pages.title"), leading = cancel, background = Color.systemBackground) {
                 ImportPDFPagePicker(stage.pdf, stage.pageCount) { start(PhotoImportModel.Source.Pdf(stage.pdf, it)) }
             }
             PhotoImportModel.Stage.Processing -> NavigationPage(l10n("import.processing.title"), leading = cancel) { ImportProcessingView(flow.image, flow.step) }
-            PhotoImportModel.Stage.Review -> ImportReviewScreen(flow, profile, cancel) { imported ->
-                if (imported) navigation.selectedTab = AppTab.timetable
-                dismiss()
-            }
+            PhotoImportModel.Stage.Review -> ImportReviewScreen(flow, profile, cancel, finish)
+            is PhotoImportModel.Stage.Calendar -> ShareImportPreview(l10n("import.approve.title"), stage.calendar.resolved, profile, cancel, stage.calendar.notices, finish)
         }
     }
     val problem = flow.problemKey
@@ -85,7 +106,9 @@ fun PhotoImportView(
 
 /** The first screen: what the import does and the sources. */
 @Composable
-private fun ImportCaptureChoices(scan: (() -> Unit)?, choosePhoto: () -> Unit, chooseFile: () -> Unit, extra: @Composable () -> Unit) = Form {
+private fun ImportCaptureChoices(
+    scan: (() -> Unit)?, choosePhoto: () -> Unit, chooseFile: () -> Unit, chooseCalendar: () -> Unit, enterLink: () -> Unit, extra: @Composable () -> Unit,
+) = Form {
     // At accessibility sizes the sources come first: the intro alone would fill the screen.
     if (!AdaptiveLayout.isStacked) Intro()
     Section(footerContent = {
@@ -97,6 +120,10 @@ private fun ImportCaptureChoices(scan: (() -> Unit)?, choosePhoto: () -> Unit, c
         if (scan != null) ButtonRow(l10n("import.capture.scan"), scan, icon = "doc.viewfinder")
         ButtonRow(l10n("import.capture.photo"), choosePhoto, icon = "photo.on.rectangle")
         ButtonRow(l10n("import.capture.file"), chooseFile, icon = "folder")
+    }
+    Section(l10n("import.calendar.header"), l10n("import.calendar.footer")) {
+        ButtonRow(l10n("import.calendar.file"), chooseCalendar, icon = "calendar")
+        ButtonRow(l10n("import.calendar.link"), enterLink, icon = "link")
     }
     if (AdaptiveLayout.isStacked) Intro()
     extra()

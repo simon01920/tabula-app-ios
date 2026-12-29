@@ -122,7 +122,7 @@ private fun TimetablesManagerContent(embedded: Boolean) {
                     }
                 }
             }
-            Section { ButtonRow(l10n("import.entry.photoOrPDF"), { importingPhoto = true }, icon = "doc.viewfinder", enabled = !model.isReadOnly && database != null) }
+            Section { ButtonRow(l10n("import.entry.any"), { importingPhoto = true }, icon = "doc.viewfinder", enabled = !model.isReadOnly && database != null) }
         }
     }
     if (embedded) NavigationDestination(editing, { editing = null }) { TimetableEditorView(it, embedded = true) }

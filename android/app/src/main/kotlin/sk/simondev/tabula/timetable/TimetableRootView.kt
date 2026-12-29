@@ -230,7 +230,7 @@ private fun MenuScope.OptionsMenu(
     MenuSection {
         MenuItem(l10n("share.menu.share"), "square.and.arrow.up") { actions.share() }
         MenuItem(l10n("export.menu"), "arrow.up.doc") { actions.export() }
-        MenuItem(l10n("import.menu.photo"), "doc.viewfinder", !model.isReadOnly) { actions.importPhoto() }
+        MenuItem(l10n("import.entry.any"), "doc.viewfinder", !model.isReadOnly) { actions.importPhoto() }
     }
 }
 

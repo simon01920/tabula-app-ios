@@ -2,6 +2,7 @@ package sk.simondev.tabula.logic.formatting
 
 import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.calendar.LocalDate
+import sk.simondev.tabula.core.calendar.LocalDateRange
 import sk.simondev.tabula.core.calendar.LocalTime
 import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.AppSettings
@@ -92,6 +93,12 @@ class TimetableFormatter(locale: Locale, hourCycle: HourCycle, val timeZone: Zon
     /** A date without the year when it falls in [today]'s year, with the year otherwise. */
     fun contextualDate(date: LocalDate, today: LocalDate, style: ContextualDateStyle = ContextualDateStyle.full): String =
         date(date, if (date.year == today.year) style.skeleton else "y" + style.skeleton)
+
+    /** "Dec 23, 2026 – Jan 7, 2027" (the locale's interval pattern). */
+    fun dateRange(range: LocalDateRange): String {
+        fun midnight(date: LocalDate) = date.java.atStartOfDay(ZoneOffset.UTC).toInstant()
+        return formats.interval("yMMMd", midnight(range.start), midnight(maxOf(range.start, range.end)), ZoneOffset.UTC, locale)
+    }
 
     /** Date and time of [instant] in [timeZone]: "October 13, 2026 at 10:20 AM", or "Oct 13, 2026 at …" when [abbreviated]. */
     fun dateTime(instant: Instant, abbreviated: Boolean = false): String =

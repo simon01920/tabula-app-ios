@@ -58,6 +58,12 @@ class TimetableFormatterTests {
         formatter("sk-SK").time(Instant.ofEpochSecond(1_792_891_800)) shouldBe "2:30"
     }
 
+    @Test fun dateRangeNamesBothDaysAndYears() {
+        val range = LocalDateRange(LocalDate.parse("2026-12-23")!!, LocalDate.parse("2027-01-07")!!)
+        plain(formatter("en-US").dateRange(range)) shouldBe "Dec 23, 2026 – Jan 7, 2027"
+        plain(formatter("sk-SK").dateRange(range)) shouldBe "23. 12. 2026 – 7. 1. 2027"
+    }
+
     @Test fun wallClockTimesIgnoreDST() {
         plain(formatter("sk-SK").timeRange(time("08:55"), time("09:40"))) shouldBe "8:55 – 9:40"
         plain(formatter("en-US").timeRange(time("08:55"), time("09:40"))) shouldBe "8:55 – 9:40 AM"

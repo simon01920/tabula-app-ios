@@ -6,6 +6,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -33,7 +39,10 @@ fun SettingsAboutView() {
                     LinkRow(l10n("settings.about.rate"), "star") { context.startSafely(Intent(Intent.ACTION_VIEW, url.toUri())) }
                 }
             }
-            Section(header = l10n("settings.about.privacy.title")) { Text(l10n("settings.about.privacy.body")) }
+            Section(header = l10n("settings.about.privacy.title")) {
+                Text(l10n("settings.about.privacy.body"))
+                Text(l10n("settings.about.privacy.online"))
+            }
             Section {
                 NavigationLink({ AcknowledgementsPage() }) { Label(l10n("settings.about.acknowledgements.title"), "doc.text") }
             }
@@ -61,6 +70,7 @@ private fun AcknowledgementsPage() {
     NavigationPage(l10n("settings.about.acknowledgements.title")) {
         Form {
             Section(footer = "$apacheLibraries: Apache License 2.0") { Text(l10n("settings.about.acknowledgements.body2")) }
+            Section { Text(markdownLinks(l10n("settings.about.acknowledgements.holidays"))) }
             if (notices.isNotEmpty()) Section {
                 for (file in notices) {
                     val name = file.removeSuffix(".txt")
@@ -68,6 +78,21 @@ private fun AcknowledgementsPage() {
                 }
             }
         }
+    }
+}
+
+/** `[text](address)` as links, the only Markdown in the catalog. */
+@Composable
+private fun markdownLinks(text: String): AnnotatedString {
+    val style = TextLinkStyles(SpanStyle(color = Color.ink))
+    return buildAnnotatedString {
+        var end = 0
+        for (link in Regex("\\[(.+?)]\\((.+?)\\)").findAll(text)) {
+            append(text, end, link.range.first)
+            withLink(LinkAnnotation.Url(link.groupValues[2], style)) { append(link.groupValues[1]) }
+            end = link.range.last + 1
+        }
+        append(text, end, text.length)
     }
 }
 

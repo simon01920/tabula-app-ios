@@ -76,6 +76,10 @@ private fun TermsFormContent(draft: TermsDraft, edit: ((TermsDraft) -> TermsDraf
         }
         val name = l10n("editor.breaks.defaultName")
         ButtonRow(l10n("editor.breaks.add"), { val id = SystemIDGenerator().next<CalendarBreak>(); edit { it.addingBreak(name, BreakKind.holiday, nextStart(it.breaks.map { b -> b.range.end }), id) } }, TallTapRow, icon = "plus.circle")
+        val model = appModel
+        NavigationLink({ HolidayLookupView({ holidayLookup(draft, model) }) { found -> edit { it.addingBreaks(found) } } }, TallTapRow) {
+            Label(l10n("holidays.open"), "magnifyingglass")
+        }
     }
 }
 

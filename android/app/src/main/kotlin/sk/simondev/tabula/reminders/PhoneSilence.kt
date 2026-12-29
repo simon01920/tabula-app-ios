@@ -64,6 +64,7 @@ class PhoneSilence(private val context: Context) {
             null
         }
         arm(next)
+        if (isWanted || preferences.contains(ruleKey)) Log.i("Tabula", "silence ${next ?: "off"}, access $hasAccess, exact $isExact")
     }
 
     private fun apply(now: Instant): SilenceState? {
@@ -109,7 +110,7 @@ class PhoneSilence(private val context: Context) {
         alarmManager.cancel(backup)
         val next = state?.next ?: return
         alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.toEpochMilli(), exact)
-        if (state.isOn) alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.toEpochMilli(), backup)
+        if (state.isOn) alarmManager.setWindow(AlarmManager.RTC_WAKEUP, next.toEpochMilli(), Duration.ofMinutes(10).toMillis(), backup)
     }
 
     private fun windows(): List<DateInterval> = preferences.getString(windowsKey, null).orEmpty().split(',').filter { it.isNotEmpty() }.map {

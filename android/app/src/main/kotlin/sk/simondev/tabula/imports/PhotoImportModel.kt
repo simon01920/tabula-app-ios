@@ -35,6 +35,8 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
         data class ChoosingPage(val pdf: File, val pageCount: Int) : Stage
         data object Processing : Stage
         data object Review : Stage
+        /** A calendar file or link was read: the import preview. */
+        data class Calendar(val calendar: CalendarImport) : Stage
     }
 
     /** Where the picture comes from. */
@@ -57,7 +59,7 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
     var review by mutableStateOf(review)
     /** Catalog key of a problem to show (the capture screen stays). */
     var problemKey by mutableStateOf<String?>(null)
-    /** A picked file is being read or inspected (capture screen spinner). */
+    /** A picked file or a calendar is being read or inspected (spinner over the capture choices or the link page). */
     var isOpeningFile by mutableStateOf(false)
         private set
     /** A/B weeks: the user's answer to "Which week is A?" (true = this week); null until answered. Approve needs it. */
@@ -104,6 +106,22 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
                     isOpeningFile = false
                     stage = Stage.ChoosingPage(file, inspection.count)
                 }
+            }
+        }
+    }
+
+    /** A calendar file or link, straight to the import preview. */
+    fun open(context: Context, source: CalendarImport.Source, options: CalendarImport.Options) {
+        task?.cancel()
+        problemKey = null
+        isOpeningFile = true
+        task = scope.launch {
+            try {
+                val calendar = CalendarImport.read(context.contentResolver, source, options)
+                isOpeningFile = false
+                stage = Stage.Calendar(calendar)
+            } catch (problem: CalendarImport.Problem) {
+                failOpening(problem.key)
             }
         }
     }

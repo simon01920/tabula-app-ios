@@ -149,7 +149,7 @@ internal fun parsedShare(text: String): ShareInbound? = try {
     null
 }
 
-private fun Context.clipboardText(): String? =
+internal fun Context.clipboardText(): String? =
     getSystemService(ClipboardManager::class.java).primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString()?.ifBlank { null }
 
 @Composable

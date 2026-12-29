@@ -17,6 +17,7 @@ import sk.simondev.tabula.core.model.EntityID
 import sk.simondev.tabula.core.model.Timetable
 import sk.simondev.tabula.core.model.UserProfile
 import sk.simondev.tabula.core.share.SharePayloadV1
+import sk.simondev.tabula.core.support.LocalizedText
 import sk.simondev.tabula.core.sync.BackupArchive
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
@@ -34,10 +35,10 @@ class ResolvedShare(val payload: SharePayloadV1, val summary: ShareImportSummary
 /**
  * What arrives, then the choice: "Add as New Timetable" (the default) or "Replace “…”" (an alert names what goes and where the backup copy is
  * kept). Shared text is the sender's data and is shown as it is. Rows without content are absent. One import at a time; [onFinish] is called after
- * it succeeded (true): the caller closes the sheet.
+ * it succeeded (true): the caller closes the sheet. [notices]: what the reader of a calendar left out or changed.
  */
 @Composable
-fun ShareImportPreview(title: String, resolved: ResolvedShare, profile: UserProfile?, leading: (@Composable () -> Unit)? = null, onFinish: (Boolean) -> Unit) {
+fun ShareImportPreview(title: String, resolved: ResolvedShare, profile: UserProfile?, leading: (@Composable () -> Unit)? = null, notices: List<LocalizedText> = emptyList(), onFinish: (Boolean) -> Unit) {
     val model = appModel
     val renderer = model.renderer
     val scope = rememberCoroutineScope()
@@ -96,9 +97,9 @@ fun ShareImportPreview(title: String, resolved: ResolvedShare, profile: UserProf
                 if (summary.includesTasks && summary.taskCount > 0) Label(renderer.format("share.preview.tasks", summary.taskCount), AppSymbol.task)
                 if (summary.includesTasks && summary.examCount > 0) Label(renderer.format("share.preview.exams", summary.examCount), AppSymbol.exam)
             }
-            if (summary.conflictCount > 0 || summary.warnings.isNotEmpty()) Section(header = l10n("share.preview.attention")) {
+            if (summary.conflictCount > 0 || summary.warnings.isNotEmpty() || notices.isNotEmpty()) Section(header = l10n("share.preview.attention")) {
                 if (summary.conflictCount > 0) Label(renderer.format("share.preview.conflicts", summary.conflictCount), AppSymbol.warning, iconColor = Color.correction)
-                for (warning in summary.warnings) Label(renderer.string(warning.message), AppSymbol.info)
+                for (message in notices + summary.warnings.map { it.message }) Label(renderer.string(message), AppSymbol.info)
             }
             if (summary.subjectNames.isNotEmpty()) Section(header = renderer.format("share.preview.subjects", summary.subjectNames.size)) {
                 for (name in summary.subjectNames) Text(name)

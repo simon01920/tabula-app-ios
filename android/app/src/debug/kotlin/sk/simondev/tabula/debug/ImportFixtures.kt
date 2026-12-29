@@ -94,6 +94,8 @@ val debugRoutes: List<AppRoute> = listOf(
     },
     AppRoute("timetable.grid-long-names", RoutePlacement.TabRoot(AppTab.timetable)) { LongNamesRoute(GridLayoutStyle.daysAsRows) },
     AppRoute("timetable.grid-periods-long-names", RoutePlacement.TabRoot(AppTab.timetable)) { LongNamesRoute(GridLayoutStyle.periodsAsRows) },
+    route("import.calendar-preview") { context -> CalendarPreviewRoute(context) },
+    route("holidays.lookup") { context -> HolidayLookupRoute(context) },
     // The iOS capture screen's "Use Sample Picture": the real pipeline on the fixture picture.
     route("import.sample") { context ->
         PhotoImportView { start -> Section { ButtonRow("Use Sample Picture (Debug)", { start(PhotoImportModel.Source.Image(ImportFixtures.image(context))) }, icon = "ladybug") } }

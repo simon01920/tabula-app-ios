@@ -24,7 +24,7 @@ fun SettingsImportView() {
         Form {
             Section(footer = l10n("settings.import.footer")) {
                 ButtonRow(
-                    l10n("import.entry.photoOrPDF"), { importing = true }, icon = "doc.viewfinder",
+                    l10n("import.entry.any"), { importing = true }, icon = "doc.viewfinder",
                     enabled = !model.isReadOnly && model.database != null,
                 )
             }

@@ -2168,7 +2168,7 @@
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula doesn't include any third-party libraries."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"Holiday dates contain information from [OpenHolidays](https://www.openholidaysapi.org), which is made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). More public holidays come from [Nager.Date](https://date.nager.at) (MIT License)."</string>
     <string name="settings_about_privacy_online" formatted="false">"When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."</string>
-    <string name="settings_quiet_phone_access" formatted="false">"Android has to allow Tabula to use Do Not Disturb. Tabula switches only its own schedule and leaves your other settings alone."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android has to allow Tabula to use Do Not Disturb: choose Tabula on the next page. It switches only its own schedule and leaves your other settings alone."</string>
     <string name="settings_quiet_phone_access_button" formatted="false">"Allow Do Not Disturb Access"</string>
     <string name="settings_quiet_phone_exact" formatted="false">"Android doesn't let Tabula switch at exact times, so the phone is not silenced. Allow alarms and reminders for Tabula."</string>
     <string name="settings_quiet_phone_exact_button" formatted="false">"Allow Alarms &amp; Reminders"</string>
@@ -2177,4 +2177,5 @@
     <string name="settings_quiet_phone_toggle" formatted="false">"Do Not Disturb during lessons"</string>
     <string name="settings_quiet_rule_name" formatted="false">"Lessons"</string>
     <string name="settings_quiet_rule_trigger" formatted="false">"During the lessons in your timetable"</string>
+    <string name="system_search" formatted="false">"Search"</string>
 </resources>

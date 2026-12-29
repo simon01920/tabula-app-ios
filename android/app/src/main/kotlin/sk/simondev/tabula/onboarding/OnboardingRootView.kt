@@ -132,7 +132,7 @@ private fun StartStep(flow: OnboardingFlow) {
         // Not further start modes but actions: a finished import finishes onboarding.
         Column(Modifier.padding(horizontal = 4.dp)) {
             OnboardingTextButton(l10n("onboarding.start.import"), { navigation.openImport(null) }, "qrcode.viewfinder", Font.subheadline, l10n("onboarding.start.import.detail"))
-            OnboardingTextButton(l10n("onboarding.start.importPhoto"), { importingPhoto = true }, "doc.viewfinder", Font.subheadline, l10n("onboarding.start.importPhoto.detail"))
+            OnboardingTextButton(l10n("import.entry.any"), { importingPhoto = true }, "doc.viewfinder", Font.subheadline, l10n("onboarding.start.importPhoto.detail"))
         }
     }
     Sheet(importingPhoto, { importingPhoto = false }) { PhotoImportView(flow.draft.profile) }
