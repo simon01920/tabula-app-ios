@@ -72,15 +72,16 @@ struct TaskPriorityBadge: View {
     }
 }
 
-/// The subject as the small tile of the widgets plus its name (H7). The tile scales with text up to a cap.
+/// The subject as the small tile of the widgets plus its name (H7), and the kind for a revision session. The tile scales with text up to a cap.
 private struct TaskSubjectLine: View {
-    let subject: SubjectSummary
+    let subject: SubjectSummary?
+    let text: String
     @ScaledMetric(relativeTo: .subheadline) private var tile: CGFloat = 20
 
     var body: some View {
         HStack(spacing: 6) {
-            SubjectBadge(subject: subject, size: min(tile, 28))
-            Text(verbatim: subject.name)
+            if let subject { SubjectBadge(subject: subject, size: min(tile, 28)) }
+            Text(verbatim: text)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -103,8 +104,8 @@ struct TaskRowText: View {
                 .foregroundStyle(row.isCompleted ? Color.secondary : Color.primary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-            if let subject = row.subject {
-                TaskSubjectLine(subject: subject)
+            if let subtitle = row.subtitle(renderer: model.renderer) {
+                TaskSubjectLine(subject: row.subject, text: subtitle)
             }
             dueLine
             indicators

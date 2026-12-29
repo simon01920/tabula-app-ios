@@ -123,6 +123,8 @@ public struct TaskRowModel: Identifiable, Equatable, Sendable {
     public let isOverdue: Bool
     /// The task's subject, if it has one that still exists.
     public let subject: SubjectSummary?
+    /// Catalog key of the kind, for a revision session only: its title is just a topic.
+    public let kindKey: String?
     public let due: TaskDueDescription?
     public let priority: TaskPriority
     /// Live subtasks done / total (`total == 0`: no subtasks).
@@ -138,6 +140,7 @@ public struct TaskRowModel: Identifiable, Equatable, Sendable {
         isCompleted = task.isCompleted
         isOverdue = TaskListModel.segment(of: task, now: now) == .overdue
         subject = task.subjectID.flatMap { subjects[$0] }.flatMap { $0.isDeleted ? nil : SubjectSummary($0) }
+        kindKey = task.kind == .study ? TaskL10nKeys.kind(.study) : nil
         due = TaskDueDescription.make(due: task.due, start: task.studyStart, today: now.date)
         priority = task.priority
         let liveSubtasks = task.subtasks.filter { !$0.meta.isDeleted }
@@ -149,6 +152,13 @@ public struct TaskRowModel: Identifiable, Equatable, Sendable {
 
     /// The due line under `section`; `nil` when the section header already says it (M10).
     public func dueLine(in section: TaskSection?) -> TaskDueDescription.Line? { due?.line(in: section) }
+
+    /// The line below the title: "Calculus", "Calculus · Revision" (as exam rows), or `nil`.
+    public func subtitle(renderer: LocalizedTextRenderer) -> String? {
+        guard let kind = kindKey.map(renderer.string(forKey:)) else { return subject?.name }
+        guard let subject else { return kind }
+        return renderer.format(key: "exams.subtitle", arguments: [.text(subject.name), .text(kind)])
+    }
 
     /// `true` for High and Urgent (Low and Normal show no badge).
     public var showsPriorityBadge: Bool { priority >= .high }
@@ -170,6 +180,7 @@ public struct TaskRowModel: Identifiable, Equatable, Sendable {
     public func accessibilityParts(renderer: LocalizedTextRenderer) -> [String] {
         var parts = [title]
         if let subject { parts.append(subject.name) }
+        if let kindKey { parts.append(renderer.string(forKey: kindKey)) }
         if let due {
             let text = due.text(renderer: renderer)
             if case .overdueDays = due.kind {
