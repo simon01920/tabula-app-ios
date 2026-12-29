@@ -18,13 +18,6 @@ enum ImportRoutes: RouteProvider {
         ]
         #if DEBUG
         routes += [
-            AppRoute("import.probe-root", .sheet(over: .timetable)) { LinkProbe(pushed: false) },
-            AppRoute("import.probe-push", .sheet(over: .timetable)) { LinkProbe() },
-            AppRoute("import.probe-late", .sheet(over: .timetable)) { LinkProbe(delay: 1) },
-            AppRoute("import.probe-prompt", .sheet(over: .timetable)) { LinkProbe(prompt: "https://") },
-            AppRoute("import.probe-plain", .sheet(over: .timetable)) { LinkProbe(types: false) },
-            AppRoute("import.probe-nopaste", .sheet(over: .timetable)) { LinkProbe(paste: false) },
-            AppRoute("import.probe-real-late", .sheet(over: .timetable)) { PhotoImportView(lateLink: true) },
             AppRoute("import.calendar-preview", .sheet(over: .timetable)) { CalendarPreviewRouteView() },
             AppRoute("import.processing", .sheet(over: .timetable)) {
                 PhotoImportView(flow: ImportFixtures.model(stage: .processing, step: .finding))
