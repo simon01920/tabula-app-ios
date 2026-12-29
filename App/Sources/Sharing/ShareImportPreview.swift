@@ -14,6 +14,8 @@ import TimetableUI
 
 struct ShareImportPreview: View {
     let resolved: ResolvedShare
+    /// What the reader of a calendar left out or changed (STUDENT_TOOLS.md §4).
+    var notices: [LocalizedText] = []
     let profile: UserProfile?
     /// Called after a successful import (`true`) — the caller closes the sheet.
     let onFinish: (Bool) -> Void
@@ -56,15 +58,15 @@ struct ShareImportPreview: View {
                 }
             }
 
-            if summary.conflictCount > 0 || !summary.warnings.isEmpty {
+            if summary.conflictCount > 0 || !summary.warnings.isEmpty || !notices.isEmpty {
                 Section {
                     if summary.conflictCount > 0 {
                         Label {
                             Text(verbatim: count("share.preview.conflicts", summary.conflictCount))
                         } icon: { Image(AppSymbol.warning).foregroundStyle(Color.correction) }
                     }
-                    ForEach(summary.warnings, id: \.self) { warning in
-                        Label { Text(verbatim: model.renderer.string(warning.message)) } icon: { Image(AppSymbol.info) }
+                    ForEach(notices + summary.warnings.map(\.message), id: \.self) { message in
+                        Label { Text(verbatim: model.renderer.string(message)) } icon: { Image(AppSymbol.info) }
                     }
                 } header: {
                     Text("share.preview.attention")

@@ -91,7 +91,7 @@ class ScheduleGoldenTests {
                 listOf(line(
                     "O", option.sessionCount, option.minutes, option.usesAfterSchool, option.usesDaysOff, option.latestEnd, plan.capacity,
                     plan.unplacedCount, StudyPlanner.defaultSessionCount(exam.topics, plan.capacity),
-                )) + plan.sessions.map { line("S", it.date, it.start, it.end, it.topic) }
+                )) + plan.sessions.map { line("S", it.date, it.start, it.end, it.topic, it.taskID(exam.id)) }
             }
         }
     }

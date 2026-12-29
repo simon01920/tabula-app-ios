@@ -128,6 +128,7 @@ public final class ReminderEngine {
 
     /// One run (`run(_:)` guarantees it never overlaps another).
     private func runOnce(_ input: ReminderRunInput) async -> ReminderRunResult {
+        state.noteDelivered(now: input.now)   // saved with the run (final save)
         let authorization = await alarms.authorization()
         var canScheduleAlarms = authorization == .authorized && input.loudAlarmsEntitled
         var softLimit = state.learnedAlarmLimit?.softLimit(defaultLimit: input.defaultAlarmSoftLimit, now: input.now)
@@ -145,8 +146,9 @@ public final class ReminderEngine {
             let budget = NotificationBudget(maxPending: input.budget.maxPending,
                                             reserved: max(input.budget.reserved,
                                                           ReminderApplyOperations.foreignPendingCount(pending)))
-            let options = ReminderPlanningOptions(horizonDays: input.horizonDays, budget: budget,
+            var options = ReminderPlanningOptions(horizonDays: input.horizonDays, budget: budget,
                                                   alarmSoftLimit: softLimit, canScheduleAlarms: canScheduleAlarms)
+            options.deliveredEarly = Set((state.deliveredMoved ?? [:]).keys.map(ReminderID.init(rawValue:)))
             let plan = await Self.plan(database: input.database, resolvers: input.resolvers, context: input.context,
                                        now: input.now, options: options)
             plannedRequestCount = plan.notifications.count + plan.alarms.count

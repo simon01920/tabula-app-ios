@@ -1137,6 +1137,8 @@ byte-identical; an older build keeps it as an unknown key. Synced and in backups
 
 ### D.2 Revision sessions — `TaskItem` with `kind == "study"`
 
+`id` is derived: UUID v8 from the SHA-256 of `"tabula.study.v1|<UPPERCASE-EXAM-UUID>|<yyyy-MM-dd>|<HH:mm>"` (planned slot; `|<n>`
+appended while a finished session holds the ID). Tasks planned by an earlier build or a seed may have other IDs.
 `due` is a `dateTime` at the session's **end** (so it is overdue only after it ended), `durationMinutes` its length,
 `examID` its exam; the start is derived (`TaskItem.studyStart`). The reminder is a `reminderOverride` with
 `minutesBefore(durationMinutes)`; no reminder rule has the target `study`. `nextOccurrence` copies both keys. Validation:

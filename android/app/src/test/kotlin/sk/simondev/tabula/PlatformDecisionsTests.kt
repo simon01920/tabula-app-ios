@@ -2,13 +2,18 @@ package sk.simondev.tabula
 
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import sk.simondev.tabula.core.calendar.DateInterval
+import sk.simondev.tabula.environment.readAtMost
 import sk.simondev.tabula.logic.widgets.WidgetFamilyKind
 import sk.simondev.tabula.reminders.DeliveryTiming
+import sk.simondev.tabula.reminders.SilenceState
 import sk.simondev.tabula.widgets.nextMinute
 import sk.simondev.tabula.widgets.nextRedraw
 import sk.simondev.tabula.widgets.widgetFamily
+import java.io.ByteArrayInputStream
 import java.time.Instant
 import java.time.ZoneId
 
@@ -44,6 +49,24 @@ class PlatformDecisionsTests {
         assertEquals(at("2026-10-13T08:21:00Z"), nextMinute(at("2026-10-13T08:20:00Z"), end))
         assertEquals(at("2026-10-13T08:21:00Z"), nextMinute(at("2026-10-13T08:20:00.000000744Z"), end))   // not a moment early: it would still say "25 min"
         assertEquals(end, nextMinute(at("2026-10-13T08:44:30Z"), end))
+    }
+
+    @Test fun thePhoneIsSilentExactlyDuringLessons() {
+        val lessons = listOf(DateInterval(at("2026-10-13T06:00:00Z"), at("2026-10-13T07:35:00Z")), DateInterval(at("2026-10-13T07:45:00Z"), at("2026-10-13T08:30:00Z")))
+        fun state(now: String) = SilenceState.at(at(now), lessons)
+        assertEquals(SilenceState(false, lessons[0].start), state("2026-10-13T05:59:59.999Z"))
+        assertEquals(SilenceState(true, lessons[0].end), state("2026-10-13T06:00:00Z"))
+        assertEquals(SilenceState(true, lessons[0].end), state("2026-10-13T07:00:00Z"))   // the app starts in the middle of a lesson
+        assertEquals(SilenceState(false, lessons[1].start), state("2026-10-13T07:35:00Z"))   // the end belongs to the break
+        assertEquals(SilenceState(true, lessons[1].end), state("2026-10-13T08:00:00Z"))
+        assertEquals(SilenceState(false, null), state("2026-10-13T08:30:00Z"))   // nothing planned any more: never on
+        assertEquals(SilenceState(false, null), SilenceState.at(at("2026-10-13T07:00:00Z"), emptyList()))   // timetable deleted
+    }
+
+    @Test fun aDownloadStopsAtItsLimit() {
+        val body = ByteArray(50_000) { it.toByte() }
+        assertArrayEquals(body, ByteArrayInputStream(body).readAtMost(50_001))
+        assertEquals(20_001, ByteArrayInputStream(body).readAtMost(20_001).size)
     }
 
     @Test fun everyIosSizeHasAWidgetSize() {

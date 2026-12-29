@@ -25,6 +25,7 @@ object SettingsRoutes : RouteProvider {
         page("settings.appearance") { SettingsColoursView() },
         page("settings.reminders") { SettingsRemindersView() },
         page("settings.reminder-rule") { RemindersRuleEditorView(ReminderTarget.homework) },
+        page("settings.quiet") { SettingsQuietView() },
         page("settings.reminder-health") { RemindersHealthView() },
         AppRoute("reminders.permission", RoutePlacement.Sheet(AppTab.settings)) { ReminderPermissionSheet() },
         page("settings.about") { SettingsAboutView() },

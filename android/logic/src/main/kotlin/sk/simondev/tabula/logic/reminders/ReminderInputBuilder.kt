@@ -7,6 +7,7 @@ import sk.simondev.tabula.core.model.TabulaDatabase
 import sk.simondev.tabula.core.reminders.NotificationBudget
 import sk.simondev.tabula.core.reminders.PackTonightDay
 import sk.simondev.tabula.core.reminders.PlannerInput
+import sk.simondev.tabula.core.reminders.ReminderID
 import sk.simondev.tabula.core.schedule.ScheduleResolver
 import java.time.Instant
 
@@ -17,6 +18,8 @@ data class ReminderPlanningOptions(
     val alarmSoftLimit: Int = 10,
     /** Decided by the caller: alarms authorised AND the `loudAlarms` entitlement. The planner itself enforces the settings policy. */
     val canScheduleAlarms: Boolean,
+    /** `PlannerInput.deliveredEarly`. */
+    val deliveredEarly: Set<ReminderID> = emptySet(),
 )
 
 /**
@@ -43,6 +46,7 @@ object ReminderInputBuilder {
         return PlannerInput(
             now, context, database.settings, database.reminderRules, database.tasks, database.exams, lessons, PackTonightDay.days(from = lessons),
             options.budget, options.alarmSoftLimit, days, options.canScheduleAlarms,
+            deliveredEarly = options.deliveredEarly,
         )
     }
 }

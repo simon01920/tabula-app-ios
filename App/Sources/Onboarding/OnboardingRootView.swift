@@ -206,7 +206,7 @@ struct StartStepView: View {
                 .accessibilityHint(Text("onboarding.start.import.detail"))
                 // Phase 9 I2: the photo / PDF import, also an action; approving it finishes onboarding like the share import.
                 Button { importingPhoto = true } label: {
-                    Label { Text("onboarding.start.importPhoto") } icon: { Image(systemName: "doc.viewfinder") }
+                    Label { Text("import.entry.any") } icon: { Image(systemName: "doc.viewfinder") }
                         .font(.subheadline)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())

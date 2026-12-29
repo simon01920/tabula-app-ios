@@ -13,6 +13,10 @@ struct TabulaWidgetBundle: WidgetBundle {
         TodayWidget()
         HomeworkWidget()
         NextExamWidget()
+        AddHomeworkWidget()
+        #if TABULA_APP_INTENTS
+        AddHomeworkControl()
+        #endif
         // Owned by the notifications agent (WidgetExtension/Sources/AlarmLiveActivity.swift).
         AlarmLiveActivity()
         // Phase 4 B2: lesson + exam-day Live Activities (WidgetExtension/Sources/TabulaLiveActivities.swift).

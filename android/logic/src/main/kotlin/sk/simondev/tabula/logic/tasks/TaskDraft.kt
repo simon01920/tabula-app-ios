@@ -1,5 +1,6 @@
 package sk.simondev.tabula.logic.tasks
 
+import sk.simondev.tabula.core.study.studySessionReminder
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.calendar.LocalTime
 import sk.simondev.tabula.core.calendar.Weekday
@@ -131,6 +132,12 @@ data class TaskDraft(
         }
 
     val canSave: Boolean get() = issues.isEmpty()
+
+    /** The one reminder choice of a revision session: at its start, or none. */
+    val remindsAtSessionStart: Boolean get() = reminderOverride?.let { it.isEnabled && !it.offsets.isNullOrEmpty() } ?: false
+
+    fun withReminderAtSessionStart(on: Boolean): TaskDraft =
+        copy(reminderOverride = if (on) base.durationMinutes?.let(::studySessionReminder) else ReminderOverride(isEnabled = false))
 
     /** The task to store, or null while [issues] is not empty. */
     fun makeTask(now: Instant): TaskItem? {

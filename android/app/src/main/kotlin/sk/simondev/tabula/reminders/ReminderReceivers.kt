@@ -29,7 +29,10 @@ class ReminderReceiver : BroadcastReceiver() {
         val app = context.applicationContext as TabulaApplication
         val id = intent.data?.schemeSpecificPart
         when (intent.action) {
-            deliver -> app.schedule.deliverDue()
+            deliver -> {
+                app.silence.update()   // first: a reminder that waited for the lesson's end must ring
+                app.schedule.deliverDue()
+            }
             respond -> {
                 val request = TabulaJSON.decode(NotificationRequestSpec, intent.getStringExtra(extraRequest)!!.toByteArray())
                 ReminderNotifications.removeDelivered(context, listOf(request.id))   // iOS takes an answered notification away by itself
@@ -68,6 +71,7 @@ class SystemEventReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in actions) return
         val app = context.applicationContext as TabulaApplication
+        app.silence.update()
         app.schedule.deliverDue()
         async { app.services.refreshAll() }
     }

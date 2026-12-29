@@ -149,10 +149,23 @@ data class AppliedReminderState(
     val lastReport: ReminderApplyReport? = null,
     /** When the last run finished. */
     val lastRunAt: Instant? = null,
+    /**
+     * Moved reminders of applied plans whose time has passed, by ID, kept for a day: a reminder delivered at the start of a lesson block must
+     * not come again during it.
+     */
+    val deliveredMoved: Map<String, Instant>? = null,
 ) : JSONEncodable {
+    /** Notes the moved reminders of [plan] that are due by [now], before a new plan replaces it. */
+    internal fun notingDelivered(now: Instant): AppliedReminderState {
+        val recent = deliveredMoved.orEmpty().filterValues { it > now.minus(Duration.ofDays(1)) }
+        val due = plan?.notifications.orEmpty().filter { it.movedByQuietHours && it.fireDate <= now }.associate { it.id.rawValue to it.fireDate }
+        return copy(deliveredMoved = (recent + due).ifEmpty { null })
+    }
+
     override fun toJSON() = jsonObject(
         "version" to currentVersion, "plan" to plan, "alarmLedger" to alarmLedger.map { it.uuidString }.sorted(), "activeAlarms" to activeAlarms,
         "renderSignature" to renderSignature, "learnedAlarmLimit" to learnedAlarmLimit, "lastReport" to lastReport, "lastRunAt" to lastRunAt,
+        "deliveredMoved" to deliveredMoved,
     )
 
     companion object : JSONDecodable<AppliedReminderState> {
@@ -166,6 +179,7 @@ data class AppliedReminderState(
                 json.opt("plan", ReminderPlan), json.need("alarmLedger", Decode.list(uuidDecoder)).toSet(),
                 json.need("activeAlarms", Decode.list(PlannedAlarm)), json.opt("renderSignature", ReminderRenderSignature),
                 json.opt("learnedAlarmLimit", LearnedAlarmLimit), json.opt("lastReport", ReminderApplyReport), json.opt("lastRunAt", Decode.instant),
+                json.opt("deliveredMoved", Decode.map(Decode.instant)),
             )
         }
 

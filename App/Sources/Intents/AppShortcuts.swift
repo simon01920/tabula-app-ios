@@ -12,7 +12,7 @@
 //
 // "What's next?": background (`supportedModes = .background`), answers with a dialog: the Now & Next widget's spoken
 // sentence for this moment (`WhatsNextAnswer`, the Today header's now/next state), in the app's language.
-// "Add homework": foreground (`.foreground(.immediate)`), opens the Tasks tab with the new-task editor.
+// "Add homework": AddHomeworkIntent.swift (also the Control Centre button's action).
 // APIs (iOS 26/27 SDK interface + docs, checked 2026-10-22): AppShortcutsProvider (iOS 16), AppShortcut
 //   init(intent:phrases:shortTitle:systemImageName:) (iOS 17, non-deprecated overload), AppShortcutPhrase with
 //   \(.applicationName), AppIntent.supportedModes + IntentModes .background / .foreground(.immediate) (iOS 26; replace
@@ -38,23 +38,6 @@ struct WhatsNextIntent: AppIntent {
         // No services (should not happen in the app process): say "Open Tabula" rather than nothing (final QA m4).
         guard let services = await IntentHost.services() else { return String(localized: "widget.open.title") }
         return await services.whatsNextAnswer()
-    }
-}
-
-/// "Add homework": opens the app on the new-task editor.
-struct AddHomeworkIntent: AppIntent {
-    static var title: LocalizedStringResource { "intent.addHomework.title" }
-    static var description: IntentDescription? { IntentDescription("intent.addHomework.description") }
-    static var supportedModes: IntentModes { .foreground(.immediate) }
-
-    func perform() async throws -> some IntentResult {
-        await Self.open()
-        return .result()
-    }
-
-    @MainActor
-    private static func open() async {
-        await IntentHost.services()?.openNewTask()
     }
 }
 

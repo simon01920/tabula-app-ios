@@ -5,6 +5,7 @@
 // model keeps its names (`CalendarBreak`, `breaks`). Deleting is a swipe (or the VoiceOver "Delete" action from
 // `onDelete`) instead of a permanent red ⊖ inside the name row; a term in use says so in its row ("Used by lessons")
 // instead of an unexplained lock, and cannot be swiped away (`deleteDisabled`).
+// "Find Holidays for My Country" pushes HolidayLookupView, which appends to this draft (STUDENT_TOOLS.md §1).
 // Logic: Packages/TimetableUI/.../Editors/TermsDraft.swift (Linux-tested).
 // HIG: lists-and-tables.md › "Let people edit a table when it makes sense"; entering-data.md › validation.
 // APIs: Form, Section, ForEach.onDelete(perform:), deleteDisabled(_:), Picker, DatePicker through DateRow.
@@ -148,6 +149,12 @@ private struct TermsFormContent: View {
                                start: start, id: CalendarBreak.ID(UUID()))
             } label: {
                 Label { Text("editor.breaks.add") } icon: { Image(systemName: "plus.circle") }
+                    .frame(minHeight: 44, alignment: .leading)
+            }
+            NavigationLink {
+                HolidayLookupView(draft: $draft, lookup: HolidayLookupModel(draft: draft, model: model))
+            } label: {
+                Label { Text("holidays.open") } icon: { Image(systemName: "magnifyingglass") }
                     .frame(minHeight: 44, alignment: .leading)
             }
         } header: {

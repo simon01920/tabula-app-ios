@@ -1,6 +1,6 @@
 // Launch routes of the grades (STUDENT_TOOLS "Screenshot routes"). Id prefix `grades`.
 //   grades           → the Exams tab with the Grades page open
-//   grades.subject   → the first subject with grades
+//   grades.subject   → the subject with the most grades (the first of them)
 //   grades.editor    → sheet: the editor for that subject's newest grade (a new grade when the seed has none)
 // The seeds `secondary` and `university` have grades.
 import SwiftUI
@@ -17,13 +17,17 @@ enum GradesRoutes: RouteProvider {
     }
 }
 
-/// The first subject with grades of the active timetable.
+/// The subject of the active timetable with the most grades in the shown period (the first of them).
 @MainActor
 private func sampleSubject(in model: AppModel) -> (subject: Subject, period: GradePeriod)? {
     guard let database = model.database, let timetable = model.activeTimetable else { return nil }
     let grades = GradesModel.make(database: database, timetableID: timetable.id, today: model.today, renderer: model.renderer)
-    guard let id = grades.rows.first?.id, let subject = database.subjects.first(where: { $0.id == id }) else { return nil }
-    return (subject, grades.period)
+    let samples = grades.rows.compactMap { row in database.subjects.first { $0.id == row.id } }.map { subject in
+        (subject: subject, count: SubjectGradesModel.make(database: database, subject: subject, period: grades.period,
+                                                          today: model.today, renderer: model.renderer).rows.count)
+    }
+    guard let most = samples.map(\.count).max(), let sample = samples.first(where: { $0.count == most }) else { return nil }
+    return (sample.subject, grades.period)
 }
 
 private struct GradeSubjectRouteView: View {

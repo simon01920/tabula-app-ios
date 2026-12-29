@@ -117,7 +117,7 @@ func studyPlans(_ database: TabulaDatabase, _ resolvers: [ScheduleResolver], _ n
                 let plan = StudyPlanner.plan(topics: exam.topics, options: option, days: days, now: now)
                 return [line("O", option.sessionCount, option.minutes, option.usesAfterSchool, option.usesDaysOff, option.latestEnd, plan.capacity,
                              plan.unplacedCount, StudyPlanner.defaultSessionCount(topics: exam.topics, capacity: plan.capacity))]
-                    + plan.sessions.map { line("S", $0.date, $0.start, $0.end, $0.topic) }
+                    + plan.sessions.map { line("S", $0.date, $0.start, $0.end, $0.topic, $0.taskID(examID: exam.id).uuidString) }
             }
     }
 }
@@ -317,6 +317,13 @@ if arguments.count == 4, arguments[2] == "verify" {
             var rule = rule
             rule.offsets += [.minutesBefore(100), .minutesBefore(5)]
             return rule
+        }
+        // Due ten minutes before a lesson ends: these come at the start of the lesson block instead of being lost.
+        var ids = SequentialIDGenerator(namespace: 0x6016)
+        quiet.tasks += input.lessons.prefix(12).map { lesson in
+            TaskItem(id: ids.next(), meta: .untouchedSingleton, title: "Due in class",
+                     due: .dateTime(lesson.date, lesson.endTime.adding(minutes: -10)!),
+                     reminderOverride: ReminderOverride(offsets: [.minutesBefore(15)], followUp: .custom(.afterMinutes(5))))
         }
         try write(TabulaJSON.makeEncoder().encode(ReminderPlanner.plan(quiet)), "plan-quiet.json")
 

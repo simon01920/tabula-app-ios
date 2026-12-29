@@ -34,7 +34,7 @@ enum ApplyResult: Equatable {
 
 /// Who asked for a change (`AppModel.apply(_:origin:)`).
 enum ApplyOrigin: Equatable, Sendable {
-    /// The user saved a task or exam (editor Save, quick add, lesson detail "Add homework", onboarding finish): the
+    /// The user saved a task or exam (editor Save, quick add, lesson detail "Add homework", revision plan, onboarding finish): the
     /// re-plan after it may offer the notification pre-explainer in context (ReminderPermissionOffer, QA fix Q1).
     case userSave
     /// Everything else (toggles, completion, deletes, settings, notification actions, debug tools).

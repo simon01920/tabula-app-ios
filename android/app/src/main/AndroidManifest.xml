@@ -12,6 +12,8 @@
     <!-- Reminders at the minute the user chose. Android 13+: USE_EXACT_ALARM, which Play allows for calendar apps that notify about events. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <!-- "Silence this phone" during lessons: a Do Not Disturb rule of our own. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <!-- The loud alarm over the lock screen. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -93,6 +95,17 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".intents.AddHomeworkTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_square_and_pencil"
+            android:label="@string/intent_addHomework_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
 
         <receiver android:name=".reminders.ReminderReceiver" android:exported="false" />
         <receiver android:name=".widgets.LiveActivityReceiver" android:exported="false" />

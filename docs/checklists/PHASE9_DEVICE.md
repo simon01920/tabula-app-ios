@@ -1,5 +1,6 @@
 # Phase 9 on-device checklist: import from photo, scan or PDF (I2)
 
+(Since 2026-12-29 all these buttons read "Import from Photo, PDF or Calendar…".)
 Entry points: onboarding step 2 "Import from Photo or PDF…", Timetable ⋯ › "Import from Photo…", Settings › Timetables
 manager › "Import from Photo or PDF…", Settings › Import › "Import from Photo or PDF…". Launch routes: `import.capture`,
 `import.processing`, `import.review`, `import.review-questions`, `settings.import-model` (the last four are DEBUG

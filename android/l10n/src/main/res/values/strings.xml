@@ -1048,7 +1048,7 @@
     <string name="onboarding_start_import" formatted="false">"Import a Shared Timetable…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Scan a QR code, enter a code or paste a link."</string>
     <string name="onboarding_start_importPhoto" formatted="false">"Import from Photo or PDF…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Scan or choose a picture of your timetable."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Scan or choose a picture of your timetable, or open a calendar file or link."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Just look around"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"A sample timetable for your school type that you can remove anytime"</string>
     <string name="onboarding_start_setUp" formatted="false">"Set up my timetable"</string>
@@ -1513,7 +1513,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"Not Available"</string>
     <string name="settings_import_ai_header" formatted="false">"On-device AI"</string>
     <string name="settings_import_ai_status" formatted="false">"Status"</string>
-    <string name="settings_import_footer" formatted="false">"Read a printed timetable, a screenshot or a PDF."</string>
+    <string name="settings_import_footer" formatted="false">"Read a printed timetable, a screenshot or a PDF, or open a calendar file or link."</string>
     <string name="settings_import_model_download" formatted="false">"Download"</string>
     <string name="settings_import_model_explanation" formatted="false">"A small language model that runs on this device and helps read timetables in every language."</string>
     <string name="settings_import_model_footer" formatted="false">"It will download only when you choose to, preferably over Wi-Fi. Your pictures never leave this device."</string>
@@ -2141,4 +2141,40 @@
     <string name="widget_today_description" formatted="false">"Today's lessons, or tomorrow's once school is out, and what is due."</string>
     <string name="widget_today_dueTomorrow" formatted="false">"Due tomorrow"</string>
     <string name="widget_today_name" formatted="false">"Today"</string>
+    <plurals name="holidays_add">
+        <item quantity="one">"Add %1$d Holiday"</item>
+        <item quantity="other">"Add %1$d Holidays"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"Already in your timetable"</string>
+    <string name="holidays_country" formatted="false">"Country"</string>
+    <string name="holidays_footer" formatted="false">"The dates come from openholidaysapi.org and date.nager.at. Only the country, the language and the period are sent."</string>
+    <string name="holidays_notSet" formatted="false">"Not Set"</string>
+    <string name="holidays_open" formatted="false">"Find Holidays for My Country"</string>
+    <string name="holidays_public" formatted="false">"Public Holidays"</string>
+    <string name="holidays_region" formatted="false">"Region"</string>
+    <string name="holidays_regional" formatted="false">"Not for all regions or schools"</string>
+    <string name="holidays_results_footer" formatted="false">"Check the dates with your school. Holidays that fall only on days without lessons are left out."</string>
+    <string name="holidays_school" formatted="false">"School Holidays"</string>
+    <string name="holidays_title" formatted="false">"Find Holidays"</string>
+    <string name="import_calendar_error_download" formatted="false">"The calendar couldn't be loaded. Check the link and your internet connection, then try again."</string>
+    <string name="import_calendar_file" formatted="false">"Calendar File (.ics)"</string>
+    <string name="import_calendar_footer" formatted="false">"Many universities and schools offer your timetable as a calendar file or link. Then you don't need a photo."</string>
+    <string name="import_calendar_header" formatted="false">"Calendar"</string>
+    <string name="import_calendar_link" formatted="false">"Calendar Link"</string>
+    <string name="import_calendar_link_field" formatted="false">"Web Address"</string>
+    <string name="import_calendar_link_footer" formatted="false">"Look for iCal, ICS or subscription link on your school's website. This is a one-time copy: later changes at your school don't arrive by themselves. The link isn't saved."</string>
+    <string name="import_calendar_link_open" formatted="false">"Open Calendar"</string>
+    <string name="import_entry_any" formatted="false">"Import from Photo, PDF or Calendar…"</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula doesn't include any third-party libraries."</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"Holiday dates contain information from [OpenHolidays](https://www.openholidaysapi.org), which is made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). More public holidays come from [Nager.Date](https://date.nager.at) (MIT License)."</string>
+    <string name="settings_about_privacy_online" formatted="false">"When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android has to allow Tabula to use Do Not Disturb. Tabula switches only its own schedule and leaves your other settings alone."</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"Allow Do Not Disturb Access"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Android doesn't let Tabula switch at exact times, so the phone is not silenced. Allow alarms and reminders for Tabula."</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"Allow Alarms &amp; Reminders"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"Do Not Disturb turns on when a lesson starts and off when it ends. Loud alarms still ring. If you turn it off yourself, it stays off until the next lesson. This setting applies to this phone only."</string>
+    <string name="settings_quiet_phone_header" formatted="false">"Silence This Phone"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"Do Not Disturb during lessons"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"Lessons"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"During the lessons in your timetable"</string>
 </resources>

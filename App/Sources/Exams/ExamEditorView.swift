@@ -62,7 +62,7 @@ private struct ExamEditorBody: View {
                 switch draft.examForSave(stored: stored) {
                 case nil: return nil
                 case .deletedMeanwhile?: return .failed(.notFound(.exam, draft.examID.uuid))
-                case .save(let exam)?: return model.apply(.upsert(exam), origin: .userSave)
+                case .save(let exam)?: return model.apply(.saveExam(exam), origin: .userSave)
                 }
             },
             content: { draft in ExamFormContent(draft: draft, showsReminderExplainer: $showsReminderExplainer) })

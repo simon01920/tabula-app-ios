@@ -9,6 +9,7 @@
 //   editor.bell-period   the bell schedule editor with its first period's detail page pushed (U5b)
 //   editor.timetable     settings of the active timetable
 //   editor.terms         terms & holidays of the active timetable
+//   holidays.lookup      DEBUG: "Find Holidays" with a fixture answer (STUDENT_TOOLS.md §1)
 //   editor.day-change    "Change for this day" for today with its first lesson selected
 //   editor.timetables    timetables manager
 //
@@ -30,7 +31,7 @@ import TimetableUI
 
 enum EditorRoutes: RouteProvider {
     @MainActor static var routes: [AppRoute] {
-        [
+        var routes = [
             AppRoute("editor.lesson", .sheet(over: .timetable)) { LessonEditorRoute() },
             AppRoute("editor.lesson-new", .sheet(over: .timetable)) { LessonEditorRoute(isNew: true) },
             AppRoute("editor.subject", .sheet(over: .timetable)) { SubjectEditorRoute() },
@@ -42,6 +43,10 @@ enum EditorRoutes: RouteProvider {
             AppRoute("editor.day-change", .sheet(over: .timetable)) { DayChangeEditorRoute() },
             AppRoute("editor.timetables", .sheet(over: .timetable)) { TimetablesManagerView() },
         ]
+        #if DEBUG
+        routes.append(AppRoute("holidays.lookup", .sheet(over: .timetable)) { HolidayLookupRouteView() })
+        #endif
+        return routes
     }
 }
 

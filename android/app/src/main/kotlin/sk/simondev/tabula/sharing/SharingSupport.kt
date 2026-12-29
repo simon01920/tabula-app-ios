@@ -9,13 +9,13 @@ import com.google.zxing.qrcode.encoder.Encoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import sk.simondev.tabula.core.share.ShortCode
+import sk.simondev.tabula.environment.HttpsFetch
+import sk.simondev.tabula.environment.readAtMost
 import sk.simondev.tabula.logic.sharing.ShareService
 import sk.simondev.tabula.logic.sharing.ShareServiceException
 import sk.simondev.tabula.logic.sharing.ShareServiceProblem
 import java.io.IOException
-import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
-import java.net.URL
 
 /**
  * The share service's client. No cookies, no cache, no device details: only the envelope is sent. Both functions throw [ShareServiceException].
@@ -28,12 +28,8 @@ class ShareServiceClient(private val context: Context) {
     suspend fun fetch(code: ShortCode): String = send(ShareService.fetchURL(code), null, ShareService::decodeFetch)
 
     private suspend fun <T> send(url: String, body: ByteArray?, decode: (Int, ByteArray) -> T): T = withContext(Dispatchers.IO) {
-        val connection = URL(url).openConnection() as HttpURLConnection
+        val connection = HttpsFetch.connection(url, ShareService.requestTimeoutSeconds)
         try {
-            connection.connectTimeout = ShareService.requestTimeoutSeconds * 1000
-            connection.readTimeout = ShareService.requestTimeoutSeconds * 1000
-            connection.useCaches = false
-            connection.setRequestProperty("User-Agent", "Tabula") // the system's names the device
             if (body != null) {
                 connection.doOutput = true // POST
                 connection.setRequestProperty("Content-Type", "application/json")
@@ -44,7 +40,7 @@ class ShareServiceClient(private val context: Context) {
             }
             val status = connection.responseCode
             // One byte more than allowed, so the decoder sees that it is too long.
-            val data = (if (status < 400) connection.inputStream else connection.errorStream)?.use { it.readNBytes(ShareService.maxResponseBytes + 1) } ?: ByteArray(0)
+            val data = (if (status < 400) connection.inputStream else connection.errorStream)?.use { it.readAtMost(ShareService.maxResponseBytes + 1) } ?: ByteArray(0)
             decode(status, data)
         } catch (_: SocketTimeoutException) {
             throw ShareServiceException(ShareServiceProblem.timedOut)

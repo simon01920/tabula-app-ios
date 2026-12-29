@@ -31,6 +31,11 @@ data class PlannerInput(
     val horizonDays: Int = 14,
     val canScheduleAlarms: Boolean = true,
     val dateOnlyAnchorTime: LocalTime = defaultDateOnlyAnchorTime,
+    /**
+     * Reminders already delivered at the start of a lesson block, before their own time ("Quiet During Lessons"); they are not planned a
+     * second time during the block.
+     */
+    val deliveredEarly: Set<ReminderID> = emptySet(),
 ) {
     companion object {
         val defaultDateOnlyAnchorTime = LocalTime.of(8, 0)!!

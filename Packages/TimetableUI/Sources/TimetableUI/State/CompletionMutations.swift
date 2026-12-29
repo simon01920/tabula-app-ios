@@ -36,8 +36,8 @@ extension DatabaseMutation {
         }
     }
 
-    /// Marks the exam completed at `completedAt` and deletes its open revision sessions (already completed → no change;
-    /// unknown/deleted → `notFound`).
+    /// Marks the exam completed at `completedAt` (already completed → no change; unknown/deleted → `notFound`). From the exam's
+    /// day on its open revision sessions are deleted; finished earlier, the plan stays, also for a later reopening.
     public static func completeExam(_ id: Exam.ID, at completedAt: Date) -> DatabaseMutation {
         DatabaseMutation(label: "complete exam") { database, clock, now in
             guard let index = database.exams.firstIndex(where: { $0.id == id && !$0.isDeleted }) else {
@@ -52,9 +52,8 @@ extension DatabaseMutation {
             } catch {
                 throw MutationError.stampingFailed(String(describing: error))
             }
-            // Nothing is left to revise for; open sessions would only turn overdue.
-            for task in StudySessions.tasks(of: id, in: database) where !task.isCompleted {
-                try DatabaseMutation.delete(task.id).step(&database, &clock, now)
+            for session in StudySessions.obsoleteIDs(in: database, now: now, of: id) {
+                try DatabaseMutation.delete(session).step(&database, &clock, now)
             }
         }
     }
