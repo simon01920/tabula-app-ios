@@ -158,9 +158,15 @@ struct ICSImportTests {
         // Lessons on Monday, Tuesday and Wednesday; two weeks off at Christmas, one single Tuesday lesson cancelled.
         let days = ["20261116", "20261117", "20261118"]
         let events = days.enumerated().map { index, day in
-            let skipped = (0..<14).map { LocalDate("2026-11-16")!.adding(days: index + 7 * $0) }
-                .filter { ("2026-12-21"..."2027-01-01").contains($0.isoString) || $0.isoString == "2027-01-12" }
-                .map { "EXDATE:" + $0.isoString.replacingOccurrences(of: "-", with: "") + "T080000" }
+            // In typed steps: Apple's compiler cannot type-check the whole chain in time (CI, 2026-12-29).
+            let first = LocalDate("2026-11-16")!
+            let dates: [String] = (0..<14).map { (week: Int) -> String in first.adding(days: index + 7 * week).isoString }
+            let holes: [String] = dates.filter { (date: String) -> Bool in
+                (date >= "2026-12-21" && date <= "2027-01-01") || date == "2027-01-12"
+            }
+            let skipped: [String] = holes.map { (date: String) -> String in
+                "EXDATE:\(date.replacingOccurrences(of: "-", with: ""))T080000"
+            }
             return Self.event(("DTSTART:\(day)T080000\nDTEND:\(day)T090000\nRRULE:FREQ=WEEKLY;COUNT=14\n" + skipped.joined(separator: "\n"))
                 .trimmingCharacters(in: .newlines), summary: "S\(index)")
         }
