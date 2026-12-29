@@ -2,6 +2,7 @@ package sk.simondev.tabula.logic.reminders
 
 import sk.simondev.tabula.core.model.parseUUID
 import sk.simondev.tabula.core.model.uuidString
+import sk.simondev.tabula.core.reminders.DropReason
 import sk.simondev.tabula.core.reminders.PlannedAlarm
 import sk.simondev.tabula.core.reminders.ReminderPlan
 import sk.simondev.tabula.core.support.*
@@ -159,7 +160,13 @@ data class AppliedReminderState(
     internal fun notingDelivered(now: Instant): AppliedReminderState {
         val recent = deliveredMoved.orEmpty().filterValues { it > now.minus(Duration.ofDays(1)) }
         val due = plan?.notifications.orEmpty().filter { it.movedByQuietHours && it.fireDate <= now }.associate { it.id.rawValue to it.fireDate }
-        return copy(deliveredMoved = (recent + due).ifEmpty { null })
+        // Another reminder of the same item, moved to the same instant and left out for that, counts as delivered with it.
+        val shown = (plan?.notifications.orEmpty().map { it.source to it.fireDate } + plan?.alarms.orEmpty().map { it.source to it.fireDate }).toSet()
+        val merged = plan?.dropped.orEmpty().mapNotNull { item ->
+            val fire = item.fireDate?.takeIf { it <= now && item.reason == DropReason.duplicate && (item.source to it) in shown }
+            fire?.let { item.id.rawValue to it }
+        }
+        return copy(deliveredMoved = (recent + due + merged).ifEmpty { null })
     }
 
     override fun toJSON() = jsonObject(

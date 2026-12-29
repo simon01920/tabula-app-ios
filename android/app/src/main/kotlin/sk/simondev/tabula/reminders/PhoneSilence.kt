@@ -68,7 +68,7 @@ class PhoneSilence(private val context: Context) {
     }
 
     private fun apply(now: Instant): SilenceState? {
-        if (!hasAccess) {   // Android deleted the rule together with the access
+        if (!hasAccess) {   // the rule may still exist (only the Settings page deletes it with the access), but it cannot be reached
             preferences.edit { remove(ruleKey) }
             return null
         }

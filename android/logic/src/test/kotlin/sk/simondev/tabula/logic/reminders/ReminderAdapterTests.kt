@@ -77,6 +77,33 @@ class ReminderApplyTests {
         run("08:10", InMemoryReminderStateStore()) shouldBe listOf(at("08:40"))
     }
 
+    /** Two reminders of one item moved to the same block start: one is shown, neither comes again after a re-plan. */
+    @Test fun remindersMergedAtTheBlockStartDoNotComeBack() = runTest {
+        val wednesday = date("2026-10-14")
+        for (override in listOf(
+            ReminderOverride(offsets = listOf(ReminderOffset.MinutesBefore(20), ReminderOffset.MinutesBefore(40))),
+            ReminderOverride(offsets = listOf(ReminderOffset.MinutesBefore(60)), followUp = FollowUpOverride.Custom(FollowUp.AfterMinutes(30))),
+        )) {
+            val task = TaskItem(
+                F.id(9), F.meta, "Hand in", TaskKind.homework, due = TaskDue.DateTime(wednesday, time("09:50")), reminderOverride = override,
+            )
+            val base = F.database(alarmsOn = false, tasks = listOf(task), exams = emptyList())
+            val database = base.copy(
+                settings = base.settings.copy(quietDuringLessons = true),
+                lessons = listOf(Lesson(
+                    F.id(20), F.meta, base.timetables[0].id, base.subjects[0].id, LessonOccurrenceRule.every(Weekday.wednesday),
+                    LessonSlot.Time(time("08:00"), time("10:00")),
+                )),
+            )
+            val store = InMemoryReminderStateStore()
+            suspend fun run(clock: String) = F.engine(store = store).run(F.input(database, now = F.context.date(wednesday, time(clock)))).plan
+                .notifications.filter { it.source == ReminderSource.Task(task.id) }.map { it.fireDate }
+            run("07:00") shouldBe listOf(F.context.date(wednesday, time("08:00")))
+            run("08:10") shouldBe emptyList()
+            run("08:15") shouldBe emptyList()
+        }
+    }
+
     @Test fun pendingSetMatchesThePlanExactly() = runTest {
         val result = engine.run(F.input())
         pendingIDs() shouldBe result.plan.notifications.map { it.id.rawValue }.sorted()
