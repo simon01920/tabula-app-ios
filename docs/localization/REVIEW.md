@@ -310,3 +310,14 @@ and `settings.pro.active`, `settings.pro.active.detail` (the Tabula Pro status r
 `settings.pro.tier.pro`, `settings.pro.unlocked` (the old "Current plan" row and its "during development" footer).
 Check: "period" uses the catalog's school word (sk/cs "hodina", pl "lekcja", hu "óra", ja "時限", zh "节次"); the
 footer's view name must match `timetable.view.grid`.
+
+### Student tools (2026-12-29)
+118 new keys (holiday lookup, quiet lessons and Focus filter, revision plan, calendar import, grades), model-authored for
+11 languages (`sr-Latn` derived), all `needs_review`. See `docs/specs/STUDENT_TOOLS.md`.
+- Revision (study for an exam) is deliberately not the word for "Repeat": sk "Učenie", cs "Učení", pl "Nauka", hu
+  "Tanulás", ro "Recapitulare", de "Lernen", fr "Révisions", uk "Підготовка", sr "Учење", ja "復習", zh "复习".
+  A planned session is a "block" (sk/cs/pl/uk/sr/hu), "sesiune", "Einheit", "séance".
+- Focus uses the names in Apple's iPhone User Guide (checked 2026-12-29, page "Set up a Focus"). Changed in 8 existing
+  `health.*` / `settings.reminders.*` keys as well: sk "Sústredenie" -> "Môj čas", uk "Фокусування" -> "Зосередження".
+  Apple has no Serbian guide; sr keeps "Фокус". Please check sk and uk on a device.
+- ro: the setup steps use Apple's "Configurări" for the iPhone Settings app; older strings say "Setări" (reviewer decides).
