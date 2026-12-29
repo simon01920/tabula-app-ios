@@ -4,19 +4,48 @@ import Foundation
 import TimetableCore
 
 extension DatabaseMutation {
-    /// Replaces the open revision sessions of `examID` with `sessions`; finished ones stay. Unknown or deleted exam →
+    /// Replaces the open revision sessions of `examID` with `sessions`; finished ones stay. A session's ID comes from its slot
+    /// (`StudySession.taskID`), so the same plan made twice, or on two devices, is one plan. Unknown or deleted exam →
     /// `MutationError.notFound`.
     public static func setStudyPlan(_ examID: Exam.ID, sessions: [StudySession]) -> DatabaseMutation {
         DatabaseMutation(label: "set study plan") { database, clock, now in
             guard let exam = database.exams.first(where: { $0.id == examID && !$0.isDeleted }) else {
                 throw MutationError.notFound(.exam, examID.uuid)
             }
-            for task in StudySessions.tasks(of: examID, in: database) where !task.isCompleted {
+            // A finished session keeps its ID even when the user moved it away from its slot.
+            let finished = Set(database.tasks.filter { !$0.isDeleted && $0.isCompleted }.map(\.id))
+            let planned = sessions.map { session -> TaskItem in
+                var attempt = 0
+                while finished.contains(session.taskID(examID: examID, attempt: attempt)) { attempt += 1 }
+                return session.task(id: session.taskID(examID: examID, attempt: attempt), meta: EditorEntities.placeholderMeta,
+                                    exam: exam)
+            }
+            let kept = Set(planned.map(\.id))
+            for task in StudySessions.tasks(of: examID, in: database) where !task.isCompleted && !kept.contains(task.id) {
                 try DatabaseMutation.delete(task.id).step(&database, &clock, now)
             }
-            for session in sessions {
-                let task = session.task(id: TaskItem.ID(UUID()), meta: EditorEntities.placeholderMeta, exam: exam)
-                try DatabaseMutation.upsert(task).step(&database, &clock, now)
+            for task in planned { try DatabaseMutation.upsert(task).step(&database, &clock, now) }
+        }
+    }
+
+    /// Creates or changes an exam and keeps its open revision sessions in step: an exam moved to an earlier date loses those on
+    /// or after the new date; the others get its new title, subject and timetable where they still had the old one (a title or
+    /// subject the user changed by hand, and a topic, stay).
+    public static func saveExam(_ exam: Exam) -> DatabaseMutation {
+        DatabaseMutation(label: "save exam") { database, clock, now in
+            let old = database.exams.first { $0.id == exam.id && !$0.isDeleted }
+            try DatabaseMutation.upsert(exam).step(&database, &clock, now)
+            guard let old else { return }
+            for task in StudySessions.tasks(of: exam.id, in: database) where !task.isCompleted {
+                if exam.date < old.date, let date = task.due?.date, date >= exam.date {
+                    try DatabaseMutation.delete(task.id).step(&database, &clock, now)
+                    continue
+                }
+                var edited = task
+                if task.title == old.title { edited.title = exam.title }
+                if task.subjectID == old.subjectID { edited.subjectID = exam.subjectID }
+                if task.timetableID == old.timetableID { edited.timetableID = exam.timetableID }
+                if edited != task { try DatabaseMutation.upsert(edited).step(&database, &clock, now) }
             }
         }
     }

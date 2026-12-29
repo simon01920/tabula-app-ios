@@ -40,7 +40,10 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - **Honest limit:** an iOS app cannot turn on Silent mode or a Focus. Never claim it does.
 - Core: `AppSettings.quietDuringLessons: Bool?` (nil = off). When on, `ReminderPlanner` treats every non-cancelled lesson of
   the live timetables as a quiet window `[start, end)`: standard and time-sensitive reminders move to the lesson's end (chained
-  windows as in `QuietHoursShift`); past the item's deadline → dropped as `quietHoursAfterDue`. Loud alarms ignore it, as they
+  windows as in `QuietHoursShift`). A task or exam reminder (follow-ups too) that would then be past its deadline is not lost:
+  it comes at the **start** of the lesson block; when that has passed at planning time, or lies in quiet hours, at the time it
+  would have without this setting. One delivered at the block's start does not come again during the block
+  (`PlannerInput.deliveredEarly`). A lesson or pack-tonight reminder past its deadline is dropped (`quietHoursAfterDue`). Loud alarms ignore it, as they
   ignore global quiet hours. Works with rotations, overrides, breaks, DST. A lesson reminder that falls into the previous
   lesson comes at that lesson's end; when the next lesson starts right then it is dropped. Windows:
   `LessonIntervals.merged(resolvers:in:)` (Android uses the same for Do Not Disturb).
@@ -73,9 +76,14 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - Spreading: days chosen evenly over the available days, always including the last one; free periods win over after school; a
   second session on a day only when every available day has one. Deterministic. Returns the sessions and how many did not fit.
 - Topics are dealt in order, round robin; a session without a topic revises the whole exam.
-- `DatabaseMutation.setStudyPlan(examID, sessions)`: replaces the exam's open sessions, keeps finished ones. Deleting the exam
-  (`DatabaseMutation.deleteExam`) deletes its open sessions (impact text says so); finished ones lose the link. Finishing the
-  exam also deletes its open sessions.
+- `DatabaseMutation.setStudyPlan(examID, sessions)`: replaces the exam's open sessions, keeps finished ones. IDs derive from
+  exam, date and start (`StudySession.taskID`), so equal plans of two devices merge into one. Deleting the exam
+  (`DatabaseMutation.deleteExam`) deletes its open sessions (impact text says so); finished ones lose the link. Finishing
+  the exam on its day or later deletes its open sessions too; finished earlier, they stay (also for reopening).
+  `mergeRemote` applies both rules after a sync.
+- `DatabaseMutation.saveExam`: an exam moved to an earlier date loses its open sessions on or after the new date; the others
+  follow a new title, subject and timetable where they had the exam's old one (hand-made changes and topics stay).
+- The task editor offers one reminder choice for a session: at its start, or none.
 - UI: exam detail, upcoming exams: section "Revision" with the sessions (tick, weekday/date, time range, topic) and "Plan
   Revision" / "Change Plan" → sheet with the options and a live preview; swipe removes a session; "Add N Sessions". Task
   rows, detail, Today and widgets show the time range instead of "due".
