@@ -181,6 +181,7 @@ jobs:
             xcrun simctl terminate "$SIM_UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
             pid="$(xcrun simctl launch "$SIM_UDID" "$BUNDLE_ID" "${args[@]}" | awk -F': ' '{print $2}')"
             sleep 8
+            sample "$pid" 4 -file "logs/sample-$name-$variant.txt" >/dev/null 2>&1 || true   # TEMPORARY: hang diagnosis
             # Simulator apps are host processes: if it is gone, the app crashed on launch.
             if ! kill -0 "$pid" 2>/dev/null; then
               echo "::error::$BUNDLE_ID ($entry, $variant) is not running 8 s after launch: crash on start?"
