@@ -11,6 +11,7 @@ public enum IntentL10nKeys {
         "intent.whatsNext.description", "intent.whatsNext.shortTitle", "intent.addHomework.title",
         "intent.addHomework.description", "intent.addHomework.shortTitle", "intent.selectTimetable.title",
         "intent.selectTimetable.description", "intent.param.timetable", "intent.timetable.typeName",
-        "intent.timetable.activeSubtitle", "widget.homework.markDone", "alarm.button.done",
+        "intent.timetable.activeSubtitle", "intent.reminderFilter.title", "intent.reminderFilter.description",
+        "intent.reminderFilter.all", "intent.reminderFilter.exams", "intent.reminderFilter.none", "widget.homework.markDone", "alarm.button.done",
     ]
 }

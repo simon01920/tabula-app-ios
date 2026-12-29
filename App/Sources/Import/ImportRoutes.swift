@@ -1,5 +1,7 @@
 // Launch routes of the photo import (Phase 9 I2), all as sheets over the Timetable tab:
 //   import.capture            the source choices
+//   import.calendar-link      the calendar link page
+//   import.calendar-preview   DEBUG: the import preview of a fixture calendar
 //   import.processing         DEBUG: the fixture picture, "Finding the table" running
 //   import.review             DEBUG: the parsed Slovak aSc fixture, scrolled to the grid
 //   import.review-questions   DEBUG: the same, at the top (counts and Questions)
@@ -10,9 +12,13 @@ import SwiftUI
 
 enum ImportRoutes: RouteProvider {
     @MainActor static var routes: [AppRoute] {
-        var routes = [AppRoute("import.capture", .sheet(over: .timetable)) { PhotoImportView() }]
+        var routes = [
+            AppRoute("import.capture", .sheet(over: .timetable)) { PhotoImportView() },
+            AppRoute("import.calendar-link", .sheet(over: .timetable)) { PhotoImportView(enteringLink: true) },
+        ]
         #if DEBUG
         routes += [
+            AppRoute("import.calendar-preview", .sheet(over: .timetable)) { CalendarPreviewRouteView() },
             AppRoute("import.processing", .sheet(over: .timetable)) {
                 PhotoImportView(flow: ImportFixtures.model(stage: .processing, step: .finding))
             },

@@ -143,6 +143,14 @@ public struct TimetableFormatter: Sendable {
         return instant.formatted(format)
     }
 
+    /// "Dec 23, 2026 – Jan 7, 2027" (the locale's interval pattern).
+    public func dateRange(_ range: LocalDateRange) -> String {
+        let start = Date(timeIntervalSince1970: TimeInterval(range.start.daysSinceEpoch) * 86_400)
+        let end = max(start, Date(timeIntervalSince1970: TimeInterval(range.end.daysSinceEpoch) * 86_400))
+        return (start..<end).formatted(Date.IntervalFormatStyle(locale: locale, calendar: utcCalendar, timeZone: utc)
+            .day().month(.abbreviated).year())
+    }
+
     /// Stand-alone weekday name (for column headers and pickers).
     public func weekdayName(_ weekday: Weekday, width: WeekdayWidth = .wide) -> String {
         let symbols: [String]

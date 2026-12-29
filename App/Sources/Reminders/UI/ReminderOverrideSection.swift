@@ -21,7 +21,12 @@ struct ReminderOverrideSection: View {
     @Environment(ReminderCoordinator.self) private var reminders
     @Binding var showsExplainer: Bool
 
-    init(override: Binding<ReminderOverride?>, target: ReminderTarget, showsExplainer: Binding<Bool>) {
+    /// Set for a revision session: the only choice is a reminder at its start, or none.
+    private let atStart: Binding<Bool>?
+
+    init(override: Binding<ReminderOverride?>, target: ReminderTarget, showsExplainer: Binding<Bool>,
+         atStart: Binding<Bool>? = nil) {
+        self.atStart = atStart
         _override = override
         self.target = target
         _showsExplainer = showsExplainer
@@ -38,6 +43,24 @@ struct ReminderOverrideSection: View {
     }
 
     var body: some View {
+        if let atStart {
+            Section {
+                Toggle(isOn: Binding(get: { atStart.wrappedValue }, set: { isOn in
+                    atStart.wrappedValue = isOn
+                    if isOn { askPermissionIfNeeded() }
+                })) {
+                    Text("reminders.override.enabled")
+                }
+                .frame(minHeight: 44)
+            } header: {
+                Text("reminders.override.title")
+            }
+        } else {
+            ruleSection
+        }
+    }
+
+    private var ruleSection: some View {
         Section {
             Toggle(isOn: Binding(get: { override == nil }, set: { useDefault in
                 override = useDefault ? nil : ReminderOverride()

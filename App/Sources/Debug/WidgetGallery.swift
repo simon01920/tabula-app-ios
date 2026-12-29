@@ -11,6 +11,7 @@
 //   widgets.gallery-homework  Homework: small (top task) + small (all done), medium, large
 //   widgets.gallery-exam      Next exam: small (in 9 days) + small (exam day, countdown), rectangular + circular,
 //                             free-tier gate, empty and "Open Tabula" states
+//   widgets.gallery-lock      the Lock Screen row with "Add Homework" (STUDENT_TOOLS.md §6)
 // Two scenes per route so each fits one screenshot (simctl cannot scroll). Timers are paused at the scene's instant.
 // Accessory families are drawn on a dark rounded rectangle like the Lock Screen; the system's accented / vibrant
 // rendering cannot be produced inside an app (`widgetRenderingMode` is read-only), so it stays a device check.
@@ -35,7 +36,7 @@ enum WidgetGallerySize {
 }
 
 struct WidgetGalleryScreen: View {
-    enum Page: Sendable { case daytime, evening, pro, today, homework, exam }
+    enum Page: Sendable { case daytime, evening, pro, today, homework, exam, lock }
 
     let page: Page
     @Environment(AppModel.self) private var model
@@ -56,6 +57,8 @@ struct WidgetGalleryScreen: View {
                     homeworkPage
                 case .exam:
                     examPage
+                case .lock:
+                    lockPage
                 }
             }
             .padding(.horizontal, 16)
@@ -240,6 +243,27 @@ struct WidgetGalleryScreen: View {
             HStack(alignment: .top, spacing: 16) {
                 home(.systemSmall) { NextExamWidgetView(display: none, family: .systemSmall) }
                 home(.systemSmall) { NextExamWidgetView(display: outdated, family: .systemSmall) }
+            }
+        }
+    }
+
+    // MARK: Lock Screen row
+
+    /// The row below the clock as a student could fill it: Now & Next, Next exam, Add Homework.
+    private var lockPage: some View {
+        let all = allScenes
+        let lesson = pick("lesson", all)
+        return VStack(alignment: .leading, spacing: 6) {
+            caption("Lock Screen · circular · Now & Next, Next exam, Add Homework")
+            HStack(spacing: 16) {
+                lock(.accessoryCircular) {
+                    NowNextWidgetView(display: display(lesson), family: .accessoryCircular, pauseTime: lesson.date)
+                }
+                lock(.accessoryCircular) { NextExamWidgetView(display: examDisplay(lesson), family: .accessoryCircular) }
+                lock(.accessoryCircular) { AddHomeworkWidgetView() }
+            }
+            lock(.accessoryRectangular) {
+                NowNextWidgetView(display: display(lesson), family: .accessoryRectangular, pauseTime: lesson.date)
             }
         }
     }

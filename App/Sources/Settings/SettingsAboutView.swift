@@ -1,7 +1,7 @@
 // Settings → About & Feedback (route `settings.about`; Phase 4U U5a, L4): version and build (from the bundle; a missing value is
 // simply absent), Send Feedback (mailto), Privacy Policy (web), Rate Tabula (only once an App Store link exists), the privacy
 // summary and a pushed Acknowledgements page. The three targets are PLACEHOLDERS in `AppLinks` (SettingsComponents.swift).
-// No network access happens in the app itself: the links hand over to Mail / Safari / the App Store.
+// No network access happens on this page: the links hand over to Mail / Safari / the App Store.
 // APIs: Bundle.main.object(forInfoDictionaryKey:) with CFBundleShortVersionString / CFBundleVersion, LabeledContent,
 //       EnvironmentValues.openURL, NavigationLink.
 import SwiftUI
@@ -38,13 +38,15 @@ struct SettingsAboutView: View {
             }
             Section {
                 Text("settings.about.privacy.body")
+                Text("settings.about.privacy.online")
             } header: {
                 Text("settings.about.privacy.title")
             }
             Section {
                 NavigationLink {
                     Form {
-                        Section { Text("settings.about.acknowledgements.body2") }
+                        Section { Text("settings.about.acknowledgements.body3") }
+                        Section { Text("settings.about.acknowledgements.holidays") }   // Markdown links
                     }
                     .navigationTitle(Text("settings.about.acknowledgements.title"))
                     .navigationBarTitleDisplayMode(.inline)

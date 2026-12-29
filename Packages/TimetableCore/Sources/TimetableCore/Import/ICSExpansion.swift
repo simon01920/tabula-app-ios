@@ -80,6 +80,8 @@ struct ICSExpansion {
             convertedZone = zone.timeZone.identifier.isEmpty ? name : zone.timeZone.identifier
         }
 
+        // Each exclusion and replacement is work too: thousands of events may share one UID.
+        try countSteps(event.excluded.count + replaced.count + 1)
         // An EXDATE without a zone means the zone of the event; one without a time means the whole day.
         var excludedInstants: Set<Date> = [], excludedDays: Set<LocalDate> = []
         for value in event.excluded + replaced {
@@ -122,6 +124,12 @@ struct ICSExpansion {
             guard occurrences.count <= ICSImport.maxOccurrences else { throw .tooLarge }
         }
         if crossesMidnight { overMidnight += 1 }
+    }
+
+    /// Bounds the work for hostile files; a cancelled import stops here too (its result is not used).
+    private mutating func countSteps(_ count: Int) throws(ICSImportError) {
+        steps += count
+        guard steps <= ICSImport.maxSteps, !Task.isCancelled else { throw .tooLarge }
     }
 
     /// The seconds of an event. The same exact length applies to every instance (§3.8.5.3).
@@ -207,8 +215,7 @@ struct ICSExpansion {
         var base = rule.isWeekly ? start.adding(days: -LocalDate.floorMod(start.weekday.rawValue - rule.weekStart.rawValue, 7)) : start
         while true {
             for offset in offsets {
-                steps += 1
-                guard steps <= ICSImport.maxSteps else { throw .tooLarge }
+                try countSteps(1)
                 let date = base.adding(days: offset)
                 guard date > start, rule.days.contains(date.weekday) else { continue }
                 if let limit = rule.count, count >= limit { return result }

@@ -28,7 +28,8 @@ import Foundation
 ///    the end of the window it falls in, repeatedly until it is outside all windows. Loud alarms honour only
 ///    their rule's own quiet hours: the user picked that exact time for a loud alarm, so global quiet hours
 ///    must not shift a wake-up alarm. With `settings.quietDuringLessons` every lesson that is not cancelled is one more
-///    global window (`LessonIntervals.merged`), with the same exemption for alarms.
+///    global window (`LessonIntervals.merged`), with the same exemption for alarms. A task or exam reminder that the lessons
+///    would push past its deadline comes at the start of the lesson block instead, or, when that has passed, at its own time.
 /// 6. **Deadline.** Later than the deadline → dropped (`quietHoursAfterDue` if quiet hours caused it,
 ///    else `afterDue`).
 /// 7. **Follow-ups** (tasks and exams only; they are the only completable items): one per surviving primary
@@ -292,8 +293,18 @@ private struct Engine {
         var windows: [QuietHours] = []
         if tier != .alarm, let global = input.settings.globalQuietHours { windows.append(global) }
         if let own = rule.quietHours { windows.append(own) }
-        let (fire, moved) = QuietHoursShift.apply(nominal, windows: windows,
+        var (fire, moved) = QuietHoursShift.apply(nominal, windows: windows,
                                                   lessons: tier == .alarm ? [] : lessonWindows, context: context)
+        if fire > item.deadline, tier != .alarm, item.source.isCompletable, !lessonWindows.isEmpty {
+            // Quiet lessons lose no reminder of a task or exam: too late after the lessons → when they start, or, when that
+            // has passed, at the time it would have without them (unless it was delivered at the start already).
+            let (plain, _) = QuietHoursShift.apply(nominal, windows: windows, context: context)
+            if plain <= item.deadline, let block = lessonWindows.first(where: { $0.start <= plain && plain < $0.end }) {
+                let startIsFree = !QuietHoursShift.apply(block.start, windows: windows, context: context).moved
+                fire = startIsFree && (block.start > now || input.deliveredEarly.contains(id)) ? block.start : plain
+                moved = fire != nominal
+            }
+        }
         guard fire <= item.deadline else {
             if nominal > now && nominal <= horizonEnd {
                 let reason: DropReason = moved && nominal <= item.deadline ? .quietHoursAfterDue : .afterDue

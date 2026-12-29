@@ -131,7 +131,7 @@ struct TimetablesManagerView: View {
             // Phase 9 I2: the photo / PDF import (its sheet hangs on the list content, not on this Section: RISKS #99).
             Section {
                 Button { importingPhoto = true } label: {
-                    Label { Text("import.entry.photoOrPDF") } icon: { Image(systemName: "doc.viewfinder") }
+                    Label { Text("import.entry.any") } icon: { Image(systemName: "doc.viewfinder") }
                 }
                 .disabled(model.isReadOnly || database == nil)
             }

@@ -101,7 +101,8 @@ private struct TaskFormContent: View {
         subtasksSection
         if draft.kind != .study { repeatSection }
         ReminderOverrideSection(override: $draft.reminderOverride, target: ReminderTarget(rawValue: draft.kind.rawValue),
-                                showsExplainer: $showsReminderExplainer)
+                                showsExplainer: $showsReminderExplainer,
+                                atStart: draft.kind == .study ? $draft.remindsAtSessionStart : nil)
         AttachmentsSection(attachments: $draft.attachments, ownerID: draft.taskID)
         if !draft.isNew {
             Section {

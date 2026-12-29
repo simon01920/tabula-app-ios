@@ -158,9 +158,15 @@ struct ICSImportTests {
         // Lessons on Monday, Tuesday and Wednesday; two weeks off at Christmas, one single Tuesday lesson cancelled.
         let days = ["20261116", "20261117", "20261118"]
         let events = days.enumerated().map { index, day in
-            let skipped = (0..<14).map { LocalDate("2026-11-16")!.adding(days: index + 7 * $0) }
-                .filter { ("2026-12-21"..."2027-01-01").contains($0.isoString) || $0.isoString == "2027-01-12" }
-                .map { "EXDATE:" + $0.isoString.replacingOccurrences(of: "-", with: "") + "T080000" }
+            // In typed steps: Apple's compiler cannot type-check the whole chain in time (CI, 2026-12-29).
+            let first = LocalDate("2026-11-16")!
+            let dates: [String] = (0..<14).map { (week: Int) -> String in first.adding(days: index + 7 * week).isoString }
+            let holes: [String] = dates.filter { (date: String) -> Bool in
+                (date >= "2026-12-21" && date <= "2027-01-01") || date == "2027-01-12"
+            }
+            let skipped: [String] = holes.map { (date: String) -> String in
+                "EXDATE:\(date.replacingOccurrences(of: "-", with: ""))T080000"
+            }
             return Self.event(("DTSTART:\(day)T080000\nDTEND:\(day)T090000\nRRULE:FREQ=WEEKLY;COUNT=14\n" + skipped.joined(separator: "\n"))
                 .trimmingCharacters(in: .newlines), summary: "S\(index)")
         }
@@ -269,12 +275,38 @@ struct ICSImportTests {
             ("brackets", Self.calendar(Self.event("DTSTART:20270104T080000\nDURATION:PT1H", summary: String(repeating: "(", count: 4_000_000)))),
             ("no colons", Data(filler.utf8)), ("folds", Data(String(repeating: "\n ", count: 199_000).utf8)),
             ("zeros", Data(count: ICSImport.maxBytes)),
+            // Every series with this UID has to leave out every replaced instance.
+            ("many replacements", Self.calendar((0..<4_000).map { index in
+                let stamp = "2027\(String(1_0101 + index / 1_440).suffix(4))T\(String(100 + index / 60 % 24).suffix(2))\(String(100 + index % 60).suffix(2))00"
+                return Self.event("UID:a\nRECURRENCE-ID:\(stamp)\nDTSTART:\(stamp)\nDURATION:PT1M")
+                    + "\n" + Self.event("UID:a\nDTSTART:\(stamp)\nDURATION:PT1M")
+            }.joined(separator: "\n"))),
         ]
         for (name, data) in inputs {
             let clock = ContinuousClock()
             let time = clock.measure { _ = try? Self.run(data) }
             #expect(time < .seconds(10), "\(name): \(time)")
         }
+    }
+
+    @Test func theWorkOfReplacementsIsLimitedAndACancelledImportStops() async throws {
+        func many(_ count: Int, series: Int) -> Data {
+            let replacements = (0..<count).map {
+                let minute = String(100 + $0 % 60).suffix(2), hour = String(100 + $0 / 60 % 24).suffix(2), day = String(101 + $0 / 1_440).suffix(2)
+                return Self.event("UID:a\nRECURRENCE-ID:202701\(day)T\(hour)\(minute)00\nDTSTART:20270201T080000\nDURATION:PT1H")
+            }
+            return Self.calendar((replacements + Array(repeating: Self.event("UID:a\nDTSTART:20270104T080000\nDURATION:PT1H"), count: series))
+                .joined(separator: "\n"))
+        }
+        #expect(throws: ICSImportError.tooLarge) { try Self.run(many(2_000, series: 600)) }   // 1.2 million exclusions
+        _ = try Self.run(many(500, series: 1))
+        let small = many(1, series: 1)
+        let task = Task { () -> Bool in
+            while !Task.isCancelled { await Task.yield() }
+            return (try? Self.run(small)) == nil
+        }
+        task.cancel()
+        #expect(await task.value)
     }
 
     /// Random damage never crashes and never breaks the invariant.
