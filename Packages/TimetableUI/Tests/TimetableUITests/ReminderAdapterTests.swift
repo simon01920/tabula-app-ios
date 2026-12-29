@@ -109,6 +109,29 @@ struct ReminderApplyTests {
         #expect(await fresh.run(Fixture.input(database, now: at("08:10"))).plan.notifications.map(\.fireDate).contains(at("08:40")))
     }
 
+    /// Two reminders of one item moved to the same block start: one is shown, neither comes again after a re-plan.
+    @Test(arguments: [ReminderOverride(offsets: [.minutesBefore(20), .minutesBefore(40)]),
+                      ReminderOverride(offsets: [.minutesBefore(60)], followUp: .custom(.afterMinutes(30)))])
+    func remindersMergedAtTheBlockStartDoNotComeBack(override: ReminderOverride) async {
+        let task = TaskItem(id: TaskItem.ID(Fixture.uuid(9)), meta: Fixture.meta, title: "Hand in", kind: .homework,
+                            due: .dateTime(LocalDate("2026-10-14")!, LocalTime("09:50")!), reminderOverride: override)
+        var database = Fixture.database(alarmsOn: false, tasks: [task], exams: [])
+        database.settings.quietDuringLessons = true
+        database.lessons = [Lesson(id: Lesson.ID(Fixture.uuid(20)), meta: Fixture.meta, timetableID: database.timetables[0].id,
+                                   subjectID: database.subjects[0].id, occurrence: .every(.wednesday),
+                                   slot: .time(start: LocalTime("08:00")!, end: LocalTime("10:00")!))]
+        let store = InMemoryReminderStateStore()
+        func run(_ time: String) async -> [Date] {
+            let now = Fixture.context.date(LocalDate("2026-10-14")!, LocalTime(time)!)
+            let engine = ReminderEngine(notifications: InMemoryNotificationCenterClient(), alarms: InMemoryAlarmClient(), store: store)
+            return await engine.run(Fixture.input(database, now: now)).plan.notifications
+                .filter { $0.source == .task(task.id) }.map(\.fireDate)
+        }
+        #expect(await run("07:00") == [Fixture.context.date(LocalDate("2026-10-14")!, LocalTime("08:00")!)])
+        #expect(await run("08:10").isEmpty)
+        #expect(await run("08:15").isEmpty)
+    }
+
     @Test func pendingSetMatchesThePlanExactly() async {
         let center = InMemoryNotificationCenterClient()
         let engine = ReminderEngine(notifications: center, alarms: InMemoryAlarmClient(), store: InMemoryReminderStateStore())

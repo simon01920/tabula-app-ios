@@ -80,7 +80,9 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
   exam, date and start (`StudySession.taskID`), so equal plans of two devices merge into one. Deleting the exam
   (`DatabaseMutation.deleteExam`) deletes its open sessions (impact text says so); finished ones lose the link. Finishing
   the exam on its day or later deletes its open sessions too; finished earlier, they stay (also for reopening).
-  `mergeRemote` applies both rules after a sync.
+  `mergeRemote` applies both rules after a sync, and the app after loading and on a new day (`sessionCleanUp`).
+  Planning a slot again keeps the open session's notes, subtasks, attachments, priority, subject, reminder choice and a title
+  changed by hand; date, length and topic come from the plan.
 - `DatabaseMutation.saveExam`: an exam moved to an earlier date loses its open sessions on or after the new date; the others
   follow a new title, subject and timetable where they had the exam's old one (hand-made changes and topics stay).
 - The task editor offers one reminder choice for a session: at its start, or none.

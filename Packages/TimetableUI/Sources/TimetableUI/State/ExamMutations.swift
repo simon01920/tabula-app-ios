@@ -6,7 +6,7 @@ import TimetableCore
 extension DatabaseMutation {
     /// Replaces the open revision sessions of `examID` with `sessions`; finished ones stay. A session's ID comes from its slot
     /// (`StudySession.taskID`), so the same plan made twice, or on two devices, is one plan. Unknown or deleted exam →
-    /// `MutationError.notFound`.
+    /// `MutationError.notFound`. An open session planned again keeps what the user added to it (`replanned`).
     public static func setStudyPlan(_ examID: Exam.ID, sessions: [StudySession]) -> DatabaseMutation {
         DatabaseMutation(label: "set study plan") { database, clock, now in
             guard let exam = database.exams.first(where: { $0.id == examID && !$0.isDeleted }) else {
@@ -24,8 +24,32 @@ extension DatabaseMutation {
             for task in StudySessions.tasks(of: examID, in: database) where !task.isCompleted && !kept.contains(task.id) {
                 try DatabaseMutation.delete(task.id).step(&database, &clock, now)
             }
-            for task in planned { try DatabaseMutation.upsert(task).step(&database, &clock, now) }
+            for task in planned {
+                let stored = database.tasks.first { $0.id == task.id && !$0.isDeleted }
+                try DatabaseMutation.upsert(stored.map { replanned($0, as: task, exam: exam) } ?? task).step(&database, &clock, now)
+            }
         }
+    }
+
+    /// `stored` with the date, length and topic of `planned`. Everything else stays: notes, subtasks, attachments, priority,
+    /// subject, the reminder choice, and a title that is neither the exam's nor one of its topics (changed by hand).
+    private static func replanned(_ stored: TaskItem, as planned: TaskItem, exam: Exam) -> TaskItem {
+        var task = stored
+        task.due = planned.due
+        task.durationMinutes = planned.durationMinutes
+        if stored.title == exam.title || EditorText.cleanedList(exam.topics).contains(stored.title) { task.title = planned.title }
+        // The reminder at the start follows the new length.
+        if stored.reminderOverride == stored.durationMinutes.map({ .studySession(minutes: $0) }) {
+            task.reminderOverride = planned.reminderOverride
+        }
+        return task
+    }
+
+    /// Deletes the open sessions that have nothing left to revise for (`StudySessions.obsoleteIDs`): an exam finished early
+    /// whose day has come. The app applies it after loading and on a new day. `nil` = nothing to do.
+    public static func sessionCleanUp(in database: TabulaDatabase, now: Date) -> DatabaseMutation? {
+        let ids = StudySessions.obsoleteIDs(in: database, now: now)
+        return ids.isEmpty ? nil : .batch(ids.map { .delete($0) }, label: "clean up sessions")
     }
 
     /// Creates or changes an exam and keeps its open revision sessions in step: an exam moved to an earlier date loses those on

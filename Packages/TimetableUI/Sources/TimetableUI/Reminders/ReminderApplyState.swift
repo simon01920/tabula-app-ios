@@ -147,6 +147,13 @@ public struct AppliedReminderState: Hashable, Sendable, Codable {
         for item in plan?.notifications ?? [] where item.movedByQuietHours && item.fireDate <= now {
             delivered[item.id.rawValue] = item.fireDate
         }
+        // Another reminder of the same item, moved to the same instant and left out for that, counts as delivered with it.
+        for item in plan?.dropped ?? [] where item.reason == .duplicate {
+            guard let plan, let fire = item.fireDate, fire <= now,
+                  plan.notifications.contains(where: { $0.source == item.source && $0.fireDate == fire })
+                    || plan.alarms.contains(where: { $0.source == item.source && $0.fireDate == fire }) else { continue }
+            delivered[item.id.rawValue] = fire
+        }
         deliveredMoved = delivered.isEmpty ? nil : delivered
     }
 
