@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -33,6 +34,7 @@ import sk.simondev.tabula.logic.components.TaskPrefill
 import sk.simondev.tabula.logic.tasks.*
 import sk.simondev.tabula.reminders.ReminderOverrideSection
 import sk.simondev.tabula.reminders.ReminderPermissionSheetHost
+import sk.simondev.tabula.reminders.ReminderSystemState
 import sk.simondev.tabula.state.ApplyOrigin
 import sk.simondev.tabula.state.ApplyResult
 import java.util.UUID
@@ -248,7 +250,14 @@ private fun TaskFormContent(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -
         }
     }
 
-    ReminderOverrideSection(
+    // A revision session has one choice: a reminder at its start, or none.
+    if (draft.kind == TaskKind.study) Section(header = l10n("reminders.override.title")) {
+        val context = LocalContext.current
+        Toggle(l10n("reminders.override.enabled"), draft.remindsAtSessionStart, { on ->
+            edit { it.withReminderAtSessionStart(on) }
+            if (on && ReminderSystemState.shouldExplainNotificationPermission(context, model)) onExplain()
+        }, Modifier.heightIn(min = 44.dp))
+    } else ReminderOverrideSection(
         draft.reminderOverride, { value -> edit { it.copy(reminderOverride = value) } }, ReminderTarget(draft.kind.rawValue), onExplain,
     )
     AttachmentsSection(draft.attachments, { value -> edit { it.copy(attachments = value) } }, draft.taskID, editing = reordering && draft.subtasks.size > 1)

@@ -27,6 +27,7 @@ import sk.simondev.tabula.logic.state.completeTask
 import sk.simondev.tabula.logic.state.setStudyPlan
 import sk.simondev.tabula.logic.tasks.TaskEdits
 import sk.simondev.tabula.logic.theme.AppSymbol
+import sk.simondev.tabula.state.ApplyOrigin
 import sk.simondev.tabula.state.ApplyResult
 import sk.simondev.tabula.tasks.TaskCompletionControl
 
@@ -108,7 +109,7 @@ fun StudyPlanSheet(examID: EntityID<Exam>) {
     fun add() {
         // A second tap while the sheet closes would replace the plan again.
         if (added) return
-        val result = model.apply(DatabaseMutation.setStudyPlan(examID, preview.map { it.first }))
+        val result = model.apply(DatabaseMutation.setStudyPlan(examID, preview.map { it.first }), ApplyOrigin.userSave)
         if (result is ApplyResult.Applied) { added = true; dismiss() } else failure = result
     }
     NavigationStack {

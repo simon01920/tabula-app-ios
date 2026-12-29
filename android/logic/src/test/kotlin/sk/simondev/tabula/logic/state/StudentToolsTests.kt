@@ -182,7 +182,13 @@ class StudyPlanUITests {
         val row = TaskRowModel.of(session, emptyMap(), now)
         row.due?.text(renderer) shouldBe "Today, $range"
         row.dueLine(TaskSection.today) shouldBe TaskDueDescription.Line.TimeOnly(time("10:45"), from = time("10:00"))
-        row.accessibilityParts(renderer) shouldBe listOf("alkány", "Today, $range") // no "due"
+        row.accessibilityParts(renderer) shouldBe listOf("alkány", "Revision", "Today, $range") // no "due"
+        row.subtitle(renderer) shouldBe "Revision"
+        val chemistry = subject("CHE")
+        val withSubject = TaskRowModel.of(session, mapOf(chemistry.id to chemistry), now)
+        withSubject.subtitle(renderer) shouldBe "${chemistry.name} · Revision"
+        withSubject.accessibilityParts(renderer).take(3) shouldBe listOf("alkány", chemistry.name, "Revision")
+        TaskRowModel.of(database.tasks.first { it.kind == TaskKind.homework }, emptyMap(), now).subtitle(renderer) shouldBe null
         val detail = TaskDetailModel.of(session, emptyMap(), now)
         expect(detail.kindKey == "tasks.kind.study" && detail.row.due?.start == time("10:00"))
 

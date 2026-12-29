@@ -113,9 +113,17 @@ data class TaskRowModel(
     val subtasksTotal: Int,
     val attachmentCount: Int,
     val repeats: Boolean,
+    /** Catalog key of the kind, for a revision session only: its title is just a topic. */
+    val kindKey: String? = null,
 ) {
     /** The due line under [section]; null when the section header already says it. */
     fun dueLine(section: TaskSection?): TaskDueDescription.Line? = due?.line(section)
+
+    /** The line below the title: "Calculus", "Calculus · Revision" (as exam rows), or null. */
+    fun subtitle(renderer: LocalizedTextRenderer): String? {
+        val kind = kindKey?.let(renderer::string) ?: return subject?.name
+        return subject?.let { renderer.format("exams.subtitle", it.name, kind) } ?: kind
+    }
 
     /** True for High and Urgent (Low and Normal show no badge). */
     val showsPriorityBadge: Boolean get() = priority >= TaskPriority.high
@@ -134,7 +142,7 @@ data class TaskRowModel(
         val saysOverdue = due?.kind is TaskDueDescription.Kind.OverdueDays
         val dueText = due?.text(renderer)
         return listOfNotNull(
-            title, subject?.name,
+            title, subject?.name, kindKey?.let(renderer::string),
             if (isOverdue && dueText != null && !saysOverdue) renderer.string("a11y.task.overdue") else null,
             if (dueText == null || saysOverdue || due.start != null) dueText else renderer.format("a11y.task.due", dueText),
             if (showsPriorityBadge) renderer.string(TaskL10nKeys.priorityAccessibility(priority)) else null,
@@ -154,7 +162,7 @@ data class TaskRowModel(
                 subject = task.subjectID?.let(subjects::get)?.takeIf { !it.isDeleted }?.let(::SubjectSummary),
                 due = TaskDueDescription.make(task.due, now.date, task.studyStart), priority = task.priority,
                 subtasksDone = subtasks.count { it.completedAt != null }, subtasksTotal = subtasks.size,
-                attachmentCount = task.attachments.count { !it.meta.isDeleted }, repeats = task.repeatRule != null,
+                attachmentCount = task.attachments.count { !it.meta.isDeleted }, repeats = task.repeatRule != null, kindKey = if (task.kind == TaskKind.study) TaskL10nKeys.kind(TaskKind.study) else null,
             )
         }
     }

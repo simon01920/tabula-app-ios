@@ -16,7 +16,6 @@ import sk.simondev.tabula.logic.grades.GradeDraft
 import sk.simondev.tabula.logic.state.DatabaseMutation
 import sk.simondev.tabula.logic.state.MutationError
 import sk.simondev.tabula.state.AppModel
-import sk.simondev.tabula.state.ApplyOrigin
 import sk.simondev.tabula.state.ApplyResult
 import java.util.UUID
 
@@ -44,7 +43,7 @@ fun GradeEditorView(target: GradeEditorTarget) {
             when (val merged = draft.gradeForSave(model.database?.grades?.firstOrNull { it.id == draft.gradeID })) {
                 null -> null
                 EditorSaveMerge.DeletedMeanwhile -> ApplyResult.Failed(MutationError.NotFound(EntityType.grade, draft.gradeID.uuid))
-                is EditorSaveMerge.Save -> model.apply(DatabaseMutation.upsert(merged.entity), ApplyOrigin.userSave)
+                is EditorSaveMerge.Save -> model.apply(DatabaseMutation.upsert(merged.entity))
             }
         },
     ) { draft, edit -> GradeFormContent(draft, edit) }

@@ -86,9 +86,9 @@ fun TaskPriorityBadge(row: TaskRowModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun TaskSubjectLine(subject: SubjectSummary) = Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-    SubjectBadge(subject, size = minOf(scaledMetric(20.dp, FontRole.Subheadline), 28.dp))
-    Text(subject.name, font = Font.subheadline, color = Color.secondary)
+private fun TaskSubjectLine(subject: SubjectSummary?, text: String) = Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    if (subject != null) SubjectBadge(subject, size = minOf(scaledMetric(20.dp, FontRole.Subheadline), 28.dp))
+    Text(text, font = Font.subheadline, color = Color.secondary)
 }
 
 /** Title, subject, due date and the small indicators of a task. */
@@ -97,7 +97,7 @@ fun TaskRowText(row: TaskRowModel, modifier: Modifier = Modifier, section: TaskS
     val model = appModel
     Column(modifier, Arrangement.spacedBy(4.dp)) {
         Text(row.title, font = Font.body, color = if (row.isCompleted) Color.secondary else Color.primary, strikethrough = row.isCompleted)
-        row.subject?.let { TaskSubjectLine(it) }
+        row.subtitle(model.renderer)?.let { TaskSubjectLine(row.subject, it) }
         when (val line = row.dueLine(section)) {
             is TaskDueDescription.Line.Full -> Label(
                 line.due.text(model.renderer), if (row.isOverdue) AppSymbol.overdue else AppSymbol.date,
