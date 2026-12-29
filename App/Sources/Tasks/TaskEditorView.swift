@@ -26,6 +26,8 @@ struct TaskEditorView: View {
     var prefill: TaskPrefill?
     /// The timetable of the prefilled lesson.
     var prefillTimetableID: Timetable.ID?
+    /// The type a new task starts with (`nil` = the draft's default).
+    var newKind: TaskKind?
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -47,7 +49,7 @@ struct TaskEditorView: View {
                 return prefill.draft(newWithID: id, today: model.today,
                                      timetableID: prefillTimetableID ?? model.activeTimetable?.id)
             }
-            return TaskDraft(newWithID: id, today: model.today, timetableID: model.activeTimetable?.id)
+            return TaskDraft(newWithID: id, today: model.today, timetableID: model.activeTimetable?.id, kind: newKind)
         }
     }
 }

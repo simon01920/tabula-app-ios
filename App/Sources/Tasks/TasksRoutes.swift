@@ -108,7 +108,8 @@ private struct TaskEditorNewRouteView: View {
         if case .newTask(let prefill)? = editorContext?.target {
             TaskEditorView(mode: .new(newID), prefill: prefill, prefillTimetableID: editorContext?.timetableID)
         } else {
-            TaskEditorView(mode: .new(newID))
+            // "Add Homework" from the system (`ItemLink.newTask`: control, widget, shortcut).
+            TaskEditorView(mode: .new(newID), newKind: .homework)
         }
     }
 }

@@ -161,10 +161,11 @@ public struct TaskDraft: Equatable, Sendable {
     }
 
     /// A new task. `nextLesson` (the subject's next lesson) selects "next lesson" as the due; otherwise the due is
-    /// the day after `today`.
+    /// the day after `today`. `kind`: the type to start with (default: homework with a subject, else to-do).
     public init(newWithID id: TaskItem.ID, today: LocalDate, timetableID: Timetable.ID?, subjectID: Subject.ID? = nil,
-                nextLesson: NextLesson? = nil) {
-        var task = TaskItem(id: id, meta: EditorEntities.placeholderMeta, title: "", kind: subjectID == nil ? .todo : .homework,
+                nextLesson: NextLesson? = nil, kind: TaskKind? = nil) {
+        var task = TaskItem(id: id, meta: EditorEntities.placeholderMeta, title: "",
+                            kind: kind ?? (subjectID == nil ? .todo : .homework),
                             subjectID: subjectID, timetableID: timetableID)
         let tomorrow = today.addingIfValid(days: 1) ?? today
         task.due = .date(tomorrow)
