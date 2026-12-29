@@ -96,4 +96,21 @@ public struct HomeworkCheckboxMark: View {
             .padding(.leading, -11)   // the 44 pt target starts 11 pt left of the circle; layout width is 33 pt
     }
 }
+
+/// "Add Homework" on the Lock Screen (`accessoryCircular`, STUDENT_TOOLS.md §6): one symbol, the tap opens the editor. The
+/// Control Centre button uses the same symbol.
+public struct AddHomeworkWidgetView: View {
+    public static let symbolName = "text.badge.plus"
+
+    public init() {}
+
+    public var body: some View {
+        ZStack {
+            AccessoryWidgetBackground()
+            Image(systemName: Self.symbolName).font(.title2).widgetAccentable()
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("intent.addHomework.title"))
+    }
+}
 #endif

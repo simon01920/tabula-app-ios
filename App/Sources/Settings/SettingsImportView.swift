@@ -22,7 +22,7 @@ struct SettingsImportView: View {
         Form {
             Section {
                 Button { importing = true } label: {
-                    Label { Text("import.entry.photoOrPDF") } icon: { Image(systemName: "doc.viewfinder") }
+                    Label { Text("import.entry.any") } icon: { Image(systemName: "doc.viewfinder") }
                 }
                 .disabled(model.isReadOnly || model.database == nil)
             } footer: {

@@ -207,6 +207,13 @@ struct TimeFormatLocaleTests {
         #expect(text.unicodeScalars.allSatisfy { $0.value < 0x0400 || $0.value > 0x04FF }, "\(text)")
     }
 
+    @Test func dateRangeNamesBothDaysAndYears() {
+        let formatter = TimetableFormatter(locale: Locale(identifier: "en_US"), hourCycle: .auto, timeZone: TimeZone(identifier: "Pacific/Auckland")!)
+        let range = LocalDateRange(start: LocalDate(year: 2026, month: 12, day: 23)!, end: LocalDate(year: 2027, month: 1, day: 7)!)
+        let text = formatter.dateRange(range)
+        #expect(["Dec 23", "2026", "Jan 7", "2027"].allSatisfy(text.contains), "\(text)")
+    }
+
     @Test func formatterAndInjectedLocaleAgree() {
         let zone = TimeZone(identifier: "Europe/Bratislava")!
         let formatter = TimetableFormatter(locale: Locale(identifier: "en_US"), hourCycle: .h24, timeZone: zone)

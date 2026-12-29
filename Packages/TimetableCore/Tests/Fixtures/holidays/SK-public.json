@@ -1,0 +1,16 @@
+[
+{"startDate":"2027-01-01","endDate":"2027-01-01","type":"Public","name":[{"language":"EN","text":"Day of the Slovak Republic"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-01-06","endDate":"2027-01-06","type":"Public","name":[{"language":"EN","text":"Epiphany"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-03-26","endDate":"2027-03-26","type":"Public","name":[{"language":"EN","text":"Good Friday"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-03-29","endDate":"2027-03-29","type":"Public","name":[{"language":"EN","text":"Easter Monday"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-05-01","endDate":"2027-05-01","type":"Public","name":[{"language":"EN","text":"Labour Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-05-08","endDate":"2027-05-08","type":"Public","name":[{"language":"EN","text":"Day of Victory over fascism"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-07-05","endDate":"2027-07-05","type":"Public","name":[{"language":"EN","text":"St. Cyril and Methodius Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-08-29","endDate":"2027-08-29","type":"Public","name":[{"language":"EN","text":"Slovak National Uprising anniversary"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-09-15","endDate":"2027-09-15","type":"Public","name":[{"language":"EN","text":"Day of Our Lady of the Seven Sorrows"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-11-01","endDate":"2027-11-01","type":"Public","name":[{"language":"EN","text":"All Saints’ Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-11-17","endDate":"2027-11-17","type":"Public","name":[{"language":"EN","text":"Day of Struggle for Freedom and Democracy"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-12-24","endDate":"2027-12-24","type":"Public","name":[{"language":"EN","text":"Christmas Eve"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-12-25","endDate":"2027-12-25","type":"Public","name":[{"language":"EN","text":"Christmas Day"}],"temporalScope":"FullDay","nationwide":true},
+{"startDate":"2027-12-26","endDate":"2027-12-26","type":"Public","name":[{"language":"EN","text":"Second Christmas Day"}],"temporalScope":"FullDay","nationwide":true}
+]

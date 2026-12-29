@@ -18,6 +18,7 @@ enum DebugRoutes: RouteProvider {
             AppRoute("widgets.gallery-today", .standalone) { WidgetGalleryScreen(page: .today) },
             AppRoute("widgets.gallery-homework", .standalone) { WidgetGalleryScreen(page: .homework) },
             AppRoute("widgets.gallery-exam", .standalone) { WidgetGalleryScreen(page: .exam) },
+            AppRoute("widgets.gallery-lock", .standalone) { WidgetGalleryScreen(page: .lock) },
             AppRoute("widgets.gallery-live", .standalone) { LiveActivityGalleryScreen(page: .lessons) },
             AppRoute("widgets.gallery-live-exam", .standalone) { LiveActivityGalleryScreen(page: .exams) },
             AppRoute("debug.design", .standalone) { DesignSystemDebugScreen() },

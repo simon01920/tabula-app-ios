@@ -61393,6 +61393,210 @@
         }
       }
     },
+    "holidays.add" : {
+      "comment" : "Holiday lookup: main button at the bottom, adds the ticked holidays. %lld = how many are ticked (can be 0).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Add %lld Holiday"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Add %lld Holidays"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "holidays.added" : {
+      "comment" : "Holiday lookup: note below a holiday whose dates the timetable already has; it cannot be ticked.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already in your timetable"
+          }
+        }
+      }
+    },
+    "holidays.country" : {
+      "comment" : "Holiday lookup: row that opens the list of countries.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Country"
+          }
+        }
+      }
+    },
+    "holidays.footer" : {
+      "comment" : "Holiday lookup: footer that says where the data comes from and what is sent. Keep the two web addresses.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dates come from openholidaysapi.org and date.nager.at. Only the country, the language and the period are sent."
+          }
+        }
+      }
+    },
+    "holidays.notSet" : {
+      "comment" : "Holiday lookup: value of Country or Region while nothing is chosen, and the first choice in the region list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Set"
+          }
+        }
+      }
+    },
+    "holidays.notice.noPublic" : {
+      "comment" : "Find Holidays page: the service answered with an empty list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No public holidays were found for the next 12 months."
+          }
+        }
+      }
+    },
+    "holidays.notice.noSchool" : {
+      "comment" : "Find Holidays page: no source has school holidays of this country. %@ = country name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No school holidays are available for %@. Add them by hand."
+          }
+        }
+      }
+    },
+    "holidays.notice.publicFailed" : {
+      "comment" : "Find Holidays page: the service for public holidays did not answer; what arrived is shown below.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public holidays could not be loaded completely. Try again later."
+          }
+        }
+      }
+    },
+    "holidays.notice.schoolFailed" : {
+      "comment" : "Find Holidays page: the service for school holidays did not answer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "School holidays could not be loaded. Try again later."
+          }
+        }
+      }
+    },
+    "holidays.open" : {
+      "comment" : "Button in the Terms & Holidays editor, Holidays section: opens the online lookup of public and school holidays.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find Holidays for My Country"
+          }
+        }
+      }
+    },
+    "holidays.public" : {
+      "comment" : "Holiday lookup: header of the list of public (state) holidays.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public Holidays"
+          }
+        }
+      }
+    },
+    "holidays.region" : {
+      "comment" : "Holiday lookup: row that opens the list of regions (state, canton, school zone) of the country.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Region"
+          }
+        }
+      }
+    },
+    "holidays.regional" : {
+      "comment" : "Holiday lookup: note below a holiday that applies only in some regions or to some schools.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not for all regions or schools"
+          }
+        }
+      }
+    },
+    "holidays.results.footer" : {
+      "comment" : "Holiday lookup: footer below the found holidays.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the dates with your school. Holidays that fall only on days without lessons are left out."
+          }
+        }
+      }
+    },
+    "holidays.school" : {
+      "comment" : "Holiday lookup: header of the list of school holidays (vacations).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "School Holidays"
+          }
+        }
+      }
+    },
+    "holidays.title" : {
+      "comment" : "Title of the holiday lookup page, and its button that starts the search.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find Holidays"
+          }
+        }
+      }
+    },
     "import.ai.footer.available" : {
       "comment" : "Settings › Import, footer under the Apple Intelligence status when it is available.",
       "extractionState" : "manual",
@@ -62313,6 +62517,306 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "添加课程表"
+          }
+        }
+      }
+    },
+    "import.calendar.error.damaged" : {
+      "comment" : "Calendar import error: the file ends too early or its structure is broken.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar file is incomplete or damaged. Download it again."
+          }
+        }
+      }
+    },
+    "import.calendar.error.download" : {
+      "comment" : "Alert: the calendar link could not be opened (no connection, wrong address, server error).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar couldn't be loaded. Check the link and your internet connection, then try again."
+          }
+        }
+      }
+    },
+    "import.calendar.error.noLessons" : {
+      "comment" : "Calendar import error: the file is fine but has no event that could be a lesson.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No lessons were found in this calendar. All-day events and past years are left out."
+          }
+        }
+      }
+    },
+    "import.calendar.error.notACalendar" : {
+      "comment" : "Calendar import error: the file or link is something else, often a web page or a sign-in form.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not a calendar file. Look for an iCal, ICS or subscription link at your school. A link to a web page does not work."
+          }
+        }
+      }
+    },
+    "import.calendar.error.tooLarge" : {
+      "comment" : "Calendar file import error: over 5 MB or too many events, subjects or lessons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This calendar is too large for one timetable. Export a shorter period or fewer courses and try again."
+          }
+        }
+      }
+    },
+    "import.calendar.file" : {
+      "comment" : "Import screen: button that opens the file picker for a calendar file. Keep .ics.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar File (.ics)"
+          }
+        }
+      }
+    },
+    "import.calendar.footer" : {
+      "comment" : "Import screen: footer of the Calendar section.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Many universities and schools offer your timetable as a calendar file or link. Then you don't need a photo."
+          }
+        }
+      }
+    },
+    "import.calendar.header" : {
+      "comment" : "Import screen: header of the section for calendar files and links.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar"
+          }
+        }
+      }
+    },
+    "import.calendar.link" : {
+      "comment" : "Import screen: button that opens the page for a calendar link, and the title of that page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar Link"
+          }
+        }
+      }
+    },
+    "import.calendar.link.field" : {
+      "comment" : "Calendar link page: header and label of the text field for the link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web Address"
+          }
+        }
+      }
+    },
+    "import.calendar.link.footer" : {
+      "comment" : "Calendar link page: footer below the text field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look for iCal, ICS or subscription link on your school's website. This is a one-time copy: later changes at your school don't arrive by themselves. The link isn't saved."
+          }
+        }
+      }
+    },
+    "import.calendar.link.hasLogin" : {
+      "comment" : "Calendar link sheet: links such as https://name:password@school.example are refused.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link contains a user name or password. Use a calendar link without one."
+          }
+        }
+      }
+    },
+    "import.calendar.link.notALink" : {
+      "comment" : "Calendar link sheet: the pasted text is not a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not a web address. Paste the whole calendar link."
+          }
+        }
+      }
+    },
+    "import.calendar.link.open" : {
+      "comment" : "Calendar link page: button that downloads and reads the calendar; a preview follows, nothing is saved yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Calendar"
+          }
+        }
+      }
+    },
+    "import.calendar.notice.allDay" : {
+      "comment" : "Calendar import notice. Number of events (plural).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld all-day event was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld all-day events were left out."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "import.calendar.notice.convertedTimeZone" : {
+      "comment" : "Calendar import notice. %@ = time zone identifier such as Europe/London.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Times were converted from the time zone %@ to yours. Check them."
+          }
+        }
+      }
+    },
+    "import.calendar.notice.onlyPeriod" : {
+      "comment" : "Calendar import notice: the file has older lessons or repeats without an end. %1$@ = first date, %2$@ = last date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only lessons from %1$@ to %2$@ were imported."
+          }
+        }
+      }
+    },
+    "import.calendar.notice.overMidnight" : {
+      "comment" : "Calendar import notice. Number of events (plural).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld event that goes past midnight was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld events that go past midnight were left out."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "import.calendar.notice.unknownTimeZone" : {
+      "comment" : "Calendar import notice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar uses an unknown time zone, so its times were not converted. Check them."
+          }
+        }
+      }
+    },
+    "import.calendar.notice.unreadable" : {
+      "comment" : "Calendar import notice. Number of events (plural).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld event without a name, start or end was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld events without a name, start or end were left out."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "import.calendar.notice.unsupportedRepeat" : {
+      "comment" : "Calendar import notice. Number of events (plural). Daily and weekly repetition is supported.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld event repeats in a way that is not supported, for example monthly. Only its first date was imported."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld events repeat in a way that is not supported, for example monthly. Only their first dates were imported."
+                }
+              }
+            }
           }
         }
       }
@@ -64207,86 +64711,14 @@
         }
       }
     },
-    "import.entry.photoOrPDF" : {
-      "comment" : "Button in the timetables manager and Settings › Import: start the photo / PDF import.",
+    "import.entry.any" : {
+      "comment" : "Button (menus, timetables manager, onboarding, Settings): opens the import from a photo, a PDF or a calendar file or link.",
       "extractionState" : "manual",
       "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importovat z fotky nebo PDF…"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aus Foto oder PDF importieren …"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import from Photo or PDF…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importer depuis une photo ou un PDF…"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importálás fotóból vagy PDF-ből…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "写真またはPDFから読み込む…"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importuj ze zdjęcia lub PDF…"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importă din fotografie sau PDF…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importovať z fotky alebo PDF…"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Увези са фотографије или из PDF-а…"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Uvezi sa fotografije ili iz PDF-a…"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Імпортувати з фото або PDF…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "从照片或 PDF 导入…"
+            "value" : "Import from Photo, PDF or Calendar…"
           }
         }
       }
@@ -65379,90 +65811,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你的课程表图片"
-          }
-        }
-      }
-    },
-    "import.menu.photo" : {
-      "comment" : "Timetable ⋯ menu item: start the photo / PDF import.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importovat z fotky…"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aus Foto importieren …"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import from Photo…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importer depuis une photo…"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importálás fotóból…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "写真から読み込む…"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importuj ze zdjęcia…"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importă din fotografie…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importovať z fotky…"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Увези са фотографије…"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Uvezi sa fotografije…"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Імпортувати з фото…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "从照片导入…"
           }
         }
       }
@@ -72187,6 +72535,66 @@
         }
       }
     },
+    "intent.reminderFilter.all" : {
+      "comment" : "Focus filter choice: every Tabula reminder may arrive.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Reminders"
+          }
+        }
+      }
+    },
+    "intent.reminderFilter.description" : {
+      "comment" : "Focus filter in the iPhone Settings app: description.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose which Tabula reminders may arrive during this Focus."
+          }
+        }
+      }
+    },
+    "intent.reminderFilter.exams" : {
+      "comment" : "Focus filter choice: only exam reminders may arrive.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exams Only"
+          }
+        }
+      }
+    },
+    "intent.reminderFilter.none" : {
+      "comment" : "Focus filter choice: no Tabula reminder arrives.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Reminders"
+          }
+        }
+      }
+    },
+    "intent.reminderFilter.title" : {
+      "comment" : "Focus filter in the iPhone Settings app (Focus > Focus Filters > Tabula): its name and its only choice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Reminders"
+          }
+        }
+      }
+    },
     "intent.selectTimetable.description" : {
       "comment" : "Description in the widget configuration sheet (Edit Widget) of the Now & Next / Today widgets.",
       "extractionState" : "manual",
@@ -77899,170 +78307,14 @@
         }
       }
     },
-    "onboarding.start.importPhoto" : {
-      "comment" : "Onboarding start step: start the photo / PDF import.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importovat z fotky nebo PDF…"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aus Foto oder PDF importieren …"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import from Photo or PDF…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importer depuis une photo ou un PDF…"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importálás fotóból vagy PDF-ből…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "写真またはPDFから読み込む…"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importuj ze zdjęcia lub PDF…"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importă din fotografie sau PDF…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Importovať z fotky alebo PDF…"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Увези са фотографије или из PDF-а…"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Uvezi sa fotografije ili iz PDF-a…"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Імпортувати з фото або PDF…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "从照片或 PDF 导入…"
-          }
-        }
-      }
-    },
     "onboarding.start.importPhoto.detail" : {
-      "comment" : "VoiceOver hint of the onboarding photo import button.",
+      "comment" : "Onboarding start step: VoiceOver hint of the import button.",
       "extractionState" : "manual",
       "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Naskenujte nebo vyberte obrázek rozvrhu."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Scanne ein Bild deines Stundenplans oder wähle eines aus."
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan or choose a picture of your timetable."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Scannez ou choisissez une image de votre emploi du temps."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Szkenneld be vagy válaszd ki az órarended képét."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "時間割の画像をスキャンするか選んでください。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zeskanuj lub wybierz obraz swojego planu."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Scanează sau alege o imagine a orarului."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Naskenujte alebo vyberte obrázok rozvrhu."
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Скенирајте или изаберите слику распореда."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Skenirajte ili izaberite sliku rasporeda."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Відскануйте або виберіть зображення розкладу."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "扫描或选择课程表的图片。"
+            "value" : "Scan or choose a picture of your timetable, or open a calendar file or link."
           }
         }
       }
@@ -106117,86 +106369,26 @@
         }
       }
     },
-    "settings.about.acknowledgements.body2" : {
-      "comment" : "About > Acknowledgements page text.",
+    "settings.about.acknowledgements.body3" : {
+      "comment" : "Acknowledgments page, first paragraph.",
       "extractionState" : "manual",
       "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula neobsahuje žádné knihovny třetích stran, takže není co uvádět z hlediska licencí."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula enthält keine Bibliotheken von Drittanbietern, daher gibt es keine Lizenzhinweise anzuzeigen."
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula doesn't include any third-party libraries, so there are no license notices to show."
+            "value" : "Tabula doesn't include any third-party libraries."
           }
-        },
-        "fr" : {
+        }
+      }
+    },
+    "settings.about.acknowledgements.holidays" : {
+      "comment" : "Acknowledgments page: sources of the holiday lookup. Keep the [text](link) form, the links, the names and the license names.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula n’inclut aucune bibliothèque tierce ; il n’y a donc aucune mention de licence à afficher."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A Tabula nem tartalmaz külső könyvtárakat, ezért nincs megjeleníthető licencközlemény."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabulaにはサードパーティのライブラリが含まれていないため、表示するライセンス表記はありません。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula nie zawiera bibliotek firm trzecich, więc nie ma informacji o licencjach do wyświetlenia."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula nu include biblioteci terțe, deci nu există notificări de licență de afișat."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula neobsahuje žiadne knižnice tretích strán, takže nie je čo uvádzať z hľadiska licencií."
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula не садржи библиотеке трећих страна, па нема лиценцних напомена за приказ."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula ne sadrži biblioteke trećih strana, pa nema licencnih napomena za prikaz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula не містить сторонніх бібліотек, тож немає ліцензійних повідомлень для показу."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabula 不包含任何第三方库，因此没有需要显示的许可声明。"
+            "state" : "translated",
+            "value" : "Holiday dates contain information from [OpenHolidays](https://www.openholidaysapi.org), which is made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). More public holidays come from [Nager.Date](https://date.nager.at) (MIT License)."
           }
         }
       }
@@ -106533,6 +106725,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你的课表保存在你的设备上；如果开启 iCloud 同步，也会保存在你自己的 iCloud 中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"
+          }
+        }
+      }
+    },
+    "settings.about.privacy.online" : {
+      "comment" : "About page, Privacy: second paragraph, about the holiday lookup and the calendar import by link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."
           }
         }
       }
@@ -115736,85 +115940,13 @@
       }
     },
     "settings.import.footer" : {
-      "comment" : "Settings › Import: footer under the import button.",
+      "comment" : "Settings > Import: footer of the import button.",
       "extractionState" : "manual",
       "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Načtěte vytištěný rozvrh, snímek obrazovky nebo PDF."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lies einen gedruckten Stundenplan, einen Screenshot oder ein PDF ein."
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Read a printed timetable, a screenshot or a PDF."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lisez un emploi du temps imprimé, une capture d’écran ou un PDF."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nyomtatott órarend, képernyőkép vagy PDF beolvasása."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "印刷された時間割、スクリーンショット、PDFを読み込みます。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Odczytaj wydrukowany plan, zrzut ekranu lub PDF."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Citește un orar tipărit, o captură de ecran sau un PDF."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Načítajte vytlačený rozvrh, snímku obrazovky alebo PDF."
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Учитајте одштампани распоред, снимак екрана или PDF."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Učitajte odštampani raspored, snimak ekrana ili PDF."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Зчитайте надрукований розклад, знімок екрана або PDF."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "读取打印的课程表、截屏或 PDF。"
+            "value" : "Read a printed timetable, a screenshot or a PDF, or open a calendar file or link."
           }
         }
       }

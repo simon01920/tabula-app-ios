@@ -209,10 +209,12 @@ check(all("TABULA_APP_INTENTS" in str(base(t).get("SWIFT_ACTIVE_COMPILATION_COND
       "project.yml: TABULA_APP_INTENTS missing from TabulaApp or TabulaWidgets")
 # The Mark done intents exist in both targets (Apple: add the intent to the widget extension AND the app target);
 # the two copies must stay identical, or the widget's button and the app's metadata would describe different intents.
-intent_copies = [ROOT / "App/Sources/Intents/CompletionIntents.swift", ROOT / "WidgetExtension/Sources/Intents/CompletionIntents.swift"]
-check(all(p.is_file() for p in intent_copies) and intent_copies[0].read_bytes() == intent_copies[1].read_bytes(),
-      "CompletionIntents.swift identical in App/Sources/Intents and WidgetExtension/Sources/Intents",
-      "CompletionIntents.swift copies differ (or one is missing): copy App/Sources/Intents/CompletionIntents.swift over the widget's")
+# AddHomeworkIntent (STUDENT_TOOLS §6) the same way: a control opens the app only when both targets have its intent.
+for intent_file in ("CompletionIntents.swift", "AddHomeworkIntent.swift"):
+    intent_copies = [ROOT / "App/Sources/Intents" / intent_file, ROOT / "WidgetExtension/Sources/Intents" / intent_file]
+    check(all(p.is_file() for p in intent_copies) and intent_copies[0].read_bytes() == intent_copies[1].read_bytes(),
+          f"{intent_file} identical in App/Sources/Intents and WidgetExtension/Sources/Intents",
+          f"{intent_file} copies differ (or one is missing): copy App/Sources/Intents/{intent_file} over the widget's")
 
 # Macro policy (PHASE2_PLAN §0.1, 2026-10-09). @Observable/@State/@Entry/@Environment are allowed in real app code
 # (App/Sources outside Debug, WidgetExtension, WatchApp): VERIFIED to compile on both paths in Phase 0.

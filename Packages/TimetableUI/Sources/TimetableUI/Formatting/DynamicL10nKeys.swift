@@ -77,6 +77,7 @@ public enum DynamicL10nKeys {
         keys += LessonDraft.Issue.allCases.map(\.l10nKey)
         keys += SubjectDraft.Issue.allCases.map(\.l10nKey)
         keys += TimetableDraft.Issue.allCases.map(\.l10nKey)
+        keys += HolidayLookupModel.Notice.allCases.map(\.l10nKey)
         keys += ProfilePreset.Terminology.allCases.map(\.l10nKey)
         keys += ProfileChoices.offered.map(ProfileChoices.terminologyKey(for:))
         keys += LessonField.knownValues.map(lessonDetailField)
