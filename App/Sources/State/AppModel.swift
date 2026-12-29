@@ -187,6 +187,14 @@ final class AppModel {
         rebuildDerived()
         observeSystemChanges()
         onChange?(.loaded)
+        cleanUpSessions()
+    }
+
+    /// Deletes revision sessions that became pointless (after loading and on a new day). Usually there are none, and nothing is
+    /// written; `apply` refuses in read-only mode.
+    private func cleanUpSessions() {
+        guard let database, let cleanUp = DatabaseMutation.sessionCleanUp(in: database, now: now) else { return }
+        apply(cleanUp)
     }
 
     /// Writes pending changes now (scene going to the background).
@@ -340,6 +348,7 @@ final class AppModel {
         rebuildDerived(forceEnvironment: forceEnvironment)
         lastEnvironmentRefreshAt = now
         onChange?(.environment)
+        cleanUpSessions()   // the midnight refresh and every return to the app come through here
     }
 
     /// The scene became active (TabulaApp). After a background stay (and at the first activation) this always

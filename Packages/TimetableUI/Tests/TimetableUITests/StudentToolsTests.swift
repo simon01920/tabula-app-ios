@@ -102,6 +102,52 @@ struct StudyPlanUITests {
         #expect(StudySessions.openCount(of: exam.id, in: try reopened(exam.id, done, now: onTheDay)) == 0)
     }
 
+    /// Finished early: the plan goes when the exam's day comes, without a sync.
+    @Test func theCleanUpRunsOnlyWhenTheDayHasCome() throws {
+        let exam = chemistryTest(database)
+        let early = moment("2026-10-20", "12:00"), day = moment("2026-10-22", "00:00")
+        let kept = try apply(.completeExam(exam.id, at: early), to: zoned, now: early)
+        #expect(DatabaseMutation.sessionCleanUp(in: kept, now: moment("2026-10-21", "23:59")) == nil)
+        let cleaned = try apply(try #require(DatabaseMutation.sessionCleanUp(in: kept, now: day)), to: kept, now: day)
+        #expect(StudySessions.tasks(of: exam.id, in: cleaned).map(\.isCompleted) == [true])
+        #expect(cleaned.latestTimestamp > kept.latestTimestamp)   // a stamped change, so it syncs
+        #expect(DatabaseMutation.sessionCleanUp(in: cleaned, now: day) == nil)
+        #expect(DatabaseMutation.sessionCleanUp(in: zoned, now: day) == nil)   // not finished
+    }
+
+    /// Planning the same slot again changes date, length and topic only.
+    @Test func aSessionPlannedAgainKeepsWhatTheUserAdded() throws {
+        let exam = chemistryTest(database)
+        func session(_ end: String, _ topic: String?) -> StudySession {
+            StudySession(date: LocalDate("2026-10-20")!, start: LocalTime("15:00")!, end: LocalTime(end)!, topic: topic)
+        }
+        let first = try apply(.setStudyPlan(exam.id, sessions: [session("15:45", "alkány")]), to: database)
+        func edited(_ change: (inout TaskItem) -> Void) throws -> TaskItem {
+            var task = StudySessions.tasks(of: exam.id, in: first).first { !$0.isCompleted }!
+            task.notes = "Chapter 3"
+            task.priority = .high
+            task.subtasks = [Subtask(id: Subtask.ID(UUID()), meta: EditorEntities.placeholderMeta, title: "Read")]
+            task.attachments = [AttachmentRef(id: AttachmentRef.ID(UUID()), meta: EditorEntities.placeholderMeta, kind: .link, url: "https://example.org")]
+            change(&task)
+            let start = try apply(.upsert(task), to: first)
+            let again = try apply(.setStudyPlan(exam.id, sessions: [session("16:00", "alkény")]), to: start)
+            return StudySessions.tasks(of: exam.id, in: again).first { !$0.isCompleted }!
+        }
+        let task = try edited { _ in }
+        #expect(task.title == "alkény" && task.studyStart == LocalTime("15:00") && task.durationMinutes == 60)
+        #expect(task.notes == "Chapter 3" && task.priority == .high && task.reminderOverride == .studySession(minutes: 60))
+        #expect(task.subtasks.map(\.title) == ["Read"] && task.attachments.map(\.url) == ["https://example.org"])
+        #expect(task.subtasks.allSatisfy { !$0.meta.isDeleted } && task.attachments.allSatisfy { !$0.meta.isDeleted })
+        let own = try edited { $0.title = "With Anna"; $0.reminderOverride = ReminderOverride(isEnabled: false) }
+        #expect(own.title == "With Anna" && own.reminderOverride?.isEnabled == false && own.durationMinutes == 60)
+    }
+
+    @Test func addHomeworkStartsAsHomework() {
+        let id = TaskItem.ID(UUID())
+        #expect(TaskDraft(newWithID: id, today: today, timetableID: nil, kind: .homework).kind == .homework)
+        #expect(TaskDraft(newWithID: id, today: today, timetableID: nil).kind == .todo)
+    }
+
     /// One device deletes or finishes the exam while another plans for it.
     @Test func syncDeletesOpenSessionsOfADeletedOrFinishedExam() throws {
         let exam = chemistryTest(database)
