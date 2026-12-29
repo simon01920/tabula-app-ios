@@ -21,6 +21,7 @@ import UniformTypeIdentifiers
 struct PhotoImportView: View {
     /// Set when importing from onboarding: the school type chosen there.
     let profile: UserProfile?
+    private let lateLink: Bool   // TEMPORARY
 
     @Environment(AppModel.self) private var model
     @Environment(AppNavigation.self) private var navigation
@@ -37,8 +38,9 @@ struct PhotoImportView: View {
     @State private var enteringLink: Bool
 
     /// `flow` and `enteringLink` let the screenshot routes start in a later stage.
-    init(profile: UserProfile? = nil, flow: PhotoImportModel = PhotoImportModel(), enteringLink: Bool = false) {
+    init(profile: UserProfile? = nil, flow: PhotoImportModel = PhotoImportModel(), enteringLink: Bool = false, lateLink: Bool = false) {
         self.profile = profile
+        self.lateLink = lateLink
         _enteringLink = State(initialValue: enteringLink)
         _flow = State(initialValue: flow)
     }
@@ -70,6 +72,7 @@ struct PhotoImportView: View {
                     .onDisappear { if flow.isOpeningFile { flow.cancel() } }   // Back stops the download
                 }
         }
+        .task { if lateLink { try? await Task.sleep(for: .seconds(1)); enteringLink = true } }   // TEMPORARY
         .onChange(of: flow.stage) { _, stage in if stage == .calendar { enteringLink = false } }
         .interactiveDismissDisabled(flow.stage == .review || flow.stage == .processing)
         .onDisappear {   // QA: a deep link closing the sheet stops Vision (and a file still being read)
