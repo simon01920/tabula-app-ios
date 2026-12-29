@@ -821,3 +821,15 @@ Branch `site/screenshots`. Scope: DEBUG/screenshot code only (the onboarding "Ju
 | Watch app: DEBUG `WatchApp/Sources/WatchSeed.swift` — launched with `-TabulaSeed secondary` it shows the iPhone's widget snapshot of the scenario at the frozen reference instant (Tue 10:20, Europe/Bratislava), timers paused, no WatchConnectivity/App Group needed; Release compiles none of it | VERIFIED (watchOS type-check with `-D DEBUG`) / on-screen UNRUN | `scripts/watch-typecheck.sh` run with `-D DEBUG` added to its swiftc flags (a one-off copy; the script itself type-checks without DEBUG, so `WatchSeed.swift` compiles empty there): `watchOS type-check OK (arm64_32-apple-watchos26.0)`, exit 0 |
 | `ui-screenshots.yml` inputs: `languages` (each `screens` entry without `@lang` is captured once per language), `variants` (subset of `light dark ax`, default all), watch step once per language with the seed; concurrency group includes `languages`; artifact `ui-screenshots-<n>-<attempt>`; total shot count in the summary | VERIFIED (YAML load + `bash -n`) / UNRUN | — |
 | Shot cost from run 46080760930 (46 shots): ≈ 13–17 s per shot after boot; fixed cost per run ≈ 12 min (setup 2, build 3, boot + install ≈ 6, upload 1) | VERIFIED (log timestamps) | `gh run view 46080760930 --log` |
+
+## 44. A page pushed with `navigationDestination(isPresented:)` can rebuild in a loop (2026-12-29)
+
+Seen on Import Timetable › Calendar Link, iOS 27 simulator. Not a CI overload, as first assumed: a stack sample taken after the freeze shows an idle app.
+
+| Fact | Status | Evidence |
+|---|---|---|
+| Pushed with `navigationDestination(isPresented:)`, the page's body sometimes ran 20 to 3,000 times (`_printChanges`: only `@self changed`; the parent did not change). The main thread was busy with SwiftUI layout until the loop ended by itself | VERIFIED | simulated tap: 7 of 40 openings, run 52602185700; also runs 52593690396 and 52597099255 |
+| Pushed through `NavigationStack(path:)` + `navigationDestination(for:)`: exactly one build in 52 of 52 openings | VERIFIED | runs 52597099255, 52602185700 |
+| Not the cause: language, clipboard content, `PasteButton`, `TextField`, an `Equatable` page (each variant still looped) | VERIFIED | runs 52589610349, 52597099255 |
+| Why SwiftUI loops here; whether a real iPhone does it | UNVERIFIED | no device test |
+| Same API, not tested: `ImportReviewScreen` (preview), `BellScheduleEditor` (first period), `SubjectEditor` (`item:`) | OPEN | |
