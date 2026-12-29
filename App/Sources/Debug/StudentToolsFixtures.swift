@@ -1,5 +1,6 @@
 // DEBUG fixtures of the holiday lookup and the calendar import (STUDENT_TOOLS.md), so their screenshot routes need no network.
-// The three JSON answers are `Packages/TimetableCore/Tests/Fixtures/holidays/SK-*.json` (OpenHolidays, ODbL-1.0), verbatim.
+// The holiday answers are what openholidaysapi.org sent for Slovakia, language EN, 2026-10-13…2027-10-13 (fetched 2026-12-29;
+// OpenHolidays, ODbL-1.0); the regions are `Tests/Fixtures/holidays/SK-regions.json` of TimetableCore.
 #if DEBUG
 import SwiftUI
 import TimetableCore
@@ -102,33 +103,32 @@ enum StudentToolsFixtures {
 
     private static let publicHolidays = """
     [
-    {"startDate":"2027-01-01","endDate":"2027-01-01","type":"Public","name":[{"language":"EN","text":"Day of the Slovak Republic"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-01-06","endDate":"2027-01-06","type":"Public","name":[{"language":"EN","text":"Epiphany"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-03-26","endDate":"2027-03-26","type":"Public","name":[{"language":"EN","text":"Good Friday"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-03-29","endDate":"2027-03-29","type":"Public","name":[{"language":"EN","text":"Easter Monday"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-05-01","endDate":"2027-05-01","type":"Public","name":[{"language":"EN","text":"Labour Day"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-05-08","endDate":"2027-05-08","type":"Public","name":[{"language":"EN","text":"Day of Victory over fascism"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-07-05","endDate":"2027-07-05","type":"Public","name":[{"language":"EN","text":"St. Cyril and Methodius Day"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-08-29","endDate":"2027-08-29","type":"Public","name":[{"language":"EN","text":"Slovak National Uprising anniversary"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-09-15","endDate":"2027-09-15","type":"Public","name":[{"language":"EN","text":"Day of Our Lady of the Seven Sorrows"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-11-01","endDate":"2027-11-01","type":"Public","name":[{"language":"EN","text":"All Saints’ Day"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-11-17","endDate":"2027-11-17","type":"Public","name":[{"language":"EN","text":"Day of Struggle for Freedom and Democracy"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-12-24","endDate":"2027-12-24","type":"Public","name":[{"language":"EN","text":"Christmas Eve"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-12-25","endDate":"2027-12-25","type":"Public","name":[{"language":"EN","text":"Christmas Day"}],"temporalScope":"FullDay","nationwide":true},
-    {"startDate":"2027-12-26","endDate":"2027-12-26","type":"Public","name":[{"language":"EN","text":"Second Christmas Day"}],"temporalScope":"FullDay","nationwide":true}
+    {"startDate":"2026-11-01","endDate":"2026-11-01","type":"Public","name":[{"language":"EN","text":"All Saints’ Day"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2026-11-17","endDate":"2026-11-17","type":"Public","name":[{"language":"EN","text":"Day of Struggle for Freedom and Democracy"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2026-12-24","endDate":"2026-12-24","type":"Public","name":[{"language":"EN","text":"Christmas Eve"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2026-12-25","endDate":"2026-12-25","type":"Public","name":[{"language":"EN","text":"Christmas Day"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2026-12-26","endDate":"2026-12-26","type":"Public","name":[{"language":"EN","text":"Second Christmas Day"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-01-01","endDate":"2027-01-01","type":"Public","name":[{"language":"EN","text":"Day of the Slovak Republic"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-01-06","endDate":"2027-01-06","type":"Public","name":[{"language":"EN","text":"Epiphany"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-03-26","endDate":"2027-03-26","type":"Public","name":[{"language":"EN","text":"Good Friday"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-03-29","endDate":"2027-03-29","type":"Public","name":[{"language":"EN","text":"Easter Monday"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-05-01","endDate":"2027-05-01","type":"Public","name":[{"language":"EN","text":"Labour Day"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-05-08","endDate":"2027-05-08","type":"Public","name":[{"language":"EN","text":"Day of Victory over fascism"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-07-05","endDate":"2027-07-05","type":"Public","name":[{"language":"EN","text":"St. Cyril and Methodius Day"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-08-29","endDate":"2027-08-29","type":"Public","name":[{"language":"EN","text":"Slovak National Uprising anniversary"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true},
+    {"startDate":"2027-09-15","endDate":"2027-09-15","type":"Public","name":[{"language":"EN","text":"Day of Our Lady of the Seven Sorrows"}],"regionalScope":"National","temporalScope":"FullDay","nationwide":true}
     ]
     """
 
     private static let school = """
     [
-    {"startDate":"2026-12-23","endDate":"2027-01-07","type":"School","name":[{"language":"EN","text":"Christmas holidays"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]},
-    {"startDate":"2027-02-15","endDate":"2027-02-19","type":"School","name":[{"language":"EN","text":"Spring holidays"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-TC","shortName":"TC"}]},
-    {"startDate":"2027-02-22","endDate":"2027-02-26","type":"School","name":[{"language":"EN","text":"Spring holidays"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-PV","shortName":"PV"}]},
-    {"startDate":"2027-03-01","endDate":"2027-03-05","type":"School","name":[{"language":"EN","text":"Spring holidays"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-TA","shortName":"TA"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-BL","shortName":"BL"}]},
-    {"startDate":"2027-03-25","endDate":"2027-03-30","type":"School","name":[{"language":"EN","text":"Easter holidays"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]},
-    {"startDate":"2027-07-01","endDate":"2027-08-31","type":"School","name":[{"language":"EN","text":"Summer holidays"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]},
-    {"startDate":"2027-10-28","endDate":"2027-10-29","type":"School","name":[{"language":"EN","text":"Autumn holidays"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]},
-    {"startDate":"2027-12-23","endDate":"2028-01-07","type":"School","name":[{"language":"EN","text":"Christmas holidays"}],"temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]}
+    {"startDate":"2026-10-29","endDate":"2026-10-30","type":"School","name":[{"language":"EN","text":"Autumn holidays"}],"regionalScope":"Regional","temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]},
+    {"startDate":"2026-12-23","endDate":"2027-01-07","type":"School","name":[{"language":"EN","text":"Christmas holidays"}],"regionalScope":"Regional","temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]},
+    {"startDate":"2027-02-15","endDate":"2027-02-19","type":"School","name":[{"language":"EN","text":"Spring holidays"}],"regionalScope":"Regional","temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-TC","shortName":"TC"}]},
+    {"startDate":"2027-02-22","endDate":"2027-02-26","type":"School","name":[{"language":"EN","text":"Spring holidays"}],"regionalScope":"Regional","temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-PV","shortName":"PV"}]},
+    {"startDate":"2027-03-01","endDate":"2027-03-05","type":"School","name":[{"language":"EN","text":"Spring holidays"}],"regionalScope":"Regional","temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-TA","shortName":"TA"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-BL","shortName":"BL"}]},
+    {"startDate":"2027-03-25","endDate":"2027-03-30","type":"School","name":[{"language":"EN","text":"Easter holidays"}],"regionalScope":"Regional","temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]},
+    {"startDate":"2027-07-01","endDate":"2027-08-31","type":"School","name":[{"language":"EN","text":"Summer holidays"}],"regionalScope":"Regional","temporalScope":"FullDay","nationwide":false,"subdivisions":[{"code":"SK-KI","shortName":"KI"},{"code":"SK-TA","shortName":"TA"},{"code":"SK-ZI","shortName":"ZI"},{"code":"SK-BC","shortName":"BC"},{"code":"SK-NI","shortName":"NI"},{"code":"SK-PV","shortName":"PV"},{"code":"SK-TC","shortName":"TC"},{"code":"SK-BL","shortName":"BL"}]}
     ]
     """
 }

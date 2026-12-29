@@ -138,21 +138,22 @@ struct HolidayLookupView: View {
         }
     }
 
-    /// A checklist row (multi-select): the whole row is the target, the circle shows the state.
+    /// A checklist row (multi-select): the whole row is the target, the circle shows the state. `Color.primary`, not
+    /// `.primary`: inside a button the hierarchical styles are shades of the tint.
     private func row(_ holiday: HolidayCandidate) -> some View {
         Button { lookup.toggle(holiday.id) } label: {
             HStack(spacing: 12) {
                 Image(systemName: holiday.isSelected || holiday.isAlreadyAdded ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(holiday.isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                    .foregroundStyle(holiday.isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.secondary))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: holiday.name).foregroundStyle(.primary)
-                    Text(verbatim: dates(holiday.range)).font(.subheadline).foregroundStyle(.secondary)
+                    Text(verbatim: holiday.name).foregroundStyle(Color.primary)
+                    Text(verbatim: dates(holiday.range)).font(.subheadline).foregroundStyle(Color.secondary)
                     if holiday.isAlreadyAdded {
-                        Text("holidays.added").font(.footnote).foregroundStyle(.secondary)
+                        Text("holidays.added").font(.footnote).foregroundStyle(Color.secondary)
                     } else if holiday.isRegional, lookup.region == nil || !holiday.isSelected {
-                        Text("holidays.regional").font(.footnote).foregroundStyle(.secondary)
+                        Text("holidays.regional").font(.footnote).foregroundStyle(Color.secondary)
                     }
                 }
                 Spacer(minLength: 0)
@@ -235,7 +236,7 @@ private struct HolidayChoiceList: View {
                 dismiss()
             } label: {
                 HStack {
-                    Text(verbatim: row.name).foregroundStyle(.primary)
+                    Text(verbatim: row.name).foregroundStyle(Color.primary)
                     Spacer(minLength: 8)
                     if row.id == selected {
                         Image(systemName: "checkmark").foregroundStyle(.tint).accessibilityHidden(true)
