@@ -232,6 +232,14 @@ public struct TaskDraft: Equatable, Sendable {
     /// `completedAt` of the task when the editor opened (the editor never changes it; `EditorStoreMerge`).
     public var openedCompletedAt: Date? { base.completedAt }
 
+    /// The one reminder choice of a revision session: at its start, or none.
+    public var remindsAtSessionStart: Bool {
+        get { reminderOverride.map { $0.isEnabled && $0.offsets?.isEmpty == false } ?? false }
+        set {
+            reminderOverride = newValue ? base.durationMinutes.map { .studySession(minutes: $0) } : ReminderOverride(isEnabled: false)
+        }
+    }
+
     // MARK: Validation
 
     /// The due date the task will have (`nil` = undated).

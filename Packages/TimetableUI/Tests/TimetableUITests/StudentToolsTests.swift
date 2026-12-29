@@ -14,10 +14,11 @@ private let context = CalendarContext(timeZone: SampleScenarios.timeZone, firstW
 private let today = SampleScenarios.today   // Tue 2026-10-13
 private let now = LocalDateTime(date: today, time: LocalTime("10:20")!)
 
-private func apply(_ mutation: DatabaseMutation, to database: TabulaDatabase) throws -> TabulaDatabase {
-    var clock = HybridLogicalClock(node: 0xAB)
-    clock.receive(database.latestTimestamp, now: SampleScenarios.referenceNow)
-    return try mutation.apply(to: database, clock: &clock, now: SampleScenarios.referenceNow)
+private func apply(_ mutation: DatabaseMutation, to database: TabulaDatabase, now: Date = SampleScenarios.referenceNow,
+                   node: UInt64 = 0xAB) throws -> TabulaDatabase {
+    var clock = HybridLogicalClock(node: node)
+    clock.receive(database.latestTimestamp, now: now)
+    return try mutation.apply(to: database, clock: &clock, now: now)
 }
 
 private func subject(_ short: String, _ database: TabulaDatabase) -> Subject { database.subjects.first { $0.shortName == short }! }
@@ -42,7 +43,7 @@ struct StudyPlanUITests {
         draft.options.minutes = 60
         let plan = draft.plan
         #expect(plan.sessions.count == 5 && plan.sessions.last?.date == LocalDate("2026-10-21"))
-        let changed = try apply(try #require(draft.mutation), to: database)
+        let changed = try apply(.setStudyPlan(draft.examID, sessions: draft.plan.sessions), to: database)
         let sessions = StudySessions.tasks(of: exam.id, in: changed)
         #expect(sessions.filter(\.isCompleted).count == 1 && sessions.filter { !$0.isCompleted }.count == 5)
         #expect(sessions.filter { !$0.isCompleted }.allSatisfy { $0.durationMinutes == 60 && $0.title.hasPrefix("alk") })
@@ -57,7 +58,7 @@ struct StudyPlanUITests {
         #expect(StudySessions.rows(of: first.plan, renderer: renderer()).first?.title == "Whole exam")
         var history = biology
         history.date = today
-        #expect(draft(history, database).mutation == nil)
+        #expect(draft(history, database).plan.sessions.isEmpty)
     }
 
     @Test func deletingTheExamDeletesOpenSessionsAndUnlinksTheRest() throws {
@@ -72,11 +73,121 @@ struct StudyPlanUITests {
         #expect(deleted.validate().allSatisfy { $0.field != "examID" })
     }
 
-    @Test func finishingTheExamDeletesItsOpenSessionsOnly() throws {
-        let exam = chemistryTest(database)
-        let done = try apply(.completeExam(exam.id, at: Date(timeIntervalSince1970: 1_792_000_000)), to: database)
+    /// The seed with a fixed zone, so "today" does not depend on the machine.
+    private var zoned: TabulaDatabase {
+        var copy = database
+        copy.settings.timeZoneMode = .fixed(identifier: SampleScenarios.timeZoneIdentifier)
+        return copy
+    }
+
+    private func moment(_ date: String, _ time: String) -> Date { context.date(LocalDate(date)!, LocalTime(time)!) }
+
+    private func reopened(_ id: Exam.ID, _ database: TabulaDatabase, now: Date) throws -> TabulaDatabase {
+        var exam = database.exams.first { $0.id == id }!
+        exam.completedAt = nil
+        return try apply(.upsert(exam), to: database, now: now)
+    }
+
+    @Test func finishingTheExamEarlyKeepsThePlanOnItsDayDeletesIt() throws {
+        let exam = chemistryTest(database)   // Thu 22 Oct
+        let early = moment("2026-10-21", "23:59")
+        let kept = try apply(.completeExam(exam.id, at: early), to: zoned, now: early)
+        #expect(StudySessions.openCount(of: exam.id, in: kept) == 3)
+        #expect(StudySessions.openCount(of: exam.id, in: try reopened(exam.id, kept, now: early)) == 3)
+
+        let onTheDay = moment("2026-10-22", "00:00")
+        let done = try apply(.completeExam(exam.id, at: onTheDay), to: zoned, now: onTheDay)
         #expect(StudySessions.tasks(of: exam.id, in: done).map(\.isCompleted) == [true])
         #expect(done.exams.first { $0.id == exam.id }?.isCompleted == true)
+        #expect(StudySessions.openCount(of: exam.id, in: try reopened(exam.id, done, now: onTheDay)) == 0)
+    }
+
+    /// One device deletes or finishes the exam while another plans for it.
+    @Test func syncDeletesOpenSessionsOfADeletedOrFinishedExam() throws {
+        let exam = chemistryTest(database)
+        let planned = try apply(.setStudyPlan(exam.id, sessions: draft(exam, zoned).plan.sessions), to: zoned)
+        var bare = zoned
+        bare.tasks.removeAll { $0.kind == .study }
+        func openAfter(_ remote: TabulaDatabase, at now: Date) throws -> Int {
+            let merged = try apply(.mergeRemote(remote), to: planned, now: now)
+            #expect(try apply(.mergeRemote(remote), to: merged, now: now) == merged)
+            return merged.tasks.filter { $0.kind == .study && !$0.isDeleted && !$0.isCompleted }.count
+        }
+        let day = moment("2026-10-22", "12:00"), before = moment("2026-10-20", "12:00")
+        #expect(try openAfter(apply(.deleteExam(exam.id), to: bare, now: before), at: before) == 0)
+        #expect(try openAfter(apply(.completeExam(exam.id, at: before), to: bare, now: before), at: before) == 3)
+        #expect(try openAfter(apply(.completeExam(exam.id, at: day), to: bare, now: day), at: day) == 0)
+        #expect(try openAfter(bare, at: day) == 3)   // not finished: stays
+    }
+
+    @Test func equalPlansOfTwoDevicesAreOnePlan() throws {
+        let exam = database.exams.first { $0.subjectID == subject("BIO", database).id }!
+        let sessions = draft(exam, database).plan.sessions
+        let a = try apply(.setStudyPlan(exam.id, sessions: sessions), to: database, node: 1)
+        let b = try apply(.setStudyPlan(exam.id, sessions: sessions), to: database, node: 2)
+        let merged = try apply(.mergeRemote(b), to: a)
+        #expect(StudySessions.openCount(of: exam.id, in: merged) == sessions.count)
+        #expect(try apply(.setStudyPlan(exam.id, sessions: sessions), to: a) == a)   // the same plan again changes nothing
+        // Removed and planned again: the tombstones come back.
+        let none = try apply(.setStudyPlan(exam.id, sessions: []), to: a)
+        let again = try apply(.setStudyPlan(exam.id, sessions: sessions), to: none)
+        #expect(StudySessions.openCount(of: exam.id, in: again) == sessions.count && again.tasks.count == a.tasks.count)
+    }
+
+    /// A finished session that was moved away from its slot is not overwritten when the slot is planned again.
+    @Test func aFinishedSessionKeepsItsID() throws {
+        let exam = database.exams.first { $0.subjectID == subject("BIO", database).id }!
+        let session = StudySession(date: LocalDate("2026-10-20")!, start: LocalTime("15:00")!, end: LocalTime("15:45")!)
+        var done = try apply(.setStudyPlan(exam.id, sessions: [session]), to: database)
+        var moved = StudySessions.tasks(of: exam.id, in: done)[0]
+        moved.due = .dateTime(LocalDate("2026-10-14")!, LocalTime("18:00")!)
+        moved.completedAt = SampleScenarios.referenceNow
+        done = try apply(.upsert(moved), to: done)
+        let again = try apply(.setStudyPlan(exam.id, sessions: [session]), to: done)
+        #expect(StudySessions.tasks(of: exam.id, in: again).map(\.isCompleted) == [true, false])
+        #expect(try apply(.setStudyPlan(exam.id, sessions: [session]), to: again) == again)
+    }
+
+    @Test func savingTheExamKeepsItsSessionsInStep() throws {
+        let exam = chemistryTest(database)
+        // Sessions 16 (whole exam), 19 (renamed by hand, another subject), 21 (topic).
+        var start = database
+        for (index, title) in [(1, exam.title), (2, "My own title")] {
+            let id = StudySessions.tasks(of: exam.id, in: database)[index].id
+            let at = start.tasks.firstIndex { $0.id == id }!
+            start.tasks[at].title = title
+            if index == 2 { start.tasks[at].subjectID = subject("MAT", database).id }
+        }
+        var edited = exam
+        edited.title = "Organic chemistry"
+        edited.subjectID = subject("BIO", database).id
+        func open(_ exam: Exam) throws -> [TaskItem] {
+            StudySessions.tasks(of: exam.id, in: try apply(.saveExam(exam), to: start)).filter { !$0.isCompleted }
+        }
+        let same = try open(edited)
+        #expect(same.map(\.title) == ["Organic chemistry", "My own title", "alkény"])
+        #expect(same.map(\.subjectID) == [edited.subjectID, subject("MAT", database).id, edited.subjectID])
+        edited.date = LocalDate("2026-10-19")!   // earlier: the sessions of the 19th and 21st go
+        #expect(try open(edited).map { $0.due?.date } == [LocalDate("2026-10-16")])
+        edited.date = LocalDate("2026-10-30")!
+        #expect(try open(edited).count == 3)
+        // A new exam is just stored; the finished session never changes.
+        var new = exam
+        new.id = Exam.ID(UUID())
+        let stored = try apply(.saveExam(new), to: start)
+        #expect(stored.exams.count == start.exams.count + 1 && stored.tasks == start.tasks)
+        let finished = StudySessions.tasks(of: exam.id, in: start)[0]
+        #expect(try apply(.saveExam(edited), to: start).tasks.contains(finished))
+    }
+
+    @Test func theEditorOffersOneReminderChoiceForASession() throws {
+        let session = StudySessions.tasks(of: chemistryTest(database).id, in: database)[1]
+        var draft = TaskDraft(task: session, today: today)
+        #expect(draft.remindsAtSessionStart)
+        draft.remindsAtSessionStart = false
+        #expect(!draft.remindsAtSessionStart && draft.makeTask(now: SampleScenarios.referenceNow)?.reminderOverride?.isEnabled == false)
+        draft.remindsAtSessionStart = true
+        #expect(draft.makeTask(now: SampleScenarios.referenceNow) == session)
     }
 
     @Test func aSessionShowsItsRangeEverywhereAndIsNotOverdueBeforeItsEnd() throws {

@@ -15,6 +15,8 @@ public struct ReminderPlanningOptions: Hashable, Sendable {
     public var budget: NotificationBudget
     public var alarmSoftLimit: Int
     public var canScheduleAlarms: Bool
+    /// `PlannerInput.deliveredEarly`.
+    public var deliveredEarly: Set<ReminderID> = []
 
     public init(horizonDays: Int = 14, budget: NotificationBudget = .iOSDefault, alarmSoftLimit: Int = 10,
                 canScheduleAlarms: Bool) {
@@ -50,11 +52,13 @@ public enum ReminderInputBuilder {
         for resolver in resolvers {
             if let next = resolver.nextSchoolDay(after: lastDate, horizonDays: 7) { append(next.entries) }
         }
-        return PlannerInput(now: now, context: context, settings: database.settings, rules: database.reminderRules,
-                            tasks: database.tasks, exams: database.exams, lessons: lessons,
-                            packTonight: PackTonightDay.days(from: lessons), budget: options.budget,
-                            alarmSoftLimit: options.alarmSoftLimit, horizonDays: days,
-                            canScheduleAlarms: options.canScheduleAlarms)
+        var input = PlannerInput(now: now, context: context, settings: database.settings, rules: database.reminderRules,
+                                 tasks: database.tasks, exams: database.exams, lessons: lessons,
+                                 packTonight: PackTonightDay.days(from: lessons), budget: options.budget,
+                                 alarmSoftLimit: options.alarmSoftLimit, horizonDays: days,
+                                 canScheduleAlarms: options.canScheduleAlarms)
+        input.deliveredEarly = options.deliveredEarly
+        return input
     }
 
     /// Convenience: resolves the schedule itself.

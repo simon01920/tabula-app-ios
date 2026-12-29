@@ -37,9 +37,48 @@ struct QuietDuringLessonsTests {
         #expect(plan(due: "12:00", minutes: 140, settings(), lessons).notifications.map(\.fireDate) == [F.at("2026-10-06", "10:25")])
     }
 
-    @Test func pastTheDeadlineTheReminderIsDropped() {
-        let result = plan(due: "08:30", minutes: 10, settings(), [lesson(1, "08:00", "08:45")])
-        #expect(result.notifications.isEmpty && result.dropped.map(\.reason) == [.quietHoursAfterDue])
+    /// Tasks and exams lose nothing: too late after the block (lessons without a break) → at its start.
+    @Test func pastTheDeadlineATaskOrExamReminderComesAtTheStartOfTheBlock() {
+        let block = [lesson(1, "08:00", "08:45"), lesson(2, "08:45", "09:30"), lesson(3, "09:30", "10:15")]
+        let task = plan(due: "10:00", minutes: 30, settings(), block)
+        #expect(task.notifications.map(\.fireDate) == [F.at("2026-10-06", "08:00")] && task.dropped.isEmpty)
+        #expect(task.notifications[0].movedByQuietHours)
+        let exam = ReminderPlanner.plan(F.input(now: F.at("2026-10-06", "00:30"), settings: settings(),
+                                                rules: [F.rule(1, .exam, [.minutesBefore(20), .minutesBefore(40)])],
+                                                exams: [F.exam(1, date: "2026-10-06", start: "10:00")], lessons: block))
+        // Two offsets at the same instant are one reminder (existing rule).
+        #expect(exam.notifications.map(\.fireDate) == [F.at("2026-10-06", "08:00")] && exam.dropped.map(\.reason) == [.duplicate])
+        // Already past without quiet lessons: still dropped.
+        #expect(plan(due: "10:00", minutes: 30, settings(on: nil), block).notifications.map(\.fireDate) == [F.at("2026-10-06", "09:30")])
+        // The block starts inside quiet hours: the reminder's own time.
+        let quiet = QuietHours(start: F.t("06:00"), end: F.t("08:10"))
+        #expect(plan(due: "10:00", minutes: 30, settings(quiet: quiet), block).notifications.map(\.fireDate) == [F.at("2026-10-06", "09:30")])
+    }
+
+    /// Planned while the block is running: at its own time, unless it was delivered at the start before.
+    @Test func duringTheBlockTheReminderComesAtItsOwnTimeOnce() {
+        var input = F.input(now: F.at("2026-10-06", "08:20"), settings: settings(), rules: [F.rule(1, .todo, [.minutesBefore(30)])],
+                            tasks: [F.task(1, due: .dateTime(F.d("2026-10-06"), F.t("10:00")), kind: .todo)],
+                            lessons: [lesson(1, "08:00", "09:15"), lesson(2, "09:15", "10:15")])
+        let late = ReminderPlanner.plan(input)
+        #expect(late.notifications.map(\.fireDate) == [F.at("2026-10-06", "09:30")])
+        input.deliveredEarly = [late.notifications[0].id]
+        let again = ReminderPlanner.plan(input)
+        #expect(again.notifications.isEmpty && again.dropped.isEmpty)
+    }
+
+    @Test func followUpsAreNotLostEither() {
+        func fires(followUp minutes: Int, lessons: [ResolvedLesson]) -> [Date] {
+            ReminderPlanner.plan(F.input(now: F.at("2026-10-06", "00:30"), settings: settings(),
+                                         rules: [F.rule(1, .todo, [.minutesBefore(180)], followUp: .afterMinutes(minutes))],
+                                         tasks: [F.task(1, due: .dateTime(F.d("2026-10-06"), F.t("10:00")), kind: .todo)],
+                                         lessons: lessons)).notifications.map(\.fireDate)
+        }
+        // Primary 07:00; follow-up 09:00 in 08:00–10:15.
+        let block = [lesson(1, "08:00", "09:15"), lesson(2, "09:15", "10:15")]
+        #expect(fires(followUp: 120, lessons: block) == [F.at("2026-10-06", "07:00"), F.at("2026-10-06", "08:00")])
+        // Both in one block: one reminder at its start.
+        #expect(fires(followUp: 60, lessons: [lesson(1, "06:50", "10:15")]) == [F.at("2026-10-06", "06:50")])
     }
 
     @Test func cancelledLessonsAreNotQuiet() {

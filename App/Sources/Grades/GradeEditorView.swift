@@ -27,7 +27,7 @@ struct GradeEditorView: View {
                     switch draft.gradeForSave(stored: stored) {
                     case nil: return nil
                     case .deletedMeanwhile?: return .failed(.notFound(.grade, draft.gradeID.uuid))
-                    case .save(let grade)?: return model.apply(.upsert(grade), origin: .userSave)
+                    case .save(let grade)?: return model.apply(.upsert(grade))
                     }
                 },
                 content: { GradeFormContent(draft: $0) })
