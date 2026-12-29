@@ -51,9 +51,9 @@ sealed interface TaskEditorMode {
     data class New(val id: EntityID<TaskItem>) : TaskEditorMode
 }
 
-/** [prefill]: a new task for one lesson occurrence (subject, due date, link), of the timetable [prefillTimetableID]. */
+/** [prefill]: a new task for one lesson occurrence (subject, due date, link), of the timetable [prefillTimetableID]. [newKind]: the type a new task starts with (null = the draft's default). */
 @Composable
-fun TaskEditorView(mode: TaskEditorMode, prefill: TaskPrefill? = null, prefillTimetableID: EntityID<Timetable>? = null) {
+fun TaskEditorView(mode: TaskEditorMode, prefill: TaskPrefill? = null, prefillTimetableID: EntityID<Timetable>? = null, newKind: TaskKind? = null) {
     val model = appModel
     // Made once: a later change of the store must not replace what the user is editing.
     val initial = remember(mode, model.database == null) {
@@ -61,7 +61,7 @@ fun TaskEditorView(mode: TaskEditorMode, prefill: TaskPrefill? = null, prefillTi
             when (mode) {
                 is TaskEditorMode.Edit -> database.tasks.firstOrNull { it.id == mode.id && !it.isDeleted }?.let { TaskDraft.of(it, model.today) }
                 is TaskEditorMode.New -> prefill?.draft(mode.id, model.today, prefillTimetableID ?: model.activeTimetable?.id)
-                    ?: TaskDraft.new(mode.id, model.today, model.activeTimetable?.id)
+                    ?: TaskDraft.new(mode.id, model.today, model.activeTimetable?.id, kind = newKind)
             }
         }
     }

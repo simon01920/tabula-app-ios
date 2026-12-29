@@ -204,10 +204,10 @@ data class TaskDraft(
         /** A new task. [nextLesson] selects "next lesson" as the due; otherwise the due is the day after [today]. */
         fun new(
             id: EntityID<TaskItem>, today: LocalDate, timetableID: EntityID<Timetable>?, subjectID: EntityID<Subject>? = null,
-            nextLesson: NextLesson? = null,
+            nextLesson: NextLesson? = null, kind: TaskKind? = null,
         ): TaskDraft {
             val task = TaskItem(
-                id, EditorEntities.placeholderMeta, title = "", kind = if (subjectID == null) TaskKind.todo else TaskKind.homework,
+                id, EditorEntities.placeholderMeta, title = "", kind = kind ?: if (subjectID == null) TaskKind.todo else TaskKind.homework,
                 subjectID = subjectID, timetableID = timetableID, due = TaskDue.Date(tomorrow(today)),
             )
             val draft = of(task, today, isNew = true)

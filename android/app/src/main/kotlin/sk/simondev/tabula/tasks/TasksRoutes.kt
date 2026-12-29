@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import sk.simondev.tabula.core.model.EntityID
 import sk.simondev.tabula.core.model.TaskItem
+import sk.simondev.tabula.core.model.TaskKind
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.editors.EditorUnavailableView
 import sk.simondev.tabula.environment.appModel
@@ -70,5 +71,6 @@ private fun TaskEditorNewRouteView() {
     val id = remember { newID() }
     val context = LocalEditorContext.current
     val target = context?.target as? EditorContext.Target.NewTask
-    TaskEditorView(TaskEditorMode.New(id), target?.prefill, context?.timetableID?.takeIf { target != null })
+    // Without a lesson: "Add homework" from the system (`ItemLink.NewTask`: tile, launcher shortcut).
+    TaskEditorView(TaskEditorMode.New(id), target?.prefill, context?.timetableID?.takeIf { target != null }, newKind = TaskKind.homework)
 }
