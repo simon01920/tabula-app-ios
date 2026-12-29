@@ -33,8 +33,8 @@ fun GradesLinkRow(open: () -> Unit, modifier: Modifier = Modifier) {
     val title = l10n("grades.title")
     val spoken = model.renderer.joined(listOfNotNull(title, average?.let { model.renderer.format("a11y.grades.average", it) }))
     NavigationRow(open, modifier) {
-        Box(Modifier.clearAndSetSemantics { contentDescription = spoken }) {
-            LabeledContent({ Label(title, AppSymbol.grade) }) { if (average != null) Text(average, font = Font.body.monospacedDigit()) }
+        Box(Modifier.heightIn(min = 44.dp).clearAndSetSemantics { contentDescription = spoken }, Alignment.CenterStart) {
+            LabeledContent({ Label(title, AppSymbol.grade) }) { if (average != null) Text(average, font = Font.body.monospacedDigit(), color = Color.secondary) }
         }
     }
 }
@@ -76,7 +76,7 @@ private fun Averages(grades: GradesModel, choose: (GradePeriod) -> Unit, openSub
         if (overall != null) AverageRow(l10n("grades.overall"), overall)
         if (grades.periods.size > 1) {
             val names = grades.periods.associateWith { l10n(GradesModel.periodKey(it)) }
-            MenuPicker(l10n("grades.period"), grades.periods, grades.period, choose) { names.getValue(it) }
+            MenuPicker(l10n("grades.period"), grades.periods, grades.period, choose, Modifier.heightIn(min = 44.dp)) { names.getValue(it) }
         }
     }
     Section(header = l10n("grades.subjects")) {
@@ -84,7 +84,7 @@ private fun Averages(grades: GradesModel, choose: (GradePeriod) -> Unit, openSub
         for (row in grades.rows) key(row.subject.id) {
             NavigationRow({ openSubject(row.subject.id, grades.period) }) {
                 Box(Modifier.clearAndSetSemantics { contentDescription = row.accessibilityLabel }) {
-                    AdaptiveStack(Modifier.fillMaxWidth(), spacing = 12.dp) {
+                    AdaptiveStack(Modifier.fillMaxWidth().heightIn(min = 44.dp), spacing = 12.dp) {
                         SubjectBadge(row.subject, size = 36.dp)
                         Column(Modifier.expands(), Arrangement.spacedBy(2.dp)) {
                             Text(row.subject.name)
@@ -133,7 +133,7 @@ private fun SubjectGrades(grades: SubjectGradesModel, present: (ExamsSheet) -> U
                 SwipeActions(trailing = listOf(SwipeAction(delete, AppSymbol.delete.rawValue, Color.red) { model.apply(DatabaseMutation.delete(row.id)) })) {
                     TapRow({ present(ExamsSheet.Grade(GradeEditorTarget.Existing(row.id))) }) {
                         Box(Modifier.clearAndSetSemantics { contentDescription = row.accessibilityLabel }) {
-                            AdaptiveStack(Modifier.fillMaxWidth(), spacing = 12.dp) {
+                            AdaptiveStack(Modifier.fillMaxWidth().heightIn(min = 44.dp), spacing = 12.dp) {
                                 Column(Modifier.expands(), Arrangement.spacedBy(2.dp)) {
                                     Text(row.title)
                                     Text(row.dateText, font = Font.footnote, color = Color.secondary)
