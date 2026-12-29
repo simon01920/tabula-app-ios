@@ -74,6 +74,7 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `Range<Int>` of minutes (`StudyDay`) | `MinuteSpan(start, end)` in `core.study` |
 | `StudySessions.openCount(of:in:)` | `StudySessions.open(examID, database).size` |
 | `StudyPlanDraft(exam:…)`, `draft.options.minutes = 60` | `StudyPlanDraft.of(…)`, `draft.copy(options = draft.options.copy(minutes = 60))` |
+| `ReminderOverride.studySession(minutes:)`, `draft.remindsAtSessionStart = on` | `studySessionReminder(minutes)`, `draft.withReminderAtSessionStart(on)` |
 | `GradeDraft(grade:…)`, `GradeDraft(newOn:…)`, `setSubject(_:)` | `GradeDraft.of(…)`, `GradeDraft.new(…)`, `withSubject(…)`; the package is `logic.grades` |
 | `db.validate()`, `task.nextOccurrence(…)`, `rule.nextDate(after:)`, `settings.absenceSettings`, `color.preferredTextColor` | extension functions/properties with the same names: import them |
 | repository (`actor`, `async`) | `@Synchronized` blocking functions on `java.io.File`; call them on `Dispatchers.IO` |
@@ -149,6 +150,7 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
   that only changes this form counts as an edit here. The stored bytes are kept as they are on both.
 - Repository: Android usually forbids hard links, so each save writes the backup as a copy (one more file write).
 - `cloudsync.json` (sync bookkeeping, never exchanged) is written with our JSON rules; iOS uses other date and data forms.
+- Calendar import: the reader has the same work limit as iOS but does not look at coroutine cancellation (`:core` has no coroutines).
 - Reminders carry their kind (`ReminderUserInfo.target`, `filterCriteria`) as on iOS, but nothing reads it: Android has no Focus filter.
 - Package names: `TimetableCore/Import` is `core.imports` and `TimetableUI/Import` is `logic.imports` (`import` is a Kotlin keyword).
 - Import: recognised text is normalised to NFC first, so results equal Swift's canonical string equality. A period header with an

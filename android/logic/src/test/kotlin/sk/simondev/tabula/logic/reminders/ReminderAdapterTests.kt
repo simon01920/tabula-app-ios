@@ -1,5 +1,7 @@
 package sk.simondev.tabula.logic.reminders
 
+import sk.simondev.tabula.core.calendar.Weekday
+import sk.simondev.tabula.core.Fixture.date
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.Fixture.time
@@ -42,6 +44,37 @@ class ReminderApplyTests {
         center.addCount shouldBe addsAfterFirst
         alarms.scheduleCount shouldBe 1
         second.plan shouldBe first.plan
+    }
+
+    /**
+     * "Quiet During Lessons": a reminder delivered at the start of the lesson block does not come again during it, also after several re-plans
+     * and a relaunch.
+     */
+    @Test fun aReminderDeliveredAtTheStartOfABlockComesOnce() = runTest {
+        val wednesday = date("2026-10-14")
+        val task = TaskItem(
+            F.id(9), F.meta, "Hand in", TaskKind.homework, due = TaskDue.DateTime(wednesday, time("09:00")),
+            reminderOverride = ReminderOverride(offsets = listOf(ReminderOffset.MinutesBefore(20))),
+        )
+        val base = F.database(alarmsOn = false, tasks = listOf(task), exams = emptyList())
+        val database = base.copy(
+            settings = base.settings.copy(quietDuringLessons = true),
+            lessons = listOf(Lesson(
+                F.id(20), F.meta, base.timetables[0].id, base.subjects[0].id, LessonOccurrenceRule.every(Weekday.wednesday),
+                LessonSlot.Time(time("08:00"), time("10:00")),
+            )),
+        )
+        fun at(clock: String) = F.context.date(wednesday, time(clock))
+        val store = InMemoryReminderStateStore()
+        suspend fun run(clock: String, store: ReminderStateStore) = F.engine(store = store).run(F.input(database, now = at(clock))).plan.notifications
+            .filter { it.source == ReminderSource.Task(task.id) }.map { it.fireDate }
+        run("07:00", store) shouldBe listOf(at("08:00"))
+        TabulaJSON.decode(AppliedReminderState, TabulaJSON.encode(store.load()!!)) shouldBe store.load()
+        run("08:10", store) shouldBe emptyList()
+        run("08:20", store) shouldBe emptyList()
+        store.load()!!.let { TabulaJSON.decode(AppliedReminderState, TabulaJSON.encode(it)) shouldBe it }
+        // Never planned before the block started: at its own time.
+        run("08:10", InMemoryReminderStateStore()) shouldBe listOf(at("08:40"))
     }
 
     @Test fun pendingSetMatchesThePlanExactly() = runTest {

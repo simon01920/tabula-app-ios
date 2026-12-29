@@ -32,7 +32,8 @@ private val database = SampleScenarios.secondary().database
 
 private fun subject(short: String) = database.subjects.first { it.shortName == short }
 private val chemistryTest = database.exams.first { it.subjectID == subject("CHE").id }
-private fun apply(mutation: DatabaseMutation, to: TabulaDatabase) = Store(to, 0xAB).apply(mutation)
+private fun apply(mutation: DatabaseMutation, to: TabulaDatabase, now: Instant = SampleScenarios.referenceNow, node: Long = 0xAB) =
+    Store(to, node, now).apply(mutation)
 private fun errors(database: TabulaDatabase) = database.validate().filter { it.severity == ValidationIssue.Severity.error }
 private fun tag(name: String): Locale = Locale.forLanguageTag(name)
 
@@ -45,7 +46,7 @@ class StudyPlanUITests {
         expect(first.replacesPlan && first.options.sessionCount == 3 && first.options.minutes == 45)
         val draft = first.copy(options = first.options.copy(sessionCount = 5, minutes = 60))
         expect(draft.plan.sessions.size == 5 && draft.plan.sessions.last().date == date("2026-10-21"))
-        val changed = apply(draft.mutation!!, database)
+        val changed = apply(DatabaseMutation.setStudyPlan(draft.examID, draft.plan.sessions), database)
         val (done, open) = StudySessions.tasks(chemistryTest.id, changed).partition { it.isCompleted }
         expect(done.size == 1 && open.size == 5)
         expect(open.all { it.durationMinutes == 60 && it.title.startsWith("alk") })
@@ -58,7 +59,7 @@ class StudyPlanUITests {
         val first = draft(biology)
         expect(!first.replacesPlan && first.options.sessionCount == 5) // no topics
         StudySessions.rows(first.plan, renderer()).first().title shouldBe "Whole exam"
-        draft(biology.copy(date = today)).mutation shouldBe null
+        draft(biology.copy(date = today)).plan.sessions shouldBe emptyList()
     }
 
     @Test fun deletingTheExamDeletesOpenSessionsAndUnlinksTheRest() {
@@ -70,10 +71,103 @@ class StudyPlanUITests {
         expect(deleted.validate().none { it.field == "examID" })
     }
 
-    @Test fun finishingTheExamDeletesItsOpenSessionsOnly() {
-        val done = apply(DatabaseMutation.completeExam(chemistryTest.id, Instant.ofEpochSecond(1_792_000_000)), database)
-        StudySessions.tasks(chemistryTest.id, done).map { it.isCompleted } shouldBe listOf(true)
-        expect(done.exams.first { it.id == chemistryTest.id }.isCompleted)
+    /** The seed with a fixed zone, so "today" does not depend on the machine. */
+    private val zoned = database.copy(settings = database.settings.copy(timeZoneMode = TimeZoneMode.Fixed(SampleScenarios.timeZoneIdentifier)))
+    private fun openCount(exam: Exam, database: TabulaDatabase) = StudySessions.open(exam.id, database).size
+
+    @Test fun finishingTheExamEarlyKeepsThePlanOnItsDayDeletesIt() {
+        val exam = chemistryTest // Thu 22 Oct
+        fun reopened(database: TabulaDatabase, now: Instant) =
+            apply(DatabaseMutation.upsert(database.exams.first { it.id == exam.id }.copy(completedAt = null)), database, now)
+        val early = instant(date("2026-10-21"), "23:59")
+        val kept = apply(DatabaseMutation.completeExam(exam.id, early), zoned, early)
+        openCount(exam, kept) shouldBe 3
+        openCount(exam, reopened(kept, early)) shouldBe 3
+
+        val onTheDay = instant(date("2026-10-22"), "00:00")
+        val done = apply(DatabaseMutation.completeExam(exam.id, onTheDay), zoned, onTheDay)
+        StudySessions.tasks(exam.id, done).map { it.isCompleted } shouldBe listOf(true)
+        expect(done.exams.first { it.id == exam.id }.isCompleted)
+        openCount(exam, reopened(done, onTheDay)) shouldBe 0
+    }
+
+    /** One device deletes or finishes the exam while another plans for it. */
+    @Test fun syncDeletesOpenSessionsOfADeletedOrFinishedExam() {
+        val exam = chemistryTest
+        val planned = apply(DatabaseMutation.setStudyPlan(exam.id, draft(exam).plan.sessions), zoned)
+        val bare = zoned.copy(tasks = zoned.tasks.filter { it.kind != TaskKind.study })
+        fun openAfter(remote: TabulaDatabase, now: Instant): Int {
+            val merged = apply(DatabaseMutation.mergeRemote(remote), planned, now)
+            apply(DatabaseMutation.mergeRemote(remote), merged, now) shouldBe merged
+            return merged.tasks.count { it.kind == TaskKind.study && !it.isDeleted && !it.isCompleted }
+        }
+        val day = instant(date("2026-10-22"), "12:00")
+        val before = instant(date("2026-10-20"), "12:00")
+        openAfter(apply(DatabaseMutation.deleteExam(exam.id), bare, before), before) shouldBe 0
+        openAfter(apply(DatabaseMutation.completeExam(exam.id, before), bare, before), before) shouldBe 3
+        openAfter(apply(DatabaseMutation.completeExam(exam.id, day), bare, day), day) shouldBe 0
+        openAfter(bare, day) shouldBe 3 // not finished: stays
+    }
+
+    private val biologyTest = database.exams.first { it.subjectID == subject("BIO").id }
+
+    @Test fun equalPlansOfTwoDevicesAreOnePlan() {
+        val exam = biologyTest
+        val sessions = draft(exam).plan.sessions
+        val plan = DatabaseMutation.setStudyPlan(exam.id, sessions)
+        val a = apply(plan, database, node = 1)
+        val b = apply(plan, database, node = 2)
+        openCount(exam, apply(DatabaseMutation.mergeRemote(b), a)) shouldBe sessions.size
+        apply(plan, a) shouldBe a // the same plan again changes nothing
+        // Removed and planned again: the tombstones come back.
+        val again = apply(plan, apply(DatabaseMutation.setStudyPlan(exam.id, emptyList()), a))
+        expect(openCount(exam, again) == sessions.size && again.tasks.size == a.tasks.size)
+    }
+
+    /** A finished session that was moved away from its slot is not overwritten when the slot is planned again. */
+    @Test fun aFinishedSessionKeepsItsID() {
+        val exam = biologyTest
+        val plan = DatabaseMutation.setStudyPlan(exam.id, listOf(StudySession(date("2026-10-20"), time("15:00"), time("15:45"))))
+        val first = apply(plan, database)
+        val moved = StudySessions.tasks(exam.id, first)[0]
+            .copy(due = TaskDue.DateTime(date("2026-10-14"), time("18:00")), completedAt = SampleScenarios.referenceNow)
+        val again = apply(plan, apply(DatabaseMutation.upsert(moved), first))
+        StudySessions.tasks(exam.id, again).map { it.isCompleted } shouldBe listOf(true, false)
+        apply(plan, again) shouldBe again
+    }
+
+    @Test fun savingTheExamKeepsItsSessionsInStep() {
+        val exam = chemistryTest
+        val maths = subject("MAT").id
+        // Sessions 16 (whole exam), 19 (renamed by hand, another subject), 21 (topic).
+        val sessions = StudySessions.tasks(exam.id, database)
+        val start = database.copy(tasks = database.tasks.map {
+            when (it.id) {
+                sessions[1].id -> it.copy(title = exam.title)
+                sessions[2].id -> it.copy(title = "My own title", subjectID = maths)
+                else -> it
+            }
+        })
+        val edited = exam.copy(title = "Organic chemistry", subjectID = subject("BIO").id)
+        fun open(exam: Exam) = StudySessions.open(exam.id, apply(DatabaseMutation.saveExam(exam), start))
+        open(edited).map { it.title } shouldBe listOf("Organic chemistry", "My own title", "alkény")
+        open(edited).map { it.subjectID } shouldBe listOf(edited.subjectID, maths, edited.subjectID)
+        // Earlier: the sessions of the 19th and 21st go.
+        open(edited.copy(date = date("2026-10-19"))).map { it.due?.date } shouldBe listOf(date("2026-10-16"))
+        open(edited.copy(date = date("2026-10-30"))).size shouldBe 3
+        // A new exam is just stored; the finished session never changes.
+        val stored = apply(DatabaseMutation.saveExam(exam.copy(id = newID())), start)
+        expect(stored.exams.size == start.exams.size + 1 && stored.tasks == start.tasks)
+        expect(sessions[0] in apply(DatabaseMutation.saveExam(edited), start).tasks)
+    }
+
+    @Test fun theEditorOffersOneReminderChoiceForASession() {
+        val session = StudySessions.tasks(chemistryTest.id, database)[1]
+        val draft = TaskDraft.of(session, today)
+        expect(draft.remindsAtSessionStart)
+        val off = draft.withReminderAtSessionStart(false)
+        expect(!off.remindsAtSessionStart && off.makeTask(SampleScenarios.referenceNow)?.reminderOverride?.isEnabled == false)
+        off.withReminderAtSessionStart(true).makeTask(SampleScenarios.referenceNow) shouldBe session
     }
 
     @Test fun aSessionShowsItsRangeEverywhereAndIsNotOverdueBeforeItsEnd() {
