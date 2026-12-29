@@ -29,12 +29,6 @@ public struct StudyPlanDraft: Equatable, Sendable {
 
     /// The live preview.
     public var plan: StudyPlan { StudyPlanner.plan(topics: topics, options: options, days: days, now: now) }
-
-    /// What "Add N Sessions" applies; `nil` when nothing fits.
-    public var mutation: DatabaseMutation? {
-        let sessions = plan.sessions
-        return sessions.isEmpty ? nil : .setStudyPlan(examID, sessions: sessions)
-    }
 }
 
 /// The revision sessions of an exam.
@@ -71,6 +65,19 @@ public enum StudySessions {
             default: return a.id < b.id
             }
         }
+    }
+
+    /// Open sessions with nothing left to revise for: their exam is deleted, or finished with a date today or earlier (they
+    /// would only turn overdue). `examID` limits the search to one exam. A mutation has no calendar context, so "today" is
+    /// `now` in the settings' time zone, else the device's.
+    static func obsoleteIDs(in database: TabulaDatabase, now: Date, of examID: Exam.ID? = nil) -> [TaskItem.ID] {
+        let today = CalendarContext(settings: database.settings, deviceTimeZone: .current, localeFirstWeekday: .monday)
+            .localDate(of: now)
+        let over = Set(database.exams.filter { $0.isDeleted || ($0.isCompleted && $0.date <= today) }.map(\.id))
+        return database.tasks.filter { task in
+            guard !task.isDeleted, !task.isCompleted, task.kind == .study, let id = task.examID, over.contains(id) else { return false }
+            return examID == nil || examID == id
+        }.map(\.id).sorted()
     }
 
     /// Rows of the stored sessions.

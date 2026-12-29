@@ -59,6 +59,10 @@ public struct PlannerInput: Sendable {
     /// school start). A task linked to a lesson occurrence present in `lessons` uses that lesson's start.
     public var dateOnlyAnchorTime: LocalTime
 
+    /// Reminders already delivered at the start of a lesson block, before their own time ("Quiet During Lessons"); they are not
+    /// planned a second time during the block.
+    public var deliveredEarly: Set<ReminderID> = []
+
     /// 08:00, the default `dateOnlyAnchorTime`.
     public static let defaultDateOnlyAnchorTime = LocalTime(hour: 8, minute: 0)!
 

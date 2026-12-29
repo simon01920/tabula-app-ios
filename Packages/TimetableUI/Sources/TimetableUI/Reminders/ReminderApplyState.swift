@@ -124,6 +124,9 @@ public struct AppliedReminderState: Hashable, Sendable, Codable {
     public var lastReport: ReminderApplyReport?
     /// When the last run finished.
     public var lastRunAt: Date?
+    /// Moved reminders of applied plans whose time has passed, by ID (`ReminderID.rawValue`), kept for a day: a reminder
+    /// delivered at the start of a lesson block must not come again during it. Optional: absent in older states.
+    public var deliveredMoved: [String: Date]?
 
     public init(plan: ReminderPlan? = nil, alarmLedger: [UUID] = [], activeAlarms: [PlannedAlarm] = [],
                 renderSignature: ReminderRenderSignature? = nil, learnedAlarmLimit: LearnedAlarmLimit? = nil,
@@ -136,6 +139,15 @@ public struct AppliedReminderState: Hashable, Sendable, Codable {
         self.learnedAlarmLimit = learnedAlarmLimit
         self.lastReport = lastReport
         self.lastRunAt = lastRunAt
+    }
+
+    /// Notes the moved reminders of `plan` that are due by `now`, before a new plan replaces it.
+    mutating func noteDelivered(now: Date) {
+        var delivered = (deliveredMoved ?? [:]).filter { $0.value > now.addingTimeInterval(-86_400) }
+        for item in plan?.notifications ?? [] where item.movedByQuietHours && item.fireDate <= now {
+            delivered[item.id.rawValue] = item.fireDate
+        }
+        deliveredMoved = delivered.isEmpty ? nil : delivered
     }
 
     /// The empty state.

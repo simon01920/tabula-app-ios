@@ -205,7 +205,7 @@ struct StudyPlanSheet: View {
     }
 
     private func add(_ sessions: [StudySession]) {
-        let result = model.apply(.setStudyPlan(examID, sessions: sessions))
+        let result = model.apply(.setStudyPlan(examID, sessions: sessions), origin: .userSave)
         if case .applied = result { dismiss() } else { failure = result }
     }
 }

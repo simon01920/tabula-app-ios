@@ -128654,79 +128654,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Připomínky počkají do konce hodiny. Pokud by to bylo po termínu, připomínka se vynechá. Hlasité budíky zvoní i tak."
+            "value" : "Připomínky počkají do konce hodiny. Připomínka úkolu nebo zkoušky, která nemůže čekat tak dlouho, přijde na začátku hodiny. Připomínka další hodiny se vynechá, pokud před ní není přestávka. Hlasité budíky zvoní i tak."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erinnerungen warten bis zum Ende der Stunde. Läge das nach der Fälligkeit, entfällt die Erinnerung. Laute Alarme klingeln trotzdem."
+            "value" : "Erinnerungen warten bis zum Ende der Stunde. Eine Erinnerung an eine Aufgabe oder Prüfung, die nicht so lange warten kann, kommt zu Beginn der Stunde. Die Erinnerung an die nächste Stunde entfällt, wenn davor keine Pause ist. Laute Alarme klingeln trotzdem."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminders wait until the lesson ends. If that is after the due time, the reminder is skipped. Loud alarms still ring."
+            "value" : "Reminders wait until the lesson ends. A task or exam reminder that can't wait that long comes when the lesson starts. A reminder for the next lesson is skipped if there is no break before it. Loud alarms still ring."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les rappels attendent la fin du cours. Si cela tombe après l’échéance, le rappel est ignoré. Les alarmes sonores sonnent quand même."
+            "value" : "Les rappels attendent la fin du cours. Un rappel de tâche ou d’examen qui ne peut pas attendre aussi longtemps arrive au début du cours. Le rappel du cours suivant est ignoré s’il n’y a pas de pause avant. Les alarmes sonores sonnent quand même."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az emlékeztetők megvárják az óra végét. Ha ez a határidő utánra esne, az emlékeztető kimarad. A hangos riasztások ettől még megszólalnak."
+            "value" : "Az emlékeztetők megvárják az óra végét. Az a feladat- vagy vizsgaemlékeztető, amely nem várhat addig, az óra elején érkezik. A következő óra emlékeztetője kimarad, ha nincs előtte szünet. A hangos riasztások ettől még megszólalnak."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "リマインダーは授業が終わるまで待ちます。期限を過ぎてしまう場合はスキップされます。大音量アラームは鳴ります。"
+            "value" : "リマインダーは授業が終わるまで待ちます。タスクや試験のリマインダーで、それまで待てないものは授業の開始時に届きます。次の授業の前に休み時間がない場合、その授業のリマインダーはスキップされます。大音量アラームは鳴ります。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Przypomnienia czekają do końca lekcji. Jeśli byłoby to po terminie, przypomnienie jest pomijane. Głośne alarmy i tak dzwonią."
+            "value" : "Przypomnienia czekają do końca lekcji. Przypomnienie o zadaniu lub egzaminie, które nie może czekać tak długo, przychodzi na początku lekcji. Przypomnienie o następnej lekcji jest pomijane, jeśli nie ma przed nią przerwy. Głośne alarmy i tak dzwonią."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reamintirile așteaptă până la sfârșitul orei. Dacă asta ar fi după termen, reamintirea este omisă. Alarmele sonore sună oricum."
+            "value" : "Reamintirile așteaptă până la sfârșitul orei. O reamintire pentru o sarcină sau un examen care nu poate aștepta atât vine la începutul orei. Reamintirea pentru ora următoare este omisă dacă nu există pauză înaintea ei. Alarmele sonore sună oricum."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pripomienky počkajú do konca hodiny. Ak by to bolo po termíne, pripomienka sa preskočí. Hlasné budíky zvonia aj tak."
+            "value" : "Pripomienky počkajú do konca hodiny. Pripomienka úlohy alebo skúšky, ktorá nemôže čakať tak dlho, príde na začiatku hodiny. Pripomienka ďalšej hodiny sa preskočí, ak pred ňou nie je prestávka. Hlasné budíky zvonia aj tak."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Подсетници чекају крај часа. Ако би то било после рока, подсетник се прескаче. Гласни аларми ипак звоне."
+            "value" : "Подсетници чекају крај часа. Подсетник за задатак или испит који не може толико да чека стиже на почетку часа. Подсетник за следећи час се прескаче ако пре њега нема одмора. Гласни аларми ипак звоне."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Podsetnici čekaju kraj časa. Ako bi to bilo posle roka, podsetnik se preskače. Glasni alarmi ipak zvone."
+            "value" : "Podsetnici čekaju kraj časa. Podsetnik za zadatak ili ispit koji ne može toliko da čeka stiže na početku časa. Podsetnik za sledeći čas se preskače ako pre njega nema odmora. Glasni alarmi ipak zvone."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Нагадування чекають до кінця уроку. Якщо це після терміну, нагадування пропускається. Гучні будильники все одно дзвонять."
+            "value" : "Нагадування чекають до кінця уроку. Нагадування про завдання або іспит, яке не може чекати так довго, надходить на початку уроку. Нагадування про наступний урок пропускається, якщо перед ним немає перерви. Гучні будильники все одно дзвонять."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "提醒会等到下课后发送。如果那时已超过截止时间，则跳过该提醒。响铃闹钟照常响起。"
+            "value" : "提醒会等到下课后发送。无法等到那时的任务或考试提醒会在上课时发送。如果下一节课前没有课间休息，则跳过该节课的提醒。响铃闹钟照常响起。"
           }
         }
       }

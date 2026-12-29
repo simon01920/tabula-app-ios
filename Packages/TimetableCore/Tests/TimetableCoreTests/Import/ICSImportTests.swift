@@ -275,12 +275,38 @@ struct ICSImportTests {
             ("brackets", Self.calendar(Self.event("DTSTART:20270104T080000\nDURATION:PT1H", summary: String(repeating: "(", count: 4_000_000)))),
             ("no colons", Data(filler.utf8)), ("folds", Data(String(repeating: "\n ", count: 199_000).utf8)),
             ("zeros", Data(count: ICSImport.maxBytes)),
+            // Every series with this UID has to leave out every replaced instance.
+            ("many replacements", Self.calendar((0..<4_000).map { index in
+                let stamp = "2027\(String(1_0101 + index / 1_440).suffix(4))T\(String(100 + index / 60 % 24).suffix(2))\(String(100 + index % 60).suffix(2))00"
+                return Self.event("UID:a\nRECURRENCE-ID:\(stamp)\nDTSTART:\(stamp)\nDURATION:PT1M")
+                    + "\n" + Self.event("UID:a\nDTSTART:\(stamp)\nDURATION:PT1M")
+            }.joined(separator: "\n"))),
         ]
         for (name, data) in inputs {
             let clock = ContinuousClock()
             let time = clock.measure { _ = try? Self.run(data) }
             #expect(time < .seconds(10), "\(name): \(time)")
         }
+    }
+
+    @Test func theWorkOfReplacementsIsLimitedAndACancelledImportStops() async throws {
+        func many(_ count: Int, series: Int) -> Data {
+            let replacements = (0..<count).map {
+                let minute = String(100 + $0 % 60).suffix(2), hour = String(100 + $0 / 60 % 24).suffix(2), day = String(101 + $0 / 1_440).suffix(2)
+                return Self.event("UID:a\nRECURRENCE-ID:202701\(day)T\(hour)\(minute)00\nDTSTART:20270201T080000\nDURATION:PT1H")
+            }
+            return Self.calendar((replacements + Array(repeating: Self.event("UID:a\nDTSTART:20270104T080000\nDURATION:PT1H"), count: series))
+                .joined(separator: "\n"))
+        }
+        #expect(throws: ICSImportError.tooLarge) { try Self.run(many(2_000, series: 600)) }   // 1.2 million exclusions
+        _ = try Self.run(many(500, series: 1))
+        let small = many(1, series: 1)
+        let task = Task { () -> Bool in
+            while !Task.isCancelled { await Task.yield() }
+            return (try? Self.run(small)) == nil
+        }
+        task.cancel()
+        #expect(await task.value)
     }
 
     /// Random damage never crashes and never breaks the invariant.

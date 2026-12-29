@@ -140,7 +140,8 @@ public struct DatabaseMutation: Sendable {
     /// Merges data fetched from iCloud (Phase 6 S1): `SyncMerge`, or the user's first-sync choice. Issues no
     /// timestamps for `.merge` except one case: absences marked on one device while another deleted their timetable are
     /// tombstoned here (`AbsenceCounter.orphanedRecordIDs`, ABSENCES.md), and grades whose timetable or subject was
-    /// (`GradeAverage.orphanedRecordIDs`), a one-time local delete that then syncs.
+    /// (`GradeAverage.orphanedRecordIDs`), and open revision sessions of a deleted or finished exam
+    /// (`StudySessions.obsoleteIDs`), a one-time local delete that then syncs.
     /// The clock first learns everything in `remote` so later local edits sort after it.
     /// Replacing (it may start from `emptyBase` on a device that has no store yet).
     public static func mergeRemote(_ remote: TabulaDatabase, choice: FirstSyncChoice = .merge) -> DatabaseMutation {
@@ -151,6 +152,9 @@ public struct DatabaseMutation: Sendable {
                 try DatabaseMutation.delete(id).step(&database, &clock, now)
             }
             for id in GradeAverage.orphanedRecordIDs(in: database) {
+                try DatabaseMutation.delete(id).step(&database, &clock, now)
+            }
+            for id in StudySessions.obsoleteIDs(in: database, now: now) {
                 try DatabaseMutation.delete(id).step(&database, &clock, now)
             }
         }

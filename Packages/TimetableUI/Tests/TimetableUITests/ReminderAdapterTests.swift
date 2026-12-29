@@ -81,6 +81,34 @@ struct ReminderApplyTests {
         #expect(second.plan == first.plan)
     }
 
+    /// "Quiet During Lessons": a reminder delivered at the start of the lesson block does not come again during it, also after
+    /// several re-plans and a relaunch.
+    @Test func aReminderDeliveredAtTheStartOfABlockComesOnce() async {
+        let task = TaskItem(id: TaskItem.ID(Fixture.uuid(9)), meta: Fixture.meta, title: "Hand in", kind: .homework,
+                            due: .dateTime(LocalDate("2026-10-14")!, LocalTime("09:00")!),
+                            reminderOverride: ReminderOverride(offsets: [.minutesBefore(20)]))   // 08:40 in Wednesday's lesson 08:00–08:45…
+        var database = Fixture.database(alarmsOn: false, tasks: [task], exams: [])
+        database.settings.quietDuringLessons = true
+        // Without a break up to the due time.
+        database.lessons = [Lesson(id: Lesson.ID(Fixture.uuid(20)), meta: Fixture.meta, timetableID: database.timetables[0].id,
+                                   subjectID: database.subjects[0].id, occurrence: .every(.wednesday),
+                                   slot: .time(start: LocalTime("08:00")!, end: LocalTime("10:00")!))]
+        func at(_ time: String) -> Date { Fixture.context.date(LocalDate("2026-10-14")!, LocalTime(time)!) }
+        let store = InMemoryReminderStateStore()
+        func run(_ time: String) async -> [Date] {
+            let engine = ReminderEngine(notifications: InMemoryNotificationCenterClient(), alarms: InMemoryAlarmClient(), store: store)
+            return await engine.run(Fixture.input(database, now: at(time))).plan.notifications
+                .filter { $0.source == .task(task.id) }.map(\.fireDate)
+        }
+        #expect(await run("07:00") == [at("08:00")])
+        #expect(await run("08:10").isEmpty)
+        #expect(await run("08:20").isEmpty)
+        // Never planned before the block started: at its own time.
+        let fresh = ReminderEngine(notifications: InMemoryNotificationCenterClient(), alarms: InMemoryAlarmClient(),
+                                   store: InMemoryReminderStateStore())
+        #expect(await fresh.run(Fixture.input(database, now: at("08:10"))).plan.notifications.map(\.fireDate).contains(at("08:40")))
+    }
+
     @Test func pendingSetMatchesThePlanExactly() async {
         let center = InMemoryNotificationCenterClient()
         let engine = ReminderEngine(notifications: center, alarms: InMemoryAlarmClient(), store: InMemoryReminderStateStore())
