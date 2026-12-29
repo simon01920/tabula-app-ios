@@ -92,7 +92,14 @@ struct StudyPlanUITests {
         let row = TaskRowModel(task: session, subjects: [:], now: now)
         #expect(row.due?.text(renderer: renderer()) == "Today, \(range)")
         #expect(row.dueLine(in: .today) == .timeOnly(LocalTime("10:45")!, from: LocalTime("10:00")!))
-        #expect(row.accessibilityParts(renderer: renderer()) == ["alkány", "Today, \(range)"])   // no "due"
+        #expect(row.accessibilityParts(renderer: renderer()) == ["alkány", "Revision", "Today, \(range)"])   // no "due"
+        #expect(row.subtitle(renderer: renderer()) == "Revision")
+        let subject = try #require(database.subjects.first { $0.id == session.subjectID })
+        let withSubject = TaskRowModel(task: session, subjects: [subject.id: subject], now: now)
+        #expect(withSubject.subtitle(renderer: renderer()) == "\(subject.name) · Revision")
+        #expect(withSubject.accessibilityParts(renderer: renderer()).prefix(3) == ["alkány", subject.name, "Revision"])
+        let homework = try #require(database.tasks.first { $0.kind == .homework && $0.subjectID == subject.id } ?? database.tasks.first { $0.kind == .homework })
+        #expect(TaskRowModel(task: homework, subjects: [:], now: now).subtitle(renderer: renderer()) == nil)
         let detail = TaskDetailModel(task: session, subjects: [:], now: now)
         #expect(detail.kindKey == "tasks.kind.study" && detail.row.due?.start == LocalTime("10:00"))
 

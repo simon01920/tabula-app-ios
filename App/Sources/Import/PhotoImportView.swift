@@ -1,6 +1,7 @@
 // "Import Timetable" from a photo, scan or PDF (Phase 9 I2; entry points: onboarding, the timetables manager, the
 // Timetable ⋯ menu, Settings › Import). One sheet, one NavigationStack:
 //   capture → (PDF page) → processing → review → Approve → ShareImportPreview (Add as New / Replace with backup)
+//   capture → calendar file or link → ShareImportPreview (STUDENT_TOOLS.md §4, CalendarImport.swift)
 // Presenters (document camera, photo picker, file importer, alerts) hang on the stack, never on a Form Section
 // (RISKS #99). While the review holds edits, swipe-to-dismiss is off and a deep link waits (`protectsUnsavedWork`).
 // HIG: sheets.md, privacy.md (camera asked in context; the picker and Files need no permission), generative-ai.md
@@ -20,6 +21,7 @@ import UniformTypeIdentifiers
 struct PhotoImportView: View {
     /// Set when importing from onboarding: the school type chosen there.
     let profile: UserProfile?
+    private let lateLink: Bool   // TEMPORARY
 
     @Environment(AppModel.self) private var model
     @Environment(AppNavigation.self) private var navigation
@@ -31,10 +33,15 @@ struct PhotoImportView: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var choosingFile = false
     @State private var cameraDenied = false
+    /// The one file importer picks a calendar instead of a picture (two importers on a view would replace each other).
+    @State private var choosesCalendar = false
+    @State private var enteringLink: Bool
 
-    /// `flow` lets the DEBUG screenshot routes start in a later stage.
-    init(profile: UserProfile? = nil, flow: PhotoImportModel = PhotoImportModel()) {
+    /// `flow` and `enteringLink` let the screenshot routes start in a later stage.
+    init(profile: UserProfile? = nil, flow: PhotoImportModel = PhotoImportModel(), enteringLink: Bool = false, lateLink: Bool = false) {
         self.profile = profile
+        self.lateLink = lateLink
+        _enteringLink = State(initialValue: enteringLink)
         _flow = State(initialValue: flow)
     }
 
@@ -55,7 +62,18 @@ struct PhotoImportView: View {
                         } label: { Text("editor.common.cancel") }
                     }
                 }
+                .navigationDestination(isPresented: $enteringLink) {
+                    CalendarLinkView(isLoading: flow.isOpeningFile) { link in
+                        switch link {
+                        case .success(let url): flow.open(calendar: .link(url), options: .init(model: model))
+                        case .failure(let problem): flow.problemKey = problem.l10nKey
+                        }
+                    }
+                    .onDisappear { if flow.isOpeningFile { flow.cancel() } }   // Back stops the download
+                }
         }
+        .task { if lateLink { try? await Task.sleep(for: .seconds(1)); enteringLink = true } }   // TEMPORARY
+        .onChange(of: flow.stage) { _, stage in if stage == .calendar { enteringLink = false } }
         .interactiveDismissDisabled(flow.stage == .review || flow.stage == .processing)
         .onDisappear {   // QA: a deep link closing the sheet stops Vision (and a file still being read)
             if flow.stage == .processing || flow.isOpeningFile { flow.cancel() }
@@ -83,13 +101,15 @@ struct PhotoImportView: View {
                 start(.imageData(data))
             }
         }
-        .fileImporter(isPresented: $choosingFile, allowedContentTypes: [.image, .pdf]) { result in
+        .fileImporter(isPresented: $choosingFile, allowedContentTypes: choosesCalendar ? Self.calendarTypes : [.image, .pdf]) { result in
             switch result {
+            case .success(let url) where choosesCalendar:
+                flow.open(calendar: .file(url), options: .init(model: model))
             case .success(let url):
                 let isPDF = UTType(filenameExtension: url.pathExtension)?.conforms(to: .pdf) == true
                 flow.open(file: url, isPDF: isPDF, knownSubjects: knownSubjects, defaultName: defaultName)
             case .failure:
-                flow.problemKey = "import.error.unreadable"
+                flow.problemKey = choosesCalendar ? ICSImportError.damaged.l10nKey : "import.error.unreadable"
             }
         }
         .alert(Text("import.error.title"), isPresented: Binding(get: { flow.problemKey != nil },
@@ -108,19 +128,29 @@ struct PhotoImportView: View {
         }
     }
 
+    /// `.ics`; its type conforms to `.calendarEvent`, which also covers other calendar exports.
+    private static let calendarTypes = [UTType(filenameExtension: "ics"), .calendarEvent].compactMap(\.self)
+
+    private func chooseFile(calendar: Bool) {
+        choosesCalendar = calendar
+        choosingFile = true
+    }
+
     private var title: LocalizedStringKey {
         switch flow.stage {
         case .capture: return "import.capture.title"
         case .choosingPage: return "import.pdf.pages.title"
         case .processing: return "import.processing.title"
         case .review: return "import.review.title"
+        case .calendar: return "import.approve.title"
         }
     }
 
     @ViewBuilder private var content: some View {
         switch flow.stage {
         case .capture:
-            ImportCaptureChoices(scan: scan, choosePhoto: { choosingPhoto = true }, chooseFile: { choosingFile = true }) {
+            ImportCaptureChoices(scan: scan, choosePhoto: { choosingPhoto = true }, chooseFile: { chooseFile(calendar: false) },
+                                 chooseCalendar: { chooseFile(calendar: true) }, enterLink: { enteringLink = true }) {
                 #if DEBUG
                 ImportSampleSection { start(.image($0)) }
                 #endif
@@ -136,14 +166,20 @@ struct PhotoImportView: View {
         case .processing:
             ImportProcessingView(image: flow.image, step: flow.step, usesAppleIntelligence: flow.usedAppleIntelligence)
         case .review:
-            ImportReviewScreen(flow: flow, profile: profile) { imported in
-                if imported { navigation.selectedTab = .timetable }
-                dismiss()
+            ImportReviewScreen(flow: flow, profile: profile, onFinish: finish)
+        case .calendar:
+            if let calendar = flow.calendar {
+                ShareImportPreview(resolved: calendar.resolved, notices: calendar.notices, profile: profile, onFinish: finish)
             }
         }
     }
 
     // MARK: Actions
+
+    private func finish(imported: Bool) {
+        if imported { navigation.selectedTab = .timetable }
+        dismiss()
+    }
 
     private func scan() {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -166,11 +202,13 @@ struct PhotoImportView: View {
 
 // MARK: - Capture choices
 
-/// The first screen: what the import does and the three sources.
+/// The first screen: what the import does, the three picture sources and the calendar.
 private struct ImportCaptureChoices<Extra: View>: View {
     let scan: () -> Void
     let choosePhoto: () -> Void
     let chooseFile: () -> Void
+    let chooseCalendar: () -> Void
+    let enterLink: () -> Void
     @ViewBuilder let extra: Extra
     @State private var aiStatus = AppleIntelligenceStatus.current
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -178,7 +216,7 @@ private struct ImportCaptureChoices<Extra: View>: View {
     var body: some View {
         Form {
             // At accessibility sizes the sources come first: the intro alone would fill the screen.
-            if typeSize.isAccessibilitySize { sources; intro } else { intro; sources }
+            if typeSize.isAccessibilitySize { sources; calendar; intro } else { intro; sources; calendar }
             extra
         }
     }
@@ -204,6 +242,21 @@ private struct ImportCaptureChoices<Extra: View>: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
             .listRowBackground(Color.clear)
+        }
+    }
+
+    private var calendar: some View {
+        Section {
+            Button(action: chooseCalendar) {
+                Label { Text("import.calendar.file") } icon: { Image(systemName: "calendar") }
+            }
+            Button(action: enterLink) {
+                Label { Text("import.calendar.link") } icon: { Image(systemName: "link") }
+            }
+        } header: {
+            Text("import.calendar.header")
+        } footer: {
+            Text("import.calendar.footer")
         }
     }
 

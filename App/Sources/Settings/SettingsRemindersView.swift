@@ -28,6 +28,7 @@ struct SettingsRemindersView: View {
             attentionSection
             kindsSection
             quietSection
+            lessonsSection
             alarmsSection
             timeSensitiveSection
             deliveryCheckSection
@@ -113,6 +114,18 @@ struct SettingsRemindersView: View {
                 set: { value in model.apply(.settings { $0.globalQuietHours = value }) }))
         } footer: {
             Text("settings.reminders.quiet.footer")
+        }
+    }
+
+    private var lessonsSection: some View {
+        Section {
+            NavigationLink { SettingsQuietView() } label: {
+                LabeledContent {
+                    Text(model.settings.quietDuringLessons == true ? "settings.value.on" : "settings.value.off")
+                } label: {
+                    Text("settings.quiet.title")
+                }
+            }
         }
     }
 
