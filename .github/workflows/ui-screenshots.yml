@@ -182,7 +182,8 @@ jobs:
             pid="$(xcrun simctl launch "$SIM_UDID" "$BUNDLE_ID" "${args[@]}" | awk -F': ' '{print $2}')"
             sleep 8
             sample "$pid" 4 -file "logs/sample-$name-$variant.txt" >/dev/null 2>&1 || true   # TEMPORARY: hang diagnosis
-            echo "CPU $entry $variant: $(ps -o %cpu=,time= -p "$pid")"
+            echo "CPU $entry $variant: $(ps -o %cpu=,time= -p "$pid") load $(sysctl -n vm.loadavg) free $(memory_pressure -Q | tail -1 | grep -o '[0-9]*%')"
+            ps -Aro %cpu=,comm= | head -5 | sed 's/^/TOP /'
             # Simulator apps are host processes: if it is gone, the app crashed on launch.
             if ! kill -0 "$pid" 2>/dev/null; then
               echo "::error::$BUNDLE_ID ($entry, $variant) is not running 8 s after launch: crash on start?"
