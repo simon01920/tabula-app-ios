@@ -237,3 +237,7 @@ Differences:
 - Acknowledgments lists the bundled notices (`assets/licenses`), since Android ships third-party fonts and libraries.
 - Loud alarms have no permission prompt: switching them on opens the system page for exact or full-screen alarms.
 - Quick entry: "More Options" opens the full editor as a large sheet on top (the sheet cannot resize itself).
+
+## Grades and revision
+- The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
+  sits on the bottom bar's material, as on the share import page; on iOS it floats over the list.

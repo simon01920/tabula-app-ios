@@ -14,8 +14,14 @@ import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.appshell.ClosesForDeepLink
 import sk.simondev.tabula.appshell.LocalLayoutWidth
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.GradePeriod
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
+import sk.simondev.tabula.grades.GradeEditorTarget
+import sk.simondev.tabula.grades.GradeEditorView
+import sk.simondev.tabula.grades.GradeSubjectView
+import sk.simondev.tabula.grades.GradesLinkRow
+import sk.simondev.tabula.grades.GradesView
 import sk.simondev.tabula.logic.exams.*
 import sk.simondev.tabula.tasks.DetailPane
 
@@ -34,38 +40,77 @@ sealed interface ExamEditorTarget {
     data class Existing(val id: EntityID<Exam>) : ExamEditorTarget
 }
 
-/** [initialSelection]: an exam to open on appearing (route `exams.selected`). */
+/** What the tab pushes (in the split layout: the detail column's stack). */
+sealed interface ExamsPage {
+    data class Exam(val id: EntityID<sk.simondev.tabula.core.model.Exam>) : ExamsPage
+    data object Grades : ExamsPage
+    data class GradeSubject(val subject: EntityID<Subject>, val period: GradePeriod) : ExamsPage
+}
+
+/** The tab's sheets. */
+sealed interface ExamsSheet {
+    data class Exam(val target: ExamEditorTarget) : ExamsSheet
+    data class Grade(val target: GradeEditorTarget) : ExamsSheet
+    data class Plan(val id: EntityID<sk.simondev.tabula.core.model.Exam>) : ExamsSheet
+}
+
 @Composable
-fun ExamsRootView(initialSegment: ExamSegment = ExamSegment.upcoming, initialSelection: EntityID<Exam>? = null) {
+fun ExamsSheetView(sheet: ExamsSheet) = when (sheet) {
+    is ExamsSheet.Exam -> ExamEditorView(sheet.target)
+    is ExamsSheet.Grade -> GradeEditorView(sheet.target)
+    is ExamsSheet.Plan -> StudyPlanSheet(sheet.id)
+}
+
+/** [initialPath]: pages to open on appearing (screenshot routes). */
+@Composable
+fun ExamsRootView(initialSegment: ExamSegment = ExamSegment.upcoming, initialPath: List<ExamsPage> = emptyList()) {
     val model = appModel
     val splits = LocalLayoutWidth.current.showsSplit
     var chosenSegment by remember { mutableStateOf<ExamSegment?>(null) }
-    var editor by remember { mutableStateOf<ExamEditorTarget?>(null) }
-    // The open exam: pushed when narrow, in the detail column when wide, so a resize keeps it.
-    var openID by remember { mutableStateOf(initialSelection) }
+    var sheet by remember { mutableStateOf<ExamsSheet?>(null) }
+    // The pushed pages. In the split layout the same path is the detail column's stack, so a resize keeps the open page.
+    var path by remember { mutableStateOf(initialPath) }
     val segment = chosenSegment ?: initialSegment
     val list = model.database?.let { ExamListModel.make(it, model.today, model.calendarContext) }
-    val detail: @Composable (EntityID<Exam>) -> Unit = { id ->
-        ExamDetailContent(id, DetailPane(close = { openID = null }, edit = { editor = ExamEditorTarget.Existing(id) }))
+    val present: (ExamsSheet) -> Unit = { sheet = it }
+    // Replaces the detail column when side by side, else pushes.
+    val open: (ExamsPage) -> Unit = { path = if (splits) listOf(it) else path + it }
+    val destination: @Composable (ExamsPage) -> Unit = { page ->
+        when (page) {
+            is ExamsPage.Exam -> ExamDetailContent(page.id, DetailPane(close = { path = emptyList() }, edit = { sheet = ExamsSheet.Exam(ExamEditorTarget.Existing(page.id)) }), present)
+            // In the split view's detail column Grades replaces the placeholder: no Back to an empty page.
+            ExamsPage.Grades -> GradesView(present, { subject, period -> path = path + ExamsPage.GradeSubject(subject, period) }, hidesBack = splits)
+            is ExamsPage.GradeSubject -> GradeSubjectView(page.subject, page.period, present)
+        }
     }
 
     val page: @Composable () -> Unit = {
         NavigationPage(
             l10n("exams.title"), TitleMode.Large,
-            trailing = { ToolbarButton("plus", l10n("exams.add"), { editor = ExamEditorTarget.New }) },
+            trailing = { ToolbarButton("plus", l10n("exams.add"), { sheet = ExamsSheet.Exam(ExamEditorTarget.New) }) },
         ) {
-            if (list == null || list.isEmpty) {
-                ContentUnavailableView(l10n("exams.empty.title"), "graduationcap", description = l10n("exams.empty.detail")) {
-                    Button({ editor = ExamEditorTarget.New }, style = ButtonStyle.BorderedProminent) {
-                        Box(Modifier.heightIn(min = 44.dp), Alignment.Center) { Text(l10n("exams.add")) }
-                    }
+            // Always a list: "Grades" is the first row, also without exams.
+            Form {
+                Section {
+                    GradesLinkRow(
+                        { open(ExamsPage.Grades) },
+                        if (splits && path.firstOrNull() == ExamsPage.Grades) Modifier.listRowBackground(Color.systemGray5) else Modifier,
+                    )
                 }
-            } else {
-                Form {
+                if (list != null && !list.isEmpty) {
                     SegmentSection(segment) { chosenSegment = it }
-                    val selected = if (splits) openID else null
-                    if (segment == ExamSegment.upcoming) Upcoming(list, selected) { openID = it }
-                    else History(list, selected) { openID = it }
+                    val selected = if (splits) (path.lastOrNull() as? ExamsPage.Exam)?.id else null
+                    if (segment == ExamSegment.upcoming) Upcoming(list, selected) { open(ExamsPage.Exam(it)) }
+                    else History(list, selected) { open(ExamsPage.Exam(it)) }
+                } else {
+                    Section(background = Color.Transparent) {
+                        EmptyRow("exams.empty.title", "graduationcap", "exams.empty.detail")
+                        Box(Modifier.fillMaxWidth().padding(bottom = 16.dp), Alignment.Center) {
+                            Button({ sheet = ExamsSheet.Exam(ExamEditorTarget.New) }, style = ButtonStyle.BorderedProminent) {
+                                Box(Modifier.heightIn(min = 44.dp), Alignment.Center) { Text(l10n("exams.add")) }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -73,20 +118,16 @@ fun ExamsRootView(initialSegment: ExamSegment = ExamSegment.upcoming, initialSel
 
     if (splits) {
         SplitView({ NavigationStack { page() } }, {
-            val id = openID
-            NavigationStack {
-                if (id != null) key(id) { detail(id) }
-                else ContentUnavailableView(l10n("exams.split.placeholder"), "graduationcap")
+            // Another row of the list replaces the column's stack.
+            key(path.firstOrNull()) {
+                NavigationStack(path, { path = it }, destination) { ContentUnavailableView(l10n("exams.split.placeholder"), "graduationcap") }
             }
         })
     } else {
-        NavigationStack {
-            page()
-            NavigationDestination(openID, { openID = null }) { detail(it) }
-        }
+        NavigationStack(path, { path = it }, destination) { page() }
     }
-    Sheet(editor, { editor = null }) { ExamEditorView(it) }
-    ClosesForDeepLink { editor = null }
+    Sheet(sheet, { sheet = null }) { ExamsSheetView(it) }
+    ClosesForDeepLink { sheet = null }
 }
 
 @Composable

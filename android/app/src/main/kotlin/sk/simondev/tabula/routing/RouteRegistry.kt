@@ -7,6 +7,7 @@ import sk.simondev.tabula.debug.debugRoutes
 import sk.simondev.tabula.debug.debugScreens
 import sk.simondev.tabula.editors.EditorRoutes
 import sk.simondev.tabula.exams.ExamsRoutes
+import sk.simondev.tabula.grades.GradesRoutes
 import sk.simondev.tabula.imports.ImportRoutes
 import sk.simondev.tabula.logic.routing.RouteTable
 import sk.simondev.tabula.onboarding.OnboardingRoutes
@@ -18,7 +19,7 @@ import sk.simondev.tabula.today.TodayRoutes
 
 object RouteRegistry {
     private val providers: List<RouteProvider> = listOf(
-        OnboardingRoutes, TodayRoutes, TimetableRoutes, EditorRoutes, TasksRoutes, ExamsRoutes, SettingsRoutes, SharingRoutes, ImportRoutes, AbsencesRoutes,
+        OnboardingRoutes, TodayRoutes, TimetableRoutes, EditorRoutes, TasksRoutes, ExamsRoutes, SettingsRoutes, SharingRoutes, ImportRoutes, AbsencesRoutes, GradesRoutes,
     )
 
     /** All routes in registration order (the first registration of an id wins). */
