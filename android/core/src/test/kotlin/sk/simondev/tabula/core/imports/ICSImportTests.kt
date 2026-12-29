@@ -261,6 +261,17 @@ class ICSImportTests {
     }
 
     /** The slowest inputs found: each must end quickly, with a result or a typed error (generous limit). */
+    @Test fun theWorkOfReplacementsIsLimited() {
+        fun many(count: Int, series: Int) = calendar(
+            ((0 until count).map {
+                val stamp = "202701%02dT%02d%02d00".format(1 + it / 1_440, it / 60 % 24, it % 60)
+                event("UID:a\nRECURRENCE-ID:$stamp\nDTSTART:20270201T080000\nDURATION:PT1H")
+            } + List(series) { event("UID:a\nDTSTART:20270104T080000\nDURATION:PT1H") }).joinToString("\n"),
+        )
+        expectThrows<ICSImportError.TooLarge> { run(many(2_000, series = 600)) } // 1.2 million exclusions
+        run(many(500, series = 1))
+    }
+
     @Test fun hostileInputIsFast() {
         val body = "DTSTART:19700101T080000\nDTEND:19700101T090000\nRRULE:FREQ=DAILY"
         val filler = "x".repeat(5_000_000)
@@ -273,6 +284,11 @@ class ICSImportTests {
             "quoted parameter" to calendar("BEGIN:VEVENT\nSUMMARY;X=\"$filler\nEND:VEVENT"),
             "brackets" to calendar(event(hour, "(".repeat(4_000_000))),
             "no colons" to filler.toByteArray(), "folds" to "\n ".repeat(199_000).toByteArray(), "zeros" to ByteArray(ICSImport.maxBytes),
+            // Every series with this UID has to leave out every replaced instance.
+            "many replacements" to calendar((0 until 4_000).joinToString("\n") { index ->
+                val stamp = "2027010%dT%02d%02d00".format(1 + index / 1_440, index / 60 % 24, index % 60)
+                event("UID:a\nRECURRENCE-ID:$stamp\nDTSTART:$stamp\nDURATION:PT1M") + "\n" + event("UID:a\nDTSTART:$stamp\nDURATION:PT1M")
+            }),
             // Beyond 32 bits and beyond `Instant`.
             "endless length" to calendar(event("DTSTART:20270104T080000\nDURATION:P" + "999999W".repeat(700_000))),
         )) assertTimeout(Duration.ofSeconds(10), Executable { try { run(data) } catch (_: ICSImportError) {} }, name)

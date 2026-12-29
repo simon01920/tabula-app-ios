@@ -200,7 +200,18 @@ private class Engine(private val input: PlannerInput) {
             }
         }
         val windows = listOfNotNull(input.settings.globalQuietHours.takeIf { tier != DeliveryTier.alarm }, rule.quietHours)
-        val (fire, moved) = QuietHoursShift.apply(nominal, windows, context, if (tier == DeliveryTier.alarm) emptyList() else lessonWindows)
+        var (fire, moved) = QuietHoursShift.apply(nominal, windows, context, if (tier == DeliveryTier.alarm) emptyList() else lessonWindows)
+        if (fire > item.deadline && tier != DeliveryTier.alarm && item.source.isCompletable) {
+            // Quiet lessons lose no reminder of a task or exam: too late after the lessons → when they start, or, when that has passed, at the
+            // time it would have without them (unless it was delivered at the start already).
+            val plain = QuietHoursShift.apply(nominal, windows, context).first
+            val block = lessonWindows.firstOrNull { it.start <= plain && plain < it.end }
+            if (plain <= item.deadline && block != null) {
+                val startIsFree = !QuietHoursShift.apply(block.start, windows, context).second
+                fire = if (startIsFree && (block.start > now || id in input.deliveredEarly)) block.start else plain
+                moved = fire != nominal
+            }
+        }
         if (fire > item.deadline) {
             if (nominal > now && nominal <= horizonEnd) {
                 val reason = if (moved && nominal <= item.deadline) DropReason.quietHoursAfterDue else DropReason.afterDue

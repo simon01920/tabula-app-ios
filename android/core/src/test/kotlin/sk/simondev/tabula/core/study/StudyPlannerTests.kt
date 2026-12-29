@@ -142,6 +142,15 @@ class StudyPlannerTests {
         }
     }
 
+    @Test fun sessionIDsDeriveFromTheSlot() {
+        val session = StudySession(date("2026-10-06"), time("15:00"), time("15:45"), "A")
+        session.copy(topic = "B", end = time("16:00")).taskID(M.exam.id) shouldBe session.taskID(M.exam.id)
+        expect(session.copy(start = time("15:05")).taskID(M.exam.id) != session.taskID(M.exam.id))
+        expect(session.taskID(M.exam.id, attempt = 1) != session.taskID(M.exam.id))
+        // Frozen derivation: a change would duplicate synced sessions.
+        session.taskID(M.exam.id) shouldBe EntityID<TaskItem>(DerivedUUID.make("tabula.study.v1|${M.exam.id.uuidString}|2026-10-06|15:00"))
+    }
+
     @Test fun aSessionBecomesATaskRemindedAtItsStart() {
         val session = StudySession(date("2026-10-06"), time("15:00"), time("15:45"))
         val task = session.task(SyncFixture.id(1), Fixture.meta(), M.exam)

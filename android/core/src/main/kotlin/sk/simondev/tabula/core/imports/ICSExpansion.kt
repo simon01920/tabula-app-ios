@@ -59,6 +59,12 @@ internal class ICSExpansion(private val file: ICSFile, timeZone: ZoneId, private
 
     private class Instance(val instant: Instant, val seconds: Long)
 
+    /** Bounds the work for hostile files. */
+    private fun countSteps(count: Int) {
+        steps += count
+        if (steps > ICSImport.maxSteps) throw ICSImportError.TooLarge
+    }
+
     private fun add(event: ICSEvent, replaced: List<ICSValue>) {
         val start = event.start
         if (start == null) {
@@ -88,6 +94,8 @@ internal class ICSExpansion(private val file: ICSFile, timeZone: ZoneId, private
         // An EXDATE without a zone means the zone of the event; one without a time means the whole day.
         val excludedInstants = HashSet<Instant>()
         val excludedDays = HashSet<LocalDate>()
+        // Each exclusion and replacement is work too: thousands of events may share one UID.
+        countSteps(event.excluded.size + replaced.size + 1)
         for (value in event.excluded + replaced) {
             if (value is ICSValue.Day) excludedDays += value.date else excludedInstants += instant(value, zone)!!
         }
@@ -188,8 +196,7 @@ internal class ICSExpansion(private val file: ICSFile, timeZone: ZoneId, private
         var base = if (rule.isWeekly) start.adding(days = -offset(start.weekday)) else start
         while (true) {
             for (offset in offsets) {
-                steps += 1
-                if (steps > ICSImport.maxSteps) throw ICSImportError.TooLarge
+                countSteps(1)
                 val date = base.adding(days = offset)
                 if (date <= start || date.weekday !in rule.days) continue
                 if (rule.count != null && count >= rule.count) return result
