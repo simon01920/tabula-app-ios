@@ -33,19 +33,32 @@ data class StudySession(
     val topic: String? = null,
 ) {
     /**
+     * The ID of the session of [examID] planned for this slot, derived from exam, date and start (like `Absence.id`), so the same plan made on
+     * two devices is one set of tasks. [attempt] > 0: the slot's own ID belongs to a finished session that was moved away. Frozen (shared with
+     * iOS): changing it would duplicate sessions.
+     */
+    fun taskID(examID: EntityID<Exam>, attempt: Int = 0): EntityID<TaskItem> {
+        val name = "tabula.study.v1|${examID.uuidString}|${date.isoString}|${start.isoString}"
+        return EntityID(DerivedUUID.make(if (attempt == 0) name else "$name|$attempt"))
+    }
+
+    /**
      * The task that stores this session: due at the end, reminded at the start (a per-task override, so no homework or to-do rule applies).
      */
     fun task(id: EntityID<TaskItem>, meta: EntityMeta, exam: Exam): TaskItem {
         val minutes = start.minutes(to = end)
         return TaskItem(
             id, meta, topic ?: exam.title, TaskKind.study, exam.subjectID, exam.timetableID, TaskDue.DateTime(date, end),
-            reminderOverride = ReminderOverride(
-                offsets = listOf(ReminderOffset.MinutesBefore(minutes)), tier = DeliveryTier.standard, followUp = FollowUpOverride.None,
-            ),
+            reminderOverride = studySessionReminder(minutes),
             examID = exam.id, durationMinutes = minutes,
         )
     }
 }
+
+/** The reminder of a revision session (Swift `ReminderOverride.studySession`): at its start (it is due at its end). */
+fun studySessionReminder(minutes: Int) = ReminderOverride(
+    offsets = listOf(ReminderOffset.MinutesBefore(minutes)), tier = DeliveryTier.standard, followUp = FollowUpOverride.None,
+)
 
 /** The result of planning. */
 data class StudyPlan(

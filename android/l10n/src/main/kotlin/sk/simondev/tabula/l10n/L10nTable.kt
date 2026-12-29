@@ -11,7 +11,6 @@ object L10nTable {
         part4(this)
     }
     val plurals: Map<String, Int> = mapOf(
-        "holidays.add" to 0,
         "a11y.lesson.tasks" to 0,
         "a11y.task.attachments" to 0,
         "absences.line.count" to 0,
@@ -43,6 +42,7 @@ object L10nTable {
         "exams.when.daysAgo" to 0,
         "exams.when.inDays" to 0,
         "grades.count" to 0,
+        "holidays.add" to 0,
         "import.calendar.notice.allDay" to 0,
         "import.calendar.notice.overMidnight" to 0,
         "import.calendar.notice.unreadable" to 0,
@@ -841,10 +841,22 @@ object L10nTable {
         m["health.timeSensitive.enabled"] = R.string.health_timeSensitive_enabled
         m["health.timeSensitive.notSupported"] = R.string.health_timeSensitive_notSupported
         m["health.timeSensitive.title"] = R.string.health_timeSensitive_title
+        m["holidays.add"] = R.plurals.holidays_add
+        m["holidays.added"] = R.string.holidays_added
+        m["holidays.country"] = R.string.holidays_country
+        m["holidays.footer"] = R.string.holidays_footer
+        m["holidays.notSet"] = R.string.holidays_notSet
         m["holidays.notice.noPublic"] = R.string.holidays_notice_noPublic
         m["holidays.notice.noSchool"] = R.string.holidays_notice_noSchool
         m["holidays.notice.publicFailed"] = R.string.holidays_notice_publicFailed
         m["holidays.notice.schoolFailed"] = R.string.holidays_notice_schoolFailed
+        m["holidays.open"] = R.string.holidays_open
+        m["holidays.public"] = R.string.holidays_public
+        m["holidays.region"] = R.string.holidays_region
+        m["holidays.regional"] = R.string.holidays_regional
+        m["holidays.results.footer"] = R.string.holidays_results_footer
+        m["holidays.school"] = R.string.holidays_school
+        m["holidays.title"] = R.string.holidays_title
         m["import.ai.footer.available"] = R.string.import_ai_footer_available
         m["import.ai.footer.device"] = R.string.import_ai_footer_device
         m["import.ai.footer.language"] = R.string.import_ai_footer_language
@@ -857,11 +869,19 @@ object L10nTable {
         m["import.ai.status.notReady"] = R.string.import_ai_status_notReady
         m["import.approve.title"] = R.string.import_approve_title
         m["import.calendar.error.damaged"] = R.string.import_calendar_error_damaged
+        m["import.calendar.error.download"] = R.string.import_calendar_error_download
         m["import.calendar.error.noLessons"] = R.string.import_calendar_error_noLessons
         m["import.calendar.error.notACalendar"] = R.string.import_calendar_error_notACalendar
         m["import.calendar.error.tooLarge"] = R.string.import_calendar_error_tooLarge
+        m["import.calendar.file"] = R.string.import_calendar_file
+        m["import.calendar.footer"] = R.string.import_calendar_footer
+        m["import.calendar.header"] = R.string.import_calendar_header
+        m["import.calendar.link"] = R.string.import_calendar_link
+        m["import.calendar.link.field"] = R.string.import_calendar_link_field
+        m["import.calendar.link.footer"] = R.string.import_calendar_link_footer
         m["import.calendar.link.hasLogin"] = R.string.import_calendar_link_hasLogin
         m["import.calendar.link.notALink"] = R.string.import_calendar_link_notALink
+        m["import.calendar.link.open"] = R.string.import_calendar_link_open
         m["import.calendar.notice.allDay"] = R.plurals.import_calendar_notice_allDay
         m["import.calendar.notice.convertedTimeZone"] = R.string.import_calendar_notice_convertedTimeZone
         m["import.calendar.notice.onlyPeriod"] = R.string.import_calendar_notice_onlyPeriod
@@ -890,7 +910,7 @@ object L10nTable {
         m["import.edit.remove"] = R.string.import_edit_remove
         m["import.edit.title"] = R.string.import_edit_title
         m["import.edit.why"] = R.string.import_edit_why
-        m["import.entry.photoOrPDF"] = R.string.import_entry_photoOrPDF
+        m["import.entry.any"] = R.string.import_entry_any
         m["import.error.camera"] = R.string.import_error_camera
         m["import.error.noLessons"] = R.string.import_error_noLessons
         m["import.error.noText"] = R.string.import_error_noText
@@ -901,10 +921,11 @@ object L10nTable {
         m["import.field.lessonType"] = R.string.import_field_lessonType
         m["import.field.notes"] = R.string.import_field_notes
         m["import.field.room"] = R.string.import_field_room
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["import.field.subject"] = R.string.import_field_subject
         m["import.field.teacher"] = R.string.import_field_teacher
         m["import.image.a11y"] = R.string.import_image_a11y
-        m["import.menu.photo"] = R.string.import_menu_photo
         m["import.notice.emptyInput"] = R.string.import_notice_emptyInput
         m["import.notice.endTimesInferred"] = R.string.import_notice_endTimesInferred
         m["import.notice.lessonsWithoutDay"] = R.string.import_notice_lessonsWithoutDay
@@ -921,8 +942,6 @@ object L10nTable {
         m["import.processing.title"] = R.string.import_processing_title
         m["import.question.abbreviation"] = R.string.import_question_abbreviation
         m["import.question.appliesTo"] = R.plurals.import_question_appliesTo
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["import.question.keep.hint"] = R.string.import_question_keep_hint
         m["import.question.none"] = R.string.import_question_none
         m["import.question.ocrReading"] = R.string.import_question_ocrReading
@@ -978,6 +997,11 @@ object L10nTable {
         m["intent.param.exam"] = R.string.intent_param_exam
         m["intent.param.task"] = R.string.intent_param_task
         m["intent.param.timetable"] = R.string.intent_param_timetable
+        m["intent.reminderFilter.all"] = R.string.intent_reminderFilter_all
+        m["intent.reminderFilter.description"] = R.string.intent_reminderFilter_description
+        m["intent.reminderFilter.exams"] = R.string.intent_reminderFilter_exams
+        m["intent.reminderFilter.none"] = R.string.intent_reminderFilter_none
+        m["intent.reminderFilter.title"] = R.string.intent_reminderFilter_title
         m["intent.selectTimetable.description"] = R.string.intent_selectTimetable_description
         m["intent.selectTimetable.title"] = R.string.intent_selectTimetable_title
         m["intent.timetable.activeSubtitle"] = R.string.intent_timetable_activeSubtitle
@@ -1041,7 +1065,6 @@ object L10nTable {
         m["onboarding.start.action.lookAround"] = R.string.onboarding_start_action_lookAround
         m["onboarding.start.import"] = R.string.onboarding_start_import
         m["onboarding.start.import.detail"] = R.string.onboarding_start_import_detail
-        m["onboarding.start.importPhoto"] = R.string.onboarding_start_importPhoto
         m["onboarding.start.importPhoto.detail"] = R.string.onboarding_start_importPhoto_detail
         m["onboarding.start.lookAround"] = R.string.onboarding_start_lookAround
         m["onboarding.start.lookAround.detail"] = R.string.onboarding_start_lookAround_detail
@@ -1300,6 +1323,8 @@ object L10nTable {
         m["sample.subject.history"] = R.string.sample_subject_history
         m["sample.subject.informatics"] = R.string.sample_subject_informatics
         m["sample.subject.linearAlgebra"] = R.string.sample_subject_linearAlgebra
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["sample.subject.mathematics"] = R.string.sample_subject_mathematics
         m["sample.subject.music"] = R.string.sample_subject_music
         m["sample.subject.nativeLanguage"] = R.string.sample_subject_nativeLanguage
@@ -1323,17 +1348,18 @@ object L10nTable {
         m["schedule.warning.missingSubject"] = R.string.schedule_warning_missingSubject
         m["schedule.warning.overrideTargetNotScheduled"] = R.string.schedule_warning_overrideTargetNotScheduled
         m["schedule.warning.periodMappedByOrdinal"] = R.string.schedule_warning_periodMappedByOrdinal
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["schedule.warning.periodNotInSchedule"] = R.string.schedule_warning_periodNotInSchedule
         m["schedule.warning.spanExceedsSchedule"] = R.string.schedule_warning_spanExceedsSchedule
         m["schedule.warning.supersededOverride"] = R.string.schedule_warning_supersededOverride
         m["schedule.warning.unknownOverride"] = R.string.schedule_warning_unknownOverride
         m["settings.about.acknowledgements.body2"] = R.string.settings_about_acknowledgements_body2
+        m["settings.about.acknowledgements.body3"] = R.string.settings_about_acknowledgements_body3
+        m["settings.about.acknowledgements.holidays"] = R.string.settings_about_acknowledgements_holidays
         m["settings.about.acknowledgements.title"] = R.string.settings_about_acknowledgements_title
         m["settings.about.build"] = R.string.settings_about_build
         m["settings.about.feedback"] = R.string.settings_about_feedback
         m["settings.about.privacy.body"] = R.string.settings_about_privacy_body
+        m["settings.about.privacy.online"] = R.string.settings_about_privacy_online
         m["settings.about.privacy.title"] = R.string.settings_about_privacy_title
         m["settings.about.privacyPolicy"] = R.string.settings_about_privacyPolicy
         m["settings.about.rate"] = R.string.settings_about_rate
@@ -1471,6 +1497,15 @@ object L10nTable {
         m["settings.quiet.focus.step2"] = R.string.settings_quiet_focus_step2
         m["settings.quiet.focus.step3"] = R.string.settings_quiet_focus_step3
         m["settings.quiet.footer"] = R.string.settings_quiet_footer
+        m["settings.quiet.phone.access"] = R.string.settings_quiet_phone_access
+        m["settings.quiet.phone.access.button"] = R.string.settings_quiet_phone_access_button
+        m["settings.quiet.phone.exact"] = R.string.settings_quiet_phone_exact
+        m["settings.quiet.phone.exact.button"] = R.string.settings_quiet_phone_exact_button
+        m["settings.quiet.phone.footer"] = R.string.settings_quiet_phone_footer
+        m["settings.quiet.phone.header"] = R.string.settings_quiet_phone_header
+        m["settings.quiet.phone.toggle"] = R.string.settings_quiet_phone_toggle
+        m["settings.quiet.rule.name"] = R.string.settings_quiet_rule_name
+        m["settings.quiet.rule.trigger"] = R.string.settings_quiet_rule_trigger
         m["settings.quiet.title"] = R.string.settings_quiet_title
         m["settings.quiet.toggle"] = R.string.settings_quiet_toggle
         m["settings.reminder-health.title"] = R.string.settings_reminder_health_title
@@ -1638,6 +1673,7 @@ object L10nTable {
         m["system.ok"] = R.string.system_ok
         m["system.previousMonth"] = R.string.system_previousMonth
         m["system.refresh"] = R.string.system_refresh
+        m["system.search"] = R.string.system_search
         m["system.sheet"] = R.string.system_sheet
         m["system.sidebar"] = R.string.system_sidebar
         m["tasks.a11y.subtask.done"] = R.string.tasks_a11y_subtask_done
@@ -1687,6 +1723,10 @@ object L10nTable {
         m["tasks.editor.repeat.untilDate"] = R.string.tasks_editor_repeat_untilDate
         m["tasks.editor.repeat.weekdaysNote"] = R.string.tasks_editor_repeat_weekdaysNote
         m["tasks.editor.section.due"] = R.string.tasks_editor_section_due
+        m["tasks.editor.study.end"] = R.string.tasks_editor_study_end
+        m["tasks.editor.study.start"] = R.string.tasks_editor_study_start
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["tasks.editor.subtask.add"] = R.string.tasks_editor_subtask_add
         m["tasks.editor.subtask.doneReordering"] = R.string.tasks_editor_subtask_doneReordering
         m["tasks.editor.subtask.new"] = R.string.tasks_editor_subtask_new
@@ -1725,8 +1765,6 @@ object L10nTable {
         m["tasks.options"] = R.string.tasks_options
         m["tasks.priority.high"] = R.string.tasks_priority_high
         m["tasks.priority.low"] = R.string.tasks_priority_low
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["tasks.priority.normal"] = R.string.tasks_priority_normal
         m["tasks.priority.urgent"] = R.string.tasks_priority_urgent
         m["tasks.quick.due.nextLesson"] = R.string.tasks_quick_due_nextLesson
@@ -1950,39 +1988,5 @@ object L10nTable {
         m["widget.today.description"] = R.string.widget_today_description
         m["widget.today.dueTomorrow"] = R.string.widget_today_dueTomorrow
         m["widget.today.name"] = R.string.widget_today_name
-        m["holidays.add"] = R.plurals.holidays_add
-        m["holidays.added"] = R.string.holidays_added
-        m["holidays.country"] = R.string.holidays_country
-        m["holidays.footer"] = R.string.holidays_footer
-        m["holidays.notSet"] = R.string.holidays_notSet
-        m["holidays.open"] = R.string.holidays_open
-        m["holidays.public"] = R.string.holidays_public
-        m["holidays.region"] = R.string.holidays_region
-        m["holidays.regional"] = R.string.holidays_regional
-        m["holidays.results.footer"] = R.string.holidays_results_footer
-        m["holidays.school"] = R.string.holidays_school
-        m["holidays.title"] = R.string.holidays_title
-        m["import.calendar.error.download"] = R.string.import_calendar_error_download
-        m["import.calendar.file"] = R.string.import_calendar_file
-        m["import.calendar.footer"] = R.string.import_calendar_footer
-        m["import.calendar.header"] = R.string.import_calendar_header
-        m["import.calendar.link"] = R.string.import_calendar_link
-        m["import.calendar.link.field"] = R.string.import_calendar_link_field
-        m["import.calendar.link.footer"] = R.string.import_calendar_link_footer
-        m["import.calendar.link.open"] = R.string.import_calendar_link_open
-        m["import.entry.any"] = R.string.import_entry_any
-        m["settings.about.acknowledgements.body3"] = R.string.settings_about_acknowledgements_body3
-        m["settings.about.acknowledgements.holidays"] = R.string.settings_about_acknowledgements_holidays
-        m["settings.about.privacy.online"] = R.string.settings_about_privacy_online
-        m["settings.quiet.phone.access"] = R.string.settings_quiet_phone_access
-        m["settings.quiet.phone.access.button"] = R.string.settings_quiet_phone_access_button
-        m["settings.quiet.phone.exact"] = R.string.settings_quiet_phone_exact
-        m["settings.quiet.phone.exact.button"] = R.string.settings_quiet_phone_exact_button
-        m["settings.quiet.phone.footer"] = R.string.settings_quiet_phone_footer
-        m["settings.quiet.phone.header"] = R.string.settings_quiet_phone_header
-        m["settings.quiet.phone.toggle"] = R.string.settings_quiet_phone_toggle
-        m["settings.quiet.rule.name"] = R.string.settings_quiet_rule_name
-        m["settings.quiet.rule.trigger"] = R.string.settings_quiet_rule_trigger
-        m["system.search"] = R.string.system_search
     }
 }

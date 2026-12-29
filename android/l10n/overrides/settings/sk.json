@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "Tabula používa písma, symboly a knižnice s otvoreným zdrojovým kódom. Ich licenčné oznámenia sú uvedené nižšie.",
- "settings.backup.automatic.footer": "Tabula sem uloží kópiu vašich údajov predtým, ako ich obnova nahradí. Ponechá vždy aspoň 5 najnovších kópií každého druhu a staršie po 30 dňoch vymaže. Klepnutím kópiu uložíte ako súbor; ak sa k nej chcete vrátiť, použite Obnoviť zo zálohy…."
+ "settings.backup.automatic.footer": "Tabula sem uloží kópiu vašich údajov predtým, ako ich obnova nahradí. Ponechá vždy aspoň 5 najnovších kópií každého druhu a staršie po 30 dňoch vymaže. Klepnutím kópiu uložíte ako súbor; ak sa k nej chcete vrátiť, použite Obnoviť zo zálohy….",
+ "settings.quiet.phone.header": "Stíšiť tento telefón",
+ "settings.quiet.phone.toggle": "Režim bez vyrušení počas hodín",
+ "settings.quiet.phone.footer": "Režim bez vyrušení sa zapne na začiatku hodiny a vypne na jej konci. Hlasné budíky zvonia aj tak. Ak ho vypnete sami, zostane vypnutý do ďalšej hodiny. Nastavenie platí len pre tento telefón.",
+ "settings.quiet.phone.access": "Android musí Tabule povoliť prístup k režimu bez vyrušení: na ďalšej stránke vyberte Tabulu. Prepína len svoj vlastný plán a ostatné nastavenia necháva tak.",
+ "settings.quiet.phone.access.button": "Povoliť prístup k režimu bez vyrušení",
+ "settings.quiet.phone.exact": "Android nedovoľuje Tabule prepínať v presnom čase, preto sa telefón nestíši. Povoľte pre Tabulu budíky a pripomienky.",
+ "settings.quiet.phone.exact.button": "Povoliť budíky a pripomienky",
+ "settings.quiet.rule.name": "Hodiny",
+ "settings.quiet.rule.trigger": "Počas hodín vo vašom rozvrhu"
 }

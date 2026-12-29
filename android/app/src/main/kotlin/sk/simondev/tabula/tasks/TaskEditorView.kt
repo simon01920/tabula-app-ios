@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -33,6 +34,7 @@ import sk.simondev.tabula.logic.components.TaskPrefill
 import sk.simondev.tabula.logic.tasks.*
 import sk.simondev.tabula.reminders.ReminderOverrideSection
 import sk.simondev.tabula.reminders.ReminderPermissionSheetHost
+import sk.simondev.tabula.reminders.ReminderSystemState
 import sk.simondev.tabula.state.ApplyOrigin
 import sk.simondev.tabula.state.ApplyResult
 import java.util.UUID
@@ -125,7 +127,8 @@ private fun TaskFormContent(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -
         )
         val kinds = TaskKind.selectableValues + listOfNotNull(draft.kind.takeIf { it !in TaskKind.selectableValues })
         val kindTitles = kinds.associateWith { kind -> TaskL10nKeys.kind(kind)?.let { l10n(it) } ?: kind.rawValue }
-        MenuPicker(l10n("tasks.field.kind"), kinds, draft.kind, { kind -> edit { it.copy(kind = kind) } }) { kindTitles.getValue(it) }
+        // A revision session stays one: its kind is not offered for change.
+        if (draft.kind != TaskKind.study) MenuPicker(l10n("tasks.field.kind"), kinds, draft.kind, { kind -> edit { it.copy(kind = kind) } }) { kindTitles.getValue(it) }
         // What the type means, in one line.
         TaskL10nKeys.kindHint(draft.kind)?.let { Text(l10n(it), font = Font.footnote, color = Color.secondary) }
         val none = l10n("tasks.subject.none")
@@ -138,7 +141,13 @@ private fun TaskFormContent(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -
     }
 
     // Due. The picker carries the label, so the section has no header.
-    Section(footerContent = issueFooter(draft.issues.filter { it == TaskDraft.Issue.nextLessonNeedsSubject || it == TaskDraft.Issue.nextLessonNotFound })) {
+    // A session's due time is its END; the start follows from its length.
+    if (draft.kind == TaskKind.study && draft.dueMode == TaskDraft.DueMode.dateTime) Section {
+        val minutes = model.database?.tasks?.firstOrNull { it.id == draft.taskID }?.durationMinutes
+        DateRow(l10n("tasks.field.date"), draft.dueDate, { date -> edit { it.copy(dueDate = date) } })
+        minutes?.let { draft.dueTime.adding(minutes = -it) }?.let { LabeledContent(l10n("tasks.editor.study.start"), model.formatter.time(it)) }
+        TimeRow(l10n("tasks.editor.study.end"), draft.dueTime, { time -> edit { it.copy(dueTime = time) } })
+    } else Section(footerContent = issueFooter(draft.issues.filter { it == TaskDraft.Issue.nextLessonNeedsSubject || it == TaskDraft.Issue.nextLessonNotFound })) {
         val modes = TaskDraft.DueMode.entries.associateWith { l10n(TaskL10nKeys.dueMode(it)) }
         MenuPicker(l10n("tasks.field.due"), TaskDraft.DueMode.entries, draft.dueMode, { mode -> edit { resolved(it.withDueMode(mode)) } }) { modes.getValue(it) }
         when (draft.dueMode) {
@@ -216,7 +225,7 @@ private fun TaskFormContent(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -
     // Repeat
     val repeatIssues = issueFooter(draft.issues.filter { it == TaskDraft.Issue.repeatNeedsDue || it == TaskDraft.Issue.untilBeforeDue })
     val weekdaysNote = draft.repeatMode == TaskDraft.RepeatMode.weekly && draft.repeatWeekdays.isEmpty()
-    Section(footerContent = if (repeatIssues == null && !weekdaysNote) null else ({
+    if (draft.kind != TaskKind.study) Section(footerContent = if (repeatIssues == null && !weekdaysNote) null else ({
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             repeatIssues?.invoke()
             if (weekdaysNote) Text(l10n("tasks.editor.repeat.weekdaysNote"))
@@ -241,7 +250,14 @@ private fun TaskFormContent(draft: TaskDraft, edit: ((TaskDraft) -> TaskDraft) -
         }
     }
 
-    ReminderOverrideSection(
+    // A revision session has one choice: a reminder at its start, or none.
+    if (draft.kind == TaskKind.study) Section(header = l10n("reminders.override.title")) {
+        val context = LocalContext.current
+        Toggle(l10n("reminders.override.enabled"), draft.remindsAtSessionStart, { on ->
+            edit { it.withReminderAtSessionStart(on) }
+            if (on && ReminderSystemState.shouldExplainNotificationPermission(context, model)) onExplain()
+        }, Modifier.heightIn(min = 44.dp))
+    } else ReminderOverrideSection(
         draft.reminderOverride, { value -> edit { it.copy(reminderOverride = value) } }, ReminderTarget(draft.kind.rawValue), onExplain,
     )
     AttachmentsSection(draft.attachments, { value -> edit { it.copy(attachments = value) } }, draft.taskID, editing = reordering && draft.subtasks.size > 1)

@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "Tabula 使用开源字体、符号和程序库。它们的许可声明列在下方。",
- "settings.backup.automatic.footer": "在恢复替换你的数据之前，Tabula 会在此保存一份数据副本。每种副本至少保留最新的 5 份，较旧的副本会在 30 天后删除。点按副本可保存为文件；如需恢复到该副本，请使用“从备份恢复…”。"
+ "settings.backup.automatic.footer": "在恢复替换你的数据之前，Tabula 会在此保存一份数据副本。每种副本至少保留最新的 5 份，较旧的副本会在 30 天后删除。点按副本可保存为文件；如需恢复到该副本，请使用“从备份恢复…”。",
+ "settings.quiet.phone.header": "让此手机静音",
+ "settings.quiet.phone.toggle": "上课时开启勿扰模式",
+ "settings.quiet.phone.footer": "勿扰模式会在上课时开启，下课时关闭。响铃闹钟照常响起。如果你自己将其关闭，它会保持关闭直到下一节课。此设置仅适用于这部手机。",
+ "settings.quiet.phone.access": "Android 需要允许 Tabula 使用勿扰模式：请在下一页选择 Tabula。它只切换自己的时间表，不会更改你的其他设置。",
+ "settings.quiet.phone.access.button": "允许访问勿扰模式",
+ "settings.quiet.phone.exact": "Android 不允许 Tabula 在准确的时间切换，因此手机不会静音。请允许 Tabula 使用闹钟和提醒。",
+ "settings.quiet.phone.exact.button": "允许闹钟和提醒",
+ "settings.quiet.rule.name": "上课",
+ "settings.quiet.rule.trigger": "课程表中的上课时间"
 }

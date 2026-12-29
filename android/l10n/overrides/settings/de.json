@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "Tabula verwendet quelloffene Schriften, Symbole und Bibliotheken. Ihre Lizenzhinweise sind unten aufgeführt.",
- "settings.backup.automatic.footer": "Tabula sichert hier eine Kopie deiner Daten, bevor eine Wiederherstellung sie ersetzt. Von jeder Art bleiben mindestens die 5 neuesten Kopien erhalten; ältere werden nach 30 Tagen gelöscht. Tippe auf eine Kopie, um sie als Datei zu speichern; um zu ihr zurückzukehren, nutze „Aus Backup wiederherstellen …“."
+ "settings.backup.automatic.footer": "Tabula sichert hier eine Kopie deiner Daten, bevor eine Wiederherstellung sie ersetzt. Von jeder Art bleiben mindestens die 5 neuesten Kopien erhalten; ältere werden nach 30 Tagen gelöscht. Tippe auf eine Kopie, um sie als Datei zu speichern; um zu ihr zurückzukehren, nutze „Aus Backup wiederherstellen …“.",
+ "settings.quiet.phone.header": "Dieses Handy stummschalten",
+ "settings.quiet.phone.toggle": "„Bitte nicht stören“ im Unterricht",
+ "settings.quiet.phone.footer": "„Bitte nicht stören“ geht zu Beginn einer Stunde an und am Ende wieder aus. Laute Alarme klingeln trotzdem. Schaltest du es selbst aus, bleibt es bis zur nächsten Stunde aus. Die Einstellung gilt nur für dieses Handy.",
+ "settings.quiet.phone.access": "Android muss Tabula den Zugriff auf „Bitte nicht stören“ erlauben: Wähle auf der nächsten Seite Tabula. Die App schaltet nur ihren eigenen Zeitplan und lässt deine anderen Einstellungen in Ruhe.",
+ "settings.quiet.phone.access.button": "Zugriff auf „Bitte nicht stören“ erlauben",
+ "settings.quiet.phone.exact": "Android lässt Tabula nicht zu genauen Zeiten schalten, deshalb wird das Handy nicht stummgeschaltet. Erlaube Tabula Wecker und Erinnerungen.",
+ "settings.quiet.phone.exact.button": "Wecker und Erinnerungen erlauben",
+ "settings.quiet.rule.name": "Unterricht",
+ "settings.quiet.rule.trigger": "Während der Stunden in deinem Stundenplan"
 }

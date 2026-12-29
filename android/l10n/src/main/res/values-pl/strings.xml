@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">pl</string>
+    <string name="a11y_grades_average" formatted="false">"średnia %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"oznaczono nieobecność"</string>
     <string name="a11y_lesson_added" formatted="false">"lekcja dodatkowa"</string>
     <string name="a11y_lesson_bring" formatted="false">"zabrać: %1$s"</string>
@@ -336,6 +337,12 @@
         <item quantity="one">"Do usunięcia: %1$d zmiana na jeden dzień"</item>
         <item quantity="other">"Do usunięcia: %1$d zmiany na jeden dzień"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="few">"Do usunięcia: %1$d oceny"</item>
+        <item quantity="many">"Do usunięcia: %1$d ocen"</item>
+        <item quantity="one">"Do usunięcia: %1$d ocena"</item>
+        <item quantity="other">"Do usunięcia: %1$d oceny"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="few">"Do usunięcia: %1$d lekcje"</item>
         <item quantity="many">"Do usunięcia: %1$d lekcji"</item>
@@ -367,6 +374,12 @@
         <item quantity="other">"Zostanie bez powiązania: %1$d zadania"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"Co się stanie"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="few">"Zostaną też usunięte %1$d niedokończone bloki nauki."</item>
+        <item quantity="many">"Zostanie też usuniętych %1$d niedokończonych bloków nauki."</item>
+        <item quantity="one">"Zostanie też usunięty %1$d niedokończony blok nauki."</item>
+        <item quantity="other">"Zostanie też usunięte %1$d niedokończonego bloku nauki."</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="few">"Do usunięcia: %1$d przedmioty"</item>
         <item quantity="many">"Do usunięcia: %1$d przedmiotów"</item>
@@ -590,6 +603,7 @@
     <string name="entityType_bellSchedule" formatted="false">"Plan dzwonków"</string>
     <string name="entityType_calendarBreak" formatted="false">"Ferie"</string>
     <string name="entityType_exam" formatted="false">"Egzamin"</string>
+    <string name="entityType_grade" formatted="false">"Ocena"</string>
     <string name="entityType_lesson" formatted="false">"Lekcja"</string>
     <string name="entityType_reminderRule" formatted="false">"Reguła przypomnienia"</string>
     <string name="entityType_scheduleOverride" formatted="false">"Zmiana planu"</string>
@@ -672,6 +686,45 @@
     <string name="exams_period_in" formatted="false">"W okresie: %1$s"</string>
     <string name="exams_period_none" formatted="false">"Jeszcze brak egzaminów"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="few">"Dodaj %1$d bloki"</item>
+        <item quantity="many">"Dodaj %1$d bloków"</item>
+        <item quantity="one">"Dodaj %1$d blok"</item>
+        <item quantity="other">"Dodaj %1$d bloku"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"Po szkole"</string>
+    <string name="exams_revision_change" formatted="false">"Zmień plan"</string>
+    <string name="exams_revision_daysOff" formatted="false">"Dni wolne"</string>
+    <string name="exams_revision_empty" formatted="false">"Podziel naukę na krótkie bloki w wolnym czasie."</string>
+    <string name="exams_revision_footer" formatted="false">"Bloki trafią do Twoich zadań, a na początku każdego dostaniesz przypomnienie. Po zmianie planu ukończone bloki zostają."</string>
+    <string name="exams_revision_freePeriods" formatted="false">"Okienka"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"Zakończ do"</string>
+    <string name="exams_revision_length" formatted="false">"Długość"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="few">"%1$d minuty"</item>
+        <item quantity="many">"%1$d minut"</item>
+        <item quantity="one">"%1$d minuta"</item>
+        <item quantity="other">"%1$d minuty"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"Nie znaleziono wolnego czasu przed egzaminem. Włącz powyżej więcej możliwości."</string>
+    <string name="exams_revision_plan" formatted="false">"Zaplanuj naukę"</string>
+    <string name="exams_revision_preview" formatted="false">"Twój plan"</string>
+    <string name="exams_revision_remove" formatted="false">"Usuń blok"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="few">"%1$d bloki"</item>
+        <item quantity="many">"%1$d bloków"</item>
+        <item quantity="one">"%1$d blok"</item>
+        <item quantity="other">"%1$d bloku"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"Nauka"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="few">"%1$d bloki nie zmieszczą się przed egzaminem."</item>
+        <item quantity="many">"%1$d bloków nie zmieści się przed egzaminem."</item>
+        <item quantity="one">"%1$d blok nie zmieści się przed egzaminem."</item>
+        <item quantity="other">"%1$d bloku nie zmieści się przed egzaminem."</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"Kiedy"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"Cały egzamin"</string>
     <string name="exams_segment_history" formatted="false">"Historia"</string>
     <string name="exams_segment_label" formatted="false">"Pokaż"</string>
     <string name="exams_segment_upcoming" formatted="false">"Nadchodzące"</string>
@@ -733,6 +786,43 @@
     <string name="export_type_image" formatted="false">"Obraz"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"Widok"</string>
+    <string name="grades_add" formatted="false">"Dodaj ocenę"</string>
+    <string name="grades_average" formatted="false">"Średnia"</string>
+    <plurals name="grades_count">
+        <item quantity="few">"%1$d oceny"</item>
+        <item quantity="many">"%1$d ocen"</item>
+        <item quantity="one">"%1$d ocena"</item>
+        <item quantity="other">"%1$d oceny"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"Data"</string>
+    <string name="grades_editor_delete" formatted="false">"Usuń ocenę"</string>
+    <string name="grades_editor_delete_title" formatted="false">"Usunąć tę ocenę?"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"Wybierz przedmiot, aby zapisać ocenę."</string>
+    <string name="grades_editor_issue_value" formatted="false">"Wpisz liczbę od 0 do 1000 z najwyżej dwoma miejscami po przecinku."</string>
+    <string name="grades_editor_issue_weight" formatted="false">"Wpisz wagę od 0,01 do 100."</string>
+    <string name="grades_editor_name" formatted="false">"Nazwa"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"Sprawdzian, odpowiedź ustna, projekt"</string>
+    <string name="grades_editor_subject" formatted="false">"Przedmiot"</string>
+    <string name="grades_editor_subject_none" formatted="false">"Wybierz przedmiot"</string>
+    <string name="grades_editor_title_edit" formatted="false">"Edytuj ocenę"</string>
+    <string name="grades_editor_title_new" formatted="false">"Nowa ocena"</string>
+    <string name="grades_editor_unavailable" formatted="false">"Nie można edytować tej oceny, ponieważ już nie istnieje."</string>
+    <string name="grades_editor_value" formatted="false">"Ocena"</string>
+    <string name="grades_editor_weight" formatted="false">"Waga"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"Ocena z wagą 2 liczy się podwójnie."</string>
+    <string name="grades_empty_message" formatted="false">"Dodaj oceny, aby zobaczyć średnią z każdego przedmiotu."</string>
+    <string name="grades_empty_period" formatted="false">"Brak ocen w tym okresie."</string>
+    <string name="grades_empty_title" formatted="false">"Nie ma jeszcze ocen"</string>
+    <string name="grades_overall" formatted="false">"Średnia ogólna"</string>
+    <string name="grades_overall_footer" formatted="false">"Każdy przedmiot liczy się tak samo."</string>
+    <string name="grades_period" formatted="false">"Okres"</string>
+    <string name="grades_period_all" formatted="false">"Wszystko"</string>
+    <string name="grades_period_schoolYear" formatted="false">"Rok szkolny"</string>
+    <string name="grades_period_term" formatted="false">"Ten okres"</string>
+    <string name="grades_subjects" formatted="false">"Przedmioty"</string>
+    <string name="grades_title" formatted="false">"Oceny"</string>
+    <string name="grades_untitled" formatted="false">"Ocena"</string>
+    <string name="grades_weight" formatted="false">"Waga %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"Zezwól na głośne alarmy"</string>
     <string name="health_action_allowNotifications" formatted="false">"Zezwól na powiadomienia"</string>
     <string name="health_action_openSettings" formatted="false">"Otwórz Ustawienia"</string>
@@ -788,6 +878,27 @@
     <string name="health_timeSensitive_enabled" formatted="false">"Dozwolone: ważne przypomnienia mogą przebić się przez tryb Nie przeszkadzać."</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"Niedostępne w tej wersji aplikacji: priorytetowe przypomnienia przychodzą jak zwykłe."</string>
     <string name="health_timeSensitive_title" formatted="false">"Priorytetowe"</string>
+    <plurals name="holidays_add">
+        <item quantity="few">"Dodaj %1$d okresy wolne"</item>
+        <item quantity="many">"Dodaj %1$d okresów wolnych"</item>
+        <item quantity="one">"Dodaj %1$d okres wolny"</item>
+        <item quantity="other">"Dodaj %1$d okresu wolnego"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"Już jest w Twoim planie"</string>
+    <string name="holidays_country" formatted="false">"Kraj"</string>
+    <string name="holidays_footer" formatted="false">"Daty pochodzą z openholidaysapi.org i date.nager.at. Wysyłane są tylko kraj, język i okres."</string>
+    <string name="holidays_notSet" formatted="false">"Nie ustawiono"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"Nie znaleziono świąt na najbliższe 12 miesięcy."</string>
+    <string name="holidays_notice_noSchool" formatted="false">"Brak ferii i wakacji szkolnych dla kraju %1$s. Dodaj je ręcznie."</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"Nie udało się wczytać wszystkich świąt. Spróbuj później."</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"Nie udało się wczytać ferii i wakacji szkolnych. Spróbuj później."</string>
+    <string name="holidays_open" formatted="false">"Znajdź dni wolne w moim kraju"</string>
+    <string name="holidays_public" formatted="false">"Święta"</string>
+    <string name="holidays_region" formatted="false">"Region"</string>
+    <string name="holidays_regional" formatted="false">"Nie we wszystkich regionach lub szkołach"</string>
+    <string name="holidays_results_footer" formatted="false">"Sprawdź daty w swojej szkole. Dni wolne przypadające tylko na dni bez lekcji są pominięte."</string>
+    <string name="holidays_school" formatted="false">"Ferie i wakacje"</string>
+    <string name="holidays_title" formatted="false">"Znajdź dni wolne"</string>
     <string name="import_ai_footer_available" formatted="false">"Tabula używa AI na urządzeniu, aby sprawdzić komórki, których nie jest pewna."</string>
     <string name="import_ai_footer_device" formatted="false">"AI na urządzeniu nie jest dostępna na tym urządzeniu. Import nadal działa; niepewne komórki sprawdzasz sam."</string>
     <string name="import_ai_footer_language" formatted="false">"AI na urządzeniu nie obsługuje jeszcze tego języka. Import nadal działa; niepewne komórki sprawdzasz sam."</string>
@@ -799,6 +910,47 @@
     <string name="import_ai_status_notEnabled" formatted="false">"Wyłączona"</string>
     <string name="import_ai_status_notReady" formatted="false">"Przygotowuje się"</string>
     <string name="import_approve_title" formatted="false">"Dodaj plan"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"Plik kalendarza jest niepełny lub uszkodzony. Pobierz go ponownie."</string>
+    <string name="import_calendar_error_download" formatted="false">"Nie udało się wczytać kalendarza. Sprawdź link i połączenie z internetem i spróbuj ponownie."</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"W tym kalendarzu nie znaleziono lekcji. Wydarzenia całodniowe i minione lata są pomijane."</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"To nie jest plik kalendarza. Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. Link do strony internetowej nie działa."</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"Ten kalendarz jest za duży na jeden plan. Wyeksportuj krótszy okres lub mniej przedmiotów i spróbuj ponownie."</string>
+    <string name="import_calendar_file" formatted="false">"Plik kalendarza (.ics)"</string>
+    <string name="import_calendar_footer" formatted="false">"Wiele uczelni i szkół udostępnia plan jako plik lub link kalendarza. Wtedy nie potrzebujesz zdjęcia."</string>
+    <string name="import_calendar_header" formatted="false">"Kalendarz"</string>
+    <string name="import_calendar_link" formatted="false">"Link do kalendarza"</string>
+    <string name="import_calendar_link_field" formatted="false">"Adres internetowy"</string>
+    <string name="import_calendar_link_footer" formatted="false">"Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. To jednorazowa kopia: późniejsze zmiany w szkole nie pojawią się same. Link nie jest zapisywany."</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"Ten link zawiera nazwę użytkownika lub hasło. Użyj linku do kalendarza bez nich."</string>
+    <string name="import_calendar_link_notALink" formatted="false">"To nie jest adres internetowy. Wklej cały link do kalendarza."</string>
+    <string name="import_calendar_link_open" formatted="false">"Otwórz kalendarz"</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="few">"Pominięto %1$d wydarzenia całodniowe."</item>
+        <item quantity="many">"Pominięto %1$d wydarzeń całodniowych."</item>
+        <item quantity="one">"Pominięto %1$d wydarzenie całodniowe."</item>
+        <item quantity="other">"Pominięto %1$d wydarzenia całodniowego."</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"Godziny przeliczono ze strefy czasowej %1$s na Twoją. Sprawdź je."</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"Zaimportowano tylko lekcje od %1$s do %2$s."</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="few">"Pominięto %1$d wydarzenia trwające po północy."</item>
+        <item quantity="many">"Pominięto %1$d wydarzeń trwających po północy."</item>
+        <item quantity="one">"Pominięto %1$d wydarzenie trwające po północy."</item>
+        <item quantity="other">"Pominięto %1$d wydarzenia trwającego po północy."</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"Kalendarz używa nieznanej strefy czasowej, więc godzin nie przeliczono. Sprawdź je."</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="few">"Pominięto %1$d wydarzenia bez nazwy, początku lub końca."</item>
+        <item quantity="many">"Pominięto %1$d wydarzeń bez nazwy, początku lub końca."</item>
+        <item quantity="one">"Pominięto %1$d wydarzenie bez nazwy, początku lub końca."</item>
+        <item quantity="other">"Pominięto %1$d wydarzenia bez nazwy, początku lub końca."</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="few">"%1$d wydarzenia powtarzają się w nieobsługiwany sposób, np. co miesiąc. Zaimportowano tylko ich pierwsze terminy."</item>
+        <item quantity="many">"%1$d wydarzeń powtarza się w nieobsługiwany sposób, np. co miesiąc. Zaimportowano tylko ich pierwsze terminy."</item>
+        <item quantity="one">"%1$d wydarzenie powtarza się w nieobsługiwany sposób, np. co miesiąc. Zaimportowano tylko jego pierwszy termin."</item>
+        <item quantity="other">"%1$d wydarzenia powtarza się w nieobsługiwany sposób, np. co miesiąc. Zaimportowano tylko pierwsze terminy."</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"Zezwól Tabuli na dostęp do aparatu w Ustawieniach albo wybierz zdjęcie lub plik."</string>
     <string name="import_capture_ai" formatted="false">"Używa AI na tym urządzeniu"</string>
     <string name="import_capture_file" formatted="false">"Wybierz plik"</string>
@@ -825,7 +977,7 @@
     <string name="import_edit_remove" formatted="false">"Usuń lekcję"</string>
     <string name="import_edit_title" formatted="false">"Edytuj lekcję"</string>
     <string name="import_edit_why" formatted="false">"Dlaczego sprawdzić"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"Importuj ze zdjęcia lub PDF…"</string>
+    <string name="import_entry_any" formatted="false">"Importuj ze zdjęcia, PDF lub kalendarza…"</string>
     <string name="import_error_camera" formatted="false">"Aparat się zatrzymał. Spróbuj ponownie albo wybierz zdjęcie."</string>
     <string name="import_error_noLessons" formatted="false">"Nie znaleziono lekcji. Spróbuj ostrzejszego zdjęcia całego planu."</string>
     <string name="import_error_noText" formatted="false">"Nie znaleziono tekstu. Zrób zdjęcie na wprost, w dobrym świetle, z całym planem w kadrze."</string>
@@ -839,7 +991,6 @@
     <string name="import_field_subject" formatted="false">"Przedmiot"</string>
     <string name="import_field_teacher" formatted="false">"Nauczyciel"</string>
     <string name="import_image_a11y" formatted="false">"Obraz twojego planu lekcji"</string>
-    <string name="import_menu_photo" formatted="false">"Importuj ze zdjęcia…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nie rozpoznano tekstu."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Godziny zakończenia wyliczono z godzin rozpoczęcia."</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"Nie udało się odczytać nazwy dnia, więc niektórych lekcji może brakować lub mogą być w złym dniu. Porównaj z obrazem."</string>
@@ -931,6 +1082,11 @@
     <string name="intent_param_exam" formatted="false">"Egzamin"</string>
     <string name="intent_param_task" formatted="false">"Zadanie"</string>
     <string name="intent_param_timetable" formatted="false">"Plan lekcji"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"Wszystkie przypomnienia"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"Wybierz, które przypomnienia z Tabuli mogą przychodzić w tym trybie skupienia."</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"Tylko egzaminy"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"Żadnych przypomnień"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"Dozwolone przypomnienia"</string>
     <string name="intent_selectTimetable_description" formatted="false">"Wybierz plan lekcji wyświetlany w tym widżecie. Bez wyboru widżet pokazuje aktywny plan."</string>
     <string name="intent_selectTimetable_title" formatted="false">"Wybierz plan lekcji"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"Aktywny w aplikacji Tabula"</string>
@@ -1004,8 +1160,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Otwórz przykład"</string>
     <string name="onboarding_start_import" formatted="false">"Importuj udostępniony plan…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Zeskanuj kod QR, wpisz kod albo wklej link."</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"Importuj ze zdjęcia lub PDF…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Zeskanuj lub wybierz obraz swojego planu."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Zeskanuj lub wybierz zdjęcie planu albo otwórz plik lub link kalendarza."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Tylko się rozejrzę"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Przykładowy plan dla Twojego typu szkoły, który możesz w każdej chwili usunąć"</string>
     <string name="onboarding_start_setUp" formatted="false">"Skonfiguruj mój plan"</string>
@@ -1199,6 +1354,9 @@
         <item quantity="other">"%1$d rzeczy do spakowania na jutro, najpierw %2$s"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"Sala %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"Nauka %1$s od %2$s do %3$s"</string>
+    <string name="reminder_study_today" formatted="false">"Nauka od %1$s do %2$s"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"Jutro nauka od %1$s do %2$s"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="few">"Termin za %1$d dni (%2$s)"</item>
         <item quantity="many">"Termin za %1$d dni (%2$s)"</item>
@@ -1393,10 +1551,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"Inna zmiana na ten dzień zastępuje tę."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ta zmiana pochodzi z nowszej wersji aplikacji Tabula i jest ignorowana."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula korzysta z czcionek, symboli i bibliotek o otwartym kodzie źródłowym. Informacje o ich licencjach znajdują się poniżej."</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula nie zawiera żadnych bibliotek innych firm."</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"Daty dni wolnych zawierają informacje z [OpenHolidays](https://www.openholidaysapi.org), udostępniane na licencji [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Dodatkowe święta pochodzą z [Nager.Date](https://date.nager.at) (licencja MIT)."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Podziękowania"</string>
     <string name="settings_about_build" formatted="false">"Kompilacja"</string>
     <string name="settings_about_feedback" formatted="false">"Wyślij opinię"</string>
     <string name="settings_about_privacy_body" formatted="false">"Twoje plany pozostają na Twoim urządzeniu, a jeśli włączysz synchronizację z Dyskiem Google, także w prywatnym folderze aplikacji na Twoim Dysku Google. Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 30 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz, i nigdy nie jest zapisywany."</string>
     <string name="settings_about_privacy_title" formatted="false">"Prywatność"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Polityka prywatności"</string>
     <string name="settings_about_rate" formatted="false">"Oceń Tabula"</string>
@@ -1515,7 +1676,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"Niedostępne"</string>
     <string name="settings_import_ai_header" formatted="false">"AI na urządzeniu"</string>
     <string name="settings_import_ai_status" formatted="false">"Stan"</string>
-    <string name="settings_import_footer" formatted="false">"Odczytaj wydrukowany plan, zrzut ekranu lub PDF."</string>
+    <string name="settings_import_footer" formatted="false">"Wczytaj wydrukowany plan, zrzut ekranu lub PDF albo otwórz plik lub link kalendarza."</string>
     <string name="settings_import_model_download" formatted="false">"Pobierz"</string>
     <string name="settings_import_model_explanation" formatted="false">"Mały model językowy działający na tym urządzeniu, który pomaga odczytywać plany w każdym języku."</string>
     <string name="settings_import_model_footer" formatted="false">"Zostanie pobrany tylko wtedy, gdy zechcesz, najlepiej przez Wi-Fi. Twoje obrazy nigdy nie opuszczają tego urządzenia."</string>
@@ -1543,6 +1704,23 @@
     <string name="settings_profile_other" formatted="false">"Inne"</string>
     <string name="settings_profile_secondary" formatted="false">"Szkoła średnia / liceum"</string>
     <string name="settings_profile_university" formatted="false">"Uniwersytet / uczelnia"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"Wyciszenie całego iPhone’a"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"Aplikacje nie mogą wyciszyć iPhone’a. Może to zrobić tryb skupienia z harmonogramem:"</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"Otwórz Ustawienia, stuknij Skupienie i wybierz lub utwórz tryb."</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"Dodaj harmonogram z godzinami lekcji."</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"W sekcji filtrów trybu skupienia dodaj Tabulę i wybierz, które przypomnienia mogą przychodzić."</string>
+    <string name="settings_quiet_footer" formatted="false">"Przypomnienia czekają do końca lekcji. Przypomnienie o zadaniu lub egzaminie, które nie może czekać tak długo, przychodzi na początku lekcji. Przypomnienie o następnej lekcji jest pomijane, jeśli nie ma przed nią przerwy. Głośne alarmy i tak dzwonią."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android musi zezwolić Tabuli na używanie trybu Nie przeszkadzać: na następnej stronie wybierz Tabulę. Aplikacja przełącza tylko własny harmonogram i nie zmienia innych ustawień."</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"Zezwól na dostęp do Nie przeszkadzać"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Android nie pozwala Tabuli przełączać o dokładnej porze, więc telefon nie zostanie wyciszony. Zezwól Tabuli na alarmy i przypomnienia."</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"Zezwól na alarmy i przypomnienia"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"Tryb Nie przeszkadzać włącza się na początku lekcji i wyłącza na jej końcu. Głośne alarmy i tak dzwonią. Jeśli wyłączysz go samodzielnie, pozostanie wyłączony do następnej lekcji. To ustawienie dotyczy tylko tego telefonu."</string>
+    <string name="settings_quiet_phone_header" formatted="false">"Wycisz ten telefon"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"Nie przeszkadzać na lekcjach"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"Lekcje"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"Podczas lekcji z Twojego planu"</string>
+    <string name="settings_quiet_title" formatted="false">"Cisza na lekcjach"</string>
+    <string name="settings_quiet_toggle" formatted="false">"Wstrzymuj przypomnienia w czasie lekcji"</string>
     <string name="settings_reminder_health_title" formatted="false">"Kontrola przypomnień"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"Dzwoni jak budzik, nawet gdy telefon jest wyciszony lub w trybie Nie przeszkadzać. Wymaga Twojej zgody i jest funkcją Pro."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Głośny alarm"</string>
@@ -1699,6 +1877,12 @@
         <item quantity="other">"Zostanie też usunięte %1$d zapisanej nieobecności."</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"Zastąp"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="few">"Zostaną też usunięte %1$d oceny."</item>
+        <item quantity="many">"Zostanie też usuniętych %1$d ocen."</item>
+        <item quantity="one">"Zostanie też usunięta %1$d ocena."</item>
+        <item quantity="other">"Zostanie też usunięte %1$d oceny."</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"Plan „%1$s” zostanie usunięty razem z lekcjami, przedmiotami i planami dzwonków. Jego zadania i sprawdziany zostaną. Najpierw kopia danych zostanie zapisana w Ustawienia › Kopia zapasowa."</string>
     <string name="share_preview_replace_title" formatted="false">"Zastąpić „%1$s”?"</string>
     <plurals name="share_preview_subjects">
@@ -1822,6 +2006,7 @@
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Poprzedni miesiąc"</string>
     <string name="system_refresh" formatted="false">"Odśwież"</string>
+    <string name="system_search" formatted="false">"Szukaj"</string>
     <string name="system_sheet" formatted="false">"Arkusz"</string>
     <string name="system_sidebar" formatted="false">"Pasek boczny"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"ukończone"</string>
@@ -1896,6 +2081,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"Powtarzaj do"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"Jeśli nie wybierzesz żadnego dnia, użyty zostanie dzień tygodnia z terminu."</string>
     <string name="tasks_editor_section_due" formatted="false">"Termin"</string>
+    <string name="tasks_editor_study_end" formatted="false">"Koniec"</string>
+    <string name="tasks_editor_study_start" formatted="false">"Początek"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"Dodaj podzadanie"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"Gotowe"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"Nowe podzadanie"</string>
@@ -1928,6 +2115,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"Większa praca z terminem"</string>
     <string name="tasks_kind_homework" formatted="false">"Praca domowa"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"Praca na lekcję"</string>
+    <string name="tasks_kind_study" formatted="false">"Nauka"</string>
     <string name="tasks_kind_todo" formatted="false">"Do zrobienia"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"Osobiste przypomnienie"</string>
     <string name="tasks_options" formatted="false">"Filtruj i sortuj"</string>

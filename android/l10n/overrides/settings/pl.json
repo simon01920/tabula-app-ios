@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "Tabula korzysta z czcionek, symboli i bibliotek o otwartym kodzie źródłowym. Informacje o ich licencjach znajdują się poniżej.",
- "settings.backup.automatic.footer": "Tabula zapisuje tu kopię Twoich danych, zanim przywracanie je zastąpi. Tabula zachowuje co najmniej 5 najnowszych kopii każdego rodzaju, a starsze usuwa po 30 dniach. Stuknij kopię, aby zapisać ją jako plik; aby do niej wrócić, użyj opcji Przywróć z kopii zapasowej…."
+ "settings.backup.automatic.footer": "Tabula zapisuje tu kopię Twoich danych, zanim przywracanie je zastąpi. Tabula zachowuje co najmniej 5 najnowszych kopii każdego rodzaju, a starsze usuwa po 30 dniach. Stuknij kopię, aby zapisać ją jako plik; aby do niej wrócić, użyj opcji Przywróć z kopii zapasowej….",
+ "settings.quiet.phone.header": "Wycisz ten telefon",
+ "settings.quiet.phone.toggle": "Nie przeszkadzać na lekcjach",
+ "settings.quiet.phone.footer": "Tryb Nie przeszkadzać włącza się na początku lekcji i wyłącza na jej końcu. Głośne alarmy i tak dzwonią. Jeśli wyłączysz go samodzielnie, pozostanie wyłączony do następnej lekcji. To ustawienie dotyczy tylko tego telefonu.",
+ "settings.quiet.phone.access": "Android musi zezwolić Tabuli na używanie trybu Nie przeszkadzać: na następnej stronie wybierz Tabulę. Aplikacja przełącza tylko własny harmonogram i nie zmienia innych ustawień.",
+ "settings.quiet.phone.access.button": "Zezwól na dostęp do Nie przeszkadzać",
+ "settings.quiet.phone.exact": "Android nie pozwala Tabuli przełączać o dokładnej porze, więc telefon nie zostanie wyciszony. Zezwól Tabuli na alarmy i przypomnienia.",
+ "settings.quiet.phone.exact.button": "Zezwól na alarmy i przypomnienia",
+ "settings.quiet.rule.name": "Lekcje",
+ "settings.quiet.rule.trigger": "Podczas lekcji z Twojego planu"
 }

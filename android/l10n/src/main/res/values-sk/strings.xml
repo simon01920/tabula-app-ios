@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">sk</string>
+    <string name="a11y_grades_average" formatted="false">"priemer %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"označené ako vymeškané"</string>
     <string name="a11y_lesson_added" formatted="false">"mimoriadna hodina"</string>
     <string name="a11y_lesson_bring" formatted="false">"treba priniesť: %1$s"</string>
@@ -336,6 +337,12 @@
         <item quantity="one">"Bude odstránená: %1$d zmena na jeden deň"</item>
         <item quantity="other">"Bude odstránených: %1$d zmien na jeden deň"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="few">"Budú odstránené: %1$d známky"</item>
+        <item quantity="many">"Bude odstránených: %1$d známky"</item>
+        <item quantity="one">"Bude odstránená: %1$d známka"</item>
+        <item quantity="other">"Bude odstránených: %1$d známok"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="few">"Budú odstránené: %1$d hodiny"</item>
         <item quantity="many">"Budú odstránené: %1$d hodiny"</item>
@@ -367,6 +374,12 @@
         <item quantity="other">"Zostane bez prepojenia: %1$d úloh"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"Čo sa stane"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="few">"Odstránia sa aj %1$d nedokončené bloky učenia."</item>
+        <item quantity="many">"Odstráni sa aj %1$d nedokončeného bloku učenia."</item>
+        <item quantity="one">"Odstráni sa aj %1$d nedokončený blok učenia."</item>
+        <item quantity="other">"Odstráni sa aj %1$d nedokončených blokov učenia."</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="few">"Budú odstránené: %1$d predmety"</item>
         <item quantity="many">"Budú odstránené: %1$d predmety"</item>
@@ -590,6 +603,7 @@
     <string name="entityType_bellSchedule" formatted="false">"Rozvrh zvonenia"</string>
     <string name="entityType_calendarBreak" formatted="false">"Prázdniny"</string>
     <string name="entityType_exam" formatted="false">"Skúška"</string>
+    <string name="entityType_grade" formatted="false">"Známka"</string>
     <string name="entityType_lesson" formatted="false">"Hodina"</string>
     <string name="entityType_reminderRule" formatted="false">"Pravidlo pripomienky"</string>
     <string name="entityType_scheduleOverride" formatted="false">"Zmena rozvrhu"</string>
@@ -672,6 +686,45 @@
     <string name="exams_period_in" formatted="false">"V období: %1$s"</string>
     <string name="exams_period_none" formatted="false">"Zatiaľ žiadne skúšky"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="few">"Pridať %1$d bloky"</item>
+        <item quantity="many">"Pridať %1$d bloku"</item>
+        <item quantity="one">"Pridať %1$d blok"</item>
+        <item quantity="other">"Pridať %1$d blokov"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"Po škole"</string>
+    <string name="exams_revision_change" formatted="false">"Zmeniť plán"</string>
+    <string name="exams_revision_daysOff" formatted="false">"Voľné dni"</string>
+    <string name="exams_revision_empty" formatted="false">"Rozdeľte si učenie na krátke bloky vo voľnom čase."</string>
+    <string name="exams_revision_footer" formatted="false">"Bloky sa pridajú medzi vaše úlohy a na začiatku každého dostanete pripomienku. Pri zmene plánu zostanú dokončené bloky zachované."</string>
+    <string name="exams_revision_freePeriods" formatted="false">"Voľné hodiny"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"Skončiť do"</string>
+    <string name="exams_revision_length" formatted="false">"Dĺžka"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="few">"%1$d minúty"</item>
+        <item quantity="many">"%1$d minúty"</item>
+        <item quantity="one">"%1$d minúta"</item>
+        <item quantity="other">"%1$d minút"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"Pred skúškou sa nenašiel žiadny voľný čas. Povoľte vyššie viac možností."</string>
+    <string name="exams_revision_plan" formatted="false">"Naplánovať učenie"</string>
+    <string name="exams_revision_preview" formatted="false">"Váš plán"</string>
+    <string name="exams_revision_remove" formatted="false">"Odstrániť blok"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="few">"%1$d bloky"</item>
+        <item quantity="many">"%1$d bloku"</item>
+        <item quantity="one">"%1$d blok"</item>
+        <item quantity="other">"%1$d blokov"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"Učenie"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="few">"%1$d bloky sa pred skúšku nezmestia."</item>
+        <item quantity="many">"%1$d bloku sa pred skúšku nezmestí."</item>
+        <item quantity="one">"%1$d blok sa pred skúšku nezmestí."</item>
+        <item quantity="other">"%1$d blokov sa pred skúšku nezmestí."</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"Kedy"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"Celá skúška"</string>
     <string name="exams_segment_history" formatted="false">"História"</string>
     <string name="exams_segment_label" formatted="false">"Zobraziť"</string>
     <string name="exams_segment_upcoming" formatted="false">"Nadchádzajúce"</string>
@@ -733,6 +786,43 @@
     <string name="export_type_image" formatted="false">"Obrázok"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"Zobrazenie"</string>
+    <string name="grades_add" formatted="false">"Pridať známku"</string>
+    <string name="grades_average" formatted="false">"Priemer"</string>
+    <plurals name="grades_count">
+        <item quantity="few">"%1$d známky"</item>
+        <item quantity="many">"%1$d známky"</item>
+        <item quantity="one">"%1$d známka"</item>
+        <item quantity="other">"%1$d známok"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"Dátum"</string>
+    <string name="grades_editor_delete" formatted="false">"Odstrániť známku"</string>
+    <string name="grades_editor_delete_title" formatted="false">"Odstrániť túto známku?"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"Ak chcete známku uložiť, vyberte predmet."</string>
+    <string name="grades_editor_issue_value" formatted="false">"Zadajte číslo od 0 do 1000, najviac s dvoma desatinnými miestami."</string>
+    <string name="grades_editor_issue_weight" formatted="false">"Zadajte váhu od 0,01 do 100."</string>
+    <string name="grades_editor_name" formatted="false">"Názov"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"Písomka, ústna odpoveď, projekt"</string>
+    <string name="grades_editor_subject" formatted="false">"Predmet"</string>
+    <string name="grades_editor_subject_none" formatted="false">"Vyberte predmet"</string>
+    <string name="grades_editor_title_edit" formatted="false">"Upraviť známku"</string>
+    <string name="grades_editor_title_new" formatted="false">"Nová známka"</string>
+    <string name="grades_editor_unavailable" formatted="false">"Túto známku nemožno upraviť, pretože už neexistuje."</string>
+    <string name="grades_editor_value" formatted="false">"Známka"</string>
+    <string name="grades_editor_weight" formatted="false">"Váha"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"Známka s váhou 2 sa počíta dvakrát."</string>
+    <string name="grades_empty_message" formatted="false">"Pridajte známky a uvidíte priemer z každého predmetu."</string>
+    <string name="grades_empty_period" formatted="false">"V tomto období nie sú žiadne známky."</string>
+    <string name="grades_empty_title" formatted="false">"Zatiaľ žiadne známky"</string>
+    <string name="grades_overall" formatted="false">"Celkový priemer"</string>
+    <string name="grades_overall_footer" formatted="false">"Každý predmet má rovnakú váhu."</string>
+    <string name="grades_period" formatted="false">"Obdobie"</string>
+    <string name="grades_period_all" formatted="false">"Všetko"</string>
+    <string name="grades_period_schoolYear" formatted="false">"Školský rok"</string>
+    <string name="grades_period_term" formatted="false">"Toto obdobie"</string>
+    <string name="grades_subjects" formatted="false">"Predmety"</string>
+    <string name="grades_title" formatted="false">"Známky"</string>
+    <string name="grades_untitled" formatted="false">"Známka"</string>
+    <string name="grades_weight" formatted="false">"Váha %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"Povoliť hlasné budíky"</string>
     <string name="health_action_allowNotifications" formatted="false">"Povoliť oznámenia"</string>
     <string name="health_action_openSettings" formatted="false">"Otvoriť Nastavenia"</string>
@@ -788,6 +878,27 @@
     <string name="health_timeSensitive_enabled" formatted="false">"Povolené: dôležité pripomienky môžu prejsť cez režim bez vyrušení."</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"V tejto verzii aplikácie nie je k dispozícii: prioritné pripomienky prídu ako bežné."</string>
     <string name="health_timeSensitive_title" formatted="false">"Prioritné"</string>
+    <plurals name="holidays_add">
+        <item quantity="few">"Pridať %1$d obdobia voľna"</item>
+        <item quantity="many">"Pridať %1$d obdobia voľna"</item>
+        <item quantity="one">"Pridať %1$d obdobie voľna"</item>
+        <item quantity="other">"Pridať %1$d období voľna"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"Už je vo vašom rozvrhu"</string>
+    <string name="holidays_country" formatted="false">"Krajina"</string>
+    <string name="holidays_footer" formatted="false">"Termíny pochádzajú zo stránok openholidaysapi.org a date.nager.at. Posiela sa iba krajina, jazyk a obdobie."</string>
+    <string name="holidays_notSet" formatted="false">"Nenastavené"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"Na najbližších 12 mesiacov sa nenašli žiadne sviatky."</string>
+    <string name="holidays_notice_noSchool" formatted="false">"Pre krajinu %1$s nie sú k dispozícii školské prázdniny. Pridajte ich ručne."</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"Sviatky sa nepodarilo načítať celé. Skúste to neskôr."</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"Školské prázdniny sa nepodarilo načítať. Skúste to neskôr."</string>
+    <string name="holidays_open" formatted="false">"Nájsť voľné dni pre moju krajinu"</string>
+    <string name="holidays_public" formatted="false">"Sviatky"</string>
+    <string name="holidays_region" formatted="false">"Región"</string>
+    <string name="holidays_regional" formatted="false">"Neplatí pre všetky regióny alebo školy"</string>
+    <string name="holidays_results_footer" formatted="false">"Termíny si overte v škole. Voľno, ktoré pripadá iba na dni bez vyučovania, sa nezobrazuje."</string>
+    <string name="holidays_school" formatted="false">"Školské prázdniny"</string>
+    <string name="holidays_title" formatted="false">"Nájsť voľné dni"</string>
     <string name="import_ai_footer_available" formatted="false">"Tabula používa AI v zariadení na kontrolu buniek, ktorými si nie je istá."</string>
     <string name="import_ai_footer_device" formatted="false">"AI v zariadení nie je na tomto zariadení k dispozícii. Import funguje aj tak; neisté bunky skontrolujete sami."</string>
     <string name="import_ai_footer_language" formatted="false">"AI v zariadení zatiaľ nepodporuje tento jazyk. Import funguje aj tak; neisté bunky skontrolujete sami."</string>
@@ -799,6 +910,47 @@
     <string name="import_ai_status_notEnabled" formatted="false">"Vypnutá"</string>
     <string name="import_ai_status_notReady" formatted="false">"Pripravuje sa"</string>
     <string name="import_approve_title" formatted="false">"Pridať rozvrh"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"Súbor kalendára je neúplný alebo poškodený. Stiahnite ho znova."</string>
+    <string name="import_calendar_error_download" formatted="false">"Kalendár sa nepodarilo načítať. Skontrolujte odkaz a internetové pripojenie a skúste to znova."</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"V tomto kalendári sa nenašli žiadne hodiny. Celodenné udalosti a minulé roky sa vynechávajú."</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"Toto nie je súbor kalendára. Vyhľadajte na stránkach školy odkaz iCal, ICS alebo odkaz na odber. Odkaz na webovú stránku nefunguje."</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"Tento kalendár je na jeden rozvrh priveľký. Exportujte kratšie obdobie alebo menej predmetov a skúste to znova."</string>
+    <string name="import_calendar_file" formatted="false">"Súbor kalendára (.ics)"</string>
+    <string name="import_calendar_footer" formatted="false">"Mnohé univerzity a školy ponúkajú rozvrh ako súbor alebo odkaz kalendára. Vtedy nepotrebujete fotku."</string>
+    <string name="import_calendar_header" formatted="false">"Kalendár"</string>
+    <string name="import_calendar_link" formatted="false">"Odkaz na kalendár"</string>
+    <string name="import_calendar_link_field" formatted="false">"Webová adresa"</string>
+    <string name="import_calendar_link_footer" formatted="false">"Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Je to jednorazová kópia: neskoršie zmeny v škole sa neprenesú samy. Odkaz sa neukladá."</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"Tento odkaz obsahuje meno používateľa alebo heslo. Použite odkaz na kalendár bez nich."</string>
+    <string name="import_calendar_link_notALink" formatted="false">"Toto nie je webová adresa. Vložte celý odkaz na kalendár."</string>
+    <string name="import_calendar_link_open" formatted="false">"Otvoriť kalendár"</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="few">"%1$d celodenné udalosti boli vynechané."</item>
+        <item quantity="many">"%1$d celodennej udalosti bolo vynechaných."</item>
+        <item quantity="one">"%1$d celodenná udalosť bola vynechaná."</item>
+        <item quantity="other">"%1$d celodenných udalostí bolo vynechaných."</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"Časy boli prepočítané z časového pásma %1$s na vaše. Skontrolujte ich."</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"Importovali sa iba hodiny od %1$s do %2$s."</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="few">"%1$d udalosti presahujúce polnoc boli vynechané."</item>
+        <item quantity="many">"%1$d udalosti presahujúcej polnoc bolo vynechaných."</item>
+        <item quantity="one">"%1$d udalosť presahujúca polnoc bola vynechaná."</item>
+        <item quantity="other">"%1$d udalostí presahujúcich polnoc bolo vynechaných."</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"Kalendár používa neznáme časové pásmo, preto časy neboli prepočítané. Skontrolujte ich."</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="few">"%1$d udalosti bez názvu, začiatku alebo konca boli vynechané."</item>
+        <item quantity="many">"%1$d udalosti bez názvu, začiatku alebo konca bolo vynechaných."</item>
+        <item quantity="one">"%1$d udalosť bez názvu, začiatku alebo konca bola vynechaná."</item>
+        <item quantity="other">"%1$d udalostí bez názvu, začiatku alebo konca bolo vynechaných."</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="few">"%1$d udalosti sa opakujú spôsobom, ktorý nie je podporovaný, napríklad mesačne. Importovali sa iba ich prvé termíny."</item>
+        <item quantity="many">"%1$d udalosti sa opakuje spôsobom, ktorý nie je podporovaný, napríklad mesačne. Importovali sa iba prvé termíny."</item>
+        <item quantity="one">"%1$d udalosť sa opakuje spôsobom, ktorý nie je podporovaný, napríklad mesačne. Importoval sa iba jej prvý termín."</item>
+        <item quantity="other">"%1$d udalostí sa opakuje spôsobom, ktorý nie je podporovaný, napríklad mesačne. Importovali sa iba ich prvé termíny."</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"Povoľte Tabule prístup k fotoaparátu v Nastaveniach alebo namiesto toho vyberte fotku či súbor."</string>
     <string name="import_capture_ai" formatted="false">"Používa AI na tomto zariadení"</string>
     <string name="import_capture_file" formatted="false">"Vybrať súbor"</string>
@@ -825,7 +977,7 @@
     <string name="import_edit_remove" formatted="false">"Odstrániť hodinu"</string>
     <string name="import_edit_title" formatted="false">"Upraviť hodinu"</string>
     <string name="import_edit_why" formatted="false">"Prečo to skontrolovať"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"Importovať z fotky alebo PDF…"</string>
+    <string name="import_entry_any" formatted="false">"Importovať z fotky, PDF alebo kalendára…"</string>
     <string name="import_error_camera" formatted="false">"Fotoaparát sa zastavil. Skúste to znova alebo vyberte fotku."</string>
     <string name="import_error_noLessons" formatted="false">"Nenašli sa žiadne hodiny. Skúste ostrejšiu fotku celého rozvrhu."</string>
     <string name="import_error_noText" formatted="false">"Nenašiel sa žiadny text. Fotografujte priamo spredu, pri dobrom svetle a s celým rozvrhom v zábere."</string>
@@ -839,7 +991,6 @@
     <string name="import_field_subject" formatted="false">"Predmet"</string>
     <string name="import_field_teacher" formatted="false">"Učiteľ"</string>
     <string name="import_image_a11y" formatted="false">"Obrázok vášho rozvrhu"</string>
-    <string name="import_menu_photo" formatted="false">"Importovať z fotky…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nerozpoznal sa žiadny text."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Časy konca sa odvodili zo začiatkov."</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"Názov jedného dňa sa nepodarilo prečítať, preto môžu niektoré hodiny chýbať alebo byť v nesprávny deň. Porovnajte ich s obrázkom."</string>
@@ -931,6 +1082,11 @@
     <string name="intent_param_exam" formatted="false">"Skúška"</string>
     <string name="intent_param_task" formatted="false">"Úloha"</string>
     <string name="intent_param_timetable" formatted="false">"Rozvrh"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"Všetky pripomienky"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"Vyberte, ktoré pripomienky z Tabuly môžu prísť počas tohto režimu Môj čas."</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"Iba skúšky"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"Žiadne pripomienky"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"Povoliť pripomienky"</string>
     <string name="intent_selectTimetable_description" formatted="false">"Vyberte, ktorý rozvrh tento widget zobrazuje. Bez výberu sleduje aktívny rozvrh."</string>
     <string name="intent_selectTimetable_title" formatted="false">"Vybrať rozvrh"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"Aktívny v aplikácii Tabula"</string>
@@ -1004,8 +1160,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Otvoriť ukážku"</string>
     <string name="onboarding_start_import" formatted="false">"Importovať zdieľaný rozvrh…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Naskenujte QR kód, zadajte kód alebo vložte odkaz."</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"Importovať z fotky alebo PDF…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Naskenujte alebo vyberte obrázok rozvrhu."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Naskenujte alebo vyberte fotku rozvrhu, prípadne otvorte súbor alebo odkaz kalendára."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Len sa porozhliadnuť"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Ukážkový rozvrh pre váš typ školy, ktorý môžete kedykoľvek odstrániť"</string>
     <string name="onboarding_start_setUp" formatted="false">"Nastaviť môj rozvrh"</string>
@@ -1199,6 +1354,9 @@
         <item quantity="other">"%1$d vecí na zbalenie na zajtra, najprv %2$s"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"Učebňa %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"Učenie %1$s od %2$s do %3$s"</string>
+    <string name="reminder_study_today" formatted="false">"Učenie od %1$s do %2$s"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"Zajtra učenie od %1$s do %2$s"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="few">"Termín o %1$d dni (%2$s)"</item>
         <item quantity="many">"Termín o %1$d dní (%2$s)"</item>
@@ -1393,10 +1551,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"Táto zmena je nahradená inou zmenou pre ten istý deň."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Táto zmena pochádza z novšej verzie aplikácie Tabula a ignoruje sa."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula používa písma, symboly a knižnice s otvoreným zdrojovým kódom. Ich licenčné oznámenia sú uvedené nižšie."</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula neobsahuje žiadne knižnice tretích strán."</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"Termíny voľných dní obsahujú informácie z [OpenHolidays](https://www.openholidaysapi.org), ktoré sú dostupné pod licenciou [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Ďalšie sviatky pochádzajú z [Nager.Date](https://date.nager.at) (licencia MIT)."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Poďakovanie"</string>
     <string name="settings_about_build" formatted="false">"Zostavenie"</string>
     <string name="settings_about_feedback" formatted="false">"Poslať spätnú väzbu"</string>
     <string name="settings_about_privacy_body" formatted="false">"Vaše rozvrhy zostávajú vo vašom zariadení a, ak zapnete synchronizáciu s Diskom Google, v súkromnom priečinku aplikácie na vašom Disku Google. Keď zdieľate rozvrh pomocou kódu, kópia sa 30 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte, a nikdy sa neukladá."</string>
     <string name="settings_about_privacy_title" formatted="false">"Súkromie"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Zásady ochrany osobných údajov"</string>
     <string name="settings_about_rate" formatted="false">"Ohodnotiť Tabula"</string>
@@ -1515,7 +1676,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"Nedostupné"</string>
     <string name="settings_import_ai_header" formatted="false">"AI v zariadení"</string>
     <string name="settings_import_ai_status" formatted="false">"Stav"</string>
-    <string name="settings_import_footer" formatted="false">"Načítajte vytlačený rozvrh, snímku obrazovky alebo PDF."</string>
+    <string name="settings_import_footer" formatted="false">"Načítajte vytlačený rozvrh, snímku obrazovky alebo PDF, prípadne otvorte súbor alebo odkaz kalendára."</string>
     <string name="settings_import_model_download" formatted="false">"Stiahnuť"</string>
     <string name="settings_import_model_explanation" formatted="false">"Malý jazykový model, ktorý beží na tomto zariadení a pomáha čítať rozvrhy vo všetkých jazykoch."</string>
     <string name="settings_import_model_footer" formatted="false">"Stiahne sa, len keď to zvolíte, ideálne cez Wi-Fi. Vaše obrázky nikdy neopustia toto zariadenie."</string>
@@ -1543,6 +1704,23 @@
     <string name="settings_profile_other" formatted="false">"Iné"</string>
     <string name="settings_profile_secondary" formatted="false">"Stredná škola / gymnázium"</string>
     <string name="settings_profile_university" formatted="false">"Univerzita / vysoká škola"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"Stíšenie celého iPhonu"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"Aplikácie nedokážu stíšiť iPhone. Režim Môj čas s rozvrhom to dokáže:"</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"Otvorte apku Nastavenia, ťuknite na Môj čas a vyberte alebo vytvorte režim."</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"Pridajte rozvrh s časmi vyučovania."</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"V časti s filtrami režimu Môj čas pridajte Tabulu a vyberte, ktoré pripomienky môžu prísť."</string>
+    <string name="settings_quiet_footer" formatted="false">"Pripomienky počkajú do konca hodiny. Pripomienka úlohy alebo skúšky, ktorá nemôže čakať tak dlho, príde na začiatku hodiny. Pripomienka ďalšej hodiny sa preskočí, ak pred ňou nie je prestávka. Hlasné budíky zvonia aj tak."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android musí Tabule povoliť prístup k režimu bez vyrušení: na ďalšej stránke vyberte Tabulu. Prepína len svoj vlastný plán a ostatné nastavenia necháva tak."</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"Povoliť prístup k režimu bez vyrušení"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Android nedovoľuje Tabule prepínať v presnom čase, preto sa telefón nestíši. Povoľte pre Tabulu budíky a pripomienky."</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"Povoliť budíky a pripomienky"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"Režim bez vyrušení sa zapne na začiatku hodiny a vypne na jej konci. Hlasné budíky zvonia aj tak. Ak ho vypnete sami, zostane vypnutý do ďalšej hodiny. Nastavenie platí len pre tento telefón."</string>
+    <string name="settings_quiet_phone_header" formatted="false">"Stíšiť tento telefón"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"Režim bez vyrušení počas hodín"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"Hodiny"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"Počas hodín vo vašom rozvrhu"</string>
+    <string name="settings_quiet_title" formatted="false">"Ticho počas hodín"</string>
+    <string name="settings_quiet_toggle" formatted="false">"Zadržať pripomienky počas hodín"</string>
     <string name="settings_reminder_health_title" formatted="false">"Kontrola pripomienok"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"Zvoní ako budík, aj keď je telefón v tichom režime alebo v režime bez vyrušení. Vyžaduje vaše povolenie a je funkciou Pro."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Hlasný budík"</string>
@@ -1699,6 +1877,12 @@
         <item quantity="other">"Vymaže sa aj %1$d zaznamenaných vymeškaných hodín."</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"Nahradiť"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="few">"Vymažú sa aj %1$d známky."</item>
+        <item quantity="many">"Vymaže sa aj %1$d známky."</item>
+        <item quantity="one">"Vymaže sa aj %1$d známka."</item>
+        <item quantity="other">"Vymaže sa aj %1$d známok."</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"Rozvrh „%1$s“ sa odstráni aj s hodinami, predmetmi a rozvrhmi zvonenia. Jeho úlohy a písomky zostanú. Najprv sa uloží kópia vašich údajov do Nastavenia › Záloha."</string>
     <string name="share_preview_replace_title" formatted="false">"Nahradiť „%1$s“?"</string>
     <plurals name="share_preview_subjects">
@@ -1822,6 +2006,7 @@
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Predchádzajúci mesiac"</string>
     <string name="system_refresh" formatted="false">"Obnoviť"</string>
+    <string name="system_search" formatted="false">"Hľadať"</string>
     <string name="system_sheet" formatted="false">"Okno"</string>
     <string name="system_sidebar" formatted="false">"Bočný panel"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"hotová"</string>
@@ -1896,6 +2081,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"Opakovať do"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"Ak nevyberiete žiadny deň, použije sa deň v týždni z termínu."</string>
     <string name="tasks_editor_section_due" formatted="false">"Termín"</string>
+    <string name="tasks_editor_study_end" formatted="false">"Koniec"</string>
+    <string name="tasks_editor_study_start" formatted="false">"Začiatok"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"Pridať podúlohu"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"Hotovo"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"Nová podúloha"</string>
@@ -1928,6 +2115,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"Väčšia práca s termínom"</string>
     <string name="tasks_kind_homework" formatted="false">"Domáca úloha"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"Práca na vyučovanie"</string>
+    <string name="tasks_kind_study" formatted="false">"Učenie"</string>
     <string name="tasks_kind_todo" formatted="false">"Úloha"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"Osobná pripomienka"</string>
     <string name="tasks_options" formatted="false">"Filter a zoradenie"</string>

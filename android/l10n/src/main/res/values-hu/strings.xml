@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">hu</string>
+    <string name="a11y_grades_average" formatted="false">"átlag: %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"hiányzásként jelölve"</string>
     <string name="a11y_lesson_added" formatted="false">"pótóra"</string>
     <string name="a11y_lesson_bring" formatted="false">"viszik: %1$s"</string>
@@ -310,6 +311,10 @@
         <item quantity="one">"Törlődik: %1$d egynapos módosítás"</item>
         <item quantity="other">"Törlődik: %1$d egynapos módosítás"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="one">"Törlődik: %1$d jegy"</item>
+        <item quantity="other">"Törlődik: %1$d jegy"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="one">"Törlődik: %1$d óra"</item>
         <item quantity="other">"Törlődik: %1$d óra"</item>
@@ -331,6 +336,10 @@
         <item quantity="other">"Megmarad, de megszűnik a kapcsolata: %1$d feladat"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"Mi fog történni"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="one">"%1$d befejezetlen tanulási blokk is törlődik."</item>
+        <item quantity="other">"%1$d befejezetlen tanulási blokk is törlődik."</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="one">"Törlődik: %1$d tantárgy"</item>
         <item quantity="other">"Törlődik: %1$d tantárgy"</item>
@@ -548,6 +557,7 @@
     <string name="entityType_bellSchedule" formatted="false">"Csengetési rend"</string>
     <string name="entityType_calendarBreak" formatted="false">"Szünet"</string>
     <string name="entityType_exam" formatted="false">"Vizsga"</string>
+    <string name="entityType_grade" formatted="false">"Jegy"</string>
     <string name="entityType_lesson" formatted="false">"Óra"</string>
     <string name="entityType_reminderRule" formatted="false">"Emlékeztetőszabály"</string>
     <string name="entityType_scheduleOverride" formatted="false">"Órarendváltozás"</string>
@@ -628,6 +638,37 @@
     <string name="exams_period_in" formatted="false">"Időszak: %1$s"</string>
     <string name="exams_period_none" formatted="false">"Még nincs vizsga"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="one">"%1$d blokk hozzáadása"</item>
+        <item quantity="other">"%1$d blokk hozzáadása"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"Iskola után"</string>
+    <string name="exams_revision_change" formatted="false">"Terv módosítása"</string>
+    <string name="exams_revision_daysOff" formatted="false">"Szabadnapok"</string>
+    <string name="exams_revision_empty" formatted="false">"Oszd fel a tanulást rövid blokkokra a szabadidődben."</string>
+    <string name="exams_revision_footer" formatted="false">"A blokkok a feladataid közé kerülnek, és mindegyik kezdetén emlékeztetőt kapsz. A terv módosításakor a befejezett blokkok megmaradnak."</string>
+    <string name="exams_revision_freePeriods" formatted="false">"Lyukasórák"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"Legkésőbbi befejezés"</string>
+    <string name="exams_revision_length" formatted="false">"Hossz"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="one">"%1$d perc"</item>
+        <item quantity="other">"%1$d perc"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"Nem találtunk szabad időt a vizsga előtt. Engedélyezz fent több időpontot."</string>
+    <string name="exams_revision_plan" formatted="false">"Tanulás tervezése"</string>
+    <string name="exams_revision_preview" formatted="false">"A terved"</string>
+    <string name="exams_revision_remove" formatted="false">"Blokk eltávolítása"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="one">"%1$d blokk"</item>
+        <item quantity="other">"%1$d blokk"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"Tanulás"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="one">"%1$d blokk nem fér be a vizsga előtt."</item>
+        <item quantity="other">"%1$d blokk nem fér be a vizsga előtt."</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"Mikor"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"Teljes vizsgaanyag"</string>
     <string name="exams_segment_history" formatted="false">"Előzmények"</string>
     <string name="exams_segment_label" formatted="false">"Megjelenítés"</string>
     <string name="exams_segment_upcoming" formatted="false">"Közelgő"</string>
@@ -685,6 +726,41 @@
     <string name="export_type_image" formatted="false">"Kép"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"Nézet"</string>
+    <string name="grades_add" formatted="false">"Jegy hozzáadása"</string>
+    <string name="grades_average" formatted="false">"Átlag"</string>
+    <plurals name="grades_count">
+        <item quantity="one">"%1$d jegy"</item>
+        <item quantity="other">"%1$d jegy"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"Dátum"</string>
+    <string name="grades_editor_delete" formatted="false">"Jegy törlése"</string>
+    <string name="grades_editor_delete_title" formatted="false">"Törlöd ezt a jegyet?"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"A jegy mentéséhez válassz tantárgyat."</string>
+    <string name="grades_editor_issue_value" formatted="false">"Adj meg egy 0 és 1000 közötti számot, legfeljebb két tizedesjeggyel."</string>
+    <string name="grades_editor_issue_weight" formatted="false">"Adj meg 0,01 és 100 közötti súlyt."</string>
+    <string name="grades_editor_name" formatted="false">"Név"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"Dolgozat, felelet, projekt"</string>
+    <string name="grades_editor_subject" formatted="false">"Tantárgy"</string>
+    <string name="grades_editor_subject_none" formatted="false">"Válassz tantárgyat"</string>
+    <string name="grades_editor_title_edit" formatted="false">"Jegy szerkesztése"</string>
+    <string name="grades_editor_title_new" formatted="false">"Új jegy"</string>
+    <string name="grades_editor_unavailable" formatted="false">"Ez a jegy nem szerkeszthető, mert már nem létezik."</string>
+    <string name="grades_editor_value" formatted="false">"Jegy"</string>
+    <string name="grades_editor_weight" formatted="false">"Súly"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"A 2-es súlyú jegy kétszer számít."</string>
+    <string name="grades_empty_message" formatted="false">"Add meg a jegyeidet, hogy lásd az egyes tantárgyak átlagát."</string>
+    <string name="grades_empty_period" formatted="false">"Ebben az időszakban nincs jegy."</string>
+    <string name="grades_empty_title" formatted="false">"Még nincsenek jegyek"</string>
+    <string name="grades_overall" formatted="false">"Összesített átlag"</string>
+    <string name="grades_overall_footer" formatted="false">"Minden tantárgy egyformán számít."</string>
+    <string name="grades_period" formatted="false">"Időszak"</string>
+    <string name="grades_period_all" formatted="false">"Összes"</string>
+    <string name="grades_period_schoolYear" formatted="false">"Tanév"</string>
+    <string name="grades_period_term" formatted="false">"Ez az időszak"</string>
+    <string name="grades_subjects" formatted="false">"Tantárgyak"</string>
+    <string name="grades_title" formatted="false">"Jegyek"</string>
+    <string name="grades_untitled" formatted="false">"Jegy"</string>
+    <string name="grades_weight" formatted="false">"Súly: %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"Hangos riasztások engedélyezése"</string>
     <string name="health_action_allowNotifications" formatted="false">"Értesítések engedélyezése"</string>
     <string name="health_action_openSettings" formatted="false">"Beállítások megnyitása"</string>
@@ -740,6 +816,25 @@
     <string name="health_timeSensitive_enabled" formatted="false">"Engedélyezve: a fontos emlékeztetők áttörhetik a Ne zavarjanak módot."</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"Az alkalmazás ezen verziójában nem érhető el: a prioritásos emlékeztetők normál emlékeztetőként érkeznek."</string>
     <string name="health_timeSensitive_title" formatted="false">"Prioritásos"</string>
+    <plurals name="holidays_add">
+        <item quantity="one">"%1$d szünidő hozzáadása"</item>
+        <item quantity="other">"%1$d szünidő hozzáadása"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"Már szerepel az órarendedben"</string>
+    <string name="holidays_country" formatted="false">"Ország"</string>
+    <string name="holidays_footer" formatted="false">"A dátumok az openholidaysapi.org és a date.nager.at oldalról származnak. Csak az ország, a nyelv és az időszak kerül elküldésre."</string>
+    <string name="holidays_notSet" formatted="false">"Nincs beállítva"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"A következő 12 hónapra nem találtunk ünnepnapokat."</string>
+    <string name="holidays_notice_noSchool" formatted="false">"Ehhez az országhoz (%1$s) nem érhetők el iskolai szünetek. Add hozzá őket kézzel."</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"Az ünnepnapokat nem sikerült teljesen betölteni. Próbáld újra később."</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"Az iskolai szüneteket nem sikerült betölteni. Próbáld újra később."</string>
+    <string name="holidays_open" formatted="false">"Szünidők keresése az országomban"</string>
+    <string name="holidays_public" formatted="false">"Ünnepnapok"</string>
+    <string name="holidays_region" formatted="false">"Régió"</string>
+    <string name="holidays_regional" formatted="false">"Nem minden régióban vagy iskolában"</string>
+    <string name="holidays_results_footer" formatted="false">"Ellenőrizd a dátumokat az iskoládnál. A csak tanítás nélküli napokra eső szünetek kimaradnak."</string>
+    <string name="holidays_school" formatted="false">"Iskolai szünetek"</string>
+    <string name="holidays_title" formatted="false">"Szünidők keresése"</string>
     <string name="import_ai_footer_available" formatted="false">"A Tabula eszközön futó MI-t használ, hogy ellenőrizze a bizonytalan cellákat."</string>
     <string name="import_ai_footer_device" formatted="false">"Az eszközön futó MI nem érhető el ezen az eszközön. Az importálás így is működik; a bizonytalan cellákat te ellenőrzöd."</string>
     <string name="import_ai_footer_language" formatted="false">"Az eszközön futó MI még nem támogatja ezt a nyelvet. Az importálás így is működik; a bizonytalan cellákat te ellenőrzöd."</string>
@@ -751,6 +846,39 @@
     <string name="import_ai_status_notEnabled" formatted="false">"Ki"</string>
     <string name="import_ai_status_notReady" formatted="false">"Előkészítés"</string>
     <string name="import_approve_title" formatted="false">"Órarend hozzáadása"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"A naptárfájl hiányos vagy sérült. Töltsd le újra."</string>
+    <string name="import_calendar_error_download" formatted="false">"A naptárat nem sikerült betölteni. Ellenőrizd a hivatkozást és az internetkapcsolatot, majd próbáld újra."</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"Ebben a naptárban nem találtunk órákat. Az egész napos események és a korábbi évek kimaradnak."</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"Ez nem naptárfájl. Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskoládnál. A weboldalra mutató hivatkozás nem működik."</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"Ez a naptár túl nagy egy órarendhez. Exportálj rövidebb időszakot vagy kevesebb tárgyat, majd próbáld újra."</string>
+    <string name="import_calendar_file" formatted="false">"Naptárfájl (.ics)"</string>
+    <string name="import_calendar_footer" formatted="false">"Sok egyetem és iskola naptárfájlként vagy hivatkozásként is kínálja az órarendet. Ilyenkor nincs szükség fényképre."</string>
+    <string name="import_calendar_header" formatted="false">"Naptár"</string>
+    <string name="import_calendar_link" formatted="false">"Naptárhivatkozás"</string>
+    <string name="import_calendar_link_field" formatted="false">"Webcím"</string>
+    <string name="import_calendar_link_footer" formatted="false">"Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskolád weboldalán. Ez egyszeri másolat: a későbbi iskolai változások nem jelennek meg maguktól. A hivatkozást nem mentjük."</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"Ez a hivatkozás felhasználónevet vagy jelszót tartalmaz. Használj ezek nélküli naptárhivatkozást."</string>
+    <string name="import_calendar_link_notALink" formatted="false">"Ez nem webcím. Illeszd be a teljes naptárhivatkozást."</string>
+    <string name="import_calendar_link_open" formatted="false">"Naptár megnyitása"</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="one">"%1$d egész napos esemény kimaradt."</item>
+        <item quantity="other">"%1$d egész napos esemény kimaradt."</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"Az időpontokat átszámítottuk a(z) %1$s időzónából a tiédbe. Ellenőrizd őket."</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"Csak a következő időszak órái lettek importálva: %1$s – %2$s."</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="one">"%1$d éjfélen átnyúló esemény kimaradt."</item>
+        <item quantity="other">"%1$d éjfélen átnyúló esemény kimaradt."</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"A naptár ismeretlen időzónát használ, ezért az időpontokat nem számítottuk át. Ellenőrizd őket."</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="one">"%1$d név, kezdés vagy befejezés nélküli esemény kimaradt."</item>
+        <item quantity="other">"%1$d név, kezdés vagy befejezés nélküli esemény kimaradt."</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="one">"%1$d esemény nem támogatott módon ismétlődik, például havonta. Csak az első időpontja lett importálva."</item>
+        <item quantity="other">"%1$d esemény nem támogatott módon ismétlődik, például havonta. Csak az első időpontjuk lett importálva."</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"Engedélyezd a Tabulának a kamerát a Beállításokban, vagy válassz inkább fotót vagy fájlt."</string>
     <string name="import_capture_ai" formatted="false">"MI-t használ ezen az eszközön"</string>
     <string name="import_capture_file" formatted="false">"Fájl kiválasztása"</string>
@@ -775,7 +903,7 @@
     <string name="import_edit_remove" formatted="false">"Óra eltávolítása"</string>
     <string name="import_edit_title" formatted="false">"Óra szerkesztése"</string>
     <string name="import_edit_why" formatted="false">"Miért kell ellenőrizni"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"Importálás fotóból vagy PDF-ből…"</string>
+    <string name="import_entry_any" formatted="false">"Importálás fotóból, PDF-ből vagy naptárból…"</string>
     <string name="import_error_camera" formatted="false">"A kamera leállt. Próbáld újra, vagy válassz fotót."</string>
     <string name="import_error_noLessons" formatted="false">"Nem található óra. Próbálj élesebb fotót a teljes órarendről."</string>
     <string name="import_error_noText" formatted="false">"Nem található szöveg. Egyenesen szemből, jó fényben, a teljes órarendet befogva fényképezz."</string>
@@ -789,7 +917,6 @@
     <string name="import_field_subject" formatted="false">"Tantárgy"</string>
     <string name="import_field_teacher" formatted="false">"Tanár"</string>
     <string name="import_image_a11y" formatted="false">"Az órarended képe"</string>
-    <string name="import_menu_photo" formatted="false">"Importálás fotóból…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nem sikerült szöveget felismerni."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"A befejezési időpontok a kezdési időpontokból lettek kiszámítva."</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"Az egyik nap neve nem volt olvasható, ezért néhány óra hiányozhat vagy rossz napon lehet. Hasonlítsd össze a képpel."</string>
@@ -873,6 +1000,11 @@
     <string name="intent_param_exam" formatted="false">"Vizsga"</string>
     <string name="intent_param_task" formatted="false">"Feladat"</string>
     <string name="intent_param_timetable" formatted="false">"Órarend"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"Minden emlékeztető"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"Válaszd ki, mely Tabula-emlékeztetők érkezhetnek ez alatt a Fókusz alatt."</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"Csak vizsgák"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"Nincs emlékeztető"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"Engedélyezett emlékeztetők"</string>
     <string name="intent_selectTimetable_description" formatted="false">"Válassza ki, melyik órarendet mutassa ez a widget. Választás nélkül az aktív órarendet követi."</string>
     <string name="intent_selectTimetable_title" formatted="false">"Órarend kiválasztása"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"Aktív a Tabula appban"</string>
@@ -942,8 +1074,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Minta megnyitása"</string>
     <string name="onboarding_start_import" formatted="false">"Megosztott órarend importálása…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Olvass be QR-kódot, adj meg kódot, vagy illessz be linket."</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"Importálás fotóból vagy PDF-ből…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Szkenneld be vagy válaszd ki az órarended képét."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Szkenneld be vagy válaszd ki az órarend képét, vagy nyiss meg egy naptárfájlt vagy -hivatkozást."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Csak körülnézek"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Mintaórarend az iskolatípusodhoz, bármikor eltávolíthatod"</string>
     <string name="onboarding_start_setUp" formatted="false">"Saját órarend beállítása"</string>
@@ -1119,6 +1250,9 @@
         <item quantity="other">"%1$d becsomagolandó dolog holnapra, először %2$s"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"Terem: %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"Tanulás: %1$s, %2$s–%3$s"</string>
+    <string name="reminder_study_today" formatted="false">"Tanulás: %1$s–%2$s"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"Holnap tanulás: %1$s–%2$s"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="one">"Határidő %1$d nap múlva (%2$s)"</item>
         <item quantity="other">"Határidő %1$d nap múlva (%2$s)"</item>
@@ -1289,10 +1423,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"Erre a napra egy másik változás felülírja ezt."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ez a változás a Tabula egy újabb verziójából származik, ezért figyelmen kívül marad."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"A Tabula nyílt forráskódú betűtípusokat, szimbólumokat és programkönyvtárakat használ. A licencközleményeik alább találhatók."</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"A Tabula nem tartalmaz harmadik féltől származó programkönyvtárakat."</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"A szünidők dátumai az [OpenHolidays](https://www.openholidaysapi.org) adatait tartalmazzák, amelyek az [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) alatt érhetők el. További ünnepnapok forrása a [Nager.Date](https://date.nager.at) (MIT licenc)."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Köszönetnyilvánítás"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Visszajelzés küldése"</string>
     <string name="settings_about_privacy_body" formatted="false">"Az órarendjeid az eszközödön maradnak, és ha bekapcsolod a Google Drive-szinkronizálást, a saját Google Drive-od egy privát alkalmazásmappájában is. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, és soha nem menti."</string>
     <string name="settings_about_privacy_title" formatted="false">"Adatvédelem"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Adatvédelmi irányelvek"</string>
     <string name="settings_about_rate" formatted="false">"Tabula értékelése"</string>
@@ -1405,7 +1542,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"Nem érhető el"</string>
     <string name="settings_import_ai_header" formatted="false">"Eszközön futó MI"</string>
     <string name="settings_import_ai_status" formatted="false">"Állapot"</string>
-    <string name="settings_import_footer" formatted="false">"Nyomtatott órarend, képernyőkép vagy PDF beolvasása."</string>
+    <string name="settings_import_footer" formatted="false">"Olvass be nyomtatott órarendet, képernyőképet vagy PDF-et, vagy nyiss meg egy naptárfájlt vagy -hivatkozást."</string>
     <string name="settings_import_model_download" formatted="false">"Letöltés"</string>
     <string name="settings_import_model_explanation" formatted="false">"Kis nyelvi modell, amely ezen az eszközön fut, és minden nyelven segít beolvasni az órarendet."</string>
     <string name="settings_import_model_footer" formatted="false">"Csak akkor töltődik le, ha te úgy döntesz, lehetőleg Wi-Fi-n. A képeid sosem hagyják el ezt az eszközt."</string>
@@ -1433,6 +1570,23 @@
     <string name="settings_profile_other" formatted="false">"Egyéb"</string>
     <string name="settings_profile_secondary" formatted="false">"Középiskola / gimnázium"</string>
     <string name="settings_profile_university" formatted="false">"Egyetem / főiskola"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"Az egész iPhone elnémítása"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"Az alkalmazások nem tudják elnémítani az iPhone-t. Egy ütemezett Fókusz viszont igen:"</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"Nyisd meg a Beállítások appot, koppints a Fókusz elemre, és válassz vagy hozz létre egyet."</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"Adj hozzá ütemezést a tanítási idővel."</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"A Fókusz-szűrők között add hozzá a Tabulát, és válaszd ki, mely emlékeztetők érkezhetnek."</string>
+    <string name="settings_quiet_footer" formatted="false">"Az emlékeztetők megvárják az óra végét. Az a feladat- vagy vizsgaemlékeztető, amely nem várhat addig, az óra elején érkezik. A következő óra emlékeztetője kimarad, ha nincs előtte szünet. A hangos riasztások ettől még megszólalnak."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Az Androidnak engedélyeznie kell a Tabulának a Ne zavarjanak mód használatát: a következő oldalon válaszd a Tabulát. Az app csak a saját ütemezését kapcsolja, a többi beállításodhoz nem nyúl."</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"Ne zavarjanak hozzáférés engedélyezése"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Az Android nem engedi, hogy a Tabula pontos időben kapcsoljon, ezért a telefon nem némul el. Engedélyezd a Tabulának az ébresztéseket és emlékeztetőket."</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"Ébresztések és emlékeztetők engedélyezése"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"A Ne zavarjanak mód az óra elején bekapcsol, a végén kikapcsol. A hangos riasztások ettől még megszólalnak. Ha te kapcsolod ki, a következő óráig kikapcsolva marad. A beállítás csak erre a telefonra vonatkozik."</string>
+    <string name="settings_quiet_phone_header" formatted="false">"A telefon némítása"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"Ne zavarjanak mód órák alatt"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"Órák"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"Az órarended órái alatt"</string>
+    <string name="settings_quiet_title" formatted="false">"Csend órák alatt"</string>
+    <string name="settings_quiet_toggle" formatted="false">"Emlékeztetők visszatartása órák alatt"</string>
     <string name="settings_reminder_health_title" formatted="false">"Emlékeztetők ellenőrzése"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"Úgy szól, mint egy ébresztőóra, akkor is, ha a telefon néma vagy Ne zavarjanak módban van. Engedélyed kell hozzá, és Pro funkció."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Hangos riasztás"</string>
@@ -1559,6 +1713,10 @@
         <item quantity="other">"A rögzített %1$d hiányzás is törlődik."</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"Csere"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="one">"%1$d jegy is törlődik."</item>
+        <item quantity="other">"%1$d jegy is törlődik."</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"A(z) „%1$s” órarend az óráival, tantárgyaival és csengetési rendjeivel együtt törlődik. A feladatai és dolgozatai megmaradnak. Előbb másolat készül az adataidról a Beállítások › Biztonsági mentés helyre."</string>
     <string name="share_preview_replace_title" formatted="false">"Lecseréled: „%1$s”?"</string>
     <plurals name="share_preview_subjects">
@@ -1666,6 +1824,7 @@
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Előző hónap"</string>
     <string name="system_refresh" formatted="false">"Frissítés"</string>
+    <string name="system_search" formatted="false">"Keresés"</string>
     <string name="system_sheet" formatted="false">"Lap"</string>
     <string name="system_sidebar" formatted="false">"Oldalsáv"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"kész"</string>
@@ -1730,6 +1889,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"Ismétlés eddig"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"Ha nem választasz napot, a határidő hétköznapját használjuk."</string>
     <string name="tasks_editor_section_due" formatted="false">"Határidő"</string>
+    <string name="tasks_editor_study_end" formatted="false">"Befejezés"</string>
+    <string name="tasks_editor_study_start" formatted="false">"Kezdés"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"Részfeladat hozzáadása"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"Kész"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"Új részfeladat"</string>
@@ -1762,6 +1923,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"Nagyobb munka határidővel"</string>
     <string name="tasks_kind_homework" formatted="false">"Házi feladat"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"Feladat egy órára"</string>
+    <string name="tasks_kind_study" formatted="false">"Tanulás"</string>
     <string name="tasks_kind_todo" formatted="false">"Teendő"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"Személyes emlékeztető"</string>
     <string name="tasks_options" formatted="false">"Szűrés és rendezés"</string>

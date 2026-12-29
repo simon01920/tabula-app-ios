@@ -44,9 +44,46 @@ class QuietDuringLessonsTests {
         plan("12:00", 140, settings(), lessons).fires shouldBe listOf(F.at(day, "10:25"))
     }
 
-    @Test fun pastTheDeadlineTheReminderIsDropped() {
-        val result = plan("08:30", 10, settings(), listOf(lesson(1, "08:00", "08:45")))
-        expect(result.notifications.isEmpty() && result.dropped.map { it.reason } == listOf(DropReason.quietHoursAfterDue))
+    /** Tasks and exams lose nothing: too late after the block (lessons without a break) → at its start. */
+    @Test fun pastTheDeadlineATaskOrExamReminderComesAtTheStartOfTheBlock() {
+        val block = listOf(lesson(1, "08:00", "08:45"), lesson(2, "08:45", "09:30"), lesson(3, "09:30", "10:15"))
+        val task = plan("10:00", 30, settings(), block)
+        expect(task.fires == listOf(F.at(day, "08:00")) && task.dropped.isEmpty() && task.notifications[0].movedByQuietHours)
+        val exam = ReminderPlanner.plan(F.input(
+            now = F.at(day, "00:30"), settings = settings(),
+            rules = listOf(F.rule(1, ReminderTarget.exam, listOf(ReminderOffset.MinutesBefore(20), ReminderOffset.MinutesBefore(40)))),
+            exams = listOf(F.exam(1, date = day, start = "10:00")), lessons = block,
+        ))
+        // Two offsets at the same instant are one reminder (existing rule).
+        expect(exam.fires == listOf(F.at(day, "08:00")) && exam.dropped.map { it.reason } == listOf(DropReason.duplicate))
+        plan("10:00", 30, settings(on = null), block).fires shouldBe listOf(F.at(day, "09:30"))
+        // The block starts inside quiet hours: the reminder's own time.
+        plan("10:00", 30, settings(quiet = QuietHours(F.t("06:00"), F.t("08:10"))), block).fires shouldBe listOf(F.at(day, "09:30"))
+    }
+
+    /** Planned while the block is running: at its own time, unless it was delivered at the start before. */
+    @Test fun duringTheBlockTheReminderComesAtItsOwnTimeOnce() {
+        val input = F.input(
+            now = F.at(day, "08:20"), settings = settings(), rules = listOf(F.rule(1, ReminderTarget.todo, listOf(ReminderOffset.MinutesBefore(30)))),
+            tasks = listOf(F.task(1, TaskDue.DateTime(F.d(day), F.t("10:00")), TaskKind.todo)),
+            lessons = listOf(lesson(1, "08:00", "09:15"), lesson(2, "09:15", "10:15")),
+        )
+        val late = ReminderPlanner.plan(input)
+        late.fires shouldBe listOf(F.at(day, "09:30"))
+        val again = ReminderPlanner.plan(input.copy(deliveredEarly = setOf(late.notifications[0].id)))
+        expect(again.notifications.isEmpty() && again.dropped.isEmpty())
+    }
+
+    @Test fun followUpsAreNotLostEither() {
+        fun fires(followUp: Int, lessons: List<ResolvedLesson>) = ReminderPlanner.plan(F.input(
+            now = F.at(day, "00:30"), settings = settings(),
+            rules = listOf(F.rule(1, ReminderTarget.todo, listOf(ReminderOffset.MinutesBefore(180)), followUp = FollowUp.AfterMinutes(followUp))),
+            tasks = listOf(F.task(1, TaskDue.DateTime(F.d(day), F.t("10:00")), TaskKind.todo)), lessons = lessons,
+        )).fires
+        // Primary 07:00; follow-up 09:00 in 08:00–10:15.
+        fires(120, listOf(lesson(1, "08:00", "09:15"), lesson(2, "09:15", "10:15"))) shouldBe listOf(F.at(day, "07:00"), F.at(day, "08:00"))
+        // Both in one block: one reminder at its start.
+        fires(60, listOf(lesson(1, "06:50", "10:15"))) shouldBe listOf(F.at(day, "06:50"))
     }
 
     @Test fun cancelledLessonsAreNotQuiet() {

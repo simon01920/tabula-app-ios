@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "A Tabula nyílt forráskódú betűtípusokat, szimbólumokat és programkönyvtárakat használ. A licencközleményeik alább találhatók.",
- "settings.backup.automatic.footer": "A Tabula ide ment egy másolatot az adataidról, mielőtt egy visszaállítás lecserélné őket. Minden fajtából legalább az 5 legújabb másolatot megtartja, a régebbieket 30 nap után törli. Koppints egy másolatra a fájlként való mentéshez; ha vissza szeretnél térni hozzá, használd a Visszaállítás mentésből… gombot."
+ "settings.backup.automatic.footer": "A Tabula ide ment egy másolatot az adataidról, mielőtt egy visszaállítás lecserélné őket. Minden fajtából legalább az 5 legújabb másolatot megtartja, a régebbieket 30 nap után törli. Koppints egy másolatra a fájlként való mentéshez; ha vissza szeretnél térni hozzá, használd a Visszaállítás mentésből… gombot.",
+ "settings.quiet.phone.header": "A telefon némítása",
+ "settings.quiet.phone.toggle": "Ne zavarjanak mód órák alatt",
+ "settings.quiet.phone.footer": "A Ne zavarjanak mód az óra elején bekapcsol, a végén kikapcsol. A hangos riasztások ettől még megszólalnak. Ha te kapcsolod ki, a következő óráig kikapcsolva marad. A beállítás csak erre a telefonra vonatkozik.",
+ "settings.quiet.phone.access": "Az Androidnak engedélyeznie kell a Tabulának a Ne zavarjanak mód használatát: a következő oldalon válaszd a Tabulát. Az app csak a saját ütemezését kapcsolja, a többi beállításodhoz nem nyúl.",
+ "settings.quiet.phone.access.button": "Ne zavarjanak hozzáférés engedélyezése",
+ "settings.quiet.phone.exact": "Az Android nem engedi, hogy a Tabula pontos időben kapcsoljon, ezért a telefon nem némul el. Engedélyezd a Tabulának az ébresztéseket és emlékeztetőket.",
+ "settings.quiet.phone.exact.button": "Ébresztések és emlékeztetők engedélyezése",
+ "settings.quiet.rule.name": "Órák",
+ "settings.quiet.rule.trigger": "Az órarended órái alatt"
 }

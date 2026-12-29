@@ -5,6 +5,7 @@ import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.environment.appNavigation
 import sk.simondev.tabula.logic.exams.ExamListModel
+import sk.simondev.tabula.logic.exams.StudySessions
 import sk.simondev.tabula.logic.reminders.ItemLink
 import sk.simondev.tabula.routing.AppRoute
 import sk.simondev.tabula.routing.AppTab
@@ -24,7 +25,8 @@ object ExamsRoutes : RouteProvider {
         sheet("exams.detail") { ExamDetailRouteView() },
         sheet("exams.editor") { ExamEditorView(sampleExam(appModel)?.let { ExamEditorTarget.Existing(it) } ?: ExamEditorTarget.New) },
         sheet("exams.editor-new") { ExamEditorView(ExamEditorTarget.New) },
-        tab("exams.selected") { ExamsRootView(initialSelection = sampleExam(appModel)) },
+        tab("exams.selected") { ExamsRootView(initialPath = listOfNotNull(sampleExam(appModel)?.let { ExamsPage.Exam(it) })) },
+        sheet("exams.plan-revision") { plannedExam(appModel)?.let { StudyPlanSheet(it) } ?: EmptyExamRoute() },
     )
 }
 
@@ -34,18 +36,25 @@ private fun sampleExam(model: AppModel) = model.database?.let { database ->
     list.next?.id ?: list.history.firstOrNull()?.id
 }
 
+/** The first upcoming exam with a revision plan (`exams.detail`, `exams.plan-revision`), else [sampleExam]. */
+private fun plannedExam(model: AppModel) = model.database?.let { database ->
+    database.exams.filter { !it.isDeleted && !it.isCompleted && it.date > model.today }.sortedWith(compareBy({ it.date }, { it.id }))
+        .firstOrNull { StudySessions.tasks(it.id, database).isNotEmpty() }?.id
+} ?: sampleExam(model)
+
 /** The deep-linked exam, else a sample exam from the seed (screenshots), else an empty state. */
 @Composable
 private fun ExamDetailRouteView() {
-    val id = (appNavigation.presentedItem as? ItemLink.Exam)?.id ?: sampleExam(appModel)
-    if (id != null) {
-        ExamDetailSheet(id)
-    } else {
-        val dismiss = LocalDismiss.current
-        NavigationStack {
-            NavigationPage("", leading = { SheetCloseButton(dismiss) }) {
-                ContentUnavailableView(l10n("exams.empty.title"), "graduationcap", description = l10n("exams.empty.detail"))
-            }
+    val id = (appNavigation.presentedItem as? ItemLink.Exam)?.id ?: plannedExam(appModel)
+    if (id != null) ExamDetailSheet(id) else EmptyExamRoute()
+}
+
+@Composable
+private fun EmptyExamRoute() {
+    val dismiss = LocalDismiss.current
+    NavigationStack {
+        NavigationPage("", leading = { SheetCloseButton(dismiss) }) {
+            ContentUnavailableView(l10n("exams.empty.title"), "graduationcap", description = l10n("exams.empty.detail"))
         }
     }
 }

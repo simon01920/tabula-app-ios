@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "Tabulaはオープンソースのフォント、記号、ライブラリを使用しています。ライセンス表示は以下のとおりです。",
- "settings.backup.automatic.footer": "復元でデータが置き換えられる前に、Tabulaはここにデータのコピーを保存します。種類ごとに少なくとも最新の5件のコピーを残し、それより古いものは30日後に削除します。コピーをタップするとファイルとして保存できます。元に戻すには「バックアップから復元…」を使ってください。"
+ "settings.backup.automatic.footer": "復元でデータが置き換えられる前に、Tabulaはここにデータのコピーを保存します。種類ごとに少なくとも最新の5件のコピーを残し、それより古いものは30日後に削除します。コピーをタップするとファイルとして保存できます。元に戻すには「バックアップから復元…」を使ってください。",
+ "settings.quiet.phone.header": "このスマートフォンを静かにする",
+ "settings.quiet.phone.toggle": "授業中はサイレント モード",
+ "settings.quiet.phone.footer": "サイレント モードは授業の開始時にオンになり、終了時にオフになります。大音量アラームは鳴ります。自分でオフにした場合は、次の授業までオフのままです。この設定はこのスマートフォンだけに適用されます。",
+ "settings.quiet.phone.access": "AndroidでTabulaにサイレント モードの使用を許可する必要があります。次のページでTabulaを選んでください。Tabulaは自分のスケジュールだけを切り替え、ほかの設定は変更しません。",
+ "settings.quiet.phone.access.button": "サイレント モードへのアクセスを許可",
+ "settings.quiet.phone.exact": "Androidの設定によりTabulaが正確な時刻に切り替えられないため、スマートフォンは静かになりません。Tabulaにアラームとリマインダーを許可してください。",
+ "settings.quiet.phone.exact.button": "アラームとリマインダーを許可",
+ "settings.quiet.rule.name": "授業",
+ "settings.quiet.rule.trigger": "時間割の授業中"
 }

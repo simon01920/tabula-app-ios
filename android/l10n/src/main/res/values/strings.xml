@@ -816,10 +816,25 @@
     <string name="health_timeSensitive_enabled" formatted="false">"Allowed: important reminders can break through Do Not Disturb."</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"Not available in this version of the app: priority reminders arrive like normal ones."</string>
     <string name="health_timeSensitive_title" formatted="false">"Priority"</string>
+    <plurals name="holidays_add">
+        <item quantity="one">"Add %1$d Holiday"</item>
+        <item quantity="other">"Add %1$d Holidays"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"Already in your timetable"</string>
+    <string name="holidays_country" formatted="false">"Country"</string>
+    <string name="holidays_footer" formatted="false">"The dates come from openholidaysapi.org and date.nager.at. Only the country, the language and the period are sent."</string>
+    <string name="holidays_notSet" formatted="false">"Not Set"</string>
     <string name="holidays_notice_noPublic" formatted="false">"No public holidays were found for the next 12 months."</string>
     <string name="holidays_notice_noSchool" formatted="false">"No school holidays are available for %1$s. Add them by hand."</string>
     <string name="holidays_notice_publicFailed" formatted="false">"Public holidays could not be loaded completely. Try again later."</string>
     <string name="holidays_notice_schoolFailed" formatted="false">"School holidays could not be loaded. Try again later."</string>
+    <string name="holidays_open" formatted="false">"Find Holidays for My Country"</string>
+    <string name="holidays_public" formatted="false">"Public Holidays"</string>
+    <string name="holidays_region" formatted="false">"Region"</string>
+    <string name="holidays_regional" formatted="false">"Not for all regions or schools"</string>
+    <string name="holidays_results_footer" formatted="false">"Check the dates with your school. Holidays that fall only on days without lessons are left out."</string>
+    <string name="holidays_school" formatted="false">"School Holidays"</string>
+    <string name="holidays_title" formatted="false">"Find Holidays"</string>
     <string name="import_ai_footer_available" formatted="false">"Tabula uses on-device AI to check the cells it is unsure about."</string>
     <string name="import_ai_footer_device" formatted="false">"On-device AI isn’t available on this device. Import still works; you check uncertain cells yourself."</string>
     <string name="import_ai_footer_language" formatted="false">"On-device AI does not support this language yet. Import still works; you check uncertain cells yourself."</string>
@@ -832,11 +847,19 @@
     <string name="import_ai_status_notReady" formatted="false">"Getting Ready"</string>
     <string name="import_approve_title" formatted="false">"Add Timetable"</string>
     <string name="import_calendar_error_damaged" formatted="false">"The calendar file is incomplete or damaged. Download it again."</string>
+    <string name="import_calendar_error_download" formatted="false">"The calendar couldn't be loaded. Check the link and your internet connection, then try again."</string>
     <string name="import_calendar_error_noLessons" formatted="false">"No lessons were found in this calendar. All-day events and past years are left out."</string>
     <string name="import_calendar_error_notACalendar" formatted="false">"This is not a calendar file. Look for an iCal, ICS or subscription link at your school. A link to a web page does not work."</string>
     <string name="import_calendar_error_tooLarge" formatted="false">"This calendar is too large for one timetable. Export a shorter period or fewer courses and try again."</string>
+    <string name="import_calendar_file" formatted="false">"Calendar File (.ics)"</string>
+    <string name="import_calendar_footer" formatted="false">"Many universities and schools offer your timetable as a calendar file or link. Then you don't need a photo."</string>
+    <string name="import_calendar_header" formatted="false">"Calendar"</string>
+    <string name="import_calendar_link" formatted="false">"Calendar Link"</string>
+    <string name="import_calendar_link_field" formatted="false">"Web Address"</string>
+    <string name="import_calendar_link_footer" formatted="false">"Look for iCal, ICS or subscription link on your school's website. This is a one-time copy: later changes at your school don't arrive by themselves. The link isn't saved."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"This link contains a user name or password. Use a calendar link without one."</string>
     <string name="import_calendar_link_notALink" formatted="false">"This is not a web address. Paste the whole calendar link."</string>
+    <string name="import_calendar_link_open" formatted="false">"Open Calendar"</string>
     <plurals name="import_calendar_notice_allDay">
         <item quantity="one">"%1$d all-day event was left out."</item>
         <item quantity="other">"%1$d all-day events were left out."</item>
@@ -880,7 +903,7 @@
     <string name="import_edit_remove" formatted="false">"Remove Lesson"</string>
     <string name="import_edit_title" formatted="false">"Edit Lesson"</string>
     <string name="import_edit_why" formatted="false">"Why check this"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"Import from Photo or PDF…"</string>
+    <string name="import_entry_any" formatted="false">"Import from Photo, PDF or Calendar…"</string>
     <string name="import_error_camera" formatted="false">"The camera stopped. Try again, or choose a photo instead."</string>
     <string name="import_error_noLessons" formatted="false">"No lessons were found. Try a sharper photo of the whole timetable."</string>
     <string name="import_error_noText" formatted="false">"No text was found. Take the photo straight on, in good light, with the whole timetable in view."</string>
@@ -894,7 +917,6 @@
     <string name="import_field_subject" formatted="false">"Subject"</string>
     <string name="import_field_teacher" formatted="false">"Teacher"</string>
     <string name="import_image_a11y" formatted="false">"Picture of your timetable"</string>
-    <string name="import_menu_photo" formatted="false">"Import from Photo…"</string>
     <string name="import_notice_emptyInput" formatted="false">"No text was recognized."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"End times were worked out from the start times."</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"A day name could not be read, so some lessons may be missing or on the wrong day. Compare with the image."</string>
@@ -978,6 +1000,11 @@
     <string name="intent_param_exam" formatted="false">"Exam"</string>
     <string name="intent_param_task" formatted="false">"Task"</string>
     <string name="intent_param_timetable" formatted="false">"Timetable"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"All Reminders"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"Choose which Tabula reminders may arrive during this Focus."</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"Exams Only"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"No Reminders"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"Allow Reminders"</string>
     <string name="intent_selectTimetable_description" formatted="false">"Choose which timetable this widget shows. Without a choice it follows the active timetable."</string>
     <string name="intent_selectTimetable_title" formatted="false">"Choose Timetable"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"Active in Tabula"</string>
@@ -1047,7 +1074,6 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Open Example"</string>
     <string name="onboarding_start_import" formatted="false">"Import a Shared Timetable…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Scan a QR code, enter a code or paste a link."</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"Import from Photo or PDF…"</string>
     <string name="onboarding_start_importPhoto_detail" formatted="false">"Scan or choose a picture of your timetable, or open a calendar file or link."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Just look around"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"A sample timetable for your school type that you can remove anytime"</string>
@@ -1397,10 +1423,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"Another change for this day replaces this one."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"This change comes from a newer version of Tabula and is ignored."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula uses open-source fonts, symbols and libraries. Their license notices are listed below."</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula doesn't include any third-party libraries."</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"Holiday dates contain information from [OpenHolidays](https://www.openholidaysapi.org), which is made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). More public holidays come from [Nager.Date](https://date.nager.at) (MIT License)."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Acknowledgments"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Send Feedback"</string>
     <string name="settings_about_privacy_body" formatted="false">"Your timetables stay on your device and, if you turn on Google Drive sync, in a private app folder in your own Google Drive. When you share a timetable with a code, a copy is kept on Tabula's share server for 30 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."</string>
+    <string name="settings_about_privacy_online" formatted="false">"When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."</string>
     <string name="settings_about_privacy_title" formatted="false">"Privacy"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Privacy Policy"</string>
     <string name="settings_about_rate" formatted="false">"Rate Tabula"</string>
@@ -1546,7 +1575,16 @@
     <string name="settings_quiet_focus_step1" formatted="false">"Open the Settings app, tap Focus and choose or create one."</string>
     <string name="settings_quiet_focus_step2" formatted="false">"Add a schedule with your school hours."</string>
     <string name="settings_quiet_focus_step3" formatted="false">"Under Focus Filters, add Tabula and choose which reminders may arrive."</string>
-    <string name="settings_quiet_footer" formatted="false">"Reminders wait until the lesson ends. If that is after the due time, the reminder is skipped. Loud alarms still ring."</string>
+    <string name="settings_quiet_footer" formatted="false">"Reminders wait until the lesson ends. A task or exam reminder that can't wait that long comes when the lesson starts. A reminder for the next lesson is skipped if there is no break before it. Loud alarms still ring."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android has to allow Tabula to use Do Not Disturb: choose Tabula on the next page. It switches only its own schedule and leaves your other settings alone."</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"Allow Do Not Disturb Access"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Android doesn't let Tabula switch at exact times, so the phone is not silenced. Allow alarms and reminders for Tabula."</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"Allow Alarms &amp; Reminders"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"Do Not Disturb turns on when a lesson starts and off when it ends. Loud alarms still ring. If you turn it off yourself, it stays off until the next lesson. This setting applies to this phone only."</string>
+    <string name="settings_quiet_phone_header" formatted="false">"Silence This Phone"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"Do Not Disturb during lessons"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"Lessons"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"During the lessons in your timetable"</string>
     <string name="settings_quiet_title" formatted="false">"Quiet During Lessons"</string>
     <string name="settings_quiet_toggle" formatted="false">"Hold reminders during lessons"</string>
     <string name="settings_reminder_health_title" formatted="false">"Reminder Check"</string>
@@ -1786,6 +1824,7 @@
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Previous month"</string>
     <string name="system_refresh" formatted="false">"Refresh"</string>
+    <string name="system_search" formatted="false">"Search"</string>
     <string name="system_sheet" formatted="false">"Sheet"</string>
     <string name="system_sidebar" formatted="false">"Sidebar"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"done"</string>
@@ -1850,6 +1889,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"Repeat until"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"If no day is chosen, the weekday of the due date is used."</string>
     <string name="tasks_editor_section_due" formatted="false">"Due"</string>
+    <string name="tasks_editor_study_end" formatted="false">"Ends"</string>
+    <string name="tasks_editor_study_start" formatted="false">"Starts"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"Add Subtask"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"Done"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"New subtask"</string>
@@ -2141,41 +2182,4 @@
     <string name="widget_today_description" formatted="false">"Today's lessons, or tomorrow's once school is out, and what is due."</string>
     <string name="widget_today_dueTomorrow" formatted="false">"Due tomorrow"</string>
     <string name="widget_today_name" formatted="false">"Today"</string>
-    <plurals name="holidays_add">
-        <item quantity="one">"Add %1$d Holiday"</item>
-        <item quantity="other">"Add %1$d Holidays"</item>
-    </plurals>
-    <string name="holidays_added" formatted="false">"Already in your timetable"</string>
-    <string name="holidays_country" formatted="false">"Country"</string>
-    <string name="holidays_footer" formatted="false">"The dates come from openholidaysapi.org and date.nager.at. Only the country, the language and the period are sent."</string>
-    <string name="holidays_notSet" formatted="false">"Not Set"</string>
-    <string name="holidays_open" formatted="false">"Find Holidays for My Country"</string>
-    <string name="holidays_public" formatted="false">"Public Holidays"</string>
-    <string name="holidays_region" formatted="false">"Region"</string>
-    <string name="holidays_regional" formatted="false">"Not for all regions or schools"</string>
-    <string name="holidays_results_footer" formatted="false">"Check the dates with your school. Holidays that fall only on days without lessons are left out."</string>
-    <string name="holidays_school" formatted="false">"School Holidays"</string>
-    <string name="holidays_title" formatted="false">"Find Holidays"</string>
-    <string name="import_calendar_error_download" formatted="false">"The calendar couldn't be loaded. Check the link and your internet connection, then try again."</string>
-    <string name="import_calendar_file" formatted="false">"Calendar File (.ics)"</string>
-    <string name="import_calendar_footer" formatted="false">"Many universities and schools offer your timetable as a calendar file or link. Then you don't need a photo."</string>
-    <string name="import_calendar_header" formatted="false">"Calendar"</string>
-    <string name="import_calendar_link" formatted="false">"Calendar Link"</string>
-    <string name="import_calendar_link_field" formatted="false">"Web Address"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Look for iCal, ICS or subscription link on your school's website. This is a one-time copy: later changes at your school don't arrive by themselves. The link isn't saved."</string>
-    <string name="import_calendar_link_open" formatted="false">"Open Calendar"</string>
-    <string name="import_entry_any" formatted="false">"Import from Photo, PDF or Calendar…"</string>
-    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula doesn't include any third-party libraries."</string>
-    <string name="settings_about_acknowledgements_holidays" formatted="false">"Holiday dates contain information from [OpenHolidays](https://www.openholidaysapi.org), which is made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). More public holidays come from [Nager.Date](https://date.nager.at) (MIT License)."</string>
-    <string name="settings_about_privacy_online" formatted="false">"When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."</string>
-    <string name="settings_quiet_phone_access" formatted="false">"Android has to allow Tabula to use Do Not Disturb: choose Tabula on the next page. It switches only its own schedule and leaves your other settings alone."</string>
-    <string name="settings_quiet_phone_access_button" formatted="false">"Allow Do Not Disturb Access"</string>
-    <string name="settings_quiet_phone_exact" formatted="false">"Android doesn't let Tabula switch at exact times, so the phone is not silenced. Allow alarms and reminders for Tabula."</string>
-    <string name="settings_quiet_phone_exact_button" formatted="false">"Allow Alarms &amp; Reminders"</string>
-    <string name="settings_quiet_phone_footer" formatted="false">"Do Not Disturb turns on when a lesson starts and off when it ends. Loud alarms still ring. If you turn it off yourself, it stays off until the next lesson. This setting applies to this phone only."</string>
-    <string name="settings_quiet_phone_header" formatted="false">"Silence This Phone"</string>
-    <string name="settings_quiet_phone_toggle" formatted="false">"Do Not Disturb during lessons"</string>
-    <string name="settings_quiet_rule_name" formatted="false">"Lessons"</string>
-    <string name="settings_quiet_rule_trigger" formatted="false">"During the lessons in your timetable"</string>
-    <string name="system_search" formatted="false">"Search"</string>
 </resources>

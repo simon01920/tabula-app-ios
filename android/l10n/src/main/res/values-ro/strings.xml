@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">ro</string>
+    <string name="a11y_grades_average" formatted="false">"media %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"marcat ca absent"</string>
     <string name="a11y_lesson_added" formatted="false">"oră suplimentară"</string>
     <string name="a11y_lesson_bring" formatted="false">"de adus: %1$s"</string>
@@ -323,6 +324,11 @@
         <item quantity="one">"Se șterge: %1$d modificare pentru o zi"</item>
         <item quantity="other">"Se șterg: %1$d de modificări pentru o zi"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="few">"Se șterg: %1$d note"</item>
+        <item quantity="one">"Se șterge: %1$d notă"</item>
+        <item quantity="other">"Se șterg: %1$d de note"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="few">"Se șterg: %1$d ore"</item>
         <item quantity="one">"Se șterge: %1$d oră"</item>
@@ -349,6 +355,11 @@
         <item quantity="other">"Se păstrează, dar fără legătură: %1$d de sarcini"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"Ce se întâmplă"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="few">"Vor fi șterse și %1$d sesiuni de recapitulare nefinalizate."</item>
+        <item quantity="one">"Va fi ștearsă și %1$d sesiune de recapitulare nefinalizată."</item>
+        <item quantity="other">"Vor fi șterse și %1$d de sesiuni de recapitulare nefinalizate."</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="few">"Se șterg: %1$d materii"</item>
         <item quantity="one">"Se șterge: %1$d materie"</item>
@@ -569,6 +580,7 @@
     <string name="entityType_bellSchedule" formatted="false">"Program de sonerie"</string>
     <string name="entityType_calendarBreak" formatted="false">"Vacanță"</string>
     <string name="entityType_exam" formatted="false">"Examen"</string>
+    <string name="entityType_grade" formatted="false">"Notă"</string>
     <string name="entityType_lesson" formatted="false">"Oră"</string>
     <string name="entityType_reminderRule" formatted="false">"Regulă de reamintire"</string>
     <string name="entityType_scheduleOverride" formatted="false">"Modificare de orar"</string>
@@ -650,6 +662,41 @@
     <string name="exams_period_in" formatted="false">"În perioada: %1$s"</string>
     <string name="exams_period_none" formatted="false">"Încă niciun examen"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="few">"Adaugă %1$d sesiuni"</item>
+        <item quantity="one">"Adaugă %1$d sesiune"</item>
+        <item quantity="other">"Adaugă %1$d de sesiuni"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"După școală"</string>
+    <string name="exams_revision_change" formatted="false">"Schimbă planul"</string>
+    <string name="exams_revision_daysOff" formatted="false">"Zile libere"</string>
+    <string name="exams_revision_empty" formatted="false">"Împarte recapitularea în sesiuni scurte, în timpul tău liber."</string>
+    <string name="exams_revision_footer" formatted="false">"Sesiunile se adaugă la sarcini, cu o reamintire la începutul fiecăreia. Când schimbi planul, sesiunile terminate rămân."</string>
+    <string name="exams_revision_freePeriods" formatted="false">"Ferestre"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"Termină până la"</string>
+    <string name="exams_revision_length" formatted="false">"Durată"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="few">"%1$d minute"</item>
+        <item quantity="one">"%1$d minut"</item>
+        <item quantity="other">"%1$d de minute"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"Nu s-a găsit timp liber înainte de examen. Permite mai multe intervale mai sus."</string>
+    <string name="exams_revision_plan" formatted="false">"Planifică recapitularea"</string>
+    <string name="exams_revision_preview" formatted="false">"Planul tău"</string>
+    <string name="exams_revision_remove" formatted="false">"Elimină sesiunea"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="few">"%1$d sesiuni"</item>
+        <item quantity="one">"%1$d sesiune"</item>
+        <item quantity="other">"%1$d de sesiuni"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"Recapitulare"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="few">"%1$d sesiuni nu încap înainte de examen."</item>
+        <item quantity="one">"%1$d sesiune nu încape înainte de examen."</item>
+        <item quantity="other">"%1$d de sesiuni nu încap înainte de examen."</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"Când"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"Tot examenul"</string>
     <string name="exams_segment_history" formatted="false">"Istoric"</string>
     <string name="exams_segment_label" formatted="false">"Afișează"</string>
     <string name="exams_segment_upcoming" formatted="false">"Viitoare"</string>
@@ -709,6 +756,42 @@
     <string name="export_type_image" formatted="false">"Imagine"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"Vizualizare"</string>
+    <string name="grades_add" formatted="false">"Adaugă notă"</string>
+    <string name="grades_average" formatted="false">"Medie"</string>
+    <plurals name="grades_count">
+        <item quantity="few">"%1$d note"</item>
+        <item quantity="one">"%1$d notă"</item>
+        <item quantity="other">"%1$d de note"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"Data"</string>
+    <string name="grades_editor_delete" formatted="false">"Șterge nota"</string>
+    <string name="grades_editor_delete_title" formatted="false">"Ștergi această notă?"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"Alege o materie pentru a salva nota."</string>
+    <string name="grades_editor_issue_value" formatted="false">"Introdu un număr de la 0 la 1000, cu cel mult două zecimale."</string>
+    <string name="grades_editor_issue_weight" formatted="false">"Introdu o pondere de la 0,01 la 100."</string>
+    <string name="grades_editor_name" formatted="false">"Nume"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"Test, oral, proiect"</string>
+    <string name="grades_editor_subject" formatted="false">"Materie"</string>
+    <string name="grades_editor_subject_none" formatted="false">"Alege o materie"</string>
+    <string name="grades_editor_title_edit" formatted="false">"Editează nota"</string>
+    <string name="grades_editor_title_new" formatted="false">"Notă nouă"</string>
+    <string name="grades_editor_unavailable" formatted="false">"Această notă nu poate fi editată, deoarece nu mai există."</string>
+    <string name="grades_editor_value" formatted="false">"Notă"</string>
+    <string name="grades_editor_weight" formatted="false">"Pondere"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"O notă cu ponderea 2 contează dublu."</string>
+    <string name="grades_empty_message" formatted="false">"Adaugă notele pentru a vedea media la fiecare materie."</string>
+    <string name="grades_empty_period" formatted="false">"Nu există note în această perioadă."</string>
+    <string name="grades_empty_title" formatted="false">"Nicio notă încă"</string>
+    <string name="grades_overall" formatted="false">"Media generală"</string>
+    <string name="grades_overall_footer" formatted="false">"Fiecare materie contează la fel."</string>
+    <string name="grades_period" formatted="false">"Perioadă"</string>
+    <string name="grades_period_all" formatted="false">"Toate"</string>
+    <string name="grades_period_schoolYear" formatted="false">"An școlar"</string>
+    <string name="grades_period_term" formatted="false">"Perioada curentă"</string>
+    <string name="grades_subjects" formatted="false">"Materii"</string>
+    <string name="grades_title" formatted="false">"Note"</string>
+    <string name="grades_untitled" formatted="false">"Notă"</string>
+    <string name="grades_weight" formatted="false">"Pondere %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"Permite alarmele sonore"</string>
     <string name="health_action_allowNotifications" formatted="false">"Permite notificările"</string>
     <string name="health_action_openSettings" formatted="false">"Deschide Setările"</string>
@@ -764,6 +847,26 @@
     <string name="health_timeSensitive_enabled" formatted="false">"Permise: reamintirile importante pot trece de modul Nu deranja."</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"Indisponibile în această versiune a aplicației: reamintirile prioritare sosesc ca reamintiri obișnuite."</string>
     <string name="health_timeSensitive_title" formatted="false">"Prioritare"</string>
+    <plurals name="holidays_add">
+        <item quantity="few">"Adaugă %1$d vacanțe"</item>
+        <item quantity="one">"Adaugă %1$d vacanță"</item>
+        <item quantity="other">"Adaugă %1$d de vacanțe"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"Deja în orarul tău"</string>
+    <string name="holidays_country" formatted="false">"Țară"</string>
+    <string name="holidays_footer" formatted="false">"Datele provin de la openholidaysapi.org și date.nager.at. Se trimit doar țara, limba și perioada."</string>
+    <string name="holidays_notSet" formatted="false">"Nesetat"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"Nu s-au găsit sărbători legale pentru următoarele 12 luni."</string>
+    <string name="holidays_notice_noSchool" formatted="false">"Nu există vacanțe școlare disponibile pentru %1$s. Adaugă-le manual."</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"Sărbătorile legale nu au putut fi încărcate complet. Încearcă din nou mai târziu."</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"Vacanțele școlare nu au putut fi încărcate. Încearcă din nou mai târziu."</string>
+    <string name="holidays_open" formatted="false">"Caută vacanțe pentru țara mea"</string>
+    <string name="holidays_public" formatted="false">"Sărbători legale"</string>
+    <string name="holidays_region" formatted="false">"Regiune"</string>
+    <string name="holidays_regional" formatted="false">"Nu pentru toate regiunile sau școlile"</string>
+    <string name="holidays_results_footer" formatted="false">"Verifică datele la școala ta. Vacanțele care cad doar în zile fără lecții sunt omise."</string>
+    <string name="holidays_school" formatted="false">"Vacanțe școlare"</string>
+    <string name="holidays_title" formatted="false">"Caută vacanțe"</string>
     <string name="import_ai_footer_available" formatted="false">"Tabula folosește AI pe dispozitiv pentru a verifica celulele de care nu e sigură."</string>
     <string name="import_ai_footer_device" formatted="false">"AI pe dispozitiv nu este disponibilă pe acest dispozitiv. Importul funcționează oricum; verifici singur celulele nesigure."</string>
     <string name="import_ai_footer_language" formatted="false">"AI pe dispozitiv nu acceptă încă această limbă. Importul funcționează oricum; verifici singur celulele nesigure."</string>
@@ -775,6 +878,43 @@
     <string name="import_ai_status_notEnabled" formatted="false">"Dezactivată"</string>
     <string name="import_ai_status_notReady" formatted="false">"Se pregătește"</string>
     <string name="import_approve_title" formatted="false">"Adaugă orarul"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"Fișierul de calendar este incomplet sau deteriorat. Descarcă-l din nou."</string>
+    <string name="import_calendar_error_download" formatted="false">"Calendarul nu a putut fi încărcat. Verifică linkul și conexiunea la internet, apoi încearcă din nou."</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"Nu s-au găsit ore în acest calendar. Evenimentele de o zi întreagă și anii trecuți sunt omiși."</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"Acesta nu este un fișier de calendar. Caută la școala ta un link iCal, ICS sau de abonare. Un link către o pagină web nu funcționează."</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"Calendarul este prea mare pentru un singur orar. Exportă o perioadă mai scurtă sau mai puține cursuri și încearcă din nou."</string>
+    <string name="import_calendar_file" formatted="false">"Fișier de calendar (.ics)"</string>
+    <string name="import_calendar_footer" formatted="false">"Multe universități și școli oferă orarul ca fișier sau link de calendar. Atunci nu ai nevoie de fotografie."</string>
+    <string name="import_calendar_header" formatted="false">"Calendar"</string>
+    <string name="import_calendar_link" formatted="false">"Link de calendar"</string>
+    <string name="import_calendar_link_field" formatted="false">"Adresă web"</string>
+    <string name="import_calendar_link_footer" formatted="false">"Caută pe site-ul școlii un link iCal, ICS sau de abonare. Este o copie unică: modificările ulterioare de la școală nu apar singure. Linkul nu este salvat."</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"Acest link conține un nume de utilizator sau o parolă. Folosește un link de calendar fără ele."</string>
+    <string name="import_calendar_link_notALink" formatted="false">"Aceasta nu este o adresă web. Lipește linkul complet al calendarului."</string>
+    <string name="import_calendar_link_open" formatted="false">"Deschide calendarul"</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="few">"%1$d evenimente de o zi întreagă au fost omise."</item>
+        <item quantity="one">"%1$d eveniment de o zi întreagă a fost omis."</item>
+        <item quantity="other">"%1$d de evenimente de o zi întreagă au fost omise."</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"Orele au fost convertite din fusul orar %1$s în al tău. Verifică-le."</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"S-au importat doar orele din intervalul %1$s – %2$s."</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="few">"%1$d evenimente care trec de miezul nopții au fost omise."</item>
+        <item quantity="one">"%1$d eveniment care trece de miezul nopții a fost omis."</item>
+        <item quantity="other">"%1$d de evenimente care trec de miezul nopții au fost omise."</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"Calendarul folosește un fus orar necunoscut, așa că orele nu au fost convertite. Verifică-le."</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="few">"%1$d evenimente fără nume, început sau sfârșit au fost omise."</item>
+        <item quantity="one">"%1$d eveniment fără nume, început sau sfârșit a fost omis."</item>
+        <item quantity="other">"%1$d de evenimente fără nume, început sau sfârșit au fost omise."</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="few">"%1$d evenimente se repetă într-un mod neacceptat, de exemplu lunar. S-au importat doar primele lor date."</item>
+        <item quantity="one">"%1$d eveniment se repetă într-un mod neacceptat, de exemplu lunar. S-a importat doar prima lui dată."</item>
+        <item quantity="other">"%1$d de evenimente se repetă într-un mod neacceptat, de exemplu lunar. S-au importat doar primele lor date."</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"Permite accesul Tabula la cameră în Setări sau alege în schimb o fotografie ori un fișier."</string>
     <string name="import_capture_ai" formatted="false">"Folosește AI pe acest dispozitiv"</string>
     <string name="import_capture_file" formatted="false">"Alege un fișier"</string>
@@ -800,7 +940,7 @@
     <string name="import_edit_remove" formatted="false">"Elimină ora"</string>
     <string name="import_edit_title" formatted="false">"Editează ora"</string>
     <string name="import_edit_why" formatted="false">"De ce trebuie verificat"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"Importă din fotografie sau PDF…"</string>
+    <string name="import_entry_any" formatted="false">"Importă din foto, PDF sau calendar…"</string>
     <string name="import_error_camera" formatted="false">"Camera s-a oprit. Încearcă din nou sau alege o fotografie."</string>
     <string name="import_error_noLessons" formatted="false">"Nu s-au găsit ore. Încearcă o fotografie mai clară a întregului orar."</string>
     <string name="import_error_noText" formatted="false">"Nu s-a găsit text. Fotografiază drept din față, la lumină bună, cu tot orarul în cadru."</string>
@@ -814,7 +954,6 @@
     <string name="import_field_subject" formatted="false">"Materie"</string>
     <string name="import_field_teacher" formatted="false">"Profesor"</string>
     <string name="import_image_a11y" formatted="false">"Imaginea orarului tău"</string>
-    <string name="import_menu_photo" formatted="false">"Importă din fotografie…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Nu s-a recunoscut niciun text."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Orele de sfârșit au fost deduse din cele de început."</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"Numele unei zile nu a putut fi citit, așa că unele ore pot lipsi sau pot fi în ziua greșită. Compară cu imaginea."</string>
@@ -902,6 +1041,11 @@
     <string name="intent_param_exam" formatted="false">"Examen"</string>
     <string name="intent_param_task" formatted="false">"Sarcină"</string>
     <string name="intent_param_timetable" formatted="false">"Orar"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"Toate reamintirile"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"Alege ce reamintiri Tabula pot ajunge în timpul acestei Concentrări."</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"Doar examene"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"Nicio reamintire"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"Permite reamintiri"</string>
     <string name="intent_selectTimetable_description" formatted="false">"Alege orarul afișat de acest widget. Fără o alegere, urmează orarul activ."</string>
     <string name="intent_selectTimetable_title" formatted="false">"Alege orarul"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"Activ în Tabula"</string>
@@ -973,8 +1117,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Deschide exemplul"</string>
     <string name="onboarding_start_import" formatted="false">"Importă un orar partajat…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Scanează un cod QR, introdu un cod sau lipește un link."</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"Importă din fotografie sau PDF…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Scanează sau alege o imagine a orarului."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Scanează sau alege o imagine a orarului ori deschide un fișier sau un link de calendar."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Doar arunc o privire"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Un orar exemplu pentru tipul tău de școală, pe care îl poți elimina oricând"</string>
     <string name="onboarding_start_setUp" formatted="false">"Configurează-mi orarul"</string>
@@ -1159,6 +1302,9 @@
         <item quantity="other">"%1$d de lucruri de pregătit pentru mâine, începând cu %2$s"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"Sala %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"Recapitulare pe %1$s, de la %2$s la %3$s"</string>
+    <string name="reminder_study_today" formatted="false">"Recapitulare de la %1$s la %2$s"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"Mâine, recapitulare de la %1$s la %2$s"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="few">"Termen peste %1$d zile (%2$s)"</item>
         <item quantity="one">"Termen peste %1$d zi (%2$s)"</item>
@@ -1341,10 +1487,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"O altă modificare pentru această zi o înlocuiește pe aceasta."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Această modificare provine dintr-o versiune mai nouă a aplicației Tabula și este ignorată."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula folosește fonturi, simboluri și biblioteci open-source. Notele lor de licență sunt afișate mai jos."</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula nu include biblioteci de la terți."</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"Datele vacanțelor conțin informații de la [OpenHolidays](https://www.openholidaysapi.org), disponibile sub licența [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Alte sărbători legale provin de la [Nager.Date](https://date.nager.at) (licența MIT)."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Mulțumiri"</string>
     <string name="settings_about_build" formatted="false">"Versiune de build"</string>
     <string name="settings_about_feedback" formatted="false">"Trimite feedback"</string>
     <string name="settings_about_privacy_body" formatted="false">"Orarele tale rămân pe dispozitivul tău și, dacă activezi sincronizarea Google Drive, într-un dosar privat al aplicației din propriul tău Google Drive. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci și nu este salvat niciodată."</string>
     <string name="settings_about_privacy_title" formatted="false">"Confidențialitate"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Politica de confidențialitate"</string>
     <string name="settings_about_rate" formatted="false">"Evaluează Tabula"</string>
@@ -1460,7 +1609,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"Indisponibil"</string>
     <string name="settings_import_ai_header" formatted="false">"AI pe dispozitiv"</string>
     <string name="settings_import_ai_status" formatted="false">"Stare"</string>
-    <string name="settings_import_footer" formatted="false">"Citește un orar tipărit, o captură de ecran sau un PDF."</string>
+    <string name="settings_import_footer" formatted="false">"Citește un orar tipărit, o captură de ecran sau un PDF ori deschide un fișier sau un link de calendar."</string>
     <string name="settings_import_model_download" formatted="false">"Descarcă"</string>
     <string name="settings_import_model_explanation" formatted="false">"Un model lingvistic mic care rulează pe acest dispozitiv și ajută la citirea orarelor în orice limbă."</string>
     <string name="settings_import_model_footer" formatted="false">"Se descarcă doar când alegi tu, de preferință prin Wi-Fi. Imaginile tale nu părăsesc niciodată acest dispozitiv."</string>
@@ -1488,6 +1637,23 @@
     <string name="settings_profile_other" formatted="false">"Altceva"</string>
     <string name="settings_profile_secondary" formatted="false">"Gimnaziu / liceu"</string>
     <string name="settings_profile_university" formatted="false">"Universitate / facultate"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"Pune tot iPhone-ul pe silențios"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"Aplicațiile nu pot pune iPhone-ul pe silențios. O Concentrare cu program poate:"</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"Deschide aplicația Configurări, apasă pe Concentrare și alege sau creează una."</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"Adaugă un program cu orele de școală."</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"La filtrele Concentrare, adaugă Tabula și alege ce reamintiri pot ajunge."</string>
+    <string name="settings_quiet_footer" formatted="false">"Reamintirile așteaptă până la sfârșitul orei. O reamintire pentru o sarcină sau un examen care nu poate aștepta atât vine la începutul orei. Reamintirea pentru ora următoare este omisă dacă nu există pauză înaintea ei. Alarmele sonore sună oricum."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android trebuie să permită aplicației Tabula să folosească Nu deranja: alege Tabula pe pagina următoare. Aplicația comută doar propriul program și nu îți modifică celelalte setări."</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"Permite accesul la Nu deranja"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Android nu permite aplicației Tabula să comute la ore exacte, așa că telefonul nu este redus la tăcere. Permite alarmele și mementourile pentru Tabula."</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"Permite alarme și mementouri"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"Modul Nu deranja pornește la începutul orei și se oprește la sfârșitul ei. Alarmele sonore sună oricum. Dacă îl oprești tu, rămâne oprit până la ora următoare. Setarea este valabilă doar pentru acest telefon."</string>
+    <string name="settings_quiet_phone_header" formatted="false">"Redu telefonul la tăcere"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"Nu deranja în timpul orelor"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"Ore"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"În timpul orelor din orarul tău"</string>
+    <string name="settings_quiet_title" formatted="false">"Liniște în timpul orelor"</string>
+    <string name="settings_quiet_toggle" formatted="false">"Reține reamintirile în timpul orelor"</string>
     <string name="settings_reminder_health_title" formatted="false">"Verificare reamintiri"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"Sună ca un ceas deșteptător, chiar și când telefonul e pe silențios sau în modul Nu deranja. Necesită permisiunea ta și este o funcție Pro."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Alarmă sonoră"</string>
@@ -1629,6 +1795,11 @@
         <item quantity="other">"Vor fi șterse și %1$d de absențe înregistrate."</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"Înlocuiește"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="few">"Se șterg și %1$d note."</item>
+        <item quantity="one">"Se șterge și %1$d notă."</item>
+        <item quantity="other">"Se șterg și %1$d de note."</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"„%1$s” va fi eliminat împreună cu orele, materiile și programele de sonerie. Temele și testele lui rămân. Mai întâi se salvează o copie a datelor tale în Setări › Backup."</string>
     <string name="share_preview_replace_title" formatted="false">"Înlocuiești „%1$s”?"</string>
     <plurals name="share_preview_subjects">
@@ -1744,6 +1915,7 @@
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Luna precedentă"</string>
     <string name="system_refresh" formatted="false">"Reîmprospătați"</string>
+    <string name="system_search" formatted="false">"Caută"</string>
     <string name="system_sheet" formatted="false">"Foaie"</string>
     <string name="system_sidebar" formatted="false">"Bară laterală"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"finalizată"</string>
@@ -1813,6 +1985,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"Repetă până la"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"Dacă nu alegi nicio zi, se folosește ziua săptămânii a termenului."</string>
     <string name="tasks_editor_section_due" formatted="false">"Termen"</string>
+    <string name="tasks_editor_study_end" formatted="false">"Se termină"</string>
+    <string name="tasks_editor_study_start" formatted="false">"Începe"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"Adaugă subsarcină"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"Gata"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"Subsarcină nouă"</string>
@@ -1845,6 +2019,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"O lucrare mai mare, cu termen"</string>
     <string name="tasks_kind_homework" formatted="false">"Temă"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"Temă pentru o oră"</string>
+    <string name="tasks_kind_study" formatted="false">"Recapitulare"</string>
     <string name="tasks_kind_todo" formatted="false">"De făcut"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"O notiță personală"</string>
     <string name="tasks_options" formatted="false">"Filtrare și sortare"</string>

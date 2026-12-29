@@ -24,14 +24,12 @@ fun DatabaseMutation.Companion.completeTask(id: EntityID<TaskItem>, at: Instant)
 }
 
 /**
- * Marks the exam completed and deletes its open revision sessions (already completed → no change; unknown/deleted →
- * [MutationError.NotFound]).
+ * Marks the exam completed (already completed → no change; unknown/deleted → [MutationError.NotFound]). From the exam's day on its open
+ * revision sessions are deleted; finished earlier, the plan stays, also for a later reopening.
  */
 fun DatabaseMutation.Companion.completeExam(id: EntityID<Exam>, at: Instant) = DatabaseMutation("complete exam") { database, clock, now ->
     val old = database.exams.firstOrNull { it.id == id && !it.isDeleted } ?: throw MutationError.NotFound(EntityType.exam, id.uuid)
     if (old.isCompleted) return@DatabaseMutation database
-    // Nothing is left to revise for; open sessions would only turn overdue.
-    StudySessions.open(id, database).fold(upsert(old.copy(completedAt = at)).step(database, clock, now)) { current, session ->
-        delete(session.id).step(current, clock, now)
-    }
+    val completed = upsert(old.copy(completedAt = at)).step(database, clock, now)
+    batch(StudySessions.obsoleteIDs(completed, now, of = id).map { delete(it) }).step(completed, clock, now)
 }

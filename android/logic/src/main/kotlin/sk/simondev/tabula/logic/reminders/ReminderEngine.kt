@@ -115,6 +115,7 @@ class ReminderEngine(
     }
 
     private suspend fun runOnce(input: ReminderRunInput): ReminderRunResult {
+        state = state.notingDelivered(input.now) // saved with the run
         val authorization = alarms.authorization()
         var canScheduleAlarms = authorization == AlarmAuthorization.authorized && input.loudAlarmsEntitled
         var softLimit = state.learnedAlarmLimit?.softLimit(input.defaultAlarmSoftLimit, input.now) ?: input.defaultAlarmSoftLimit
@@ -127,7 +128,9 @@ class ReminderEngine(
             val pending = notifications.pendingRequests()
             val systemAlarms = alarms.scheduledAlarms()
             val budget = input.budget.copy(reserved = maxOf(input.budget.reserved, ReminderApplyOperations.foreignPendingCount(pending)))
-            val options = ReminderPlanningOptions(input.horizonDays, budget, softLimit, canScheduleAlarms)
+            val options = ReminderPlanningOptions(
+                input.horizonDays, budget, softLimit, canScheduleAlarms, state.deliveredMoved.orEmpty().keys.map(::ReminderID).toSet(),
+            )
             val plan = withContext(planning) {
                 ReminderPlanner.plan(ReminderInputBuilder.input(input.database, input.context, input.now, options, input.resolvers))
             }

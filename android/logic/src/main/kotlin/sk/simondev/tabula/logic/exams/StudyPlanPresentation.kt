@@ -1,18 +1,20 @@
 package sk.simondev.tabula.logic.exams
 
+import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.calendar.LocalDateTime
 import sk.simondev.tabula.core.calendar.LocalTime
+import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schedule.ScheduleResolver
 import sk.simondev.tabula.core.study.*
 import sk.simondev.tabula.logic.editors.EditorText
 import sk.simondev.tabula.logic.formatting.LocalizedTextRenderer
 import sk.simondev.tabula.logic.formatting.TimetableFormatter.DateStyle
-import sk.simondev.tabula.logic.state.DatabaseMutation
-import sk.simondev.tabula.logic.state.setStudyPlan
 import sk.simondev.tabula.logic.tasks.TaskListModel
 import sk.simondev.tabula.logic.tasks.TaskSegment
+import java.time.Instant
+import java.time.ZoneId
 
 /**
  * The plan sheet's state with its live preview. The free time is resolved once, so [plan] is cheap to read after every change of [options].
@@ -28,10 +30,6 @@ data class StudyPlanDraft(
 ) {
     /** The live preview. */
     val plan: StudyPlan get() = StudyPlanner.plan(topics, options, days, now)
-
-    /** What "Add N Sessions" applies; null when nothing fits. */
-    val mutation: DatabaseMutation?
-        get() = plan.sessions.ifEmpty { null }?.let { DatabaseMutation.setStudyPlan(examID, it) }
 
     companion object {
         /** [resolvers]: every live timetable (`ScheduleResolver.all`). An existing plan keeps its number and length of sessions. */
@@ -78,6 +76,19 @@ object StudySessions {
 
     /** The sessions of [of] that are not done; deleting or finishing the exam deletes them too (`editor.impact.sessions`). */
     fun open(of: EntityID<Exam>, database: TabulaDatabase): List<TaskItem> = tasks(of, database).filter { !it.isCompleted }
+
+    /**
+     * Open sessions with nothing left to revise for: their exam is deleted, or finished with a date today or earlier (they would only turn
+     * overdue). [of] limits the search to one exam. A mutation has no calendar context, so "today" is [now] in the settings' time zone, else
+     * the device's.
+     */
+    internal fun obsoleteIDs(database: TabulaDatabase, now: Instant, of: EntityID<Exam>? = null): List<EntityID<TaskItem>> {
+        val today = CalendarContext(database.settings, ZoneId.systemDefault(), Weekday.monday).localDate(now)
+        val over = database.exams.filter { it.isDeleted || (it.isCompleted && it.date <= today) }.map { it.id }.toSet()
+        return database.tasks.filter {
+            !it.isDeleted && !it.isCompleted && it.kind == TaskKind.study && it.examID in over && (of == null || it.examID == of)
+        }.map { it.id }.sorted()
+    }
 
     /** Rows of the stored sessions. */
     fun rows(of: EntityID<Exam>, database: TabulaDatabase, now: LocalDateTime, renderer: LocalizedTextRenderer): List<Row> =

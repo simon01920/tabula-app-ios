@@ -9,10 +9,11 @@ import sk.simondev.tabula.core.calendar.DateInterval
 import sk.simondev.tabula.core.calendar.LocalTime
 import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.calendar.timeZone
-import sk.simondev.tabula.core.model.QuietHours
-import sk.simondev.tabula.core.model.ReminderOffset
+import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schedule.ScheduleResolver
+import sk.simondev.tabula.core.support.SequentialIDGenerator
 import sk.simondev.tabula.core.support.TabulaJSON
+import sk.simondev.tabula.core.support.next
 
 class ReminderGoldenTests {
     @Test fun fourteenDayPlansEqualSwift() {
@@ -30,7 +31,16 @@ class ReminderGoldenTests {
             val input = PlannerInput(
                 now, context, db.settings, db.reminderRules, db.tasks, db.exams, lessons, PackTonightDay.days(lessons),
             )
+            val ids = SequentialIDGenerator(0x6016)
             val quiet = input.copy(
+                tasks = db.tasks + lessons.take(12).map {
+                    TaskItem(
+                        ids.next(), EntityMeta.untouchedSingleton, "Due in class", due = TaskDue.DateTime(it.date, it.endTime.adding(-10)!!),
+                        reminderOverride = ReminderOverride(
+                            offsets = listOf(ReminderOffset.MinutesBefore(15)), followUp = FollowUpOverride.Custom(FollowUp.AfterMinutes(5)),
+                        ),
+                    )
+                },
                 settings = db.settings.copy(quietDuringLessons = true, globalQuietHours = QuietHours(LocalTime.of(6, 30)!!, LocalTime.of(8, 10)!!)),
                 rules = db.reminderRules.map { it.copy(offsets = it.offsets + ReminderOffset.MinutesBefore(100) + ReminderOffset.MinutesBefore(5)) },
             )

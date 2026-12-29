@@ -13,7 +13,9 @@ import sk.simondev.tabula.appshell.LocalLayoutWidth
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
+import sk.simondev.tabula.grades.GradeEditorTarget
 import sk.simondev.tabula.logic.exams.*
+import sk.simondev.tabula.logic.theme.AppSymbol
 import sk.simondev.tabula.tasks.DetailPane
 
 // Read-only exam detail: countdown, subject, type, date, time, room / building (per the timetable's field visibility; empty =
@@ -26,12 +28,14 @@ fun ExamDetailSheet(examID: EntityID<Exam>) {
     NavigationStack { ExamDetailContent(examID) }
 }
 
-/** [pane]: set by the Exams tab, which then presents the editor; null in the deep-link sheet. */
+/** [pane] and [present]: set by the Exams tab, which then presents the editor, plan and grade sheets; null in the deep-link sheet. */
 @Composable
-fun ExamDetailContent(examID: EntityID<Exam>, pane: DetailPane? = null) {
+fun ExamDetailContent(examID: EntityID<Exam>, pane: DetailPane? = null, present: ((ExamsSheet) -> Unit)? = null) {
     val model = appModel
     val dismiss = LocalDismiss.current
-    var editing by remember { mutableStateOf(false) }
+    var sheet by remember { mutableStateOf<ExamsSheet?>(null) }
+    val show: (ExamsSheet) -> Unit = present ?: { sheet = it }
+    val editing = sheet is ExamsSheet.Exam
     val exam = model.database?.exams?.firstOrNull { it.id == examID && !it.isDeleted }
     // Deleted from the editor: leave the detail (pop / dismiss) instead of showing an empty page.
     var existed by remember { mutableStateOf(exam != null) }
@@ -46,7 +50,7 @@ fun ExamDetailContent(examID: EntityID<Exam>, pane: DetailPane? = null) {
         hidesBack = pane != null && LocalLayoutWidth.current.showsSplit,
         trailing = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                ToolbarButton(null, l10n("exams.action.edit"), { if (pane != null) pane.edit() else editing = true }, enabled = exam != null)
+                ToolbarButton(null, l10n("exams.action.edit"), { if (pane != null) pane.edit() else show(ExamsSheet.Exam(ExamEditorTarget.Existing(examID))) }, enabled = exam != null)
                 if (exam != null && !exam.isCompleted && !ExamActions.completion(exam, model).isPrimaryButton) {
                     val toHistory = l10n("exams.action.moveToHistory")
                     ToolbarMenu("archivebox", l10n("exams.action.more")) {
@@ -57,14 +61,14 @@ fun ExamDetailContent(examID: EntityID<Exam>, pane: DetailPane? = null) {
         },
     ) {
         if (exam == null) ContentUnavailableView(l10n("exams.detail.missing"), "graduationcap")
-        else Detail(exam)
+        else Detail(exam, show)
     }
-    Sheet(editing, { editing = false }) { ExamEditorView(ExamEditorTarget.Existing(examID)) }
-    ClosesForDeepLink { editing = false }
+    Sheet(sheet, { sheet = null }) { ExamsSheetView(it) }
+    ClosesForDeepLink { sheet = null }
 }
 
 @Composable
-private fun Detail(exam: Exam) {
+private fun Detail(exam: Exam, show: (ExamsSheet) -> Unit) {
     val model = appModel
     val database = model.database
     val texts = ExamTexts(model.renderer)
@@ -99,6 +103,13 @@ private fun Detail(exam: Exam) {
             for (topic in facts.topics) Label(icon = { Icon("circle.fill", size = 6.dp, color = Color.secondary) }) { Text(topic) }
         }
         facts.notes?.let { notes -> Section(header = l10n("exams.detail.notes")) { Text(notes) } }
+        if (!exam.isCompleted && exam.date >= model.today) RevisionSection(exam) { show(ExamsSheet.Plan(exam.id)) }
+        if (exam.isCompleted || exam.date < model.today) Section {
+            ButtonRow(
+                l10n("grades.add"), { show(ExamsSheet.Grade(GradeEditorTarget.New(exam = exam.id))) }, Modifier.heightIn(min = 44.dp),
+                icon = AppSymbol.grade.rawValue, enabled = !model.isReadOnly,
+            )
+        }
         // "I've Taken This Exam" only from the exam date on; before that "Move to History" is in the toolbar menu.
         if (exam.isCompleted) Section {
             ButtonRow(l10n("exams.action.markNotDone"), { ExamActions.reopen(exam.id, model) }, Modifier.heightIn(min = 44.dp), centered = true)

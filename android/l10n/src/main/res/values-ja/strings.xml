@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">ja</string>
+    <string name="a11y_grades_average" formatted="false">"平均 %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"欠席として記録済み"</string>
     <string name="a11y_lesson_added" formatted="false">"追加授業"</string>
     <string name="a11y_lesson_bring" formatted="false">"持ち物: %1$s"</string>
@@ -297,6 +298,9 @@
     <plurals name="editor_impact_dayChanges">
         <item quantity="other">"削除される1日だけの変更: %1$d件"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="other">"%1$d件の成績が削除されます"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="other">"削除される授業: %1$d件"</item>
     </plurals>
@@ -313,6 +317,9 @@
         <item quantity="other">"残るが関連付けが外れるタスク: %1$d件"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"実行される内容"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="other">"未完了の復習%1$d回分も削除されます。"</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="other">"削除される科目: %1$d件"</item>
     </plurals>
@@ -527,6 +534,7 @@
     <string name="entityType_bellSchedule" formatted="false">"時限表"</string>
     <string name="entityType_calendarBreak" formatted="false">"休暇"</string>
     <string name="entityType_exam" formatted="false">"試験"</string>
+    <string name="entityType_grade" formatted="false">"成績"</string>
     <string name="entityType_lesson" formatted="false">"授業"</string>
     <string name="entityType_reminderRule" formatted="false">"リマインダールール"</string>
     <string name="entityType_scheduleOverride" formatted="false">"時間割の変更"</string>
@@ -606,6 +614,33 @@
     <string name="exams_period_in" formatted="false">"期間: %1$s"</string>
     <string name="exams_period_none" formatted="false">"試験はまだありません"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="other">"%1$d回分を追加"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"放課後"</string>
+    <string name="exams_revision_change" formatted="false">"計画を変更"</string>
+    <string name="exams_revision_daysOff" formatted="false">"授業のない日"</string>
+    <string name="exams_revision_empty" formatted="false">"空いた時間に、復習を短い回に分けましょう。"</string>
+    <string name="exams_revision_footer" formatted="false">"復習はタスクに追加され、開始時刻にリマインダーが届きます。計画を変更しても、完了した分は残ります。"</string>
+    <string name="exams_revision_freePeriods" formatted="false">"空き時間"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"終了時刻の上限"</string>
+    <string name="exams_revision_length" formatted="false">"長さ"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="other">"%1$d分"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"試験までに空き時間が見つかりませんでした。上で時間帯を増やしてください。"</string>
+    <string name="exams_revision_plan" formatted="false">"復習を計画"</string>
+    <string name="exams_revision_preview" formatted="false">"復習の計画"</string>
+    <string name="exams_revision_remove" formatted="false">"この回を削除"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="other">"%1$d回"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"復習"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="other">"%1$d回分は試験までに入りきりません。"</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"いつ"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"試験範囲全体"</string>
     <string name="exams_segment_history" formatted="false">"履歴"</string>
     <string name="exams_segment_label" formatted="false">"表示"</string>
     <string name="exams_segment_upcoming" formatted="false">"今後"</string>
@@ -661,6 +696,40 @@
     <string name="export_type_image" formatted="false">"画像"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"表示"</string>
+    <string name="grades_add" formatted="false">"成績を追加"</string>
+    <string name="grades_average" formatted="false">"平均"</string>
+    <plurals name="grades_count">
+        <item quantity="other">"成績%1$d件"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"日付"</string>
+    <string name="grades_editor_delete" formatted="false">"成績を削除"</string>
+    <string name="grades_editor_delete_title" formatted="false">"この成績を削除しますか？"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"成績を保存するには科目を選んでください。"</string>
+    <string name="grades_editor_issue_value" formatted="false">"0〜1000の数値を小数第2位までで入力してください。"</string>
+    <string name="grades_editor_issue_weight" formatted="false">"0.01〜100の比重を入力してください。"</string>
+    <string name="grades_editor_name" formatted="false">"名前"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"テスト、口頭試験、課題"</string>
+    <string name="grades_editor_subject" formatted="false">"科目"</string>
+    <string name="grades_editor_subject_none" formatted="false">"科目を選択"</string>
+    <string name="grades_editor_title_edit" formatted="false">"成績を編集"</string>
+    <string name="grades_editor_title_new" formatted="false">"新しい成績"</string>
+    <string name="grades_editor_unavailable" formatted="false">"この成績はすでに存在しないため、編集できません。"</string>
+    <string name="grades_editor_value" formatted="false">"成績"</string>
+    <string name="grades_editor_weight" formatted="false">"比重"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"比重2の成績は2回分として数えます。"</string>
+    <string name="grades_empty_message" formatted="false">"成績を追加すると、科目ごとの平均が表示されます。"</string>
+    <string name="grades_empty_period" formatted="false">"この期間の成績はありません。"</string>
+    <string name="grades_empty_title" formatted="false">"成績はまだありません"</string>
+    <string name="grades_overall" formatted="false">"全体の平均"</string>
+    <string name="grades_overall_footer" formatted="false">"どの科目も同じ重みで計算します。"</string>
+    <string name="grades_period" formatted="false">"期間"</string>
+    <string name="grades_period_all" formatted="false">"すべて"</string>
+    <string name="grades_period_schoolYear" formatted="false">"年度"</string>
+    <string name="grades_period_term" formatted="false">"今学期"</string>
+    <string name="grades_subjects" formatted="false">"科目"</string>
+    <string name="grades_title" formatted="false">"成績"</string>
+    <string name="grades_untitled" formatted="false">"成績"</string>
+    <string name="grades_weight" formatted="false">"比重 %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"大音量アラームを許可"</string>
     <string name="health_action_allowNotifications" formatted="false">"通知を許可"</string>
     <string name="health_action_openSettings" formatted="false">"設定を開く"</string>
@@ -716,6 +785,24 @@
     <string name="health_timeSensitive_enabled" formatted="false">"許可されています：重要なリマインダーはサイレント モード中でも届きます。"</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"このバージョンのアプリでは利用できません：優先リマインダーは通常の通知として届きます。"</string>
     <string name="health_timeSensitive_title" formatted="false">"優先通知"</string>
+    <plurals name="holidays_add">
+        <item quantity="other">"休みを%1$d件追加"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"時間割に追加済み"</string>
+    <string name="holidays_country" formatted="false">"国"</string>
+    <string name="holidays_footer" formatted="false">"日付はopenholidaysapi.orgとdate.nager.atから取得します。送信するのは国、言語、期間だけです。"</string>
+    <string name="holidays_notSet" formatted="false">"未設定"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"今後12か月の祝日は見つかりませんでした。"</string>
+    <string name="holidays_notice_noSchool" formatted="false">"%1$sの学校の休みの情報はありません。手動で追加してください。"</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"祝日をすべて読み込めませんでした。あとでもう一度お試しください。"</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"学校の休みを読み込めませんでした。あとでもう一度お試しください。"</string>
+    <string name="holidays_open" formatted="false">"自分の国の休みを検索"</string>
+    <string name="holidays_public" formatted="false">"祝日"</string>
+    <string name="holidays_region" formatted="false">"地域"</string>
+    <string name="holidays_regional" formatted="false">"一部の地域や学校のみ"</string>
+    <string name="holidays_results_footer" formatted="false">"日付は学校で確認してください。授業のない日にだけ当たる休みは省かれます。"</string>
+    <string name="holidays_school" formatted="false">"学校の休み"</string>
+    <string name="holidays_title" formatted="false">"休みを検索"</string>
     <string name="import_ai_footer_available" formatted="false">"TabulaはオンデバイスAIを使って、読み取りに自信のないセルを確認します。"</string>
     <string name="import_ai_footer_device" formatted="false">"このデバイスではオンデバイスAIを利用できません。読み込みはそのまま使えます。不確かなセルはご自身で確認してください。"</string>
     <string name="import_ai_footer_language" formatted="false">"オンデバイスAIはまだこの言語に対応していません。読み込みはそのまま使えます。不確かなセルはご自身で確認してください。"</string>
@@ -727,6 +814,35 @@
     <string name="import_ai_status_notEnabled" formatted="false">"オフ"</string>
     <string name="import_ai_status_notReady" formatted="false">"準備中"</string>
     <string name="import_approve_title" formatted="false">"時間割を追加"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"カレンダーファイルが不完全か破損しています。もう一度ダウンロードしてください。"</string>
+    <string name="import_calendar_error_download" formatted="false">"カレンダーを読み込めませんでした。リンクとインターネット接続を確認して、もう一度お試しください。"</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"このカレンダーに授業は見つかりませんでした。終日の予定と過去の年は除外されます。"</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"これはカレンダーファイルではありません。学校でiCal、ICS、または照会用のリンクを探してください。Webページへのリンクは使えません。"</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"このカレンダーは1つの時間割には大きすぎます。期間を短くするか科目を減らして書き出し、もう一度お試しください。"</string>
+    <string name="import_calendar_file" formatted="false">"カレンダーファイル（.ics）"</string>
+    <string name="import_calendar_footer" formatted="false">"多くの大学や学校は、時間割をカレンダーのファイルやリンクで提供しています。その場合、写真は不要です。"</string>
+    <string name="import_calendar_header" formatted="false">"カレンダー"</string>
+    <string name="import_calendar_link" formatted="false">"カレンダーリンク"</string>
+    <string name="import_calendar_link_field" formatted="false">"Webアドレス"</string>
+    <string name="import_calendar_link_footer" formatted="false">"学校のWebサイトでiCal、ICS、または照会用のリンクを探してください。これは一度だけのコピーです。後の変更は自動では反映されません。リンクは保存されません。"</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"このリンクにはユーザ名またはパスワードが含まれています。それらを含まないカレンダーリンクを使ってください。"</string>
+    <string name="import_calendar_link_notALink" formatted="false">"これはWebアドレスではありません。カレンダーのリンク全体を貼り付けてください。"</string>
+    <string name="import_calendar_link_open" formatted="false">"カレンダーを開く"</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="other">"終日の予定%1$d件を除外しました。"</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"時刻はタイムゾーン%1$sからお使いのタイムゾーンに変換しました。確認してください。"</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"%1$sから%2$sまでの授業だけを読み込みました。"</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="other">"深夜0時をまたぐ予定%1$d件を除外しました。"</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"カレンダーが不明なタイムゾーンを使っているため、時刻は変換されていません。確認してください。"</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="other">"名前、開始、終了のいずれかがない予定%1$d件を除外しました。"</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="other">"%1$d件の予定は、毎月など対応していない繰り返し方です。最初の日付だけを読み込みました。"</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"「設定」でTabulaにカメラへのアクセスを許可するか、代わりに写真やファイルを選んでください。"</string>
     <string name="import_capture_ai" formatted="false">"このデバイス上のAIを使用"</string>
     <string name="import_capture_file" formatted="false">"ファイルを選択"</string>
@@ -750,7 +866,7 @@
     <string name="import_edit_remove" formatted="false">"授業を削除"</string>
     <string name="import_edit_title" formatted="false">"授業を編集"</string>
     <string name="import_edit_why" formatted="false">"確認が必要な理由"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"写真またはPDFから読み込む…"</string>
+    <string name="import_entry_any" formatted="false">"写真・PDF・カレンダーから読み込む…"</string>
     <string name="import_error_camera" formatted="false">"カメラが停止しました。もう一度試すか、写真を選んでください。"</string>
     <string name="import_error_noLessons" formatted="false">"授業が見つかりませんでした。時間割全体をもっと鮮明に撮影してください。"</string>
     <string name="import_error_noText" formatted="false">"文字が見つかりませんでした。明るい場所で、正面から時間割全体が入るように撮影してください。"</string>
@@ -764,7 +880,6 @@
     <string name="import_field_subject" formatted="false">"科目"</string>
     <string name="import_field_teacher" formatted="false">"先生"</string>
     <string name="import_image_a11y" formatted="false">"時間割の画像"</string>
-    <string name="import_menu_photo" formatted="false">"写真から読み込む…"</string>
     <string name="import_notice_emptyInput" formatted="false">"文字を認識できませんでした。"</string>
     <string name="import_notice_endTimesInferred" formatted="false">"終了時刻は開始時刻から推定しました。"</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"読み取れない曜日があったため、授業が抜けているか、違う曜日に入っている可能性があります。画像と見比べてください。"</string>
@@ -844,6 +959,11 @@
     <string name="intent_param_exam" formatted="false">"試験"</string>
     <string name="intent_param_task" formatted="false">"タスク"</string>
     <string name="intent_param_timetable" formatted="false">"時間割"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"すべてのリマインダー"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"この集中モード中に届くTabulaのリマインダーを選びます。"</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"試験のみ"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"リマインダーなし"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"許可するリマインダー"</string>
     <string name="intent_selectTimetable_description" formatted="false">"このウィジェットに表示する時間割を選択します。選択しない場合はアクティブな時間割を表示します。"</string>
     <string name="intent_selectTimetable_title" formatted="false">"時間割を選択"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"Tabulaで使用中"</string>
@@ -911,8 +1031,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"サンプルを開く"</string>
     <string name="onboarding_start_import" formatted="false">"共有された時間割を読み込む…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"QRコードを読み取るか、コードを入力するか、リンクをペーストします。"</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"写真またはPDFから読み込む…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"時間割の画像をスキャンするか選んでください。"</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"時間割の写真をスキャンまたは選択するか、カレンダーのファイルやリンクを開きます。"</string>
     <string name="onboarding_start_lookAround" formatted="false">"まずは見てみる"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"学校の種類に合わせたサンプル時間割（いつでも削除できます）"</string>
     <string name="onboarding_start_setUp" formatted="false">"自分の時間割を設定"</string>
@@ -1079,6 +1198,9 @@
         <item quantity="other">"明日の持ち物が%1$d点あります。まず%2$s"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"教室 %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"%1$sの%2$s〜%3$sに復習"</string>
+    <string name="reminder_study_today" formatted="false">"%1$s〜%2$sに復習"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"明日%1$s〜%2$sに復習"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="other">"期限は%1$d日後（%2$s）"</item>
     </plurals>
@@ -1237,10 +1359,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"この日の別の変更に置き換えられます。"</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"この変更は新しいバージョンのTabulaのもので、無視されます。"</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabulaはオープンソースのフォント、記号、ライブラリを使用しています。ライセンス表示は以下のとおりです。"</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabulaは他社製のライブラリを含んでいません。"</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"休みの日付には[OpenHolidays](https://www.openholidaysapi.org)の情報が含まれ、[Open Database License（ODbL）1.0](https://opendatacommons.org/licenses/odbl/1-0/)のもとで提供されています。その他の祝日は[Nager.Date](https://date.nager.at)（MITライセンス）の情報です。"</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"謝辞"</string>
     <string name="settings_about_build" formatted="false">"ビルド"</string>
     <string name="settings_about_feedback" formatted="false">"フィードバックを送信"</string>
     <string name="settings_about_privacy_body" formatted="false">"時間割はあなたのデバイスに保存され、Google ドライブ同期をオンにした場合はあなた自身のGoogle ドライブの非公開のアプリ用フォルダにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"</string>
+    <string name="settings_about_privacy_online" formatted="false">"休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは入力したときにだけ開き、保存することはありません。"</string>
     <string name="settings_about_privacy_title" formatted="false">"プライバシー"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"プライバシーポリシー"</string>
     <string name="settings_about_rate" formatted="false">"Tabulaを評価"</string>
@@ -1350,7 +1475,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"利用できません"</string>
     <string name="settings_import_ai_header" formatted="false">"オンデバイスAI"</string>
     <string name="settings_import_ai_status" formatted="false">"状態"</string>
-    <string name="settings_import_footer" formatted="false">"印刷された時間割、スクリーンショット、PDFを読み込みます。"</string>
+    <string name="settings_import_footer" formatted="false">"印刷した時間割、スクリーンショット、PDFを読み取るか、カレンダーのファイルやリンクを開きます。"</string>
     <string name="settings_import_model_download" formatted="false">"ダウンロード"</string>
     <string name="settings_import_model_explanation" formatted="false">"このデバイス上で動作する小さな言語モデルで、あらゆる言語の時間割の読み取りを助けます。"</string>
     <string name="settings_import_model_footer" formatted="false">"ダウンロードは選択した場合のみ行われます。Wi-Fiの利用をおすすめします。画像がこのデバイスの外に出ることはありません。"</string>
@@ -1378,6 +1503,23 @@
     <string name="settings_profile_other" formatted="false">"その他"</string>
     <string name="settings_profile_secondary" formatted="false">"中学校・高校"</string>
     <string name="settings_profile_university" formatted="false">"大学・専門学校"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"iPhone全体を消音する"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"AppはiPhoneを消音できません。スケジュールを設定した集中モードならできます。"</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"設定アプリを開いて「集中モード」をタップし、モードを選ぶか作成します。"</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"授業の時間をスケジュールに追加します。"</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"「集中モードフィルタ」でTabulaを追加し、届けてよいリマインダーを選びます。"</string>
+    <string name="settings_quiet_footer" formatted="false">"リマインダーは授業が終わるまで待ちます。タスクや試験のリマインダーで、それまで待てないものは授業の開始時に届きます。次の授業の前に休み時間がない場合、その授業のリマインダーはスキップされます。大音量アラームは鳴ります。"</string>
+    <string name="settings_quiet_phone_access" formatted="false">"AndroidでTabulaにサイレント モードの使用を許可する必要があります。次のページでTabulaを選んでください。Tabulaは自分のスケジュールだけを切り替え、ほかの設定は変更しません。"</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"サイレント モードへのアクセスを許可"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Androidの設定によりTabulaが正確な時刻に切り替えられないため、スマートフォンは静かになりません。Tabulaにアラームとリマインダーを許可してください。"</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"アラームとリマインダーを許可"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"サイレント モードは授業の開始時にオンになり、終了時にオフになります。大音量アラームは鳴ります。自分でオフにした場合は、次の授業までオフのままです。この設定はこのスマートフォンだけに適用されます。"</string>
+    <string name="settings_quiet_phone_header" formatted="false">"このスマートフォンを静かにする"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"授業中はサイレント モード"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"授業"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"時間割の授業中"</string>
+    <string name="settings_quiet_title" formatted="false">"授業中は静かに"</string>
+    <string name="settings_quiet_toggle" formatted="false">"授業中はリマインダーを保留"</string>
     <string name="settings_reminder_health_title" formatted="false">"リマインダーの確認"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"スマートフォンがマナーモードでもサイレント モード中でも、目覚まし時計のように鳴ります。許可が必要で、Proの機能です。"</string>
     <string name="settings_reminders_alarm_title" formatted="false">"大音量アラーム"</string>
@@ -1489,6 +1631,9 @@
         <item quantity="other">"記録した%1$d件の欠席も削除されます。"</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"置き換える"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="other">"%1$d件の成績も削除されます。"</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"「%1$s」とその授業・科目・時限表が削除されます。課題と試験は残ります。先にデータのコピーが「設定」›「バックアップ」に保存されます。"</string>
     <string name="share_preview_replace_title" formatted="false">"「%1$s」を置き換えますか？"</string>
     <plurals name="share_preview_subjects">
@@ -1588,6 +1733,7 @@
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"前の月"</string>
     <string name="system_refresh" formatted="false">"更新"</string>
+    <string name="system_search" formatted="false">"検索"</string>
     <string name="system_sheet" formatted="false">"シート"</string>
     <string name="system_sidebar" formatted="false">"サイドバー"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"完了"</string>
@@ -1647,6 +1793,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"繰り返す期限"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"曜日を選ばない場合は、期限の曜日が使われます。"</string>
     <string name="tasks_editor_section_due" formatted="false">"期限"</string>
+    <string name="tasks_editor_study_end" formatted="false">"終了"</string>
+    <string name="tasks_editor_study_start" formatted="false">"開始"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"サブタスクを追加"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"完了"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"新しいサブタスク"</string>
@@ -1679,6 +1827,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"期限のある大きな課題"</string>
     <string name="tasks_kind_homework" formatted="false">"宿題"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"授業のための課題"</string>
+    <string name="tasks_kind_study" formatted="false">"復習"</string>
     <string name="tasks_kind_todo" formatted="false">"やること"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"個人的なメモ"</string>
     <string name="tasks_options" formatted="false">"絞り込みと並べ替え"</string>

@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">uk</string>
+    <string name="a11y_grades_average" formatted="false">"середній бал %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"позначено як пропущене"</string>
     <string name="a11y_lesson_added" formatted="false">"додатковий урок"</string>
     <string name="a11y_lesson_bring" formatted="false">"взяти: %1$s"</string>
@@ -336,6 +337,12 @@
         <item quantity="one">"Буде видалено: %1$d зміну на один день"</item>
         <item quantity="other">"Буде видалено: %1$d зміни на один день"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="few">"Буде видалено: %1$d оцінки"</item>
+        <item quantity="many">"Буде видалено: %1$d оцінок"</item>
+        <item quantity="one">"Буде видалено: %1$d оцінка"</item>
+        <item quantity="other">"Буде видалено: %1$d оцінки"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="few">"Буде видалено: %1$d уроки"</item>
         <item quantity="many">"Буде видалено: %1$d уроків"</item>
@@ -367,6 +374,12 @@
         <item quantity="other">"Залишаться без зв’язку: %1$d завдання"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"Що відбудеться"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="few">"Також буде видалено %1$d невиконані блоки підготовки."</item>
+        <item quantity="many">"Також буде видалено %1$d невиконаних блоків підготовки."</item>
+        <item quantity="one">"Також буде видалено %1$d невиконаний блок підготовки."</item>
+        <item quantity="other">"Також буде видалено %1$d невиконаного блоку підготовки."</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="few">"Буде видалено: %1$d предмети"</item>
         <item quantity="many">"Буде видалено: %1$d предметів"</item>
@@ -590,6 +603,7 @@
     <string name="entityType_bellSchedule" formatted="false">"Розклад дзвінків"</string>
     <string name="entityType_calendarBreak" formatted="false">"Канікули"</string>
     <string name="entityType_exam" formatted="false">"Іспит"</string>
+    <string name="entityType_grade" formatted="false">"Оцінка"</string>
     <string name="entityType_lesson" formatted="false">"Урок"</string>
     <string name="entityType_reminderRule" formatted="false">"Правило нагадування"</string>
     <string name="entityType_scheduleOverride" formatted="false">"Зміна розкладу"</string>
@@ -672,6 +686,45 @@
     <string name="exams_period_in" formatted="false">"У період: %1$s"</string>
     <string name="exams_period_none" formatted="false">"Іспитів ще немає"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="few">"Додати %1$d блоки"</item>
+        <item quantity="many">"Додати %1$d блоків"</item>
+        <item quantity="one">"Додати %1$d блок"</item>
+        <item quantity="other">"Додати %1$d блоку"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"Після уроків"</string>
+    <string name="exams_revision_change" formatted="false">"Змінити план"</string>
+    <string name="exams_revision_daysOff" formatted="false">"Вихідні дні"</string>
+    <string name="exams_revision_empty" formatted="false">"Розділіть підготовку на короткі блоки у вільний час."</string>
+    <string name="exams_revision_footer" formatted="false">"Блоки додаються до ваших завдань із нагадуванням на початку кожного. Після зміни плану виконані блоки залишаються."</string>
+    <string name="exams_revision_freePeriods" formatted="false">"Вікна"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"Закінчити до"</string>
+    <string name="exams_revision_length" formatted="false">"Тривалість"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="few">"%1$d хвилини"</item>
+        <item quantity="many">"%1$d хвилин"</item>
+        <item quantity="one">"%1$d хвилина"</item>
+        <item quantity="other">"%1$d хвилини"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"Перед іспитом не знайдено вільного часу. Дозвольте вище більше варіантів."</string>
+    <string name="exams_revision_plan" formatted="false">"Спланувати підготовку"</string>
+    <string name="exams_revision_preview" formatted="false">"Ваш план"</string>
+    <string name="exams_revision_remove" formatted="false">"Вилучити блок"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="few">"%1$d блоки"</item>
+        <item quantity="many">"%1$d блоків"</item>
+        <item quantity="one">"%1$d блок"</item>
+        <item quantity="other">"%1$d блоку"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"Підготовка"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="few">"%1$d блоки не вміщуються до іспиту."</item>
+        <item quantity="many">"%1$d блоків не вміщуються до іспиту."</item>
+        <item quantity="one">"%1$d блок не вміщується до іспиту."</item>
+        <item quantity="other">"%1$d блоку не вміщується до іспиту."</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"Коли"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"Увесь іспит"</string>
     <string name="exams_segment_history" formatted="false">"Історія"</string>
     <string name="exams_segment_label" formatted="false">"Показати"</string>
     <string name="exams_segment_upcoming" formatted="false">"Майбутні"</string>
@@ -733,6 +786,43 @@
     <string name="export_type_image" formatted="false">"Зображення"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"Вигляд"</string>
+    <string name="grades_add" formatted="false">"Додати оцінку"</string>
+    <string name="grades_average" formatted="false">"Середній бал"</string>
+    <plurals name="grades_count">
+        <item quantity="few">"%1$d оцінки"</item>
+        <item quantity="many">"%1$d оцінок"</item>
+        <item quantity="one">"%1$d оцінка"</item>
+        <item quantity="other">"%1$d оцінки"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"Дата"</string>
+    <string name="grades_editor_delete" formatted="false">"Видалити оцінку"</string>
+    <string name="grades_editor_delete_title" formatted="false">"Видалити цю оцінку?"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"Виберіть предмет, щоб зберегти оцінку."</string>
+    <string name="grades_editor_issue_value" formatted="false">"Введіть число від 0 до 1000 не більше ніж із двома знаками після коми."</string>
+    <string name="grades_editor_issue_weight" formatted="false">"Введіть вагу від 0,01 до 100."</string>
+    <string name="grades_editor_name" formatted="false">"Назва"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"Контрольна, усна відповідь, проєкт"</string>
+    <string name="grades_editor_subject" formatted="false">"Предмет"</string>
+    <string name="grades_editor_subject_none" formatted="false">"Виберіть предмет"</string>
+    <string name="grades_editor_title_edit" formatted="false">"Редагувати оцінку"</string>
+    <string name="grades_editor_title_new" formatted="false">"Нова оцінка"</string>
+    <string name="grades_editor_unavailable" formatted="false">"Цю оцінку не можна редагувати, бо її вже не існує."</string>
+    <string name="grades_editor_value" formatted="false">"Оцінка"</string>
+    <string name="grades_editor_weight" formatted="false">"Вага"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"Оцінка з вагою 2 враховується двічі."</string>
+    <string name="grades_empty_message" formatted="false">"Додайте оцінки, щоб бачити середній бал із кожного предмета."</string>
+    <string name="grades_empty_period" formatted="false">"У цьому періоді немає оцінок."</string>
+    <string name="grades_empty_title" formatted="false">"Ще немає оцінок"</string>
+    <string name="grades_overall" formatted="false">"Загальний середній бал"</string>
+    <string name="grades_overall_footer" formatted="false">"Кожен предмет враховується однаково."</string>
+    <string name="grades_period" formatted="false">"Період"</string>
+    <string name="grades_period_all" formatted="false">"Усі"</string>
+    <string name="grades_period_schoolYear" formatted="false">"Навчальний рік"</string>
+    <string name="grades_period_term" formatted="false">"Цей період"</string>
+    <string name="grades_subjects" formatted="false">"Предмети"</string>
+    <string name="grades_title" formatted="false">"Оцінки"</string>
+    <string name="grades_untitled" formatted="false">"Оцінка"</string>
+    <string name="grades_weight" formatted="false">"Вага %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"Дозволити гучні будильники"</string>
     <string name="health_action_allowNotifications" formatted="false">"Дозволити сповіщення"</string>
     <string name="health_action_openSettings" formatted="false">"Відкрити Налаштування"</string>
@@ -788,6 +878,27 @@
     <string name="health_timeSensitive_enabled" formatted="false">"Дозволено: важливі нагадування можуть пробиватися крізь режим «Не турбувати»."</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"Недоступно в цій версії застосунку: пріоритетні нагадування надходять як звичайні."</string>
     <string name="health_timeSensitive_title" formatted="false">"Пріоритетні"</string>
+    <plurals name="holidays_add">
+        <item quantity="few">"Додати %1$d періоди канікул"</item>
+        <item quantity="many">"Додати %1$d періодів канікул"</item>
+        <item quantity="one">"Додати %1$d період канікул"</item>
+        <item quantity="other">"Додати %1$d періоду канікул"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"Уже є у вашому розкладі"</string>
+    <string name="holidays_country" formatted="false">"Країна"</string>
+    <string name="holidays_footer" formatted="false">"Дати надходять з openholidaysapi.org і date.nager.at. Надсилаються лише країна, мова та період."</string>
+    <string name="holidays_notSet" formatted="false">"Не задано"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"Свят на наступні 12 місяців не знайдено."</string>
+    <string name="holidays_notice_noSchool" formatted="false">"Для країни %1$s немає даних про шкільні канікули. Додайте їх вручну."</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"Не вдалося повністю завантажити свята. Спробуйте пізніше."</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"Не вдалося завантажити шкільні канікули. Спробуйте пізніше."</string>
+    <string name="holidays_open" formatted="false">"Знайти канікули для моєї країни"</string>
+    <string name="holidays_public" formatted="false">"Свята"</string>
+    <string name="holidays_region" formatted="false">"Регіон"</string>
+    <string name="holidays_regional" formatted="false">"Не для всіх регіонів або шкіл"</string>
+    <string name="holidays_results_footer" formatted="false">"Перевірте дати у своїй школі. Вихідні, що припадають лише на дні без уроків, пропущено."</string>
+    <string name="holidays_school" formatted="false">"Шкільні канікули"</string>
+    <string name="holidays_title" formatted="false">"Знайти канікули"</string>
     <string name="import_ai_footer_available" formatted="false">"Tabula використовує ШІ на пристрої, щоб перевірити клітинки, у яких не впевнена."</string>
     <string name="import_ai_footer_device" formatted="false">"ШІ на пристрої недоступний на цьому пристрої. Імпорт однаково працює; непевні клітинки ви перевіряєте самі."</string>
     <string name="import_ai_footer_language" formatted="false">"ШІ на пристрої ще не підтримує цю мову. Імпорт однаково працює; непевні клітинки ви перевіряєте самі."</string>
@@ -799,6 +910,47 @@
     <string name="import_ai_status_notEnabled" formatted="false">"Вимкнена"</string>
     <string name="import_ai_status_notReady" formatted="false">"Готується"</string>
     <string name="import_approve_title" formatted="false">"Додати розклад"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"Файл календаря неповний або пошкоджений. Завантажте його знову."</string>
+    <string name="import_calendar_error_download" formatted="false">"Не вдалося завантажити календар. Перевірте посилання та з’єднання з інтернетом і спробуйте ще раз."</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"У цьому календарі не знайдено уроків. Події на весь день і минулі роки пропускаються."</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"Це не файл календаря. Пошукайте на сайті закладу посилання iCal, ICS або посилання для підписки. Посилання на вебсторінку не працює."</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"Цей календар завеликий для одного розкладу. Експортуйте коротший період або менше курсів і спробуйте ще раз."</string>
+    <string name="import_calendar_file" formatted="false">"Файл календаря (.ics)"</string>
+    <string name="import_calendar_footer" formatted="false">"Багато університетів і шкіл пропонують розклад як файл або посилання календаря. Тоді фото не потрібне."</string>
+    <string name="import_calendar_header" formatted="false">"Календар"</string>
+    <string name="import_calendar_link" formatted="false">"Посилання на календар"</string>
+    <string name="import_calendar_link_field" formatted="false">"Вебадреса"</string>
+    <string name="import_calendar_link_footer" formatted="false">"Пошукайте на сайті закладу посилання iCal, ICS або посилання для підписки. Це одноразова копія: пізніші зміни самі не з’являться. Посилання не зберігається."</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"Це посилання містить ім’я користувача або пароль. Використайте посилання на календар без них."</string>
+    <string name="import_calendar_link_notALink" formatted="false">"Це не вебадреса. Вставте повне посилання на календар."</string>
+    <string name="import_calendar_link_open" formatted="false">"Відкрити календар"</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="few">"Пропущено %1$d події на весь день."</item>
+        <item quantity="many">"Пропущено %1$d подій на весь день."</item>
+        <item quantity="one">"Пропущено %1$d подію на весь день."</item>
+        <item quantity="other">"Пропущено %1$d події на весь день."</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"Час перераховано з часового поясу %1$s у ваш. Перевірте його."</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"Імпортовано лише уроки з %1$s по %2$s."</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="few">"Пропущено %1$d події, що тривають після півночі."</item>
+        <item quantity="many">"Пропущено %1$d подій, що тривають після півночі."</item>
+        <item quantity="one">"Пропущено %1$d подію, що триває після півночі."</item>
+        <item quantity="other">"Пропущено %1$d події, що триває після півночі."</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"Календар використовує невідомий часовий пояс, тому час не перераховано. Перевірте його."</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="few">"Пропущено %1$d події без назви, початку або кінця."</item>
+        <item quantity="many">"Пропущено %1$d подій без назви, початку або кінця."</item>
+        <item quantity="one">"Пропущено %1$d подію без назви, початку або кінця."</item>
+        <item quantity="other">"Пропущено %1$d події без назви, початку або кінця."</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="few">"%1$d події повторюються непідтримуваним способом, наприклад щомісяця. Імпортовано лише їхні перші дати."</item>
+        <item quantity="many">"%1$d подій повторюються непідтримуваним способом, наприклад щомісяця. Імпортовано лише їхні перші дати."</item>
+        <item quantity="one">"%1$d подія повторюється непідтримуваним способом, наприклад щомісяця. Імпортовано лише її першу дату."</item>
+        <item quantity="other">"%1$d події повторюється непідтримуваним способом, наприклад щомісяця. Імпортовано лише перші дати."</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"Дозвольте Tabula доступ до камери в Налаштуваннях або виберіть фото чи файл."</string>
     <string name="import_capture_ai" formatted="false">"Використовує ШІ на цьому пристрої"</string>
     <string name="import_capture_file" formatted="false">"Вибрати файл"</string>
@@ -825,7 +977,7 @@
     <string name="import_edit_remove" formatted="false">"Видалити урок"</string>
     <string name="import_edit_title" formatted="false">"Редагувати урок"</string>
     <string name="import_edit_why" formatted="false">"Чому варто перевірити"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"Імпортувати з фото або PDF…"</string>
+    <string name="import_entry_any" formatted="false">"Імпорт із фото, PDF або календаря…"</string>
     <string name="import_error_camera" formatted="false">"Камера зупинилася. Спробуйте ще раз або виберіть фото."</string>
     <string name="import_error_noLessons" formatted="false">"Уроків не знайдено. Спробуйте чіткіше фото всього розкладу."</string>
     <string name="import_error_noText" formatted="false">"Текст не знайдено. Фотографуйте прямо, при доброму освітленні, щоб увесь розклад був у кадрі."</string>
@@ -839,7 +991,6 @@
     <string name="import_field_subject" formatted="false">"Предмет"</string>
     <string name="import_field_teacher" formatted="false">"Учитель"</string>
     <string name="import_image_a11y" formatted="false">"Зображення вашого розкладу"</string>
-    <string name="import_menu_photo" formatted="false">"Імпортувати з фото…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Текст не розпізнано."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Час закінчення обчислено з часу початку."</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"Назву одного дня не вдалося розпізнати, тому деяких уроків може бракувати або вони можуть бути не в той день. Порівняйте із зображенням."</string>
@@ -931,6 +1082,11 @@
     <string name="intent_param_exam" formatted="false">"Іспит"</string>
     <string name="intent_param_task" formatted="false">"Завдання"</string>
     <string name="intent_param_timetable" formatted="false">"Розклад"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"Усі нагадування"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"Виберіть, які нагадування Tabula можуть надходити під час цього режиму зосередження."</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"Лише іспити"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"Без нагадувань"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"Дозволені нагадування"</string>
     <string name="intent_selectTimetable_description" formatted="false">"Виберіть, який розклад показує цей віджет. Без вибору він показує активний розклад."</string>
     <string name="intent_selectTimetable_title" formatted="false">"Вибрати розклад"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"Активний у Tabula"</string>
@@ -1004,8 +1160,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Відкрити зразок"</string>
     <string name="onboarding_start_import" formatted="false">"Імпортувати поширений розклад…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Відскануйте QR-код, введіть код або вставте посилання."</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"Імпортувати з фото або PDF…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Відскануйте або виберіть зображення розкладу."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Відскануйте або виберіть зображення розкладу чи відкрийте файл або посилання календаря."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Просто подивитися"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Зразок розкладу для вашого типу закладу, який можна будь-коли видалити"</string>
     <string name="onboarding_start_setUp" formatted="false">"Налаштувати мій розклад"</string>
@@ -1199,6 +1354,9 @@
         <item quantity="other">"%1$d речі зібрати на завтра, спершу %2$s"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"Кабінет %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"Підготовка %1$s з %2$s до %3$s"</string>
+    <string name="reminder_study_today" formatted="false">"Підготовка з %1$s до %2$s"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"Завтра підготовка з %1$s до %2$s"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="few">"Термін через %1$d дні (%2$s)"</item>
         <item quantity="many">"Термін через %1$d днів (%2$s)"</item>
@@ -1393,10 +1551,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"Іншу зміну на цей день замінює ця."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ця зміна походить із новішої версії Tabula й ігнорується."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula використовує шрифти, символи та бібліотеки з відкритим кодом. Їхні ліцензійні повідомлення наведено нижче."</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula не містить сторонніх бібліотек."</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"Дати канікул містять інформацію з [OpenHolidays](https://www.openholidaysapi.org), доступну за ліцензією [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Інші свята взято з [Nager.Date](https://date.nager.at) (ліцензія MIT)."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Подяки"</string>
     <string name="settings_about_build" formatted="false">"Збірка"</string>
     <string name="settings_about_feedback" formatted="false">"Надіслати відгук"</string>
     <string name="settings_about_privacy_body" formatted="false">"Ваші розклади залишаються на вашому пристрої, а якщо ви ввімкнете синхронізацію з Google Диском, то й у приватній теці застосунку на вашому Google Диску. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите, і ніколи не зберігається."</string>
     <string name="settings_about_privacy_title" formatted="false">"Конфіденційність"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Політика конфіденційності"</string>
     <string name="settings_about_rate" formatted="false">"Оцінити Tabula"</string>
@@ -1515,7 +1676,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"Недоступно"</string>
     <string name="settings_import_ai_header" formatted="false">"ШІ на пристрої"</string>
     <string name="settings_import_ai_status" formatted="false">"Стан"</string>
-    <string name="settings_import_footer" formatted="false">"Зчитайте надрукований розклад, знімок екрана або PDF."</string>
+    <string name="settings_import_footer" formatted="false">"Зчитайте надрукований розклад, знімок екрана чи PDF або відкрийте файл чи посилання календаря."</string>
     <string name="settings_import_model_download" formatted="false">"Завантажити"</string>
     <string name="settings_import_model_explanation" formatted="false">"Невелика мовна модель, що працює на цьому пристрої і допомагає читати розклади будь-якою мовою."</string>
     <string name="settings_import_model_footer" formatted="false">"Її буде завантажено, лише коли ви вирішите, бажано через Wi-Fi. Ваші зображення ніколи не залишають цей пристрій."</string>
@@ -1543,6 +1704,23 @@
     <string name="settings_profile_other" formatted="false">"Інше"</string>
     <string name="settings_profile_secondary" formatted="false">"Середня школа / ліцей"</string>
     <string name="settings_profile_university" formatted="false">"Університет / коледж"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"Вимкнення звуку на всьому iPhone"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"Застосунки не можуть вимкнути звук iPhone. Це може зробити зосередження з розкладом:"</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"Відкрийте програму «Параметри», торкніть «Зосередження» й виберіть або створіть режим."</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"Додайте розклад із годинами навчання."</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"У фільтрах зосередження додайте Tabula й виберіть, які нагадування можуть надходити."</string>
+    <string name="settings_quiet_footer" formatted="false">"Нагадування чекають до кінця уроку. Нагадування про завдання або іспит, яке не може чекати так довго, надходить на початку уроку. Нагадування про наступний урок пропускається, якщо перед ним немає перерви. Гучні будильники все одно дзвонять."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android має дозволити Tabula користуватися режимом «Не турбувати»: на наступній сторінці виберіть Tabula. Застосунок перемикає лише власний розклад і не змінює інших налаштувань."</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"Дозволити доступ до «Не турбувати»"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Android не дає Tabula перемикати режим у точний час, тому звук не вимикається. Дозвольте для Tabula будильники й нагадування."</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"Дозволити будильники й нагадування"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"Режим «Не турбувати» вмикається на початку уроку й вимикається наприкінці. Гучні будильники все одно дзвонять. Якщо вимкнути його вручну, він залишиться вимкненим до наступного уроку. Це налаштування діє лише на цьому телефоні."</string>
+    <string name="settings_quiet_phone_header" formatted="false">"Вимкнути звук на цьому телефоні"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"«Не турбувати» під час уроків"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"Уроки"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"Під час уроків у вашому розкладі"</string>
+    <string name="settings_quiet_title" formatted="false">"Тиша під час уроків"</string>
+    <string name="settings_quiet_toggle" formatted="false">"Відкладати нагадування під час уроків"</string>
     <string name="settings_reminder_health_title" formatted="false">"Перевірка нагадувань"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"Дзвонить як будильник, навіть коли телефон у беззвучному режимі або в режимі «Не турбувати». Потребує вашого дозволу й належить до Pro."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Гучний будильник"</string>
@@ -1699,6 +1877,12 @@
         <item quantity="other">"Також буде видалено %1$d записаного пропуску."</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"Замінити"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="few">"Також буде видалено %1$d оцінки."</item>
+        <item quantity="many">"Також буде видалено %1$d оцінок."</item>
+        <item quantity="one">"Також буде видалено %1$d оцінку."</item>
+        <item quantity="other">"Також буде видалено %1$d оцінки."</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"«%1$s» буде видалено разом з уроками, предметами та розкладами дзвінків. Його завдання й контрольні залишаться. Спершу копію ваших даних буде збережено в Параметри › Резервна копія."</string>
     <string name="share_preview_replace_title" formatted="false">"Замінити «%1$s»?"</string>
     <plurals name="share_preview_subjects">
@@ -1822,6 +2006,7 @@
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Попередній місяць"</string>
     <string name="system_refresh" formatted="false">"Оновити"</string>
+    <string name="system_search" formatted="false">"Пошук"</string>
     <string name="system_sheet" formatted="false">"Аркуш"</string>
     <string name="system_sidebar" formatted="false">"Бічна панель"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"виконано"</string>
@@ -1896,6 +2081,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"Повторювати до"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"Якщо не вибрано жодного дня, використовується день тижня з терміну."</string>
     <string name="tasks_editor_section_due" formatted="false">"Термін"</string>
+    <string name="tasks_editor_study_end" formatted="false">"Завершення"</string>
+    <string name="tasks_editor_study_start" formatted="false">"Початок"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"Додати підзавдання"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"Готово"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"Нове підзавдання"</string>
@@ -1928,6 +2115,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"Більша робота з терміном"</string>
     <string name="tasks_kind_homework" formatted="false">"Домашнє завдання"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"Робота до уроку"</string>
+    <string name="tasks_kind_study" formatted="false">"Підготовка"</string>
     <string name="tasks_kind_todo" formatted="false">"Справа"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"Особисте нагадування"</string>
     <string name="tasks_options" formatted="false">"Фільтр і сортування"</string>

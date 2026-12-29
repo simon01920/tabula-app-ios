@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">sr</string>
+    <string name="a11y_grades_average" formatted="false">"просек %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"означено као изостанак"</string>
     <string name="a11y_lesson_added" formatted="false">"додатни час"</string>
     <string name="a11y_lesson_bring" formatted="false">"понети: %1$s"</string>
@@ -323,6 +324,11 @@
         <item quantity="one">"Биће обрисана: %1$d измена за један дан"</item>
         <item quantity="other">"Биће обрисано: %1$d измена за један дан"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="few">"Биће обрисане: %1$d оцене"</item>
+        <item quantity="one">"Биће обрисана: %1$d оцена"</item>
+        <item quantity="other">"Биће обрисано: %1$d оцена"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="few">"Биће обрисана: %1$d часа"</item>
         <item quantity="one">"Биће обрисан: %1$d час"</item>
@@ -349,6 +355,11 @@
         <item quantity="other">"Остаје без везе: %1$d задатака"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"Шта ће се десити"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="few">"Биће обрисана и %1$d незавршена блока учења."</item>
+        <item quantity="one">"Биће обрисан и %1$d незавршен блок учења."</item>
+        <item quantity="other">"Биће обрисано и %1$d незавршених блокова учења."</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="few">"Биће обрисана: %1$d предмета"</item>
         <item quantity="one">"Биће обрисан: %1$d предмет"</item>
@@ -569,6 +580,7 @@
     <string name="entityType_bellSchedule" formatted="false">"Распоред звона"</string>
     <string name="entityType_calendarBreak" formatted="false">"Распуст"</string>
     <string name="entityType_exam" formatted="false">"Испит"</string>
+    <string name="entityType_grade" formatted="false">"Оцена"</string>
     <string name="entityType_lesson" formatted="false">"Час"</string>
     <string name="entityType_reminderRule" formatted="false">"Правило подсетника"</string>
     <string name="entityType_scheduleOverride" formatted="false">"Измена распореда"</string>
@@ -650,6 +662,41 @@
     <string name="exams_period_in" formatted="false">"У периоду: %1$s"</string>
     <string name="exams_period_none" formatted="false">"Још нема испита"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="few">"Додај %1$d блока"</item>
+        <item quantity="one">"Додај %1$d блок"</item>
+        <item quantity="other">"Додај %1$d блокова"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"После школе"</string>
+    <string name="exams_revision_change" formatted="false">"Промени план"</string>
+    <string name="exams_revision_daysOff" formatted="false">"Нерадни дани"</string>
+    <string name="exams_revision_empty" formatted="false">"Поделите учење на кратке блокове у слободно време."</string>
+    <string name="exams_revision_footer" formatted="false">"Блокови се додају у ваше задатке, са подсетником на почетку сваког. Када промените план, завршени блокови остају."</string>
+    <string name="exams_revision_freePeriods" formatted="false">"Слободни часови"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"Заврши до"</string>
+    <string name="exams_revision_length" formatted="false">"Трајање"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="few">"%1$d минута"</item>
+        <item quantity="one">"%1$d минут"</item>
+        <item quantity="other">"%1$d минута"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"Пре испита нема слободног времена. Дозволите више термина изнад."</string>
+    <string name="exams_revision_plan" formatted="false">"Испланирај учење"</string>
+    <string name="exams_revision_preview" formatted="false">"Ваш план"</string>
+    <string name="exams_revision_remove" formatted="false">"Уклони блок"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="few">"%1$d блока"</item>
+        <item quantity="one">"%1$d блок"</item>
+        <item quantity="other">"%1$d блокова"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"Учење"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="few">"%1$d блока не могу да стану пре испита."</item>
+        <item quantity="one">"%1$d блок не може да стане пре испита."</item>
+        <item quantity="other">"%1$d блокова не може да стане пре испита."</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"Када"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"Цео испит"</string>
     <string name="exams_segment_history" formatted="false">"Историја"</string>
     <string name="exams_segment_label" formatted="false">"Прикажи"</string>
     <string name="exams_segment_upcoming" formatted="false">"Предстојећи"</string>
@@ -709,6 +756,42 @@
     <string name="export_type_image" formatted="false">"Слика"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"Приказ"</string>
+    <string name="grades_add" formatted="false">"Додај оцену"</string>
+    <string name="grades_average" formatted="false">"Просек"</string>
+    <plurals name="grades_count">
+        <item quantity="few">"%1$d оцене"</item>
+        <item quantity="one">"%1$d оцена"</item>
+        <item quantity="other">"%1$d оцена"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"Датум"</string>
+    <string name="grades_editor_delete" formatted="false">"Обриши оцену"</string>
+    <string name="grades_editor_delete_title" formatted="false">"Обрисати ову оцену?"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"Изаберите предмет да бисте сачували оцену."</string>
+    <string name="grades_editor_issue_value" formatted="false">"Унесите број од 0 до 1000 са највише две децимале."</string>
+    <string name="grades_editor_issue_weight" formatted="false">"Унесите тежину од 0,01 до 100."</string>
+    <string name="grades_editor_name" formatted="false">"Назив"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"Контролни, усмени, пројекат"</string>
+    <string name="grades_editor_subject" formatted="false">"Предмет"</string>
+    <string name="grades_editor_subject_none" formatted="false">"Изаберите предмет"</string>
+    <string name="grades_editor_title_edit" formatted="false">"Уреди оцену"</string>
+    <string name="grades_editor_title_new" formatted="false">"Нова оцена"</string>
+    <string name="grades_editor_unavailable" formatted="false">"Ова оцена не може да се уреди јер више не постоји."</string>
+    <string name="grades_editor_value" formatted="false">"Оцена"</string>
+    <string name="grades_editor_weight" formatted="false">"Тежина"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"Оцена са тежином 2 рачуна се двоструко."</string>
+    <string name="grades_empty_message" formatted="false">"Додајте оцене да бисте видели просек из сваког предмета."</string>
+    <string name="grades_empty_period" formatted="false">"Нема оцена у овом периоду."</string>
+    <string name="grades_empty_title" formatted="false">"Још нема оцена"</string>
+    <string name="grades_overall" formatted="false">"Укупни просек"</string>
+    <string name="grades_overall_footer" formatted="false">"Сваки предмет се рачуна једнако."</string>
+    <string name="grades_period" formatted="false">"Период"</string>
+    <string name="grades_period_all" formatted="false">"Све"</string>
+    <string name="grades_period_schoolYear" formatted="false">"Школска година"</string>
+    <string name="grades_period_term" formatted="false">"Овај период"</string>
+    <string name="grades_subjects" formatted="false">"Предмети"</string>
+    <string name="grades_title" formatted="false">"Оцене"</string>
+    <string name="grades_untitled" formatted="false">"Оцена"</string>
+    <string name="grades_weight" formatted="false">"Тежина %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"Дозволи гласне аларме"</string>
     <string name="health_action_allowNotifications" formatted="false">"Дозволи обавештења"</string>
     <string name="health_action_openSettings" formatted="false">"Отвори Подешавања"</string>
@@ -764,6 +847,26 @@
     <string name="health_timeSensitive_enabled" formatted="false">"Дозвољено: важни подсетници могу да прођу кроз режим Не узнемиравај."</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"Није доступно у овој верзији апликације: приоритетни подсетници стижу као обични."</string>
     <string name="health_timeSensitive_title" formatted="false">"Приоритетно"</string>
+    <plurals name="holidays_add">
+        <item quantity="few">"Додај %1$d распуста"</item>
+        <item quantity="one">"Додај %1$d распуст"</item>
+        <item quantity="other">"Додај %1$d распуста"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"Већ је у вашем распореду"</string>
+    <string name="holidays_country" formatted="false">"Земља"</string>
+    <string name="holidays_footer" formatted="false">"Датуми долазе са openholidaysapi.org и date.nager.at. Шаљу се само земља, језик и период."</string>
+    <string name="holidays_notSet" formatted="false">"Није подешено"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"Нису пронађени празници за наредних 12 месеци."</string>
+    <string name="holidays_notice_noSchool" formatted="false">"Школски распусти за %1$s нису доступни. Додајте их ручно."</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"Празници нису у потпуности учитани. Покушајте поново касније."</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"Школски распусти нису учитани. Покушајте поново касније."</string>
+    <string name="holidays_open" formatted="false">"Нађи распусте за моју земљу"</string>
+    <string name="holidays_public" formatted="false">"Празници"</string>
+    <string name="holidays_region" formatted="false">"Регион"</string>
+    <string name="holidays_regional" formatted="false">"Не за све регионе или школе"</string>
+    <string name="holidays_results_footer" formatted="false">"Проверите датуме у својој школи. Нерадни дани који падају само на дане без наставе су изостављени."</string>
+    <string name="holidays_school" formatted="false">"Школски распусти"</string>
+    <string name="holidays_title" formatted="false">"Нађи распусте"</string>
     <string name="import_ai_footer_available" formatted="false">"Tabula користи AI на уређају да провери ћелије у које није сигурна."</string>
     <string name="import_ai_footer_device" formatted="false">"AI на уређају није доступан на овом уређају. Увоз ипак ради; несигурне ћелије проверавате сами."</string>
     <string name="import_ai_footer_language" formatted="false">"AI на уређају још не подржава овај језик. Увоз ипак ради; несигурне ћелије проверавате сами."</string>
@@ -775,6 +878,43 @@
     <string name="import_ai_status_notEnabled" formatted="false">"Искључена"</string>
     <string name="import_ai_status_notReady" formatted="false">"Припрема се"</string>
     <string name="import_approve_title" formatted="false">"Додај распоред"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"Фајл календара је непотпун или оштећен. Преузмите га поново."</string>
+    <string name="import_calendar_error_download" formatted="false">"Календар није могао да се учита. Проверите линк и интернет везу, па покушајте поново."</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"У овом календару нису пронађени часови. Целодневни догађаји и прошле године се изостављају."</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"Ово није фајл календара. Потражите у школи iCal, ICS или линк за претплату. Линк ка веб-страници не ради."</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"Овај календар је превелик за један распоред. Извезите краћи период или мање курсева и покушајте поново."</string>
+    <string name="import_calendar_file" formatted="false">"Фајл календара (.ics)"</string>
+    <string name="import_calendar_footer" formatted="false">"Многи факултети и школе нуде распоред као фајл или линк календара. Тада вам фотографија не треба."</string>
+    <string name="import_calendar_header" formatted="false">"Календар"</string>
+    <string name="import_calendar_link" formatted="false">"Линк календара"</string>
+    <string name="import_calendar_link_field" formatted="false">"Веб-адреса"</string>
+    <string name="import_calendar_link_footer" formatted="false">"Потражите на сајту школе iCal, ICS или линк за претплату. Ово је једнократна копија: касније измене у школи не стижу саме. Линк се не чува."</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"Овај линк садржи корисничко име или лозинку. Користите линк календара без њих."</string>
+    <string name="import_calendar_link_notALink" formatted="false">"Ово није веб-адреса. Налепите цео линк календара."</string>
+    <string name="import_calendar_link_open" formatted="false">"Отвори календар"</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="few">"%1$d целодневна догађаја су изостављена."</item>
+        <item quantity="one">"%1$d целодневни догађај је изостављен."</item>
+        <item quantity="other">"%1$d целодневних догађаја је изостављено."</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"Времена су прерачуната из временске зоне %1$s у вашу. Проверите их."</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"Увезени су само часови од %1$s до %2$s."</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="few">"%1$d догађаја који прелазе поноћ су изостављена."</item>
+        <item quantity="one">"%1$d догађај који прелази поноћ је изостављен."</item>
+        <item quantity="other">"%1$d догађаја који прелазе поноћ је изостављено."</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"Календар користи непознату временску зону, па времена нису прерачуната. Проверите их."</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="few">"%1$d догађаја без назива, почетка или краја су изостављена."</item>
+        <item quantity="one">"%1$d догађај без назива, почетка или краја је изостављен."</item>
+        <item quantity="other">"%1$d догађаја без назива, почетка или краја је изостављено."</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="few">"%1$d догађаја се понављају на неподржан начин, на пример месечно. Увезени су само њихови први датуми."</item>
+        <item quantity="one">"%1$d догађај се понавља на неподржан начин, на пример месечно. Увезен је само његов први датум."</item>
+        <item quantity="other">"%1$d догађаја се понавља на неподржан начин, на пример месечно. Увезени су само њихови први датуми."</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"Дозволите Табули приступ камери у Подешавањима или уместо тога изаберите фотографију или фајл."</string>
     <string name="import_capture_ai" formatted="false">"Користи AI на овом уређају"</string>
     <string name="import_capture_file" formatted="false">"Изабери фајл"</string>
@@ -800,7 +940,7 @@
     <string name="import_edit_remove" formatted="false">"Уклони час"</string>
     <string name="import_edit_title" formatted="false">"Измени час"</string>
     <string name="import_edit_why" formatted="false">"Зашто проверити"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"Увези са фотографије или из PDF-а…"</string>
+    <string name="import_entry_any" formatted="false">"Увези из фотографије, PDF-а или календара…"</string>
     <string name="import_error_camera" formatted="false">"Камера се зауставила. Покушајте поново или изаберите фотографију."</string>
     <string name="import_error_noLessons" formatted="false">"Нису пронађени часови. Покушајте са оштријом фотографијом целог распореда."</string>
     <string name="import_error_noText" formatted="false">"Није пронађен текст. Фотографишите право спреда, при добром светлу, са целим распоредом у кадру."</string>
@@ -814,7 +954,6 @@
     <string name="import_field_subject" formatted="false">"Предмет"</string>
     <string name="import_field_teacher" formatted="false">"Наставник"</string>
     <string name="import_image_a11y" formatted="false">"Слика вашег распореда"</string>
-    <string name="import_menu_photo" formatted="false">"Увези са фотографије…"</string>
     <string name="import_notice_emptyInput" formatted="false">"Није препознат никакав текст."</string>
     <string name="import_notice_endTimesInferred" formatted="false">"Време завршетка је израчунато из времена почетка."</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"Назив једног дана није могао да се прочита, па неки часови могу да недостају или да буду у погрешном дану. Упоредите са сликом."</string>
@@ -902,6 +1041,11 @@
     <string name="intent_param_exam" formatted="false">"Испит"</string>
     <string name="intent_param_task" formatted="false">"Задатак"</string>
     <string name="intent_param_timetable" formatted="false">"Распоред"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"Сви подсетници"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"Изаберите који подсетници из апликације Tabula смеју да стигну током овог Фокуса."</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"Само испити"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"Без подсетника"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"Дозвољени подсетници"</string>
     <string name="intent_selectTimetable_description" formatted="false">"Изаберите који распоред овај виџет приказује. Без избора прати активни распоред."</string>
     <string name="intent_selectTimetable_title" formatted="false">"Изабери распоред"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"Активан у апликацији Tabula"</string>
@@ -973,8 +1117,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Отвори пример"</string>
     <string name="onboarding_start_import" formatted="false">"Увези подељени распоред…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Скенирајте QR код, унесите код или налепите линк."</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"Увези са фотографије или из PDF-а…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Скенирајте или изаберите слику распореда."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Скенирајте или изаберите слику распореда, или отворите фајл или линк календара."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Само да погледам"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Пример распореда за вашу врсту школе, који можете уклонити у било ком тренутку"</string>
     <string name="onboarding_start_setUp" formatted="false">"Подеси мој распоред"</string>
@@ -1159,6 +1302,9 @@
         <item quantity="other">"%1$d ствари за спремање за сутра, прво %2$s"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"Учионица %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"Учење %1$s од %2$s до %3$s"</string>
+    <string name="reminder_study_today" formatted="false">"Учење од %1$s до %2$s"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"Сутра учење од %1$s до %2$s"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="few">"Рок за %1$d дана (%2$s)"</item>
         <item quantity="one">"Рок за %1$d дан (%2$s)"</item>
@@ -1341,10 +1487,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"Друга измена за овај дан замењује ову."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ова измена потиче из новије верзије апликације Tabula и занемарује се."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula користи фонтове, симболе и библиотеке отвореног кода. Њихова обавештења о лиценцама наведена су испод."</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula не садржи библиотеке других произвођача."</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"Датуми распуста садрже информације из [OpenHolidays](https://www.openholidaysapi.org), доступне под лиценцом [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Остали празници долазе из [Nager.Date](https://date.nager.at) (MIT лиценца)."</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"Захвалнице"</string>
     <string name="settings_about_build" formatted="false">"Верзија изградње"</string>
     <string name="settings_about_feedback" formatted="false">"Пошаљи повратну информацију"</string>
     <string name="settings_about_privacy_body" formatted="false">"Ваши распореди остају на вашем уређају и, ако укључите синхронизацију са Google диском, у приватној фасцикли апликације на вашем Google диску. Када делите распоред помоћу кода, копија се 30 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете и никада се не чува."</string>
     <string name="settings_about_privacy_title" formatted="false">"Приватност"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Политика приватности"</string>
     <string name="settings_about_rate" formatted="false">"Оцени Tabula"</string>
@@ -1460,7 +1609,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"Није доступно"</string>
     <string name="settings_import_ai_header" formatted="false">"AI на уређају"</string>
     <string name="settings_import_ai_status" formatted="false">"Статус"</string>
-    <string name="settings_import_footer" formatted="false">"Учитајте одштампани распоред, снимак екрана или PDF."</string>
+    <string name="settings_import_footer" formatted="false">"Учитајте одштампани распоред, снимак екрана или PDF, или отворите фајл или линк календара."</string>
     <string name="settings_import_model_download" formatted="false">"Преузми"</string>
     <string name="settings_import_model_explanation" formatted="false">"Мали језички модел који ради на овом уређају и помаже у читању распореда на сваком језику."</string>
     <string name="settings_import_model_footer" formatted="false">"Преузеће се само када ви то изаберете, најбоље преко Wi-Fi мреже. Ваше слике никада не напуштају овај уређај."</string>
@@ -1488,6 +1637,23 @@
     <string name="settings_profile_other" formatted="false">"Остало"</string>
     <string name="settings_profile_secondary" formatted="false">"Средња школа / гимназија"</string>
     <string name="settings_profile_university" formatted="false">"Универзитет / факултет"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"Утишавање целог iPhone-а"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"Апликације не могу да утишају ваш iPhone. Фокус са распоредом може:"</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"Отворите Подешавања, додирните Фокус и изаберите или направите један."</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"Додајте распоред са временом наставе."</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"Под филтерима за Фокус додајте Tabula и изаберите који подсетници смеју да стигну."</string>
+    <string name="settings_quiet_footer" formatted="false">"Подсетници чекају крај часа. Подсетник за задатак или испит који не може толико да чека стиже на почетку часа. Подсетник за следећи час се прескаче ако пре њега нема одмора. Гласни аларми ипак звоне."</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android мора да дозволи апликацији Tabula да користи режим Не узнемиравај: на следећој страници изаберите Tabula. Апликација мења само сопствени распоред и не дира остала подешавања."</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"Дозволи приступ режиму Не узнемиравај"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Android не дозвољава апликацији Tabula да мења режим у тачно време, па телефон неће бити утишан. Дозволите аларме и подсетнике за Tabula."</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"Дозволи аларме и подсетнике"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"Режим Не узнемиравај укључује се на почетку часа и искључује на крају. Гласни аларми ипак звоне. Ако га сами искључите, остаје искључен до следећег часа. Подешавање важи само за овај телефон."</string>
+    <string name="settings_quiet_phone_header" formatted="false">"Утишај овај телефон"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"Не узнемиравај током часова"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"Часови"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"Током часова из вашег распореда"</string>
+    <string name="settings_quiet_title" formatted="false">"Тишина током часова"</string>
+    <string name="settings_quiet_toggle" formatted="false">"Задржи подсетнике током часова"</string>
     <string name="settings_reminder_health_title" formatted="false">"Провера подсетника"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"Звони као будилник, чак и када је телефон у тихом режиму или у режиму Не узнемиравај. Потребна је ваша дозвола и представља Pro функцију."</string>
     <string name="settings_reminders_alarm_title" formatted="false">"Гласан аларм"</string>
@@ -1629,6 +1795,11 @@
         <item quantity="other">"Брише се и %1$d забележених изостанака."</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"Замени"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="few">"Бришу се и %1$d оцене."</item>
+        <item quantity="one">"Брише се и %1$d оцена."</item>
+        <item quantity="other">"Брише се и %1$d оцена."</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"„%1$s“ ће бити уклоњен заједно са часовима, предметима и распоредима звона. Његови задаци и контролни остају. Прво се копија ваших података чува у Подешавања › Резервна копија."</string>
     <string name="share_preview_replace_title" formatted="false">"Заменити „%1$s“?"</string>
     <plurals name="share_preview_subjects">
@@ -1744,6 +1915,7 @@
     <string name="system_ok" formatted="false">"У реду"</string>
     <string name="system_previousMonth" formatted="false">"Претходни месец"</string>
     <string name="system_refresh" formatted="false">"Освежи"</string>
+    <string name="system_search" formatted="false">"Претражи"</string>
     <string name="system_sheet" formatted="false">"Лист"</string>
     <string name="system_sidebar" formatted="false">"Бочна трака"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"урађено"</string>
@@ -1813,6 +1985,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"Понављај до"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"Ако није изабран ниједан дан, користи се дан у недељи из рока."</string>
     <string name="tasks_editor_section_due" formatted="false">"Рок"</string>
+    <string name="tasks_editor_study_end" formatted="false">"Крај"</string>
+    <string name="tasks_editor_study_start" formatted="false">"Почетак"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"Додај подзадатак"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"Готово"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"Нови подзадатак"</string>
@@ -1845,6 +2019,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"Већи рад са роком"</string>
     <string name="tasks_kind_homework" formatted="false">"Домаћи задатак"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"Рад за час"</string>
+    <string name="tasks_kind_study" formatted="false">"Учење"</string>
     <string name="tasks_kind_todo" formatted="false">"Обавеза"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"Лични подсетник"</string>
     <string name="tasks_options" formatted="false">"Филтер и сортирање"</string>

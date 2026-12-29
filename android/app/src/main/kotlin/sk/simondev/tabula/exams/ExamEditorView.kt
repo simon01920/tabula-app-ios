@@ -20,6 +20,7 @@ import sk.simondev.tabula.logic.exams.*
 import sk.simondev.tabula.logic.state.DatabaseMutation
 import sk.simondev.tabula.logic.state.MutationError
 import sk.simondev.tabula.logic.state.deleteExam
+import sk.simondev.tabula.logic.state.saveExam
 import sk.simondev.tabula.reminders.ReminderOverrideSection
 import sk.simondev.tabula.reminders.ReminderPermissionSheetHost
 import sk.simondev.tabula.state.AppModel
@@ -69,7 +70,7 @@ private fun saveExam(draft: ExamDraft, model: AppModel): ApplyResult? {
     val edited = draft.makeExam() ?: return null
     val stored = model.database?.exams?.firstOrNull { it.id == draft.examID }
     return when (val merged = EditorStoreMerge.exam(edited, draft.openedCompletedAt, stored, draft.isNew)) {
-        is EditorSaveMerge.Save -> model.apply(DatabaseMutation.upsert(merged.entity), ApplyOrigin.userSave)
+        is EditorSaveMerge.Save -> model.apply(DatabaseMutation.saveExam(merged.entity), ApplyOrigin.userSave)
         EditorSaveMerge.DeletedMeanwhile -> ApplyResult.Failed(MutationError.NotFound(EntityType.exam, draft.examID.uuid))
     }
 }

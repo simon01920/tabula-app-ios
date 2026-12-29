@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "Tabula utilise des polices, des symboles et des bibliothèques open source. Leurs mentions de licence figurent ci-dessous.",
- "settings.backup.automatic.footer": "Tabula enregistre ici une copie de vos données avant qu’une restauration ne les remplace. Tabula conserve au moins les 5 copies les plus récentes de chaque type et supprime les plus anciennes après 30 jours. Touchez une copie pour l’enregistrer comme fichier ; pour y revenir, utilisez Restaurer une sauvegarde…."
+ "settings.backup.automatic.footer": "Tabula enregistre ici une copie de vos données avant qu’une restauration ne les remplace. Tabula conserve au moins les 5 copies les plus récentes de chaque type et supprime les plus anciennes après 30 jours. Touchez une copie pour l’enregistrer comme fichier ; pour y revenir, utilisez Restaurer une sauvegarde….",
+ "settings.quiet.phone.header": "Mettre ce téléphone en silence",
+ "settings.quiet.phone.toggle": "Ne pas déranger pendant les cours",
+ "settings.quiet.phone.footer": "Le mode Ne pas déranger s’active au début d’un cours et se désactive à la fin. Les alarmes sonores sonnent quand même. Si vous le désactivez vous-même, il reste désactivé jusqu’au cours suivant. Ce réglage ne concerne que ce téléphone.",
+ "settings.quiet.phone.access": "Android doit autoriser Tabula à utiliser Ne pas déranger : choisissez Tabula sur la page suivante. L’app ne commande que son propre programme et ne touche pas à vos autres réglages.",
+ "settings.quiet.phone.access.button": "Autoriser l’accès à Ne pas déranger",
+ "settings.quiet.phone.exact": "Android ne permet pas à Tabula de changer de mode à l’heure exacte : le téléphone n’est donc pas mis en silence. Autorisez les alarmes et les rappels pour Tabula.",
+ "settings.quiet.phone.exact.button": "Autoriser les alarmes et rappels",
+ "settings.quiet.rule.name": "Cours",
+ "settings.quiet.rule.trigger": "Pendant les cours de votre emploi du temps"
 }

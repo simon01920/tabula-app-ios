@@ -3,6 +3,7 @@
 <resources>
     <!-- Which of our languages Android picked. -->
     <string name="catalog_language">zh-Hans</string>
+    <string name="a11y_grades_average" formatted="false">"平均 %1$s"</string>
     <string name="a11y_lesson_absent" formatted="false">"已标记缺勤"</string>
     <string name="a11y_lesson_added" formatted="false">"加课"</string>
     <string name="a11y_lesson_bring" formatted="false">"需携带：%1$s"</string>
@@ -297,6 +298,9 @@
     <plurals name="editor_impact_dayChanges">
         <item quantity="other">"将删除单日调整：%1$d项"</item>
     </plurals>
+    <plurals name="editor_impact_grades">
+        <item quantity="other">"将删除 %1$d 个成绩"</item>
+    </plurals>
     <plurals name="editor_impact_lessons">
         <item quantity="other">"将删除课程：%1$d节"</item>
     </plurals>
@@ -313,6 +317,9 @@
         <item quantity="other">"将保留但解除关联的任务：%1$d项"</item>
     </plurals>
     <string name="editor_impact_removes" formatted="false">"将会发生什么"</string>
+    <plurals name="editor_impact_sessions">
+        <item quantity="other">"%1$d 个未完成的复习时段也会被删除。"</item>
+    </plurals>
     <plurals name="editor_impact_subjects">
         <item quantity="other">"将删除科目：%1$d个"</item>
     </plurals>
@@ -527,6 +534,7 @@
     <string name="entityType_bellSchedule" formatted="false">"作息时间表"</string>
     <string name="entityType_calendarBreak" formatted="false">"假期"</string>
     <string name="entityType_exam" formatted="false">"考试"</string>
+    <string name="entityType_grade" formatted="false">"成绩"</string>
     <string name="entityType_lesson" formatted="false">"课程"</string>
     <string name="entityType_reminderRule" formatted="false">"提醒规则"</string>
     <string name="entityType_scheduleOverride" formatted="false">"课表调整"</string>
@@ -606,6 +614,33 @@
     <string name="exams_period_in" formatted="false">"所属周期：%1$s"</string>
     <string name="exams_period_none" formatted="false">"暂无考试"</string>
     <string name="exams_period_range" formatted="false">"%1$s – %2$s"</string>
+    <plurals name="exams_revision_add">
+        <item quantity="other">"添加 %1$d 个时段"</item>
+    </plurals>
+    <string name="exams_revision_afterSchool" formatted="false">"放学后"</string>
+    <string name="exams_revision_change" formatted="false">"更改计划"</string>
+    <string name="exams_revision_daysOff" formatted="false">"没课的日子"</string>
+    <string name="exams_revision_empty" formatted="false">"把复习分成几个短时段，安排在空闲时间。"</string>
+    <string name="exams_revision_footer" formatted="false">"复习时段会添加到任务中，每个时段开始时提醒你。更改计划时，已完成的时段会保留。"</string>
+    <string name="exams_revision_freePeriods" formatted="false">"空堂"</string>
+    <string name="exams_revision_latestEnd" formatted="false">"最晚结束"</string>
+    <string name="exams_revision_length" formatted="false">"时长"</string>
+    <plurals name="exams_revision_minutes">
+        <item quantity="other">"%1$d 分钟"</item>
+    </plurals>
+    <string name="exams_revision_noTime" formatted="false">"考试前没有找到空闲时间。请在上方允许更多时间。"</string>
+    <string name="exams_revision_plan" formatted="false">"制定复习计划"</string>
+    <string name="exams_revision_preview" formatted="false">"你的计划"</string>
+    <string name="exams_revision_remove" formatted="false">"移除时段"</string>
+    <plurals name="exams_revision_sessions">
+        <item quantity="other">"%1$d 个时段"</item>
+    </plurals>
+    <string name="exams_revision_title" formatted="false">"复习"</string>
+    <plurals name="exams_revision_unplaced">
+        <item quantity="other">"%1$d 个时段无法安排在考试前。"</item>
+    </plurals>
+    <string name="exams_revision_when" formatted="false">"时间"</string>
+    <string name="exams_revision_wholeExam" formatted="false">"全部考试内容"</string>
     <string name="exams_segment_history" formatted="false">"历史"</string>
     <string name="exams_segment_label" formatted="false">"显示"</string>
     <string name="exams_segment_upcoming" formatted="false">"即将到来"</string>
@@ -661,6 +696,40 @@
     <string name="export_type_image" formatted="false">"图片"</string>
     <string name="export_type_pdf" formatted="false">"PDF"</string>
     <string name="export_view_header" formatted="false">"视图"</string>
+    <string name="grades_add" formatted="false">"添加成绩"</string>
+    <string name="grades_average" formatted="false">"平均分"</string>
+    <plurals name="grades_count">
+        <item quantity="other">"%1$d 个成绩"</item>
+    </plurals>
+    <string name="grades_editor_date" formatted="false">"日期"</string>
+    <string name="grades_editor_delete" formatted="false">"删除成绩"</string>
+    <string name="grades_editor_delete_title" formatted="false">"要删除这个成绩吗？"</string>
+    <string name="grades_editor_issue_noSubject" formatted="false">"请选择科目以存储成绩。"</string>
+    <string name="grades_editor_issue_value" formatted="false">"请输入 0 到 1000 之间的数字，最多两位小数。"</string>
+    <string name="grades_editor_issue_weight" formatted="false">"请输入 0.01 到 100 之间的权重。"</string>
+    <string name="grades_editor_name" formatted="false">"名称"</string>
+    <string name="grades_editor_name_prompt" formatted="false">"测验、口试、项目"</string>
+    <string name="grades_editor_subject" formatted="false">"科目"</string>
+    <string name="grades_editor_subject_none" formatted="false">"选择科目"</string>
+    <string name="grades_editor_title_edit" formatted="false">"编辑成绩"</string>
+    <string name="grades_editor_title_new" formatted="false">"新建成绩"</string>
+    <string name="grades_editor_unavailable" formatted="false">"此成绩已不存在，无法编辑。"</string>
+    <string name="grades_editor_value" formatted="false">"成绩"</string>
+    <string name="grades_editor_weight" formatted="false">"权重"</string>
+    <string name="grades_editor_weight_footer" formatted="false">"权重为 2 的成绩按两次计算。"</string>
+    <string name="grades_empty_message" formatted="false">"添加成绩后即可查看各科平均分。"</string>
+    <string name="grades_empty_period" formatted="false">"此时间范围内没有成绩。"</string>
+    <string name="grades_empty_title" formatted="false">"还没有成绩"</string>
+    <string name="grades_overall" formatted="false">"总平均分"</string>
+    <string name="grades_overall_footer" formatted="false">"每个科目权重相同。"</string>
+    <string name="grades_period" formatted="false">"时间范围"</string>
+    <string name="grades_period_all" formatted="false">"全部"</string>
+    <string name="grades_period_schoolYear" formatted="false">"本学年"</string>
+    <string name="grades_period_term" formatted="false">"本学期"</string>
+    <string name="grades_subjects" formatted="false">"科目"</string>
+    <string name="grades_title" formatted="false">"成绩"</string>
+    <string name="grades_untitled" formatted="false">"成绩"</string>
+    <string name="grades_weight" formatted="false">"权重 %1$s"</string>
     <string name="health_action_allowAlarms" formatted="false">"允许响铃闹钟"</string>
     <string name="health_action_allowNotifications" formatted="false">"允许通知"</string>
     <string name="health_action_openSettings" formatted="false">"打开设置"</string>
@@ -716,6 +785,24 @@
     <string name="health_timeSensitive_enabled" formatted="false">"已允许：重要提醒可以突破勿扰模式。"</string>
     <string name="health_timeSensitive_notSupported" formatted="false">"此版本的应用不支持：优先提醒会像普通提醒一样送达。"</string>
     <string name="health_timeSensitive_title" formatted="false">"优先通知"</string>
+    <plurals name="holidays_add">
+        <item quantity="other">"添加 %1$d 个假期"</item>
+    </plurals>
+    <string name="holidays_added" formatted="false">"已在课程表中"</string>
+    <string name="holidays_country" formatted="false">"国家或地区"</string>
+    <string name="holidays_footer" formatted="false">"日期来自 openholidaysapi.org 和 date.nager.at。仅发送国家或地区、语言和时间段。"</string>
+    <string name="holidays_notSet" formatted="false">"未设置"</string>
+    <string name="holidays_notice_noPublic" formatted="false">"未找到未来 12 个月的节假日。"</string>
+    <string name="holidays_notice_noSchool" formatted="false">"暂无%1$s的学校假期。请手动添加。"</string>
+    <string name="holidays_notice_publicFailed" formatted="false">"节假日未能完整载入。请稍后再试。"</string>
+    <string name="holidays_notice_schoolFailed" formatted="false">"学校假期载入失败。请稍后再试。"</string>
+    <string name="holidays_open" formatted="false">"查找我所在国家的假期"</string>
+    <string name="holidays_public" formatted="false">"节假日"</string>
+    <string name="holidays_region" formatted="false">"地区"</string>
+    <string name="holidays_regional" formatted="false">"并非适用于所有地区或学校"</string>
+    <string name="holidays_results_footer" formatted="false">"请向学校核对日期。仅落在没课日子的假期已省略。"</string>
+    <string name="holidays_school" formatted="false">"学校假期"</string>
+    <string name="holidays_title" formatted="false">"查找假期"</string>
     <string name="import_ai_footer_available" formatted="false">"Tabula 会使用设备端 AI 检查不确定的单元格。"</string>
     <string name="import_ai_footer_device" formatted="false">"这台设备无法使用设备端 AI。导入仍可使用，不确定的单元格需要你自己检查。"</string>
     <string name="import_ai_footer_language" formatted="false">"设备端 AI 尚不支持此语言。导入仍可使用，不确定的单元格需要你自己检查。"</string>
@@ -727,6 +814,35 @@
     <string name="import_ai_status_notEnabled" formatted="false">"已关闭"</string>
     <string name="import_ai_status_notReady" formatted="false">"准备中"</string>
     <string name="import_approve_title" formatted="false">"添加课程表"</string>
+    <string name="import_calendar_error_damaged" formatted="false">"日历文件不完整或已损坏。请重新下载。"</string>
+    <string name="import_calendar_error_download" formatted="false">"无法载入日历。请检查链接和网络连接，然后重试。"</string>
+    <string name="import_calendar_error_noLessons" formatted="false">"此日历中未找到课程。全天日程和过去的年份会被略过。"</string>
+    <string name="import_calendar_error_notACalendar" formatted="false">"这不是日历文件。请向学校查找 iCal、ICS 或订阅链接。网页链接无法使用。"</string>
+    <string name="import_calendar_error_tooLarge" formatted="false">"此日历对一份课程表来说太大。请导出较短的时间段或更少的课程后重试。"</string>
+    <string name="import_calendar_file" formatted="false">"日历文件（.ics）"</string>
+    <string name="import_calendar_footer" formatted="false">"许多大学和学校提供日历文件或链接形式的课程表，这样就不需要照片了。"</string>
+    <string name="import_calendar_header" formatted="false">"日历"</string>
+    <string name="import_calendar_link" formatted="false">"日历链接"</string>
+    <string name="import_calendar_link_field" formatted="false">"网址"</string>
+    <string name="import_calendar_link_footer" formatted="false">"在学校网站上查找 iCal、ICS 或订阅链接。这是一次性副本：学校之后的改动不会自动同步。链接不会被保存。"</string>
+    <string name="import_calendar_link_hasLogin" formatted="false">"此链接包含用户名或密码。请使用不含这些信息的日历链接。"</string>
+    <string name="import_calendar_link_notALink" formatted="false">"这不是网址。请粘贴完整的日历链接。"</string>
+    <string name="import_calendar_link_open" formatted="false">"打开日历"</string>
+    <plurals name="import_calendar_notice_allDay">
+        <item quantity="other">"已略过 %1$d 个全天日程。"</item>
+    </plurals>
+    <string name="import_calendar_notice_convertedTimeZone" formatted="false">"时间已从时区 %1$s 换算为你的时区。请核对。"</string>
+    <string name="import_calendar_notice_onlyPeriod" formatted="false">"仅导入了 %1$s 至 %2$s 的课程。"</string>
+    <plurals name="import_calendar_notice_overMidnight">
+        <item quantity="other">"已略过 %1$d 个跨越午夜的日程。"</item>
+    </plurals>
+    <string name="import_calendar_notice_unknownTimeZone" formatted="false">"日历使用了未知时区，因此时间未换算。请核对。"</string>
+    <plurals name="import_calendar_notice_unreadable">
+        <item quantity="other">"已略过 %1$d 个缺少名称、开始或结束时间的日程。"</item>
+    </plurals>
+    <plurals name="import_calendar_notice_unsupportedRepeat">
+        <item quantity="other">"%1$d 个日程的重复方式不受支持（例如每月重复），仅导入了首次日期。"</item>
+    </plurals>
     <string name="import_camera_denied" formatted="false">"请在“设置”中允许 Tabula 访问相机，或改为选择照片或文件。"</string>
     <string name="import_capture_ai" formatted="false">"使用这台设备上的 AI"</string>
     <string name="import_capture_file" formatted="false">"选择文件"</string>
@@ -750,7 +866,7 @@
     <string name="import_edit_remove" formatted="false">"移除课程"</string>
     <string name="import_edit_title" formatted="false">"编辑课程"</string>
     <string name="import_edit_why" formatted="false">"为什么需要检查"</string>
-    <string name="import_entry_photoOrPDF" formatted="false">"从照片或 PDF 导入…"</string>
+    <string name="import_entry_any" formatted="false">"从照片、PDF 或日历导入…"</string>
     <string name="import_error_camera" formatted="false">"相机已停止。请重试，或改为选择照片。"</string>
     <string name="import_error_noLessons" formatted="false">"未找到课程。请拍一张更清晰的完整课程表照片。"</string>
     <string name="import_error_noText" formatted="false">"未找到文字。请在光线充足处正对课程表拍摄，并让整张课程表进入画面。"</string>
@@ -764,7 +880,6 @@
     <string name="import_field_subject" formatted="false">"科目"</string>
     <string name="import_field_teacher" formatted="false">"老师"</string>
     <string name="import_image_a11y" formatted="false">"你的课程表图片"</string>
-    <string name="import_menu_photo" formatted="false">"从照片导入…"</string>
     <string name="import_notice_emptyInput" formatted="false">"未识别到任何文字。"</string>
     <string name="import_notice_endTimesInferred" formatted="false">"结束时间是根据开始时间推算的。"</string>
     <string name="import_notice_lessonsWithoutDay" formatted="false">"有一个星期名称无法识别，因此部分课程可能缺失或排在错误的日期。请与图片核对。"</string>
@@ -844,6 +959,11 @@
     <string name="intent_param_exam" formatted="false">"考试"</string>
     <string name="intent_param_task" formatted="false">"任务"</string>
     <string name="intent_param_timetable" formatted="false">"课程表"</string>
+    <string name="intent_reminderFilter_all" formatted="false">"所有提醒"</string>
+    <string name="intent_reminderFilter_description" formatted="false">"选择在此专注模式期间可以收到哪些 Tabula 提醒。"</string>
+    <string name="intent_reminderFilter_exams" formatted="false">"仅考试"</string>
+    <string name="intent_reminderFilter_none" formatted="false">"不接收提醒"</string>
+    <string name="intent_reminderFilter_title" formatted="false">"允许的提醒"</string>
     <string name="intent_selectTimetable_description" formatted="false">"选择此小组件显示的课程表。未选择时跟随当前使用的课程表。"</string>
     <string name="intent_selectTimetable_title" formatted="false">"选择课程表"</string>
     <string name="intent_timetable_activeSubtitle" formatted="false">"在 Tabula 中使用中"</string>
@@ -911,8 +1031,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"打开示例"</string>
     <string name="onboarding_start_import" formatted="false">"导入共享的课程表…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"扫描二维码、输入代码或粘贴链接。"</string>
-    <string name="onboarding_start_importPhoto" formatted="false">"从照片或 PDF 导入…"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"扫描或选择课程表的图片。"</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"扫描或选取课程表图片，或打开日历文件或链接。"</string>
     <string name="onboarding_start_lookAround" formatted="false">"随便看看"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"适合你学校类型的示例课程表，随时可以移除"</string>
     <string name="onboarding_start_setUp" formatted="false">"设置我的课程表"</string>
@@ -1079,6 +1198,9 @@
         <item quantity="other">"有%1$d件物品要为明天准备，先从%2$s开始"</item>
     </plurals>
     <string name="reminder_room" formatted="false">"教室 %1$s"</string>
+    <string name="reminder_study_inDays" formatted="false">"%1$s %2$s至%3$s复习"</string>
+    <string name="reminder_study_today" formatted="false">"%1$s至%2$s复习"</string>
+    <string name="reminder_study_tomorrow" formatted="false">"明天 %1$s至%2$s复习"</string>
     <plurals name="reminder_task_dueInDays">
         <item quantity="other">"%1$d天后截止（%2$s）"</item>
     </plurals>
@@ -1237,10 +1359,13 @@
     <string name="schedule_warning_supersededOverride" formatted="false">"这一天的另一项调整取代了此调整。"</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"此调整来自更新版本的 Tabula，已被忽略。"</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula 使用开源字体、符号和程序库。它们的许可声明列在下方。"</string>
+    <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula 不包含任何第三方库。"</string>
+    <string name="settings_about_acknowledgements_holidays" formatted="false">"假期日期包含来自 [OpenHolidays](https://www.openholidaysapi.org) 的信息，该信息依据 [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。其他节假日来自 [Nager.Date](https://date.nager.at)（MIT 许可证）。"</string>
     <string name="settings_about_acknowledgements_title" formatted="false">"致谢"</string>
     <string name="settings_about_build" formatted="false">"构建版本"</string>
     <string name="settings_about_feedback" formatted="false">"发送反馈"</string>
     <string name="settings_about_privacy_body" formatted="false">"你的课表保存在你的设备上；如果开启 Google 云端硬盘同步，也会保存在你自己云端硬盘的私密应用文件夹中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"</string>
+    <string name="settings_about_privacy_online" formatted="false">"查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入时打开，绝不保存。"</string>
     <string name="settings_about_privacy_title" formatted="false">"隐私"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"隐私政策"</string>
     <string name="settings_about_rate" formatted="false">"为 Tabula 评分"</string>
@@ -1350,7 +1475,7 @@
     <string name="settings_icloud_unavailable_value" formatted="false">"不可用"</string>
     <string name="settings_import_ai_header" formatted="false">"设备端 AI"</string>
     <string name="settings_import_ai_status" formatted="false">"状态"</string>
-    <string name="settings_import_footer" formatted="false">"读取打印的课程表、截屏或 PDF。"</string>
+    <string name="settings_import_footer" formatted="false">"读取打印的课程表、截屏或 PDF，或打开日历文件或链接。"</string>
     <string name="settings_import_model_download" formatted="false">"下载"</string>
     <string name="settings_import_model_explanation" formatted="false">"一个在这台设备上运行的小型语言模型，可帮助读取各种语言的课程表。"</string>
     <string name="settings_import_model_footer" formatted="false">"只有在你选择时才会下载，建议使用 Wi-Fi。你的图片永远不会离开这台设备。"</string>
@@ -1378,6 +1503,23 @@
     <string name="settings_profile_other" formatted="false">"其他"</string>
     <string name="settings_profile_secondary" formatted="false">"初中／高中"</string>
     <string name="settings_profile_university" formatted="false">"大学／学院"</string>
+    <string name="settings_quiet_focus_header" formatted="false">"让整部 iPhone 静音"</string>
+    <string name="settings_quiet_focus_intro" formatted="false">"App 无法让 iPhone 静音。设置了定时的专注模式可以："</string>
+    <string name="settings_quiet_focus_step1" formatted="false">"打开“设置”App，轻点“专注模式”，选取或创建一个模式。"</string>
+    <string name="settings_quiet_focus_step2" formatted="false">"添加包含上课时间的定时。"</string>
+    <string name="settings_quiet_focus_step3" formatted="false">"在“专注模式过滤条件”中添加 Tabula，并选择允许哪些提醒。"</string>
+    <string name="settings_quiet_footer" formatted="false">"提醒会等到下课后发送。无法等到那时的任务或考试提醒会在上课时发送。如果下一节课前没有课间休息，则跳过该节课的提醒。响铃闹钟照常响起。"</string>
+    <string name="settings_quiet_phone_access" formatted="false">"Android 需要允许 Tabula 使用勿扰模式：请在下一页选择 Tabula。它只切换自己的时间表，不会更改你的其他设置。"</string>
+    <string name="settings_quiet_phone_access_button" formatted="false">"允许访问勿扰模式"</string>
+    <string name="settings_quiet_phone_exact" formatted="false">"Android 不允许 Tabula 在准确的时间切换，因此手机不会静音。请允许 Tabula 使用闹钟和提醒。"</string>
+    <string name="settings_quiet_phone_exact_button" formatted="false">"允许闹钟和提醒"</string>
+    <string name="settings_quiet_phone_footer" formatted="false">"勿扰模式会在上课时开启，下课时关闭。响铃闹钟照常响起。如果你自己将其关闭，它会保持关闭直到下一节课。此设置仅适用于这部手机。"</string>
+    <string name="settings_quiet_phone_header" formatted="false">"让此手机静音"</string>
+    <string name="settings_quiet_phone_toggle" formatted="false">"上课时开启勿扰模式"</string>
+    <string name="settings_quiet_rule_name" formatted="false">"上课"</string>
+    <string name="settings_quiet_rule_trigger" formatted="false">"课程表中的上课时间"</string>
+    <string name="settings_quiet_title" formatted="false">"上课时静音提醒"</string>
+    <string name="settings_quiet_toggle" formatted="false">"上课时暂缓提醒"</string>
     <string name="settings_reminder_health_title" formatted="false">"提醒检查"</string>
     <string name="settings_reminders_alarm_detail" formatted="false">"像闹钟一样响铃，即使手机处于静音或勿扰模式。需要你的授权，属于 Pro 功能。"</string>
     <string name="settings_reminders_alarm_title" formatted="false">"响铃闹钟"</string>
@@ -1489,6 +1631,9 @@
         <item quantity="other">"已记录的 %1$d 次缺课也会被删除。"</item>
     </plurals>
     <string name="share_preview_replace_confirm" formatted="false">"替换"</string>
+    <plurals name="share_preview_replace_grades">
+        <item quantity="other">"%1$d 个成绩也会被删除。"</item>
+    </plurals>
     <string name="share_preview_replace_message" formatted="false">"“%1$s”及其课程、科目和作息时间表将被移除。其作业和考试会保留。系统会先将你的数据副本保存到“设置”›“备份”。"</string>
     <string name="share_preview_replace_title" formatted="false">"替换“%1$s”？"</string>
     <plurals name="share_preview_subjects">
@@ -1588,6 +1733,7 @@
     <string name="system_ok" formatted="false">"好"</string>
     <string name="system_previousMonth" formatted="false">"上个月"</string>
     <string name="system_refresh" formatted="false">"刷新"</string>
+    <string name="system_search" formatted="false">"搜索"</string>
     <string name="system_sheet" formatted="false">"面板"</string>
     <string name="system_sidebar" formatted="false">"边栏"</string>
     <string name="tasks_a11y_subtask_done" formatted="false">"已完成"</string>
@@ -1647,6 +1793,8 @@
     <string name="tasks_editor_repeat_untilDate" formatted="false">"重复至"</string>
     <string name="tasks_editor_repeat_weekdaysNote" formatted="false">"如果未选择任何一天，则使用截止日期所在的星期几。"</string>
     <string name="tasks_editor_section_due" formatted="false">"截止"</string>
+    <string name="tasks_editor_study_end" formatted="false">"结束"</string>
+    <string name="tasks_editor_study_start" formatted="false">"开始"</string>
     <string name="tasks_editor_subtask_add" formatted="false">"添加子任务"</string>
     <string name="tasks_editor_subtask_doneReordering" formatted="false">"完成"</string>
     <string name="tasks_editor_subtask_new" formatted="false">"新子任务"</string>
@@ -1679,6 +1827,7 @@
     <string name="tasks_kind_assignment_hint" formatted="false">"有截止日期的较大任务"</string>
     <string name="tasks_kind_homework" formatted="false">"作业"</string>
     <string name="tasks_kind_homework_hint" formatted="false">"为某节课准备的内容"</string>
+    <string name="tasks_kind_study" formatted="false">"复习"</string>
     <string name="tasks_kind_todo" formatted="false">"待办"</string>
     <string name="tasks_kind_todo_hint" formatted="false">"个人提醒"</string>
     <string name="tasks_options" formatted="false">"筛选与排序"</string>

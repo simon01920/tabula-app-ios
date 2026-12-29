@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "Tabula folosește fonturi, simboluri și biblioteci open-source. Notele lor de licență sunt afișate mai jos.",
- "settings.backup.automatic.footer": "Tabula salvează aici o copie a datelor tale înainte ca o restaurare să le înlocuiască. Tabula păstrează cel puțin cele mai noi 5 copii de fiecare tip și le șterge pe cele mai vechi după 30 de zile. Atinge o copie pentru a o salva ca fișier; pentru a reveni la ea, folosește Restaurează din backup…."
+ "settings.backup.automatic.footer": "Tabula salvează aici o copie a datelor tale înainte ca o restaurare să le înlocuiască. Tabula păstrează cel puțin cele mai noi 5 copii de fiecare tip și le șterge pe cele mai vechi după 30 de zile. Atinge o copie pentru a o salva ca fișier; pentru a reveni la ea, folosește Restaurează din backup….",
+ "settings.quiet.phone.header": "Redu telefonul la tăcere",
+ "settings.quiet.phone.toggle": "Nu deranja în timpul orelor",
+ "settings.quiet.phone.footer": "Modul Nu deranja pornește la începutul orei și se oprește la sfârșitul ei. Alarmele sonore sună oricum. Dacă îl oprești tu, rămâne oprit până la ora următoare. Setarea este valabilă doar pentru acest telefon.",
+ "settings.quiet.phone.access": "Android trebuie să permită aplicației Tabula să folosească Nu deranja: alege Tabula pe pagina următoare. Aplicația comută doar propriul program și nu îți modifică celelalte setări.",
+ "settings.quiet.phone.access.button": "Permite accesul la Nu deranja",
+ "settings.quiet.phone.exact": "Android nu permite aplicației Tabula să comute la ore exacte, așa că telefonul nu este redus la tăcere. Permite alarmele și mementourile pentru Tabula.",
+ "settings.quiet.phone.exact.button": "Permite alarme și mementouri",
+ "settings.quiet.rule.name": "Ore",
+ "settings.quiet.rule.trigger": "În timpul orelor din orarul tău"
 }
