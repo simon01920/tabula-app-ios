@@ -10,6 +10,8 @@ import sk.simondev.tabula.core.reminders.PlannedNotification
 import sk.simondev.tabula.core.reminders.ReminderPlanner
 import sk.simondev.tabula.core.schedule.*
 import sk.simondev.tabula.core.study.StudySession
+import sk.simondev.tabula.core.study.studySessionReminder
+import sk.simondev.tabula.core.sync.latestTimestamp
 import sk.simondev.tabula.core.support.*
 import sk.simondev.tabula.logic.*
 import sk.simondev.tabula.logic.components.LessonWorkIndex
@@ -89,6 +91,47 @@ class StudyPlanUITests {
         StudySessions.tasks(exam.id, done).map { it.isCompleted } shouldBe listOf(true)
         expect(done.exams.first { it.id == exam.id }.isCompleted)
         openCount(exam, reopened(done, onTheDay)) shouldBe 0
+    }
+
+    /** Finished early: the plan goes when the exam's day comes, without a sync. */
+    @Test fun theCleanUpRunsOnlyWhenTheDayHasCome() {
+        val exam = chemistryTest
+        val early = instant(date("2026-10-20"), "12:00")
+        val day = instant(date("2026-10-22"), "00:00")
+        val kept = apply(DatabaseMutation.completeExam(exam.id, early), zoned, early)
+        DatabaseMutation.sessionCleanUp(kept, instant(date("2026-10-21"), "23:59")) shouldBe null
+        val cleaned = apply(DatabaseMutation.sessionCleanUp(kept, day)!!, kept, day)
+        StudySessions.tasks(exam.id, cleaned).map { it.isCompleted } shouldBe listOf(true)
+        expect(cleaned.latestTimestamp > kept.latestTimestamp) // a stamped change, so it syncs
+        DatabaseMutation.sessionCleanUp(cleaned, day) shouldBe null
+        DatabaseMutation.sessionCleanUp(zoned, day) shouldBe null // not finished
+    }
+
+    /** Planning the same slot again changes date, length and topic only. */
+    @Test fun aSessionPlannedAgainKeepsWhatTheUserAdded() {
+        val exam = chemistryTest
+        fun plan(end: String, topic: String) =
+            DatabaseMutation.setStudyPlan(exam.id, listOf(StudySession(date("2026-10-20"), time("15:00"), time(end), topic)))
+        val first = apply(plan("15:45", "alkány"), database)
+        fun edited(change: (TaskItem) -> TaskItem): TaskItem {
+            val task = StudySessions.open(exam.id, first).single().copy(
+                notes = "Chapter 3", priority = TaskPriority.high, subtasks = listOf(Subtask(newID(), EditorEntities.placeholderMeta, "Read")),
+                attachments = listOf(AttachmentRef(newID(), EditorEntities.placeholderMeta, AttachmentKind.link, url = "https://example.org")),
+            )
+            return StudySessions.open(exam.id, apply(plan("16:00", "alkény"), apply(DatabaseMutation.upsert(change(task)), first))).single()
+        }
+        val task = edited { it }
+        expect(task.title == "alkény" && task.studyStart == time("15:00") && task.durationMinutes == 60)
+        expect(task.notes == "Chapter 3" && task.priority == TaskPriority.high && task.reminderOverride == studySessionReminder(60))
+        expect(task.subtasks.map { it.title } == listOf("Read") && task.attachments.map { it.url } == listOf("https://example.org"))
+        expect((task.subtasks + task.attachments).none { it.meta.isDeleted })
+        val own = edited { it.copy(title = "With Anna", reminderOverride = ReminderOverride(isEnabled = false)) }
+        expect(own.title == "With Anna" && own.reminderOverride?.isEnabled == false && own.durationMinutes == 60)
+    }
+
+    @Test fun addHomeworkStartsAsHomework() {
+        TaskDraft.new(newID(), today, null, kind = TaskKind.homework).kind shouldBe TaskKind.homework
+        TaskDraft.new(newID(), today, null).kind shouldBe TaskKind.todo
     }
 
     /** One device deletes or finishes the exam while another plans for it. */

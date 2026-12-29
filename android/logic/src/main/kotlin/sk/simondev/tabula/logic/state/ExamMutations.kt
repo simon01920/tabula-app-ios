@@ -2,14 +2,18 @@ package sk.simondev.tabula.logic.state
 
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.study.StudySession
+import sk.simondev.tabula.core.study.studySessionReminder
 import sk.simondev.tabula.logic.editors.EditorEntities
+import sk.simondev.tabula.logic.editors.EditorText
 import sk.simondev.tabula.logic.exams.StudySessions
+import java.time.Instant
 
 // Revision plans and exam deletion. The rules run inside the step, against the database the mutation is applied to, like `completeTask`.
 
 /**
  * Replaces the open revision sessions of [examID] with [sessions]; finished ones stay. A session's ID comes from its slot
  * (`StudySession.taskID`), so the same plan made twice, or on two devices, is one plan. Unknown or deleted exam → [MutationError.NotFound].
+ * An open session planned again keeps what the user added to it ([replanned]).
  */
 fun DatabaseMutation.Companion.setStudyPlan(examID: EntityID<Exam>, sessions: List<StudySession>) =
     DatabaseMutation("set study plan") { database, clock, now ->
@@ -18,12 +22,31 @@ fun DatabaseMutation.Companion.setStudyPlan(examID: EntityID<Exam>, sessions: Li
         val finished = database.tasks.filter { !it.isDeleted && it.isCompleted }.map { it.id }.toSet()
         val planned = sessions.map { session ->
             val id = generateSequence(0) { it + 1 }.map { session.taskID(examID, attempt = it) }.first { it !in finished }
-            session.task(id, EditorEntities.placeholderMeta, exam)
+            val task = session.task(id, EditorEntities.placeholderMeta, exam)
+            database.tasks.firstOrNull { it.id == id && !it.isDeleted }?.let { replanned(it, task, exam) } ?: task
         }
         val kept = planned.map { it.id }.toSet()
         batch(StudySessions.open(examID, database).filter { it.id !in kept }.map { delete(it.id) } + planned.map { upsert(it) })
             .step(database, clock, now)
     }
+
+/**
+ * [stored] with the date, length and topic of [planned]. Everything else stays: notes, subtasks, attachments, priority, subject, the reminder
+ * choice, and a title that is neither the exam's nor one of its topics (changed by hand).
+ */
+private fun replanned(stored: TaskItem, planned: TaskItem, exam: Exam) = stored.copy(
+    due = planned.due, durationMinutes = planned.durationMinutes,
+    title = if (stored.title == exam.title || stored.title in EditorText.cleanedList(exam.topics)) planned.title else stored.title,
+    // The reminder at the start follows the new length.
+    reminderOverride = if (stored.reminderOverride == stored.durationMinutes?.let(::studySessionReminder)) planned.reminderOverride else stored.reminderOverride,
+)
+
+/**
+ * Deletes the open sessions that have nothing left to revise for (`StudySessions.obsoleteIDs`): an exam finished early whose day has come. The
+ * app applies it after loading and on a new day. Null = nothing to do.
+ */
+fun DatabaseMutation.Companion.sessionCleanUp(database: TabulaDatabase, now: Instant): DatabaseMutation? =
+    StudySessions.obsoleteIDs(database, now).ifEmpty { null }?.let { ids -> batch(ids.map { delete(it) }, label = "clean up sessions") }
 
 /**
  * Creates or changes an exam and keeps its open revision sessions in step: an exam moved to an earlier date loses those on or after the new

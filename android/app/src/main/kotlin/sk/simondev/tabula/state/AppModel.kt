@@ -28,6 +28,7 @@ import sk.simondev.tabula.environment.AppEnvironment
 import sk.simondev.tabula.environment.IcuTextFormats
 import sk.simondev.tabula.logic.formatting.LocalizedTextRenderer
 import sk.simondev.tabula.logic.formatting.TimetableFormatter
+import sk.simondev.tabula.logic.state.sessionCleanUp
 import sk.simondev.tabula.logic.state.ActiveTimetable
 import sk.simondev.tabula.logic.state.CalendarEnvironment
 import sk.simondev.tabula.logic.state.ClockBootstrap
@@ -185,6 +186,15 @@ class AppModel(val environment: AppEnvironment) {
         rebuildDerived(ready = ready)
         isLoading = false
         report(AppModelChange.Loaded)
+        cleanUpSessions()
+    }
+
+    /**
+     * Deletes revision sessions that became pointless (after loading and on a new day). Usually there are none, and nothing is written; [apply]
+     * refuses in read-only mode.
+     */
+    private fun cleanUpSessions() {
+        database?.let { DatabaseMutation.sessionCleanUp(it, now) }?.let { apply(it) }
     }
 
     /** Writes pending changes now (the app leaves the screen). */
@@ -304,6 +314,7 @@ class AppModel(val environment: AppEnvironment) {
         rebuildDerived(forceEnvironment)
         lastEnvironmentRefreshAt = now
         report(AppModelChange.Environment)
+        cleanUpSessions()   // the midnight refresh and every return to the app come through here
     }
 
     /**
