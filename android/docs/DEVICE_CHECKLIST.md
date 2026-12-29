@@ -43,5 +43,7 @@ Everything here was built and tried on emulators only. Tick, or note what you sa
 - [ ] G2 Edit a grade, delete one by swipe and one with "Delete Grade". Finished exam: "Add Grade" takes its name and date.
 - [ ] G3 Upcoming exam › Plan Revision: change the number and length, swipe one session away, add. The sessions are in Tasks.
 - [ ] G4 Tick a session, then "Change Plan": the ticked one stays, the others are replaced.
-- [ ] G5 A session reminds at its start (real phone, app closed).
+- [ ] G5 A session reminds at its start (real phone, app closed). "Remind me" off in the session editor: no reminder.
+- [ ] G7 Mark an exam done before its day: its open sessions stay. Mark it done on or after the day: they go.
+- [ ] G8 Change a planned exam's subject or move it earlier: the sessions follow; those on or after the new day go.
 - [ ] G6 TalkBack on the Grades page and the revision rows: each row is one sentence; tick and delete work from its actions.
