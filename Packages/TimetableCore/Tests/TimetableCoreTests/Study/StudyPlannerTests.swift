@@ -159,6 +159,20 @@ struct StudyPlannerTests {
         }
     }
 
+    @Test func sessionIDsDeriveFromTheSlot() {
+        let session = StudySession(date: Fixture.date("2026-10-06"), start: Fixture.time("15:00"), end: Fixture.time("15:45"), topic: "A")
+        var other = session
+        other.topic = "B"
+        other.end = Fixture.time("16:00")
+        #expect(session.taskID(examID: M.exam.id) == other.taskID(examID: M.exam.id))
+        other.start = Fixture.time("15:05")
+        #expect(session.taskID(examID: M.exam.id) != other.taskID(examID: M.exam.id))
+        #expect(session.taskID(examID: M.exam.id) != session.taskID(examID: M.exam.id, attempt: 1))
+        // Frozen derivation: a change would duplicate synced sessions.
+        #expect(session.taskID(examID: M.exam.id)
+                == TaskItem.ID(DerivedUUID.make("tabula.study.v1|\(M.exam.id.uuidString)|2026-10-06|15:00")))
+    }
+
     @Test func aSessionBecomesATaskRemindedAtItsStart() {
         let session = StudySession(date: Fixture.date("2026-10-06"), start: Fixture.time("15:00"), end: Fixture.time("15:45"))
         let task = session.task(id: SyncFixture.id(1), meta: Fixture.meta(), exam: M.exam)

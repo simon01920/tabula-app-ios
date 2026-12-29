@@ -40,14 +40,30 @@ public struct StudySession: Hashable, Sendable {
         self.topic = topic
     }
 
+    /// The ID of the session of `examID` planned for this slot: a name-based UUID (version 8) from the SHA-256 of
+    /// `"tabula.study.v1|<UPPERCASE-EXAM-UUID>|<yyyy-MM-dd>|<HH:mm>"` (like `Absence.id`), so the same plan made on two
+    /// devices is one set of tasks. `attempt` > 0 appends `|<attempt>`: the slot's own ID belongs to a finished session that
+    /// was moved away. Frozen: changing it would duplicate sessions.
+    public func taskID(examID: Exam.ID, attempt: Int = 0) -> TaskItem.ID {
+        let name = "tabula.study.v1|\(examID.uuidString)|\(date.isoString)|\(start.isoString)"
+        return TaskItem.ID(DerivedUUID.make(attempt == 0 ? name : "\(name)|\(attempt)"))
+    }
+
     /// The task that stores this session: due at the end, reminded at the start (a per-task override, so no homework or
     /// to-do rule applies).
     public func task(id: TaskItem.ID, meta: EntityMeta, exam: Exam) -> TaskItem {
         let minutes = start.minutes(to: end)
         return TaskItem(id: id, meta: meta, title: topic ?? exam.title, kind: .study, subjectID: exam.subjectID,
                         timetableID: exam.timetableID, due: .dateTime(date, end),
-                        reminderOverride: ReminderOverride(offsets: [.minutesBefore(minutes)], tier: .standard, followUp: .none),
+                        reminderOverride: .studySession(minutes: minutes),
                         examID: exam.id, durationMinutes: minutes)
+    }
+}
+
+extension ReminderOverride {
+    /// The reminder of a revision session: at its start (it is due at its end).
+    public static func studySession(minutes: Int) -> ReminderOverride {
+        ReminderOverride(offsets: [.minutesBefore(minutes)], tier: .standard, followUp: .none)
     }
 }
 
