@@ -11,6 +11,7 @@ object L10nTable {
         part4(this)
     }
     val plurals: Map<String, Int> = mapOf(
+        "holidays.add" to 0,
         "a11y.lesson.tasks" to 0,
         "a11y.task.attachments" to 0,
         "absences.line.count" to 0,
@@ -1949,5 +1950,38 @@ object L10nTable {
         m["widget.today.description"] = R.string.widget_today_description
         m["widget.today.dueTomorrow"] = R.string.widget_today_dueTomorrow
         m["widget.today.name"] = R.string.widget_today_name
+        m["holidays.add"] = R.plurals.holidays_add
+        m["holidays.added"] = R.string.holidays_added
+        m["holidays.country"] = R.string.holidays_country
+        m["holidays.footer"] = R.string.holidays_footer
+        m["holidays.notSet"] = R.string.holidays_notSet
+        m["holidays.open"] = R.string.holidays_open
+        m["holidays.public"] = R.string.holidays_public
+        m["holidays.region"] = R.string.holidays_region
+        m["holidays.regional"] = R.string.holidays_regional
+        m["holidays.results.footer"] = R.string.holidays_results_footer
+        m["holidays.school"] = R.string.holidays_school
+        m["holidays.title"] = R.string.holidays_title
+        m["import.calendar.error.download"] = R.string.import_calendar_error_download
+        m["import.calendar.file"] = R.string.import_calendar_file
+        m["import.calendar.footer"] = R.string.import_calendar_footer
+        m["import.calendar.header"] = R.string.import_calendar_header
+        m["import.calendar.link"] = R.string.import_calendar_link
+        m["import.calendar.link.field"] = R.string.import_calendar_link_field
+        m["import.calendar.link.footer"] = R.string.import_calendar_link_footer
+        m["import.calendar.link.open"] = R.string.import_calendar_link_open
+        m["import.entry.any"] = R.string.import_entry_any
+        m["settings.about.acknowledgements.body3"] = R.string.settings_about_acknowledgements_body3
+        m["settings.about.acknowledgements.holidays"] = R.string.settings_about_acknowledgements_holidays
+        m["settings.about.privacy.online"] = R.string.settings_about_privacy_online
+        m["settings.quiet.phone.access"] = R.string.settings_quiet_phone_access
+        m["settings.quiet.phone.access.button"] = R.string.settings_quiet_phone_access_button
+        m["settings.quiet.phone.exact"] = R.string.settings_quiet_phone_exact
+        m["settings.quiet.phone.exact.button"] = R.string.settings_quiet_phone_exact_button
+        m["settings.quiet.phone.footer"] = R.string.settings_quiet_phone_footer
+        m["settings.quiet.phone.header"] = R.string.settings_quiet_phone_header
+        m["settings.quiet.phone.toggle"] = R.string.settings_quiet_phone_toggle
+        m["settings.quiet.rule.name"] = R.string.settings_quiet_rule_name
+        m["settings.quiet.rule.trigger"] = R.string.settings_quiet_rule_trigger
     }
 }

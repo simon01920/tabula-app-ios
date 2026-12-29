@@ -1,6 +1,7 @@
 package sk.simondev.tabula
 
 import android.app.Application
+import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -11,6 +12,7 @@ import androidx.core.content.ContextCompat
 import sk.simondev.tabula.environment.AppEnvironment
 import sk.simondev.tabula.environment.AppServices
 import sk.simondev.tabula.logic.launch.LaunchOptions
+import sk.simondev.tabula.reminders.PhoneSilence
 import sk.simondev.tabula.reminders.ReminderSchedule
 
 /** Owns [AppServices] from before any activity, receiver or worker of the process runs. */
@@ -19,6 +21,8 @@ class TabulaApplication : Application() {
         private set
     /** The pending reminders and alarms; its own, because receivers need it before the timetable is loaded. */
     val schedule by lazy { ReminderSchedule(this) }
+    /** Do Not Disturb during lessons; for the same reason its own. */
+    val silence by lazy { PhoneSilence(this) }
     /** Language forced by a screenshot run; null = the app's own. */
     var forcedLanguage: String? = null
         private set
@@ -29,10 +33,12 @@ class TabulaApplication : Application() {
         locales = resources.configuration.locales
         services = AppServices(this, AppEnvironment.live(this))
         // After a force stop Android has forgotten the alarms.
+        silence.update()
         schedule.arm()
-        // Zone, clock, date, 24-hour and language changes while the process lives.
+        // Zone, clock, date, 24-hour, language and Do Not Disturb access changes while the process lives.
         val filter = IntentFilter().apply {
-            for (action in listOf(Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_DATE_CHANGED, Intent.ACTION_LOCALE_CHANGED)) addAction(action)
+            for (action in listOf(Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_DATE_CHANGED, Intent.ACTION_LOCALE_CHANGED,
+                NotificationManager.ACTION_NOTIFICATION_POLICY_ACCESS_GRANTED_CHANGED)) addAction(action)
         }
         ContextCompat.registerReceiver(this, object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) = services.model.refreshEnvironment(forceEnvironment = true)

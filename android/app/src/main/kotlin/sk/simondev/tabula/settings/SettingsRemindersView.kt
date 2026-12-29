@@ -11,6 +11,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import sk.simondev.tabula.TabulaApplication
 import sk.simondev.tabula.core.entitlements.ProFeature
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.presets.ProfilePreset
@@ -71,6 +72,12 @@ fun SettingsRemindersView() {
                 QuietHoursRows("settings.reminders.quiet.toggle", model.settings.globalQuietHours) { value ->
                     model.apply(DatabaseMutation.settings { it.copy(globalQuietHours = value) })
                 }
+            }
+
+            Section {
+                val isQuiet = model.settings.quietDuringLessons == true ||
+                    model.environment.seed == null && (context.applicationContext as TabulaApplication).silence.isWanted
+                NavigationLink({ SettingsQuietView() }) { LabeledContent(l10n("settings.quiet.title"), l10n(if (isQuiet) "settings.value.on" else "settings.value.off")) }
             }
 
             val allowed = model.entitlements.isAllowed(ProFeature.loudAlarms)

@@ -1,4 +1,13 @@
 {
  "settings.about.acknowledgements.body2": "Tabula uses open-source fonts, symbols and libraries. Their license notices are listed below.",
- "settings.backup.automatic.footer": "Tabula saves a copy of your data here before a restore replaces it. It keeps at least the 5 newest copies of each kind and deletes older ones after 30 days. Tap a copy to save it as a file; to go back to it, use Restore from Backup…."
+ "settings.backup.automatic.footer": "Tabula saves a copy of your data here before a restore replaces it. It keeps at least the 5 newest copies of each kind and deletes older ones after 30 days. Tap a copy to save it as a file; to go back to it, use Restore from Backup….",
+ "settings.quiet.phone.access": "Android has to allow Tabula to use Do Not Disturb. Tabula switches only its own schedule and leaves your other settings alone.",
+ "settings.quiet.phone.access.button": "Allow Do Not Disturb Access",
+ "settings.quiet.phone.exact": "Android doesn't let Tabula switch at exact times, so the phone is not silenced. Allow alarms and reminders for Tabula.",
+ "settings.quiet.phone.exact.button": "Allow Alarms & Reminders",
+ "settings.quiet.phone.footer": "Do Not Disturb turns on when a lesson starts and off when it ends. Loud alarms still ring. If you turn it off yourself, it stays off until the next lesson. This setting applies to this phone only.",
+ "settings.quiet.phone.header": "Silence This Phone",
+ "settings.quiet.phone.toggle": "Do Not Disturb during lessons",
+ "settings.quiet.rule.name": "Lessons",
+ "settings.quiet.rule.trigger": "During the lessons in your timetable"
 }

@@ -45,6 +45,15 @@ enum class DeliveryTiming {
     }
 }
 
+/** What the system alarm of [kind] sends. */
+internal fun Context.deliverIntent(kind: String): PendingIntent = PendingIntent.getBroadcast(
+    this, 0,
+    // In the foreground queue: behind other apps' background broadcasts a reminder came 10 s late.
+    Intent(this, ReminderReceiver::class.java).setAction(ReminderReceiver.deliver).setData(Uri.fromParts("tabula-due", kind, null))
+        .addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
+    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+)
+
 /** A loud alarm of ours: scheduled, ringing or snoozed. [wakeDate]: when it rings (again), or when it started ringing. */
 data class PendingAlarm(val spec: AlarmSpec, val state: ScheduledAlarmInfo.State, val wakeDate: Instant) : JSONEncodable {
     override fun toJSON() = jsonObject("spec" to spec, "state" to state, "wakeDate" to wakeDate)
@@ -156,27 +165,19 @@ class ReminderSchedule(private val context: Context) {
         val quiet = (requests.values.map { it.fireDate } + ringing.map(::silentDate)).minOrNull()
         val next = waiting.minOfOrNull { it.wakeDate }
         val exact = isExact
-        val quietIntent = deliverIntent("notifications")
+        val quietIntent = context.deliverIntent("notifications")
         when {
             quiet == null -> alarmManager.cancel(quietIntent)
             exact -> alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quiet.toEpochMilli(), quietIntent)
             else -> alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quiet.toEpochMilli(), quietIntent)
         }
-        val loudIntent = deliverIntent("alarms")
+        val loudIntent = context.deliverIntent("alarms")
         when {
             next == null -> alarmManager.cancel(loudIntent)
             exact -> alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(next.toEpochMilli(), openAppIntent()), loudIntent)
             else -> alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.toEpochMilli(), loudIntent)
         }
     }
-
-    private fun deliverIntent(kind: String) = PendingIntent.getBroadcast(
-        context, 0,
-        // In the foreground queue: behind other apps' background broadcasts a reminder came 10 s late.
-        Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.deliver).setData(Uri.fromParts("tabula-due", kind, null))
-            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
-        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-    )
 
     private fun openAppIntent() = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
 

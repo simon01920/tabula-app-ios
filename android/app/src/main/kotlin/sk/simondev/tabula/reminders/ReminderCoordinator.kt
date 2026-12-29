@@ -14,8 +14,10 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import sk.simondev.tabula.TabulaApplication
+import sk.simondev.tabula.core.calendar.DateInterval
 import sk.simondev.tabula.core.entitlements.ProFeature
 import sk.simondev.tabula.core.model.uuidString
+import sk.simondev.tabula.core.schedule.LessonIntervals
 import sk.simondev.tabula.environment.devicePreferences
 import sk.simondev.tabula.logic.intents.AlarmSecondaryAction
 import sk.simondev.tabula.logic.reminders.*
@@ -68,6 +70,7 @@ class ReminderCoordinator(private val context: Context, private val model: AppMo
 
     private val isLive = model.environment.let { it.seed == null || it.launchOptions.liveReminders }
     private val schedule = (context.applicationContext as TabulaApplication).schedule
+    private val silence = (context.applicationContext as TabulaApplication).silence
     val engine = if (isLive) ReminderEngine(
         LiveNotificationCenterClient(context, schedule, ::notificationAuthorization), LiveAlarmClient(schedule, ::alarmAuthorization),
         PreferencesReminderStateStore(context.devicePreferences),
@@ -155,7 +158,13 @@ class ReminderCoordinator(private val context: Context, private val model: AppMo
     }
 
     private suspend fun runOnce() {
-        if (model.isLoading || model.problem != null) return
+        if (model.isLoading) return
+        // An unreadable timetable has no known lessons: never silent because of it.
+        if (isLive) silence.plan(
+            if (model.problem != null) emptyList()
+            else LessonIntervals.merged(model.resolvers.values.toList(), DateInterval(model.now, model.now + PhoneSilence.horizon)),
+        )
+        if (model.problem != null) return
         val reasons = pendingReasons.toSet()
         pendingReasons.clear()
         if (ReplanReason.launch in reasons) launchReplanPending = false
