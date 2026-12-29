@@ -66,7 +66,7 @@ struct HolidayLookupView: View {
     private var whereSection: some View {
         Section {
             NavigationLink {
-                HolidayChoiceList(titleKey: "holidays.country", rows: countryRows, selected: lookup.country) { country in
+                HolidayChoiceList(titleKey: "holidays.country", rows: { countryRows }, selected: lookup.country) { country in
                     if let country { lookup.select(country: country) }
                 }
             } label: {
@@ -74,7 +74,7 @@ struct HolidayLookupView: View {
             }
             if !lookup.regions.isEmpty {
                 NavigationLink {
-                    HolidayChoiceList(titleKey: "holidays.region", rows: regionRows, selected: lookup.region) { region in
+                    HolidayChoiceList(titleKey: "holidays.region", rows: { regionRows }, selected: lookup.region) { region in
                         lookup.select(region: region)
                     }
                 } label: {
@@ -221,14 +221,15 @@ private struct HolidayChoiceList: View {
     }
 
     let titleKey: LocalizedStringKey
-    let rows: [Row]
+    /// Built by this page only: a `NavigationLink` makes its destination each time the row is drawn.
+    let rows: () -> [Row]
     let selected: String?
     let onChoose: (String?) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
 
     var body: some View {
-        List(query.isEmpty ? rows : rows.filter { $0.name.localizedStandardContains(query) }) { row in
+        List(query.isEmpty ? rows() : rows().filter { $0.name.localizedStandardContains(query) }) { row in
             Button {
                 onChoose(row.id)
                 dismiss()

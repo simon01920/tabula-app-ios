@@ -8,13 +8,11 @@ import TimetableUI
 /// `holidays.lookup`: Slovakia, Bratislava Region, everything found.
 struct HolidayLookupRouteView: View {
     @Environment(AppModel.self) private var model
-    @State private var draft: TermsDraft?
 
     var body: some View {
         if let database = model.database, let timetable = model.activeTimetable {
-            let initial = TermsDraft(timetableID: timetable.id, database: database)
-            NavigationStack {
-                HolidayLookupView(draft: Binding(get: { draft ?? initial }, set: { draft = $0 }),
+            NavigationStack {   // the page alone: Add has no editor to add to
+                HolidayLookupView(draft: .constant(TermsDraft(timetableID: timetable.id, database: database)),
                                   lookup: StudentToolsFixtures.lookup(enabledDays: timetable.enabledDays, today: model.today))
             }
         }
