@@ -244,7 +244,7 @@ public enum StrandedStoreMigration {
     /// Marker file written into the fallback folder after a successful run.
     public static let markerName = "MovedToAppGroup.marker"
 
-    /// `true` while `run` would have work to do: no marker yet and the fallback holds a store. The app then waits for
+    /// `true` while `run` would have attachments to move: no marker yet, the fallback holds a store and attachments. The app then waits for
     /// protected data before running it: the fallback's attachments are `completeUnlessOpen` and cannot be copied while
     /// the device is locked (a locked background launch would skip the move and show the empty group store).
     public static func isPending(fallbackDirectory: URL) -> Bool {
@@ -252,6 +252,7 @@ public enum StrandedStoreMigration {
         let store = FileRepository(directory: fallbackDirectory)
         return !fileManager.fileExists(atPath: fallbackDirectory.appendingPathComponent(markerName).path)
             && (fileManager.fileExists(atPath: store.databaseURL.path) || fileManager.fileExists(atPath: store.backupURL.path))
+            && fileManager.fileExists(atPath: FileAttachmentStore.root(forStoreDirectory: fallbackDirectory).path)
     }
 
     /// Runs the migration (see the type). `now` stamps the backup archives.

@@ -112,6 +112,9 @@ struct StrandedStoreMigrationTests {
         #expect(!StrandedStoreMigration.isPending(fallbackDirectory: fallback))   // marker written
         let (empty, _) = try await makeStores(fallback: nil, group: nil)
         #expect(!StrandedStoreMigration.isPending(fallbackDirectory: empty))      // nothing to move: never wait for an unlock
+        let (bare, _) = try await makeStores(fallback: SampleScenarios.secondary().database, group: nil)
+        try FileManager.default.removeItem(at: FileAttachmentStore.root(forStoreDirectory: bare))
+        #expect(!StrandedStoreMigration.isPending(fallbackDirectory: bare))       // no attachments: readable while locked
     }
 
     @Test func noFallbackDatabaseIsNothingToDo() async throws {

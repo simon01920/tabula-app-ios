@@ -195,11 +195,8 @@ final class AppModel {
 
     /// Returns once files protected `completeUnlessOpen` / `complete` can be read (the device is unlocked).
     private static func protectedDataAvailable() async {
-        while !UIApplication.shared.isProtectedDataAvailable {
-            for await _ in NotificationCenter.default.notifications(named: UIApplication.protectedDataDidBecomeAvailableNotification) {
-                break
-            }
-        }
+        // Polled: an app suspended while the phone is unlocked may never get protectedDataDidBecomeAvailable.
+        while !UIApplication.shared.isProtectedDataAvailable { try? await Task.sleep(for: .seconds(1)) }
     }
 
     /// Deletes revision sessions that became pointless (after loading and on a new day). Usually there are none, and nothing is
