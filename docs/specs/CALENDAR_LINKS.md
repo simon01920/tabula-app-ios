@@ -54,13 +54,20 @@ file, so **every feed is treated as a window**, the safe choice:
 
 `window = [max(first date in the file, today), max(last date in the file, that start)]`, dates of lessons and exams after the reader's own period cut.
 
-- Before the window (the past, and days before a feed that starts later) nothing is deleted; a lesson that left the feed keeps its earlier weeks.
+- The past is frozen by the planner (`applySchoolSync(…, today:)`): on a refresh the runs are built from today on, a lesson that left the
+  feed ends yesterday, and a week dropped from the past changes nothing. The window's start (never before today) also keeps past exams and
+  the days before a feed that starts later.
+- `ICSSchoolCalendar.snapshot(…, previous:, database:)`: the connection's last snapshot on every refresh, so a lesson keeps its ID; the
+  database only when there is no saved snapshot (reinstall, second phone), so lessons already there are recognised, not doubled.
 - After the last date in the file nothing is deleted either (a feed that ends early, holidays at the end).
 - Inside the window the planner's normal three-way merge runs: what the university removed goes, what the user changed stays.
 - A feed without exams leaves the exams part `nil` (not read), so it never deletes exams or trips the suspicious check; the same for
   lessons in a file with only exams.
 - An empty file, or one without any lesson or exam, changes nothing (the previous snapshot stays). Fewer than half of the last lessons:
-  the existing question (`schoolSync.error.suspiciousAnswer`) with Apply Anyway / Not Now; nothing changes until the user says so.
+  the existing question (`schoolSync.error.suspiciousAnswer`, also for `noLessons`) with Apply Anyway / Not Now; nothing changes until
+  the user says so.
+- Replace (into the current timetable) asks first with `schoolSyncReplaceImpact`: the grades and absences of subjects the calendar has no
+  namesake for.
 - The user's own lessons, homework, notes, attendance and past lessons survive (planner rules + the window). The timetable the user deleted is
   not brought back (`timetableDeleted` → Settings says so).
 
@@ -84,9 +91,16 @@ MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own co
 
 ## 6. Secrets and storage
 - The link is a secret (S9, S14): Keychain, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, `kSecAttrSynchronizable` false, no access group;
-  service `tabula.calendar-link`, account = the connection's random scope. Never in the database, backups, iCloud, logs, error texts or the
+  service `tabula.calendar-link`, account = the connection's scope. Never in the database, backups, iCloud, logs, error texts or the
   clipboard; the UI shows the host only. A second device asks for the link again.
-- The rest — random scope (part of every derived ID, never derived from the link), host, group, name, time zone, last success, last try,
+- **Scope** = hex SHA-256 of `tabula.calendar-link.v1|` + the normalised link (https, host in lower case, no default port, no fragment).
+  The same link on a reinstall or a second phone gives the same scope, so the same derived timetable, lesson and subject IDs: the lessons
+  are recognised, not doubled, and notes and attendance stay. Neither link nor hash is stored in the database, backups, iCloud records or
+  logs: the hash enters only the input of `DerivedUUID` (one-way), and is kept in the connection file and as the Keychain account.
+- **Replace Link** keeps the connection's scope (the old link's hash), so a new link of the same university changes nothing in the IDs and
+  nothing is doubled. Consequence: after a reinstall or on a second phone, that *new* link hashes to another scope and creates a second
+  timetable (RISKS #130); remove the old one there.
+- The rest — scope, host, group, name, time zone, last success, last try,
   failures, problem, ETag / Last-Modified and the previous snapshot — is `Application Support/CalendarLink/connection.json`: written atomically with
   `completeFileProtection`, excluded from backup. Seed runs (`-TabulaSeed`) keep it in memory only.
 - A Keychain item without a connection file (app deleted and installed again) is deleted at launch.
