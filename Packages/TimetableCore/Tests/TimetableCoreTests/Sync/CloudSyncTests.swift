@@ -193,15 +193,31 @@ struct CloudSyncTests {
         #expect(b.ledger.pending(try b.database.cloudRecords()).isEmpty)
     }
 
-    /// The field names are part of the CloudKit schema once it is deployed (a rename loses every record). The encrypted
-    /// fields must never share a name with the plain first layout: CloudKit cannot encrypt an existing field (G2).
-    @Test func recordFieldNamesAreFrozenAndEncryptedNamesAreNew() {
+    /// The field names are part of the CloudKit schema once it is deployed (a rename loses every record). They must not
+    /// be the plain names of the first draft: CloudKit cannot encrypt a field that exists unencrypted (G2).
+    @Test func recordFieldNamesAreFrozenAndEncrypted() {
         #expect(CloudSyncSchema.payloadField == "encryptedPayload")
         #expect(CloudSyncSchema.schemaVersionField == "encryptedSchemaVersion")
-        #expect(CloudSyncSchema.legacyPayloadField == "payload")
-        #expect(CloudSyncSchema.legacySchemaVersionField == "schemaVersion")
-        let encrypted: Set = [CloudSyncSchema.payloadField, CloudSyncSchema.schemaVersionField]
-        #expect(encrypted.isDisjoint(with: [CloudSyncSchema.legacyPayloadField, CloudSyncSchema.legacySchemaVersionField]))
+    }
+
+    /// CKError.Code raw values (iOS 27 SDK CKError.h) → what the adapter does (G2 reset, B2 refused saves).
+    @Test func cloudKitErrorsAreClassified() {
+        #expect(CloudFailure.classify(code: 14, userDidResetEncryptedData: false) == .conflict)
+        #expect(CloudFailure.classify(code: 28, userDidResetEncryptedData: false) == .zoneGone)       // userDeletedZone
+        #expect(CloudFailure.classify(code: 26, userDidResetEncryptedData: true) == .zoneGone)        // encrypted-data reset
+        #expect(CloudFailure.classify(code: 26, userDidResetEncryptedData: false) == .recreate)       // zoneNotFound
+        #expect(CloudFailure.classify(code: 11, userDidResetEncryptedData: false) == .recreate)       // unknownItem
+        #expect(CloudFailure.classify(code: 25, userDidResetEncryptedData: false) == .quotaExceeded)
+        for code in [5, 8, 10, 12, 15, 18, 24, 32] {                                                 // never succeed
+            #expect(CloudFailure.classify(code: code, userDidResetEncryptedData: false) == .refused, "\(code)")
+        }
+        // network unavailable/failure, service unavailable, rate limited, cancelled, zone busy, limit exceeded,
+        // server response lost, account temporarily unavailable: CKSyncEngine retries these itself.
+        for code in [3, 4, 6, 7, 20, 23, 27, 34, 36] {
+            #expect(CloudFailure.classify(code: code, userDidResetEncryptedData: false) == .transient, "\(code)")
+        }
+        // The reset flag only means something on zoneNotFound.
+        #expect(CloudFailure.classify(code: 14, userDidResetEncryptedData: true) == .conflict)
     }
 
     @Test func badRecordsAreSkippedNotFatal() throws {

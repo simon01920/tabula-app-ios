@@ -26,11 +26,14 @@
 //   purged     zone deleted (Settings › iCloud › Manage, encrypted data reset): Apple says not to re-send; local data
 //              stays and iCloud sync is switched off with a notice. Turning it on again uploads everything.
 //              An encrypted-data reset also shows as `zoneNotFound` + `CKErrorUserDidResetEncryptedDataKey` on a send or
-//              fetch (Apple, "Encrypting User Data" › Handle a User Keychain Reset): handled the same way.
+//              fetch (Apple, "Encrypting User Data" › Handle a User Keychain Reset): handled the same way
+//              (`CloudFailure.zoneGone`, TimetableCore).
+//   refused    saves that can never succeed (`CloudFailure.refused`: managed or child account, rejected request) are
+//              not sent again this session (`refused`), and the status says so; the next start tries once more.
 // Encryption (DATA_MAP G2, SECURITY_REQUIREMENTS S20): payload and schema version are written through
-//   `CKRecord.encryptedValues` (end-to-end encrypted with the user's iCloud Keychain keys, iOS 15). Record type, record
-//   name (the entity UUID) and the system fields stay plain: CloudKit needs them. Records of the never-deployed first
-//   layout (plain `payload` / `schemaVersion`) are still read, never written.
+//   `CKRecord.encryptedValues` (iOS 15): CloudKit encrypts them on the device before upload; only with Advanced Data
+//   Protection are the keys the user's alone (CKRecord.h). Record type, record name (the entity UUID) and the system
+//   fields stay plain: CloudKit needs them.
 // Push: CKSyncEngine creates its own CKDatabaseSubscription and handles the silent pushes; the app only needs the
 // entitlements + UIBackgroundModes remote-notification (CKSyncEngine docs). No registerForRemoteNotifications call.
 // APIs (iOS 27 SDK CloudKit.swiftinterface, docs/ENVIRONMENT.md §36): CKSyncEngine (iOS 17), .Configuration,
@@ -60,6 +63,9 @@ final class CloudSyncController: CKSyncEngineDelegate {
     @ObservationIgnored private var firstSyncUnknown: [String] = []
     /// Records whose server copy this build cannot merge (newer app version): never re-sent this session (no conflict loop).
     @ObservationIgnored private var unmergeable: Set<String> = []
+    /// Records iCloud refused for good (`CloudFailure.refused`), or saved without a readable payload: not re-sent until
+    /// the next start, so a save that cannot succeed does not loop; the status shows `.saveRefused`.
+    @ObservationIgnored private var refused: Set<String> = []
     @ObservationIgnored private var heldState: CKSyncEngine.State.Serialization?
     @ObservationIgnored private var fetchFailed = false
     /// Newer-version records were skipped, or fetched records could not be merged into the model: the engine state is
@@ -135,6 +141,7 @@ final class CloudSyncController: CKSyncEngineDelegate {
 
     private func start() {
         if status == .off || status == .iCloudDataDeleted { status = .notSyncedYet }
+        refused = []   // the user turned sync on, or a new launch: try once more
         let state = ledger.engineState.flatMap { try? JSONDecoder().decode(CKSyncEngine.State.Serialization.self, from: $0) }
         let engine = CKSyncEngine(CKSyncEngine.Configuration(database: CKContainer.default().privateCloudDatabase,
                                                              stateSerialization: state, delegate: self))
@@ -226,7 +233,7 @@ final class CloudSyncController: CKSyncEngineDelegate {
             operationProblem = nil
             if case .synced = status { status = .syncing } else if status == .notSyncedYet { status = .syncing }
         case .didFetchRecordZoneChanges(let done):
-            if let error = done.error, Self.isEncryptedDataReset(error) { zoneDeleted(); return }
+            if let error = done.error, Self.classify(error) == .zoneGone { zoneDeleted(); return }
             if done.error != nil { fetchFailed = true }
         case .didFetchChanges:
             if ledger.initialSyncDone { finishOperation() } else { await finishFirstFetch() }
@@ -355,6 +362,10 @@ final class CloudSyncController: CKSyncEngineDelegate {
             let name = record.recordID.recordName
             if let payload = Self.payload(of: record) {
                 ledger.serverHashes[name] = TabulaSHA256.hexDigest(payload)
+            } else {
+                // Saved, but its payload cannot be read back: the ledger cannot know the server hash, so the scan
+                // would send it again and again. Hold it until the next start instead (should never happen).
+                refused.insert(name)
             }
             ledger.systemFields[name] = Self.systemFields(of: record)
         }
@@ -362,17 +373,16 @@ final class CloudSyncController: CKSyncEngineDelegate {
         var conflicts: [CKRecord] = []
         for failure in event.failedRecordSaves {
             let id = failure.record.recordID
-            switch failure.error.code {
-            case .serverRecordChanged:
+            switch Self.classify(failure.error) {
+            case .conflict:
                 // Merge the server copy; the record is then pending again with the server's change tag.
                 if let server = failure.error.serverRecord { conflicts.append(server) }
-            case .userDeletedZone:
-                zoneDeleted()   // like a purge: keep local data, do not re-send
+            case .zoneGone:
+                // User deleted the zone, or reset their encrypted data (the server copy can never be decrypted
+                // again): like a purge, keep local data, do not re-send.
+                zoneDeleted()
                 return
-            case .zoneNotFound where Self.isEncryptedDataReset(failure.error):
-                zoneDeleted()   // the server copy can never be decrypted again: like a purge, keep local data
-                return
-            case .zoneNotFound, .unknownItem:
+            case .recreate:
                 if failure.error.code == .zoneNotFound {
                     engine?.state.add(pendingDatabaseChanges: [.saveZone(CKRecordZone(zoneID: Self.zoneID))])
                 }
@@ -381,11 +391,16 @@ final class CloudSyncController: CKSyncEngineDelegate {
                 retry.append(.saveRecord(id))
             case .quotaExceeded:
                 operationProblem = .quotaExceeded
-            default:
-                break   // transient errors are retried by the engine (CKSyncEngine docs, "Error Handling")
+            case .refused:
+                refused.insert(id.recordName)   // never succeeds by retrying: no endless re-send (see `refused`)
+            case .transient:
+                break   // retried by the engine (CKSyncEngine docs, "Error Handling")
             }
         }
         saveLedger()
+        if !refused.isEmpty {
+            engine?.state.remove(pendingRecordZoneChanges: refused.map { .saveRecord(CKRecord.ID(recordName: $0, zoneID: Self.zoneID)) })
+        }
         if !conflicts.isEmpty { unmergeable.formUnion(await received(conflicts)) }
         if !retry.isEmpty { engine?.state.add(pendingRecordZoneChanges: retry) }
         scheduleScan()
@@ -396,7 +411,7 @@ final class CloudSyncController: CKSyncEngineDelegate {
     /// encoded and hashed, so a fetched batch or a single edit no longer costs a full re-encode of the database.
     private func scheduleScan() {
         guard ledger.initialSyncDone, let engine, let database = model.database else { return }
-        let ledger = self.ledger, skipping = unmergeable, index = recordIndex
+        let ledger = self.ledger, skipping = unmergeable.union(refused), index = recordIndex
         scanTask?.cancel()
         scanTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(300))
@@ -445,6 +460,7 @@ final class CloudSyncController: CKSyncEngineDelegate {
         firstSyncTags = [:]
         firstSyncUnknown = []
         unmergeable = []
+        refused = []
         heldState = nil
         stateAwaitingSave = nil
         isAwaitingFirstSyncChoice = false
@@ -483,7 +499,8 @@ final class CloudSyncController: CKSyncEngineDelegate {
 
     private func finishOperation() {
         let now = model.now
-        if let problem = operationProblem ?? (oversized ? .itemsTooLarge : nil) ?? (newerDataSeen ? .newerAppVersion : nil) {
+        if let problem = operationProblem ?? (oversized ? .itemsTooLarge : nil) ?? (refused.isEmpty ? nil : .saveRefused)
+            ?? (newerDataSeen ? .newerAppVersion : nil) {
             status = problem
         } else {
             ledger.lastSyncedAt = now
@@ -510,20 +527,19 @@ final class CloudSyncController: CKSyncEngineDelegate {
     nonisolated private static func cloudRecord(from ckRecord: CKRecord) -> CloudRecord? {
         guard let type = EntityType(rawValue: ckRecord.recordType) else { return nil }
         let payload = Self.payload(of: ckRecord) ?? Data()
-        let version = ckRecord.encryptedValues[CloudSyncSchema.schemaVersionField] as? Int64
-            ?? ckRecord[CloudSyncSchema.legacySchemaVersionField] as? Int64 ?? 0
+        let version = ckRecord.encryptedValues[CloudSyncSchema.schemaVersionField] as? Int64 ?? 0
         return CloudRecord(type: type, name: ckRecord.recordID.recordName, payload: payload, schemaVersion: Int(version))
     }
 
-    /// The encrypted payload, or the plain one of a development record in the first layout (never written again).
     nonisolated private static func payload(of record: CKRecord) -> Data? {
-        record.encryptedValues[CloudSyncSchema.payloadField] as? Data ?? record[CloudSyncSchema.legacyPayloadField] as? Data
+        record.encryptedValues[CloudSyncSchema.payloadField] as? Data
     }
 
-    /// The user reset their encrypted iCloud data: CloudKit answers `zoneNotFound` with this `userInfo` flag, and the
-    /// old server copy is lost for good (Apple, "Encrypting User Data"; CKError.h `CKErrorUserDidResetEncryptedDataKey`).
-    nonisolated private static func isEncryptedDataReset(_ error: CKError) -> Bool {
-        error.code == .zoneNotFound && (error.userInfo[CKErrorUserDidResetEncryptedDataKey] as? NSNumber)?.boolValue == true
+    /// `CloudFailure.classify` (pure, Linux-tested) with the reset flag CloudKit puts in `userInfo` on `zoneNotFound`
+    /// (CKError.h `CKErrorUserDidResetEncryptedDataKey`, Apple "Encrypting User Data").
+    nonisolated private static func classify(_ error: CKError) -> CloudFailure {
+        let reset = (error.userInfo[CKErrorUserDidResetEncryptedDataKey] as? NSNumber)?.boolValue == true
+        return CloudFailure.classify(code: error.code.rawValue, userDidResetEncryptedData: reset)
     }
 
     nonisolated private static func systemFields(of record: CKRecord) -> Data {

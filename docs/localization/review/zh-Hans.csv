@@ -1328,6 +1328,7 @@ settings.icloud.status.noAccount,,iCloud status line when no iCloud account is s
 settings.icloud.status.notSyncedYet,,iCloud status line before the first successful sync.,Not synced yet.,尚未同步。,,
 settings.icloud.status.off,,iCloud status line when the user turned iCloud Sync off.,Your data stays on this device and is not copied to iCloud.,你的数据保留在这台设备上，不会复制到 iCloud。,,
 settings.icloud.status.quotaExceeded,,iCloud status line when the user's iCloud storage is full. 'Settings' = the iOS Settings app.,Your iCloud storage is full. Free up space in the Settings app to keep syncing.,你的 iCloud 储存空间已满。请在“设置”App 中释放空间以继续同步。,,
+settings.icloud.status.saveRefused,,Settings › iCloud footer status: iCloud refused to save some records for good (account restrictions such as a school-managed or child Apple Account). Nothing is lost locally.,"iCloud can't store some of your data, for example on a managed or child Apple Account. It stays on this device.",iCloud 无法存储你的部分数据，例如在受管理或儿童 Apple 账户上。这些数据会保留在此设备上。,,
 settings.icloud.status.synced,,"iCloud status line under the switch. %@ = a relative time such as '5 minutes ago' or 'yesterday', already localized.",Last synced %@.,上次同步：%@。,,
 settings.icloud.status.syncing,,iCloud status line while data is being sent or fetched. Ends with an ellipsis character.,Syncing…,正在同步…,,
 settings.icloud.title,,"Settings row title: syncing the user's data through their private iCloud. 'iCloud' is a brand name, never translated.",iCloud Sync,iCloud 同步,,

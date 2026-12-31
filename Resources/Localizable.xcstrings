@@ -125287,6 +125287,90 @@
         }
       }
     },
+    "settings.icloud.status.saveRefused" : {
+      "comment" : "Settings › iCloud footer status: iCloud refused to save some records for good (account restrictions such as a school-managed or child Apple Account). Nothing is lost locally.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud nemůže uložit část vašich dat, například u spravovaného nebo dětského Apple účtu. Zůstávají v tomto zařízení."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud kann einen Teil deiner Daten nicht speichern, zum Beispiel bei einem verwalteten oder Kinder-Apple-Account. Sie bleiben auf diesem Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud can't store some of your data, for example on a managed or child Apple Account. It stays on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud ne peut pas stocker une partie de vos données, par exemple avec un compte Apple géré ou un compte enfant. Elles restent sur cet appareil."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iCloud nem tudja tárolni az adataid egy részét, például felügyelt vagy gyermek Apple-fiók esetén. Ezek ezen az eszközön maradnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "管理対象または子ども用のApple Accountなどの理由で、iCloudに一部のデータを保存できません。データはこのデバイスに残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud nie może zapisać części Twoich danych, na przykład na zarządzanym lub dziecięcym koncie Apple. Pozostają na tym urządzeniu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud nu poate stoca o parte din datele tale, de exemplu pe un cont Apple gestionat sau pentru copii. Ele rămân pe acest dispozitiv."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud nemôže uložiť časť vašich údajov, napríklad pri spravovanom alebo detskom Apple účte. Zostávajú v tomto zariadení."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud не може да сачува део ваших података, на пример на управљаном или дечјем Apple налогу. Они остају на овом уређају."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud ne može da sačuva deo vaših podataka, na primer na upravljanom ili dečjem Apple nalogu. Oni ostaju na ovom uređaju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud не може зберегти частину ваших даних, наприклад на керованому або дитячому обліковому записі Apple. Вони залишаються на цьому пристрої."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud 无法存储你的部分数据，例如在受管理或儿童 Apple 账户上。这些数据会保留在此设备上。"
+          }
+        }
+      }
+    },
     "settings.icloud.status.synced" : {
       "comment" : "iCloud status line under the switch. %@ = a relative time such as '5 minutes ago' or 'yesterday', already localized.",
       "extractionState" : "manual",

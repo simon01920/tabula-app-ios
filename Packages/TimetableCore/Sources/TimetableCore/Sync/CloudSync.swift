@@ -6,10 +6,10 @@ import Foundation
 // Layout: private database, one custom zone (`CloudSyncSchema.zoneName`), one record per entity:
 //   record type = `EntityType.rawValue` (DOMAIN_MODEL §2.3), record name = the entity's JSON `id`,
 //   encrypted field `encryptedPayload` (bytes) = the entity's canonical JSON incl. `meta` and unknown keys, encrypted
-//   field `encryptedSchemaVersion` (Int64). Both go through `CKRecord.encryptedValues` (DATA_MAP G2): Apple cannot read
-//   them, and CloudKit cannot turn a plain field into an encrypted one later, so the names are new. Only record type,
-//   record name and system fields are plain. The first layout (plain `payload` / `schemaVersion`) never reached
-//   Production; it is still read, never written.
+//   field `encryptedSchemaVersion` (Int64). Both go through `CKRecord.encryptedValues` (DATA_MAP G2): CloudKit encrypts
+//   them on the device before upload; only with Advanced Data Protection are the keys the user's alone (CKRecord.h).
+//   CloudKit cannot turn a plain field into an encrypted one later. Only record type, record name and system fields are
+//   plain. No record with plain fields was ever written (the adapter never ran before this layout, RISKS #96).
 // Tombstones are ordinary records whose payload has `meta.isDeleted = true`. Tabula never deletes a CKRecord: a delete
 // must reach devices that are offline, and merge rule 3 needs the tombstone's clock. A CKRecord deletion seen on the
 // server (CloudKit Console, a zone reset) is therefore not a delete; the record is simply sent again.
@@ -29,9 +29,6 @@ public enum CloudSyncSchema {
     public static let payloadField = "encryptedPayload"
     /// Encrypted Int64 field: the `TabulaDatabase.schemaVersion` the payload was written with.
     public static let schemaVersionField = "encryptedSchemaVersion"
-    /// Plain fields of the first layout (development only, never deployed): read as a fallback, never written.
-    public static let legacyPayloadField = "payload"
-    public static let legacySchemaVersionField = "schemaVersion"
     /// A CKRecord holds at most 1 MB; the payload must leave room for the system fields and the version field.
     public static let maxPayloadBytes = 900_000
 }
@@ -273,6 +270,38 @@ public struct CloudSyncLedger: Codable, Hashable, Sendable {
     }
 }
 
+/// What the adapter does with a CloudKit error of a record save or a zone fetch. Core has no CloudKit, so the codes are
+/// `CKError.Code` raw values (iOS 27 SDK `CKError.h`; NS_ENUM values never change).
+public enum CloudFailure: Hashable, Sendable {
+    /// `serverRecordChanged` (14): merge the server copy, then send again.
+    case conflict
+    /// `userDeletedZone` (28), or `zoneNotFound` (26) with `CKErrorUserDidResetEncryptedDataKey`: the user deleted the
+    /// data or reset their encrypted data, so the server copy is gone for good. Keep local data, turn sync off, send
+    /// nothing until the user turns it on (CKSyncEngineEvent.h: "not resend it to iCloud").
+    case zoneGone
+    /// `zoneNotFound` (26) without the reset flag, `unknownItem` (11): re-create the zone / record and send again.
+    case recreate
+    /// `quotaExceeded` (25).
+    case quotaExceeded
+    /// Never succeeds by retrying (CKError.h calls 10, 15 and 32 nonrecoverable; 5, 8, 12, 18 and 24 are build or
+    /// request errors): e.g. a managed or child Apple Account. Not sent again this session; the status says so.
+    case refused
+    /// Everything else (network, busy, rate limit, cancelled…): CKSyncEngine retries it itself.
+    case transient
+
+    public static func classify(code: Int, userDidResetEncryptedData: Bool) -> CloudFailure {
+        switch code {
+        case 14: return .conflict
+        case 28: return .zoneGone
+        case 26: return userDidResetEncryptedData ? .zoneGone : .recreate
+        case 11: return .recreate
+        case 25: return .quotaExceeded
+        case 5, 8, 10, 12, 15, 18, 24, 32: return .refused
+        default: return .transient
+        }
+    }
+}
+
 /// What the sync status line says (Settings › iCloud).
 public enum CloudSyncStatus: Hashable, Sendable {
     case off
@@ -284,6 +313,8 @@ public enum CloudSyncStatus: Hashable, Sendable {
     case itemsTooLarge
     case newerAppVersion
     case iCloudDataDeleted
+    /// iCloud refused to store some records for good (`CloudFailure.refused`).
+    case saveRefused
 }
 
 /// The user's answer when this device and iCloud both hold data on the first sync (ARCHITECTURE "iCloud sync").

@@ -328,3 +328,5 @@ footer's view name must match `timetable.view.grid`.
   follow `grades.title` / `settings.absences.title` (sk "známky, absencie", cs "známky, absence").
 - `settings.about.privacy.body`: "if you turn on iCloud sync" became "unless you turn off iCloud sync" (sync is on by
   default); sk "ak nevypnete … aj vo vašom vlastnom iCloude", cs "pokud nevypnete … i ve vašem vlastním iCloudu".
+- New key `settings.icloud.status.saveRefused` (iCloud refused some records for good, e.g. a managed or child Apple
+  Account), 11 languages model-authored (`sr-Latn` derived), `needs_review`. sk "spravovanom alebo detskom Apple účte".
