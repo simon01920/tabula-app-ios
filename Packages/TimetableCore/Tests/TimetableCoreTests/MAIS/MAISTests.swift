@@ -319,6 +319,8 @@ struct MAISTests {
         #expect(read("Anglický jazyk I, Vstupný test G11cX - C") == "Anglický jazyk I | tutorial | G11cX | test")
         #expect(read("Diskrétna matematika (2619611) - Cvičenie numerické") == "Diskrétna matematika | tutorial |  | -")
         #expect(read("Fyzika - Úvod") == "Fyzika - Úvod | - |  | -")
+        #expect(read("Základy služby PZ (Z6 ) - Odborná prax") == "Základy služby PZ | - |  | -")
+        #expect(read("Ruský jazyk 1 (AJXb) (9XX/RJ1/22) - Seminár") == "Ruský jazyk 1 | seminar |  | -")
         #expect(read("  ") == "nil")
     }
 

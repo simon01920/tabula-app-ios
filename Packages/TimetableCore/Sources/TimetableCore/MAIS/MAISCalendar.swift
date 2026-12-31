@@ -127,7 +127,9 @@ public enum MAISCalendar {
             // AOS also has codes Tabula has no type for ("PZ", "V", "Proj"): they go, the type stays empty.
             let isCode = tail.count <= 4 && (tail == tail.uppercased() || ImportText.fold(tail) == "proj") && tail.allSatisfy(\.isLetter)
             let known = lessonType(tail)
-            if known != nil || isCode {
+            // After "Name (code)" the tail is always the type, also one Tabula has no type for ("Odborná prax").
+            let afterCode = summary[..<dash.lowerBound].hasSuffix(")")
+            if known != nil || isCode || afterCode {
                 type = known
                 typeText = tail
                 head = String(summary[..<dash.lowerBound])
@@ -141,6 +143,10 @@ public enum MAISCalendar {
             if !inner.isEmpty {
                 code = inner
                 name = head[..<open].trimmingCharacters(in: .whitespaces)
+                // "Ruský jazyk 1 (AJAKb)": a programme note before the code is no part of the subject's name.
+                if name.hasSuffix(")"), let note = name.lastIndex(of: "("), note > name.startIndex {
+                    name = name[..<note].trimmingCharacters(in: .whitespaces)
+                }
             }
         } else {
             // AOS: "Name[, topic] G1, G2, …" — the groups are codes with a digit ("B11aBOŠ"), the first one after a space.
