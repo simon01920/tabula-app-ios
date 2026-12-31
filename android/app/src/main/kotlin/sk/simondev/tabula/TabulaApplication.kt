@@ -11,6 +11,7 @@ import android.os.LocaleList
 import androidx.core.content.ContextCompat
 import sk.simondev.tabula.environment.AppEnvironment
 import sk.simondev.tabula.environment.AppServices
+import sk.simondev.tabula.environment.clearTemporaryFiles
 import sk.simondev.tabula.logic.launch.LaunchOptions
 import sk.simondev.tabula.reminders.PhoneSilence
 import sk.simondev.tabula.reminders.ReminderSchedule
@@ -30,6 +31,7 @@ class TabulaApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        clearTemporaryFiles(this)
         locales = resources.configuration.locales
         services = AppServices(this, AppEnvironment.live(this))
         // After a force stop Android has forgotten the alarms.

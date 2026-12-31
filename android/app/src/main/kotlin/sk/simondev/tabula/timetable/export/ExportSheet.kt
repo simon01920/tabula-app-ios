@@ -24,6 +24,7 @@ import sk.simondev.tabula.core.export.XLSXExport
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.editors.DateRow
 import sk.simondev.tabula.environment.LocalServices
+import sk.simondev.tabula.environment.clearTemporaryFiles
 import sk.simondev.tabula.logic.export.ExportKind
 import sk.simondev.tabula.logic.export.ExportPlan
 import sk.simondev.tabula.logic.export.ExportRangeChoice
@@ -67,13 +68,16 @@ fun ExportSheet() {
     var failed by remember { mutableStateOf(false) }
     var output by remember { mutableStateOf<ExportedFile?>(null) }
     var saving by remember { mutableStateOf<ExportedFile?>(null) }
+    /** The last export while no other app has it: deleted with the sheet and before the next export. */
+    var unshared by remember { mutableStateOf<File?>(null) }
 
-    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { ExportFiles.clearOld(context) } }
+    DisposableEffect(Unit) { onDispose { unshared?.deleteRecursively() } }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val file = saving?.file
         saving = null
         val uri = result.data?.data
         if (file != null && uri != null) scope.launch {
+            unshared = null // closing the sheet now must not take it away from the copy, which deletes it
             failed = !withContext(Dispatchers.IO) { ExportFiles.copy(context, file, uri) }
         }
     }
@@ -87,6 +91,8 @@ fun ExportSheet() {
         val resolver = timetable?.let { model.resolver(it.id) } ?: return
         if (isWorking || activity == null) return
         isWorking = true // first, so a second tap does nothing
+        unshared?.deleteRecursively()
+        unshared = null
         scope.launch {
             val range = ExportPlan.range(choice, LocalDateRange(from, to), model.today, model.calendarContext, terms)
             val suffix = ExportPlan.fileSuffix(choice, range, term?.name, model.renderer)
@@ -110,6 +116,7 @@ fun ExportSheet() {
                         })
                     }
                 }
+                unshared = folder
                 output = ExportedFile(file, kind.mimeType)
             } catch (error: Exception) {
                 folder?.deleteRecursively()
@@ -155,7 +162,12 @@ fun ExportSheet() {
     }
     val ready = output
     ConfirmationDialog(ready?.file?.name.orEmpty(), ready != null, { output = null }, actions = listOf(
-        AlertAction(l10n("export.output.share")) { if (ready != null) ExportFiles.share(context, ready.file, ready.mimeType) },
+        AlertAction(l10n("export.output.share")) {
+            if (ready != null) {
+                unshared = null
+                ExportFiles.share(context, ready.file, ready.mimeType)
+            }
+        },
         AlertAction(l10n("export.output.save")) {
             if (ready != null) {
                 saving = ready
@@ -168,8 +180,8 @@ fun ExportSheet() {
 }
 
 /** Exported files: `cache/exports/<UUID>/<name>`, so the receiving app sees the real name. */
-private object ExportFiles {
-    /** Another app may still read a shared file after our sheet closed, so files are removed later. */
+internal object ExportFiles {
+    /** Another app may still read a shared file after our sheet closed, so shared files are removed an hour later ([clearTemporaryFiles]). */
     private const val keptMillis = 60 * 60 * 1000L
 
     private fun root(context: Context) = File(context.cacheDir, "exports")
@@ -182,6 +194,7 @@ private object ExportFiles {
     }
 
     fun share(context: Context, file: File, mimeType: String) {
+        file.parentFile?.setLastModified(System.currentTimeMillis()) // the hour starts now
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
         // The clip data carries the read permission through the chooser and shows the preview.
         val send = Intent(Intent.ACTION_SEND).setType(mimeType).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
