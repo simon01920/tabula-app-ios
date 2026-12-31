@@ -114,7 +114,9 @@ struct CalendarLinkTests {
             Feed.event("Jazyk", "20270112T080000", "20270112T093000", rule: "FREQ=WEEKLY;COUNT=3", extra: ["DESCRIPTION:2. skupina"]),
         ])
         #expect(try CalendarLinkFeed.read(data, languages: ["sk"]).groups == ["1. skupina", "2. skupina"])
-        #expect(try Self.snapshot(data, today: "2027-01-11", group: "2. skupina").snapshot.timetable?.lessons.map(\.weekday) == [.tuesday])
+        let second = try Self.snapshot(data, today: "2027-01-11", group: "2. skupina").snapshot
+        #expect(second.timetable?.lessons.map(\.weekday) == [.tuesday])
+        #expect(second.exams == nil)   // no exams in the feed: the part was not read
     }
 
     // MARK: Policy and state

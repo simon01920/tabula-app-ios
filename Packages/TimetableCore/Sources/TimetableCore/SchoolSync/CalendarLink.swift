@@ -149,8 +149,12 @@ public enum CalendarLinkFeed {
         let whole = try calendar.snapshot(source: CalendarLinkConnection.source, scope: scope, name: name, group: group,
                                           timeZone: timeZone, today: today)
         guard !whole.isEmpty, let window = window(of: whole.snapshot, today: today) else { return whole }
-        return try calendar.snapshot(source: CalendarLinkConnection.source, scope: scope, name: name, group: group, timeZone: timeZone,
-                                     today: today, window: window)
+        var result = try calendar.snapshot(source: CalendarLinkConnection.source, scope: scope, name: name, group: group,
+                                           timeZone: timeZone, today: today, window: window)
+        // A feed without exams says nothing about them (most links carry lessons only): an empty part would delete them, or be
+        // refused as a suspicious answer.
+        if result.snapshot.exams?.items.isEmpty == true { result.snapshot.exams = nil }
+        return result
     }
 
     /// What "Delete Lessons" applies to `previous` (confirmed by the user): the same feed with nothing in it and no window, so
