@@ -404,3 +404,62 @@ private final class Counter: @unchecked Sendable {
     var value: Int { lock.withLock { count } }
     func add() { lock.withLock { count += 1 } }
 }
+
+/// The made-up school of the screenshot routes reaches every screen they show.
+@Suite("EduPage fixture school")
+struct EduPageFixtureTests {
+    func steps(_ mode: EduPageFixtureWire.Mode) -> EduPageConnecting {
+        var steps = EduPageConnecting(wire: EduPageFixtureWire(mode: mode, delay: .zero), pause: .zero)
+        steps.flow.schoolInput = EduPageFixtureWire.school
+        return steps
+    }
+
+    @Test func publishedToPreview() async throws {
+        var steps = steps(.published)
+        try await steps.openSchool(today: today)
+        #expect(steps.flow.step == .chooseClass && steps.flow.classes.count == 6)
+        steps.flow.chooseClass("c1")
+        #expect(steps.flow.step == .chooseGroups && steps.flow.divisions.count == 2)
+        for division in steps.flow.divisions { steps.flow.setGroup(division.groups[0].id, in: division) }
+        try await steps.confirmGroups(today: today)
+        #expect(steps.flow.step == .preview && steps.flow.selection?.weekAnchor != nil && steps.error == nil)
+        let preview = try #require(try await steps.preview(today: today))
+        #expect((preview.snapshot.timetable?.lessons.count ?? 0) > 20 && preview.snapshot.changes?.items.isEmpty == false)
+        var week = self.steps(.noDatedWeeks)
+        try await week.openSchool(today: today)
+        week.flow.chooseClass("c1")
+        try await week.confirmGroups(today: today)
+        #expect(week.flow.step == .chooseWeek)
+    }
+
+    @Test func closedErrorsAndSignIn() async throws {
+        for (mode, step) in [(EduPageFixtureWire.Mode.privateSchool, EduPageFlow.Step.signInRequired), (.nothingPublished, .nothingPublished)] {
+            var closed = steps(mode)
+            try await closed.openSchool(today: today)
+            #expect(closed.flow.step == step)
+        }
+        for (mode, error) in [(EduPageFixtureWire.Mode.notFound, EduPageError.schoolNotFound), (.offline, .unreachable)] {
+            var failing = steps(mode)
+            try await failing.openSchool(today: today)
+            #expect(failing.error == error)
+        }
+        for (mode, error) in [(EduPageFixtureWire.Mode.wrongPassword, EduPageError.wrongPassword), (.captcha, .captcha)] {
+            var refused = steps(mode)
+            try await refused.signIn(name: "alex", password: EduPageSecret("x"))
+            #expect(refused.error == error)
+        }
+        var twoFactor = steps(.secondFactor)
+        try await twoFactor.signIn(name: "alex", password: EduPageSecret("x"))
+        #expect(twoFactor.flow.step == .secondFactor(EduPageSignIn.SecondFactor(deviceNames: ["iPhone"], email: "a***@example.org")))
+        var two = steps(.twoAccounts)
+        try await two.signIn(name: "alex", password: EduPageSecret("x"))
+        #expect(two.flow.step == .chooseAccount && two.flow.accounts.count == 2)
+        var one = steps(.published)
+        try await one.signIn(name: "alex", password: EduPageSecret("x"))
+        #expect(one.flow.step == .chooseParts)
+        try await one.confirmParts(today: today)
+        one.flow.chooseClass("c2")
+        let preview = try #require(try await one.preview(today: today))
+        #expect(preview.snapshot.grades?.items.count == 1 && preview.snapshot.tasks?.items.count == 1 && preview.snapshot.exams?.items.count == 1)
+    }
+}
