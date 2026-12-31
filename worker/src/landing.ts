@@ -33,7 +33,7 @@ const contentSecurityPolicy = () =>
   ));
 
 /** `code` is a canonical short code (validated by the caller: alphabet characters only) or null for `/t`. */
-export async function landingPage(code: string | null): Promise<Response> {
+export async function landingPage(code: string | null, ttlDays: number): Promise<Response> {
   const href = code ? `tabula://import?code=${code}` : "tabula://import";
   const codeLine = code
     ? `<p>Or enter this code in Tabula: <strong class="code">${code.slice(0, 4)}-${code.slice(4)}</strong></p>`
@@ -55,7 +55,7 @@ export async function landingPage(code: string | null): Promise<Response> {
 <p><a id="open" class="button" href="${href}">Open in Tabula</a></p>
 ${codeLine}
 <p>Don't have Tabula yet? It is coming to the App Store soon.</p>
-<p class="small">Share links expire after 30 days. This page sets no cookies and loads nothing from other sites.</p>
+<p class="small">Share links expire after ${ttlDays} days. This page sets no cookies and loads nothing from other sites.</p>
 </main>
 <script>${SCRIPT}</script>
 </body>

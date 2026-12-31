@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash as nodeHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
-import worker, { ALPHABET, CODE_LENGTH, MAX_ENVELOPE_BYTES, TTL_SECONDS, handle, isEnvelope, newCode } from "../src/index.ts";
+import worker, { ALPHABET, CODE_LENGTH, HSTS, MAX_ENVELOPE_BYTES, TTL_DAYS, TTL_SECONDS, handle, isEnvelope, newCode } from "../src/index.ts";
 import type { Env } from "../src/index.ts";
 import { SCRIPT, STYLE } from "../src/landing.ts";
 
@@ -219,6 +219,50 @@ test("landing pages: app link carries the code, fragment script, strict CSP, no 
   assert.equal(t.status, 200);
   assert.match(await t.text(), /href="tabula:\/\/import"/);
   assert.equal((await handle(get("/c/../../etc"), env)).status, 404);
+});
+
+test("plain HTTP: GET/HEAD redirect to the same https address, uploads are refused and store nothing (G8)", async () => {
+  const { env, puts } = fakeEnv();
+  const plain = "http://tabula.simondev.app";
+  for (const method of ["GET", "HEAD"]) {
+    const res = await handle(new Request(`${plain}/c/7KX2M9QH?x=1`, { method }), env);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), `${ORIGIN}/c/7KX2M9QH?x=1`);
+    assert.equal(res.headers.get("strict-transport-security"), null); // HSTS over http is ignored by browsers anyway
+  }
+  const read = await handle(new Request(`${plain}/v1/share/22222222`), env);
+  assert.equal(read.status, 301);
+  const upload = await handle(
+    new Request(`${plain}/v1/share`, { method: "POST", body: share(ENVELOPE), headers: { "content-type": "application/json" } }),
+    env,
+  );
+  assert.equal(upload.status, 403);
+  assert.deepEqual(await upload.json(), { error: "https_required" });
+  assert.equal(puts.length, 0);
+});
+
+test("HSTS on every HTTPS answer: API, errors, landing pages, well-known files (G8)", async () => {
+  const { env } = fakeEnv();
+  const answers = [
+    await handle(post(share(ENVELOPE)), env),
+    await handle(post("garbage"), env),
+    await handle(get("/v1/share/22222222"), env),
+    await handle(get("/c/7KX2M9QH"), env),
+    await handle(get("/t"), env),
+    await handle(get("/.well-known/apple-app-site-association"), env),
+    await handle(get("/nothing"), env),
+    await handle(new Request(`${ORIGIN}/v1/share`, { method: "DELETE" }), env),
+  ];
+  for (const res of answers) assert.equal(res.headers.get("strict-transport-security"), HSTS, `${res.status}`);
+  assert.match(HSTS, /^max-age=31536000; includeSubDomains$/);
+});
+
+test("share lifetime is one constant: KV TTL and the landing page text follow TTL_DAYS (G14)", async () => {
+  const { env } = fakeEnv();
+  assert.equal(TTL_SECONDS, TTL_DAYS * 86_400);
+  assert.match(await (await handle(get("/t"), env)).text(), new RegExp(`expire after ${TTL_DAYS} days`));
+  const dir = new URL("../src/", import.meta.url);
+  for (const file of readdirSync(dir)) assert.doesNotMatch(readFileSync(new URL(file, dir), "utf8"), /\b30 days\b/, file);
 });
 
 test("no logging: handler never writes to the console and the source has no console calls", async () => {
