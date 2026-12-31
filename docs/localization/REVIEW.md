@@ -321,3 +321,12 @@ footer's view name must match `timetable.view.grid`.
   `health.*` / `settings.reminders.*` keys as well: sk "Sústredenie" -> "Môj čas", uk "Фокусування" -> "Зосередження".
   Apple has no Serbian guide; sr keeps "Фокус". Please check sk and uk on a device.
 - ro: the setup steps use Apple's "Configurări" for the iPhone Settings app; older strings say "Setări" (reviewer decides).
+
+### Calendar links that refresh by themselves (2026-12-31)
+57 new keys (`calendarLink.*`, `settings.schoolConnection.title`) and 2 changed (`import.calendar.link.footer`,
+`settings.about.privacy.online`: they no longer promise that a link is never saved), model-authored for 11 languages
+(`sr-Latn` derived), all `needs_review`. See `docs/specs/CALENDAR_LINKS.md`.
+- `calendarLink.guide.*.step*`: menu names in quotes are the university system's own words (Czech, Polish, Hungarian) and stay
+  as written in every language; only the sentence around them is translated. Hungarian Neptun steps drop the English names.
+- "Keychain" uses Apple's names: sk "kľúčenka", cs "klíčenka", pl "pęk kluczy", hu "kulcskarika", ro "breloc de chei",
+  de "Schlüsselbund", fr "trousseau", uk "в’язка ключів", sr "привезак кључева", ja "キーチェーン", zh "钥匙串" (check on a device).
