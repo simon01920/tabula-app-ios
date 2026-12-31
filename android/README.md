@@ -7,7 +7,7 @@ Components (SwiftUI to Kotlin table): `design/README.md`. Phone checklist: `docs
 |---|---|
 | Build the phone and watch apps | `bash android/gw :app:assembleDebug :wear:assembleDebug` |
 | All tests | `bash android/gw :core:test :logic:test :app:testDebugUnitTest :wear:testDebugUnitTest` |
-| Privacy check (runs with the app tests and every release build) | `bash android/gw :app:privacyCheck :wear:privacyCheck` |
+| Privacy check (runs with the app tests and every release build; release builds also run `registrarCheck`) | `bash android/gw :app:privacyCheck :wear:privacyCheck` |
 | Release build (unsigned) | `bash android/gw :app:assembleRelease :wear:assembleRelease` |
 | Screenshots on the reference emulator | `bash android/tools/shot.sh <out dir> today@secondary settings@secondary@sk` |
 | Side by side with iOS | `py -3 android/tools/compare.py <ios.png> <android.png> <out.png>` |

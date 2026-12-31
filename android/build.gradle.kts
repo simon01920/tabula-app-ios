@@ -46,13 +46,41 @@ abstract class PrivacyCheck : DefaultTask() {
         }
 
         val forbidden = Regex(
-            "openConnection|openStream\\(|URLConnection|java\\.net\\.(URL\\b|\\w*Socket\\b|http)|javax\\.net|okhttp|ktor|WebView|DownloadManager|HttpResponseCache|" +
-                "Cookie(Manager|Handler)|ANDROID_ID",
+            "openConnection|openStream\\(|URLConnection|\\w*Socket(Channel)?\\b|java\\.net\\.(URL\\b|http|\\*)|javax\\.net|okhttp|ktor|WebView|DownloadManager|" +
+                "HttpResponseCache|Cookie(Manager|Handler)|ANDROID_ID|android_id",
         )
-        for (file in sources) if (file.name != "TabulaConnection.kt") file.readLines().forEachIndexed { index, line ->
-            if (forbidden.containsMatchIn(line.substringBefore("// "))) problems += "${file.name}:${index + 1} goes round TabulaConnection or reads a device ID: ${line.trim()}"
+        // Texts and characters are kept, so that "https://" does not start a comment; a comment becomes its line breaks.
+        val tokens = Regex("\"\"\"[\\s\\S]*?\"\"\"|\"(\\\\.|[^\"\\\\\\n])*\"|'(\\\\.|[^'\\\\\\n])+'|//[^\\n]*|/\\*[\\s\\S]*?\\*/")
+        for (file in sources) if (!file.invariantSeparatorsPath.endsWith("/logic/src/main/kotlin/sk/simondev/tabula/logic/network/TabulaConnection.kt")) {
+            val code = tokens.replace(file.readText()) { token -> if (token.value.startsWith("/")) token.value.filter { it == '\n' } else token.value }
+            code.lines().forEachIndexed { index, line ->
+                if (forbidden.containsMatchIn(line)) problems += "${file.name}:${index + 1} goes round TabulaConnection or reads a device ID: ${line.trim()}"
+            }
         }
         if (problems.isNotEmpty()) throw GradleException("privacyCheck (${manifest.get().asFile}):\n" + problems.joinToString("\n"))
+    }
+}
+
+/**
+ * ML Kit makes its parts by reflection from the names in the manifest. When R8 removes a constructor, only release builds crash, at the first photo
+ * or QR code. `usage.txt` lists what R8 removed.
+ */
+abstract class RegistrarCheck : DefaultTask() {
+    @get:InputFile abstract val manifest: RegularFileProperty
+    @get:InputFile abstract val mapping: RegularFileProperty
+
+    @TaskAction fun check() {
+        val prefix = "com.google.firebase.components:"
+        val registrars = Regex("\"$prefix([\\w.]+)\"").findAll(manifest.get().asFile.readText()).map { it.groupValues[1] }.toSet()
+        if (registrars.isEmpty()) throw GradleException("registrarCheck: no $prefix entry in the manifest; ML Kit works differently now, look at this check")
+        val lost = ArrayList<String>()
+        var type = ""
+        // "a.b.Type:" and its removed members below, or "a.b.Type" alone when all of it is gone.
+        for (line in mapping.get().asFile.resolveSibling("usage.txt").readLines()) {
+            if (!line.startsWith(" ")) type = line.removeSuffix(":")
+            if (type in registrars && (line == type || "void <init>()" in line)) lost += type
+        }
+        if (lost.isNotEmpty()) throw GradleException("registrarCheck: R8 removed the constructor of $lost; see app/proguard-rules.pro")
     }
 }
 
@@ -63,9 +91,20 @@ subprojects {
             file("src/main/res/xml/data_extraction_rules.xml").let { if (it.exists()) backupRules = it }
             sources.from(rootProject.fileTree(rootDir) { include("*/src/main/**/*.kt", "*/src/debug/**/*.kt", "*/src/release/**/*.kt") })
         }
+        val registrars = tasks.register<RegistrarCheck>("registrarCheck")
         extensions.configure<ApplicationAndroidComponentsExtension> {
-            onVariants(selector().withBuildType("release")) { variant -> check.configure { manifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST) } }
+            onVariants(selector().withBuildType("release")) { variant ->
+                check.configure { manifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST) }
+                if (project.name == "app") registrars.configure {
+                    manifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST)
+                    mapping = variant.artifacts.get(SingleArtifact.OBFUSCATION_MAPPING_FILE)
+                }
+            }
         }
-        tasks.configureEach { if (name in setOf("assembleRelease", "bundleRelease", "testDebugUnitTest")) dependsOn(check) }
+        val release = setOf("assembleRelease", "bundleRelease", "packageRelease", "installRelease")
+        tasks.configureEach {
+            if (name in release || name == "testDebugUnitTest") dependsOn(check)
+            if (name in release && project.name == "app") dependsOn(registrars)
+        }
     }
 }
