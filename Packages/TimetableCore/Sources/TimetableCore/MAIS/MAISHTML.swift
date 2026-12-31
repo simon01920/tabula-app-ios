@@ -293,15 +293,19 @@ enum HTML {
         var isOver = false
         func closeCell() {
             guard let cell = stack.last?.cell else { return }
-            stack[stack.count - 1].cell = nil
-            stack[stack.count - 1].cells += stack[stack.count - 1].span
-            guard stack[stack.count - 1].cells <= maxCells else {
+            // Taken out and put back, so appending does not copy the rows.
+            var open = stack.removeLast()
+            defer { stack.append(open) }
+            open.cell = nil
+            open.cells += open.span
+            guard open.cells <= maxCells else {
                 isOver = true
                 return
             }
-            if stack[stack.count - 1].rows.isEmpty { stack[stack.count - 1].rows.append([]) }
-            stack[stack.count - 1].rows[stack[stack.count - 1].rows.count - 1] += [collapse(cell)] + Array(repeating: "", count: stack[stack.count - 1].span - 1)
-            stack[stack.count - 1].cell = nil
+            var cells: [String] = Array(repeating: "", count: open.span)
+            cells[0] = collapse(cell)
+            if open.rows.isEmpty { open.rows.append([]) }
+            open.rows[open.rows.count - 1].append(contentsOf: cells)
         }
         for token in tokens {
             switch token {
