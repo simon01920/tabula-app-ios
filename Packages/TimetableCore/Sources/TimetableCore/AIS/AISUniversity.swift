@@ -3,7 +3,7 @@ import Foundation
 // "AIS" is two unrelated products (docs/specs/SCHOOL_SYNC_AIS.md): AiS2 (made by UPJŠ Košice) and UIS (made by IS4U, Brno). The user
 // picks a university, never a product. Neither has a public API: everything about them lives in this folder, so it can be repaired or
 // removed alone. Facts come from open-source clients (named at each field) and from the public start pages; no signed-in answer has
-// been seen by us, so every decoder refuses what it does not recognise and never writes a guess.
+// been seen by us, so decoders refuse what could change the data (AISDecoding.swift header) and never write a guess.
 
 /// The product a university runs.
 public enum AISProduct: String, Codable, Hashable, Sendable, CaseIterable {
@@ -104,11 +104,14 @@ public enum AISError: Error, Hashable, Sendable {
     /// The answer is not in a form Tabula knows. `fields` are names of fields (never their values) that were unknown, missing or
     /// had an unknown value, e.g. `data[].pravidelnost`, for the user's report.
     case unexpectedAnswer(fields: [String])
-    /// Lessons run in odd or even weeks: the user must say which week is odd (`oddWeek`).
+    /// Lessons run in odd or even weeks: the user must say which week is odd (`AISWeekAnchor`), again when the term changed.
     case weekParityNeeded
+    /// The session belongs to another student (or another study) than the connection: nothing is read into it.
+    case wrongPerson
 
     public var l10nKey: String {
         switch self {
+        case .wrongPerson: "ais.error.wrongPerson"
         case .notAllowed: "ais.error.notAllowed"
         case .sessionExpired: "ais.error.sessionExpired"
         case .unavailable: "ais.error.unavailable"

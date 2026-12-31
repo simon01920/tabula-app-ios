@@ -62,14 +62,29 @@ public struct AISRequest: Hashable, Sendable {
     }
 }
 
+// Logs, crash texts and debugger output never show a cookie, token, header value, query (UIS: the student number) or body.
+extension AISRequest: CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
+    public var description: String { "AISRequest(\(kind.rawValue), \(method.rawValue) \(url.host ?? "?"))" }
+    public var debugDescription: String { description }
+    public var customMirror: Mirror { Mirror(self, children: ["kind": kind, "method": method.rawValue, "host": url.host ?? "?"]) }
+}
+
+extension AISAnswer: CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
+    public var description: String { "AISAnswer(status: \(status), \(headers.count) headers, \(body.count) bytes)" }
+    public var debugDescription: String { description }
+    public var customMirror: Mirror { Mirror(self, children: ["status": status, "headers": headers.count, "bytes": body.count]) }
+}
+
 /// The fixed read-only list. The app's transport checks every request against it before sending and refuses every redirect.
 public enum AISAllowList {
-    /// The kind of an allowed read, or `.notAllowed`. Only `https` to the university's own host, no user, port or fragment, no
-    /// percent escapes in the path (so `znamky/..%2F..%2Frozvrh-odhlasit/9` cannot pass as a grades read), exact paths and queries.
+    /// The kind of an allowed read, or `.notAllowed`. Only `https://<the university's host>/` written exactly so (no user, port, empty
+    /// port, escaped or look-alike host), no fragment, no percent escapes in the path (so `znamky/..%2F..%2Frozvrh-odhlasit/9` cannot
+    /// pass as a grades read), exact paths and queries.
     public static func check(_ method: AISRequest.Method, _ url: URL, university: AISUniversity) throws(AISError) -> AISRequest.Kind {
-        guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false), parts.scheme == "https",
-              parts.host?.lowercased() == university.host, parts.user == nil, parts.password == nil, parts.port == nil,
-              parts.fragment == nil, !parts.percentEncodedPath.contains("%") else { throw .notAllowed }
+        guard url.absoluteString.hasPrefix("https://" + university.host + "/"),
+              let parts = URLComponents(url: url, resolvingAgainstBaseURL: false), parts.percentEncodedHost == university.host,
+              parts.user == nil, parts.password == nil, parts.port == nil, parts.fragment == nil,
+              !parts.percentEncodedPath.contains("%") else { throw .notAllowed }
         let path = parts.percentEncodedPath
         let query = parts.percentEncodedQuery
         let kind: AISRequest.Kind? = switch university.product {
@@ -225,32 +240,35 @@ public struct AISPacing: Hashable, Sendable {
 
     /// Start times of the requests of the last minute, oldest first.
     public private(set) var sent: [Date] = []
-    public private(set) var lastTimetable: Date?
+    /// Last start of each timetable read (`timetable`, `datedTimetable`).
+    public private(set) var lastTimetable: [AISRequest.Kind: Date] = [:]
     public private(set) var isBusy = false
 
     public init() {}
 
-    /// When `kind` may be sent; `nil` while a request is running (wait for `didFinish`).
+    /// When `kind` may be sent; `nil` while a request is running (wait for `didFinish`). A time after `now` (the clock was set back)
+    /// counts as no limit, so a wrong clock never blocks reads until it comes round again.
     public func nextAllowed(_ kind: AISRequest.Kind, now: Date) -> Date? {
         guard !isBusy else { return nil }
-        let recent = sent.filter { now.timeIntervalSince($0) < 60 }
+        let recent = Self.lastMinute(sent, now: now)
         var next = now
         if let last = recent.last { next = max(next, last.addingTimeInterval(Self.minimumGap)) }
         if recent.count >= Self.perMinute { next = max(next, recent[recent.count - Self.perMinute].addingTimeInterval(60)) }
-        // The dated UIS read belongs to the refresh the plain read started.
-        if kind == .timetable, let lastTimetable {
-            next = max(next, lastTimetable.addingTimeInterval(Self.timetableInterval))
-        }
+        if let last = lastTimetable[kind], last <= now { next = max(next, last.addingTimeInterval(Self.timetableInterval)) }
         return next
     }
 
     /// Records a request that starts now. Call only when `nextAllowed` is `≤ now`.
     public mutating func didStart(_ kind: AISRequest.Kind, at now: Date) {
-        sent = sent.filter { now.timeIntervalSince($0) < 60 } + [now]
-        // The plain and the dated UIS read are one timetable refresh: only the first one starts the 15 minutes.
-        if kind == .timetable { lastTimetable = now }
+        sent = Self.lastMinute(sent, now: now) + [now]
+        if kind == .timetable || kind == .datedTimetable { lastTimetable[kind] = now }
         isBusy = true
     }
 
     public mutating func didFinish() { isBusy = false }
+
+    /// Starts of the last 60 seconds; later ones (a clock set back) are dropped.
+    private static func lastMinute(_ dates: [Date], now: Date) -> [Date] {
+        dates.filter { (0..<60).contains(now.timeIntervalSince($0)) }
+    }
 }

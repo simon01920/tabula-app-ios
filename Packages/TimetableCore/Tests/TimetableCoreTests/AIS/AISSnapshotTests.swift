@@ -18,12 +18,12 @@ struct AISSnapshotTests {
 
     @Test func ais2TimetableGradesAndExamsApplyAndASecondApplyChangesNothing() throws {
         let upjs = AISUniversity.named("upjs")!
-        let snapshot = AISSnapshot.make(university: upjs, person: "101", name: "UPJŠ",
+        let snapshot = AISSnapshot.make(person: try AISPerson(university: upjs, id: "101", stored: nil), name: "UPJŠ",
                                         timetable: try AiS2.decodeTimetable(AiS2DecoderTests.answer(AiS2DecoderTests.timetable)),
                                         grades: try AiS2.decodeGrades(AiS2DecoderTests.answer(
-                                            #"[{"predmetSkratka":"1-MAT-110","kredit":6,"hodnotenieKod":"B","hodnotenieDatum":"20.01.2027"}]"#)),
+                                            #"[{"predmetSkratka":"1-MAT-110","kredit":6,"hodnotenieKod":"B","hodnotenieDatum":"20.01.2027"}]"#), sheet: AiS2DecoderTests.sheet),
                                         exams: try AiS2.decodeExams(AiS2DecoderTests.answer(
-                                            #"[{"id":1,"predmetSkratka":"1-MAT-110","datumEn":"2027-01-20","datumPrihlasenia":"x"}]"#)))
+                                            #"[{"id":1,"predmetSkratka":"1-MAT-110","datumEn":"2027-01-20","datumPrihlasenia":"x"}]"#), today: AiS2DecoderTests.today)).snapshot
         #expect(snapshot.source == "ais2" && snapshot.scope == "ais2.upjs.sk|person:101")
         // The grade's code-only subject joins the timetable's named one.
         #expect(snapshot.subjects.map(\.externalID) == ["1-SEM-01", "1-MAT-110"])
@@ -38,12 +38,13 @@ struct AISSnapshotTests {
 
     @Test func uisWeeksAndDatedChangesApplyAndASecondApplyChangesNothing() throws {
         let stuba = AISUniversity.named("stuba")!
-        let timetable = try UIS.decodeTimetable(UISDecoderTests.answer(UISDecoderTests.periodic), oddWeek: UISDecoderTests.oddWeek)
+        let timetable = try UIS.decodeTimetable(UISDecoderTests.answer(UISDecoderTests.periodic), weeks: UISDecoderTests.weeks)
         let range = LocalDateRange(start: Fixture.date("2026-12-14"), end: Fixture.date("2026-12-20"))
         let dated = #"{"periodicLessons":[],"blockLessons":["# + UISDecoderTests.block("2", "20261216", "390001", "10:00", "11:50", room: "PU1")
             + #"],"daysOff":["20261218"]}"#
         let changes = try UIS.decodeDated(UISDecoderTests.answer(dated), range: range, base: timetable.part)
-        let snapshot = AISSnapshot.make(university: stuba, person: "91984", name: "STU", timetable: timetable, changes: changes)
+        let snapshot = AISSnapshot.make(person: try AISPerson(university: stuba, id: "91984", stored: nil), name: "STU", timetable: timetable,
+                                        changes: changes).snapshot
         #expect(snapshot.source == "uis")
         let db = try Self.applyTwice(snapshot)
         #expect(db.overrides.filter { !$0.isDeleted }.count == 2)
@@ -88,7 +89,7 @@ struct AISSnapshotTests {
 
     @Test func propertySameAnswerTwiceOrReorderedGivesTheSameSnapshotAndChangesNothing() throws {
         var rng = TestRNG(seed: 0xA152)
-        let upjs = AISUniversity.named("upjs")!
+        let person = try AISPerson(university: AISUniversity.named("upjs")!, id: "1", stored: nil)
         var budget = FailureBudget()
         for round in 0..<60 {
             let items = Self.randomAiS2(&rng)
@@ -97,11 +98,11 @@ struct AISSnapshotTests {
             let shuffled = try AiS2.decodeTimetable(Self.data(items.shuffled(using: &rng), wrapped: false))
             if first != again || first != shuffled { budget.record("round \(round): decoding is not stable") }
             if Set(first.part.lessons.map(\.externalID)).count != items.count { budget.record("round \(round): lost or merged lessons") }
-            let snapshot = AISSnapshot.make(university: upjs, person: "1", name: "AiS2", timetable: first)
+            let snapshot = AISSnapshot.make(person: person, name: "AiS2", timetable: first).snapshot
             guard !first.part.lessons.isEmpty else { continue }
             var clock = TestClock()
             let db = try Planner.sync(nil, snapshot, into: Planner.empty, clock: &clock)
-            let next = AISSnapshot.make(university: upjs, person: "1", name: "AiS2", timetable: shuffled)
+            let next = AISSnapshot.make(person: person, name: "AiS2", timetable: shuffled).snapshot
             let plan = try SchoolSyncPlanner.plan(previous: snapshot, current: next, database: db, timetableID: Planner.timetableID(next))
             if !plan.isEmpty { budget.record("round \(round): second apply not empty") }
         }
@@ -126,7 +127,7 @@ struct AISSnapshotTests {
             let answer = AISAnswer(status: 200, body: Data(bytes))
             let read: AISRead<SchoolTimetable>?
             do {
-                read = round % 2 == 0 ? try AiS2.decodeTimetable(answer) : try UIS.decodeTimetable(answer, oddWeek: UISDecoderTests.oddWeek)
+                read = round % 2 == 0 ? try AiS2.decodeTimetable(answer) : try UIS.decodeTimetable(answer, weeks: UISDecoderTests.weeks)
             } catch {
                 read = nil
             }

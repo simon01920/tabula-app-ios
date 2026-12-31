@@ -5,6 +5,8 @@ import Testing
 /// AiS2 answers, hand-written in the shapes ais-euba and ais2-exam-watcher show (anonymised: no real people or IDs).
 @Suite("AiS2 decoders")
 struct AiS2DecoderTests {
+    static let sheet = AiS2Sheet(id: "5002", studyID: "101", year: "2026/2027", name: nil)
+    static let today = Fixture.date("2026-12-01")
     static func answer(_ json: String) -> AISAnswer { AISAnswer(status: 200, headers: ["Content-Type": "application/json"], body: Data(json.utf8)) }
     static func refusal<T>(_ run: () throws -> T) -> [String]? { AISRequestTests.refusal(run) }
 
@@ -46,7 +48,7 @@ struct AiS2DecoderTests {
          {"den":2,"casOd":"10:00","casDo":"11:30","predmetNazov":"Chémia","pravidelnost":"Párny týždeň"}]
         """
         #expect(throws: AISError.weekParityNeeded) { try AiS2.decodeTimetable(Self.answer(json)) }
-        let read = try AiS2.decodeTimetable(Self.answer(json), oddWeek: Fixture.date("2026-09-23"))
+        let read = try AiS2.decodeTimetable(Self.answer(json), weeks: .oddWeek(containing: Fixture.date("2026-09-23"), term: nil))
         #expect(read.part.weekCycle == SchoolWeekCycle(length: 2, labels: nil, anchorDate: Fixture.date("2026-09-23"), anchorWeek: 1))
         #expect(read.part.lessons.map(\.cycleWeeks) == [[2], [1]])
         #expect(read.part.lessons.map(\.subjectID) == ["Chémia", "Fyzika"])
@@ -60,8 +62,8 @@ struct AiS2DecoderTests {
         #expect(fields("{" + ok + "}") == nil)
         #expect(fields("{" + ok + #","pravidelnost":"PAR"}"#) == ["data[].pravidelnost"])
         #expect(fields("{" + ok + #","typ":"RSL"}"#) == ["data[].typ"])
-        #expect(fields("{" + ok + #","poznamka":"Ján Novák, 0901 123 456"}"#) == ["data[].poznamka"])
-        #expect(fields("{" + ok + #","ján novák":1}"#) == ["data[].?"])
+        #expect(fields("{" + ok + #","poznamka":"Ján Novák, 0901 123 456"}"#) == nil)
+        #expect(fields("{" + ok + #","ján novák":1}"#) == nil)
         #expect(fields(#"{"den":0,"casOd":"08:00","casDo":"09:00","predmetNazov":"X"}"#) == ["data[].den"])
         #expect(fields(#"{"den":true,"casOd":"08:00","casDo":"09:00","predmetNazov":"X"}"#) == ["data[].den"])
         #expect(fields(#"{"den":1,"casOd":"10:00","casDo":"09:00","predmetNazov":"X"}"#) == ["data[].casDo"])
@@ -98,15 +100,15 @@ struct AiS2DecoderTests {
         {"data":[{"id":101,"name":"Informatika","zapisneListy":[{"id":5001,"akRok":"2025/2026"},{"id":"5002","akRok":"2026/2027","name":"2. rok"}]},
                  {"id":"102","program":"Matematika","zapisneListy":[]}]}
         """
-        let studies = try AiS2.decodeStudies(Self.answer(json))
+        let studies = try AiS2.decodeStudies(Self.answer(json)).part
         #expect(studies.map(\.id) == ["101", "102"] && studies.map(\.name) == ["Informatika", "Matematika"])
         #expect(AiS2.latestSheets(in: studies) == [AiS2Sheet(id: "5002", studyID: "101", year: "2026/2027", name: "2. rok")])
-        let two = try AiS2.decodeStudies(Self.answer(#"[{"id":1,"zapisneListy":[{"id":7,"akRok":"2026/2027"}]},{"id":2,"zapisneListy":[{"id":8,"akRok":"2026/2027"}]}]"#))
+        let two = try AiS2.decodeStudies(Self.answer(#"[{"id":1,"zapisneListy":[{"id":7,"akRok":"2026/2027"}]},{"id":2,"zapisneListy":[{"id":8,"akRok":"2026/2027"}]}]"#)).part
         #expect(AiS2.latestSheets(in: two).map(\.id) == ["7", "8"])
         #expect(AiS2.latestSheets(in: []).isEmpty)
         #expect(Self.refusal { try AiS2.decodeStudies(Self.answer(#"[{"id":1,"zapisneListy":[{"id":"../../rozvrh-odhlasit/9"}]}]"#)) }
             == ["data[].zapisneListy[].id"])
-        #expect(Self.refusal { try AiS2.decodeStudies(Self.answer(#"[{"id":1,"zapisneListy":[{"id":7,"stav":"A"}]}]"#)) } == ["data[].zapisneListy[].stav"])
+        #expect(try AiS2.decodeStudies(Self.answer(#"[{"id":1,"zapisneListy":[{"id":7,"stav":"A"}]}]"#)).unknownFields == ["data[].zapisneListy[].stav"])
         #expect(Self.refusal { try AiS2.decodeStudies(Self.answer(#"[{"zapisneListy":[]}]"#)) } == ["data[].id"])
     }
 
@@ -119,8 +121,9 @@ struct AiS2DecoderTests {
          {"predmetSkratka":"1-ANG-1","predmetNazov":"Angličtina","kredit":3,"hodnotenieKod":null,"popisSposobUkoncenia":"Skúška","rozsah":"0P+2C"}
         ]}
         """
-        let read = try AiS2.decodeGrades(Self.answer(json))
-        #expect(read.subjects.count == 4 && read.leftOut == 1 && read.part.range == nil)
+        let read = try AiS2.decodeGrades(Self.answer(json), sheet: Self.sheet)
+        #expect(read.subjects.count == 4 && read.leftOut == 1)
+        #expect(read.part.range == LocalDateRange(start: Fixture.date("2026-09-01"), end: Fixture.date("2027-08-31")))
         #expect(read.part.items == [
             SchoolGrade(externalID: "1-INF-120|Z", subjectID: "1-INF-120", title: "FX", valueHundredths: 400, weightHundredths: 250,
                         date: Fixture.date("2027-01-21")),
@@ -130,12 +133,12 @@ struct AiS2DecoderTests {
         #expect(AISLetterGrade.allCases.map(\.valueHundredths) == [100, 150, 200, 250, 300, 400])
         #expect(AISLetterGrade(text: " Fx ") == .fx && AISLetterGrade(text: "F") == nil && AISLetterGrade(text: "1") == nil)
         let base = #""predmetSkratka":"X","kredit":5,"hodnotenieDatum":"20.01.2027""#
-        #expect(Self.refusal { try AiS2.decodeGrades(Self.answer("[{" + base + #","hodnotenieKod":"P"}]"#)) } == ["znamky[].hodnotenieKod"])
-        #expect(Self.refusal { try AiS2.decodeGrades(Self.answer(#"[{"predmetSkratka":"X","kredit":5,"hodnotenieKod":"A"}]"#)) }
+        #expect(Self.refusal { try AiS2.decodeGrades(Self.answer("[{" + base + #","hodnotenieKod":"P"}]"#), sheet: Self.sheet) } == ["znamky[].hodnotenieKod"])
+        #expect(Self.refusal { try AiS2.decodeGrades(Self.answer(#"[{"predmetSkratka":"X","kredit":5,"hodnotenieKod":"A"}]"#), sheet: Self.sheet) }
             == ["znamky[].hodnotenieDatum"])
-        #expect(Self.refusal { try AiS2.decodeGrades(Self.answer(#"[{"predmetSkratka":"X","hodnotenieKod":"A","hodnotenieDatum":"1.2.2027"}]"#)) }
+        #expect(Self.refusal { try AiS2.decodeGrades(Self.answer(#"[{"predmetSkratka":"X","hodnotenieKod":"A","hodnotenieDatum":"1.2.2027"}]"#), sheet: Self.sheet) }
             == ["znamky[].kredit"])
-        #expect(Self.refusal { try AiS2.decodeGrades(Self.answer("[{" + base + #","hodnotenieKod":"A","kredit":-1}]"#)) } != nil)
+        #expect(Self.refusal { try AiS2.decodeGrades(Self.answer("[{" + base + #","hodnotenieKod":"A","kredit":-1}]"#), sheet: Self.sheet) } != nil)
     }
 
     @Test func examsAreOnlyTheTermsTheStudentIsRegisteredFor() throws {
@@ -148,17 +151,17 @@ struct AiS2DecoderTests {
          {"terminId":"T-5","skratka":"1-MAT-110","nazovPredmetu":"Matematická analýza","datum":"20.01.2027","casOd":"09:00","miestnost":"A",
           "jePrihlaseny":"true","kapacita":40,"pocetPrihlasenych":12}]
         """
-        let read = try AiS2.decodeExams(Self.answer(json))
+        let read = try AiS2.decodeExams(Self.answer(json), today: Self.today)
         #expect(read.part.items == [
             SchoolExam(externalID: "9001", subjectID: "L-S-VL-019", title: "Histológia 2", kind: .final, date: Fixture.date("2026-12-15"), notes: "08:00"),
             SchoolExam(externalID: "T-5", subjectID: "1-MAT-110", title: "Matematická analýza", kind: .final, date: Fixture.date("2027-01-20"),
                        notes: "09:00 · A"),
         ])
         #expect(read.subjects.map(\.externalID) == ["L-S-VL-019", "1-MAT-110"])
-        #expect(Self.refusal { try AiS2.decodeExams(Self.answer(#"[{"id":1,"predmetSkratka":"X","datumEn":"2026-12-15"}]"#)) } == ["[].datumPrihlasenia"])
-        #expect(Self.refusal { try AiS2.decodeExams(Self.answer(#"[{"id":1,"predmetSkratka":"X","datumEn":"15/12/2026","prihlaseny":true}]"#)) }
+        #expect(Self.refusal { try AiS2.decodeExams(Self.answer(#"[{"id":1,"predmetSkratka":"X","datumEn":"2026-12-15"}]"#), today: Self.today) } == ["[].datumPrihlasenia"])
+        #expect(Self.refusal { try AiS2.decodeExams(Self.answer(#"[{"id":1,"predmetSkratka":"X","datumEn":"15/12/2026","prihlaseny":true}]"#), today: Self.today) }
             == ["[].datumEn"])
-        #expect(Self.refusal { try AiS2.decodeExams(Self.answer(#"{"data":[]}"#)) } == ["(root)"])
+        #expect(Self.refusal { try AiS2.decodeExams(Self.answer(#"{"data":[]}"#), today: Self.today) } == ["(root)"])
     }
 
     @Test func datesAndTimesAcceptTheFormsTheClientsShow() {

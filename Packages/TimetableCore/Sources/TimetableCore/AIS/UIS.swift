@@ -74,30 +74,42 @@ public enum UIS {
                                           "courseCode", "courseName", "typeName", "isSeminar", "isConsultation", "room", "roomStructured",
                                           "dayOfWeek", "startTime", "endTime", "teachers", "studyId", "periodId"]
 
-    /// The weekly timetable: `periodicLessons` every week or in odd/even weeks, `blockLessons` (block teaching) on their one date.
-    /// `oddWeek` is a day of a week the user calls odd, needed only when lessons run in odd or even weeks.
-    public static func decodeTimetable(_ answer: AISAnswer, oddWeek: LocalDate? = nil) throws(AISError) -> AISRead<SchoolTimetable> {
-        guard let root = try body(answer) else { return try AISLessons.timetable(subjects: [:], lessons: [], oddWeek: oddWeek) }
+    /// The weekly timetable: `periodicLessons` (required) every week or in odd/even weeks, `blockLessons` (block teaching) on their one
+    /// date. `weeks` is needed only when lessons run in odd or even weeks; `weekTerm` is the lessons' `periodId` (a new term asks again).
+    public static func decodeTimetable(_ answer: AISAnswer, weeks: AISWeekAnchor? = nil) throws(AISError) -> AISRead<SchoolTimetable> {
         var report = AISReport()
+        guard let root = try body(answer) else {
+            return try AISLessons.timetable(subjects: [:], lessons: [], weeks: weeks, term: nil, report: report)
+        }
         var subjects: [String: SchoolSubject] = [:]
         var lessons: [SchoolLesson] = []
+        var terms = Set<String>()
         if let object = AISObject(root, path: "(root)", known: rootKeys, report: &report) {
-            let periodic = object.list("periodicLessons", report: &report)
-            if periodic == nil, !object.has("periodicLessons") { report.add("(root).periodicLessons") }
+            let periodic = object.requiredList("periodicLessons", report: &report)
             _ = object.list("daysOff", report: &report)
             for (value, dated) in (periodic ?? []).map({ ($0, false) }) + (object.list("blockLessons", report: &report) ?? []).map({ ($0, true) }) {
                 guard let lesson = lesson(value, path: dated ? "blockLessons[]" : "periodicLessons[]", dated: dated, report: &report) else { continue }
                 subjects[lesson.subject.externalID] = subjects[lesson.subject.externalID] ?? lesson.subject
                 lessons.append(lesson.lesson)
+                if !dated, let term = lesson.term { terms.insert(term) }
             }
         }
         try report.finish()
-        return try AISLessons.timetable(subjects: subjects, lessons: lessons, oddWeek: oddWeek)
+        return try AISLessons.timetable(subjects: subjects, lessons: lessons, weeks: weeks, term: terms.count == 1 ? terms.first : nil,
+                                        report: report)
+    }
+
+    /// The person of this refresh's UIS page (`studentID(inPage:)`), refused when it is not the connection's `stored` student
+    /// number (`nil` when connecting).
+    public static func person(inPage page: String, at university: AISUniversity, stored: String?) throws(AISError) -> AISPerson {
+        guard university.product == .uis else { throw .notAllowed }
+        return try AISPerson(university: university, id: studentID(inPage: page), stored: stored)
     }
 
     /// The dated answer for `range` against the weekly `base`: a dated lesson that is one of the base's own lessons on that date
     /// changes nothing (or its room, building or teacher); any other is an extra lesson; a day off cancels the day. A base lesson
     /// missing from the dated answer is not cancelled: whether UIS lists every lesson there is not known yet (U2 suggests it does).
+    /// `blockLessons` must be there: a root without it is not "no changes", it could delete earlier ones.
     public static func decodeDated(_ answer: AISAnswer, range: LocalDateRange, base: SchoolTimetable) throws(AISError)
         -> AISRead<SchoolPart<SchoolChange>> {
         guard let root = try body(answer) else { return AISRead(subjects: [], part: SchoolPart(items: [], range: range)) }
@@ -106,15 +118,19 @@ public enum UIS {
         var changes: [SchoolChange] = []
         var used = Set<String>()
         var extra: [String: Int] = [:]
+        // Weekly lessons by slot, so a hostile answer with many dated lessons costs one lookup each.
+        var weekly: [String: [SchoolLesson]] = [:]
+        for lesson in base.lessons { weekly[slotKey(lesson), default: []].append(lesson) }
         if let object = AISObject(root, path: "(root)", known: rootKeys, report: &report) {
             _ = object.list("periodicLessons", report: &report)
-            let dated = (object.list("blockLessons", report: &report) ?? []).compactMap { lesson($0, path: "blockLessons[]", dated: true, report: &report) }
+            let dated = (object.requiredList("blockLessons", report: &report) ?? [])
+                .compactMap { lesson($0, path: "blockLessons[]", dated: true, report: &report) }
             for item in dated.sorted(by: { order($0.lesson) < order($1.lesson) }) {
                 let lesson = item.lesson
                 guard let date = lesson.validity?.start, range.contains(date) else { report.add("blockLessons[].date"); continue }
-                let match = base.lessons.first { weekly in
-                    !used.contains(weekly.externalID + "|\(date)") && weekly.subjectID == lesson.subjectID && weekly.start == lesson.start
-                        && weekly.end == lesson.end && weekly.validity != LocalDateRange(day: date)
+                let candidates = weekly[slotKey(lesson)] ?? []
+                let match = candidates.first { weekly in
+                    !used.contains(weekly.externalID + "|\(date)") && weekly.validity != LocalDateRange(day: date)
                         && AISLessons.occurs(weekly, on: date, cycle: base.weekCycle)
                 }
                 if let match {
@@ -125,9 +141,9 @@ public enum UIS {
                     guard room != nil || building != nil || teacher != nil else { continue }
                     changes.append(SchoolChange(externalID: "modify|\(date)|\(match.externalID)", date: date, kind: .modify,
                                                 lessonID: match.externalID, room: room, building: building, teacher: teacher))
-                } else if !base.lessons.contains(where: { $0.validity == LocalDateRange(day: date) && sameSlot($0, lesson) }) {
+                } else if !candidates.contains(where: { $0.validity == LocalDateRange(day: date) }) {
                     // Block teaching already in the base on its own date is not added again.
-                    let key = "add|\(date)|\(lesson.subjectID)|\(lesson.start!.isoString)|\(lesson.end!.isoString)"
+                    let key = "add|\(date)|\(slotKey(lesson))"
                     extra[key, default: 0] += 1
                     subjects[item.subject.externalID] = subjects[item.subject.externalID] ?? item.subject
                     changes.append(SchoolChange(externalID: key + "#\(extra[key]!)", date: date, kind: .add, subjectID: lesson.subjectID,
@@ -135,14 +151,15 @@ public enum UIS {
                                                 teacher: lesson.teacher))
                 }
             }
-            for (date, note) in daysOff(object, report: &report) where range.contains(date) {
+            for (date, note) in daysOff(object, range: range, report: &report) {
                 changes.append(SchoolChange(externalID: "dayOff|\(date)", date: date, kind: .cancelDay, note: note))
             }
         }
         try report.finish()
         var seen = Set<String>()
         changes = changes.filter { seen.insert($0.externalID).inserted }.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }
-        return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: changes, range: range))
+        return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: changes, range: range),
+                       unknownFields: report.unknownFields)
     }
 
     // MARK: Helpers
@@ -159,7 +176,7 @@ public enum UIS {
     }
 
     private static func lesson(_ value: JSONValue, path: String, dated: Bool, report: inout AISReport)
-        -> (lesson: SchoolLesson, subject: SchoolSubject)? {
+        -> (lesson: SchoolLesson, subject: SchoolSubject, term: String?)? {
         guard let item = AISObject(value, path: path, known: lessonKeys, report: &report) else { return nil }
         let code = item.text("courseCode", report: &report)
         let name = item.text("courseName", report: &report) ?? code
@@ -198,7 +215,7 @@ public enum UIS {
         let lesson = SchoolLesson(externalID: "", subjectID: id, weekday: weekday, cycleWeeks: parity?.cycleWeeks, start: start, end: end,
                                   validity: validity, room: room, building: building, teacher: teachers(item, report: &report),
                                   lessonType: type(item, report: &report))
-        return (lesson, subject)
+        return (lesson, subject, item.text("periodId", report: &report))
     }
 
     private static func structuredRoom(_ item: AISObject, report: inout AISReport) -> String? {
@@ -227,12 +244,13 @@ public enum UIS {
 
     /// `daysOff[]`: a date as text, or `{date}` / `{from,to}` / `{dateFrom,dateTo}` with an optional `name`/`note`. Never seen
     /// filled (U2), so any other form is refused.
-    private static func daysOff(_ root: AISObject, report: inout AISReport) -> [(LocalDate, String?)] {
+    /// Each entry is clamped to `range` before it is spread over days.
+    private static func daysOff(_ root: AISObject, range: LocalDateRange, report: inout AISReport) -> [(LocalDate, String?)] {
         var days: [(LocalDate, String?)] = []
         for value in root.list("daysOff", report: &report) ?? [] {
             if case .string(let text) = value {
                 guard let date = AISDates.date(AISText.clean(text)) else { report.add("daysOff[]"); continue }
-                days.append((date, nil))
+                if range.contains(date) { days.append((date, nil)) }
                 continue
             }
             guard let item = AISObject(value, path: "daysOff[]", known: ["date", "from", "to", "dateFrom", "dateTo", "name", "note"],
@@ -240,14 +258,15 @@ public enum UIS {
             let note = item.text("name", "note", report: &report)
             let start = item.text("date", "from", "dateFrom", report: &report).flatMap(AISDates.date)
             let end = item.has("date") ? start : item.text("to", "dateTo", report: &report).flatMap(AISDates.date)
-            guard let start, let end, start <= end, start.days(to: end) < 366 else { report.add("daysOff[].date"); continue }
-            days.append(contentsOf: LocalDateRange(start: start, end: end).days.map { ($0, note) })
+            guard let start, let end, start <= end else { report.add("daysOff[].date"); continue }
+            let clamped = LocalDateRange(start: max(start, range.start), end: min(end, range.end))
+            if !clamped.isEmpty { days.append(contentsOf: clamped.days.map { ($0, note) }) }
         }
         return days
     }
 
-    private static func sameSlot(_ a: SchoolLesson, _ b: SchoolLesson) -> Bool {
-        a.subjectID == b.subjectID && a.start == b.start && a.end == b.end
+    private static func slotKey(_ l: SchoolLesson) -> String {
+        "\(l.subjectID)|\(l.start?.isoString ?? "")|\(l.end?.isoString ?? "")"
     }
 
     private static func order(_ l: SchoolLesson) -> String {

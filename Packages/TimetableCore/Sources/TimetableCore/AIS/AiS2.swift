@@ -31,19 +31,35 @@ public struct AiS2Session: Hashable, Sendable {
     }
 }
 
+extension AiS2Session: CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
+    public var description: String { "AiS2Session(…)" }
+    public var debugDescription: String { description }
+    public var customMirror: Mirror { Mirror(self, children: []) }
+}
+
+/// A study, only from `decodeStudies` (no public initialiser), so the person taken from it was read in this refresh.
 public struct AiS2Study: Hashable, Sendable {
-    public var id: String
-    public var name: String?
-    public var sheets: [AiS2Sheet]
+    public let id: String
+    public let name: String?
+    public let sheets: [AiS2Sheet]
 }
 
 /// An enrolment sheet (zápisný list): one per study and academic year; grades and exams are read per sheet.
 public struct AiS2Sheet: Hashable, Sendable {
-    public var id: String
-    public var studyID: String
+    public let id: String
+    public let studyID: String
     /// Academic year as AiS2 writes it ("2026/2027"), compared as text like C1.
-    public var year: String?
-    public var name: String?
+    public let year: String?
+    public let name: String?
+
+    /// 1 September of the first year to 31 August of the next ("2026/2027", also "2026/27"); `nil` when `year` is not in that form.
+    public var academicYear: LocalDateRange? {
+        guard let year, let first = Int(year.prefix(4)), year.count >= 4,
+              let start = LocalDate(year: first, month: 9, day: 1), let end = LocalDate(year: first + 1, month: 8, day: 31) else { return nil }
+        let rest = year.dropFirst(4)
+        guard rest.isEmpty || rest == "/\(first + 1)" || rest == "/\(String(first + 1).suffix(2))" else { return nil }
+        return LocalDateRange(start: start, end: end)
+    }
 }
 
 public enum AiS2 {
@@ -142,7 +158,7 @@ public enum AiS2 {
     // MARK: Studies
 
     /// C1 `normalizeStudies`: `{data:[…]}` or a list; a study has `id`, `name`/`program`, `zapisneListy[]` with `id`, `akRok`, `name`.
-    public static func decodeStudies(_ answer: AISAnswer) throws(AISError) -> [AiS2Study] {
+    public static func decodeStudies(_ answer: AISAnswer) throws(AISError) -> AISRead<[AiS2Study]> {
         var report = AISReport()
         let studies = list(try answer.json(.ais2), wrapper: "data", report: &report).compactMap { value -> AiS2Study? in
             guard let study = AISObject(value, path: "data[]", known: ["id", "name", "program", "zapisneListy"], report: &report) else { return nil }
@@ -158,7 +174,14 @@ public enum AiS2 {
             return AiS2Study(id: id, name: study.text("name", "program", report: &report), sheets: sheets)
         }
         try report.finish()
-        return studies
+        return AISRead(subjects: [], part: studies, unknownFields: report.unknownFields)
+    }
+
+    /// The person of a sheet from this refresh's studies read, refused when it is not the connection's `stored` study (`nil` when
+    /// connecting): another account signed in, or a new study (Bc. → Mgr.), which the app connects as a new timetable.
+    public static func person(of sheet: AiS2Sheet, at university: AISUniversity, stored: String?) throws(AISError) -> AISPerson {
+        guard university.product == .ais2 else { throw .notAllowed }
+        return try AISPerson(university: university, id: sheet.studyID, stored: stored)
     }
 
     /// The sheets of the newest academic year (C1 takes the newest). More than one (two studies at once): the user picks.
@@ -175,8 +198,9 @@ public enum AiS2 {
                                           "pravidelnost", "datumOd", "datumDo"]
 
     /// `apps/rozvrh/data` (C1 `normalizeSchedule`): `{data:[…]}` or a list of lessons with day, times, subject, type, room, building,
-    /// teacher, regularity and dates. `oddWeek` is a day of a week the user calls odd, needed only when lessons run in odd or even weeks.
-    public static func decodeTimetable(_ answer: AISAnswer, oddWeek: LocalDate? = nil) throws(AISError) -> AISRead<SchoolTimetable> {
+    /// teacher, regularity and dates. `weeks` is needed only when lessons run in odd or even weeks; `weekTerm` is the first date of
+    /// those lessons (a new semester asks again).
+    public static func decodeTimetable(_ answer: AISAnswer, weeks: AISWeekAnchor? = nil) throws(AISError) -> AISRead<SchoolTimetable> {
         var report = AISReport()
         var subjects: [String: SchoolSubject] = [:]
         var lessons: [SchoolLesson] = []
@@ -213,7 +237,8 @@ public enum AiS2 {
                                         lessonType: type(item, report: &report)))
         }
         try report.finish()
-        return try AISLessons.timetable(subjects: subjects, lessons: lessons, oddWeek: oddWeek)
+        let term = lessons.filter { $0.cycleWeeks != nil }.compactMap(\.validity?.start).min().map { "\($0)" }
+        return try AISLessons.timetable(subjects: subjects, lessons: lessons, weeks: weeks, term: term, report: report)
     }
 
     /// C1 `dayToIndex`: 1 = Monday … (a number, digits, or a Slovak day name).
@@ -270,7 +295,9 @@ public enum AiS2 {
 
     /// `znamky/{sheet}` (C1 `normalizeSubjects`): `{znamky:[…]}` or a list of subjects with code, name, credits, semester and a letter
     /// (`null` until graded). A letter becomes one grade (AISLetterGrade); a subject without credits cannot weigh it and is counted.
-    public static func decodeGrades(_ answer: AISAnswer) throws(AISError) -> AISRead<SchoolPart<SchoolGrade>> {
+    /// The part covers the academic year of `sheet` only: a new, still empty year never deletes last year's grades.
+    public static func decodeGrades(_ answer: AISAnswer, sheet: AiS2Sheet) throws(AISError) -> AISRead<SchoolPart<SchoolGrade>> {
+        guard let year = sheet.academicYear else { throw .unexpectedAnswer(fields: ["data[].zapisneListy[].akRok"]) }
         var report = AISReport()
         var subjects: [String: SchoolSubject] = [:]
         var grades: [SchoolGrade] = [], leftOut = 0
@@ -295,7 +322,8 @@ public enum AiS2 {
         }
         try report.finish()
         grades.sort { $0.externalID < $1.externalID }
-        return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: grades), leftOut: leftOut)
+        return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: grades, range: year),
+                       leftOut: leftOut, unknownFields: report.unknownFields)
     }
 
     // MARK: Exams
@@ -307,7 +335,8 @@ public enum AiS2 {
 
     /// `skusky/{sheet}/v2`: a list of exam terms (C2; C1 names other spellings). Only terms the student is registered for become
     /// exams: `datumPrihlasenia` set (C2) or `prihlaseny`/`jePrihlaseny` true (C1). Open terms are offers, not the student's exams.
-    public static func decodeExams(_ answer: AISAnswer) throws(AISError) -> AISRead<SchoolPart<SchoolExam>> {
+    /// The part covers `today` on: past exams (and those of earlier sheets) are never deleted by a list that no longer shows them.
+    public static func decodeExams(_ answer: AISAnswer, today: LocalDate) throws(AISError) -> AISRead<SchoolPart<SchoolExam>> {
         var report = AISReport()
         var subjects: [String: SchoolSubject] = [:]
         var exams: [SchoolExam] = []
@@ -338,7 +367,9 @@ public enum AiS2 {
         }
         try report.finish()
         exams.sort { $0.externalID < $1.externalID }
-        return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: exams))
+        let ahead = LocalDateRange(start: today, end: LocalDate(year: today.year + 20, month: 12, day: 31) ?? today)
+        return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: exams, range: ahead),
+                       unknownFields: report.unknownFields)
     }
 
     // MARK: Helpers

@@ -8,6 +8,7 @@ struct UISDecoderTests {
     static let answer = AiS2DecoderTests.answer
     static func refusal<T>(_ run: () throws -> T) -> [String]? { AISRequestTests.refusal(run) }
     static let oddWeek = Fixture.date("2026-09-21")
+    static let weeks = AISWeekAnchor.oddWeek(containing: oddWeek, term: nil)
 
     static let periodic = """
     {"modificationDate":"20260915","periodicLessons":[
@@ -33,7 +34,7 @@ struct UISDecoderTests {
 
     @Test func periodicLessonsKeepDaysTimesRoomsCampusTypesAndOddEvenWeeks() throws {
         #expect(throws: AISError.weekParityNeeded) { try UIS.decodeTimetable(Self.answer(Self.periodic)) }
-        let read = try UIS.decodeTimetable(Self.answer(Self.periodic), oddWeek: Self.oddWeek)
+        let read = try UIS.decodeTimetable(Self.answer(Self.periodic), weeks: Self.weeks)
         #expect(read.subjects == [SchoolSubject(externalID: "390002", name: "Matematika 1", shortName: "I-MAT1"),
                                   SchoolSubject(externalID: "390001", name: "Programovanie 1", shortName: "I-PRG1")])
         let table = read.part
@@ -60,7 +61,7 @@ struct UISDecoderTests {
     @Test func unknownWeekCodesPeriodicityAndFieldsAreRefused() {
         func fields(_ extra: String) -> [String]? {
             Self.refusal { try UIS.decodeTimetable(Self.answer(#"{"periodicLessons":[{"courseId":"1","courseName":"X","dayOfWeek":"1","startTime":"08:00","endTime":"09:00""#
-                + extra + "}]}"), oddWeek: Self.oddWeek) }
+                + extra + "}]}"), weeks: Self.weeks) }
         }
         #expect(fields("") == nil)
         #expect(fields(#","week":"S""#) == ["periodicLessons[].week"])
@@ -68,8 +69,8 @@ struct UISDecoderTests {
         #expect(fields(#","periodicity":2"#) == ["periodicLessons[].periodicity"])
         #expect(fields(#","periodicity":"3","week":"sudý""#) == ["periodicLessons[].periodicity"])
         #expect(fields(#","periodicity":2,"week":"lichý týden""#) == nil)
-        #expect(fields(#","teacher":"A""#) == ["periodicLessons[].teacher"])
-        #expect(fields(#","teachers":[{"fullName":"A","email":"x"}]"#) == ["periodicLessons[].teachers[].email"])
+        #expect(fields(#","teacher":"A""#) == nil)
+        #expect(fields(#","teachers":[{"fullName":"A","email":"x"}]"#) == nil)
         #expect(fields(#","roomStructured":"BC300""#) == ["periodicLessons[].roomStructured"])
         #expect(fields(#","isSeminar":"yes""#) == ["periodicLessons[].isSeminar"])
         #expect(fields(#","dayOfWeek":"8""#) == ["periodicLessons[].dayOfWeek"])
@@ -97,7 +98,7 @@ struct UISDecoderTests {
     }
 
     @Test func datedLessonsBecomeChangesAgainstTheWeeklyBase() throws {
-        let base = try UIS.decodeTimetable(Self.answer(Self.periodic), oddWeek: Self.oddWeek).part
+        let base = try UIS.decodeTimetable(Self.answer(Self.periodic), weeks: Self.weeks).part
         let monday = try #require(base.lessons.first { $0.weekday == .monday })
         let range = LocalDateRange(start: Fixture.date("2026-12-14"), end: Fixture.date("2026-12-20"))
         let mat = #"{"id":"3","date":"20261217","startTime":"12:00","endTime":"13:50","courseId":"390002","courseName":"Matematika 1","room":"T-12","#
@@ -127,9 +128,9 @@ struct UISDecoderTests {
         #expect(read.subjects.map(\.externalID) == ["390001", "390003"])
         let outside = #"{"periodicLessons":[],"blockLessons":["# + Self.block("1", "20270104", "1", "08:00", "09:00", room: "A") + "]}"
         #expect(Self.refusal { try UIS.decodeDated(Self.answer(outside), range: range, base: base) } == ["blockLessons[].date"])
-        #expect(Self.refusal { try UIS.decodeDated(Self.answer(#"{"periodicLessons":[],"daysOff":[{"day":"x"}]}"#), range: range, base: base) }
-            == ["daysOff[].date", "daysOff[].day"])
-        #expect(Self.refusal { try UIS.decodeDated(Self.answer(#"{"periodicLessons":[],"daysOff":[7]}"#), range: range, base: base) } == ["daysOff[]"])
+        #expect(Self.refusal { try UIS.decodeDated(Self.answer(#"{"blockLessons":[],"daysOff":[{"day":"x"}]}"#), range: range, base: base) }
+            == ["daysOff[].date"])
+        #expect(Self.refusal { try UIS.decodeDated(Self.answer(#"{"blockLessons":[],"daysOff":[7]}"#), range: range, base: base) } == ["daysOff[]"])
     }
 
     @Test func theStudentNumberComesFromTheTimetableLink() throws {
