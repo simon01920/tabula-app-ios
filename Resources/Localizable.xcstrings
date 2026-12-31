@@ -51535,6 +51535,18 @@
         }
       }
     },
+    "edupage.error.unreachable" : {
+      "comment" : "EduPage connection error: offline, timeout or a server error of the school's EduPage.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not reach the school. Check your internet connection and try again later."
+          }
+        }
+      }
+    },
     "edupage.error.unreadable" : {
       "comment" : "EduPage connection error: the answer has an unknown format (EduPage changed it, or sent a sign-in page).",
       "extractionState" : "manual",
@@ -51867,6 +51879,42 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "密码不正确。"
+          }
+        }
+      }
+    },
+    "edupage.problem.nothingPublished" : {
+      "comment" : "EduPage refresh problem: no visible timetable any more.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your school no longer publishes a timetable on EduPage. Your lessons stay as they are. Remove the connection, or try again later."
+          }
+        }
+      }
+    },
+    "edupage.problem.passwordRefused" : {
+      "comment" : "EduPage refresh problem: the password saved with Stay Signed In was refused; automatic sign-in is off until the user signs in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EduPage did not accept the saved password, so Tabula stopped signing in by itself. Sign in again."
+          }
+        }
+      }
+    },
+    "edupage.problem.schoolPrivate" : {
+      "comment" : "EduPage refresh problem in Settings > School Connection: the school switched its public timetable off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your school no longer shows its timetable without signing in. Sign in to EduPage, or remove the connection."
           }
         }
       }

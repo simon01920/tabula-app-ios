@@ -29,7 +29,7 @@ public struct EduPageFlow: Sendable {
         case chooseParts
     }
 
-    public enum Part: String, Hashable, Sendable, CaseIterable { case timetable, changes, grades, homework, exams }
+    public enum Part: String, Codable, Hashable, Sendable, CaseIterable { case timetable, changes, grades, homework, exams }
 
     public private(set) var step: Step = .school
     /// The field before ".edupage.org".
@@ -53,6 +53,21 @@ public struct EduPageFlow: Sendable {
     public private(set) var error: EduPageError?
 
     public init() {}
+
+    /// A connection read again (refresh, Change Class, groups gone): school, the saved choice (`nil` = choose the class again)
+    /// and parts. After `received(timetable:)` the step is `chooseGroups` or `preview`; gone groups set `groupsChanged`.
+    public init(resuming school: EduPageSchool, selection: EduPageBase.Selection?, parts: Set<Part>) {
+        schoolInput = school.subdomain
+        self.school = school
+        self.selection = selection
+        self.parts = parts
+    }
+
+    /// Every refresh with the dated view: the week of the cycle checked again (`EduPageBase.refreshed`, SCHOOL_SYNC §2).
+    public mutating func refreshWeek(dated answers: [Data], today: LocalDate) {
+        guard let base, let selection else { return }
+        self.selection = base.refreshed(selection, dated: answers.compactMap { try? EduPageDated(answer: $0) }, today: today)
+    }
 
     // MARK: School
 

@@ -30,6 +30,8 @@ public enum EduPageError: String, Error, Hashable, Sendable, CaseIterable {
     case sessionExpired
     /// The answer belongs to another pupil than the one asked for.
     case wrongChild
+    /// The school did not answer: offline, a timeout or a server error. Try again later.
+    case unreachable
 
     public var l10nKey: String { "edupage.error." + rawValue }
 }
