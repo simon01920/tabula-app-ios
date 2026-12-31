@@ -140,6 +140,10 @@ struct ICSEvent {
     var uid = ""
     var summary = ""
     var location = ""
+    /// DESCRIPTION; the calendar import ignores it, school sync reads groups and teachers from it.
+    var description = ""
+    /// CATEGORIES, as written (comma-separated).
+    var categories = ""
     var isCancelled = false
     var sequence = 0
     var start: ICSValue?
@@ -164,7 +168,7 @@ struct ICSFile {
 enum ICSReader {
     /// Components nest at most this deep (VCALENDAR › VEVENT › VALARM is 3).
     private static let maxDepth = 8
-    private static let eventProperties: Set<String> = ["UID", "SUMMARY", "LOCATION", "STATUS", "SEQUENCE", "DTSTART", "DTEND", "DURATION",
+    private static let eventProperties: Set<String> = ["UID", "SUMMARY", "DESCRIPTION", "CATEGORIES", "LOCATION", "STATUS", "SEQUENCE", "DTSTART", "DTEND", "DURATION",
                                                        "RRULE", "RDATE", "EXDATE", "EXRULE", "RECURRENCE-ID"]
 
     static func read(_ data: Data) throws(ICSImportError) -> ICSFile {
@@ -264,6 +268,8 @@ enum ICSReader {
         case "UID": event.uid = value
         case "SUMMARY": event.summary = unescaped(value)
         case "LOCATION": event.location = unescaped(value)
+        case "DESCRIPTION": event.description = unescaped(value)
+        case "CATEGORIES": event.categories += (event.categories.isEmpty ? "" : ",") + unescaped(value)
         case "STATUS": event.isCancelled = value.trimmingCharacters(in: .whitespaces).uppercased() == "CANCELLED"
         case "SEQUENCE": event.sequence = Int(value) ?? 0
         case "DTSTART": event.start = date(value[...])

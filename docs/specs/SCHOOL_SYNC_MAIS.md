@@ -22,6 +22,9 @@ Trnava University, DTI: timetable not public; VŠBM: unknown. They are listed wi
 - Requests one after another, never parallel (the server keeps page state).
 - **ICS → snapshot** is general code (`SchoolSync/`), because refreshing calendar links (Czech and other universities) will use it too: reuse `ICSImport`'s reader and grouping, then
   stable `externalID`s from content (subject, type, weekday, start, end, place, first date), never from the UID, which is new in every export. Times are floating: Europe/Bratislava.
+  Built as `ICSSchoolCalendar` (SchoolSync/): a week without the lesson ends its date range (the snapshot has no breaks), A/B = every second
+  week with at least three dates, week 1 = the week of the first lesson. A known window (`window:`) keeps what lies outside it; an empty
+  calendar changes nothing; a file with only exams leaves the lessons alone. Exams also from CATEGORIES.
 - UNIPO puts the group ("2. skupina") in DESCRIPTION, AOS in SUMMARY; TUKE has neither group nor teacher. When several groups are in the file, the user picks theirs.
 - Exam-like events become exams only when the text says so; otherwise lessons.
 - Changes: read again and compare (the base does it).

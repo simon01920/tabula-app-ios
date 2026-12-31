@@ -74,12 +74,17 @@ public struct SchoolTimetable: Codable, Hashable, Sendable {
     public var days: Set<Weekday>
     public var weekCycle: SchoolWeekCycle?
     public var lessons: [SchoolLesson]
+    /// The dates a feed of a window covers (`nil` = the whole timetable). A lesson that left the feed is kept when its dates lie
+    /// outside, shortened to the days before when it started earlier, and deleted only when it lay inside.
+    public var range: LocalDateRange?
 
-    public init(periods: [SchoolPeriod], days: Set<Weekday>, weekCycle: SchoolWeekCycle? = nil, lessons: [SchoolLesson]) {
+    public init(periods: [SchoolPeriod], days: Set<Weekday>, weekCycle: SchoolWeekCycle? = nil, lessons: [SchoolLesson],
+                range: LocalDateRange? = nil) {
         self.periods = periods
         self.days = days
         self.weekCycle = weekCycle
         self.lessons = lessons
+        self.range = range
     }
 }
 

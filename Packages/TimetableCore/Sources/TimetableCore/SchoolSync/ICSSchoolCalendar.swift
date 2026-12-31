@@ -1,0 +1,291 @@
+import Foundation
+
+// A calendar file as a `SchoolSnapshot` (SCHOOL_SYNC_MAIS §1): the general part, used by MAIS exports and by refreshing calendar
+// links. ICSImport's reader and expansion find the dated occurrences (repeats, exceptions, time zones); here they become weekly
+// lessons with date ranges. A week without the lesson ends its range (the snapshot has no "No school" breaks), so the lessons
+// resolve to exactly the file's occurrences. IDs come from the content, never from the UID, which is new in every export.
+
+/// The text of one event that says what it is (already unescaped).
+public struct ICSEventText: Hashable, Sendable {
+    public var summary: String
+    public var description: String
+    public var location: String
+    /// CATEGORIES, comma-separated.
+    public var categories: String
+
+    public init(summary: String, description: String = "", location: String = "", categories: String = "") {
+        self.summary = summary
+        self.description = description
+        self.location = location
+        self.categories = categories
+    }
+}
+
+/// What an event is. `exam != nil` makes every date of it an exam instead of a lesson.
+public struct ICSEventInfo: Hashable, Sendable {
+    public var subject: String
+    /// The subject's code at the school ("2619611"); it identifies the subject when given.
+    public var code: String?
+    public var lessonType: LessonType?
+    /// The groups the event is for; empty = everybody.
+    public var groups: [String]
+    public var teacher: String?
+    public var room: String?
+    public var building: String?
+    public var exam: ExamKind?
+    /// The exam's title ("Priebežný test 2"); the subject's name when `nil`.
+    public var examTitle: String?
+
+    public init(subject: String, code: String? = nil, lessonType: LessonType? = nil, groups: [String] = [], teacher: String? = nil,
+                room: String? = nil, building: String? = nil, exam: ExamKind? = nil, examTitle: String? = nil) {
+        self.subject = subject
+        self.code = code
+        self.lessonType = lessonType
+        self.groups = groups
+        self.teacher = teacher
+        self.room = room
+        self.building = building
+        self.exam = exam
+        self.examTitle = examTitle
+    }
+
+    /// Any calendar: subject and type from SUMMARY as the calendar import reads them (else the type from CATEGORIES), the room
+    /// from LOCATION, a group ("2. skupina") or a teacher ("Ing. …") from DESCRIPTION when it is clearly one, an exam when
+    /// SUMMARY or CATEGORIES says so as a whole word.
+    public static func standard(_ text: ICSEventText, languages: [String]) -> ICSEventInfo? {
+        var (subject, type) = ICSExpansion.splitTitle(ICSExpansion.clean(text.summary), languages: languages)
+        guard !subject.isEmpty else { return nil }
+        if type == nil {
+            type = text.categories.split(separator: ",").lazy
+                .compactMap { ImportVocabulary.lessonType(String($0), bracketed: false, languages: languages) }.first
+        }
+        let room = ICSExpansion.clean(text.location)
+        let exam = ICSSchoolText.examKind(text.summary) ?? ICSSchoolText.examKind(text.categories)
+        return ICSEventInfo(subject: subject, lessonType: type, groups: ICSSchoolText.group(text.description).map { [$0] } ?? [],
+                            teacher: ICSSchoolText.teacher(text.description), room: room.isEmpty ? nil : room, exam: exam,
+                            examTitle: exam == nil ? nil : ICSExpansion.clean(text.summary))
+    }
+}
+
+/// A snapshot made from a calendar file, with what was left out.
+public struct ICSSchoolCalendarResult: Hashable, Sendable {
+    public var snapshot: SchoolSnapshot
+    /// Notices of the calendar import (left-out events, converted time zones, cut periods).
+    public var notices: [ICSImportNotice]
+    /// Events of other groups than the chosen one.
+    public var otherGroups: Int
+
+    /// No lesson and no exam: apply nothing and keep the previous snapshot.
+    public var isEmpty: Bool { snapshot.timetable == nil && snapshot.exams == nil }
+
+    /// Everything to show, in order.
+    public var texts: [LocalizedText] {
+        notices.map(\.text) + (otherGroups > 0 ? [LocalizedText(key: ICSSchoolCalendar.otherGroupsKey, args: [.integer(otherGroups)])] : [])
+    }
+}
+
+/// A read calendar file: pick a group from `groups`, then make the snapshot.
+public struct ICSSchoolCalendar: Sendable {
+    static let otherGroupsKey = "schoolSync.calendar.notice.otherGroups"
+    public static var allL10nKeys: [String] { [otherGroupsKey] }
+
+    let file: ICSFile
+    let infos: [ICSEventInfo?]
+    /// Every group named in the file, in natural order ("2. skupina" before "10. skupina").
+    public let groups: [String]
+    /// Events in the file.
+    public var eventCount: Int { file.events.count }
+
+    /// Reads `data`; `describe` says what each event is (`nil` = not readable, counted as such).
+    public static func read(_ data: Data, describe: (ICSEventText) -> ICSEventInfo?) throws(ICSImportError) -> ICSSchoolCalendar {
+        let file = try ICSReader.read(data)
+        let infos = file.events.map {
+            describe(ICSEventText(summary: $0.summary, description: $0.description, location: $0.location, categories: $0.categories))
+        }
+        let names: Set<String> = Set(infos.flatMap { (info: ICSEventInfo?) -> [String] in info?.groups ?? [] })
+        let groups = names.sorted { (a: String, b: String) -> Bool in
+            let order = a.compare(b, options: [.numeric, .caseInsensitive])
+            return order == .orderedSame ? a < b : order == .orderedAscending
+        }
+        return ICSSchoolCalendar(file: file, infos: infos, groups: groups)
+    }
+
+    /// The snapshot for `group` (`nil` = every event). Events for everybody are always in. `timeZone` is the zone of floating
+    /// times and of the result; `today` fixes the imported period (`ICSImport.period`).
+    ///
+    /// `window`: the dates a feed covers when it holds only part of the timetable ("today and the next 14 days", one term);
+    /// lessons and exams outside it are never deleted by the planner, and a lesson that left it keeps its earlier weeks.
+    /// `nil` = the file is the whole timetable: whatever left it is gone.
+    ///
+    /// A calendar without any lesson or exam (holidays, an empty window) gives a snapshot with `timetable` and `exams` `nil`:
+    /// it changes nothing, and the caller keeps its previous snapshot (`ICSSchoolCalendarResult.isEmpty`).
+    public func snapshot(source: String, scope: String, name: String, group: String?, timeZone: TimeZone, today: LocalDate,
+                         window: LocalDateRange? = nil) throws(ICSImportError) -> ICSSchoolCalendarResult {
+        // Each kept event's SUMMARY becomes the index of its info, so the expansion keeps what tells lessons apart.
+        var kept = file
+        kept.events = []
+        var keys: [ICSEventInfo] = []
+        var keyIndex: [ICSEventInfo: Int] = [:]
+        var titles: [String: (subject: String, type: LessonType?)] = [:]
+        var otherGroups = 0
+        for (event, found) in zip(file.events, infos) {
+            var event = event
+            event.location = ""
+            guard var info = found else {
+                event.summary = ""
+                kept.events.append(event)
+                continue
+            }
+            if let group, !info.groups.isEmpty, !info.groups.contains(group) {
+                otherGroups += 1
+                continue
+            }
+            info.groups = []
+            let index = keyIndex[info] ?? keys.count
+            if index == keys.count {
+                keys.append(info)
+                keyIndex[info] = index
+            }
+            event.summary = String(index)
+            titles[event.summary] = (event.summary, nil)
+            kept.events.append(event)
+        }
+        var expansion = ICSExpansion(file: kept, timeZone: timeZone, period: ICSImport.period(today: today), languages: [], titles: titles)
+        try expansion.run()
+        guard !expansion.occurrences.isEmpty else {
+            return ICSSchoolCalendarResult(snapshot: SchoolSnapshot(source: source, scope: scope, name: name), notices: expansion.notices,
+                                           otherGroups: otherGroups)
+        }
+
+        var slots: [Slot: [LocalDate]] = [:]
+        var exams: [String: SchoolExam] = [:]
+        for occurrence in expansion.occurrences {
+            let info = keys[Int(occurrence.subject)!]
+            if let kind = info.exam {
+                let id = [Self.subjectID(info), occurrence.date.isoString, occurrence.start.isoString, occurrence.end.isoString,
+                          info.examTitle ?? ""].joined(separator: "|")
+                let notes = ["\(occurrence.start.isoString)–\(occurrence.end.isoString)", info.room, info.building].compactMap { $0 }
+                exams[id] = SchoolExam(externalID: id, subjectID: Self.subjectID(info), title: info.examTitle ?? info.subject, kind: kind,
+                                       date: occurrence.date, notes: notes.joined(separator: " · "))
+            } else {
+                slots[Slot(key: Int(occurrence.subject)!, weekday: occurrence.date.weekday, start: occurrence.start, end: occurrence.end),
+                      default: []].append(occurrence.date)
+            }
+        }
+
+        let lessons = Self.lessons(slots, keys: keys, covered: window)
+        var subjects: [String: SchoolSubject] = [:]
+        for info in keys.sorted(by: { ($0.subject, $0.code ?? "") < ($1.subject, $1.code ?? "") }) where subjects[Self.subjectID(info)] == nil {
+            subjects[Self.subjectID(info)] = SchoolSubject(externalID: Self.subjectID(info), name: info.subject)
+        }
+        let used = Set(lessons.lessons.map(\.subjectID)).union(exams.values.map { $0.subjectID ?? "" })
+        let snapshot = SchoolSnapshot(
+            source: source, scope: scope, name: name,
+            subjects: subjects.values.filter { used.contains($0.externalID) }.sorted { ($0.name, $0.externalID) < ($1.name, $1.externalID) },
+            // Only exams in the file (an exam window): the lessons were not read, so they stay as they are.
+            timetable: lessons.lessons.isEmpty ? nil : SchoolTimetable(periods: [], days: Weekday.workweek.union(lessons.lessons.map(\.weekday)),
+                                                                       weekCycle: lessons.cycle, lessons: lessons.lessons, range: window),
+            exams: SchoolPart(items: exams.values.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }, range: window))
+        return ICSSchoolCalendarResult(snapshot: snapshot, notices: expansion.notices, otherGroups: otherGroups)
+    }
+
+    // MARK: Lessons
+
+    private struct Slot: Hashable {
+        var key: Int
+        var weekday: Weekday
+        var start: LocalTime
+        var end: LocalTime
+    }
+
+    static func subjectID(_ info: ICSEventInfo) -> String {
+        info.code.map { "code:" + $0 } ?? "name:" + ImportText.fold(info.subject)
+    }
+
+    /// Weekly lessons that resolve to exactly the dates of each slot: a run of every week, or of every second week (A/B, at
+    /// least three dates), ends where a week is missing. Week 1 of the cycle is the week of the first lesson.
+    ///
+    /// The ID holds the run's first date, so a lesson that moves or is renamed is a new one (the old one leaves). A run that may
+    /// have started before the `covered` window has "~" instead: a feed of a moving window keeps its ID from refresh to refresh.
+    private static func lessons(_ slots: [Slot: [LocalDate]], keys: [ICSEventInfo],
+                                covered: LocalDateRange?) -> (lessons: [SchoolLesson], cycle: SchoolWeekCycle?) {
+        guard let first = slots.values.flatMap({ $0 }).min() else { return ([], nil) }
+        let anchor = first.adding(days: -LocalDate.floorMod(first.weekday.rawValue - Weekday.monday.rawValue, 7))
+        func cycleWeek(_ date: LocalDate) -> Int { anchor.days(to: date) / 7 % 2 + 1 }
+
+        var lessons: [(lesson: SchoolLesson, teacher: String)] = []
+        var isAlternating = false
+        for (slot, dates) in slots {
+            let info = keys[slot.key]
+            var remaining = Set(dates)
+            for date in dates.sorted() where remaining.contains(date) {
+                func chain(_ step: Int) -> [LocalDate] {
+                    var result = [date]
+                    while remaining.contains(result.last!.adding(days: step)) { result.append(result.last!.adding(days: step)) }
+                    return result
+                }
+                let weekly = chain(7), alternate = chain(14)
+                let alternates = alternate.count > weekly.count && alternate.count >= 3
+                let run = alternates ? alternate : weekly
+                remaining.subtract(run)
+                isAlternating = isAlternating || alternates
+                let id = [subjectID(info), info.lessonType?.rawValue ?? "", String(slot.weekday.rawValue), slot.start.isoString,
+                          slot.end.isoString, info.room ?? "", info.building ?? "",
+                          covered.map { date.adding(days: alternates ? -14 : -7) < $0.start } == true ? "~" : date.isoString].joined(separator: "|")
+                lessons.append((SchoolLesson(externalID: id, subjectID: subjectID(info), weekday: slot.weekday,
+                                             cycleWeeks: alternates ? [cycleWeek(date)] : nil, start: slot.start, end: slot.end,
+                                             validity: LocalDateRange(start: date, end: run.last!), room: info.room,
+                                             building: info.building, teacher: info.teacher, lessonType: info.lessonType), info.teacher ?? ""))
+            }
+        }
+        // Lessons that differ only in the teacher share an ID: the later ones get "#2", "#3".
+        lessons.sort { ($0.lesson.externalID, $0.teacher, $0.lesson.validity!.end) < ($1.lesson.externalID, $1.teacher, $1.lesson.validity!.end) }
+        var seen: [String: Int] = [:]
+        for index in lessons.indices {
+            let id = lessons[index].lesson.externalID
+            seen[id, default: 0] += 1
+            if seen[id]! > 1 { lessons[index].lesson.externalID += "#\(seen[id]!)" }
+        }
+        let sorted = lessons.map(\.lesson).sorted {
+            ($0.weekday, $0.start!, $0.end!, $0.validity!.start, $0.externalID) < ($1.weekday, $1.start!, $1.end!, $1.validity!.start, $1.externalID)
+        }
+        return (sorted, isAlternating ? SchoolWeekCycle(length: 2, labels: nil, anchorDate: anchor, anchorWeek: 1) : nil)
+    }
+}
+
+/// Small readers of event text shared by the calendar formats.
+enum ICSSchoolText {
+    /// "2. skupina", "skupina 2", "Group B", "1 sk." → the text as written; anything else → `nil`.
+    static func group(_ text: String) -> String? {
+        let line = ICSExpansion.clean(text)
+        let words = ImportText.fold(line).split(whereSeparator: { $0 == " " || $0 == "." }).map(String.init)
+        let names: Set<String> = ["skupina", "sk", "group", "gruppe", "grupa", "csoport", "kruzok"]
+        guard words.count == 2, !text.contains("\n") else { return nil }
+        let isNumber = { (word: String) in (1...3).contains(word.count) && word.allSatisfy(\.isNumber) }
+        let isLabel = { (word: String) in (1...4).contains(word.count) && word.allSatisfy { $0.isLetter || $0.isNumber } }
+        return isNumber(words[0]) && names.contains(words[1]) || names.contains(words[0]) && isLabel(words[1]) ? line : nil
+    }
+
+    /// One short line that starts with an academic title ("Ing. Jana Nováková, PhD.") → that line.
+    static func teacher(_ text: String) -> String? {
+        let line = ICSExpansion.clean(text)
+        let words = line.split(separator: " ")
+        guard let first = words.first, words.count <= 8, line.count <= 80, !text.contains("\n"), !line.contains(";"),
+              ImportVocabulary.teacherTitles.contains(ImportText.fold(String(first)).trimmingCharacters(in: CharacterSet(charactersIn: ".,"))),
+              words.count >= 2 else { return nil }
+        return line
+    }
+
+    /// The exam kind a text names as a whole word ("Priebežný test 2", "Skúška"); `nil` when it names none.
+    static func examKind(_ text: String) -> ExamKind? {
+        let words = Set(ImportText.fold(text).split(whereSeparator: { !$0.isLetter }).map(String.init))
+        let kinds: [(ExamKind, Set<String>)] = [
+            (.quiz, ["kviz", "quiz"]),
+            (.midterm, ["midterm"]),
+            (.test, ["test", "pisomka", "previerka"]),
+            (.oral, ["kolokvium", "colloquium"]),
+            (.final, ["skuska", "zkouska", "exam", "examen", "prufung", "egzamin", "vizsga"]),
+        ]
+        return kinds.first { !$0.1.isDisjoint(with: words) }?.0
+    }
+}

@@ -266,16 +266,42 @@ public enum SchoolSyncPlanner {
                     lesson.occurrence = LessonOccurrenceRule(day: .weekday(new.weekday), cycleWeeks: new.cycleWeeks)
                 }
                 if old.flatMap({ slot($0) }) != slot(new), let slot = slot(new) { lesson.slot = slot }
-                if old.map({ $0.validity != new.validity }) ?? true { lesson.validity = new.validity.map { .range($0) } ?? .always }
+                if old.map({ $0.validity != new.validity }) ?? true {
+                    let stored = lesson.validity
+                    lesson.validity = new.validity.map { .range($0) } ?? .always
+                    // A feed of a window: the lesson's weeks before the window still happened, keep its earlier start.
+                    if let window = current.timetable?.range, case .range(let had) = stored, let now = new.validity,
+                       had.start < window.start, had.end >= window.start.adding(days: -14), now.start >= window.start {
+                        lesson.validity = .range(LocalDateRange(start: had.start, end: now.end))
+                    }
+                }
                 if old.map({ $0.room != new.room }) ?? true { lesson.room = new.room }
                 if old.map({ $0.building != new.building }) ?? true { lesson.building = new.building }
                 if old.map({ $0.teacher != new.teacher }) ?? true { lesson.teacher = new.teacher }
                 if old.map({ $0.lessonType != new.lessonType }) ?? true { lesson.lessonType = new.lessonType }
             })
-            plan.counts[.lessons] = result.count
+            var count = result.count
+            var upserts = result.upserts, deletes: [Lesson.ID] = []
+            let byID = Dictionary(database.lessons.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            // A feed of a window (`SchoolTimetable.range`): a lesson that left it keeps its dates outside the window.
+            for lessonID in result.deletes {
+                guard let window = current.timetable?.range, var lesson = byID[lessonID], case .range(let had) = lesson.validity else {
+                    deletes.append(lessonID)
+                    continue
+                }
+                if had.end < window.start || had.start > window.end {
+                    count.removed -= 1
+                } else if had.start < window.start {
+                    lesson.validity = .range(LocalDateRange(start: had.start, end: window.start.adding(days: -1)))
+                    upserts.append(lesson)
+                } else {
+                    deletes.append(lessonID)
+                }
+            }
+            plan.counts[.lessons] = count
             // A lesson whose subject the user deleted stays deleted.
-            plan.lessons = result.upserts.filter { live.contains($0.subjectID) }
-            plan.deletedLessons = result.deletes
+            plan.lessons = upserts.filter { live.contains($0.subjectID) }
+            plan.deletedLessons = deletes
         }
 
         // MARK: Changes
