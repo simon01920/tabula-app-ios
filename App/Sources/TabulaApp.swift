@@ -50,7 +50,7 @@ struct TabulaRootApp: App {
                 .environment(services.liveActivities)
                 .environment(services.sampleContent)
                 .environment(services.calendarLinks)
-                .modifier(CalendarLinkPendingAlert(sync: services.calendarLinks))
+                .modifier(CalendarLinkPendingQuestion(sync: services.calendarLinks, model: services.model))
                 #if TABULA_CLOUDKIT
                 .environment(services.cloudSync)
                 .modifier(FirstSyncAlert(cloudSync: services.cloudSync))

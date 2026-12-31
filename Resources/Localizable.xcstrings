@@ -12230,79 +12230,163 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odkaz se uchovává jen v klíčence tohoto iPhonu, nikdy v zálohách ani na iCloudu. Jiná zařízení dostanou hodiny, ne odkaz."
+            "value" : "Odkaz se uchovává jen v klíčence tohoto iPhonu, nikdy v zálohách ani na iCloudu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Link wird nur im Schlüsselbund dieses iPhone gespeichert, nie in Backups oder iCloud. Andere Geräte bekommen die Stunden, nicht den Link."
+            "value" : "Der Link wird nur im Schlüsselbund dieses iPhone gespeichert, nie in Backups oder iCloud."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The link is kept only in this iPhone's keychain, never in backups or iCloud. Other devices get the lessons, not the link."
+            "value" : "The link is kept only in this iPhone's keychain, never in backups or iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le lien est conservé uniquement dans le trousseau de cet iPhone, jamais dans les sauvegardes ni dans iCloud. Les autres appareils reçoivent les cours, pas le lien."
+            "value" : "Le lien est conservé uniquement dans le trousseau de cet iPhone, jamais dans les sauvegardes ni dans iCloud."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A hivatkozást csak ennek az iPhone-nak a kulcskarikája tárolja, soha nem a biztonsági mentések vagy az iCloud. Más eszközök az órákat kapják meg, a hivatkozást nem."
+            "value" : "A hivatkozást csak ennek az iPhone-nak a kulcskarikája tárolja, soha nem a biztonsági mentések vagy az iCloud."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "リンクはこのiPhoneのキーチェーンにのみ保存され、バックアップやiCloudには保存されません。ほかのデバイスには授業だけが届き、リンクは届きません。"
+            "value" : "リンクはこのiPhoneのキーチェーンにのみ保存され、バックアップやiCloudには保存されません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link jest przechowywany tylko w pęku kluczy tego iPhone'a, nigdy w kopiach zapasowych ani w iCloud. Inne urządzenia dostaną zajęcia, nie link."
+            "value" : "Link jest przechowywany tylko w pęku kluczy tego iPhone'a, nigdy w kopiach zapasowych ani w iCloud."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Linkul este păstrat doar în brelocul de chei al acestui iPhone, niciodată în copii de rezervă sau în iCloud. Alte dispozitive primesc orele, nu linkul."
+            "value" : "Linkul este păstrat doar în brelocul de chei al acestui iPhone, niciodată în copii de rezervă sau în iCloud."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odkaz sa uchováva iba v kľúčenke tohto iPhonu, nikdy v zálohách ani v iCloude. Iné zariadenia dostanú hodiny, nie odkaz."
+            "value" : "Odkaz sa uchováva iba v kľúčenke tohto iPhonu, nikdy v zálohách ani v iCloude."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Линк се чува само у привеску кључева овог iPhone уређаја, никада у резервним копијама ни у iCloud-у. Други уређаји добијају часове, не линк."
+            "value" : "Линк се чува само у привеску кључева овог iPhone уређаја, никада у резервним копијама ни у iCloud-у."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link se čuva samo u privesku ključeva ovog iPhone uređaja, nikada u rezervnim kopijama ni u iCloud-u. Drugi uređaji dobijaju časove, ne link."
+            "value" : "Link se čuva samo u privesku ključeva ovog iPhone uređaja, nikada u rezervnim kopijama ni u iCloud-u."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Посилання зберігається лише у в’язці ключів цього iPhone, ніколи в резервних копіях чи iCloud. Інші пристрої отримують заняття, а не посилання."
+            "value" : "Посилання зберігається лише у в’язці ключів цього iPhone, ніколи в резервних копіях чи iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "链接只保存在这台 iPhone 的钥匙串中，绝不会出现在备份或 iCloud 中。其他设备只会收到课程，不会收到链接。"
+            "value" : "链接只保存在这台 iPhone 的钥匙串中，绝不会出现在备份或 iCloud 中。"
+          }
+        }
+      }
+    },
+    "calendarLink.connect.footer.sync" : {
+      "comment" : "Calendar link preview: second footer line, only in builds with iCloud sync.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše další zařízení dostanou hodiny přes iCloud, odkaz ne."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine anderen Geräte bekommen die Stunden über iCloud, aber nicht den Link."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your other devices get the lessons through iCloud, but not the link."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos autres appareils reçoivent les cours via iCloud, mais pas le lien."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A többi eszközöd az iCloudon át megkapja az órákat, a hivatkozást nem."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ほかのデバイスにはiCloudで授業が届きますが、リンクは届きません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twoje inne urządzenia dostaną zajęcia przez iCloud, ale nie link."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Celelalte dispozitive primesc orele prin iCloud, dar nu și linkul."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše ďalšie zariadenia dostanú hodiny cez iCloud, odkaz nie."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваши други уређаји добијају часове преко iCloud-а, али не и линк."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaši drugi uređaji dobijaju časove preko iCloud-a, ali ne i link."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваші інші пристрої отримують заняття через iCloud, але не посилання."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的其他设备会通过 iCloud 收到课程，但不会收到链接。"
           }
         }
       }
@@ -13147,6 +13231,90 @@
         }
       }
     },
+    "calendarLink.guide.ismu.note" : {
+      "comment" : "Find your university: caveat under the steps of a system that may block requests from apps. “Calendar File (.ics)” is the import button (import.calendar.file).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento systém může odmítat požadavky, které nepřicházejí z webového prohlížeče. Pokud Tabula odkaz nenačte, otevřete ho v Safari, uložte soubor a importujte ho přes Soubor kalendáře (.ics)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses System lehnt Anfragen, die nicht von einem Webbrowser kommen, eventuell ab. Wenn Tabula den Link nicht laden kann, öffne ihn in Safari, sichere die Datei und importiere sie mit „Kalenderdatei (.ics)“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This system may refuse requests that do not come from a web browser. If Tabula cannot load the link, open it in Safari, save the file and import it with Calendar File (.ics)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce système peut refuser les demandes qui ne viennent pas d’un navigateur web. Si Tabula ne peut pas charger le lien, ouvrez-le dans Safari, enregistrez le fichier et importez-le avec Fichier de calendrier (.ics)."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a rendszer elutasíthatja a nem böngészőből érkező kéréseket. Ha a Tabula nem tudja betölteni a hivatkozást, nyisd meg a Safariban, mentsd a fájlt, és importáld a Naptárfájl (.ics) gombbal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このシステムは、Webブラウザ以外からの要求を拒否することがあります。Tabulaでリンクを読み込めない場合は、Safariで開いてファイルを保存し、「カレンダーファイル（.ics）」で読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten system może odrzucać żądania, które nie pochodzą z przeglądarki. Jeśli Tabula nie wczyta linku, otwórz go w Safari, zapisz plik i zaimportuj go przez Plik kalendarza (.ics)."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest sistem poate refuza cererile care nu vin dintr-un browser web. Dacă Tabula nu poate încărca linkul, deschide-l în Safari, salvează fișierul și importă-l cu Fișier de calendar (.ics)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento systém môže odmietať požiadavky, ktoré neprichádzajú z webového prehliadača. Ak Tabula odkaz nenačíta, otvorte ho v Safari, uložte súbor a importujte ho cez Súbor kalendára (.ics)."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај систем може да одбија захтеве који не долазе из веб прегледача. Ако Tabula не може да учита линк, отворите га у Safari-ју, сачувајте фајл и увезите га преко Фајл календара (.ics)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj sistem može da odbija zahteve koji ne dolaze iz veb pregledača. Ako Tabula ne može da učita link, otvorite ga u Safari-ju, sačuvajte fajl i uvezite ga preko Fajl kalendara (.ics)."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця система може відхиляти запити, що надходять не з браузера. Якщо Tabula не може завантажити посилання, відкрийте його в Safari, збережіть файл та імпортуйте його через «Файл календаря (.ics)»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此系统可能会拒绝并非来自网页浏览器的请求。如果 Tabula 无法加载链接，请在 Safari 中打开它，存储文件，然后通过“日历文件（.ics）”导入。"
+          }
+        }
+      }
+    },
     "calendarLink.guide.ismu.step1" : {
       "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. IS MU (Masaryk University and others).",
       "extractionState" : "manual",
@@ -13903,6 +14071,90 @@
         }
       }
     },
+    "calendarLink.guide.sis.note" : {
+      "comment" : "Find your university: caveat under the steps of a system that may block requests from apps. “Calendar File (.ics)” is the import button (import.calendar.file).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento systém může odmítat požadavky, které nepřicházejí z webového prohlížeče. Pokud Tabula odkaz nenačte, otevřete ho v Safari, uložte soubor a importujte ho přes Soubor kalendáře (.ics)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses System lehnt Anfragen, die nicht von einem Webbrowser kommen, eventuell ab. Wenn Tabula den Link nicht laden kann, öffne ihn in Safari, sichere die Datei und importiere sie mit „Kalenderdatei (.ics)“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This system may refuse requests that do not come from a web browser. If Tabula cannot load the link, open it in Safari, save the file and import it with Calendar File (.ics)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce système peut refuser les demandes qui ne viennent pas d’un navigateur web. Si Tabula ne peut pas charger le lien, ouvrez-le dans Safari, enregistrez le fichier et importez-le avec Fichier de calendrier (.ics)."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a rendszer elutasíthatja a nem böngészőből érkező kéréseket. Ha a Tabula nem tudja betölteni a hivatkozást, nyisd meg a Safariban, mentsd a fájlt, és importáld a Naptárfájl (.ics) gombbal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このシステムは、Webブラウザ以外からの要求を拒否することがあります。Tabulaでリンクを読み込めない場合は、Safariで開いてファイルを保存し、「カレンダーファイル（.ics）」で読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten system może odrzucać żądania, które nie pochodzą z przeglądarki. Jeśli Tabula nie wczyta linku, otwórz go w Safari, zapisz plik i zaimportuj go przez Plik kalendarza (.ics)."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest sistem poate refuza cererile care nu vin dintr-un browser web. Dacă Tabula nu poate încărca linkul, deschide-l în Safari, salvează fișierul și importă-l cu Fișier de calendar (.ics)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento systém môže odmietať požiadavky, ktoré neprichádzajú z webového prehliadača. Ak Tabula odkaz nenačíta, otvorte ho v Safari, uložte súbor a importujte ho cez Súbor kalendára (.ics)."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај систем може да одбија захтеве који не долазе из веб прегледача. Ако Tabula не може да учита линк, отворите га у Safari-ју, сачувајте фајл и увезите га преко Фајл календара (.ics)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj sistem može da odbija zahteve koji ne dolaze iz veb pregledača. Ako Tabula ne može da učita link, otvorite ga u Safari-ju, sačuvajte fajl i uvezite ga preko Fajl kalendara (.ics)."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця система може відхиляти запити, що надходять не з браузера. Якщо Tabula не може завантажити посилання, відкрийте його в Safari, збережіть файл та імпортуйте його через «Файл календаря (.ics)»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此系统可能会拒绝并非来自网页浏览器的请求。如果 Tabula 无法加载链接，请在 Safari 中打开它，存储文件，然后通过“日历文件（.ics）”导入。"
+          }
+        }
+      }
+    },
     "calendarLink.guide.sis.step1" : {
       "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. SIS (Charles University).",
       "extractionState" : "manual",
@@ -14407,6 +14659,90 @@
         }
       }
     },
+    "calendarLink.guide.step.a11y" : {
+      "comment" : "VoiceOver label of one step in Find your university. %1$lld = step number, %2$@ = the step's text.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Krok %1$lld: %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schritt %1$lld: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %1$lld: %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Étape %1$lld : %2$@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld. lépés: %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ステップ%1$lld：%2$@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Krok %1$lld: %2$@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pasul %1$lld: %2$@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Krok %1$lld: %2$@"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Корак %1$lld: %2$@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Korak %1$lld: %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Крок %1$lld: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "第 %1$lld 步：%2$@"
+          }
+        }
+      }
+    },
     "calendarLink.guide.title" : {
       "comment" : "Calendar link page: row and page title of the list that shows where to find the link per university.",
       "extractionState" : "manual",
@@ -14492,85 +14828,85 @@
       }
     },
     "calendarLink.guide.usos.note" : {
-      "comment" : "Find your university, USOS: note under the steps (the USOS link holds only the coming weeks).",
+      "comment" : "Find your university, USOS: note under the steps (the link holds only the coming weeks; where the steps were confirmed).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tento odkaz ukazuje jen nadcházející týdny. Tabula si hodiny, které už proběhly, ponechá."
+            "value" : "Tento odkaz ukazuje jen nadcházející týdny; Tabula si hodiny, které už proběhly, ponechá. Tyto kroky byly ověřeny na PANS Chełm a Vistula; na jiných univerzitách s USOS je nabídka obvykle stejná."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieser Link zeigt nur die kommenden Wochen. Tabula behält die Stunden, die schon vorbei sind."
+            "value" : "Dieser Link zeigt nur die kommenden Wochen; Tabula behält die Stunden, die schon vorbei sind. Diese Schritte wurden bei PANS Chełm und Vistula geprüft; an anderen USOS-Hochschulen ist das Menü meist gleich."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This link shows only the coming weeks. Tabula keeps the lessons that have passed."
+            "value" : "This link shows only the coming weeks; Tabula keeps the lessons that have passed. These steps were checked at PANS Chełm and Vistula; at other USOS universities the menu is usually the same."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce lien ne montre que les semaines à venir. Tabula garde les cours déjà passés."
+            "value" : "Ce lien ne montre que les semaines à venir ; Tabula garde les cours déjà passés. Ces étapes ont été vérifiées à PANS Chełm et à Vistula ; dans les autres universités USOS, le menu est généralement le même."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ez a hivatkozás csak a következő heteket mutatja. A Tabula megtartja a már lezajlott órákat."
+            "value" : "Ez a hivatkozás csak a következő heteket mutatja; a Tabula megtartja a már lezajlott órákat. A lépéseket a PANS Chełm és a Vistula esetében ellenőrizték; a többi USOS-t használó egyetemen a menü általában ugyanilyen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このリンクには今後数週間の分だけが表示されます。終わった授業はTabulaに残ります。"
+            "value" : "このリンクには今後数週間の分だけが表示されます。終わった授業はTabulaに残ります。この手順はPANS ChełmとVistulaで確認済みで、ほかのUSOS採用大学でもメニューは通常同じです。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ten link pokazuje tylko najbliższe tygodnie. Tabula zachowa zajęcia, które już się odbyły."
+            "value" : "Ten link pokazuje tylko najbliższe tygodnie; Tabula zachowa zajęcia, które już się odbyły. Te kroki sprawdzono w PANS Chełm i Vistula; na innych uczelniach z USOS menu jest zwykle takie samo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Acest link arată doar săptămânile următoare. Tabula păstrează orele care au trecut."
+            "value" : "Acest link arată doar săptămânile următoare; Tabula păstrează orele care au trecut. Pașii au fost verificați la PANS Chełm și Vistula; la alte universități cu USOS meniul este de obicei același."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tento odkaz ukazuje len nasledujúce týždne. Tabula si hodiny, ktoré už prebehli, ponechá."
+            "value" : "Tento odkaz ukazuje len nasledujúce týždne; Tabula si hodiny, ktoré už prebehli, ponechá. Tieto kroky boli overené na PANS Chełm a Vistula; na iných univerzitách s USOS je ponuka zvyčajne rovnaká."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Овај линк приказује само наредне недеље. Tabula чува часове који су прошли."
+            "value" : "Овај линк приказује само наредне недеље; Tabula чува часове који су прошли. Ови кораци су проверени на PANS Chełm и Vistula; на другим универзитетима са USOS-ом мени је обично исти."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ovaj link prikazuje samo naredne nedelje. Tabula čuva časove koji su prošli."
+            "value" : "Ovaj link prikazuje samo naredne nedelje; Tabula čuva časove koji su prošli. Ovi koraci su provereni na PANS Chełm i Vistula; na drugim univerzitetima sa USOS-om meni je obično isti."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Це посилання показує лише найближчі тижні. Tabula зберігає заняття, які вже минули."
+            "value" : "Це посилання показує лише найближчі тижні; Tabula зберігає заняття, які вже минули. Ці кроки перевірено в PANS Chełm і Vistula; в інших університетах з USOS меню зазвичай таке саме."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此链接只显示接下来几周。已经上过的课程会保留在 Tabula 中。"
+            "value" : "此链接只显示接下来几周；已经上过的课程会保留在 Tabula 中。这些步骤已在 PANS Chełm 和 Vistula 确认；其他使用 USOS 的大学菜单通常相同。"
           }
         }
       }
@@ -14996,85 +15332,85 @@
       }
     },
     "calendarLink.problem.download" : {
-      "comment" : "School Connection: the last refresh failed (offline, timeout, server error).",
+      "comment" : "School Connection: the last refresh failed (offline, timeout, server error). Shown also when automatic refresh is paused, so it promises no retry.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kalendář se nepodařilo načíst. Tabula to zkusí později znovu."
+            "value" : "Kalendář se nepodařilo načíst."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Kalender konnte nicht geladen werden. Tabula versucht es später erneut."
+            "value" : "Der Kalender konnte nicht geladen werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The calendar could not be loaded. Tabula tries again later."
+            "value" : "The calendar could not be loaded."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le calendrier n’a pas pu être chargé. Tabula réessaiera plus tard."
+            "value" : "Le calendrier n’a pas pu être chargé."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A naptárt nem sikerült betölteni. A Tabula később újra megpróbálja."
+            "value" : "A naptárt nem sikerült betölteni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "カレンダーを読み込めませんでした。Tabulaが後でもう一度試します。"
+            "value" : "カレンダーを読み込めませんでした。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nie udało się wczytać kalendarza. Tabula spróbuje ponownie później."
+            "value" : "Nie udało się wczytać kalendarza."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Calendarul nu a putut fi încărcat. Tabula încearcă din nou mai târziu."
+            "value" : "Calendarul nu a putut fi încărcat."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kalendár sa nepodarilo načítať. Tabula to skúsi neskôr znova."
+            "value" : "Kalendár sa nepodarilo načítať."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Календар није могао да се учита. Tabula ће покушати касније."
+            "value" : "Календар није могао да се учита."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kalendar nije mogao da se učita. Tabula će pokušati kasnije."
+            "value" : "Kalendar nije mogao da se učita."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Не вдалося завантажити календар. Tabula спробує пізніше."
+            "value" : "Не вдалося завантажити календар."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "无法加载日历。Tabula 稍后会再试。"
+            "value" : "无法加载日历。"
           }
         }
       }
@@ -15159,6 +15495,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "此链接已失效。你的课程会保留。请从大学获取新链接，然后轻点“替换链接”。"
+          }
+        }
+      }
+    },
+    "calendarLink.problem.refused" : {
+      "comment" : "School Connection: the calendar was read, but the timetable refused the change.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nový kalendář se nepodařilo uložit do rozvrhu. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der neue Kalender konnte nicht in deinen Stundenplan übernommen werden. Es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new calendar could not be saved into your timetable. Nothing was changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le nouveau calendrier n’a pas pu être enregistré dans votre emploi du temps. Rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az új naptárt nem sikerült menteni az órarendbe. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新しいカレンダーを時間割に保存できませんでした。何も変更されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się zapisać nowego kalendarza w planie. Nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noul calendar nu a putut fi salvat în orar. Nu s-a schimbat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nový kalendár sa nepodarilo uložiť do rozvrhu. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Нови календар није могао да се сачува у распоред. Ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Novi kalendar nije mogao da se sačuva u raspored. Ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдалося зберегти новий календар у розкладі. Нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法将新日历保存到课表中。未做任何更改。"
           }
         }
       }
@@ -15332,85 +15752,85 @@
       }
     },
     "calendarLink.problem.unreadable" : {
-      "comment" : "School Connection: the link returned something that is not a calendar (e.g. a sign-in page).",
+      "comment" : "School Connection: the link returned something that is not a calendar (e.g. a sign-in page). Promises no retry.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odkaz nevrátil kalendář. Tabula to zkusí později znovu."
+            "value" : "Odkaz nevrátil kalendář."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Link hat keinen Kalender geliefert. Tabula versucht es später erneut."
+            "value" : "Der Link hat keinen Kalender geliefert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The link did not return a calendar. Tabula tries again later."
+            "value" : "The link did not return a calendar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le lien n’a pas renvoyé de calendrier. Tabula réessaiera plus tard."
+            "value" : "Le lien n’a pas renvoyé de calendrier."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A hivatkozás nem naptárt adott vissza. A Tabula később újra megpróbálja."
+            "value" : "A hivatkozás nem naptárt adott vissza."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "リンクからカレンダーが返されませんでした。Tabulaが後でもう一度試します。"
+            "value" : "リンクからカレンダーが返されませんでした。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link nie zwrócił kalendarza. Tabula spróbuje ponownie później."
+            "value" : "Link nie zwrócił kalendarza."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Linkul nu a returnat un calendar. Tabula încearcă din nou mai târziu."
+            "value" : "Linkul nu a returnat un calendar."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odkaz nevrátil kalendár. Tabula to skúsi neskôr znova."
+            "value" : "Odkaz nevrátil kalendár."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Линк није вратио календар. Tabula ће покушати касније."
+            "value" : "Линк није вратио календар."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link nije vratio kalendar. Tabula će pokušati kasnije."
+            "value" : "Link nije vratio kalendar."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Посилання не повернуло календар. Tabula спробує пізніше."
+            "value" : "Посилання не повернуло календар."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此链接没有返回日历。Tabula 稍后会再试。"
+            "value" : "此链接没有返回日历。"
           }
         }
       }
@@ -15590,79 +16010,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula odkaz zapomene. Hodiny z něj mohou zůstat jako běžné hodiny, nebo se mohou smazat. Co jste přidali sami, zůstane."
+            "value" : "Tabula odkaz zapomene, ale na vaší univerzitě bude fungovat dál; pokud to univerzita umožňuje, můžete ho tam vypnout. Hodiny z něj mohou zůstat jako běžné hodiny, nebo se mohou smazat. Co jste přidali sami, zůstane."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula vergisst den Link. Die Stunden daraus können als normale Stunden bleiben oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."
+            "value" : "Tabula vergisst den Link, an deiner Hochschule funktioniert er aber weiter; wo die Hochschule es erlaubt, kannst du ihn dort abschalten. Die Stunden daraus können als normale Stunden bleiben oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula forgets the link. The lessons from it can stay as normal lessons, or be deleted. What you added yourself stays."
+            "value" : "Tabula forgets the link, but it keeps working at your university; where your university allows it, you can turn it off there. The lessons from it can stay as normal lessons, or be deleted. What you added yourself stays."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula oublie le lien. Les cours qui en viennent peuvent rester comme cours normaux, ou être supprimés. Ce que vous avez ajouté vous-même reste."
+            "value" : "Tabula oublie le lien, mais il continue de fonctionner dans votre université ; si elle le permet, vous pouvez le désactiver là-bas. Les cours qui en viennent peuvent rester comme cours normaux, ou être supprimés. Ce que vous avez ajouté vous-même reste."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Tabula elfelejti a hivatkozást. Az onnan érkezett órák megmaradhatnak normál óraként, vagy törölhetők. Amit te adtál hozzá, megmarad."
+            "value" : "A Tabula elfelejti a hivatkozást, de az egyetemeden tovább működik; ha az egyetem engedi, ott kikapcsolhatod. Az onnan érkezett órák megmaradhatnak normál óraként, vagy törölhetők. Amit te adtál hozzá, megmarad."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabulaはリンクを忘れます。リンクから取り込んだ授業は通常の授業として残すことも、削除することもできます。自分で追加したものは残ります。"
+            "value" : "Tabulaはリンクを忘れますが、大学側ではリンクは引き続き有効です。大学が許可している場合は、大学側で無効にできます。リンクから取り込んだ授業は通常の授業として残すことも、削除することもできます。自分で追加したものは残ります。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zapomni link. Zajęcia z niego mogą zostać jako zwykłe zajęcia albo zostać usunięte. To, co dodałeś sam, zostanie."
+            "value" : "Tabula zapomni link, ale na uczelni będzie on nadal działał; jeśli uczelnia na to pozwala, możesz go tam wyłączyć. Zajęcia z niego mogą zostać jako zwykłe zajęcia albo zostać usunięte. To, co dodałeś sam, zostanie."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula uită linkul. Orele din el pot rămâne ca ore obișnuite sau pot fi șterse. Ce ai adăugat tu rămâne."
+            "value" : "Tabula uită linkul, dar el funcționează în continuare la universitate; dacă universitatea permite, îl poți dezactiva acolo. Orele din el pot rămâne ca ore obișnuite sau pot fi șterse. Ce ai adăugat tu rămâne."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula odkaz zabudne. Hodiny z neho môžu zostať ako bežné hodiny, alebo sa môžu vymazať. Čo ste pridali sami, zostane."
+            "value" : "Tabula odkaz zabudne, ale na vašej univerzite bude fungovať ďalej; ak to univerzita umožňuje, môžete ho tam vypnúť. Hodiny z neho môžu zostať ako bežné hodiny, alebo sa môžu vymazať. Čo ste pridali sami, zostane."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula заборавља линк. Часови из њега могу остати као обични часови или бити обрисани. Оно што сте сами додали остаје."
+            "value" : "Tabula заборавља линк, али он и даље ради на универзитету; где универзитет то дозвољава, можете га тамо искључити. Часови из њега могу остати као обични часови или бити обрисани. Оно што сте сами додали остаје."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zaboravlja link. Časovi iz njega mogu ostati kao obični časovi ili biti obrisani. Ono što ste sami dodali ostaje."
+            "value" : "Tabula zaboravlja link, ali on i dalje radi na univerzitetu; gde univerzitet to dozvoljava, možete ga tamo isključiti. Časovi iz njega mogu ostati kao obični časovi ili biti obrisani. Ono što ste sami dodali ostaje."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula забуде посилання. Заняття з нього можуть залишитися звичайними заняттями або бути видалені. Те, що ви додали самі, залишиться."
+            "value" : "Tabula забуде посилання, але в університеті воно й далі працюватиме; якщо університет дозволяє, його можна вимкнути там. Заняття з нього можуть залишитися звичайними заняттями або бути видалені. Те, що ви додали самі, залишиться."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula 会忘记此链接。来自它的课程可以作为普通课程保留，也可以删除。你自己添加的内容会保留。"
+            "value" : "Tabula 会忘记此链接，但它在你的大学那边仍然有效；如果大学允许，你可以在那里将其停用。来自它的课程可以作为普通课程保留，也可以删除。你自己添加的内容会保留。"
           }
         }
       }

@@ -1,22 +1,13 @@
 // One GET over HTTPS for the holiday lookup and calendar links (STUDENT_TOOLS.md §1, §4; CALENDAR_LINKS.md §3). Same session
-// style as `ShareServiceClient` (ephemeral: no cache or credentials), and no cookie store at all (SECURITY_REQUIREMENTS S6):
-// a cookie a calendar server sets is never kept or sent. Links can be private: nothing here logs a URL.
+// as `URLSessionConfiguration.tabula` below (no cookie store, no cache, `User-Agent: Tabula`; SECURITY_REQUIREMENTS S6).
+// Links can be private: nothing here logs a URL.
 // APIs (docs JSON checked 2026-12-28): URLSession.bytes(for:delegate:) (iOS 15), URLSessionTaskDelegate
 //   urlSession(_:task:willPerformHTTPRedirection:newRequest:) async -> URLRequest? (`nil` = do not follow),
 //   URLSessionConfiguration.httpCookieStorage / httpShouldSetCookies / urlCache, HTTPURLResponse.value(forHTTPHeaderField:).
 import Foundation
 
 enum HTTPSFetch {
-    private static let session: URLSession = {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.timeoutIntervalForRequest = 15
-        configuration.timeoutIntervalForResource = 30
-        configuration.waitsForConnectivity = false
-        configuration.httpCookieStorage = nil
-        configuration.httpShouldSetCookies = false
-        configuration.urlCache = nil
-        return URLSession(configuration: configuration)
-    }()
+    private static let session = URLSession(configuration: .tabula(timeout: 15))
 
     /// A conditional answer: `status` 200 with `data`, or another status with no body read.
     struct Answer: Sendable {
@@ -63,7 +54,26 @@ enum HTTPSFetch {
     }
 }
 
-/// Follows a redirect only to another HTTPS address; otherwise the 3xx answer itself arrives and is refused.
+// Same name and shape as on feature/privacy, so the two branches merge into one definition.
+extension URLSessionConfiguration {
+    /// Every Tabula request (DATA_MAP G15, SECURITY_REQUIREMENTS S6): ephemeral, no cookies kept or sent even within the
+    /// session, no cache, and `User-Agent: Tabula` instead of the default that names the iOS and CFNetwork versions.
+    static func tabula(timeout: TimeInterval) -> URLSessionConfiguration {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpCookieStorage = nil
+        configuration.httpShouldSetCookies = false
+        configuration.httpCookieAcceptPolicy = .never
+        configuration.urlCache = nil
+        configuration.httpAdditionalHeaders = ["User-Agent": "Tabula"]
+        configuration.timeoutIntervalForRequest = timeout
+        configuration.timeoutIntervalForResource = timeout * 2
+        configuration.waitsForConnectivity = false
+        return configuration
+    }
+}
+
+/// Follows a redirect only to another HTTPS address (any host: no credential, cookie or token is ever sent, and universities
+/// move their feeds between hosts; CALENDAR_LINKS §3, exception to S3); otherwise the 3xx answer itself arrives and is refused.
 private final class HTTPSRedirectsOnly: NSObject, URLSessionTaskDelegate {
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest) async -> URLRequest? {

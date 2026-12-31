@@ -1,6 +1,8 @@
-// Keeps the calendar link connection up to date (docs/specs/CALENDAR_LINKS.md §2–§4, §7). The policy, the window and the state
-// changes are TimetableCore's (`CalendarLinkPolicy`, `CalendarLinkFeed`, `CalendarLinkConnection`); this class reads the Keychain
-// and the file, sends one request at a time, applies with `applySchoolSync` and writes the state back. Never logs a link.
+// Keeps the calendar link connection up to date (docs/specs/CALENDAR_LINKS.md §2–§4, §7). The decisions are TimetableCore's
+// (`CalendarLinkPolicy`, `CalendarLinkFeed`, `CalendarLinkConnection.record`); this class reads the Keychain and the file, sends
+// one request at a time, applies with `applySchoolSync` and writes the state back. Never logs a link.
+// Order of writes: the database reaches the disk before the connection file names the new snapshot as `previous` (a crash in
+// between must not make the next refresh plan against a snapshot the database never saw).
 import Foundation
 import Observation
 import TimetableCore
@@ -9,7 +11,7 @@ import TimetableUI
 @MainActor
 @Observable
 final class CalendarLinkSync {
-    /// A much smaller answer, waiting for Apply Anyway (memory only).
+    /// A much smaller answer, waiting for Apply Anyway (memory only; kept until the user answers).
     struct Pending: Sendable {
         let snapshot: SchoolSnapshot
         let etag: String?
@@ -24,6 +26,7 @@ final class CalendarLinkSync {
     @ObservationIgnored private let store: CalendarLinkStore
     @ObservationIgnored private var isLoaded = false
 
+    /// The automatic copy written before "Replace": the user's own timetable from before, so it is never deleted here.
     static let backupLabel = "calendar-link"
 
     init(model: AppModel, store: CalendarLinkStore) {
@@ -48,33 +51,34 @@ final class CalendarLinkSync {
 
     // MARK: Connect
 
-    /// "Keep Up to Date" in the preview: the link to the Keychain, the snapshot into the database, then the file. Returns the
-    /// catalog key of what went wrong, or `nil`.
-    func connect(link: URL, snapshot: SchoolSnapshot, group: String?, replacing: Timetable.ID?) -> String? {
+    /// "Keep Up to Date" in the preview: the link to the Keychain, the snapshot into the database and onto the disk, then the
+    /// file. Returns the catalog key of what went wrong, or `nil`.
+    func connect(link: URL, snapshot: SchoolSnapshot, group: String?, replacing: Timetable.ID?) async -> String? {
         load()
-        guard connection == nil, let host = link.host() else { return "share.preview.error.apply" }
-        let id = SchoolSyncPlanner.timetableID(source: snapshot.source, scope: snapshot.scope)
-        guard replacing != id else { return "share.preview.error.apply" }   // never "replace" the synced timetable itself
-        guard store.saveLink(link, account: snapshot.scope) else { return "calendarLink.error.keychain" }
+        guard connection == nil, !isRefreshing,
+              let made = CalendarLinkConnection(link: link, scope: snapshot.scope, group: group, name: snapshot.name,
+                                                timeZone: model.calendarContext.timeZone, previous: snapshot, at: model.now)
+        else { return "share.preview.error.apply" }
+        guard replacing != made.timetableID else { return "share.preview.error.apply" }   // never "replace" the synced timetable
+        store.deleteLinks()   // one link per device: nothing older stays behind
+        guard store.saveLink(link, account: made.scope) else { return "calendarLink.error.keychain" }
         if replacing != nil {
             // The automatic copy comes first; no copy → nothing is replaced (same rule as the share import).
             guard let current = model.database,
                   (try? BackupFolder.write(.make(from: current, createdAt: model.now), label: Self.backupLabel,
                                            in: model.environment.backupDirectory)) != nil else {
-                store.deleteLinks(account: snapshot.scope)
+                store.deleteLinks()
                 return "settings.backup.error.copyFailed"
             }
         }
-        guard case .applied = model.apply(.applySchoolSync(previous: nil, current: snapshot, replacing: replacing)) else {
-            store.deleteLinks(account: snapshot.scope)
+        isRefreshing = true
+        defer { isRefreshing = false }
+        guard Self.result(of: model.apply(.applySchoolSync(previous: nil, current: snapshot, replacing: replacing))) == .applied else {
+            store.deleteLinks()
             return "share.preview.error.apply"
         }
-        let made = CalendarLinkConnection(scope: snapshot.scope, host: host, group: group, name: snapshot.name, previous: snapshot,
-                                          at: model.now)
-        do {
-            try store.save(made)
-        } catch {
-            store.deleteLinks(account: snapshot.scope)
+        guard await model.flushForSync(), (try? store.save(made)) != nil else {
+            store.deleteLinks()
             return "calendarLink.error.save"   // the lessons arrived once; they will not be updated
         }
         connection = made
@@ -84,101 +88,140 @@ final class CalendarLinkSync {
 
     // MARK: Refresh
 
-    /// App opened, background task (`manual == false`: only when due); pull or Refresh Now (`true`).
-    func refresh(manual: Bool) async {
+    /// App opened, background task (`manual == false`: only when due); pull or Refresh Now (`true`). Returns the catalog key of
+    /// a problem, or `nil`.
+    @discardableResult
+    func refresh(manual: Bool) async -> String? {
         load()
-        guard var current = connection, !isRefreshing, model.database != nil, !model.isReadOnly,
-              manual || CalendarLinkPolicy.isDue(current, now: model.now) else { return }
+        guard let start = connection, !isRefreshing, model.database != nil, !model.isReadOnly,
+              manual || CalendarLinkPolicy.isDue(start, now: model.now) else { return nil }
         // Locked device: the Keychain item cannot be read. Skipped, not a failure.
-        guard let link = store.link(account: current.scope) else { return }
+        guard let link = store.link(account: start.scope) else { return nil }
         isRefreshing = true
         defer { isRefreshing = false }
-        let now = model.now
-        let outcome = await Self.fetch(link, connection: current, timeZone: model.calendarContext.timeZone, today: model.today,
-                                       languages: Bundle.main.preferredLocalizations)
-        guard connection?.scope == current.scope else { return }   // removed meanwhile
-        switch outcome {
-        case .unchanged(let etag, let lastModified):
-            current.succeeded(at: now, etag: etag, lastModified: lastModified, snapshot: nil)
-        case .failed(let problem):
-            current.failed(problem, at: now)
-        case .content(let snapshot, let etag, let lastModified):
-            switch model.apply(.applySchoolSync(previous: current.previous, current: snapshot)) {
-            case .applied:
-                current.succeeded(at: now, etag: etag, lastModified: lastModified, snapshot: snapshot)
-                pending = nil
-            case .failed(.schoolSync(.suspiciousAnswer)):
-                pending = Pending(snapshot: snapshot, etag: etag, lastModified: lastModified)
-                current.lastAttempt = now
-            case .failed(.schoolSync(.timetableDeleted)):
-                current.failed(.timetableDeleted, at: now)
-            default:
-                current.failed(.unreadable, at: now)
-            }
-        }
-        persist(current)
+        let outcome = await Self.fetch(link, connection: start, timeZone: start.timeZone(fallback: model.calendarContext.timeZone),
+                                       today: model.today, languages: Bundle.main.preferredLocalizations)
+        return await finish(outcome, scope: start.scope)
     }
 
     /// The question about a much smaller answer: the user applies it anyway.
-    func applyPending() {
-        guard let pending, var current = connection else { return }
+    func applyPending() async {
+        guard let pending, !isRefreshing, connection != nil else { return }
         self.pending = nil
-        guard case .applied = model.apply(.applySchoolSync(previous: current.previous, current: pending.snapshot, confirmed: true)) else {
-            return
-        }
-        current.succeeded(at: model.now, etag: pending.etag, lastModified: pending.lastModified, snapshot: pending.snapshot)
+        isRefreshing = true
+        defer { isRefreshing = false }
+        let result = Self.result(of: model.apply(.applySchoolSync(previous: connection?.previous, current: pending.snapshot,
+                                                                  confirmed: true)))
+        if result == .applied, !(await model.flushForSync()) { return }
+        guard var current = connection else { return }
+        _ = current.record(result == .suspicious ? .refused : result, snapshot: pending.snapshot, etag: pending.etag,
+                           lastModified: pending.lastModified, at: model.now)
         persist(current)
     }
 
     func dismissPending() { pending = nil }
 
-    /// The `BGAppRefreshTask` handler's part: refresh when due, then write the database before the task ends.
+    /// The `BGAppRefreshTask` handler's part: refresh when due (the database is written inside).
     func backgroundRefresh() async {
         await refresh(manual: false)
-        await model.flush()
     }
 
-    /// A new link from the university for the same connection: same scope, so the same lessons.
+    /// A new link from the university for the same connection (same scope, so the same lessons). The new link is loaded and
+    /// read first; the old one is replaced only when that worked. Returns the catalog key of what went wrong, or `nil`.
     func replaceLink(_ link: URL) async -> String? {
-        guard var current = connection, let host = link.host() else { return "share.preview.error.apply" }
+        load()
+        guard let start = connection, !isRefreshing, let host = link.host() else { return "share.preview.error.apply" }
+        isRefreshing = true
+        defer { isRefreshing = false }
+        var fresh = start
+        fresh.linkReplaced(host: host)
+        let outcome = await Self.fetch(link, connection: fresh, timeZone: start.timeZone(fallback: model.calendarContext.timeZone),
+                                       today: model.today, languages: Bundle.main.preferredLocalizations)
+        switch outcome {
+        case .cancelled: return CalendarLinkProblem.download.l10nKey
+        case .failed(let problem): return problem.l10nKey
+        case .unchanged, .content: break
+        }
+        guard var current = connection, current.scope == start.scope else { return nil }
         guard store.saveLink(link, account: current.scope) else { return "calendarLink.error.keychain" }
         current.linkReplaced(host: host)
         persist(current)
-        await refresh(manual: true)
-        return nil
+        return await finish(outcome, scope: current.scope)
     }
 
     // MARK: Remove
 
-    /// Settings › Remove Connection. Works offline and at once (S22). `deleteLessons`: everything that came from the link goes,
-    /// with the backups made for it (S23); what the user made stays.
-    func remove(deleteLessons: Bool) {
+    /// Settings › Remove Connection, offline and at once (S22). `deleteLessons`: everything that came from the link goes; what
+    /// the user made stays, and the backup made before "Replace" stays too (it is the user's own timetable). The link and the
+    /// file go only when that worked; otherwise the catalog key of the apply error is returned and nothing is forgotten.
+    func remove(deleteLessons: Bool) async -> String? {
         load()
-        guard let current = connection else { return }
+        guard let current = connection, !isRefreshing else { return nil }
         if deleteLessons, let previous = current.previous {
-            model.apply(.applySchoolSync(previous: previous, current: CalendarLinkFeed.emptied(previous), confirmed: true))
-            for entry in BackupFolder.entries(in: model.environment.backupDirectory)
-            where entry.url.lastPathComponent.contains("-\(Self.backupLabel)") {
-                try? FileManager.default.removeItem(at: entry.url)
-            }
+            let result = Self.result(of: model.apply(.applySchoolSync(previous: previous, current: CalendarLinkFeed.emptied(previous),
+                                                                      confirmed: true)))
+            guard CalendarLinkPolicy.mayForget(after: result) else { return "share.preview.error.apply" }
+            await model.flush()
         }
-        store.deleteLinks(account: current.scope)
+        guard connection?.scope == current.scope else { return nil }
+        store.deleteLinks()
         store.deleteFile()
         connection = nil
         pending = nil
+        return nil
     }
 
     // MARK: Private
+
+    /// Applies what a request brought into the connection as it is now (it may have changed while the request ran).
+    private func finish(_ outcome: Outcome, scope: String) async -> String? {
+        guard var current = connection, current.scope == scope else { return nil }   // removed meanwhile
+        let now = model.now
+        switch outcome {
+        case .cancelled:
+            return nil   // background time ran out: not a failure, nothing changes
+        case .unchanged(let etag, let lastModified):
+            current.succeeded(at: now, etag: etag, lastModified: lastModified, snapshot: nil)
+        case .failed(let problem):
+            current.failed(problem, at: now)
+            persist(current)
+            return problem.l10nKey
+        case .content(let snapshot, let etag, let lastModified):
+            let result = Self.result(of: model.apply(.applySchoolSync(previous: current.previous, current: snapshot)))
+            if result == .applied {
+                guard await model.flushForSync() else { return CalendarLinkProblem.refused.l10nKey }   // the next refresh repeats it
+                guard let latest = connection, latest.scope == scope else { return nil }
+                current = latest
+            }
+            if current.record(result, snapshot: snapshot, etag: etag, lastModified: lastModified, at: now) {
+                pending = Pending(snapshot: snapshot, etag: etag, lastModified: lastModified)
+            }
+            persist(current)
+            return current.problem?.l10nKey
+        }
+        persist(current)
+        return nil
+    }
 
     private func persist(_ updated: CalendarLinkConnection) {
         connection = updated
         try? store.save(updated)   // locked device: the next refresh writes it again
     }
 
+    static func result(of applied: ApplyResult) -> CalendarLinkApply {
+        switch applied {
+        case .applied: .applied
+        case .failed(.schoolSync(.suspiciousAnswer)): .suspicious
+        case .failed(.schoolSync(.timetableDeleted)): .timetableDeleted
+        default: .refused
+        }
+    }
+
     private enum Outcome: Sendable {
         case unchanged(etag: String?, lastModified: String?)
         case content(SchoolSnapshot, etag: String?, lastModified: String?)
         case failed(CalendarLinkProblem)
+        case cancelled
     }
 
     /// One conditional GET, then the feed as a snapshot with its window, off the main actor.
@@ -190,7 +233,7 @@ final class CalendarLinkSync {
             answer = try await HTTPSFetch.get(link, etag: connection.etag, lastModified: connection.lastModified,
                                               maxBytes: ICSImport.maxBytes)
         } catch {
-            return .failed(error.code == .dataLengthExceedsMaximum ? .tooLarge : .download)
+            return CalendarLinkPolicy.problem(for: error).map(Outcome.failed) ?? .cancelled
         }
         switch CalendarLinkPolicy.answer(status: answer.status) {
         case .notModified: return .unchanged(etag: nil, lastModified: nil)

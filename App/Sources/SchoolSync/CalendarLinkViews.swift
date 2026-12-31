@@ -6,10 +6,13 @@
 // (Remove: Keep / Delete / Cancel), privacy.md (say where the link is kept).
 // APIs: Toggle(isOn:label:), Picker(selection:content:label:), View.searchable(text:prompt:), ContentUnavailableView.search(text:),
 //   View.refreshable(action:), View.confirmationDialog(_:isPresented:titleVisibility:actions:message:), Link(destination:label:),
-//   Locale.localizedString(forRegionCode:), View.task(id:priority:_:).
+//   Locale.localizedString(forRegionCode:), View.task(id:priority:_:), View.onChange(of:initial:_:) (iOS 17),
+//   UIAlertController(title:message:preferredStyle:), UIViewController.present(_:animated:completion:), presentedViewController,
+//   UIWindowScene.keyWindow (iOS 15), View.accessibilityLabel(_:).
 import SwiftUI
 import TimetableCore
 import TimetableUI
+import UIKit
 
 // MARK: - Keep Up to Date
 
@@ -89,7 +92,12 @@ struct CalendarLinkConnectView: View {
                     Text("calendarLink.connect.empty")
                 }
             } footer: {
-                Text("calendarLink.connect.footer")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("calendarLink.connect.footer")
+                    #if TABULA_CLOUDKIT
+                    Text("calendarLink.connect.footer.sync")   // only where iCloud sync exists
+                    #endif
+                }
             }
             if let texts = result?.texts, !texts.isEmpty {
                 Section {
@@ -157,11 +165,13 @@ struct CalendarLinkConnectView: View {
     private func connect(replacing: Timetable.ID?) {
         guard !isConnecting, let snapshot else { return }
         isConnecting = true
-        if let key = sync.connect(link: link.url, snapshot: snapshot, group: group, replacing: replacing) {
-            problemKey = key
-            isConnecting = false
-        } else {
-            onFinish(true)   // stays `isConnecting`: the sheet is closing
+        Task {
+            if let key = await sync.connect(link: link.url, snapshot: snapshot, group: group, replacing: replacing) {
+                problemKey = key
+                isConnecting = false
+            } else {
+                onFinish(true)   // stays `isConnecting`: the sheet is closing
+            }
         }
     }
 
@@ -251,6 +261,11 @@ struct CalendarLinkGuideDetail: View {
                             .font(.body.weight(.semibold).monospacedDigit())
                             .foregroundStyle(.tint)
                     }
+                    // VoiceOver skips a label's icon: the step number goes into the spoken text.
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: model.renderer.format(key: "calendarLink.guide.step.a11y", arguments: [
+                        .integer(Int64(index + 1)), .text(model.renderer.string(forKey: key)),
+                    ])))
                 }
                 if let note = guide.noteKey {
                     Label { Text(LocalizedStringKey(note)) } icon: { Image(AppSymbol.info) }
@@ -303,29 +318,12 @@ struct SettingsSchoolConnectionView: View {
         .refreshable { if sync.connection != nil { await sync.refresh(manual: true) } }
         .navigationTitle(Text("settings.schoolConnection.title"))
         .sheet(isPresented: $adding) { PhotoImportView(enteringLink: true, keepsUpToDate: true) }
-        .sheet(isPresented: $replacingLink) {
-            NavigationStack {
-                CalendarLinkView(isLoading: sync.isRefreshing) { result in
-                    switch result {
-                    case .success(let url):
-                        Task {
-                            problemKey = await sync.replaceLink(url)
-                            replacingLink = false
-                        }
-                    case .failure(let problem):
-                        problemKey = problem.l10nKey
-                    }
-                }
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button { replacingLink = false } label: { Text("editor.common.cancel") }
-                    }
-                }
-            }
-        }
+        .sheet(isPresented: $replacingLink) { CalendarLinkReplaceSheet() }
         .confirmationDialog(Text("calendarLink.remove.title"), isPresented: $confirmingRemove, titleVisibility: .visible) {
-            Button { sync.remove(deleteLessons: false) } label: { Text("calendarLink.remove.keep") }
-            Button(role: .destructive) { sync.remove(deleteLessons: true) } label: { Text("calendarLink.remove.delete") }
+            Button { Task { problemKey = await sync.remove(deleteLessons: false) } } label: { Text("calendarLink.remove.keep") }
+            Button(role: .destructive) { Task { problemKey = await sync.remove(deleteLessons: true) } } label: {
+                Text("calendarLink.remove.delete")
+            }
             Button(role: .cancel) { } label: { Text("editor.common.cancel") }
         } message: {
             Text("calendarLink.remove.message")
@@ -377,20 +375,75 @@ struct SettingsSchoolConnectionView: View {
     }
 }
 
+// MARK: - Replace Link
+
+/// A new link for the connection: loaded and read first; closes only when it worked, errors show here (above the sheet).
+struct CalendarLinkReplaceSheet: View {
+    @Environment(CalendarLinkSync.self) private var sync
+    @Environment(\.dismiss) private var dismiss
+    @State private var problemKey: String?
+
+    var body: some View {
+        NavigationStack {
+            CalendarLinkView(isLoading: sync.isRefreshing) { result in
+                switch result {
+                case .success(let url):
+                    Task {
+                        problemKey = await sync.replaceLink(url)
+                        if problemKey == nil { dismiss() }
+                    }
+                case .failure(let problem):
+                    problemKey = problem.l10nKey
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: { Text("editor.common.cancel") }
+                }
+            }
+        }
+        .alert(Text("share.import.error.title"), isPresented: Binding(get: { problemKey != nil }, set: { if !$0 { problemKey = nil } })) {
+            Button { } label: { Text("editor.warnings.ok") }
+        } message: {
+            if let problemKey { Text(LocalizedStringKey(problemKey)) }
+        }
+    }
+}
+
 // MARK: - A much smaller answer
 
-/// Asks before a much smaller calendar replaces the lessons (SCHOOL_SYNC §2, the existing question). On the app's root, so an
-/// automatic refresh can ask too.
-struct CalendarLinkPendingAlert: ViewModifier {
+/// Asks before a much smaller calendar replaces the lessons (SCHOOL_SYNC §2, the existing question). A UIKit alert on the
+/// topmost presented screen, so it also appears above an open sheet; when it cannot be shown now (the app is not active,
+/// another alert is up), the question waits and is asked at the next activation.
+struct CalendarLinkPendingQuestion: ViewModifier {
     let sync: CalendarLinkSync
+    let model: AppModel
+    @Environment(\.scenePhase) private var phase
 
     func body(content: Content) -> some View {
-        content.alert(Text("calendarLink.suspicious.title"),
-                      isPresented: Binding(get: { sync.pending != nil }, set: { if !$0 { sync.dismissPending() } })) {
-            Button(role: .destructive) { sync.applyPending() } label: { Text("calendarLink.suspicious.apply") }
-            Button(role: .cancel) { sync.dismissPending() } label: { Text("calendarLink.suspicious.notNow") }
-        } message: {
-            Text(LocalizedStringKey(SchoolSyncError.suspiciousAnswer.l10nKey))
-        }
+        content
+            .onChange(of: sync.pending != nil, initial: true) { _, waiting in if waiting { ask() } }
+            .onChange(of: phase) { _, phase in if phase == .active { ask() } }
+    }
+
+    private func ask() {
+        guard sync.pending != nil, phase == .active, let top = Self.topViewController(), !(top is UIAlertController) else { return }
+        let alert = UIAlertController(title: model.renderer.string(forKey: "calendarLink.suspicious.title"),
+                                      message: model.renderer.string(forKey: SchoolSyncError.suspiciousAnswer.l10nKey),
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: model.renderer.string(forKey: "calendarLink.suspicious.notNow"), style: .cancel) { _ in
+            MainActor.assumeIsolated { sync.dismissPending() }   // UIKit calls handlers on the main thread
+        })
+        alert.addAction(UIAlertAction(title: model.renderer.string(forKey: "calendarLink.suspicious.apply"), style: .destructive) { _ in
+            Task { @MainActor in await sync.applyPending() }
+        })
+        top.present(alert, animated: true)
+    }
+
+    private static func topViewController() -> UIViewController? {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
+        var top = scene?.keyWindow?.rootViewController
+        while let next = top?.presentedViewController, !next.isBeingDismissed { top = next }
+        return top
     }
 }

@@ -52,17 +52,19 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
         ], stepCount: 3, hasNote: false,
                           help: URL(string: "https://is-stag.zcu.cz/opencms/napoveda/stag-v-portalu/portal-doplnujici_kalendar.html")),
         // cz-unis.md §3: Rozvrh NG › Můj rozvrh › Export, confirmed by the Matfyz wiki (30.12.2026).
+        // Note: SIS is reported to challenge requests that do not come from a person; phone requests are untested (RISKS).
         CalendarLinkGuide(id: "sis", country: .cz, system: "SIS", universities: ["UK – Univerzita Karlova"], stepCount: 3,
-                          hasNote: false, help: URL(string: "https://wiki.matfyz.cz/SIS")),
+                          hasNote: true, help: URL(string: "https://wiki.matfyz.cz/SIS")),
         // cz-unis.md §2, §3: IS MU family, help seen (as search excerpts) for each of these.
         CalendarLinkGuide(id: "ismu", country: .cz, system: "IS MU", universities: [
             "MU – Masarykova univerzita", "AMBIS", "SU – Slezská univerzita v Opavě", "VŠEM", "VŠTE – Vysoká škola technická a ekonomická",
             "VŠFS – Vysoká škola finanční a správní", "NEWTON", "JAMU – Janáčkova akademie múzických umění", "MVŠO", "UCP", "JABOK",
-        ], stepCount: 2, hasNote: false, help: nil),
+        ], stepCount: 2, hasNote: true, help: nil),   // note: is.muni.cz answers plain requests with a check page (RISKS)
         // cz-unis.md §3: timetable.fit.cvut.cz/new › calendar icon.
         CalendarLinkGuide(id: "fit", country: .cz, system: "ČVUT FIT", universities: ["ČVUT – České vysoké učení technické v Praze, FIT"],
                           stepCount: 2, hasNote: false, help: URL(string: "https://timetable.fit.cvut.cz/new")),
-        // pl-unis.md §3: Mój USOSweb › Plan zajęć › eksportuj (PANS Chełm guide, usos-widget code); only the coming weeks.
+        // pl-unis.md §3: Mój USOSweb › Plan zajęć › eksportuj, confirmed by the PANS Chełm guide and at Vistula (usos-widget);
+        // the other USOS members are listed because they run USOSweb, where the menu is usually the same. Only the coming weeks.
         CalendarLinkGuide(id: "usos", country: .pl, system: "USOS", universities: [
             "UW – Uniwersytet Warszawski", "UJ – Uniwersytet Jagielloński", "UAM – Uniwersytet im. Adama Mickiewicza w Poznaniu",
             "UŁ – Uniwersytet Łódzki", "UWr – Uniwersytet Wrocławski", "PW – Politechnika Warszawska", "PWr – Politechnika Wrocławska",
@@ -71,6 +73,7 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
             "UEK – Uniwersytet Ekonomiczny w Krakowie", "PP – Politechnika Poznańska", "SGH – Szkoła Główna Handlowa",
             "UEP – Uniwersytet Ekonomiczny w Poznaniu", "UPWr – Uniwersytet Przyrodniczy we Wrocławiu",
             "WAT – Wojskowa Akademia Techniczna", "AGH – Akademia Górniczo-Hutnicza", "ZUT – Zachodniopomorski Uniwersytet Technologiczny",
+            "PANS – Państwowa Akademia Nauk Stosowanych w Chełmie", "Vistula – Akademia Finansów i Biznesu Vistula",
         ], stepCount: 3, hasNote: true, help: nil),
         // hu.md §3: the vendor's documentation (2026.1 Hungarian, 2026.3 English) and the old web's menu.
         CalendarLinkGuide(id: "neptun", country: .hu, system: "Neptun", universities: [
