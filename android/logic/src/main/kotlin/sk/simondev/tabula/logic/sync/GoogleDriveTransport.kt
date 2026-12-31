@@ -1,10 +1,9 @@
 package sk.simondev.tabula.logic.sync
 
 import sk.simondev.tabula.core.support.*
+import sk.simondev.tabula.logic.network.TabulaConnection
 import java.io.IOException
-import java.net.HttpURLConnection
 import java.net.ProtocolException
-import java.net.URL
 import java.net.URLEncoder
 import java.util.UUID
 
@@ -97,10 +96,8 @@ class GoogleDriveTransport(
     }
 
     private fun send(method: String, path: String, token: String, type: String?, body: ByteArray?): Pair<Int, ByteArray> {
-        val connection = URL(base + path).openConnection() as HttpURLConnection
+        val connection = TabulaConnection.open(base + path, 15, readSeconds = 60, allowsThisDevice = true)
         try {
-            connection.connectTimeout = 15_000
-            connection.readTimeout = 60_000
             try {
                 connection.requestMethod = method
             } catch (_: ProtocolException) {   // desktop Java (tests) knows no PATCH, Android does

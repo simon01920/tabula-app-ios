@@ -3,13 +3,11 @@ package sk.simondev.tabula.environment
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import sk.simondev.tabula.logic.network.TabulaConnection
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
-import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
-import java.net.URL
-import javax.net.ssl.HttpsURLConnection
 
 /** One GET over HTTPS for the holiday lookup and calendar links. Links can be private: nothing here logs or keeps a URL. */
 object HttpsFetch {
@@ -21,7 +19,7 @@ object HttpsFetch {
     /** The body of a 200 answer of at most [maxBytes]; [TooLarge] when it is larger, another [IOException] for every other failure. */
     suspend fun data(url: String, maxBytes: Int): ByteArray = withContext(Dispatchers.IO) {
         val deadline = System.nanoTime() + totalSeconds * 1_000_000_000
-        val connection = connection(url, timeoutSeconds) as? HttpsURLConnection ?: throw IOException("not https")
+        val connection = TabulaConnection.open(url, timeoutSeconds)
         try {
             // Redirects are followed only from https to https; any other arrives here as its 3xx answer.
             if (connection.responseCode != 200) throw IOException("status ${connection.responseCode}")
@@ -35,14 +33,6 @@ object HttpsFetch {
         } finally {
             connection.disconnect()
         }
-    }
-
-    /** A connection without cache and device details (cookies need a handler, which the app never installs). */
-    fun connection(url: String, timeoutSeconds: Int): HttpURLConnection = (URL(url).openConnection() as HttpURLConnection).apply {
-        connectTimeout = timeoutSeconds * 1000
-        readTimeout = timeoutSeconds * 1000
-        useCaches = false
-        setRequestProperty("User-Agent", "Tabula") // the system's names the device
     }
 }
 

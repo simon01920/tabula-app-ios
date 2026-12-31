@@ -9,8 +9,8 @@ import com.google.zxing.qrcode.encoder.Encoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import sk.simondev.tabula.core.share.ShortCode
-import sk.simondev.tabula.environment.HttpsFetch
 import sk.simondev.tabula.environment.readAtMost
+import sk.simondev.tabula.logic.network.TabulaConnection
 import sk.simondev.tabula.logic.sharing.ShareService
 import sk.simondev.tabula.logic.sharing.ShareServiceException
 import sk.simondev.tabula.logic.sharing.ShareServiceProblem
@@ -28,7 +28,7 @@ class ShareServiceClient(private val context: Context) {
     suspend fun fetch(code: ShortCode): String = send(ShareService.fetchURL(code), null, ShareService::decodeFetch)
 
     private suspend fun <T> send(url: String, body: ByteArray?, decode: (Int, ByteArray) -> T): T = withContext(Dispatchers.IO) {
-        val connection = HttpsFetch.connection(url, ShareService.requestTimeoutSeconds)
+        val connection = TabulaConnection.open(url, ShareService.requestTimeoutSeconds)
         try {
             if (body != null) {
                 connection.doOutput = true // POST
