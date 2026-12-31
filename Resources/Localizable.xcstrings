@@ -6763,6 +6763,90 @@
         }
       }
     },
+    "ais.error.wrongPerson" : {
+      "comment" : "Error when the university sign-in (AiS2 or UIS) belongs to another person or another study (e.g. a new Master's study) than the saved connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jsi přihlášený jako jiný student nebo do jiného studia, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem, nebo připoj nové studium jako nový rozvrh."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du bist als andere Person oder in einem anderen Studium angemeldet als bei dieser Verbindung. Es wurde nichts importiert. Melde dich mit dem richtigen Konto an oder verbinde das neue Studium als neuen Stundenplan."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are signed in as another student or to another study than this connection. Nothing was imported. Sign in with the right account, or connect the new study as a new timetable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu es connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connecte-toi avec le bon compte ou ajoute le nouveau cursus comme nouvel emploi du temps."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egy másik hallgatóként vagy egy másik képzésbe vagy bejelentkezve, mint ami ehhez a kapcsolathoz tartozik. Semmi sem lett importálva. Jelentkezz be a megfelelő fiókkal, vagy kapcsold az új képzést új órarendként."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この接続とは別の学生、または別の課程でサインインしています。何も取り込んでいません。正しいアカウントでサインインするか、新しい課程を新しい時間割として接続してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zalogowano Cię jako innego studenta lub do innych studiów niż w tym połączeniu. Nic nie zostało zaimportowane. Zaloguj się właściwym kontem albo połącz nowe studia jako nowy plan."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ești conectat ca alt student sau la alt program de studii decât această conexiune. Nu s-a importat nimic. Conectează-te cu contul corect sau adaugă noul program ca orar nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si prihlásený ako iný študent alebo do iného štúdia, než má toto prepojenie. Nič sa neimportovalo. Prihlás sa správnym účtom alebo pripoj nové štúdium ako nový rozvrh."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријављен си као други студент или на друге студије него што има ова веза. Ништа није увезено. Пријави се правим налогом или повежи нове студије као нови распоред."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijavljen si kao drugi student ili na druge studije nego što ima ova veza. Ništa nije uvezeno. Prijavi se pravim nalogom ili poveži nove studije kao novi raspored."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ти увійшов як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійди з правильним обліковим записом або підключи нове навчання як новий розклад."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你登录的是另一名学生或另一个学业，与此连接不符。未导入任何内容。请用正确的账户登录，或将新学业作为新课表连接。"
+          }
+        }
+      }
+    },
     "alarm.button.done" : {
       "comment" : "Secondary button of a loud alarm (full-screen alarm) for a task or exam reminder: marks the item as done. Very short.",
       "extractionState" : "manual",
