@@ -20,7 +20,9 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
 
 ## 2. Sync base
 - `SchoolSnapshot` (Codable): `source` ("edupage"), `scope` (school + class or pupil, part of every ID), bell periods, subjects, base
-  lessons, dated changes with the range they cover, grades, tasks, exams. Every item has an `externalID`. `nil` for a part means "not asked or
+  lessons, dated changes with the range they cover, grades, tasks, exams. A lesson (and a one-day change) is in a period (`periodID`,
+  `span`) or at its own times (`start`, `end`), exactly one of the two; optional `validity` (date range), `lessonType`, `building`. No
+  periods → a free-form timetable (no bell schedule), else a bell-schedule one. Every item has an `externalID`. `nil` for a part means "not asked or
   not allowed" and changes nothing; an empty list means "there are none".
 - **IDs are derived**: `DerivedUUID.make("tabula.school.v1|<source>|<scope>|<kind>|<externalID>")`. The same item gets the same ID on every
   device and every refresh. No schema change.
@@ -85,8 +87,14 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
 
 ## 5. Privacy and safety
 - The phone talks only to `https://<school>.edupage.org`. Nothing goes to a server of ours. Redirects to another host are refused.
-- Session and, with "Stay signed in" (on by default, visible), name and password in the Keychain, `AfterFirstUnlockThisDeviceOnly`, not synced. Never in
-  the database, backups, logs, screenshots or crash texts. Sign Out deletes them and the session, and asks whether to keep the imported data.
+- Session and, with "Stay signed in" (**off by default**, visible; the password is stored only when the user turns it on), name and password
+  in the Keychain, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, not synced (refresh runs only in the open app). Never in the database,
+  backups, logs, screenshots or crash texts: in code they are `EduPageSecret` (not `Codable`, not `Hashable`, prints "•••"); `EduPageAccount`
+  carries no session, and `EduPageRequest` prints without its body. Sign Out deletes them and the session, and asks whether to keep the
+  imported data. "Delete" (Sign Out or Disconnect) also removes the saved snapshot and the automatic backups made for the sync; items the user
+  made stay.
+- Grades, homework and tests that a school removes are deleted with their text cleared (title, notes, topics), so the tombstone keeps no
+  results text; no schema change. Lessons, subjects and changes keep their tombstone fields as every other delete does.
 - The connection (school, class, groups, account name, last snapshot, last refresh) is a file on the device, excluded from backup. Another device
   shows the synced timetable without being connected.
 - Requests one at a time, 15 s, 8 MB, at least 30 minutes between automatic refreshes, only while the app is opened. After three failures in a row

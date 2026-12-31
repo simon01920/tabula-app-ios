@@ -42,6 +42,14 @@ public struct SchoolSnapshot: Codable, Hashable, Sendable {
     }
 }
 
+extension SchoolSnapshot {
+    /// Adds subjects not in the list yet (by `externalID`), e.g. those of grades read after the timetable.
+    public mutating func addSubjects(_ more: [SchoolSubject]) {
+        var known = Set(subjects.map(\.externalID))
+        subjects += more.filter { known.insert($0.externalID).inserted }
+    }
+}
+
 /// A list that was read, and the dates it covers: `range == nil` = everything the system has. Items outside `range` that are
 /// missing from a later answer were simply not asked for, so they are never deleted.
 public struct SchoolPart<Item: Codable & Hashable & Sendable>: Codable, Hashable, Sendable {

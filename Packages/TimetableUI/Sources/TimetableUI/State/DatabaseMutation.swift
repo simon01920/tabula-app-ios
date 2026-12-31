@@ -41,6 +41,8 @@ public enum MutationError: Error, Equatable, Sendable {
     case unsupportedSchemaVersion(Int)
     /// `markAbsence` refused the occurrence (future, cancelled, not scheduled, lesson gone).
     case absenceRejected(AbsenceRecorder.Rejection)
+    /// `applySchoolSync` refused the school's answer (suspicious, or the timetable was deleted).
+    case schoolSync(SchoolSyncError)
 }
 
 /// A change to the database, applied atomically by `AppModel.apply(_:)`.
