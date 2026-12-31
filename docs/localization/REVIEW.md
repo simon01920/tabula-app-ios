@@ -321,3 +321,12 @@ footer's view name must match `timetable.view.grid`.
   `health.*` / `settings.reminders.*` keys as well: sk "Sústredenie" -> "Môj čas", uk "Фокусування" -> "Зосередження".
   Apple has no Serbian guide; sr keeps "Фокус". Please check sk and uk on a device.
 - ro: the setup steps use Apple's "Configurări" for the iPhone Settings app; older strings say "Setări" (reviewer decides).
+
+### Privacy texts (2026-12-31)
+2 keys rewritten in English, translations redone for 11 languages (`sr-Latn` derived), all `needs_review`:
+- `settings.backup.footer`: now names grades and absences and says the file is not encrypted (DATA_MAP G5). Terms
+  follow `grades.title` / `settings.absences.title` (sk "známky, absencie", cs "známky, absence").
+- `settings.about.privacy.body`: "if you turn on iCloud sync" became "unless you turn off iCloud sync" (sync is on by
+  default); sk "ak nevypnete … aj vo vašom vlastnom iCloude", cs "pokud nevypnete … i ve vašem vlastním iCloudu".
+- New key `settings.icloud.status.saveRefused` (iCloud refused some records for good, e.g. a managed or child Apple
+  Account), 11 languages model-authored (`sr-Latn` derived), `needs_review`. sk "spravovanom alebo detskom Apple účte".

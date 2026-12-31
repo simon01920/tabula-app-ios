@@ -7,7 +7,12 @@ export const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 export const CODE_LENGTH = 8;
 export const MAX_ENVELOPE_BYTES = 65_536;
 export const MAX_BODY_BYTES = MAX_ENVELOPE_BYTES + 256; // room for {"v":1,"payload":"…"} and whitespace
-export const TTL_SECONDS = 30 * 24 * 60 * 60;
+// The one place the share lifetime is set (DATA_MAP G14). Changing it also changes the landing page; the app's texts
+// (`share.*`, `settings.about.privacy.body`) and the privacy policy name the days themselves and must follow.
+export const TTL_DAYS = 30;
+export const TTL_SECONDS = TTL_DAYS * 24 * 60 * 60;
+/** HSTS (DATA_MAP G8): one year, this host and below it. No `preload`: that list is hard to leave again. */
+export const HSTS = "max-age=31536000; includeSubDomains";
 const MAX_ATTEMPTS = 5;
 const CODE_RE = new RegExp(`^[${ALPHABET}]{${CODE_LENGTH}}$`);
 const B64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -171,17 +176,33 @@ function assetLinks(env: Env): Response {
   });
 }
 
+/**
+ * Plain HTTP is never served (DATA_MAP G8): GET/HEAD get a permanent redirect to the same https address, anything else
+ * (an upload would already have crossed the network unencrypted) is refused and nothing is stored. Every HTTPS answer
+ * carries HSTS. Cloudflare's "Always Use HTTPS" normally answers first; this is the fallback inside the Worker.
+ */
 export async function handle(req: Request, env: Env, makeCode: () => string = newCode): Promise<Response> {
-  const path = new URL(req.url).pathname;
+  const url = new URL(req.url);
+  if (url.protocol !== "https:") {
+    if (req.method !== "GET" && req.method !== "HEAD") return error(403, "https_required");
+    url.protocol = "https:";
+    return new Response(null, { status: 301, headers: { location: url.toString(), "cache-control": "no-store", ...SECURITY_HEADERS } });
+  }
+  const res = await route(req, env, makeCode, url.pathname);
+  res.headers.set("strict-transport-security", HSTS);
+  return res;
+}
+
+async function route(req: Request, env: Env, makeCode: () => string, path: string): Promise<Response> {
   if (path === "/v1/share") return req.method === "POST" ? createShare(req, env, makeCode) : methodNotAllowed("POST");
   const api = /^\/v1\/share\/([^/]*)$/.exec(path);
   if (api) return req.method === "GET" ? readShare(req, env, api[1]) : methodNotAllowed("GET");
   if (req.method !== "GET" && req.method !== "HEAD") return methodNotAllowed("GET, HEAD");
   if (path === "/.well-known/apple-app-site-association") return aasa(env);
   if (path === "/.well-known/assetlinks.json") return assetLinks(env);
-  if (path === "/t") return landingPage(null);
+  if (path === "/t") return landingPage(null, TTL_DAYS);
   const landing = /^\/c\/([^/]+)$/.exec(path);
-  if (landing && CODE_RE.test(landing[1])) return landingPage(landing[1]);
+  if (landing && CODE_RE.test(landing[1])) return landingPage(landing[1], TTL_DAYS);
   return notFound();
 }
 

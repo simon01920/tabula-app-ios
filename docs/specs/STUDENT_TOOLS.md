@@ -11,7 +11,7 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 
 ## 1. Holidays by country — `TimetableCore/Holidays/HolidayLookup.swift`
 - Pure part: request URLs, decoding, merging. Transport (URLSession / HttpURLConnection) lives in the app: HTTPS only,
-  ephemeral, 15 s timeout, 2 MB cap, no identifiers.
+  ephemeral, no cookies or cache, `User-Agent: Tabula`, 15 s timeout, 2 MB cap, no identifiers (iOS: `URLSessionConfiguration.tabula`).
 - Sources. OpenHolidays (`https://openholidaysapi.org`: `/PublicHolidays`, `/SchoolHolidays`, `/Subdivisions`, parameters
   `countryIsoCode`, `languageIsoCode`, `validFrom`, `validTo`) for AD AL AT BE BG BR BY CH CZ DE EE ES FR HR HU IE IT LI LT
   LU LV MC MD MT MX NL PL PT RO RS SE SI SK SM VA ZA. Nager.Date (`https://date.nager.at/api/v3/PublicHolidays/{year}/{cc}`)
