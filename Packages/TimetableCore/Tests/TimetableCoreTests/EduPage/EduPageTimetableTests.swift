@@ -41,6 +41,16 @@ struct EduPageTimetableTests {
             #expect(throws: EduPageError.invalidSchool, "\(input)") { try EduPageSchool(input: input) }
         }
         #expect(Self.school.host == "school-a.edupage.org")
+        // Before every request and for redirects: https, exactly this host, no user, port or fragment.
+        for good in ["https://school-a.edupage.org/timetable/", "https://SCHOOL-A.edupage.org/x?y=1"] {
+            #expect(Self.school.owns(URL(string: good)!), "\(good)")
+        }
+        for bad in ["http://school-a.edupage.org/", "https://school-a.edupage.org.evil.example/", "https://evil.example/#.edupage.org",
+                    "https://user@school-a.edupage.org/", "https://school-a.edupage.org:8443/", "https://school-a.edupage.org/#x",
+                    "https://school-b.edupage.org/", "https://xn--school-a-9ta.edupage.org/"] {
+            #expect(!Self.school.owns(URL(string: bad)!), "\(bad)")
+        }
+        #expect(throws: EduPageError.invalidSchool) { try EduPageSchool(input: "ѕchool-a") } // Cyrillic look-alike
     }
 
     // MARK: Requests
@@ -57,20 +67,24 @@ struct EduPageTimetableTests {
         #expect(args[0] is NSNull)
         let params = args[1] as! [String: Any]
         #expect(params["datefrom"] as? String == "2026-12-14" && params["id"] as? String == "-25" && params["table"] as? String == "classes")
-        let login = EduPageRequest.mobileLogin(school: Self.school, name: "pupil@x.sk", password: "p&ss=wörd+")
+        let login = EduPageRequest.mobileLogin(school: Self.school, name: "pupil@x.sk", password: EduPageSecret("p&ss=wörd+"))
         #expect(login.path == "/login/mauth")
         let form = String(decoding: login.body!, as: UTF8.self)
         #expect(form.hasPrefix("m=pupil%40x.sk&h=p%26ss%3Dw%C3%B6rd%2B&edupage=school-a&fromEdupage=school-a&"))
         #expect(form.contains("mobileLogin=1") && form.contains("version=2020.0.18"))
         #expect(login.headers["Content-Type"]?.hasPrefix("application/x-www-form-urlencoded") == true)
-        let web = EduPageRequest.webLogin(school: Self.school, name: "a\nb", password: "x\"y", token: "t")
+        let web = EduPageRequest.webLogin(school: Self.school, name: "a\nb", password: EduPageSecret("x\"y"), token: EduPageSecret("t"))
         #expect(web.path == "/login/?cmd=MainLogin&akcia=login")
         let rpc = String(decoding: web.body!, as: UTF8.self).removingPercentEncoding!
         #expect(rpc.contains(#"rpcparams={"username":"a\nb","password":"x\"y","userToken":"t""#))
         #expect(EduPageRequest.switchChild(studentID: "12&3").path == "/login/switchchild?studentid=12%263")
         #expect(EduPageRequest.grades(halfYear: "P2").path == "/znamky/?barNoSkin=1&nadobdobie=P2")
         #expect(EduPageRequest.homework(from: Self.today, to: Self.today.adding(days: 13)).path == "/exam/?datefrom=2026-12-14&dateto=2026-12-27")
-        #expect(EduPageRequest.twoFactorComplete(secret: "s").path.hasSuffix("akcia=login"))
+        #expect(EduPageRequest.twoFactorComplete(secret: EduPageSecret("s")).path.hasSuffix("akcia=login"))
+        // A request prints without body or query (the password, IDs and dates stay out of logs).
+        #expect("\(login)" == "POST /login/mauth" && String(reflecting: login) == "POST /login/mauth")
+        #expect("\(EduPageRequest.switchChild(studentID: "CANARY-1"))".contains("CANARY") == false)
+        #expect("\(Mirror(reflecting: login).children.map(\.value))".contains("ss") == false)
         #expect(list.url(for: Self.school).absoluteString == "https://school-a.edupage.org/timetable/server/ttviewer.js?__func=getTTViewerData")
         #expect(EduPageTimetableList.schoolYear(of: Fixture.date("2027-01-10")) == 2026)
         #expect(EduPageTimetableList.schoolYear(of: Fixture.date("2026-08-20")) == 2026)
@@ -306,6 +320,24 @@ struct EduPageTimetableTests {
         // The substitute's name is unknown: no teacher change is made up; the room change is kept.
         #expect(current.changes?.items[2].teacher == nil && current.changes?.items[2].room == "Lab")
         #expect(current.changes?.range == range)
+    }
+
+    /// S15: pupils, names and other fields EduPage sends are never kept; only what `SchoolSnapshot` names is.
+    @Test func onlyWhatTheSnapshotNamesIsKept() throws {
+        let answer = Self.base([
+            "periods": Self.periods,
+            "classes": [["id": "7", "name": "2.B", "teacherid": "CANARY-teacher-id", "customfields": [["field": "x", "value": "CANARY-field"]]]],
+            "students": [["id": "CANARY-student-id", "firstname": "CANARY-first", "lastname": "CANARY-last", "classid": "7"]],
+            "subjects": [["id": "m", "name": "Maths"]],
+            "teachers": [["id": "t", "short": "TT", "firstname": "CANARY-teacher-name"]],
+            "lessons": [["id": "L1", "subjectid": "m", "classids": ["7"], "teacherids": ["t"], "studentids": ["CANARY-student-id"]]],
+            "cards": [["id": "a", "lessonid": "L1", "period": "1", "days": "1"]],
+        ])
+        let base = try EduPageBase(answer: answer)
+        let (snapshot, _) = try base.snapshot(school: Self.school, selection: .init(classID: "7"), today: Self.today)
+        let encoded = String(decoding: try TabulaJSON.makeEncoder().encode(snapshot), as: UTF8.self)
+        #expect(!encoded.contains("CANARY") && encoded.contains("TT"))
+        #expect(!"\(base)".contains("CANARY"))
     }
 
     // MARK: Hostile data

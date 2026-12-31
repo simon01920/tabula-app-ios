@@ -1,11 +1,22 @@
 import Foundation
 
-/// One school and pupil an EduPage account reaches (`/login/mauth`). `session` is the `PHPSESSID` for that school: it goes to
-/// the Keychain, never into the database, backups or logs.
+/// A password, session cookie, login token or second-factor secret. Not `Codable` and not `Hashable`, and it prints as "•••", so
+/// it cannot land in a JSON file, a log or a crash text by accident (SECURITY_REQUIREMENTS S12). Only `value` gives it out: to the
+/// Keychain and to a request body.
+public struct EduPageSecret: Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
+    public let value: String
+
+    public init(_ value: String) { self.value = value }
+
+    public var description: String { "•••" }
+    public var debugDescription: String { "•••" }
+    public var customMirror: Mirror { Mirror(self, children: []) }
+}
+
+/// One school and pupil an EduPage account reaches (`/login/mauth`), without its session (that is `EduPageSignedIn.session`).
 public struct EduPageAccount: Codable, Hashable, Sendable {
     public var userID: String
     public var school: EduPageSchool
-    public var session: String
     /// "Student", "Rodic" (parent), … as EduPage names it.
     public var role: String
     public var firstName: String
@@ -13,35 +24,42 @@ public struct EduPageAccount: Codable, Hashable, Sendable {
     public var needsSecondFactor: Bool
 }
 
+/// An account with its session (`PHPSESSID` for that school): the session goes to the Keychain only.
+public struct EduPageSignedIn: Sendable {
+    public var account: EduPageAccount
+    public var session: EduPageSecret
+}
+
 /// Answers of the sign-in steps (docs/specs/SCHOOL_SYNC.md §4). Only reading: the app sends `EduPageRequest`s.
 public enum EduPageSignIn {
     /// The accounts of a mobile login. No account: `wrongName` when EduPage says the name is unknown (`needEdupage`), else
     /// `wrongPassword`; a picture check: `captcha`.
-    public static func accounts(answer: Data) throws(EduPageError) -> [EduPageAccount] {
+    public static func accounts(answer: Data) throws(EduPageError) -> [EduPageSignedIn] {
         let root = try EduPageJSON.object(answer)
         if EduPageJSON.bool(root["captcha"]) || EduPageJSON.bool(root["needCaptcha"]) || EduPageJSON.bool(root["cap"]) { throw .captcha }
-        let accounts = EduPageJSON.objects(root["users"]).compactMap { row -> EduPageAccount? in
+        let accounts = EduPageJSON.objects(root["users"]).compactMap { row -> EduPageSignedIn? in
             guard let user = EduPageJSON.text(row["userid"]), let session = EduPageJSON.text(row["esid"]),
                   let school = EduPageJSON.text(row["edupage"]).flatMap({ try? EduPageSchool(input: $0) }) else { return nil }
-            return EduPageAccount(userID: user, school: school, session: session, role: EduPageJSON.text(row["typ"]) ?? "",
-                                  firstName: EduPageJSON.name(row["firstname"] ?? row["first_name"]) ?? "",
-                                  lastName: EduPageJSON.name(row["lastname"] ?? row["last_name"]) ?? "",
-                                  needsSecondFactor: EduPageJSON.bool(row["need2fa"]))
+            let account = EduPageAccount(userID: user, school: school, role: EduPageJSON.text(row["typ"]) ?? "",
+                                         firstName: EduPageJSON.name(row["firstname"] ?? row["first_name"]) ?? "",
+                                         lastName: EduPageJSON.name(row["lastname"] ?? row["last_name"]) ?? "",
+                                         needsSecondFactor: EduPageJSON.bool(row["need2fa"]))
+            return EduPageSignedIn(account: account, session: EduPageSecret(session))
         }
         if accounts.isEmpty { throw EduPageJSON.bool(root["needEdupage"]) ? .wrongName : .wrongPassword }
         return accounts
     }
 
     /// The token of web login step 1.
-    public static func token(answer: Data) throws(EduPageError) -> String {
+    public static func token(answer: Data) throws(EduPageError) -> EduPageSecret {
         guard let token = EduPageJSON.text(try EduPageJSON.object(answer)["token"]) else { throw .unreadable }
-        return token
+        return EduPageSecret(token)
     }
 
-    public enum WebLogin: Hashable, Sendable {
-        case signedIn(session: String?)
+    public enum WebLogin: Sendable {
+        case signedIn(session: EduPageSecret?)
         /// Go on with `secondFactorPage`.
-        case secondFactor(session: String?)
+        case secondFactor(session: EduPageSecret?)
     }
 
     /// The answer of web login step 2 or of finishing the second factor (both may come as `eqz:` + base64).
@@ -52,7 +70,7 @@ public enum EduPageSignIn {
                 .compactMap { $0?.lowercased() }.joined(separator: " ")
             throw error.contains("captcha") ? .captcha : .wrongPassword
         }
-        let session = EduPageJSON.text(root["session"])
+        let session = EduPageJSON.text(root["session"]).map(EduPageSecret.init)
         return EduPageJSON.bool(root["need2fa"]) ? .secondFactor(session: session) : .signedIn(session: session)
     }
 
@@ -61,6 +79,11 @@ public enum EduPageSignIn {
         public var deviceNames: [String]
         /// The masked address the code goes to.
         public var email: String?
+
+        public init(deviceNames: [String], email: String?) {
+            self.deviceNames = deviceNames
+            self.email = email
+        }
     }
 
     /// The `var props = {…};` of the second-factor page.
@@ -72,17 +95,19 @@ public enum EduPageSignIn {
                             email: EduPageJSON.name(props["email"]))
     }
 
-    public enum Confirmation: Hashable, Sendable {
+    public enum Confirmation: Sendable {
         case waiting
         case expired
-        /// Finish with `EduPageRequest.twoFactorComplete(secret:)`.
-        case confirmed(secret: String)
+        /// Finish with `EduPageRequest.twoFactorComplete(secret:)`; never stored.
+        case confirmed(secret: EduPageSecret)
     }
 
     /// One poll answer (every 3 s, at most 5 minutes; the caller counts the time).
     public static func confirmation(answer: Data) -> Confirmation {
         guard let root = try? EduPageJSON.object(answer) else { return .waiting }
-        if EduPageJSON.string(root["status"])?.lowercased() == "ok", let secret = EduPageJSON.text(root["data"]) { return .confirmed(secret: secret) }
+        if EduPageJSON.string(root["status"])?.lowercased() == "ok", let secret = EduPageJSON.text(root["data"]) {
+            return .confirmed(secret: EduPageSecret(secret))
+        }
         return EduPageJSON.bool(EduPageJSON.object(root["data"])?["requestexpired"]) ? .expired : .waiting
     }
 

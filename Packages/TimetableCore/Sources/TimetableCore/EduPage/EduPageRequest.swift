@@ -58,16 +58,29 @@ public struct EduPageSchool: Codable, Hashable, Sendable {
     public var host: String { subdomain + ".edupage.org" }
 
     public var baseURL: URL { URL(string: "https://" + host)! }
+
+    /// `true` only for an https address on exactly this host, without user, password, port or fragment: the check before every
+    /// request, and for the target of a redirect (S2, S3).
+    public func owns(_ url: URL) -> Bool {
+        guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return false }
+        return parts.scheme?.lowercased() == "https" && parts.host?.lowercased() == host && parts.user == nil && parts.password == nil
+            && parts.port == nil && parts.fragment == nil
+    }
 }
 
-/// One HTTP request, without any networking. `path` starts with "/" and may carry a query.
-public struct EduPageRequest: Hashable, Sendable {
+/// One HTTP request, without any networking. `path` starts with "/" and may carry a query. Only the builders below make one,
+/// so the transport can send nothing else (SECURITY_REQUIREMENTS S4). It prints without its body, which may hold a password.
+public struct EduPageRequest: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
     public enum Method: String, Hashable, Sendable { case get = "GET", post = "POST" }
 
     public var method: Method
     public var path: String
     public var headers: [String: String]
     public var body: Data?
+
+    public var description: String { "\(method.rawValue) \(path.split(separator: "?").first ?? "")" }
+    public var debugDescription: String { description }
+    public var customMirror: Mirror { Mirror(self, children: ["method": method, "path": description]) }
 
     /// The full address on the school's host.
     public func url(for school: EduPageSchool) -> URL { URL(string: "https://" + school.host + path)! }
@@ -110,8 +123,8 @@ public struct EduPageRequest: Hashable, Sendable {
     // MARK: Sign-in (§4)
 
     /// The login of the mobile app; the answer lists one session per school and pupil.
-    public static func mobileLogin(school: EduPageSchool, name: String, password: String) -> EduPageRequest {
-        var fields = [("m", name), ("h", password), ("edupage", school.subdomain), ("fromEdupage", school.subdomain)]
+    public static func mobileLogin(school: EduPageSchool, name: String, password: EduPageSecret) -> EduPageRequest {
+        var fields = [("m", name), ("h", password.value), ("edupage", school.subdomain), ("fromEdupage", school.subdomain)]
         fields += [("plgc", ""), ("ajheslo", "1"), ("hasujheslo", "1"), ("ajportal", "1"), ("ajportallogin", "1"), ("mobileLogin", "1"),
                    ("version", "2020.0.18"), ("device_name", ""), ("device_id", ""), ("device_key", ""), ("os", ""), ("murl", ""),
                    ("edid", "")]
@@ -128,8 +141,8 @@ public struct EduPageRequest: Hashable, Sendable {
     }
 
     /// Web login, step 2, with the token of step 1.
-    public static func webLogin(school: EduPageSchool, name: String, password: String, token: String) -> EduPageRequest {
-        webRPC("login", "{\"username\":\(json(name)),\"password\":\(json(password)),\"userToken\":\(json(token)),"
+    public static func webLogin(school: EduPageSchool, name: String, password: EduPageSecret, token: EduPageSecret) -> EduPageRequest {
+        webRPC("login", "{\"username\":\(json(name)),\"password\":\(json(password.value)),\"userToken\":\(json(token.value)),"
             + "\"edupage\":\(json(school.subdomain)),\"ctxt\":\"\",\"tu\":null,\"gu\":null,\"au\":null}")
     }
 
@@ -141,8 +154,8 @@ public struct EduPageRequest: Hashable, Sendable {
     public static let twoFactorSendEmail = form("/login/twofactor?akcia=sendEmail", [])
 
     /// Finishes the login with the confirmed secret or the typed e-mail code.
-    public static func twoFactorComplete(secret: String) -> EduPageRequest {
-        webRPC("login", "{\"t2fasec\":\(json(secret)),\"2fNoSave\":\"y\",\"2fform\":\"1\",\"tu\":null,\"gu\":null,\"au\":null}")
+    public static func twoFactorComplete(secret: EduPageSecret) -> EduPageRequest {
+        webRPC("login", "{\"t2fasec\":\(json(secret.value)),\"2fNoSave\":\"y\",\"2fform\":\"1\",\"tu\":null,\"gu\":null,\"au\":null}")
     }
 
     /// A parent account picks the child before every read.

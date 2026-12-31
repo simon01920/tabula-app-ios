@@ -45235,6 +45235,930 @@
         }
       }
     },
+    "edupage.error.captcha" : {
+      "comment" : "EduPage sign-in error: EduPage asks for a picture check (CAPTCHA) that only its own web page can show.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage chce další ověření. Jednou se přihlaste na stránce EduPage své školy a pak to zkuste znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage verlangt eine zusätzliche Prüfung. Melde dich einmal auf der EduPage-Seite deiner Schule an und versuche es dann erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EduPage wants an extra check. Sign in once on the EduPage page of your school, then try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage demande une vérification supplémentaire. Connecte-toi une fois sur la page EduPage de ton école, puis réessaie."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EduPage további ellenőrzést kér. Jelentkezz be egyszer az iskolád EduPage-oldalán, majd próbáld újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageが追加の確認を求めています。学校のEduPageページで一度サインインしてから、もう一度試してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage wymaga dodatkowej weryfikacji. Zaloguj się raz na stronie EduPage swojej szkoły, a potem spróbuj ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage cere o verificare suplimentară. Autentifică-te o dată pe pagina EduPage a școlii tale, apoi încearcă din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage chce ďalšie overenie. Raz sa prihláste na stránke EduPage vašej školy a potom to skúste znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage тражи додатну проверу. Пријавите се једном на EduPage страници своје школе, па покушајте поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage traži dodatnu proveru. Prijavite se jednom na EduPage stranici svoje škole, pa pokušajte ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage просить додаткову перевірку. Один раз увійдіть на сторінці EduPage свого закладу, а потім спробуйте знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage 需要额外验证。请先在你学校的 EduPage 网页上登录一次，然后再试。"
+          }
+        }
+      }
+    },
+    "edupage.error.classNotFound" : {
+      "comment" : "EduPage connection error: the class chosen earlier is gone from the school timetable. Class = school class (Slovak: trieda).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato třída už v rozvrhu školy není. Vyberte svou třídu znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Klasse ist nicht mehr im Stundenplan der Schule. Wähle deine Klasse erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This class is no longer in the timetable of the school. Choose your class again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette classe ne figure plus dans l’emploi du temps de l’école. Choisis à nouveau ta classe."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az osztály már nincs az iskola órarendjében. Válaszd ki újra az osztályodat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このクラスは学校の時間割にもうありません。クラスをもう一度選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tej klasy nie ma już w planie lekcji szkoły. Wybierz swoją klasę ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această clasă nu mai este în orarul școlii. Alege din nou clasa ta."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto trieda už v rozvrhu školy nie je. Vyberte svoju triedu znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ово одељење више није у распореду школе. Поново изаберите своје одељење."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovo odeljenje više nije u rasporedu škole. Ponovo izaberite svoje odeljenje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цього класу вже немає в розкладі закладу. Виберіть свій клас знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校课表中已没有这个班级。请重新选择你的班级。"
+          }
+        }
+      }
+    },
+    "edupage.error.invalidSchool" : {
+      "comment" : "EduPage connection error: the school field is not an EduPage school name or address. 'myschool' is an example name; keep it as it is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zadejte název své školy v EduPage, například myschool z adresy myschool.edupage.org."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gib den EduPage-Namen deiner Schule ein, zum Beispiel myschool aus myschool.edupage.org."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the EduPage name of your school, for example myschool from myschool.edupage.org."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saisis le nom EduPage de ton école, par exemple myschool dans myschool.edupage.org."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add meg az iskolád EduPage-nevét, például myschool a myschool.edupage.org címből."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校のEduPage名を入力してください（例：myschool.edupage.orgのmyschool）。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wpisz nazwę swojej szkoły w EduPage, na przykład myschool z adresu myschool.edupage.org."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Introdu numele școlii tale în EduPage, de exemplu myschool din myschool.edupage.org."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zadajte názov vašej školy v EduPage, napríklad myschool z adresy myschool.edupage.org."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Унесите назив своје школе у EduPage, на пример myschool из адресе myschool.edupage.org."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unesite naziv svoje škole u EduPage, na primer myschool iz adrese myschool.edupage.org."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Введіть назву свого закладу в EduPage, наприклад myschool з адреси myschool.edupage.org."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请输入你学校的 EduPage 名称，例如 myschool.edupage.org 中的 myschool。"
+          }
+        }
+      }
+    },
+    "edupage.error.schoolNotFound" : {
+      "comment" : "EduPage connection error: no school answers at the typed name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žádná škola v EduPage nemá tento název. Zkontrolujte, zda je správně napsaný."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine EduPage-Schule hat diesen Namen. Prüfe die Schreibweise."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No EduPage school has this name. Check the spelling."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucune école EduPage ne porte ce nom. Vérifie l’orthographe."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyetlen EduPage-iskolának sincs ilyen neve. Ellenőrizd a helyesírást."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この名前のEduPage校はありません。つづりを確認してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Żadna szkoła w EduPage nie ma tej nazwy. Sprawdź pisownię."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicio școală din EduPage nu are acest nume. Verifică ortografia."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žiadna škola v EduPage nemá tento názov. Skontrolujte, či je správne napísaný."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ниједна школа у EduPage нема овај назив. Проверите правопис."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nijedna škola u EduPage nema ovaj naziv. Proverite pravopis."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Жоден заклад в EduPage не має такої назви. Перевірте написання."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "没有使用此名称的 EduPage 学校。请检查拼写。"
+          }
+        }
+      }
+    },
+    "edupage.error.secondFactorExpired" : {
+      "comment" : "EduPage sign-in error: the two-step confirmation (in the EduPage app or by e-mail code) timed out.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlášení nebylo potvrzeno včas. Zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Anmeldung wurde nicht rechtzeitig bestätigt. Versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sign-in was not confirmed in time. Try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La connexion n’a pas été confirmée à temps. Réessaie."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A bejelentkezést nem erősítették meg időben. Próbáld újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "サインインが時間内に確認されませんでした。もう一度試してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Logowanie nie zostało potwierdzone na czas. Spróbuj ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autentificarea nu a fost confirmată la timp. Încearcă din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihlásenie nebolo potvrdené včas. Skúste to znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријава није потврђена на време. Покушајте поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijava nije potvrđena na vreme. Pokušajte ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вхід не підтверджено вчасно. Спробуйте знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登录未及时确认。请重试。"
+          }
+        }
+      }
+    },
+    "edupage.error.sessionExpired" : {
+      "comment" : "EduPage error: the saved sign-in is no longer valid.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage vás odhlásila. Přihlaste se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du wurdest von EduPage abgemeldet. Melde dich erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You were signed out of EduPage. Sign in again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta session EduPage a expiré. Reconnecte-toi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kijelentkeztél az EduPage-ből. Jelentkezz be újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageからサインアウトされました。もう一度サインインしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wylogowano cię z EduPage. Zaloguj się ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sesiunea EduPage a expirat. Autentifică-te din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage vás odhlásila. Prihláste sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Одјављени сте са EduPage. Пријавите се поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odjavljeni ste sa EduPage. Prijavite se ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ви вийшли з EduPage. Увійдіть знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你已退出 EduPage。请重新登录。"
+          }
+        }
+      }
+    },
+    "edupage.error.tooLarge" : {
+      "comment" : "EduPage connection error: the answer is over the size limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpověď z EduPage je pro import příliš velká."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Antwort von EduPage ist zu groß für den Import."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The answer from EduPage is too large to import."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La réponse d’EduPage est trop volumineuse pour être importée."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EduPage válasza túl nagy az importáláshoz."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageからの応答が大きすぎて読み込めません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpowiedź z EduPage jest za duża, aby ją zaimportować."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Răspunsul de la EduPage este prea mare pentru import."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpoveď z EduPage je na import príliš veľká."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Одговор из EduPage је превелик за увоз."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odgovor iz EduPage je prevelik za uvoz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відповідь від EduPage завелика для імпорту."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage 的回复太大，无法导入。"
+          }
+        }
+      }
+    },
+    "edupage.error.unreadable" : {
+      "comment" : "EduPage connection error: the answer has an unknown format (EduPage changed it, or sent a sign-in page).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage poslala odpověď, kterou Tabula neumí přečíst. Zkuste to později znovu nebo importujte fotku rozvrhu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage hat eine Antwort gesendet, die Tabula nicht lesen kann. Versuche es später erneut oder importiere ein Foto des Stundenplans."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EduPage sent an answer Tabula cannot read. Try again later, or import a photo of the timetable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage a envoyé une réponse que Tabula ne peut pas lire. Réessaie plus tard ou importe une photo de l’emploi du temps."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EduPage olyan választ küldött, amelyet a Tabula nem tud olvasni. Próbáld újra később, vagy importálj fotót az órarendről."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageからTabulaが読み取れない応答が届きました。後でもう一度試すか、時間割の写真を読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage wysłało odpowiedź, której Tabula nie potrafi odczytać. Spróbuj ponownie później albo zaimportuj zdjęcie planu lekcji."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage a trimis un răspuns pe care Tabula nu îl poate citi. Încearcă din nou mai târziu sau importă o fotografie a orarului."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage poslala odpoveď, ktorú Tabula nevie prečítať. Skúste to neskôr znova alebo importujte fotku rozvrhu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage је послао одговор који Tabula не може да прочита. Покушајте поново касније или увезите фотографију распореда."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage je poslao odgovor koji Tabula ne može da pročita. Pokušajte ponovo kasnije ili uvezite fotografiju rasporeda."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage надіслала відповідь, яку Tabula не може прочитати. Спробуйте пізніше або імпортуйте фото розкладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage 发送了 Tabula 无法读取的回复。请稍后再试，或导入课表照片。"
+          }
+        }
+      }
+    },
+    "edupage.error.wrongChild" : {
+      "comment" : "EduPage error for parent accounts: the answer belongs to another child than the one chosen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage poslala údaje jiného žáka, proto se nic neuložilo. Zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage hat die Daten eines anderen Schülers gesendet, daher wurde nichts gespeichert. Versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EduPage sent the data of another pupil, so nothing was saved. Try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage a envoyé les données d’un autre élève, rien n’a donc été enregistré. Réessaie."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EduPage egy másik tanuló adatait küldte, ezért semmi sem lett mentve. Próbáld újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageから別の生徒のデータが届いたため、何も保存されませんでした。もう一度試してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage wysłało dane innego ucznia, więc nic nie zapisano. Spróbuj ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage a trimis datele altui elev, așa că nu s-a salvat nimic. Încearcă din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage poslala údaje iného žiaka, preto sa nič neuložilo. Skúste to znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage је послао податке другог ученика, па ништа није сачувано. Покушајте поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage je poslao podatke drugog učenika, pa ništa nije sačuvano. Pokušajte ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage надіслала дані іншого учня, тому нічого не збережено. Спробуйте знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage 发送了另一名学生的数据，因此未保存任何内容。请重试。"
+          }
+        }
+      }
+    },
+    "edupage.error.wrongName" : {
+      "comment" : "EduPage sign-in error: the user name or e-mail is unknown at that school.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage na této škole toto jméno nezná."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage kennt diesen Namen an dieser Schule nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EduPage does not know this name at this school."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage ne connaît pas ce nom dans cette école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EduPage nem ismeri ezt a nevet ebben az iskolában."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この学校のEduPageにこの名前は登録されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage nie zna tej nazwy w tej szkole."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage nu cunoaște acest nume la această școală."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage na tejto škole toto meno nepozná."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage не познаје ово име у овој школи."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage ne poznaje ovo ime u ovoj školi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage не знає цього імені в цьому закладі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage 在这所学校中不认识这个名称。"
+          }
+        }
+      }
+    },
+    "edupage.error.wrongPassword" : {
+      "comment" : "EduPage sign-in error: wrong password.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heslo není správné."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Passwort ist nicht richtig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The password is not correct."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le mot de passe est incorrect."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A jelszó nem helyes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "パスワードが正しくありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hasło jest nieprawidłowe."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Parola nu este corectă."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heslo nie je správne."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Лозинка није тачна."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lozinka nije tačna."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пароль неправильний."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "密码不正确。"
+          }
+        }
+      }
+    },
     "entityType.absence" : {
       "comment" : "Entity type name shown as a standalone label (e.g. next to a data-check message); never inserted into a sentence. A record that the student missed one lesson.",
       "extractionState" : "manual",
@@ -116085,6 +117009,174 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "此调整来自更新版本的 Tabula，已被忽略。"
+          }
+        }
+      }
+    },
+    "schoolSync.error.suspiciousAnswer" : {
+      "comment" : "School timetable sync: the new answer has no lessons or less than half of the previous ones; the user must confirm before lessons are removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola poslala mnohem méně hodin než minule, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte rozvrh své školy."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Schule hat viel weniger Stunden als beim letzten Mal gesendet, daher wurde nichts geändert. Prüfe den Stundenplan deiner Schule, bevor du ihn trotzdem übernimmst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school sent far fewer lessons than last time, so nothing was changed. Check the timetable of your school before you apply it anyway."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’école a envoyé beaucoup moins de cours que la dernière fois, rien n’a donc été modifié. Vérifie l’emploi du temps de ton école avant de l’appliquer quand même."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola sokkal kevesebb órát küldött, mint legutóbb, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az iskolád órarendjét."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校から届いた授業が前回よりかなり少ないため、何も変更していません。それでも適用する前に、学校の時間割を確認してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła wysłała dużo mniej lekcji niż ostatnio, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź plan lekcji swojej szkoły."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala a trimis mult mai puține ore decât data trecută, așa că nu s-a schimbat nimic. Verifică orarul școlii tale înainte să îl aplici totuși."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola poslala oveľa menej hodín ako minule, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte rozvrh svojej školy."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа је послала много мање часова него прошли пут, па ништа није промењено. Проверите распоред своје школе пре него што га ипак примените."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola je poslala mnogo manje časova nego prošli put, pa ništa nije promenjeno. Proverite raspored svoje škole pre nego što ga ipak primenite."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Заклад надіслав набагато менше уроків, ніж минулого разу, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте розклад свого закладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校发送的课程比上次少很多，因此没有做任何更改。若仍要应用，请先查看你学校的课表。"
+          }
+        }
+      }
+    },
+    "schoolSync.error.timetableDeleted" : {
+      "comment" : "School timetable sync: the user deleted the timetable that a school connection keeps up to date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh tohoto propojení se školou byl smazán. Pokud ho chcete zpět, připojte se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Stundenplan dieser Schulverbindung wurde gelöscht. Verbinde dich erneut, um ihn zurückzubekommen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timetable of this school connection was deleted. Connect again to get it back."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps de cette connexion à l’école a été supprimé. Reconnecte-toi pour le récupérer."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ennek az iskolai kapcsolatnak az órarendje törölve lett. Csatlakozz újra, hogy visszakapd."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この学校連携の時間割は削除されました。元に戻すには、もう一度接続してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan lekcji tego połączenia ze szkołą został usunięty. Połącz się ponownie, aby go odzyskać."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul acestei conexiuni cu școala a fost șters. Conectează-te din nou ca să îl recuperezi."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh tohto prepojenia so školou bol vymazaný. Ak ho chcete späť, pripojte sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред ове везе са школом је обрисан. Повежите се поново да бисте га вратили."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored ove veze sa školom je obrisan. Povežite se ponovo da biste ga vratili."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад цього підключення до закладу видалено. Підключіться знову, щоб повернути його."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此学校连接的课表已被删除。重新连接即可恢复。"
           }
         }
       }

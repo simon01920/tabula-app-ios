@@ -14,9 +14,9 @@ struct EduPageSignInTests {
     @Test func mobileLogin() throws {
         let answer = Self.data(#"{"users":[{"userid":"Student111","edupage":"school-a","esid":"abc123","typ":"Student","firstname":"Ana","lastname":"Test","need2fa":"0"},{"userid":"Rodic5","edupage":"school-b","esid":"def","typ":"Rodic","first_name":"Bo","last_name":"Test","need2fa":1},{"userid":"x","edupage":"not a school","esid":"z"}]}"#)
         let accounts = try EduPageSignIn.accounts(answer: answer)
-        #expect(accounts.map(\.school.subdomain) == ["school-a", "school-b"])
-        #expect(accounts[0].session == "abc123" && !accounts[0].needsSecondFactor && accounts[0].firstName == "Ana")
-        #expect(accounts[1].needsSecondFactor && accounts[1].role == "Rodic" && accounts[1].firstName == "Bo")
+        #expect(accounts.map(\.account.school.subdomain) == ["school-a", "school-b"])
+        #expect(accounts[0].session.value == "abc123" && !accounts[0].account.needsSecondFactor && accounts[0].account.firstName == "Ana")
+        #expect(accounts[1].account.needsSecondFactor && accounts[1].account.role == "Rodic" && accounts[1].account.firstName == "Bo")
         #expect(throws: EduPageError.wrongName) { try EduPageSignIn.accounts(answer: Self.data(#"{"users":[],"needEdupage":true}"#)) }
         #expect(throws: EduPageError.wrongPassword) { try EduPageSignIn.accounts(answer: Self.data(#"{"users":[]}"#)) }
         #expect(throws: EduPageError.captcha) { try EduPageSignIn.accounts(answer: Self.data(#"{"users":[],"captcha":1}"#)) }
@@ -24,20 +24,29 @@ struct EduPageSignInTests {
     }
 
     @Test func webLoginAndSecondFactor() throws {
-        #expect(try EduPageSignIn.token(answer: Self.data(#"{"token":"tok"}"#)) == "tok")
+        #expect(try EduPageSignIn.token(answer: Self.data(#"{"token":"tok"}"#)).value == "tok")
         #expect(throws: EduPageError.unreadable) { try EduPageSignIn.token(answer: Self.data(#"{"token":""}"#)) }
-        #expect(try EduPageSignIn.webLogin(answer: Self.eqz(#"{"status":"OK","session":"s1","need2fa":"1"}"#)) == .secondFactor(session: "s1"))
-        #expect(try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"ok","session":"s1"}"#)) == .signedIn(session: "s1"))
+        guard case .secondFactor(let first?) = try EduPageSignIn.webLogin(answer: Self.eqz(#"{"status":"OK","session":"s1","need2fa":"1"}"#)),
+              case .signedIn(let second?) = try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"ok","session":"s2"}"#)) else {
+            Issue.record("web login"); return
+        }
+        #expect(first.value == "s1" && second.value == "s2")
         #expect(throws: EduPageError.wrongPassword) { try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"fail","err":{"error_id":"bad"}}"#)) }
         #expect(throws: EduPageError.captcha) { try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"fail","error":"Captcha needed"}"#)) }
         let page = Self.data("<html><script>\n  var props = {\"deviceNames\":[\"Phone\",\"Tablet\"],\"email\":\"a***@x.sk\",\"text\":\"a);b}\"};\n</script>")
         let factor = try EduPageSignIn.secondFactor(page: page)
         #expect(factor.deviceNames == ["Phone", "Tablet"] && factor.email == "a***@x.sk")
         #expect(throws: EduPageError.unreadable) { try EduPageSignIn.secondFactor(page: Self.data("<html></html>")) }
-        #expect(EduPageSignIn.confirmation(answer: Self.data(#"{"status":"ok","data":"secret"}"#)) == .confirmed(secret: "secret"))
-        #expect(EduPageSignIn.confirmation(answer: Self.data(#"{"status":"wait","data":{"requestexpired":true}}"#)) == .expired)
-        #expect(EduPageSignIn.confirmation(answer: Self.data(#"{"status":"wait"}"#)) == .waiting)
-        #expect(EduPageSignIn.confirmation(answer: Self.data("garbage")) == .waiting)
+        func confirmation(_ text: String) -> String {
+            switch EduPageSignIn.confirmation(answer: Self.data(text)) {
+            case .waiting: return "waiting"
+            case .expired: return "expired"
+            case .confirmed(let secret): return "confirmed " + secret.value
+            }
+        }
+        #expect(confirmation(#"{"status":"ok","data":"secret"}"#) == "confirmed secret")
+        #expect(confirmation(#"{"status":"wait","data":{"requestexpired":true}}"#) == "expired")
+        #expect(confirmation(#"{"status":"wait"}"#) == "waiting" && confirmation("garbage") == "waiting")
         #expect(try EduPageSignIn.emailCode(answer: Self.data(#"{"status":"ok"}"#)) == nil)
         #expect(try EduPageSignIn.emailCode(answer: Self.data(#"{"status":"fail","data":{"retryInSeconds":"40"}}"#)) == 40)
         #expect(EduPageSignIn.switchedChild(answer: Self.data("OK")) && !EduPageSignIn.switchedChild(answer: Self.data("ERROR")))
