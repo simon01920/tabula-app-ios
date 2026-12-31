@@ -108,7 +108,7 @@ struct AiS2DecoderTests {
         #expect(AiS2.latestSheets(in: []).isEmpty)
         #expect(Self.refusal { try AiS2.decodeStudies(Self.answer(#"[{"id":1,"zapisneListy":[{"id":"../../rozvrh-odhlasit/9"}]}]"#)) }
             == ["data[].zapisneListy[].id"])
-        #expect(try AiS2.decodeStudies(Self.answer(#"[{"id":1,"zapisneListy":[{"id":7,"stav":"A"}]}]"#)).unknownFields == ["data[].zapisneListy[].stav"])
+        #expect(try AiS2.decodeStudies(Self.answer(#"[{"id":1,"zapisneListy":[{"id":7,"poradie":"A"}]}]"#)).unknownFields == ["data[].zapisneListy[].poradie"])
         #expect(Self.refusal { try AiS2.decodeStudies(Self.answer(#"[{"zapisneListy":[]}]"#)) } == ["data[].id"])
     }
 
@@ -123,11 +123,11 @@ struct AiS2DecoderTests {
         """
         let read = try AiS2.decodeGrades(Self.answer(json), sheet: Self.sheet)
         #expect(read.subjects.count == 4 && read.leftOut == 1)
-        #expect(read.part.range == LocalDateRange(start: Fixture.date("2026-09-01"), end: Fixture.date("2027-08-31")))
+        #expect(read.part.range == LocalDateRange(start: Fixture.date("2026-10-01"), end: Fixture.date("2027-09-30")))
         #expect(read.part.items == [
-            SchoolGrade(externalID: "1-INF-120|Z", subjectID: "1-INF-120", title: "FX", valueHundredths: 400, weightHundredths: 250,
+            SchoolGrade(externalID: "1-INF-120|Z|2026", subjectID: "1-INF-120", title: "FX", valueHundredths: 400, weightHundredths: 250,
                         date: Fixture.date("2027-01-21")),
-            SchoolGrade(externalID: "1-MAT-110|Z", subjectID: "1-MAT-110", title: "A", valueHundredths: 100, weightHundredths: 600,
+            SchoolGrade(externalID: "1-MAT-110|Z|2026", subjectID: "1-MAT-110", title: "A", valueHundredths: 100, weightHundredths: 600,
                         date: Fixture.date("2027-01-20")),
         ])
         #expect(AISLetterGrade.allCases.map(\.valueHundredths) == [100, 150, 200, 250, 300, 400])

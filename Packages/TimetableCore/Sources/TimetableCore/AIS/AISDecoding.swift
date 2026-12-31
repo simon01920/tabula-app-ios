@@ -1,10 +1,10 @@
 import Foundation
 
-// Shared reading of AIS answers (review decision M1, 2026-12-31): several spellings of a field are accepted where clients disagree. Refused,
-// with the field's name and never its value: an unknown key at the root, a missing required field, a wrong type, an unknown value of a
-// known field, and an unknown key inside a list item whose name hints at weeks or cancellations (it could change when a lesson
-// happens). Other unknown keys inside list items are ignored and only collected in `unknownFields` for the volunteer report.
-// Nothing is guessed into the database.
+// Shared reading of AIS answers (owner's coordinator decision M1, 2026-12-31): several spellings of a field are accepted where clients
+// disagree. Always refused, with the field's name and never its value: an unknown key at the root, a missing required field, a wrong
+// type, an unknown value of a known field. An unknown key inside a list item (`AISObject.classify`): empty value → ignored; a name about
+// cancelling, moving, substituting, signing off or repeating → refused; a name about groups, enrolment, state or validity → imported but
+// listed in `uncertainFields`; anything else → ignored. Ignored names go to `unknownFields`. Nothing is guessed into the database.
 
 /// What one read produced, before `AISSnapshot.make` joins the reads.
 public struct AISRead<Part: Hashable & Sendable>: Hashable, Sendable {
@@ -15,15 +15,20 @@ public struct AISRead<Part: Hashable & Sendable>: Hashable, Sendable {
     public var leftOut: Int
     /// Names of keys inside list items that were ignored (never values), for the volunteer report.
     public var unknownFields: [String]
+    /// Names of unknown keys inside items that could mean the item is not the student's (group, enrolment, state, validity): the
+    /// items were imported, and the preview says some may not apply.
+    public var uncertainFields: [String]
     /// Timetable reads with odd/even weeks: what the user's odd-week answer belongs to (AiS2: first date of those lessons, UIS: the
     /// term ID). Keep it with the answer and pass it back in `AISWeekAnchor.oddWeek`: a different one means "ask again".
     public var weekTerm: String?
 
-    public init(subjects: [SchoolSubject], part: Part, leftOut: Int = 0, unknownFields: [String] = [], weekTerm: String? = nil) {
+    public init(subjects: [SchoolSubject], part: Part, leftOut: Int = 0, unknownFields: [String] = [], uncertainFields: [String] = [],
+                weekTerm: String? = nil) {
         self.subjects = subjects
         self.part = part
         self.leftOut = leftOut
         self.unknownFields = unknownFields
+        self.uncertainFields = uncertainFields
         self.weekTerm = weekTerm
     }
 }
@@ -59,12 +64,19 @@ public struct AISPerson: Hashable, Sendable, CustomStringConvertible, CustomDebu
 }
 
 /// One refresh's snapshot plus what the preview shows besides it.
-public struct AISSnapshot: Hashable, Sendable {
+public struct AISSnapshot: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
     public let snapshot: SchoolSnapshot
     /// Items left out on purpose, by kind (grades of subjects without credits).
     public let leftOut: [SchoolSyncKind: Int]
     /// Ignored key names of all reads, for the volunteer report.
     public let unknownFields: [String]
+    /// Uncertain key names of all reads (`AISRead.uncertainFields`).
+    public let uncertainFields: [String]
+
+    // The snapshot's scope holds the person's ID: never in logs.
+    public var description: String { "AISSnapshot(\(snapshot.source), \(snapshot.subjects.count) subjects)" }
+    public var debugDescription: String { description }
+    public var customMirror: Mirror { Mirror(self, children: ["source": snapshot.source, "leftOut": leftOut.count]) }
 
     /// One snapshot from the reads of one refresh. Subjects are joined by external ID (the first name read wins) and sorted, so the
     /// same answers always give the same snapshot. `nil` parts were not read and change nothing (SCHOOL_SYNC.md §2).
@@ -88,9 +100,11 @@ public struct AISSnapshot: Hashable, Sendable {
         let counts: [(SchoolSyncKind, Int?)] = [(.lessons, timetable?.leftOut), (.changes, changes?.leftOut), (.grades, grades?.leftOut),
                                                 (.exams, exams?.leftOut)]
         let unknown = [timetable?.unknownFields, changes?.unknownFields, grades?.unknownFields, exams?.unknownFields].compactMap { $0 }.joined()
+        let uncertain = [timetable?.uncertainFields, changes?.uncertainFields, grades?.uncertainFields, exams?.uncertainFields]
+            .compactMap { $0 }.joined()
         return AISSnapshot(snapshot: snapshot, leftOut: Dictionary(uniqueKeysWithValues: counts.compactMap { kind, count in
             count.flatMap { $0 > 0 ? (kind, $0) : nil }
-        }), unknownFields: Set(unknown).sorted())
+        }), unknownFields: Set(unknown).sorted(), uncertainFields: Set(uncertain).sorted())
     }
 }
 
@@ -99,35 +113,64 @@ struct AISReport {
     private(set) var fields: Set<String> = []
     /// Ignored keys inside list items.
     private(set) var ignored: Set<String> = []
+    /// Unknown keys inside items that were imported anyway but may mean "not the student's".
+    private(set) var uncertain: Set<String> = []
 
     mutating func add(_ path: String) { if fields.count < 40 { fields.insert(path) } }
 
     mutating func ignore(_ path: String) { if ignored.count < 40 { ignored.insert(path) } }
+
+    mutating func doubt(_ path: String) { if uncertain.count < 40 { uncertain.insert(path) } }
 
     func finish() throws(AISError) {
         if !fields.isEmpty { throw .unexpectedAnswer(fields: fields.sorted()) }
     }
 
     var unknownFields: [String] { ignored.sorted() }
+    var uncertainFields: [String] { uncertain.sorted() }
 }
 
-/// One JSON object; every key must be known at the root, inside list items only keys that may change when a lesson happens.
+/// One JSON object: every key must be known at the root; inside list items unknown keys are classified (`classify`).
 struct AISObject {
     let members: [String: JSONValue]
     let path: String
 
-    /// Folded fragments of key names that are refused even inside list items (weeks, parity, cancellations).
-    static let riskyNameParts = ["tyzd", "tyden", "week", "parit", "zrus", "cancel", "odd", "even"]
+    /// Folded name parts that mean cancelled, moved, substituted, signed off or repeating: refused when the value is not empty.
+    static let refusedNameParts = ["zrus", "storno", "cancel", "odpad", "presun", "nahrad", "supl", "odhlas", "tyzd", "tyden", "week",
+                                   "parit", "pravid", "period", "freq", "cykl", "cycle"]
+    /// Folded name parts about group, enrolment, state or validity: imported, but listed in `uncertainFields`.
+    static let uncertainNameParts = ["skup", "group", "kruz", "zapis", "zaps", "regist", "prihl", "stav", "status", "state", "platn",
+                                     "valid", "datum", "date", "aktiv", "active"]
 
-    /// `nil` (reported) when `value` is not an object. Unknown keys are refused at `(root)`, else ignored unless risky.
+    enum Kind { case ignored, refused, uncertain }
+
+    /// What an unknown key inside a list item means: empty values say nothing; the name decides the rest.
+    static func classify(_ key: String, _ value: JSONValue) -> Kind {
+        switch value {
+        case .null, .bool(false), .integer(0), .array([]): return .ignored
+        case .double(let number) where number == 0: return .ignored
+        case .string(let text) where AISText.clean(text).isEmpty: return .ignored
+        default: break
+        }
+        let folded = ImportText.fold(key).lowercased()
+        if refusedNameParts.contains(where: folded.contains) { return .refused }
+        if uncertainNameParts.contains(where: folded.contains) { return .uncertain }
+        return .ignored
+    }
+
+    /// `nil` (reported) when `value` is not an object. Unknown keys are refused at `(root)`, else classified.
     init?(_ value: JSONValue, path: String, known: Set<String>, report: inout AISReport) {
         guard case .object(let members) = value else { report.add(path); return nil }
         self.members = members
         self.path = path
-        for key in members.keys where !known.contains(key) {
+        for (key, member) in members where !known.contains(key) {
             let name = path + "." + Self.safeName(key)
-            let folded = ImportText.fold(key).lowercased()
-            if path == "(root)" || Self.riskyNameParts.contains(where: folded.contains) { report.add(name) } else { report.ignore(name) }
+            guard path != "(root)" else { report.add(name); continue }
+            switch Self.classify(key, member) {
+            case .ignored: report.ignore(name)
+            case .refused: report.add(name)
+            case .uncertain: report.doubt(name)
+            }
         }
     }
 
@@ -396,7 +439,11 @@ enum AISLessons {
     static func timetable(subjects: [String: SchoolSubject], lessons: [SchoolLesson], weeks: AISWeekAnchor?, term: String?,
                           report: AISReport) throws(AISError) -> AISRead<SchoolTimetable> {
         var cycle: SchoolWeekCycle?
-        if lessons.contains(where: { $0.cycleWeeks != nil }) {
+        let lessons = withIDs(lessons)
+        // Without a term from the answer, the odd/even lessons themselves are the term: when they change, ask again.
+        let parityIDs = lessons.filter { $0.cycleWeeks != nil }.map(\.externalID).sorted()
+        let term = term ?? (parityIDs.isEmpty ? nil : "lessons:" + DerivedUUID.make("ais.weekTerm|" + parityIDs.joined(separator: "\n")).uuidString)
+        if !parityIDs.isEmpty {
             switch weeks {
             case nil: throw .weekParityNeeded
             case .oddWeek(let date, let answered)?:
@@ -406,10 +453,9 @@ enum AISLessons {
                 cycle = AISWeekParity.cycle(oddWeek: ISOWeek(year: today.isoWeek.year, week: 1)!.monday)
             }
         }
-        let lessons = withIDs(lessons)
         return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder),
                        part: SchoolTimetable(periods: [], days: days(lessons), weekCycle: cycle, lessons: lessons),
-                       unknownFields: report.unknownFields, weekTerm: cycle == nil ? nil : term)
+                       unknownFields: report.unknownFields, uncertainFields: report.uncertainFields, weekTerm: cycle == nil ? nil : term)
     }
 
     /// Weekdays shown: Monday–Friday plus any day that has a lesson.

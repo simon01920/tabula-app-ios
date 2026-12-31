@@ -159,7 +159,7 @@ public enum UIS {
         var seen = Set<String>()
         changes = changes.filter { seen.insert($0.externalID).inserted }.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }
         return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: changes, range: range),
-                       unknownFields: report.unknownFields)
+                       unknownFields: report.unknownFields, uncertainFields: report.uncertainFields)
     }
 
     // MARK: Helpers
@@ -244,13 +244,18 @@ public enum UIS {
 
     /// `daysOff[]`: a date as text, or `{date}` / `{from,to}` / `{dateFrom,dateTo}` with an optional `name`/`note`. Never seen
     /// filled (U2), so any other form is refused.
-    /// Each entry is clamped to `range` before it is spread over days.
+    /// Each entry is clamped to `range` before it is spread over days; each day once (the first note wins). More than
+    /// `maxDaysOff` entries is refused: no real term has that many, and a hostile answer must stay cheap.
+    static let maxDaysOff = 1000
+
     private static func daysOff(_ root: AISObject, range: LocalDateRange, report: inout AISReport) -> [(LocalDate, String?)] {
-        var days: [(LocalDate, String?)] = []
-        for value in root.list("daysOff", report: &report) ?? [] {
+        var days: [LocalDate: String?] = [:]
+        let entries = root.list("daysOff", report: &report) ?? []
+        guard entries.count <= maxDaysOff else { report.add("(root).daysOff"); return [] }
+        for value in entries {
             if case .string(let text) = value {
                 guard let date = AISDates.date(AISText.clean(text)) else { report.add("daysOff[]"); continue }
-                if range.contains(date) { days.append((date, nil)) }
+                if range.contains(date), days[date] == nil { days[date] = .some(nil) }
                 continue
             }
             guard let item = AISObject(value, path: "daysOff[]", known: ["date", "from", "to", "dateFrom", "dateTo", "name", "note"],
@@ -260,9 +265,9 @@ public enum UIS {
             let end = item.has("date") ? start : item.text("to", "dateTo", report: &report).flatMap(AISDates.date)
             guard let start, let end, start <= end else { report.add("daysOff[].date"); continue }
             let clamped = LocalDateRange(start: max(start, range.start), end: min(end, range.end))
-            if !clamped.isEmpty { days.append(contentsOf: clamped.days.map { ($0, note) }) }
+            for day in clamped.days where days[day] == nil { days[day] = .some(note) }
         }
-        return days
+        return days.sorted { $0.key < $1.key }.map { ($0.key, $0.value) }
     }
 
     private static func slotKey(_ l: SchoolLesson) -> String {

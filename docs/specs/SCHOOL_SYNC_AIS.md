@@ -35,10 +35,13 @@ One AiS2 student (ideally Comenius plus one other) and one UIS student: exact li
 
 ## 5. Built in TimetableCore (2026-12-31, `TimetableCore/AIS/`)
 - `AISUniversity.all`, `AISAllowList.check`, `AiS2`/`UIS` request builders, `AISPacing`, decoders → `AISRead`, `AISSnapshot.make`. Pure, Linux-tested.
-- Unknown keys (review decision M1): refused at the root and, inside list items, when the folded name contains `tyzd`, `tyden`,
-  `week`, `parit`, `zrus`, `cancel`, `odd` or `even` (they could change when a lesson happens). Other unknown keys inside items are
-  ignored and listed in `AISRead.unknownFields` / `AISSnapshot.unknownFields` (names only) for the volunteer report. Missing required
-  fields, wrong types and unknown values of known fields (`pravidelnost`, `typ`, letters, `week`) are always refused.
+- Unknown keys (owner decision M1, 2026-12-31; a long refuse list would break the import for everybody): always refused at the root.
+  Inside a list item: value `null`, `false`, `0`, `""` or `[]` → ignored; folded name with `zrus`, `storno`, `cancel`, `odpad`,
+  `presun`, `nahrad`, `supl`, `odhlas`, `tyzd`, `tyden`, `week`, `parit`, `pravid`, `period`, `freq`, `cykl`, `cycle` → refused; with
+  `skup`, `group`, `kruz`, `zapis`, `zaps`, `regist`, `prihl`, `stav`, `status`, `state`, `platn`, `valid`, `datum`, `date`, `aktiv`,
+  `active` → imported, listed in `uncertainFields` (the preview says some lessons may not be the student's); anything else → ignored,
+  listed in `unknownFields`. Names only, never values. Missing required fields, wrong types and unknown values of known fields
+  (`pravidelnost`, `typ`, letters, `week`) are always refused.
 - Signed in: AiS2 sets `JSESSIONID` before sign-in and votr saw `get-access-token` answer 200 without a session, so the proof is the
   studies read; UIS: `/auth/` not answered as a dead session. Dead session = 401/403, a redirect to a sign-in page, or a sign-in form.
 - Token hand-over: POST (ais-euba, ais2-exam-watcher); votr uses GET. Volunteer list A9 settles it.
@@ -48,8 +51,9 @@ One AiS2 student (ideally Comenius plus one other) and one UIS student: exact li
 - **New study (Bc. → Mgr.)** gives a new study ID: the refresh answers `wrongPerson`. The app then offers to connect the new study as a
   new timetable (new scope) and to disconnect the old one; the old timetable keeps its lessons until the user deletes it (the planner
   never removes them by itself, because the new scope attaches instead of refreshing). It must not reuse the old connection.
-- **No data loss across years:** grades cover the academic year of the sheet read (`decodeGrades(_:sheet:)`), exams cover today on
-  (`decodeExams(_:today:)`); an empty new year or a list without past exams deletes nothing outside that range.
+- **No data loss across years:** grades of sheet Y/Y+1 cover 1 October Y to 30 September Y+1 (`decodeGrades(_:sheet:)`; a September
+  resit of the old sheet is outside the new one), and the year is part of each grade's ID, so a repeated subject keeps last year's FX
+  next to this year's grade. Exams cover tomorrow on (`decodeExams(_:today:)`): past exams, and one AiS2 drops on its own day, stay.
 - Odd/even weeks (`AISWeekAnchor`): AiS2 shows only `pravidelnost = "TYZ"` (weekly); other codes are refused, words ("nepárny týždeň") are read. UIS
   `week` words, or the same words in `note` followed by "týždeň"; `periodicity` 0/1, or 2 with words. A two-week cycle needs the
   user's answer to "which week is odd" (`weekParityNeeded`), like the photo import.
@@ -58,10 +62,11 @@ One AiS2 student (ideally Comenius plus one other) and one UIS student: exact li
 - Exams: only terms the student is registered for (`datumPrihlasenia` set, or `prihlaseny`), kind `final`, time and room in the note.
 - Grades: a subject with 0 credits cannot weigh its letter and is counted in `leftOut`, carried to `AISSnapshot.leftOut` for the preview.
 - The odd week: `.oddWeek(containing:term:)` keeps `AISRead.weekTerm` (AiS2: first date of the odd/even lessons; UIS: `periodId`);
-  a timetable of another term throws `weekParityNeeded`, so the user is asked again each semester. `.calendarWeeks(today:)` = odd ISO
+  without either, a hash of the odd/even lessons' IDs; a timetable of another term throws `weekParityNeeded`, so the user is asked again. `.calendarWeeks(today:)` = odd ISO
   week: anchored on ISO week 1 of the current year (shortcut until `SchoolWeekCycle` can carry `isoWeekParity`; in a 53-week year
   weeks after New Year are wrong until the first refresh in January). Checklist A3/B4 asks which of the two a university means.
 - Dates with a time and `Z` or an offset are converted to Europe/Bratislava; without a zone the date part is used.
-- UIS dated read needs `blockLessons` (a root without it is refused, not "no changes"); `daysOff` entries are clamped to the range.
+- UIS dated read needs `blockLessons` (a root without it is refused, not "no changes"); `daysOff` entries are clamped to the range,
+  each day once; more than 1,000 entries is refused.
 - Pacing: the dated read has its own 15 minutes; a last read "in the future" (clock set back) limits nothing.
-- `AiS2Session`, `AISRequest`, `AISAnswer` and `AISPerson` print, debug-print and dump no cookie, token, header value or student number.
+- `AiS2Session`, `AISRequest`, `AISAnswer`, `AISPerson` and `AISSnapshot` print, debug-print and dump no cookie, token, header value or student number.

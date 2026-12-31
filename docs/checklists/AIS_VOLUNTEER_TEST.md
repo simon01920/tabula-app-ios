@@ -31,6 +31,8 @@ Every row: tick it, or write what you saw in `notes.txt`.
         tells whether 1 means Monday or Sunday.
       - Lessons only in **odd or even weeks** (nepárny/párny týždeň): which ones, and what the file says for them (copy the
         field name and value, e.g. `"pravidelnost": "…"`).
+      - Does the file list lessons that are **not yours** on screen (another group, a subject you dropped)? If yes, write which,
+        and the **names** of the fields that differ for them (e.g. `skupina`, `stav`), not their values.
       - Is "odd week" counted by the **calendar week number** (week 41, 43 … of the year) or by the **week of the semester** (1st, 3rd
         … teaching week)? If the page or your faculty's calendar says, write which, and today's week number on both counts.
       - **Block teaching** or one-off lessons (only on certain dates): which ones, and their dates on screen.

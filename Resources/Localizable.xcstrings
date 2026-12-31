@@ -6770,7 +6770,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jsi přihlášený jako jiný student nebo do jiného studia, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem, nebo připoj nové studium jako nový rozvrh."
+            "value" : "Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem, nebo připoj nové studium jako nový rozvrh."
           }
         },
         "de" : {
@@ -6818,7 +6818,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si prihlásený ako iný študent alebo do iného štúdia, než má toto prepojenie. Nič sa neimportovalo. Prihlás sa správnym účtom alebo pripoj nové štúdium ako nový rozvrh."
+            "value" : "Toto prihlásenie patrí inej osobe alebo inému štúdiu, než má toto prepojenie. Nič sa neimportovalo. Prihlás sa správnym účtom alebo pripoj nové štúdium ako nový rozvrh."
           }
         },
         "sr" : {

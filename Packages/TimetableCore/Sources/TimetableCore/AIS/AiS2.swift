@@ -295,9 +295,15 @@ public enum AiS2 {
 
     /// `znamky/{sheet}` (C1 `normalizeSubjects`): `{znamky:[…]}` or a list of subjects with code, name, credits, semester and a letter
     /// (`null` until graded). A letter becomes one grade (AISLetterGrade); a subject without credits cannot weigh it and is counted.
-    /// The part covers the academic year of `sheet` only: a new, still empty year never deletes last year's grades.
+    /// The part covers the academic year of `sheet`, 1 October to 30 September (September resits of the old sheet stay out of the new
+    /// one), so a new, still empty year never deletes last year's grades. The year is in each grade's ID: a repeated subject keeps
+    /// last year's grade (FX) next to this year's.
     public static func decodeGrades(_ answer: AISAnswer, sheet: AiS2Sheet) throws(AISError) -> AISRead<SchoolPart<SchoolGrade>> {
-        guard let year = sheet.academicYear else { throw .unexpectedAnswer(fields: ["data[].zapisneListy[].akRok"]) }
+        guard let academic = sheet.academicYear, let deleteStart = LocalDate(year: academic.start.year, month: 10, day: 1),
+              let deleteEnd = LocalDate(year: academic.end.year, month: 9, day: 30) else {
+            throw .unexpectedAnswer(fields: ["data[].zapisneListy[].akRok"])
+        }
+        let year = LocalDateRange(start: deleteStart, end: deleteEnd)
         var report = AISReport()
         var subjects: [String: SchoolSubject] = [:]
         var grades: [SchoolGrade] = [], leftOut = 0
@@ -317,13 +323,13 @@ public enum AiS2 {
             guard let date = item.text("hodnotenieDatum", report: &report).flatMap(AISDates.date) else { report.add(item.path + ".hodnotenieDatum"); continue }
             let weight = Int((credits * 100).rounded())
             guard weight >= 1 else { leftOut += 1; continue }
-            grades.append(SchoolGrade(externalID: subject.externalID + "|" + (semester ?? ""), subjectID: subject.externalID,
+            grades.append(SchoolGrade(externalID: subject.externalID + "|" + (semester ?? "") + "|\(academic.start.year)", subjectID: subject.externalID,
                                       title: letter.rawValue, valueHundredths: letter.valueHundredths, weightHundredths: weight, date: date))
         }
         try report.finish()
         grades.sort { $0.externalID < $1.externalID }
         return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: grades, range: year),
-                       leftOut: leftOut, unknownFields: report.unknownFields)
+                       leftOut: leftOut, unknownFields: report.unknownFields, uncertainFields: report.uncertainFields)
     }
 
     // MARK: Exams
@@ -335,7 +341,8 @@ public enum AiS2 {
 
     /// `skusky/{sheet}/v2`: a list of exam terms (C2; C1 names other spellings). Only terms the student is registered for become
     /// exams: `datumPrihlasenia` set (C2) or `prihlaseny`/`jePrihlaseny` true (C1). Open terms are offers, not the student's exams.
-    /// The part covers `today` on: past exams (and those of earlier sheets) are never deleted by a list that no longer shows them.
+    /// The part covers tomorrow on: past exams, those of earlier sheets and one AiS2 drops on its own day are never deleted by a list
+    /// that no longer shows them.
     public static func decodeExams(_ answer: AISAnswer, today: LocalDate) throws(AISError) -> AISRead<SchoolPart<SchoolExam>> {
         var report = AISReport()
         var subjects: [String: SchoolSubject] = [:]
@@ -367,9 +374,10 @@ public enum AiS2 {
         }
         try report.finish()
         exams.sort { $0.externalID < $1.externalID }
-        let ahead = LocalDateRange(start: today, end: LocalDate(year: today.year + 20, month: 12, day: 31) ?? today)
+        let tomorrow = today.adding(days: 1)
+        let ahead = LocalDateRange(start: tomorrow, end: LocalDate(year: today.year + 20, month: 12, day: 31) ?? tomorrow)
         return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder), part: SchoolPart(items: exams, range: ahead),
-                       unknownFields: report.unknownFields)
+                       unknownFields: report.unknownFields, uncertainFields: report.uncertainFields)
     }
 
     // MARK: Helpers
