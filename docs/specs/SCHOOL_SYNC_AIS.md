@@ -62,9 +62,7 @@ One AiS2 student (ideally Comenius plus one other) and one UIS student: exact li
 - Exams: only terms the student is registered for (`datumPrihlasenia` set, or `prihlaseny`), kind `final`, time and room in the note.
 - Grades: a subject with 0 credits cannot weigh its letter and is counted in `leftOut`, carried to `AISSnapshot.leftOut` for the preview.
 - The odd week: `.oddWeek(containing:term:)` keeps `AISRead.weekTerm` (AiS2: first date of the odd/even lessons; UIS: `periodId`);
-  without either, a hash of the odd/even lessons' IDs; a timetable of another term throws `weekParityNeeded`, so the user is asked again. `.calendarWeeks(today:)` = odd ISO
-  week: anchored on ISO week 1 of the current year (shortcut until `SchoolWeekCycle` can carry `isoWeekParity`; in a 53-week year
-  weeks after New Year are wrong until the first refresh in January). Checklist A3/B4 asks which of the two a university means.
+  without either, a hash of the odd/even lessons' IDs; a timetable of another term throws `weekParityNeeded`, so the user is asked again. `.calendarWeeks` = odd ISO week number, correct across a 53-week year. Checklist A3/B4 asks which of the two a university means.
 - Dates with a time and `Z` or an offset are converted to Europe/Bratislava; without a zone the date part is used.
 - UIS dated read needs `blockLessons` (a root without it is refused, not "no changes"); `daysOff` entries are clamped to the range,
   each day once; more than 1,000 entries is refused.
