@@ -6343,6 +6343,426 @@
         }
       }
     },
+    "ais.error.notAllowed" : {
+      "comment" : "Error after a request to the university system (AiS2 or UIS) was refused before sending, because it is not on Tabula's read-only list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čte z tvé univerzity jen pevný seznam stránek. Tento požadavek v něm není, proto se nic neodeslalo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula liest von deiner Hochschule nur eine feste Liste von Seiten. Diese Anfrage steht nicht darauf, daher wurde nichts gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula reads only a fixed list of pages from your university. This request is not on it, so nothing was sent."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ne lit qu’une liste fixe de pages de ton université. Cette requête n’y figure pas, donc rien n’a été envoyé."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula csak egy rögzített oldallistát olvas az egyetemed rendszeréből. Ez a kérés nincs rajta, ezért semmi sem lett elküldve."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は大学から決められたページだけを読み込みます。このリクエストはその一覧にないため、何も送信していません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula odczytuje z Twojej uczelni tylko stałą listę stron. Tego żądania na niej nie ma, więc nic nie zostało wysłane."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula citește de la universitatea ta doar o listă fixă de pagini. Această cerere nu este pe ea, așa că nu s-a trimis nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula číta z tvojej univerzity len pevný zoznam stránok. Táto požiadavka v ňom nie je, preto sa nič neodoslalo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula чита са твог универзитета само утврђен списак страница. Овај захтев није на њему, па ништа није послато."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čita sa tvog univerziteta samo utvrđen spisak stranica. Ovaj zahtev nije na njemu, pa ništa nije poslato."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula читає з твого університету лише фіксований список сторінок. Цього запиту в ньому немає, тому нічого не надіслано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 只读取你学校系统中固定列表里的页面。此请求不在列表中，因此没有发送任何内容。"
+          }
+        }
+      }
+    },
+    "ais.error.sessionExpired" : {
+      "comment" : "Error when the session with the university system (AiS2 or UIS) is over; the screen offers a Sign In button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tvé přihlášení do univerzitního systému skončilo. Přihlas se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Anmeldung beim Hochschulsystem ist abgelaufen. Melde dich erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your university sign-in has ended. Sign in again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta connexion au système de l’université a expiré. Reconnecte-toi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetemi bejelentkezésed lejárt. Jelentkezz be újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学システムへのサインインが切れました。もう一度サインインしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twoje logowanie do systemu uczelni wygasło. Zaloguj się ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectarea ta la sistemul universității a expirat. Conectează-te din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tvoje prihlásenie do univerzitného systému skončilo. Prihlás sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Твоја пријава на универзитетски систем је истекла. Пријави се поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tvoja prijava na univerzitetski sistem je istekla. Prijavi se ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Твій вхід до університетської системи завершився. Увійди ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你在学校系统的登录已失效。请重新登录。"
+          }
+        }
+      }
+    },
+    "ais.error.unavailable" : {
+      "comment" : "Error when the university system (AiS2 or UIS) is down or asks to slow down.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systém tvé univerzity právě neodpovídá. Zkus to později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das System deiner Hochschule antwortet gerade nicht. Versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your university's system is not answering right now. Try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le système de ton université ne répond pas pour le moment. Réessaie plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetemed rendszere most nem válaszol. Próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のシステムが現在応答していません。あとでもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "System Twojej uczelni teraz nie odpowiada. Spróbuj później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistemul universității tale nu răspunde acum. Încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systém tvojej univerzity práve neodpovedá. Skús to neskôr."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Систем твог универзитета тренутно не одговара. Покушај поново касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistem tvog univerziteta trenutno ne odgovara. Pokušaj ponovo kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Система твого університету зараз не відповідає. Спробуй пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你学校的系统暂时没有响应。请稍后再试。"
+          }
+        }
+      }
+    },
+    "ais.error.unexpectedAnswer" : {
+      "comment" : "Error when the answer of the university system (AiS2 or UIS) has fields Tabula does not understand; the screen can offer to send a report of the field names.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systém tvé univerzity odpověděl způsobem, který Tabula zatím nezná. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das System deiner Hochschule hat auf eine Weise geantwortet, die Tabula noch nicht kennt. Es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your university's system answered in a way Tabula does not know yet. Nothing was changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le système de ton université a répondu d’une manière que Tabula ne connaît pas encore. Rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetemed rendszere olyan választ adott, amelyet a Tabula még nem ismer. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のシステムから Tabula がまだ知らない形式の応答がありました。何も変更していません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "System Twojej uczelni odpowiedział w sposób, którego Tabula jeszcze nie zna. Nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistemul universității tale a răspuns într-un mod pe care Tabula nu îl cunoaște încă. Nu s-a schimbat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systém tvojej univerzity odpovedal spôsobom, ktorý Tabula ešte nepozná. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Систем твог универзитета је одговорио на начин који Tabula још не познаје. Ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistem tvog univerziteta je odgovorio na način koji Tabula još ne poznaje. Ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Система твого університету відповіла так, як Tabula ще не знає. Нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你学校的系统返回了 Tabula 尚不认识的内容。未作任何更改。"
+          }
+        }
+      }
+    },
+    "ais.error.weekParityNeeded" : {
+      "comment" : "Shown before importing a university timetable with lessons in odd/even weeks; the user then picks which week is odd.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Některé hodiny jsou jen v lichých nebo sudých týdnech. Vyber, který týden je lichý."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Einige Lehrveranstaltungen finden nur in ungeraden oder geraden Wochen statt. Wähle, welche Woche ungerade ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some lessons take place only in odd or even weeks. Choose which week is odd."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Certains cours n’ont lieu que les semaines impaires ou paires. Choisis quelle semaine est impaire."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyes órák csak páratlan vagy páros heteken vannak. Válaszd ki, melyik hét páratlan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "奇数週または偶数週だけの授業があります。どの週が奇数週か選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niektóre zajęcia odbywają się tylko w tygodnie nieparzyste lub parzyste. Wybierz, który tydzień jest nieparzysty."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unele ore au loc doar în săptămânile impare sau pare. Alege care săptămână este impară."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niektoré hodiny sú len v nepárnych alebo párnych týždňoch. Vyber, ktorý týždeň je nepárny."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Неки часови се одржавају само непарним или парним недељама. Изабери која недеља је непарна."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neki časovi se održavaju samo neparnim ili parnim nedeljama. Izaberi koja nedelja je neparna."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Деякі заняття бувають лише в непарні або парні тижні. Вибери, який тиждень непарний."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "部分课程只在单周或双周上。请选择哪一周是单周。"
+          }
+        }
+      }
+    },
     "alarm.button.done" : {
       "comment" : "Secondary button of a loud alarm (full-screen alarm) for a task or exam reminder: marks the item as done. Very short.",
       "extractionState" : "manual",
