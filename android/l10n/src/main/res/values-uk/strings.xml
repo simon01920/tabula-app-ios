@@ -1556,7 +1556,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Подяки"</string>
     <string name="settings_about_build" formatted="false">"Збірка"</string>
     <string name="settings_about_feedback" formatted="false">"Надіслати відгук"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Ваші розклади залишаються на вашому пристрої. Якщо в Android увімкнено резервне копіювання, у вашому обліковому записі Google також зберігається копія з наскрізним шифруванням. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Ваші розклади залишаються на вашому пристрої. Якщо в Android увімкнено резервне копіювання, у вашому обліковому записі Google також зберігається копія з наскрізним шифруванням. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 7 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."</string>
     <string name="settings_about_privacy_online" formatted="false">"Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите, і ніколи не зберігається."</string>
     <string name="settings_about_privacy_title" formatted="false">"Конфіденційність"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Політика конфіденційності"</string>
@@ -1899,16 +1899,16 @@
         <item quantity="other">"%1$d відкритого завдання"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"Сервіс поширення надіслав відповідь, яку Tabula не може прочитати. Спробуйте пізніше."</string>
-    <string name="share_service_notFound" formatted="false">"Для цього коду розклад не знайдено. Коди діють 30 днів, тож попросіть новий."</string>
+    <string name="share_service_notFound" formatted="false">"Для цього коду розклад не знайдено. Коди діють 7 днів, тож попросіть новий."</string>
     <string name="share_service_offline" formatted="false">"Ви офлайн. Підключіться до інтернету й спробуйте ще раз."</string>
     <string name="share_service_rateLimited" formatted="false">"Забагато поширень за короткий час. Зачекайте хвилину й спробуйте ще раз."</string>
     <string name="share_service_timedOut" formatted="false">"Сервіс поширення не відповів вчасно. Спробуйте ще раз за мить."</string>
     <string name="share_service_unavailable" formatted="false">"Сервіс поширення зараз недоступний. Спробуйте пізніше."</string>
-    <string name="share_sheet_code_footer" formatted="false">"На іншому телефоні відкрийте Параметри › Імпортувати розклад і введіть цей код. Він дійсний 30 днів."</string>
+    <string name="share_sheet_code_footer" formatted="false">"На іншому телефоні відкрийте Параметри › Імпортувати розклад і введіть цей код. Він дійсний 7 днів."</string>
     <string name="share_sheet_code_header" formatted="false">"Код"</string>
     <string name="share_sheet_error_title" formatted="false">"Не вдалося створити код"</string>
     <string name="share_sheet_fallback" formatted="false">"Натомість можна поділитися цим посиланням. Воно містить увесь розклад, тож працює без коду."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Будь-хто з цим кодом може імпортувати розклад протягом 30 днів."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Будь-хто з цим кодом може імпортувати розклад протягом 7 днів."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Будь-хто з цим посиланням або QR-кодом може імпортувати розклад. Нічого не завантажується."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Додати відкриті завдання та контрольні"</string>
     <string name="share_sheet_message" formatted="false">"Ось мій розклад у Tabula."</string>

@@ -1364,7 +1364,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"致谢"</string>
     <string name="settings_about_build" formatted="false">"构建版本"</string>
     <string name="settings_about_feedback" formatted="false">"发送反馈"</string>
-    <string name="settings_about_privacy_body" formatted="false">"你的课表保存在你的设备上。如果 Android 的备份功能已开启，你的 Google 账号中还会保留一份端到端加密的副本。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"</string>
+    <string name="settings_about_privacy_body" formatted="false">"你的课表保存在你的设备上。如果 Android 的备份功能已开启，你的 Google 账号中还会保留一份端到端加密的副本。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 7 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"</string>
     <string name="settings_about_privacy_online" formatted="false">"查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入时打开，绝不保存。"</string>
     <string name="settings_about_privacy_title" formatted="false">"隐私"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"隐私政策"</string>
@@ -1644,16 +1644,16 @@
         <item quantity="other">"%1$d 项未完成作业"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"共享服务发送了 Tabula 无法读取的响应。请稍后重试。"</string>
-    <string name="share_service_notFound" formatted="false">"未找到此代码对应的课程表。代码在 30 天后失效，请索取新代码。"</string>
+    <string name="share_service_notFound" formatted="false">"未找到此代码对应的课程表。代码在 7 天后失效，请索取新代码。"</string>
     <string name="share_service_offline" formatted="false">"你已离线。请连接互联网后重试。"</string>
     <string name="share_service_rateLimited" formatted="false">"短时间内共享次数过多。请等待一分钟后重试。"</string>
     <string name="share_service_timedOut" formatted="false">"共享服务未及时响应。请稍后重试。"</string>
     <string name="share_service_unavailable" formatted="false">"共享服务目前不可用。请稍后重试。"</string>
-    <string name="share_sheet_code_footer" formatted="false">"在另一部手机上打开“设置”›“导入课程表”，然后输入此代码。有效期为 30 天。"</string>
+    <string name="share_sheet_code_footer" formatted="false">"在另一部手机上打开“设置”›“导入课程表”，然后输入此代码。有效期为 7 天。"</string>
     <string name="share_sheet_code_header" formatted="false">"代码"</string>
     <string name="share_sheet_error_title" formatted="false">"无法创建代码"</string>
     <string name="share_sheet_fallback" formatted="false">"你也可以改为共享此链接。它包含整个课程表，因此无需代码即可使用。"</string>
-    <string name="share_sheet_footer_code" formatted="false">"任何拥有此代码的人都可以在 30 天内导入课程表。"</string>
+    <string name="share_sheet_footer_code" formatted="false">"任何拥有此代码的人都可以在 7 天内导入课程表。"</string>
     <string name="share_sheet_footer_inline" formatted="false">"任何拥有此链接或二维码的人都可以导入课程表。不会上传任何内容。"</string>
     <string name="share_sheet_includeTasks" formatted="false">"包括未完成的作业和考试"</string>
     <string name="share_sheet_message" formatted="false">"这是我在 Tabula 中的课程表。"</string>

@@ -1,0 +1,5 @@
+{
+ "share.service.notFound": "Za ovaj kod nije pronađen raspored. Kodovi ističu posle 7 dana, zatražite novi.",
+ "share.sheet.code.footer": "Na drugom telefonu otvorite Podešavanja › Uvezi raspored i unesite ovaj kod. Važi 7 dana.",
+ "share.sheet.footer.code": "Svako ko ima ovaj kod može da uveze raspored tokom 7 dana."
+}

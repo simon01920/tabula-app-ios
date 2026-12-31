@@ -1,0 +1,5 @@
+{
+ "share.service.notFound": "Ehhez a kódhoz nem található órarend. A kódok 7 nap után lejárnak, kérj újat.",
+ "share.sheet.code.footer": "A másik telefonon nyisd meg a Beállítások › Órarend importálása menüt, és add meg ezt a kódot. 7 napig érvényes.",
+ "share.sheet.footer.code": "Bárki importálhatja az órarendet 7 napig, akinél ez a kód van."
+}

@@ -1,0 +1,5 @@
+{
+ "share.service.notFound": "Für diesen Code wurde kein Stundenplan gefunden. Codes laufen nach 7 Tagen ab, also bitte um einen neuen.",
+ "share.sheet.code.footer": "Öffne auf dem anderen Telefon Einstellungen › Stundenplan importieren und gib diesen Code ein. Er gilt 7 Tage.",
+ "share.sheet.footer.code": "Wer diesen Code hat, kann den Stundenplan 7 Tage lang importieren."
+}

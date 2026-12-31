@@ -1492,7 +1492,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Mulțumiri"</string>
     <string name="settings_about_build" formatted="false">"Versiune de build"</string>
     <string name="settings_about_feedback" formatted="false">"Trimite feedback"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Orarele tale rămân pe dispozitivul tău. Dacă în Android este activată copierea de rezervă, o copie criptată end-to-end este păstrată și în Contul tău Google. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Orarele tale rămân pe dispozitivul tău. Dacă în Android este activată copierea de rezervă, o copie criptată end-to-end este păstrată și în Contul tău Google. Când partajezi un orar cu un cod, o copie este păstrată 7 zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."</string>
     <string name="settings_about_privacy_online" formatted="false">"Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci și nu este salvat niciodată."</string>
     <string name="settings_about_privacy_title" formatted="false">"Confidențialitate"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Politica de confidențialitate"</string>
@@ -1814,16 +1814,16 @@
         <item quantity="other">"%1$d de teme deschise"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"Serviciul de partajare a trimis un răspuns pe care Tabula nu îl poate citi. Încearcă mai târziu."</string>
-    <string name="share_service_notFound" formatted="false">"Nu s-a găsit niciun orar pentru acest cod. Codurile expiră după 30 de zile, așa că cere unul nou."</string>
+    <string name="share_service_notFound" formatted="false">"Nu s-a găsit niciun orar pentru acest cod. Codurile expiră după 7 zile, așa că cere unul nou."</string>
     <string name="share_service_offline" formatted="false">"Ești offline. Conectează-te la internet și încearcă din nou."</string>
     <string name="share_service_rateLimited" formatted="false">"Prea multe partajări într-un timp scurt. Așteaptă un minut, apoi încearcă din nou."</string>
     <string name="share_service_timedOut" formatted="false">"Serviciul de partajare nu a răspuns la timp. Încearcă din nou peste puțin timp."</string>
     <string name="share_service_unavailable" formatted="false">"Serviciul de partajare nu este disponibil acum. Încearcă mai târziu."</string>
-    <string name="share_sheet_code_footer" formatted="false">"Pe celălalt telefon, deschide Setări › Importă orarul și introdu acest cod. Funcționează 30 de zile."</string>
+    <string name="share_sheet_code_footer" formatted="false">"Pe celălalt telefon, deschide Setări › Importă orarul și introdu acest cod. Funcționează 7 zile."</string>
     <string name="share_sheet_code_header" formatted="false">"Cod"</string>
     <string name="share_sheet_error_title" formatted="false">"Codul nu a putut fi creat"</string>
     <string name="share_sheet_fallback" formatted="false">"Poți partaja în schimb acest link. Conține tot orarul, deci funcționează fără cod."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Oricine are acest cod poate importa orarul timp de 30 de zile."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Oricine are acest cod poate importa orarul timp de 7 zile."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Oricine are acest link sau cod QR poate importa orarul. Nimic nu este încărcat."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Include temele deschise și testele"</string>
     <string name="share_sheet_message" formatted="false">"Iată orarul meu în Tabula."</string>

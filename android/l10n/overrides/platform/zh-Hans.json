@@ -58,7 +58,7 @@
  "reminders.permission.why": "为了及时提醒你，Tabula 需要获得发送通知的权限。接下来 Android 会向你询问。",
  "reminders.tier.timeSensitive.off": "提醒设置中已关闭优先通知，因此这些提醒将以标准方式送达。",
  "reminders.tier.timeSensitive.unavailable": "此提醒设置为“优先”，但此版本的 Tabula 不提供该选项。它将以“标准”方式送达。",
- "settings.about.privacy.body": "你的课表保存在你的设备上。如果 Android 的备份功能已开启，你的 Google 账号中还会保留一份端到端加密的副本。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。",
+ "settings.about.privacy.body": "你的课表保存在你的设备上。如果 Android 的备份功能已开启，你的 Google 账号中还会保留一份端到端加密的副本。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 7 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。",
  "settings.backup.automatic.footer": "在恢复替换你的数据之前，Tabula 会在此保存一份数据副本。每种副本至少保留最新的 5 份，较旧的副本会在 30 天后删除。点按副本可共享或保存为文件；如需恢复到该副本，请使用“从备份恢复…”。",
  "settings.backup.error.copyFailed": "Tabula 无法保存当前数据的副本，因此未替换任何内容。请释放存储空间，然后重试。",
  "settings.backup.error.newer": "此备份由较新版本的 Tabula 创建。请更新应用，然后重试。未做任何更改。",

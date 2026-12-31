@@ -1556,7 +1556,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Poděkování"</string>
     <string name="settings_about_build" formatted="false">"Sestavení"</string>
     <string name="settings_about_feedback" formatted="false">"Odeslat zpětnou vazbu"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Vaše rozvrhy zůstávají ve vašem zařízení. Pokud je v Androidu zapnuté zálohování, ve vašem účtu Google se uchovává i jejich kopie chráněná koncovým šifrováním. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Vaše rozvrhy zůstávají ve vašem zařízení. Pokud je v Androidu zapnuté zálohování, ve vašem účtu Google se uchovává i jejich kopie chráněná koncovým šifrováním. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 7 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."</string>
     <string name="settings_about_privacy_online" formatted="false">"Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte, a nikdy se neukládá."</string>
     <string name="settings_about_privacy_title" formatted="false">"Soukromí"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Zásady ochrany osobních údajů"</string>
@@ -1899,16 +1899,16 @@
         <item quantity="other">"%1$d otevřených úkolů"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"Služba sdílení poslala odpověď, které Tabula nerozumí. Zkuste to později."</string>
-    <string name="share_service_notFound" formatted="false">"Pro tento kód nebyl nalezen žádný rozvrh. Kódy platí 30 dní, požádejte o nový."</string>
+    <string name="share_service_notFound" formatted="false">"Pro tento kód nebyl nalezen žádný rozvrh. Kódy platí 7 dní, požádejte o nový."</string>
     <string name="share_service_offline" formatted="false">"Jste offline. Připojte se k internetu a zkuste to znovu."</string>
     <string name="share_service_rateLimited" formatted="false">"Příliš mnoho sdílení v krátké době. Počkejte minutu a zkuste to znovu."</string>
     <string name="share_service_timedOut" formatted="false">"Služba sdílení neodpověděla včas. Zkuste to za chvíli znovu."</string>
     <string name="share_service_unavailable" formatted="false">"Služba sdílení teď není dostupná. Zkuste to později."</string>
-    <string name="share_sheet_code_footer" formatted="false">"Na druhém telefonu otevřete Nastavení › Importovat rozvrh a zadejte tento kód. Platí 30 dní."</string>
+    <string name="share_sheet_code_footer" formatted="false">"Na druhém telefonu otevřete Nastavení › Importovat rozvrh a zadejte tento kód. Platí 7 dní."</string>
     <string name="share_sheet_code_header" formatted="false">"Kód"</string>
     <string name="share_sheet_error_title" formatted="false">"Kód se nepodařilo vytvořit"</string>
     <string name="share_sheet_fallback" formatted="false">"Místo toho můžete sdílet tento odkaz. Obsahuje celý rozvrh, takže funguje i bez kódu."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Rozvrh může 30 dní importovat kdokoli s tímto kódem."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Rozvrh může 7 dní importovat kdokoli s tímto kódem."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Rozvrh může importovat kdokoli s tímto odkazem nebo QR kódem. Nic se nenahrává."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Zahrnout otevřené úkoly a písemky"</string>
     <string name="share_sheet_message" formatted="false">"Tady je můj rozvrh v Tabule."</string>

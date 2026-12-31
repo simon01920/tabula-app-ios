@@ -1,0 +1,5 @@
+{
+ "share.service.notFound": "Nu s-a găsit niciun orar pentru acest cod. Codurile expiră după 7 zile, așa că cere unul nou.",
+ "share.sheet.code.footer": "Pe celălalt telefon, deschide Setări › Importă orarul și introdu acest cod. Funcționează 7 zile.",
+ "share.sheet.footer.code": "Oricine are acest cod poate importa orarul timp de 7 zile."
+}

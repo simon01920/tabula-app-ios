@@ -1428,7 +1428,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Köszönetnyilvánítás"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Visszajelzés küldése"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Az órarendjeid az eszközödön maradnak. Ha az Androidon be van kapcsolva a biztonsági mentés, a Google-fiókod is megőriz egy végpontok közötti titkosítással védett másolatot. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Az órarendjeid az eszközödön maradnak. Ha az Androidon be van kapcsolva a biztonsági mentés, a Google-fiókod is megőriz egy végpontok közötti titkosítással védett másolatot. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 7 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."</string>
     <string name="settings_about_privacy_online" formatted="false">"Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, és soha nem menti."</string>
     <string name="settings_about_privacy_title" formatted="false">"Adatvédelem"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Adatvédelmi irányelvek"</string>
@@ -1729,16 +1729,16 @@
         <item quantity="other">"%1$d nyitott feladat"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"A megosztási szolgáltatás olyan választ küldött, amelyet a Tabula nem tud értelmezni. Próbáld később."</string>
-    <string name="share_service_notFound" formatted="false">"Ehhez a kódhoz nem található órarend. A kódok 30 nap után lejárnak, kérj újat."</string>
+    <string name="share_service_notFound" formatted="false">"Ehhez a kódhoz nem található órarend. A kódok 7 nap után lejárnak, kérj újat."</string>
     <string name="share_service_offline" formatted="false">"Nincs internetkapcsolat. Csatlakozz, és próbáld újra."</string>
     <string name="share_service_rateLimited" formatted="false">"Túl sok megosztás rövid idő alatt. Várj egy percet, aztán próbáld újra."</string>
     <string name="share_service_timedOut" formatted="false">"A megosztási szolgáltatás nem válaszolt időben. Próbáld újra egy kicsit később."</string>
     <string name="share_service_unavailable" formatted="false">"A megosztási szolgáltatás most nem érhető el. Próbáld később."</string>
-    <string name="share_sheet_code_footer" formatted="false">"A másik telefonon nyisd meg a Beállítások › Órarend importálása menüt, és add meg ezt a kódot. 30 napig érvényes."</string>
+    <string name="share_sheet_code_footer" formatted="false">"A másik telefonon nyisd meg a Beállítások › Órarend importálása menüt, és add meg ezt a kódot. 7 napig érvényes."</string>
     <string name="share_sheet_code_header" formatted="false">"Kód"</string>
     <string name="share_sheet_error_title" formatted="false">"Nem sikerült kódot létrehozni"</string>
     <string name="share_sheet_fallback" formatted="false">"Helyette ezt a linket is megoszthatod. A teljes órarendet tartalmazza, így kód nélkül is működik."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Bárki importálhatja az órarendet 30 napig, akinél ez a kód van."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Bárki importálhatja az órarendet 7 napig, akinél ez a kód van."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Bárki importálhatja az órarendet, akinél ez a link vagy QR-kód van. Semmi sem töltődik fel."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Nyitott feladatok és dolgozatok is"</string>
     <string name="share_sheet_message" formatted="false">"Itt az órarendem a Tabulában."</string>

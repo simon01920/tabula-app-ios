@@ -1,0 +1,5 @@
+{
+ "share.service.notFound": "Nie znaleziono planu dla tego kodu. Kody wygasają po 7 dniach, poproś o nowy.",
+ "share.sheet.code.footer": "Na drugim telefonie otwórz Ustawienia › Importuj plan i wpisz ten kod. Działa przez 7 dni.",
+ "share.sheet.footer.code": "Każdy, kto ma ten kod, może zaimportować plan przez 7 dni."
+}

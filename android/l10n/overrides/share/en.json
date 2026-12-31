@@ -1,0 +1,5 @@
+{
+ "share.service.notFound": "No timetable was found for this code. Codes expire after 7 days, so ask for a new one.",
+ "share.sheet.code.footer": "On the other phone, open Settings › Import Timetable and enter this code. It works for 7 days.",
+ "share.sheet.footer.code": "Anyone with this code can import the timetable for 7 days."
+}

@@ -1428,7 +1428,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Danksagungen"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Feedback senden"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Deine Stundenpläne bleiben auf deinem Gerät. Wenn in Android die Sicherung eingeschaltet ist, wird auch eine Ende-zu-Ende-verschlüsselte Kopie in deinem Google-Konto gespeichert. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Deine Stundenpläne bleiben auf deinem Gerät. Wenn in Android die Sicherung eingeschaltet ist, wird auch eine Ende-zu-Ende-verschlüsselte Kopie in deinem Google-Konto gespeichert. Wenn du einen Stundenplan mit einem Code teilst, wird 7 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."</string>
     <string name="settings_about_privacy_online" formatted="false">"Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst, und nie gespeichert."</string>
     <string name="settings_about_privacy_title" formatted="false">"Datenschutz"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Datenschutzerklärung"</string>
@@ -1729,16 +1729,16 @@
         <item quantity="other">"%1$d offene Aufgaben"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"Der Teilen-Dienst hat eine Antwort gesendet, die Tabula nicht lesen kann. Versuche es später."</string>
-    <string name="share_service_notFound" formatted="false">"Für diesen Code wurde kein Stundenplan gefunden. Codes laufen nach 30 Tagen ab, also bitte um einen neuen."</string>
+    <string name="share_service_notFound" formatted="false">"Für diesen Code wurde kein Stundenplan gefunden. Codes laufen nach 7 Tagen ab, also bitte um einen neuen."</string>
     <string name="share_service_offline" formatted="false">"Du bist offline. Verbinde dich mit dem Internet und versuche es erneut."</string>
     <string name="share_service_rateLimited" formatted="false">"Zu viele Freigaben in kurzer Zeit. Warte eine Minute und versuche es dann erneut."</string>
     <string name="share_service_timedOut" formatted="false">"Der Teilen-Dienst hat nicht rechtzeitig geantwortet. Versuche es gleich noch einmal."</string>
     <string name="share_service_unavailable" formatted="false">"Der Teilen-Dienst ist gerade nicht verfügbar. Versuche es später."</string>
-    <string name="share_sheet_code_footer" formatted="false">"Öffne auf dem anderen Telefon Einstellungen › Stundenplan importieren und gib diesen Code ein. Er gilt 30 Tage."</string>
+    <string name="share_sheet_code_footer" formatted="false">"Öffne auf dem anderen Telefon Einstellungen › Stundenplan importieren und gib diesen Code ein. Er gilt 7 Tage."</string>
     <string name="share_sheet_code_header" formatted="false">"Code"</string>
     <string name="share_sheet_error_title" formatted="false">"Code konnte nicht erstellt werden"</string>
     <string name="share_sheet_fallback" formatted="false">"Du kannst stattdessen diesen Link teilen. Er enthält den ganzen Stundenplan und funktioniert ohne Code."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Wer diesen Code hat, kann den Stundenplan 30 Tage lang importieren."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Wer diesen Code hat, kann den Stundenplan 7 Tage lang importieren."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Wer diesen Link oder QR-Code hat, kann den Stundenplan importieren. Es wird nichts hochgeladen."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Offene Aufgaben und Prüfungen einschließen"</string>
     <string name="share_sheet_message" formatted="false">"Hier ist mein Stundenplan in Tabula."</string>

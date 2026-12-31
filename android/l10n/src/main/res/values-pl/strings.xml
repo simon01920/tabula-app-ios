@@ -1556,7 +1556,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Podziękowania"</string>
     <string name="settings_about_build" formatted="false">"Kompilacja"</string>
     <string name="settings_about_feedback" formatted="false">"Wyślij opinię"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Twoje plany pozostają na Twoim urządzeniu. Jeśli w Androidzie jest włączona kopia zapasowa, na Twoim koncie Google jest też przechowywana kopia chroniona pełnym szyfrowaniem (end-to-end). Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 30 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Twoje plany pozostają na Twoim urządzeniu. Jeśli w Androidzie jest włączona kopia zapasowa, na Twoim koncie Google jest też przechowywana kopia chroniona pełnym szyfrowaniem (end-to-end). Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 7 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."</string>
     <string name="settings_about_privacy_online" formatted="false">"Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz, i nigdy nie jest zapisywany."</string>
     <string name="settings_about_privacy_title" formatted="false">"Prywatność"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Polityka prywatności"</string>
@@ -1899,16 +1899,16 @@
         <item quantity="other">"%1$d otwartego zadania"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"Usługa udostępniania wysłała odpowiedź, której Tabula nie rozumie. Spróbuj później."</string>
-    <string name="share_service_notFound" formatted="false">"Nie znaleziono planu dla tego kodu. Kody wygasają po 30 dniach, poproś o nowy."</string>
+    <string name="share_service_notFound" formatted="false">"Nie znaleziono planu dla tego kodu. Kody wygasają po 7 dniach, poproś o nowy."</string>
     <string name="share_service_offline" formatted="false">"Brak połączenia. Połącz się z internetem i spróbuj ponownie."</string>
     <string name="share_service_rateLimited" formatted="false">"Zbyt wiele udostępnień w krótkim czasie. Odczekaj minutę i spróbuj ponownie."</string>
     <string name="share_service_timedOut" formatted="false">"Usługa udostępniania nie odpowiedziała na czas. Spróbuj za chwilę."</string>
     <string name="share_service_unavailable" formatted="false">"Usługa udostępniania jest teraz niedostępna. Spróbuj później."</string>
-    <string name="share_sheet_code_footer" formatted="false">"Na drugim telefonie otwórz Ustawienia › Importuj plan i wpisz ten kod. Działa przez 30 dni."</string>
+    <string name="share_sheet_code_footer" formatted="false">"Na drugim telefonie otwórz Ustawienia › Importuj plan i wpisz ten kod. Działa przez 7 dni."</string>
     <string name="share_sheet_code_header" formatted="false">"Kod"</string>
     <string name="share_sheet_error_title" formatted="false">"Nie udało się utworzyć kodu"</string>
     <string name="share_sheet_fallback" formatted="false">"Zamiast tego możesz udostępnić ten link. Zawiera cały plan, więc działa bez kodu."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Każdy, kto ma ten kod, może zaimportować plan przez 30 dni."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Każdy, kto ma ten kod, może zaimportować plan przez 7 dni."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Każdy, kto ma ten link lub kod QR, może zaimportować plan. Nic nie jest wysyłane."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Dołącz otwarte zadania i sprawdziany"</string>
     <string name="share_sheet_message" formatted="false">"Oto mój plan lekcji w Tabuli."</string>

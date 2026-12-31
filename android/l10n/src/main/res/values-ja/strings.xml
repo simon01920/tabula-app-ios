@@ -1364,7 +1364,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"謝辞"</string>
     <string name="settings_about_build" formatted="false">"ビルド"</string>
     <string name="settings_about_feedback" formatted="false">"フィードバックを送信"</string>
-    <string name="settings_about_privacy_body" formatted="false">"時間割はあなたのデバイスに保存されます。Androidのバックアップがオンの場合は、エンドツーエンドで暗号化されたコピーがあなたのGoogle アカウントにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"</string>
+    <string name="settings_about_privacy_body" formatted="false">"時間割はあなたのデバイスに保存されます。Androidのバックアップがオンの場合は、エンドツーエンドで暗号化されたコピーがあなたのGoogle アカウントにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに7日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"</string>
     <string name="settings_about_privacy_online" formatted="false">"休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは入力したときにだけ開き、保存することはありません。"</string>
     <string name="settings_about_privacy_title" formatted="false">"プライバシー"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"プライバシーポリシー"</string>
@@ -1644,16 +1644,16 @@
         <item quantity="other">"未完了の課題 %1$d件"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"共有サービスからTabulaが読み取れない応答が届きました。あとでもう一度お試しください。"</string>
-    <string name="share_service_notFound" formatted="false">"このコードの時間割が見つかりません。コードは30日で失効するので、新しいコードをもらってください。"</string>
+    <string name="share_service_notFound" formatted="false">"このコードの時間割が見つかりません。コードは7日で失効するので、新しいコードをもらってください。"</string>
     <string name="share_service_offline" formatted="false">"オフラインです。インターネットに接続して、もう一度お試しください。"</string>
     <string name="share_service_rateLimited" formatted="false">"短時間に共有が多すぎます。1分待ってから、もう一度お試しください。"</string>
     <string name="share_service_timedOut" formatted="false">"共有サービスが時間内に応答しませんでした。少し待ってからもう一度お試しください。"</string>
     <string name="share_service_unavailable" formatted="false">"共有サービスは現在利用できません。あとでもう一度お試しください。"</string>
-    <string name="share_sheet_code_footer" formatted="false">"相手の電話で「設定」›「時間割を読み込む」を開き、このコードを入力します。有効期間は30日です。"</string>
+    <string name="share_sheet_code_footer" formatted="false">"相手の電話で「設定」›「時間割を読み込む」を開き、このコードを入力します。有効期間は7日です。"</string>
     <string name="share_sheet_code_header" formatted="false">"コード"</string>
     <string name="share_sheet_error_title" formatted="false">"コードを作成できませんでした"</string>
     <string name="share_sheet_fallback" formatted="false">"代わりにこのリンクを共有できます。時間割全体が含まれているので、コードなしで使えます。"</string>
-    <string name="share_sheet_footer_code" formatted="false">"このコードを持っている人は誰でも30日間、時間割を読み込めます。"</string>
+    <string name="share_sheet_footer_code" formatted="false">"このコードを持っている人は誰でも7日間、時間割を読み込めます。"</string>
     <string name="share_sheet_footer_inline" formatted="false">"このリンクまたはQRコードを持っている人は誰でも時間割を読み込めます。何もアップロードされません。"</string>
     <string name="share_sheet_includeTasks" formatted="false">"未完了の課題と試験を含める"</string>
     <string name="share_sheet_message" formatted="false">"Tabulaの時間割です。"</string>

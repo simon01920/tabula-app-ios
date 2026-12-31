@@ -1492,7 +1492,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Захвалнице"</string>
     <string name="settings_about_build" formatted="false">"Верзија изградње"</string>
     <string name="settings_about_feedback" formatted="false">"Пошаљи повратну информацију"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Ваши распореди остају на вашем уређају. Ако је на Android-у укључено прављење резервних копија, на вашем Google налогу чува се и копија са потпуним шифровањем (end-to-end). Када делите распоред помоћу кода, копија се 30 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Ваши распореди остају на вашем уређају. Ако је на Android-у укључено прављење резервних копија, на вашем Google налогу чува се и копија са потпуним шифровањем (end-to-end). Када делите распоред помоћу кода, копија се 7 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."</string>
     <string name="settings_about_privacy_online" formatted="false">"Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете и никада се не чува."</string>
     <string name="settings_about_privacy_title" formatted="false">"Приватност"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Политика приватности"</string>
@@ -1814,16 +1814,16 @@
         <item quantity="other">"%1$d отворених задатака"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"Услуга дељења је послала одговор који Табула не може да прочита. Покушајте касније."</string>
-    <string name="share_service_notFound" formatted="false">"За овај код није пронађен распоред. Кодови истичу после 30 дана, затражите нови."</string>
+    <string name="share_service_notFound" formatted="false">"За овај код није пронађен распоред. Кодови истичу после 7 дана, затражите нови."</string>
     <string name="share_service_offline" formatted="false">"Нисте повезани. Повежите се на интернет и покушајте поново."</string>
     <string name="share_service_rateLimited" formatted="false">"Превише дељења за кратко време. Сачекајте минут, па покушајте поново."</string>
     <string name="share_service_timedOut" formatted="false">"Услуга дељења није одговорила на време. Покушајте поново за тренутак."</string>
     <string name="share_service_unavailable" formatted="false">"Услуга дељења тренутно није доступна. Покушајте касније."</string>
-    <string name="share_sheet_code_footer" formatted="false">"На другом телефону отворите Подешавања › Увези распоред и унесите овај код. Важи 30 дана."</string>
+    <string name="share_sheet_code_footer" formatted="false">"На другом телефону отворите Подешавања › Увези распоред и унесите овај код. Важи 7 дана."</string>
     <string name="share_sheet_code_header" formatted="false">"Код"</string>
     <string name="share_sheet_error_title" formatted="false">"Није могуће направити код"</string>
     <string name="share_sheet_fallback" formatted="false">"Уместо тога можете поделити овај линк. Садржи цео распоред, па ради и без кода."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Свако ко има овај код може да увезе распоред током 30 дана."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Свако ко има овај код може да увезе распоред током 7 дана."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Свако ко има овај линк или QR код може да увезе распоред. Ништа се не отпрема."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Укључи отворене задатке и контролне"</string>
     <string name="share_sheet_message" formatted="false">"Ево мог распореда у Табули."</string>

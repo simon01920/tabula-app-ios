@@ -1428,7 +1428,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Remerciements"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Envoyer des commentaires"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Vos emplois du temps restent sur votre appareil. Si la sauvegarde est activée dans Android, une copie chiffrée de bout en bout est aussi conservée dans votre compte Google. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 30 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Vos emplois du temps restent sur votre appareil. Si la sauvegarde est activée dans Android, une copie chiffrée de bout en bout est aussi conservée dans votre compte Google. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 7 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."</string>
     <string name="settings_about_privacy_online" formatted="false">"Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez et n’est jamais enregistré."</string>
     <string name="settings_about_privacy_title" formatted="false">"Confidentialité"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Politique de confidentialité"</string>
@@ -1729,16 +1729,16 @@
         <item quantity="other">"%1$d devoirs ouverts"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"Le service de partage a envoyé une réponse que Tabula ne peut pas lire. Réessayez plus tard."</string>
-    <string name="share_service_notFound" formatted="false">"Aucun emploi du temps trouvé pour ce code. Les codes expirent après 30 jours : demandez-en un nouveau."</string>
+    <string name="share_service_notFound" formatted="false">"Aucun emploi du temps trouvé pour ce code. Les codes expirent après 7 jours : demandez-en un nouveau."</string>
     <string name="share_service_offline" formatted="false">"Vous êtes hors ligne. Connectez-vous à Internet et réessayez."</string>
     <string name="share_service_rateLimited" formatted="false">"Trop de partages en peu de temps. Attendez une minute, puis réessayez."</string>
     <string name="share_service_timedOut" formatted="false">"Le service de partage n’a pas répondu à temps. Réessayez dans un instant."</string>
     <string name="share_service_unavailable" formatted="false">"Le service de partage n’est pas disponible pour le moment. Réessayez plus tard."</string>
-    <string name="share_sheet_code_footer" formatted="false">"Sur l’autre téléphone, ouvrez Réglages › Importer un emploi du temps et saisissez ce code. Il est valable 30 jours."</string>
+    <string name="share_sheet_code_footer" formatted="false">"Sur l’autre téléphone, ouvrez Réglages › Importer un emploi du temps et saisissez ce code. Il est valable 7 jours."</string>
     <string name="share_sheet_code_header" formatted="false">"Code"</string>
     <string name="share_sheet_error_title" formatted="false">"Impossible de créer un code"</string>
     <string name="share_sheet_fallback" formatted="false">"Vous pouvez partager ce lien à la place. Il contient tout l’emploi du temps et fonctionne donc sans code."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Toute personne disposant de ce code peut importer l’emploi du temps pendant 30 jours."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Toute personne disposant de ce code peut importer l’emploi du temps pendant 7 jours."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Toute personne disposant de ce lien ou de ce code QR peut importer l’emploi du temps. Rien n’est envoyé en ligne."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Inclure les devoirs ouverts et les examens"</string>
     <string name="share_sheet_message" formatted="false">"Voici mon emploi du temps dans Tabula."</string>

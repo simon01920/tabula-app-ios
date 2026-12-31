@@ -61,7 +61,7 @@
  "reminders.permission.why": "Aby vám Tabula mohla pripomenúť veci včas, potrebuje povolenie na odosielanie oznámení. Android sa vás opýta hneď potom.",
  "reminders.tier.timeSensitive.off": "Prioritné sú v nastaveniach pripomienok vypnuté, preto prídu ako štandardné.",
  "reminders.tier.timeSensitive.unavailable": "Toto pripomenutie bolo nastavené ako Prioritné, čo táto verzia Tabula nepodporuje. Doručí sa ako Štandardné.",
- "settings.about.privacy.body": "Vaše rozvrhy zostávajú vo vašom zariadení. Ak je v Androide zapnuté zálohovanie, vo vašom účte Google sa uchováva aj ich kópia chránená end-to-end šifrovaním. Keď zdieľate rozvrh pomocou kódu, kópia sa 30 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy.",
+ "settings.about.privacy.body": "Vaše rozvrhy zostávajú vo vašom zariadení. Ak je v Androide zapnuté zálohovanie, vo vašom účte Google sa uchováva aj ich kópia chránená end-to-end šifrovaním. Keď zdieľate rozvrh pomocou kódu, kópia sa 7 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy.",
  "settings.backup.automatic.footer": "Tabula sem uloží kópiu vašich údajov predtým, ako ich obnova nahradí. Ponechá vždy aspoň 5 najnovších kópií každého druhu a staršie po 30 dňoch vymaže. Klepnutím kópiu zdieľate alebo uložíte ako súbor; ak sa k nej chcete vrátiť, použite Obnoviť zo zálohy….",
  "settings.backup.error.copyFailed": "Tabula nemohla uložiť kópiu vašich aktuálnych údajov, preto sa nič nenahradilo. Uvoľnite miesto v úložisku a skúste to znova.",
  "settings.backup.error.newer": "Táto záloha pochádza z novšej verzie aplikácie Tabula. Aktualizujte aplikáciu a skúste to znova. Nič sa nezmenilo.",

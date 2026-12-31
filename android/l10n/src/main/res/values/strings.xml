@@ -1428,7 +1428,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Acknowledgments"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Send Feedback"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Your timetables stay on your device. If backup is on in Android, an end-to-end encrypted copy is also kept in your Google Account. When you share a timetable with a code, a copy is kept on Tabula's share server for 30 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Your timetables stay on your device. If backup is on in Android, an end-to-end encrypted copy is also kept in your Google Account. When you share a timetable with a code, a copy is kept on Tabula's share server for 7 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."</string>
     <string name="settings_about_privacy_online" formatted="false">"When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."</string>
     <string name="settings_about_privacy_title" formatted="false">"Privacy"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Privacy Policy"</string>
@@ -1729,16 +1729,16 @@
         <item quantity="other">"%1$d open tasks"</item>
     </plurals>
     <string name="share_service_invalidResponse" formatted="false">"The share service sent an answer Tabula can't read. Try again later."</string>
-    <string name="share_service_notFound" formatted="false">"No timetable was found for this code. Codes expire after 30 days, so ask for a new one."</string>
+    <string name="share_service_notFound" formatted="false">"No timetable was found for this code. Codes expire after 7 days, so ask for a new one."</string>
     <string name="share_service_offline" formatted="false">"You're offline. Connect to the internet and try again."</string>
     <string name="share_service_rateLimited" formatted="false">"Too many shares in a short time. Wait a minute, then try again."</string>
     <string name="share_service_timedOut" formatted="false">"The share service didn't answer in time. Try again in a moment."</string>
     <string name="share_service_unavailable" formatted="false">"The share service isn't available right now. Try again later."</string>
-    <string name="share_sheet_code_footer" formatted="false">"On the other phone, open Settings › Import Timetable and enter this code. It works for 30 days."</string>
+    <string name="share_sheet_code_footer" formatted="false">"On the other phone, open Settings › Import Timetable and enter this code. It works for 7 days."</string>
     <string name="share_sheet_code_header" formatted="false">"Code"</string>
     <string name="share_sheet_error_title" formatted="false">"Couldn't create a code"</string>
     <string name="share_sheet_fallback" formatted="false">"You can still share this link instead. It carries the whole timetable, so it works without a code."</string>
-    <string name="share_sheet_footer_code" formatted="false">"Anyone with this code can import the timetable for 30 days."</string>
+    <string name="share_sheet_footer_code" formatted="false">"Anyone with this code can import the timetable for 7 days."</string>
     <string name="share_sheet_footer_inline" formatted="false">"Anyone with this link or QR code can import the timetable. Nothing is uploaded."</string>
     <string name="share_sheet_includeTasks" formatted="false">"Include open tasks and exams"</string>
     <string name="share_sheet_message" formatted="false">"Here's my timetable in Tabula."</string>

@@ -21,7 +21,7 @@ import java.net.SocketTimeoutException
  * The share service's client. No cookies, no cache, no device details: only the envelope is sent. Both functions throw [ShareServiceException].
  */
 class ShareServiceClient(private val context: Context) {
-    /** Stores [envelope] for 30 days and returns its code. */
+    /** Stores [envelope] for 7 days and returns its code. */
     suspend fun upload(envelope: String): ShortCode = send(ShareService.uploadURL, ShareService.uploadBody(envelope), ShareService::decodeUpload)
 
     /** The envelope stored under [code]. */
