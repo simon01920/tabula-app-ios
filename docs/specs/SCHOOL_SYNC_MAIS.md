@@ -1,0 +1,42 @@
+# SCHOOL_SYNC_MAIS: MAIS universities (ITernal, version 26.1215.1)
+
+Base and rules: SCHOOL_SYNC.md (§2 sync base, §5 privacy). Owner decisions 2026-12-31: timetables are wanted wherever a university uses that function; the
+owner can test grades and exams at Trnava University (whose timetable is not in MAIS). Facts: V = seen on public pages today, O = only the owner can check.
+
+## 1. Timetable without sign-in (V: UNIPO, SZU, AOS, APZ, TUKE; BISLA page works, was empty)
+| University | Portal |
+|---|---|
+| TUKE Košice | https://maisportal.tuke.sk/portal/ |
+| University of Prešov | https://student.unipo.sk/maisportal/ |
+| SZU Bratislava | https://www.szumais.sk/maisportal/ |
+| AOS Liptovský Mikuláš | https://mais.aos.sk/maisportal/ |
+| APZ Bratislava | https://mais.akademiapz.sk/maisportal/ |
+| BISLA | https://mais.bisla.sk/maisportal/ |
+
+Trnava University, DTI: timetable not public; VŠBM: unknown. They are listed with sign-in only.
+1. `GET rozvrhy.mais` → cookie JSESSIONID, `<select>` options (faculty, term, programme, year, groups).
+2. Fill the pickers: POST the form back with `akcia=zmen_fakultu`, `zmen_sps`, `zmen_rok_studia`; read the new options each time. Options are read, never guessed;
+   term IDs change every term.
+3. POST `akcia=vytlac_kalendar`, `searchRadio=S`, `typRadio=typ_tyzdenny`, `zvolenaFakultaId`, `zvoleneObdobieId`, `zvolenyStudijnyProgramStudiaId`, `zvolenyRokStudiaPoradie`
+   (PRVY, DRUHY, …), `zvoleneSkupinyRozvrhovychJednotiekIds` → 302 `report.htm` → GET with the same cookie → iCalendar (sent as `application/plain`).
+- Requests one after another, never parallel (the server keeps page state).
+- **ICS → snapshot** is general code (`SchoolSync/`), because refreshing calendar links (Czech and other universities) will use it too: reuse `ICSImport`'s reader and grouping, then
+  stable `externalID`s from content (subject, type, weekday, start, end, place, first date), never from the UID, which is new in every export. Times are floating: Europe/Bratislava.
+- UNIPO puts the group ("2. skupina") in DESCRIPTION, AOS in SUMMARY; TUKE has neither group nor teacher. When several groups are in the file, the user picks theirs.
+- Exam-like events become exams only when the text says so; otherwise lessons.
+- Changes: read again and compare (the base does it).
+
+## 2. Sign-in for grades, exam dates, subjects (O)
+- The student signs in on the university's own page in a web view (`…/student/login.mais?site_preference=mobile` at Trnava); Tabula never sees the password. Then the cookie
+  (JSESSIONID, Path=/student, Secure, HttpOnly) goes to the Keychain and the app reads pages itself.
+- **Read only.** Allowed addresses are a fixed list; "Prihlás" / "Odhlás" on exam pages change real registrations and are never requested.
+- Page parsers are written after the owner has sent cleaned `index.html`, `terminy.html`, `predmety.html`. Until then: table reader with header-name matching, tested on hand-made pages,
+  and a clear "not supported yet" answer. Nothing is guessed into the database.
+- Grades at universities are letters A–FX with credits: `Grade` holds numbers only. Built as: A=1, B=1.5, C=2, D=2.5, E=3, FX=4, weight = credits, letter kept in the title (Slovak ECTS
+  usage; owner decision M-1).
+
+## 3. Open for the owner
+| # | Question | Built as |
+|---|---|---|
+| M-1 | Letter grades | numbers as above, letter in the title |
+| M-2 | Cleaned pages from the Trnava account | list in `docs/checklists/MAIS_OWNER_TEST.md` |
