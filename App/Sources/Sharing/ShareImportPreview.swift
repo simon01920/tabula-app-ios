@@ -16,6 +16,8 @@ struct ShareImportPreview: View {
     let resolved: ResolvedShare
     /// What the reader of a calendar left out or changed (STUDENT_TOOLS.md §4).
     var notices: [LocalizedText] = []
+    /// A calendar link's "Keep Up to Date" switch (CALENDAR_LINKS.md §2); `nil` = not offered.
+    var keepUpToDate: Binding<Bool>? = nil
     let profile: UserProfile?
     /// Called after a successful import (`true`) — the caller closes the sheet.
     let onFinish: (Bool) -> Void
@@ -42,6 +44,7 @@ struct ShareImportPreview: View {
 
     var body: some View {
         Form {
+            if let keepUpToDate { CalendarLinkKeepSection(isOn: keepUpToDate) }
             Section {
                 Text(verbatim: title)
                     .font(.title2.weight(.semibold))

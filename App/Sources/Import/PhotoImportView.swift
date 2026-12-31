@@ -2,6 +2,7 @@
 // Timetable ⋯ menu, Settings › Import). One sheet, one NavigationStack:
 //   capture → (PDF page) → processing → review → Approve → ShareImportPreview (Add as New / Replace with backup)
 //   capture → calendar file or link → ShareImportPreview (STUDENT_TOOLS.md §4, CalendarImport.swift)
+//   capture → calendar link → Keep Up to Date → CalendarLinkConnectView (CALENDAR_LINKS.md §2)
 // Presenters (document camera, photo picker, file importer, alerts) hang on the stack, never on a Form Section
 // (RISKS #99). While the review holds edits, swipe-to-dismiss is off and a deep link waits (`protectsUnsavedWork`).
 // HIG: sheets.md, privacy.md (camera asked in context; the picker and Files need no permission), generative-ai.md
@@ -24,6 +25,7 @@ struct PhotoImportView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(AppNavigation.self) private var navigation
+    @Environment(CalendarLinkSync.self) private var calendarLinks
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var flow: PhotoImportModel
@@ -37,12 +39,15 @@ struct PhotoImportView: View {
     /// The pages pushed on top of `content`. A path, not `navigationDestination(isPresented:)`: that one sometimes rebuilt the
     /// link page in a loop when it was pushed, and the app froze until the loop ended (ENVIRONMENT §44).
     @State private var path: [Page]
+    /// "Keep Up to Date" of a calendar link (CALENDAR_LINKS.md §2): off by default, on when opened from School Connection.
+    @State private var keepUpToDate: Bool
 
     private enum Page: Hashable { case calendarLink }
 
     /// `flow` and `enteringLink` let the screenshot routes start in a later stage.
-    init(profile: UserProfile? = nil, flow: PhotoImportModel = PhotoImportModel(), enteringLink: Bool = false) {
+    init(profile: UserProfile? = nil, flow: PhotoImportModel = PhotoImportModel(), enteringLink: Bool = false, keepsUpToDate: Bool = false) {
         self.profile = profile
+        _keepUpToDate = State(initialValue: keepsUpToDate)
         _path = State(initialValue: enteringLink ? [.calendarLink] : [])
         _flow = State(initialValue: flow)
     }
@@ -170,7 +175,14 @@ struct PhotoImportView: View {
             ImportReviewScreen(flow: flow, profile: profile, onFinish: finish)
         case .calendar:
             if let calendar = flow.calendar {
-                ShareImportPreview(resolved: calendar.resolved, notices: calendar.notices, profile: profile, onFinish: finish)
+                // Keeping a link needs a database (not in onboarding) and no other link connection.
+                let canKeep = calendar.link != nil && model.database != nil && calendarLinks.connection == nil
+                if canKeep, keepUpToDate, let link = calendar.link {
+                    CalendarLinkConnectView(link: link, name: calendar.resolved.summary.name, keepUpToDate: $keepUpToDate, onFinish: finish)
+                } else {
+                    ShareImportPreview(resolved: calendar.resolved, notices: calendar.notices, keepUpToDate: canKeep ? $keepUpToDate : nil,
+                                       profile: profile, onFinish: finish)
+                }
             }
         }
     }
