@@ -56,10 +56,10 @@ final class CalendarLinkSync {
     func connect(link: URL, snapshot: SchoolSnapshot, group: String?, replacing: Timetable.ID?) async -> String? {
         load()
         guard connection == nil, !isRefreshing,
-              let made = CalendarLinkConnection(link: link, scope: snapshot.scope, group: group, name: snapshot.name,
-                                                timeZone: model.calendarContext.timeZone, previous: snapshot, at: model.now)
+              let made = CalendarLinkConnection(link: link, group: group, name: snapshot.name,
+                                                timeZone: model.calendarContext.timeZone, previous: snapshot, at: model.now),
+              made.scope == snapshot.scope   // the preview read the feed with the link's scope
         else { return "share.preview.error.apply" }
-        guard replacing != made.timetableID else { return "share.preview.error.apply" }   // never "replace" the synced timetable
         store.deleteLinks()   // one link per device: nothing older stays behind
         guard store.saveLink(link, account: made.scope) else { return "calendarLink.error.keychain" }
         if replacing != nil {
@@ -73,7 +73,8 @@ final class CalendarLinkSync {
         }
         isRefreshing = true
         defer { isRefreshing = false }
-        guard Self.result(of: model.apply(.applySchoolSync(previous: nil, current: snapshot, replacing: replacing))) == .applied else {
+        guard Self.result(of: model.apply(.applySchoolSync(previous: nil, current: snapshot, replacing: replacing,
+                                                                       today: model.today))) == .applied else {
             store.deleteLinks()
             return "share.preview.error.apply"
         }
@@ -100,7 +101,8 @@ final class CalendarLinkSync {
         isRefreshing = true
         defer { isRefreshing = false }
         let outcome = await Self.fetch(link, connection: start, timeZone: start.timeZone(fallback: model.calendarContext.timeZone),
-                                       today: model.today, languages: Bundle.main.preferredLocalizations)
+                                       today: model.today, languages: Bundle.main.preferredLocalizations,
+                                       database: start.previous == nil ? model.database : nil)
         return await finish(outcome, scope: start.scope)
     }
 
@@ -111,7 +113,7 @@ final class CalendarLinkSync {
         isRefreshing = true
         defer { isRefreshing = false }
         let result = Self.result(of: model.apply(.applySchoolSync(previous: connection?.previous, current: pending.snapshot,
-                                                                  confirmed: true)))
+                                                                  confirmed: true, today: model.today)))
         if result == .applied, !(await model.flushForSync()) { return }
         guard var current = connection else { return }
         _ = current.record(result == .suspicious ? .refused : result, snapshot: pending.snapshot, etag: pending.etag,
@@ -126,7 +128,8 @@ final class CalendarLinkSync {
         await refresh(manual: false)
     }
 
-    /// A new link from the university for the same connection (same scope, so the same lessons). The new link is loaded and
+    /// A new link from the university for the same connection: the connection keeps its scope (the old link's hash), so the
+    /// lessons keep their IDs and nothing is doubled. The new link is loaded and
     /// read first; the old one is replaced only when that worked. Returns the catalog key of what went wrong, or `nil`.
     func replaceLink(_ link: URL) async -> String? {
         load()
@@ -136,7 +139,8 @@ final class CalendarLinkSync {
         var fresh = start
         fresh.linkReplaced(host: host)
         let outcome = await Self.fetch(link, connection: fresh, timeZone: start.timeZone(fallback: model.calendarContext.timeZone),
-                                       today: model.today, languages: Bundle.main.preferredLocalizations)
+                                       today: model.today, languages: Bundle.main.preferredLocalizations,
+                                       database: start.previous == nil ? model.database : nil)
         switch outcome {
         case .cancelled: return CalendarLinkProblem.download.l10nKey
         case .failed(let problem): return problem.l10nKey
@@ -159,7 +163,7 @@ final class CalendarLinkSync {
         guard let current = connection, !isRefreshing else { return nil }
         if deleteLessons, let previous = current.previous {
             let result = Self.result(of: model.apply(.applySchoolSync(previous: previous, current: CalendarLinkFeed.emptied(previous),
-                                                                      confirmed: true)))
+                                                                      confirmed: true, today: model.today)))
             guard CalendarLinkPolicy.mayForget(after: result) else { return "share.preview.error.apply" }
             await model.flush()
         }
@@ -187,7 +191,7 @@ final class CalendarLinkSync {
             persist(current)
             return problem.l10nKey
         case .content(let snapshot, let etag, let lastModified):
-            let result = Self.result(of: model.apply(.applySchoolSync(previous: current.previous, current: snapshot)))
+            let result = Self.result(of: model.apply(.applySchoolSync(previous: current.previous, current: snapshot, today: model.today)))
             if result == .applied {
                 guard await model.flushForSync() else { return CalendarLinkProblem.refused.l10nKey }   // the next refresh repeats it
                 guard let latest = connection, latest.scope == scope else { return nil }
@@ -211,7 +215,7 @@ final class CalendarLinkSync {
     static func result(of applied: ApplyResult) -> CalendarLinkApply {
         switch applied {
         case .applied: .applied
-        case .failed(.schoolSync(.suspiciousAnswer)): .suspicious
+        case .failed(.schoolSync(.suspiciousAnswer)), .failed(.schoolSync(.noLessons)): .suspicious   // both: confirm to apply
         case .failed(.schoolSync(.timetableDeleted)): .timetableDeleted
         default: .refused
         }
@@ -227,7 +231,7 @@ final class CalendarLinkSync {
     /// One conditional GET, then the feed as a snapshot with its window, off the main actor.
     @concurrent
     private static func fetch(_ link: URL, connection: CalendarLinkConnection, timeZone: TimeZone, today: LocalDate,
-                              languages: [String]) async -> Outcome {
+                              languages: [String], database: TabulaDatabase?) async -> Outcome {
         let answer: HTTPSFetch.Answer
         do {
             answer = try await HTTPSFetch.get(link, etag: connection.etag, lastModified: connection.lastModified,
@@ -243,7 +247,8 @@ final class CalendarLinkSync {
             do {
                 let calendar = try CalendarLinkFeed.read(answer.data, languages: languages)
                 let result = try CalendarLinkFeed.snapshot(calendar, scope: connection.scope, name: connection.name,
-                                                           group: connection.group, timeZone: timeZone, today: today)
+                                                           group: connection.group, timeZone: timeZone, today: today,
+                                                           previous: connection.previous, database: database)
                 // Nothing in it (holidays, an empty window): a success that changes nothing.
                 guard !result.isEmpty else { return .unchanged(etag: answer.etag, lastModified: answer.lastModified) }
                 return .content(result.snapshot, etag: answer.etag, lastModified: answer.lastModified)

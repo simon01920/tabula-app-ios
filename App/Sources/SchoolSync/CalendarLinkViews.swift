@@ -40,8 +40,8 @@ struct CalendarLinkConnectView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(CalendarLinkSync.self) private var sync
-    /// The connection's random scope: part of every derived ID, never derived from the link.
-    @State private var scope = UUID().uuidString
+    /// The link's hash (`CalendarLinkConnection.scope(for:)`): the same link on a reinstall or a second phone finds its timetable.
+    private var scope: String { CalendarLinkConnection.scope(for: link.url) ?? "" }
     @State private var group: String?
     @State private var result: ICSSchoolCalendarResult?
     @State private var readFailed = false
@@ -121,7 +121,7 @@ struct CalendarLinkConnectView: View {
         .task(id: group) {
             result = nil
             readFailed = false
-            let read = await Self.read(link.calendar, scope: scope, name: name, group: group,
+            let read = await Self.read(link.calendar, scope: scope, name: name, group: group, database: model.database,
                                        timeZone: model.calendarContext.timeZone, today: model.today)
             result = read
             readFailed = read == nil
@@ -176,20 +176,23 @@ struct CalendarLinkConnectView: View {
     }
 
     @concurrent
-    private static func read(_ calendar: ICSSchoolCalendar, scope: String, name: String, group: String?, timeZone: TimeZone,
+    private static func read(_ calendar: ICSSchoolCalendar, scope: String, name: String, group: String?, database: TabulaDatabase?,
+                             timeZone: TimeZone,
                              today: LocalDate) async -> ICSSchoolCalendarResult? {
-        try? CalendarLinkFeed.snapshot(calendar, scope: scope, name: name, group: group, timeZone: timeZone, today: today)
+        // No saved snapshot yet: the database lets a reinstall recognise the lessons it already has.
+        try? CalendarLinkFeed.snapshot(calendar, scope: scope, name: name, group: group, timeZone: timeZone, today: today,
+                                       database: database)
     }
 
     private func count(_ key: String, _ value: Int) -> String {
         model.renderer.format(key: key, arguments: [.integer(Int64(value))])
     }
 
-    // shortcut: the same Replace texts as ShareImportPreview; switch to the counts applySchoolSync will return once feature/edupage has them.
+    /// The Replace message, plus what goes with it: grades and absences of subjects the calendar has no namesake for.
     private var replaceMessage: String {
         let message = replaceText("share.preview.replace.message")
-        guard let id = replaceTarget?.id, let database = model.database else { return message }
-        let impact = TimetableManagement.impact(of: id, in: database)
+        guard let id = replaceTarget?.id, let database = model.database, let snapshot else { return message }
+        let impact = DatabaseMutation.schoolSyncReplaceImpact(snapshot, replacing: id, in: database)
         return ([message]
             + (impact.absences == 0 ? [] : [count("share.preview.replace.absences", impact.absences)])
             + (impact.grades == 0 ? [] : [count("share.preview.replace.grades", impact.grades)])).joined(separator: "\n\n")
