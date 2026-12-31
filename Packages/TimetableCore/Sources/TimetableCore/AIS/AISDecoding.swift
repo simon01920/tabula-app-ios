@@ -38,10 +38,8 @@ public enum AISWeekAnchor: Hashable, Sendable {
     /// The user said the week containing `containing` is odd, for the term `term` (`AISRead.weekTerm` of that time; `nil` the first
     /// time). A timetable of another term throws `weekParityNeeded` so the user is asked again.
     case oddWeek(containing: LocalDate, term: String?)
-    /// Odd = odd ISO calendar week. `SchoolWeekCycle` holds only a reference week, so the cycle is anchored on ISO week 1 of `today`'s
-    /// year; across a 53-week year (2026) weeks after New Year are wrong until the first refresh in the new year re-anchors them.
-    /// shortcut: reference week instead of the model's `isoWeekParity`, upgrade when `SchoolWeekCycle` can carry that anchor.
-    case calendarWeeks(today: LocalDate)
+    /// Odd = odd ISO calendar week, also across a 53-week year (2026: W53 and W01 are both odd).
+    case calendarWeeks
 }
 
 /// The person a connection belongs to, only from the refresh's own proof read (`AiS2.person`, `UIS.person`), compared there with
@@ -449,8 +447,8 @@ enum AISLessons {
             case .oddWeek(let date, let answered)?:
                 if let answered, answered != term { throw .weekParityNeeded }
                 cycle = AISWeekParity.cycle(oddWeek: date)
-            case .calendarWeeks(let today)?:
-                cycle = AISWeekParity.cycle(oddWeek: ISOWeek(year: today.isoWeek.year, week: 1)!.monday)
+            case .calendarWeeks?:
+                cycle = SchoolWeekCycle(length: 2, labels: nil, isoWeekParityOffset: 0)
             }
         }
         return AISRead(subjects: subjects.values.sorted(by: AISText.subjectOrder),
@@ -482,6 +480,10 @@ enum AISLessons {
 
     /// Week of `cycle` that contains `date` (weeks start on Monday, as at Slovak universities).
     static func cycleWeek(of date: LocalDate, in cycle: SchoolWeekCycle) -> Int {
+        if let offset = cycle.isoWeekParityOffset {
+            return WeekParity.cycleWeek(for: WeekParity.representativeISOWeek(containing: date, firstWeekday: .monday), policy: .strict,
+                                        offset: offset, length: cycle.length)
+        }
         let monday = { (d: LocalDate) in d.adding(days: 1 - d.weekday.rawValue) }
         let weeks = monday(cycle.anchorDate).days(to: monday(date)) / 7
         return LocalDate.floorMod(weeks + cycle.anchorWeek - 1, cycle.length) + 1

@@ -109,7 +109,7 @@ struct AISReviewFixTests {
 
     // MARK: M4 the odd week is asked again for a new term; calendar weeks across a 53-week year
 
-    @Test func m4ANewTermAsksAgainAndCalendarWeeksReanchorEachYear() throws {
+    @Test func m4ANewTermAsksAgainAndCalendarWeeksCrossWeek53() throws {
         let winter = #"[{"den":2,"casOd":"10:00","casDo":"11:30","predmetNazov":"F","pravidelnost":"nepárny týždeň","datumOd":"22.09.2026","datumDo":"19.12.2026"}]"#
         let first = try AiS2.decodeTimetable(Self.answer(winter), weeks: .oddWeek(containing: Fixture.date("2026-09-22"), term: nil))
         #expect(first.weekTerm == "2026-09-22")
@@ -129,17 +129,11 @@ struct AISReviewFixTests {
             try UIS.decodeTimetable(Self.answer(uis), weeks: .oddWeek(containing: Fixture.date("2026-09-21"), term: "899"))
         }
         // Calendar weeks: ISO 2026 has 53 weeks, so W53 (28 Dec) and W01 2027 (4 Jan) are both odd.
-        let december = try #require(try AiS2.decodeTimetable(Self.answer(winter), weeks: .calendarWeeks(today: Fixture.date("2026-12-21"))).part.weekCycle)
+        let cycle = try #require(try AiS2.decodeTimetable(Self.answer(winter), weeks: .calendarWeeks).part.weekCycle)
         #expect(ISOWeek.weeksInYear(2026) == 53)
-        #expect(AISLessons.cycleWeek(of: Fixture.date("2026-12-21"), in: december) == 2)  // W52 even
-        #expect(AISLessons.cycleWeek(of: Fixture.date("2026-12-28"), in: december) == 1)  // W53 odd
-        #expect(AISLessons.cycleWeek(of: Fixture.date("2026-10-06"), in: december) == 1)  // W41 odd
-        // Known limit until the next refresh: the December anchor counts on and calls W01 even …
-        #expect(AISLessons.cycleWeek(of: Fixture.date("2027-01-04"), in: december) == 2)
-        // … the first refresh in 2027 re-anchors on W01 2027.
-        let january = try #require(try AiS2.decodeTimetable(Self.answer(winter), weeks: .calendarWeeks(today: Fixture.date("2027-01-05"))).part.weekCycle)
-        #expect(AISLessons.cycleWeek(of: Fixture.date("2027-01-04"), in: january) == 1)
-        #expect(AISLessons.cycleWeek(of: Fixture.date("2027-01-11"), in: january) == 2)
+        for (day, week) in [("2026-10-06", 1), ("2026-12-21", 2), ("2026-12-28", 1), ("2027-01-04", 1), ("2027-01-11", 2)] {
+            #expect(AISLessons.cycleWeek(of: Fixture.date(day), in: cycle) == week, "\(day)")
+        }
     }
 
     // MARK: M5 dates with a zone are converted, never cut off
