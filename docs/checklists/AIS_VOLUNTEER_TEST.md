@@ -27,8 +27,12 @@ Every row: tick it, or write what you saw in `notes.txt`.
       - Response tab: copy everything, paste into `ais2-rozvrh.json`.
 - [ ] A3 Compare the file with the screen and write in `notes.txt`:
       - How many lessons the screen shows in a week, and whether the file has the same number.
+      - Pick one lesson and write its day on screen (e.g. Monday) and the value of `den` (or `dayOfWeek`) for it in the file. This
+        tells whether 1 means Monday or Sunday.
       - Lessons only in **odd or even weeks** (nepárny/párny týždeň): which ones, and what the file says for them (copy the
         field name and value, e.g. `"pravidelnost": "…"`).
+      - Is "odd week" counted by the **calendar week number** (week 41, 43 … of the year) or by the **week of the semester** (1st, 3rd
+        … teaching week)? If the page or your faculty's calendar says, write which, and today's week number on both counts.
       - **Block teaching** or one-off lessons (only on certain dates): which ones, and their dates on screen.
       - A lesson in another building or a room that changed: which one.
       - Is there any **export, calendar or iCal** button in Môj rozvrh? Where?
@@ -45,6 +49,8 @@ Every row: tick it, or write what you saw in `notes.txt`.
       `ais2-upozornenia.json`.
 - [ ] A9 Click the request `apps/get-access-token` (filter `token`). Write its **Request Method** (GET or POST) and the **Status**.
       Do not copy its headers.
+- [ ] A9b Click the request `apps/rozvrh/data` again, open **Cookies** (Chrome: the Cookies tab of the request; Firefox: Cookies).
+      Write only the **names** of the cookies sent (e.g. `JSESSIONID`, `XSRF-TOKEN`, `BIGipServer…`), **never their values**.
 - [ ] A10 Open the **Sources** / **Debugger** tab, open `apps/student/sk/main.js`, search (Ctrl+F / Cmd+F) for
       `retrieveAccessToken`. Is it found? Copy about 200 characters around it into `notes.txt` (this file is public, it holds no
       personal data).
@@ -71,6 +77,8 @@ Every row: tick it, or write what you saw in `notes.txt`.
       - Does `uis-konani.json` list **every** lesson in the range (also the weekly ones), or only the block and one-off ones?
         This decides whether Tabula may cancel a lesson that is missing there.
       - What `daysOff` holds when the range has a day off (copy that part only).
+- [ ] B4b In the Network tab, click the `rozvrhy_view.pl` request, open **Cookies** and write only the cookie **names** (never values).
+      Also: is "odd week" the calendar week number or the semester week (see A3)?
 - [ ] B5 Open the UIS start page (`/auth/`) and search the page source (Ctrl+U, then Ctrl+F) for `rozvrh_student`. Found on the
       start page? If not, on which page (menu path) is the link to your personal timetable?
 - [ ] B6 Repeat A11 and A12 for UIS (reload the address from B2). With the second factor and "safe device" ticked: what is asked

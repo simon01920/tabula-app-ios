@@ -323,7 +323,7 @@ footer's view name must match `timetable.view.grid`.
 - ro: the setup steps use Apple's "Configurări" for the iPhone Settings app; older strings say "Setări" (reviewer decides).
 
 ### AIS / UIS university sync (2026-12-31)
-5 new keys `ais.error.*` (errors of the AiS2 and UIS connection: request not on the read-only list, sign-in ended, system not
-answering, unknown answer, odd/even weeks), model-authored for 11 languages (`sr-Latn` derived), all `needs_review`.
+6 new keys `ais.error.*` (errors of the AiS2 and UIS connection: request not on the read-only list, sign-in ended, system not
+answering, unknown answer, odd/even weeks, signed in as another student or study), model-authored for 11 languages (`sr-Latn` derived), all `needs_review`.
 Check: "odd/even week" uses the words students know (sk "nepárny/párny", cs "lichý/sudý", pl "nieparzysty/parzysty",
 ja "奇数週/偶数週", zh "单周/双周"); "university system" stays generic because the product name differs (AiS2 or UIS).
