@@ -28,6 +28,38 @@ struct EduPageTimetableTests {
         ["id": "3", "period": "3", "name": "3.", "starttime": "09:50", "endtime": "10:35"],
     ] }
 
+    /// The `pick`-th group of every division of a class, as a selection stores it.
+    static func groups(_ base: EduPageBase, _ classID: String, pick: Int) -> [String: String] {
+        Dictionary(uniqueKeysWithValues: base.divisionKeys(ofClass: classID).compactMap { entry in
+            entry.division.groups.indices.contains(pick) ? (entry.key, entry.division.groups[pick].name) : nil
+        })
+    }
+
+    /// Point 4: groups are stored per division; equal names in two divisions do not mix; a group that is gone is asked again.
+    @Test func groupsArePerDivisionAndAGoneGroupAsksAgain() throws {
+        func version(groupName: String) -> Data {
+            Self.base([
+                "periods": Self.periods,
+                "classes": [["id": "7", "name": "2.B"]],
+                "groups": [["id": "a1", "name": "Group 1", "classid": "7"], ["id": "a2", "name": "Group 2", "classid": "7"],
+                           ["id": "b1", "name": groupName, "classid": "7"], ["id": "b2", "name": "Group 2", "classid": "7"]],
+                "divisions": [["id": "A", "classid": "7", "groupids": ["a1", "a2"]], ["id": "B", "classid": "7", "groupids": ["b1", "b2"]]],
+                "subjects": [["id": "m", "name": "Maths"], ["id": "e", "name": "English"]],
+                "lessons": [["id": "L1", "subjectid": "m", "classids": ["7"], "groupids": ["a1"]], ["id": "L2", "subjectid": "e", "classids": ["7"], "groupids": ["b2"]]],
+                "cards": [["id": "x", "lessonid": "L1", "period": "1", "days": "1"], ["id": "y", "lessonid": "L2", "period": "2", "days": "1"]],
+            ])
+        }
+        let base = try EduPageBase(answer: version(groupName: "Group 1"))
+        #expect(base.divisionKeys(ofClass: "7").map(\.key) == ["Group 1|Group 2", "Group 1|Group 2#2"])
+        // Group 1 in the first division, Group 2 in the second: Maths (a1) and English (b2), not a2 or b1.
+        let selection = EduPageBase.Selection(className: "2.B", groups: ["Group 1|Group 2": "Group 1", "Group 1|Group 2#2": "Group 2"])
+        let lessons = try base.snapshot(school: Self.school, selection: selection, today: Self.today).0.timetable!.lessons
+        #expect(lessons.map(\.subjectID).sorted() == ["English", "Maths"])
+        let renamed = try EduPageBase(answer: version(groupName: "Group 3"))
+        #expect(throws: EduPageError.groupsChanged) { try renamed.snapshot(school: Self.school, selection: selection, today: Self.today) }
+        #expect(throws: EduPageError.groupsChanged) { try renamed.check(selection) }
+    }
+
     // MARK: School input
 
     @Test func schoolInput() throws {
@@ -124,10 +156,9 @@ struct EduPageTimetableTests {
         let divisions = base.divisions(ofClass: "c1")
         #expect(divisions.map { $0.groups.map(\.name) } == [["1.skupina", "2.skupina"], ["1.sk-etv", "2.sk-etv"], ["etv", "nbv1", "nbv2"],
                                                             ["ch 1", "ch 2", "d"], ["etv1", "etv2"]])
-        let first = Set(divisions.compactMap { $0.groups.first?.name })
-        let second = Set(divisions.compactMap { $0.groups.dropFirst().first?.name })
-        let (a, leftOut) = try base.snapshot(school: Self.school, selection: .init(className: "1.A", groupNames: first), today: Self.today)
-        let (b, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.A", groupNames: second), today: Self.today)
+        let first = Self.groups(base, "c1", pick: 0), second = Self.groups(base, "c1", pick: 1)
+        let (a, leftOut) = try base.snapshot(school: Self.school, selection: .init(className: "1.A", groups: first), today: Self.today)
+        let (b, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.A", groups: second), today: Self.today)
         let (none, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.A"), today: Self.today)
         #expect(leftOut == EduPageBase.LeftOut())
         #expect(a.timetable?.lessons.count == 31 && none.timetable?.lessons.count == 18)
@@ -140,8 +171,8 @@ struct EduPageTimetableTests {
         #expect(Set(a.timetable!.lessons.map(\.externalID)).count == a.timetable!.lessons.count)
         #expect(a.subjects.map(\.externalID) == a.subjects.map(\.name))
         // A lesson for both classes is in both.
-        let otherGroups = Set(base.divisions(ofClass: "c2").compactMap { $0.groups.first?.name })
-        let (other, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.B", groupNames: otherGroups), today: Self.today)
+        let (other, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.B", groups: Self.groups(base, "c2", pick: 0)),
+                                           today: Self.today)
         let shared = Set(a.timetable!.lessons.map(\.externalID)).intersection(other.timetable!.lessons.map(\.externalID))
         #expect(!shared.isEmpty)
         #expect(throws: EduPageError.classNotFound) { try base.snapshot(school: Self.school, selection: .init(className: "zz"), today: Self.today) }
@@ -153,7 +184,7 @@ struct EduPageTimetableTests {
         let group = try #require(base.classes.first)
         #expect(base.weeks.count == 5) // five named weeks, every card in all of them: no cycle
         let division = try #require(base.divisions(ofClass: group.id).first)
-        let (snapshot, leftOut) = try base.snapshot(school: Self.school, selection: .init(className: group.name, groupNames: [division.groups[0].name]),
+        let (snapshot, leftOut) = try base.snapshot(school: Self.school, selection: .init(className: group.name, groups: Self.groups(base, group.id, pick: 0)),
                                                    today: Self.today)
         #expect(snapshot.timetable?.weekCycle == nil && leftOut.unsupportedWeeks == 0)
         #expect(snapshot.timetable?.lessons.count == 11)
@@ -165,8 +196,7 @@ struct EduPageTimetableTests {
     @Test func endToEndIntoTheDatabase() throws {
         let base = try EduPageBase(answer: Self.fixture("school-a-tt"))
         let dated = try EduPageDated(answer: Self.fixture("school-a-cur"))
-        let chosen = Set(base.divisions(ofClass: "c1").compactMap { $0.groups.first?.name })
-        let selection = EduPageBase.Selection(className: "1.A", groupNames: chosen)
+        let selection = EduPageBase.Selection(className: "1.A", groups: Self.groups(base, "c1", pick: 0))
         #expect(base.detectWeek([dated], selection: selection, today: Self.today) == .notNeeded)
         let (snapshot, _) = try base.snapshot(school: Self.school, selection: selection, today: Self.today)
         let range = LocalDateRange(start: Self.today, end: Self.today.adding(days: 13))
@@ -187,7 +217,7 @@ struct EduPageTimetableTests {
         let tuesday = resolver.day(Fixture.date("2026-12-15")).entries
         #expect(tuesday.filter { $0.status == .cancelled }.count == 3)
         // The resolved Monday equals the dated Monday of the user's groups.
-        let names = base.groupNames(base.resolve(selection)!)
+        let names = base.groupNames(try base.resolve(selection))
         let mondayItems = dated.items.filter { $0.date == Self.today && $0.kind == .lesson && $0.groupNames.contains { names.contains($0) } }
         let resolved = resolver.day(Self.today).entries.filter { $0.status != .cancelled }
         #expect(resolved.count == mondayItems.count)
@@ -281,7 +311,7 @@ struct EduPageTimetableTests {
                           ["id": p + "c", "lessonid": p + "L2", "period": "2", "days": "01"]],
             ])
         }
-        let selection = EduPageBase.Selection(className: "2.B", groupNames: ["Group 1"])
+        let selection = EduPageBase.Selection(className: "2.B", groups: ["Group 1|Group 2": "Group 1"])
         let old = try EduPageBase(answer: version("*")).snapshot(school: Self.school, selection: selection, today: Self.today).0
         let new = try EduPageBase(answer: version("-9")).snapshot(school: Self.school, selection: selection, today: Self.today).0
         #expect(old == new && old.timetable?.lessons.count == 3)
@@ -306,7 +336,7 @@ struct EduPageTimetableTests {
         ])
         let start = Date()
         let decoded = try EduPageBase(answer: base)
-        let (snapshot, _) = try decoded.snapshot(school: Self.school, selection: .init(className: "Class 0", groupNames: ["Group 0"]), today: Self.today)
+        let (snapshot, _) = try decoded.snapshot(school: Self.school, selection: .init(className: "Class 0", groups: ["Group 0|Group 1": "Group 0"]), today: Self.today)
         #expect(snapshot.timetable?.lessons.isEmpty == false)
         #expect(Date().timeIntervalSince(start) < 10)
     }
@@ -342,7 +372,8 @@ struct EduPageTimetableTests {
         let cards: [[String: Any]] = [["id": "a", "lessonid": "L1", "period": "1", "days": "1", "weeks": "10"],
                                       ["id": "b", "lessonid": "L2", "period": "1", "days": "1", "weeks": "01"]]
         let base = try EduPageBase(answer: Self.smallBase(weeks: ["A", "B"], cards: cards))
-        var selection = EduPageBase.Selection(className: "2.B", weekAnchor: .init(date: Fixture.date("2026-12-07"), week: 2))
+        // Connecting across the year boundary: the weeks fit the printed week number only, so the cycle goes by it.
+        var selection = EduPageBase.Selection(className: "2.B")
         let dated = try Self.dated([Self.item("2026-12-21", "1", "p"), Self.item("2026-12-28", "1", "m"), Self.item("2027-01-04", "1", "m")])
         let found = base.detectWeek([dated], selection: selection, today: Self.today)
         #expect(found == .found(.init(date: Fixture.date("2026-12-21"), week: 2, isoWeekParityOffset: 0)))
@@ -357,14 +388,40 @@ struct EduPageTimetableTests {
         func subject(_ date: String) -> [String] { resolver.day(Fixture.date(date)).entries.map(\.subject.name) }
         #expect(subject("2026-12-21") == ["Physics"] && subject("2026-12-28") == ["Maths"] && subject("2027-01-04") == ["Maths"])
         #expect(subject("2027-01-11") == ["Physics"])
-        // Later weeks that fit the calendar weeks keep them; without the year boundary a reference week stays a reference week.
-        let plain = try Self.dated([Self.item("2027-01-11", "1", "p"), Self.item("2027-01-18", "1", "m")])
-        #expect(base.refreshed(selection, dated: [plain], today: Self.today) == selection)
-        let counted = EduPageBase.Selection(className: "2.B", weekAnchor: .init(date: Fixture.date("2027-01-11"), week: 1))
-        #expect(base.refreshed(counted, dated: [plain], today: Self.today).weekAnchor == .init(date: Fixture.date("2027-01-11"), week: 2))
         // Weeks that fit neither: the selection is kept as it was.
         let none = try Self.dated([Self.item("2027-01-11", "1", "p"), Self.item("2027-01-18", "1", "p")])
         #expect(base.refreshed(selection, dated: [none], today: Self.today) == selection)
+    }
+
+    /// Point 6: a school counting weeks on (reference week) restarts its A/B after W53. The refresh finds the school one week
+    /// off: the cycle stays, the lessons move from today on (`weekShift`), and no past week changes.
+    @Test func aCorrectedWeekMovesOnlyTheFuture() throws {
+        let cards: [[String: Any]] = [["id": "a", "lessonid": "L1", "period": "1", "days": "1", "weeks": "10"],
+                                      ["id": "b", "lessonid": "L2", "period": "1", "days": "1", "weeks": "01"]]
+        let base = try EduPageBase(answer: Self.smallBase(weeks: ["A", "B"], cards: cards))
+        let connected = EduPageBase.Selection(className: "2.B", weekAnchor: .init(date: Fixture.date("2026-12-07"), week: 1))
+        let first = try base.snapshot(school: Self.school, selection: connected, today: Fixture.date("2026-12-07")).0
+        var clock = TestClock()
+        let id = SchoolSyncPlanner.timetableID(source: first.source, scope: first.scope)
+        var db = try SchoolSyncPlannerTests.sync(nil, first, into: SchoolSyncPlannerTests.empty, clock: &clock)
+        func shown(_ db: TabulaDatabase, _ dates: [String]) throws -> [String] {
+            let resolver = try #require(ScheduleResolver(database: db, timetableID: id, context: Self.context))
+            return dates.map { "\($0) " + resolver.day(Fixture.date($0)).entries.map(\.subject.name).joined(separator: ",") }
+        }
+        let past = ["2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28"]
+        let before = try shown(db, past)
+        #expect(before == ["2026-12-07 Maths", "2026-12-14 Physics", "2026-12-21 Maths", "2026-12-28 Physics"])
+        // After New Year the school says 4 and 11 January are weeks B and A: counting on would make them A and B.
+        let today = Fixture.date("2027-01-04")
+        let dated = try Self.dated([Self.item("2027-01-04", "1", "p"), Self.item("2027-01-11", "1", "m")])
+        let corrected = base.refreshed(connected, dated: [dated], today: today)
+        #expect(corrected.weekAnchor == connected.weekAnchor && corrected.weekShift == 1)
+        let second = try base.snapshot(school: Self.school, selection: corrected, today: today).0
+        #expect(second.timetable?.weekCycle == first.timetable?.weekCycle?.withLabels(["B", "A"]))
+        let plan = try SchoolSyncPlanner.plan(previous: first, current: second, database: db, timetableID: id, confirmed: true, today: today)
+        db = try SchoolSyncPlannerTests.apply(plan, to: db, clock: &clock)
+        #expect(try shown(db, past) == before)
+        #expect(try shown(db, ["2027-01-04", "2027-01-11", "2027-01-18"]) == ["2027-01-04 Physics", "2027-01-11 Maths", "2027-01-18 Physics"])
     }
 
     // MARK: Changes (hand-written)
@@ -456,6 +513,10 @@ struct EduPageTimetableTests {
         let list = Data(("eqz:" + Data(#"{"r":{"regular":{"timetables":[]},"asklogin":true}}"#.utf8).base64EncodedString()).utf8)
         #expect(try EduPageTimetableList(answer: list).availability(today: Self.today) == .signInRequired)
     }
+}
+
+extension SchoolWeekCycle {
+    func withLabels(_ labels: [String]?) -> SchoolWeekCycle { var copy = self; copy.labels = labels; return copy }
 }
 
 extension EduPageTimetableList.Availability {

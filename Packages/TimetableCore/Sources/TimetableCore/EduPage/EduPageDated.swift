@@ -62,7 +62,7 @@ extension EduPageBase {
     /// The items of the class and the user's groups, with the subject named (`subjectID` = name, `nil` when unknown). Items
     /// naming only groups the class does not have are left out.
     func userItems(_ dated: [EduPageDated], selection: Selection) -> [EduPageDated.Item] {
-        guard let chosen = resolve(selection) else { return [] }
+        guard let chosen = try? resolve(selection) else { return [] }
         let names = groupNames(chosen)
         return dated.flatMap(\.items).filter { item in
             (item.classIDs.isEmpty || item.classIDs.contains(chosen.classID))
@@ -82,7 +82,7 @@ extension EduPageBase {
 
     /// Which week of the cycle the dated weeks are, from the lessons that differ between weeks.
     public func detectWeek(_ dated: [EduPageDated], selection: Selection, today: LocalDate) -> WeekDetection {
-        guard let chosen = resolve(selection) else { return .notNeeded }
+        guard let chosen = try? resolve(selection) else { return .unclear }
         let alternating = placements(chosen, term: term(selection, today: today)).lessons.filter { $0.cycleWeeks != nil }
         guard let length = cycleLength, !alternating.isEmpty else { return .notNeeded }
         let weekStart = RotationResolver(scheme: .none, firstWeekday: .monday)

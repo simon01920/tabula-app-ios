@@ -45403,6 +45403,90 @@
         }
       }
     },
+    "edupage.error.groupsChanged" : {
+      "comment" : "EduPage: a group the user chose (for example 1st group, ethics) is no longer in the school's timetable; the user picks the groups again. Group = part of a class (Slovak: skupina).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupiny vaší třídy se ve škole změnily. Vyberte své skupiny znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Gruppen deiner Klasse haben sich an der Schule geändert. Wähle deine Gruppen erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The groups of your class have changed at school. Choose your groups again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les groupes de ta classe ont changé à l’école. Choisis à nouveau tes groupes."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az osztályod csoportjai megváltoztak az iskolában. Válaszd ki újra a csoportjaidat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校でクラスのグループが変わりました。グループをもう一度選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupy twojej klasy zmieniły się w szkole. Wybierz swoje grupy ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupele clasei tale s-au schimbat la școală. Alege din nou grupele tale."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupiny vašej triedy sa v škole zmenili. Vyberte svoje skupiny znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Групе вашег одељења су се у школи промениле. Поново изаберите своје групе."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupe vašeg odeljenja su se u školi promenile. Ponovo izaberite svoje grupe."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Групи вашого класу в закладі змінилися. Виберіть свої групи знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你班级的分组在学校发生了变化。请重新选择你的分组。"
+          }
+        }
+      }
+    },
     "edupage.error.invalidSchool" : {
       "comment" : "EduPage connection error: the school field is not an EduPage school name or address. 'myschool' is an example name; keep it as it is.",
       "extractionState" : "manual",

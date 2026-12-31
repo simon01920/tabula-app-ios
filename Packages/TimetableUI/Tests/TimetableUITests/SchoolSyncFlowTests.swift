@@ -173,12 +173,30 @@ struct EduPageFlowTests {
         #expect(requests.count == 2) // 14–20 and 21–27 December
         let (snapshot, leftOut) = try flow.snapshot(today: today, dated: [try fixture("school-a-cur")])
         #expect(leftOut.unplaced == 0 && snapshot.changes?.items.isEmpty == false)
-        #expect(flow.selection?.className == "1.A" && flow.selection?.groupNames.contains("1.skupina") == true)
+        #expect(flow.selection?.className == "1.A" && flow.selection?.groups["1.skupina|2.skupina"] == "1.skupina")
         // A week that could not be read: no changes this time (nothing is deleted for days that were not read).
         let (partial, partialLeft) = try flow.snapshot(today: today, dated: [try fixture("school-a-cur"), Data("<html>".utf8)])
         #expect(partial.changes == nil && partialLeft.unreadableChanges == 1)
         let counts = try EduPageFlow.preview(snapshot, database: SampleScenarios.secondary().database).get()
         #expect(counts[.lessons]?.added == snapshot.timetable?.lessons.count)
+    }
+
+    /// A later read whose chosen group is gone asks for the groups again (never silently fewer lessons); equal group names in
+    /// two divisions are kept apart by the division key.
+    @Test func goneGroupsAreAskedAgain() throws {
+        var flow = EduPageFlow()
+        flow.schoolInput = "school-a"
+        _ = flow.submitSchool()
+        _ = flow.received(list: try fixture("school-a-list"), today: today)
+        let answer = try fixture("school-a-tt")
+        flow.received(timetable: answer)
+        flow.chooseClass("c1")
+        let first = flow.divisions[0]
+        flow.setGroup(first.groups[0].id, in: first)
+        #expect(flow.group(in: first) == first.groups[0].id && flow.group(in: flow.divisions[1]) == nil)
+        let renamed = Data(String(decoding: answer, as: UTF8.self).replacingOccurrences(of: "\"1.skupina\"", with: "\"Group I\"").utf8)
+        flow.received(timetable: renamed)
+        #expect(flow.step == .chooseGroups && flow.error == .groupsChanged && flow.selection?.groups.isEmpty == true)
     }
 
     @Test func privateAndNothingPublished() throws {

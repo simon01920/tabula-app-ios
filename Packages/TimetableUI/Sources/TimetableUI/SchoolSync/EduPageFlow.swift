@@ -90,7 +90,14 @@ public struct EduPageFlow: Sendable {
     public mutating func received(timetable answer: Data) {
         guard let base = record({ try EduPageBase(answer: answer) }) else { return }
         self.base = base
-        if let id = classID, base.classes.contains(where: { $0.id == id }) {
+        if let id = classID, base.classes.contains(where: { $0.id == id }), let selection {
+            // A refresh whose groups are gone asks again instead of reading fewer lessons.
+            if (try? base.check(selection)) == nil {
+                error = .groupsChanged
+                self.selection?.groups = [:]
+                step = .chooseGroups
+                return
+            }
             step = base.divisions(ofClass: id).isEmpty ? .preview : .chooseGroups
         } else {
             selection = nil
@@ -117,16 +124,19 @@ public struct EduPageFlow: Sendable {
         step = base.divisions(ofClass: id).isEmpty ? .preview : .chooseGroups
     }
 
+    func key(of division: EduPageBase.Division) -> String? {
+        classID.flatMap { base?.divisionKeys(ofClass: $0).first { $0.division == division }?.key }
+    }
+
     /// The group chosen in a division; `nil` = "None".
     public func group(in division: EduPageBase.Division) -> String? {
-        division.groups.first { selection?.groupNames.contains($0.name) == true }?.id
+        guard let key = key(of: division), let name = selection?.groups[key] else { return nil }
+        return division.groups.first { $0.name == name }?.id
     }
 
     public mutating func setGroup(_ groupID: String?, in division: EduPageBase.Division) {
-        guard var selection else { return }
-        selection.groupNames.subtract(division.groups.map(\.name))
-        if let group = division.groups.first(where: { $0.id == groupID }) { selection.groupNames.insert(group.name) }
-        self.selection = selection
+        guard let key = key(of: division) else { return }
+        selection?.groups[key] = division.groups.first { $0.id == groupID }?.name
     }
 
     /// Picks the term when the timetable has several (index into `base.terms`); without a pick it follows the date.
