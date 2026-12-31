@@ -14,6 +14,9 @@
 // that say nothing was changed), settings (one pushed page). No UTType is declared: the file is shared and picked as
 // plain data and validated on import (`.data` picker), so a wrong file gets "This file isn't a Tabula backup".
 // Attachment files are not in a backup (BackupArchive format 1): the footer says so (RISKS #56).
+// Privacy (DATA_MAP G5): the footer says the file holds grades and absences and is not encrypted. The export file in the
+// temporary folder is protected `completeUnlessOpen` (unreadable while locked, except by a share already reading it)
+// and removed when the page closes and before a new one is written, so no readable copy stays behind.
 // APIs: ShareLink(item:label:) (URL is Transferable, iOS 16), View.fileImporter(isPresented:allowedContentTypes:
 //       onCompletion:) (security-scoped URL, ENVIRONMENT §22), View.confirmationDialog(_:isPresented:titleVisibility:
 //       presenting:actions:message:), View.alert(_:isPresented:presenting:actions:message:), UTType.data.
@@ -86,6 +89,7 @@ struct SettingsBackupView: View {
         .readableWidth()   // one readable column on wide screens (ADAPTIVE_LAYOUT.md)
         .navigationTitle(Text("settings.backup.title"))
         .task { await prepareExport() }
+        .onDisappear { removeExportFiles() }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.data]) { pick($0) }
         .confirmationDialog(Text("settings.backup.mode.title"), isPresented: isPresented($picked),
                             titleVisibility: .visible, presenting: picked) { backup in
@@ -118,12 +122,21 @@ struct SettingsBackupView: View {
         let day = model.today
         let name = String(format: "Tabula %04d-%02d-%02d.%@", day.year, day.month, day.day, BackupFolder.fileExtension)
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        removeExportFiles()
         do {
-            try BackupArchive.make(from: database, createdAt: model.now).encoded().write(to: url, options: .atomic)
+            try BackupArchive.make(from: database, createdAt: model.now).encoded()
+                .write(to: url, options: [.atomic, .completeFileProtectionUnlessOpen])
             exportURL = url
         } catch {
             exportFailed = true
         }
+    }
+
+    /// Deletes every export file in the temporary folder (also ones left by a crash or an older build).
+    private func removeExportFiles() {
+        let temp = FileManager.default.temporaryDirectory
+        let items = (try? FileManager.default.contentsOfDirectory(at: temp, includingPropertiesForKeys: nil)) ?? []
+        for item in items where item.pathExtension == BackupFolder.fileExtension { try? FileManager.default.removeItem(at: item) }
     }
 
     // MARK: Restore

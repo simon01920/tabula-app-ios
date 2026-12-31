@@ -7,12 +7,16 @@
 // Atomicity: the bytes are copied/written into a staging folder on the same volume, stamped, then the whole folder is
 // renamed to `<UUID>` (`FileManager.moveItem` = rename(2) on one volume), so a crash leaves either no folder or a
 // complete one; abandoned staging folders are removed by the next cleanup.
-// File protection: `.completeUntilFirstUserAuthentication` on folders and files (iOS/watchOS; readable by background
-// refresh after the first unlock, like the database). Backup: nothing is excluded, so attachments are in device
+// File protection: `.completeUnlessOpen` on folders and files (iOS/watchOS, since 2026-12-31): unreadable while the
+// device is locked. Nothing outside the open app reads attachments (widgets, watch, reminders and background refresh use
+// the database and the snapshots only); a copy-in still running when the device locks keeps its open file, and the
+// cleanup only removes files, which needs no key. iCloud Backup still saves them while locked (Apple Platform Security,
+// "iCloud Backup security": per-file keys of classes not readable while locked are wrapped with the iCloud Backup
+// keybag). Older files keep the class they were written with. Backup: nothing is excluded, so attachments are in device
 // backups together with the database (Apple, "Optimizing your app's data for iCloud backup": only purgeable data
 // should be excluded; attachments are user data).
 // APIs: FileManager.copyItem/moveItem/removeItem/createDirectory/attributesOfItem/setAttributes/contentsOfDirectory,
-//       FileAttributeKey.protectionKey + FileProtectionType.completeUntilFirstUserAuthentication (iOS 5),
+//       FileAttributeKey.protectionKey + FileProtectionType.completeUnlessOpen (iOS 5),
 //       Data.write(to:options: .atomic). Docs checked 2026-10-10 (docs/ENVIRONMENT.md §22).
 import Foundation
 import TimetableCore
@@ -273,10 +277,10 @@ public actor FileAttachmentStore: AttachmentStore {
         Self.protect(url)
     }
 
-    /// Sets `.completeUntilFirstUserAuthentication` where data protection exists (no-op elsewhere / on failure).
+    /// Sets `.completeUnlessOpen` where data protection exists (no-op elsewhere / on failure).
     private static func protect(_ url: URL) {
         #if os(iOS) || os(watchOS)
-        try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication],
+        try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.completeUnlessOpen],
                                                ofItemAtPath: url.path)
         #endif
     }

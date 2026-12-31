@@ -75,19 +75,18 @@ struct HealthStatusIcon: View {
     }
 }
 
-// MARK: - Links (placeholders)
+// MARK: - Links
 
 /// Targets of the About & Feedback rows.
 ///
-/// PLACEHOLDERS (L4): there is no support mailbox, privacy page or App Store listing yet (paid account deferred,
-/// docs/RISKS.md). Replace the three constants before TestFlight. The Rate row is absent while `reviewURL` is `nil`
-/// (field rule: a row with nothing to show is not shown); set it to
+/// Mailbox and privacy page are the website's (tabula-web: footer contact address, `/privacy/`). The Rate row is absent
+/// while `reviewURL` is `nil` (field rule: a row with nothing to show is not shown); set it to
 /// `https://apps.apple.com/app/id<APP_ID>?action=write-review` once the app has an App Store ID.
 enum AppLinks {
-    /// PLACEHOLDER mailbox (the reserved `.invalid` top-level domain never resolves).
-    static let feedbackEmail = "feedback@tabula-app.invalid"
-    /// PLACEHOLDER privacy policy page.
-    static let privacyPolicyURL = URL(string: "https://tabula-app.invalid/privacy")
+    /// The website's contact address (Cloudflare Email Routing; DATA_MAP F13).
+    static let feedbackEmail = "tabula@simondev.app"
+    /// The website's privacy page (trailing slash: `/privacy` answers with a redirect).
+    static let privacyPolicyURL = URL(string: "https://tabula.simondev.app/privacy/")
     /// PLACEHOLDER until the App Store listing exists.
     static let reviewURL: URL? = nil
 
