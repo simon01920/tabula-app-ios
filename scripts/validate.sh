@@ -161,8 +161,8 @@ else
   printf 'WARN %s\n' "translation review export is STALE: run python3 scripts/l10n-review-export.py and commit docs/localization/review/"
 fi
 
-step "CI helper self-tests (macOS-job path gate, simulator picker)"
-for helper in ci_paths.py sim_pick.py; do
+step "Helper self-tests (macOS-job path gate, simulator picker, MAIS page cleaner)"
+for helper in ci_paths.py sim_pick.py clean-mais-page.py; do
   if python3 -B "$REPO_ROOT/scripts/$helper" --self-test >"$TMP/$helper.log" 2>&1; then
     ok "$helper --self-test: $(tail -1 "$TMP/$helper.log")"
   else

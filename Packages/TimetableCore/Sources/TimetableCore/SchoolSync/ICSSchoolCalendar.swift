@@ -199,7 +199,8 @@ public struct ICSSchoolCalendar: Sendable {
             // Only exams in the file (an exam window): the lessons were not read, so they stay as they are.
             timetable: lessons.lessons.isEmpty ? nil : SchoolTimetable(periods: [], days: Weekday.workweek.union(lessons.lessons.map(\.weekday)),
                                                                        weekCycle: lessons.cycle, lessons: lessons.lessons, range: window),
-            exams: SchoolPart(items: exams.values.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }, range: window))
+            // No exam in the file: not read (an empty part would ask the user about a "suspicious" answer every time).
+            exams: exams.isEmpty ? nil : SchoolPart(items: exams.values.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }, range: window))
         return ICSSchoolCalendarResult(snapshot: snapshot, notices: expansion.notices, otherGroups: otherGroups)
     }
 

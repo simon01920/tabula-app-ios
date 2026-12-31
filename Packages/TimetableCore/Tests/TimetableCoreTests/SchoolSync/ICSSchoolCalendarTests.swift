@@ -54,9 +54,9 @@ struct ICSSchoolCalendarTests {
     // An export shaped like a MAIS one (UNIPO style: group in DESCRIPTION, floating times, a holiday cut out by EXDATE).
     static let groupsSample = calendar([
         event("Jazyk 1 (1XX/KJ1/22) - Seminár", "20260921T080000", "20260921T094000", rule: "FREQ=WEEKLY;WKST=MO;UNTIL=20261214T094000;BYDAY=MO",
-              extra: ["DESCRIPTION:2. skupina", "CATEGORIES:Rozvrh", "LOCATION:Ulica 1\\, 202 Aa (202 Aa)"]),
+              extra: ["DESCRIPTION:2. skupina", "CATEGORIES:Rozvrh", "LOCATION:Ulica 1\\, 101 Xx (101 Xx)"]),
         event("Jazyk 1 (1XX/KJ1/22) - Seminár", "20260922T080000", "20260922T094000", rule: "FREQ=WEEKLY;WKST=TU;UNTIL=20261215T094000;BYDAY=TU",
-              extra: ["DESCRIPTION:1. skupina", "LOCATION:Ulica 1\\, 202 Aa (202 Aa)"]),
+              extra: ["DESCRIPTION:1. skupina", "LOCATION:Ulica 1\\, 101 Xx (101 Xx)"]),
         event("Informatika 1 (9XX/IT1/22) - Cvičenie", "20260922T155500", "20260922T173000",
               rule: "FREQ=WEEKLY;WKST=TU;UNTIL=20270511T173000;BYDAY=TU",
               extra: ["EXDATE:20261222T155500,20261229T155500,20270105T155500", "DESCRIPTION:Bc. Jana Vzorová"]),
@@ -82,7 +82,7 @@ struct ICSSchoolCalendarTests {
         // Dec 22 … Jan 5 are left out: two runs, no lesson in the holes.
         #expect(lessons.map { "\($0.validity!.start)…\($0.validity!.end)" } == ["2026-09-22…2026-12-15", "2027-01-12…2027-05-11"])
         #expect(lessons.allSatisfy { $0.teacher == "Bc. Jana Vzorová" && $0.lessonType == .tutorial })
-        #expect(ICSSchoolText.teacher("Hurt - uč. 8220, Ráz - uč. 8225") == nil)
+        #expect(ICSSchoolText.teacher("Alfa - uč. 101, Beta - uč. 102") == nil)
         #expect(ICSSchoolText.teacher("07:15 - 07:50 hod.") == nil)
         #expect(ICSSchoolText.group("2. skupina") == "2. skupina" && ICSSchoolText.group("skupina B") == "skupina B")
         #expect(ICSSchoolText.group("cvičenie s KB") == nil)
