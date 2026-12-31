@@ -141,7 +141,8 @@ struct MAISTests {
         #expect(throws: MAISError.pageChanged) { try flow.read(Self.ok(Data(renamed.utf8))) }
         #expect(throws: MAISError.notAllowed) { try flow.read(Self.ok(Self.page(), url: URL(string: "https://evil.example/rozvrhy.mais")!)) }
         #expect(throws: MAISError.notAllowed) { try flow.read(Self.ok(Self.page(), url: URL(string: "http://student.unipo.sk/maisportal/rozvrhy.mais")!)) }
-        #expect(throws: MAISError.noTimetable) { try MAISTimetableFlow(university: MAISUniversity.all.first { $0.id == "truni" }!).start() }
+        var trnava = MAISTimetableFlow(university: MAISUniversity.all.first { $0.id == "truni" }!)
+        #expect(throws: MAISError.noTimetable) { try trnava.start() }
         // Choosing something that was not offered.
         _ = try flow.read(Self.ok(Self.page()))
         #expect(throws: MAISError.notAllowed) { try flow.choose(["99"]) }
@@ -208,7 +209,7 @@ struct MAISTests {
         SUMMARY:Jazykové kompetencie 1 (1XX/KJK1/22) - Seminár\r
         DESCRIPTION:2. skupina\r
         CATEGORIES:Rozvrh\r
-        LOCATION:Ulica 1\\, 202 Aa (202 Aa)\r
+        LOCATION:Ulica 1\\, 101 Xx (101 Xx)\r
         DTSTART:20260921T080000\r
         DTEND:20260921T094000\r
         RRULE:FREQ=WEEKLY;WKST=MO;UNTIL=20261214T094000;BYDAY=MO\r
@@ -217,7 +218,7 @@ struct MAISTests {
         UID:1798723141762-1\r
         SUMMARY:Úvod do štúdií (1XX/KUS/22) - Seminár\r
         DESCRIPTION:1. skupina\r
-        LOCATION:Ulica 1\\, 162 Aa (162 Aa)\r
+        LOCATION:Ulica 1\\, 102 Xx (102 Xx)\r
         DTSTART:20260922T104000\r
         DTEND:20260922T112500\r
         RRULE:FREQ=WEEKLY;WKST=TU;UNTIL=20261215T112500;BYDAY=TU\r
@@ -252,11 +253,17 @@ struct MAISTests {
                 + "LOCATION:\(room)\r\nRRULE:FREQ=WEEKLY;WKST=TH;UNTIL=\(day)T\(to)00;BYDAY=TH\r\nEND:VEVENT\r\n"
         }
         let body = [
-            event(1, "Taktika\\, 6/1\\,2 G11cX\\, G11aX\\, G11bX - C", "20270107", "0800", "1115", room: "4109"),
-            event(2, "Taktika\\, 6/3 G11cX\\, G11aX\\, G11bX - C", "20270114", "0800", "1115", room: "4109"),
-            event(3, "Taktika\\, 6/4 G11aX - C", "20270121", "0800", "1115", room: "4109"),
-            event(4, "Telesná výchova I\\, 1/14 G14aY - C", "20270114", "1130", "1300", room: "Telocvičňa 1"),
-            event(5, "Anglický jazyk I\\, Priebežný test 2 G11cX\\, G11aX - P", "20270115", "0945", "1115", room: "8220"),
+            event(1, "Taktika\\, 6/1\\,2 G11cX\\, G11aX\\, G11bX - C", "20270107", "0800", "1115", room: "R101"),
+            event(2, "Taktika\\, 6/3 G11cX\\, G11aX\\, G11bX - C", "20270114", "0800", "1115", room: "R101"),
+            event(3, "Taktika\\, 6/4 G11aX - C", "20270121", "0800", "1115", room: "R101"),
+            event(4, "Telesná výchova I\\, 1/14 G14aY - C", "20270114", "1130", "1300", room: "Telocvičňa X"),
+            event(5, "Anglický jazyk I\\, Priebežný test 2 G11cX\\, G11aX - P", "20270115", "0945", "1115", room: "R102"),
+            // The chosen group after character 100 of the title.
+            event(6, "Taktika\\, 6/5 " + (20..<50).map { "G\($0)aX" }.joined(separator: "\\, ") + "\\, G11aX - C", "20270128", "0800", "1115", room: "R101"),
+            event(7, "Riadna dovolenka G11aX\\, G14aY - PZ", "20270129", "0800", "1500", room: "R101"),
+            event(8, "Matematika I\\, Príprava na test G11aX - C", "20270113", "0800", "0930", room: "R103"),
+            // Cut short by the server inside a code: its groups exclude nobody.
+            event(9, "Fyzika I\\, 2/1 G11cX\\, G1", "20270112", "0800", "0930", room: "R104"),
         ].joined()
         return Data(("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nX-WR-TIMEZONE:Europe/Bratislava\r\n" + body + "END:VCALENDAR\r\n").utf8)
     }
@@ -264,8 +271,9 @@ struct MAISTests {
     @Test func mAISTitlesPlacesAndGroupsAreRead() throws {
         let calendar = try MAISCalendar.read(Self.unipoExport)
         #expect(calendar.groups == ["1. skupina", "2. skupina"])
-        let choice = MAISChoice(faculty: "1", term: "105", programme: "777", year: "PRVY", groups: [])
-        let result = try MAISCalendar.snapshot(calendar, university: Self.unipo, choice: choice, connection: "C-1", name: "Program X, 1.", group: "2. skupina",
+        let choice = MAISChoice(faculty: "1", term: "105", programme: "777", year: "PRVY", groups: [], fileGroups: ["2. skupina"])
+        #expect(MAISCalendar.groups(calendar, choice: choice) == MAISGroupLevels(studyGroups: [], subgroups: ["1. skupina", "2. skupina"]))
+        let result = try MAISCalendar.snapshot(calendar, university: Self.unipo, choice: choice, connection: "C-1", name: "Program X, 1.",
                                                today: Self.today)
         let snapshot = result.snapshot
         #expect(snapshot.source == "mais" && snapshot.scope == "unipo|C-1|term:105")
@@ -284,14 +292,18 @@ struct MAISTests {
 
     @Test func aOSGroupsTopicsAndTestsAreRead() throws {
         let calendar = try MAISCalendar.read(Self.aosExport(uid: "1798723144509"))
-        #expect(calendar.groups == ["G11aX", "G11bX", "G11cX", "G14aY"])
-        let choice = MAISChoice(faculty: "1", term: "2086016", programme: "2142913", year: "PRVY", groups: [])
+        let choice = MAISChoice(faculty: "1", term: "2086016", programme: "2142913", year: "PRVY", groups: [], fileGroups: ["G11aX"])
+        let levels = MAISCalendar.groups(calendar, choice: choice)
+        #expect(levels.subgroups.isEmpty && levels.studyGroups.count == 34 && levels.studyGroups.contains("G49aX") && !levels.studyGroups.contains("G1"))
         let aos = MAISUniversity.all.first { $0.id == "aos" }!
-        let snapshot = try MAISCalendar.snapshot(calendar, university: aos, choice: choice, connection: "C-2", name: "A", group: "G11aX", today: Self.today).snapshot
-        // Topics differ every week, the lesson is the same: one weekly run.
-        #expect(snapshot.timetable!.lessons.map { "\($0.subjectID) \($0.lessonType?.rawValue ?? "-") \($0.validity!.start)…\($0.validity!.end)" } == [
-            "name:taktika tutorial 2027-01-07…2027-01-21",
+        let result = try MAISCalendar.snapshot(calendar, university: aos, choice: choice, connection: "C-2", name: "A", today: Self.today)
+        let snapshot = result.snapshot
+        // Topics differ every week, the lesson is the same: one weekly run; the leave is no lesson; the cut title is kept.
+        #expect(Set(snapshot.timetable!.lessons.map { "\($0.subjectID) \($0.lessonType?.rawValue ?? "-") \($0.validity!.start)…\($0.validity!.end)" }) == [
+            "name:taktika tutorial 2027-01-07…2027-01-28", "name:matematika i tutorial 2027-01-13…2027-01-13",
+            "name:fyzika i - 2027-01-12…2027-01-12",
         ])
+        #expect(result.otherGroups == 1)
         #expect(snapshot.exams?.items.map { "\($0.date) \($0.kind.rawValue) \($0.title) \($0.subjectID ?? "")" } == [
             "2027-01-15 test Priebežný test 2 name:anglicky jazyk i",
         ])
@@ -314,7 +326,7 @@ struct MAISTests {
     /// same snapshot, and applying it again changes nothing.
     @Test func theSameExportTwiceChangesNothing() throws {
         let aos = MAISUniversity.all.first { $0.id == "aos" }!
-        let choice = MAISChoice(faculty: "1", term: "2", programme: "3", year: "PRVY", groups: [])
+        let choice = MAISChoice(faculty: "1", term: "2", programme: "3", year: "PRVY", groups: [], fileGroups: ["G11aX"])
         var random = TestRNG(seed: 0xA05)
         for round in 0..<10 {
             func shuffled(_ data: Data) -> Data {
@@ -324,9 +336,9 @@ struct MAISTests {
                 return Data((parts[0] + events.map { "BEGIN:VEVENT\r\n" + $0 }.joined() + "END:VCALENDAR\r\n").utf8)
             }
             let one = try MAISCalendar.snapshot(MAISCalendar.read(Self.aosExport(uid: "1798\(round)")), university: aos, choice: choice, connection: "C-3",
-                                                name: "A", group: "G11aX", today: Self.today).snapshot
+                                                name: "A", today: Self.today).snapshot
             let two = try MAISCalendar.snapshot(MAISCalendar.read(shuffled(Self.aosExport(uid: "2798\(round)"))), university: aos,
-                                                choice: choice, connection: "C-3", name: "A", group: "G11aX", today: Self.today).snapshot
+                                                choice: choice, connection: "C-3", name: "A", today: Self.today).snapshot
             #expect(one == two)
             let (database, _) = try ICSSchoolCalendarTests.apply(one, previous: nil, to: SchoolSyncPlannerTests.empty)
             let (_, again) = try ICSSchoolCalendarTests.apply(two, previous: one, to: database)
@@ -451,6 +463,93 @@ struct MAISTests {
                          Mirror(reflecting: value).children.map { String(describing: $0.value) }.joined()]
             for text in texts { #expect(!text.contains(canary), "\(type(of: value)): \(text)") }
         }
+    }
+
+    // MARK: Review fixes
+
+    @Test func twoGroupLevelsAreChosenSeparately() throws {
+        func event(_ n: Int, _ summary: String, _ day: String, sub: String? = nil) -> String {
+            "BEGIN:VEVENT\r\nDTSTART:\(day)T080000\r\nDTEND:\(day)T090000\r\nUID:u\(n)\r\nSUMMARY:\(summary)\r\n"
+                + (sub.map { "DESCRIPTION:\($0)\r\n" } ?? "") + "END:VEVENT\r\n"
+        }
+        let data = Data(("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n" + [
+            event(1, "Jazyk\\, 1/1 G11aX\\, G11bX - C", "20270111", sub: "1. skupina"),
+            event(2, "Jazyk\\, 1/1 G11aX\\, G11bX - C", "20270112", sub: "2. skupina"),
+            event(3, "Taktika\\, 1/1 G11bX - C", "20270113"),
+            event(4, "Prednáška pre všetkých - P", "20270114"),
+        ].joined() + "END:VCALENDAR\r\n").utf8)
+        let calendar = try MAISCalendar.read(data)
+        let aos = MAISUniversity.all.first { $0.id == "aos" }!
+        func run(_ groups: [String]?, portal: [String] = []) throws -> [String] {
+            let choice = MAISChoice(term: "T", groups: portal, fileGroups: groups)
+            return try MAISCalendar.snapshot(calendar, university: aos, choice: choice, connection: "C", name: "n", today: Self.today)
+                .snapshot.timetable!.lessons.map { $0.validity!.start.isoString }.sorted()
+        }
+        #expect(MAISCalendar.groups(calendar, choice: MAISChoice()) == MAISGroupLevels(studyGroups: ["G11aX", "G11bX"],
+                                                                                      subgroups: ["1. skupina", "2. skupina"]))
+        #expect(try run(["G11aX", "2. skupina"]) == ["2027-01-12", "2027-01-14"])
+        #expect(try run(["G11bX", "1. skupina"]) == ["2027-01-11", "2027-01-13", "2027-01-14"])
+        #expect(throws: MAISError.groupNeeded) { try run(["G11aX"]) }
+        #expect(throws: MAISError.groupNeeded) { try run(nil) }
+        #expect(throws: MAISError.choiceGone) { try run(["G11aX", "3. skupina"]) }
+        // The portal exported only the chosen groups: the titles are not filtered again.
+        #expect(MAISCalendar.groups(calendar, choice: MAISChoice(groups: ["9001"])).studyGroups.isEmpty)
+        #expect(try run(["1. skupina"], portal: ["9001"]) == ["2027-01-11", "2027-01-13", "2027-01-14"])
+    }
+
+    @Test func redirectsAndRequestsAreBounded() throws {
+        func ready() throws -> MAISTimetableFlow {
+            var flow = MAISTimetableFlow(university: Self.unipo, choice: MAISChoice(faculty: "1", term: "105", programme: "777", year: "PRVY", groups: []))
+            _ = try flow.start()
+            let page = Self.page(faculty: "1", terms: [("105", "ZS")], term: "105", programmes: [("777", "P")], programme: "777", year: "PRVY")
+            guard case .send = try flow.read(Self.ok(page)) else { throw MAISError.pageChanged }
+            return flow
+        }
+        for location in ["/student/terminy.mais?akcia=prihlas", "/maisportal/../student/x", "report.htm;jsessionid=1", "report.htm#x",
+                         "https://student.unipo.sk:8443/maisportal/report.htm", "/maisportalX/report.htm"] {
+            var flow = try ready()
+            #expect(throws: MAISError.notAllowed, "\(location)") {
+                try flow.read(MAISResponse(status: 302, url: Self.portal, location: location, body: Data()))
+            }
+        }
+        var flow = try ready()
+        for _ in 0..<3 {
+            guard case .send = try flow.read(MAISResponse(status: 302, url: Self.portal, location: "report.htm", body: Data())) else {
+                Issue.record("redirect"); return
+            }
+        }
+        #expect(throws: MAISError.pageChanged) { try flow.read(MAISResponse(status: 302, url: Self.portal, location: "report.htm", body: Data())) }
+
+        // At most `maxRequests` requests per run, whatever the pages do.
+        var busy = MAISTimetableFlow(university: Self.unipo)
+        for _ in 0..<MAISTimetableFlow.maxRequests { _ = try busy.start() }
+        #expect(throws: MAISError.pageChanged) { try busy.start() }
+    }
+
+    @Test func readerDetailsFromTheReview() throws {
+        // Disabled fields are not sent; the page title is no page text.
+        let html = Data("<title>Jana Vzorová</title><form><input name=a value=1><select name=x disabled><option value=b selected>b</select></form>".utf8)
+        let tokens = try #require(HTML.tokens(html))
+        #expect(HTML.forms(tokens).first?.submission().map(\.name) == ["a"])
+        #expect(!tokens.contains(.text("Jana Vzorová")))
+        // A page cut by the token limit is not read at all.
+        #expect(HTML.tokens(Data(String(repeating: "<b>", count: HTML.maxTokens + 1).utf8)) == nil)
+        #expect(HTML.tables(try #require(HTML.tokens(Data(("<table><tr>" + String(repeating: "<td>x", count: HTML.maxCells + 10)).utf8))))
+            .first?.first?.count == HTML.maxCells)
+
+        func grades(_ head: String, owner: String) -> Bool {
+            (try? MAISStudentReader.grades(fromPage: Data("\(head)<table><tr><th>Predmet</th><th>Hodnotenie</th><th>Dátum</th></tr><tr><td>Mat</td><td>A</td><td>15.01.2027</td></tr></table>".utf8),
+                                           owner: owner)) != nil
+        }
+        #expect(grades("<div>Prihlásený: Novák Ján</div>", owner: "Ján Novák"))
+        #expect(grades("<div>J&aacute;n Nov&aacute;k</div>", owner: "Ján Novák"))
+        #expect(!grades("<title>Ján Novák</title>", owner: "Ján Novák"))
+        #expect(!grades("<div>Ján Nováková</div>", owner: "Ján Novák"))
+        #expect(!grades("<input value='Ján Novák'>", owner: "Ján Novák"))
+        #expect(MAISStudentReader.date("15.01.27") == nil && MAISStudentReader.date("15.01.2101") == nil)
+        #expect(MAISStudentReader.date("15.01.2027 08:00") == Fixture.date("2027-01-15"))
+        #expect(MAISCalendar.describe(ICSEventText(summary: "Algebra, Príprava na test G11aX - C"))?.exam == nil)
+        #expect(MAISCalendar.describe(ICSEventText(summary: "Algebra, Konzultácia ku kolokviu G11aX - C"))?.exam == nil)
     }
 
     @Test func everyKeyIsInTheCatalog() throws {

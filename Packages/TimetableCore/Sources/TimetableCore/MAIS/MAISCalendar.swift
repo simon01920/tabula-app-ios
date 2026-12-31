@@ -5,6 +5,14 @@ import Foundation
 // lecture, AOS "Name, topic group, group - C"; LOCATION "Street 1, name (room)"; DESCRIPTION "2. skupina" (UNIPO) or a teacher.
 // Times are floating, Europe/Bratislava.
 
+/// The groups of an export, by level (`MAISCalendar.groups`).
+public struct MAISGroupLevels: Hashable, Sendable {
+    public var studyGroups: [String]
+    public var subgroups: [String]
+
+    public var isEmpty: Bool { studyGroups.isEmpty && subgroups.isEmpty }
+}
+
 public enum MAISCalendar {
     /// The zone of MAIS's floating times.
     public static let timeZone = TimeZone(identifier: "Europe/Bratislava")!
@@ -22,19 +30,71 @@ public enum MAISCalendar {
         return calendar
     }
 
-    /// The snapshot of the chosen `group` of the file (`nil` = every event).
+    /// The groups to choose from in the file, by level: AOS names study groups in SUMMARY ("B11aBOŠ") and sub-groups in
+    /// DESCRIPTION ("1. skupina"); UNIPO only sub-groups. Study groups are empty when the portal already exported only the
+    /// groups in `choice.groups`.
+    public static func groups(_ calendar: ICSSchoolCalendar, choice: MAISChoice) -> MAISGroupLevels {
+        var study: Set<String> = [], sub: Set<String> = []
+        for (event, info) in zip(calendar.file.events, calendar.infos) {
+            guard let info, !isLeave(info) else { continue }
+            let levels = levels(event, info)
+            study.formUnion(levels.study)
+            if let group = levels.sub { sub.insert(group) }
+        }
+        return MAISGroupLevels(studyGroups: (choice.groups ?? []).isEmpty ? natural(study) : [], subgroups: natural(sub))
+    }
+
+    /// The snapshot of the groups in `choice.fileGroups`: one or more per level of `groups(_:choice:)` (`groupNeeded` otherwise),
+    /// each still in the file (`choiceGone` otherwise). An event without groups of a level is for everybody of that level.
     /// `connection`: the app's stable key of the connection (`MAISChoice.scope`).
     public static func snapshot(_ calendar: ICSSchoolCalendar, university: MAISUniversity, choice: MAISChoice, connection: String,
-                                name: String, group: String?, today: LocalDate) throws(MAISError) -> ICSSchoolCalendarResult {
-        let result: ICSSchoolCalendarResult
+                                name: String, today: LocalDate) throws(MAISError) -> ICSSchoolCalendarResult {
+        let levels = groups(calendar, choice: choice)
+        let chosen = Set(choice.fileGroups ?? [])
+        guard chosen.isSubset(of: levels.studyGroups + levels.subgroups) else { throw .choiceGone }
+        for level in [levels.studyGroups, levels.subgroups] where !level.isEmpty && chosen.isDisjoint(with: level) { throw .groupNeeded }
+        var kept = calendar.file
+        kept.events = []
+        var infos: [ICSEventInfo?] = [], otherGroups = 0
+        for (event, info) in zip(calendar.file.events, calendar.infos) {
+            if let info {
+                // Holidays in the timetable ("Riadna dovolenka") are no lessons.
+                if isLeave(info) { continue }
+                let groups = Self.levels(event, info)
+                if !levels.studyGroups.isEmpty && !groups.study.isEmpty && chosen.isDisjoint(with: groups.study)
+                    || groups.sub.map({ !chosen.contains($0) }) == true {
+                    otherGroups += 1
+                    continue
+                }
+            }
+            kept.events.append(event)
+            infos.append(info)
+        }
+        var result: ICSSchoolCalendarResult
         do {
-            result = try calendar.snapshot(source: "mais", scope: choice.scope(university: university, connection: connection), name: name, group: group,
-                                           timeZone: timeZone, today: today)
+            result = try ICSSchoolCalendar(file: kept, infos: infos, groups: []).snapshot(
+                source: "mais", scope: choice.scope(university: university, connection: connection), name: name, group: nil,
+                timeZone: timeZone, today: today)
         } catch {
             throw map(error)
         }
         guard !result.isEmpty else { throw .emptyTimetable }
+        result.otherGroups = otherGroups
         return result
+    }
+
+    private static func levels(_ event: ICSEvent, _ info: ICSEventInfo) -> (study: [String], sub: String?) {
+        let sub = ICSSchoolText.group(event.description)
+        return (info.groups.filter { $0 != sub }, sub)
+    }
+
+    static func isLeave(_ info: ICSEventInfo) -> Bool { ImportText.fold(info.subject).contains("dovolenk") }
+
+    private static func natural(_ names: Set<String>) -> [String] {
+        names.sorted { (a: String, b: String) -> Bool in
+            let order = a.compare(b, options: [.numeric, .caseInsensitive])
+            return order == .orderedSame ? a < b : order == .orderedAscending
+        }
     }
 
     private static func map(_ error: ICSImportError) -> MAISError {
@@ -57,7 +117,8 @@ public enum MAISCalendar {
     // MARK: Event text
 
     static func describe(_ text: ICSEventText) -> ICSEventInfo? {
-        let summary = ICSExpansion.clean(text.summary)
+        // Groups and type are read from the whole title (AOS lists up to ~40 groups); only name and topic are shortened.
+        let summary = ShareText.sanitize(text.summary, limit: 20_000).text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         guard !summary.isEmpty else { return nil }
         var head = summary, typeText = ""
         var type: LessonType?
@@ -92,10 +153,16 @@ public enum MAISCalendar {
             }
             name = parts[0]
             topic = parts.count > 1 ? parts.dropFirst().joined(separator: ", ") : nil
+            // Without the closing " - type" the title may be cut short (inside a code): its groups exclude nobody.
+            if typeText.isEmpty { groups = [] }
         }
+        name = ICSExpansion.clean(name)
+        topic = topic.map(ICSExpansion.clean)
         guard !name.isEmpty else { return nil }
         groups += ICSSchoolText.group(text.description).map { [$0] } ?? []
-        let exam = ICSSchoolText.examKind(topic ?? "") ?? ICSSchoolText.examKind(typeText)
+        // "Príprava na test", "Konzultácia ku skúške" are lessons.
+        let isPreparation = ["priprava", "konzult"].contains { ImportText.fold(topic ?? "").contains($0) }
+        let exam = isPreparation ? nil : ICSSchoolText.examKind(topic ?? "") ?? ICSSchoolText.examKind(typeText)
         let place = place(text.location)
         return ICSEventInfo(subject: name, code: code, lessonType: type, groups: groups, teacher: ICSSchoolText.teacher(text.description),
                             room: place.room, building: place.building, exam: exam, examTitle: exam == nil ? nil : topic ?? typeText)

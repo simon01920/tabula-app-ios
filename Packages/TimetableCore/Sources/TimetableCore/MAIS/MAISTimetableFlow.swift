@@ -50,13 +50,17 @@ public struct MAISChoice: Codable, Hashable, Sendable {
     public var year: String?
     /// `nil` = not chosen yet; empty = no group (the timetable of the recommended study plan).
     public var groups: [String]?
+    /// Groups chosen in the exported file (`MAISCalendar.groups`), one or more per level.
+    public var fileGroups: [String]?
 
-    public init(faculty: String? = nil, term: String? = nil, programme: String? = nil, year: String? = nil, groups: [String]? = nil) {
+    public init(faculty: String? = nil, term: String? = nil, programme: String? = nil, year: String? = nil, groups: [String]? = nil,
+                fileGroups: [String]? = nil) {
         self.faculty = faculty
         self.term = term
         self.programme = programme
         self.year = year
         self.groups = groups
+        self.fileGroups = fileGroups
     }
 
     subscript(step: MAISStep) -> String? {
@@ -106,6 +110,11 @@ public struct MAISTimetableFlow: Sendable, CustomStringConvertible, CustomReflec
     private var options: [MAISOption] = []
     private var isExporting = false
     private var lastPosted: MAISFormField?
+    private var sent = 0, redirects = 0
+
+    /// A whole run (every picker, the export and its redirects) needs about 9 requests; more means the page loops.
+    static let maxRequests = 12
+    static let maxRedirects = 3
 
     public init(university: MAISUniversity, choice: MAISChoice = MAISChoice()) {
         self.university = university
@@ -119,9 +128,23 @@ public struct MAISTimetableFlow: Sendable, CustomStringConvertible, CustomReflec
     var page: URL { (university.portal ?? URL(string: "https://invalid.invalid/")!).appendingPathComponent("rozvrhy.mais") }
 
     /// The first request: the timetable page (it also starts the session).
-    public func start() throws(MAISError) -> MAISRequest {
+    public mutating func start() throws(MAISError) -> MAISRequest {
         guard university.portal != nil, university.hasPublicTimetable else { throw .noTimetable }
-        return .get(page)
+        return try counted(.get(page))
+    }
+
+    private mutating func counted(_ request: MAISRequest) throws(MAISError) -> MAISRequest {
+        sent += 1
+        guard sent <= Self.maxRequests else { throw .pageChanged }
+        return request
+    }
+
+    /// The export's redirect: HTTPS, the portal's host, below the portal's path, no ";…" part or fragment.
+    func allowsRedirect(to url: URL) -> Bool {
+        guard let portal = university.portal, MAISUniversity.isOnHost(url, of: portal),
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false), components.fragment == nil else { return false }
+        let path = components.percentEncodedPath
+        return path.hasPrefix(portal.path.hasSuffix("/") ? portal.path : portal.path + "/") && !path.contains(";") && !path.contains("..")
     }
 
     /// Reads the answer to the last request.
@@ -131,8 +154,10 @@ public struct MAISTimetableFlow: Sendable, CustomStringConvertible, CustomReflec
         if isExporting {
             if (300..<400).contains(response.status) {
                 guard let location = response.location, let next = URL(string: location, relativeTo: response.url)?.absoluteURL,
-                      MAISUniversity.isOnHost(next, of: university.portal) else { throw .notAllowed }
-                return .send(.get(next, referer: page))
+                      allowsRedirect(to: next) else { throw .notAllowed }
+                redirects += 1
+                guard redirects <= Self.maxRedirects else { throw .pageChanged }
+                return .send(try counted(.get(next, referer: page)))
             }
             try Self.check(response.status)
             guard !response.body.isEmpty else { throw .emptyAnswer }
@@ -164,7 +189,7 @@ public struct MAISTimetableFlow: Sendable, CustomStringConvertible, CustomReflec
         isAsking = false
         if step == .groups {
             choice.groups = values
-            return export()
+            return try export()
         }
         choice[step] = values[0]
         for later in MAISStep.allCases.drop(while: { $0 != step }).dropFirst() { choice[later] = nil }
@@ -190,11 +215,11 @@ public struct MAISTimetableFlow: Sendable, CustomStringConvertible, CustomReflec
             if step == .groups {
                 if let wanted = choice.groups {
                     guard Set(wanted).isSubset(of: offered.map(\.value)) else { throw .choiceGone }
-                    return .send(export())
+                    return .send(try export())
                 }
                 if offered.isEmpty {
                     choice.groups = []
-                    return .send(export())
+                    return .send(try export())
                 }
                 isAsking = true
                 return .ask(.groups, options: offered, selected: selected)
@@ -219,14 +244,14 @@ public struct MAISTimetableFlow: Sendable, CustomStringConvertible, CustomReflec
         let field = MAISFormField(name: step.field, value: value)
         guard lastPosted != field else { throw .pageChanged }
         lastPosted = field
-        return .post(page, form: form!.submission([step.field: [value], "akcia": [step.action!]]), referer: page)
+        return try counted(.post(page, form: form!.submission([step.field: [value], "akcia": [step.action!]]), referer: page))
     }
 
-    private mutating func export() -> MAISRequest {
+    private mutating func export() throws(MAISError) -> MAISRequest {
         isExporting = true
         var values: [String: [String]] = ["akcia": ["vytlac_kalendar"], "searchRadio": ["S"], "typRadio": ["typ_tyzdenny"],
                                           MAISStep.groups.field: choice.groups ?? []]
         for step in MAISStep.allCases where step != .groups { values[step.field] = [choice[step] ?? ""] }
-        return .post(page, form: form!.submission(values), referer: page)
+        return try counted(.post(page, form: form!.submission(values), referer: page))
     }
 }

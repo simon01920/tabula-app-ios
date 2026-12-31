@@ -29,7 +29,7 @@ public struct MAISUniversity: Codable, Hashable, Sendable, Identifiable {
     /// Only HTTPS addresses on the host of `base` are ever requested or followed.
     static func isOnHost(_ url: URL, of base: URL?) -> Bool {
         guard let host = base?.host?.lowercased() else { return false }
-        return url.scheme?.lowercased() == "https" && url.host?.lowercased() == host && url.user == nil && url.port == nil
+        return url.scheme?.lowercased() == "https" && url.host?.lowercased() == host && url.user == nil && url.password == nil && url.port == nil
     }
 
     private static func url(_ text: String) -> URL { URL(string: text)! }
@@ -161,6 +161,8 @@ public enum MAISError: String, Error, Hashable, Sendable, CaseIterable {
     case nothingOffered
     /// A saved choice (faculty, term, programme, year or group) is no longer offered.
     case choiceGone
+    /// The export has groups: choose one first (per level).
+    case groupNeeded
     /// The export has no lessons.
     case emptyTimetable
     /// The export is a web page or something else, not a calendar.

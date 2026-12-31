@@ -192,9 +192,10 @@ public enum MAISStudentReader {
             " " + ImportText.fold(text).split(whereSeparator: { !$0.isLetter && !$0.isNumber }).joined(separator: " ") + " "
         }
         let page = words(tokens.compactMap { token -> String? in if case .text(let text) = token { text } else { nil } }.joined(separator: " "))
-        let phrase = words(owner)
-        // At least two words (a first name alone could be anybody).
-        guard phrase.split(separator: " ").count >= 2, page.contains(phrase) else { throw .notYourData }
+        // At least two words (a first name alone could be anybody), in either order ("Ján Novák", "Novák Ján").
+        let parts = words(owner).split(separator: " ").map(String.init)
+        let phrases = [parts, parts.reversed()].map { " " + $0.joined(separator: " ") + " " }
+        guard parts.count >= 2, phrases.contains(where: page.contains) else { throw .notYourData }
         for table in HTML.tables(tokens) {
             for (index, row) in table.enumerated() {
                 let columns = header(row)
@@ -224,13 +225,16 @@ public enum MAISStudentReader {
         return result
     }
 
-    /// "15.01.2027", "15. 1. 2027", "2027-01-15", also with a time after it.
+    /// "15.01.2027", "15. 1. 2027", "2027-01-15", also with a time after it; only years 2000…2100 ("15.01.27" is left out).
     static func date(_ text: String) -> LocalDate? {
         let first = text.split(separator: " ").first.map(String.init) ?? ""
-        if let iso = LocalDate(first) { return iso }
-        let parts = text.split(whereSeparator: { $0 == "." || $0 == " " }).prefix(3).map { Int($0) }
-        guard parts.count == 3, let day = parts[0], let month = parts[1], let year = parts[2] else { return nil }
-        return LocalDate(year: year, month: month, day: day)
+        var date = LocalDate(first)
+        if date == nil {
+            let parts = text.split(whereSeparator: { $0 == "." || $0 == " " }).prefix(3).map { Int($0) }
+            guard parts.count == 3, let day = parts[0], let month = parts[1], let year = parts[2] else { return nil }
+            date = LocalDate(year: year, month: month, day: day)
+        }
+        return date.flatMap { (2000...2100).contains($0.year) ? $0 : nil }
     }
 
     /// The first "H:MM" or "HH:MM" in `text`.

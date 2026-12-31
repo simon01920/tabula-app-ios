@@ -7,6 +7,8 @@ import Foundation
 enum HTML {
     static let maxBytes = 8 * 1024 * 1024
     static let maxTokens = 500_000
+    /// Cells kept per table; more are dropped (no MAIS table comes near it).
+    static let maxCells = 50_000
 
     struct Tag: Hashable {
         var name: String
@@ -19,7 +21,7 @@ enum HTML {
         case text(String)
     }
 
-    /// The tokens of `data` (UTF-8, invalid bytes replaced); `nil` when it is over a limit.
+    /// The tokens of `data` (UTF-8, invalid bytes replaced); `nil` when it is over a limit (a cut page is not read at all).
     static func tokens(_ data: Data) -> [Token]? {
         guard data.count <= maxBytes else { return nil }
         let bytes = [UInt8](data)
@@ -40,7 +42,8 @@ enum HTML {
             return count
         }
 
-        while index < count, tokens.count < maxTokens {
+        while index < count {
+            guard tokens.count < maxTokens else { return nil }
             guard bytes[index] == UInt8(ascii: "<"), index + 1 < count else {
                 let end = bytes[(index + 1)...].firstIndex(of: UInt8(ascii: "<")) ?? count
                 tokens.append(.text(text(index..<end)))
@@ -94,10 +97,10 @@ enum HTML {
             }
             index = min(count, cursor + 1)
             tokens.append(.tag(Tag(name: name, attributes: attributes, isEnd: isEnd)))
-            // Raw text: nothing inside is a tag.
+            // Raw text: nothing inside is a tag. The page title is left out (it is no page content, e.g. for the owner check).
             if !isEnd, ["script", "style", "textarea", "title"].contains(name) {
                 let end = find("</" + name, from: index)
-                if name == "textarea" || name == "title" { tokens.append(.text(text(index..<end))) }
+                if name == "textarea" { tokens.append(.text(text(index..<end))) }
                 index = end
             }
         }
@@ -169,6 +172,7 @@ enum HTML {
         var value: String
         var isChecked: Bool
         var isMultiple = false
+        var isDisabled = false
         var options: [Option] = []
     }
 
@@ -184,7 +188,7 @@ enum HTML {
         func submission(_ values: [String: [String]] = [:]) -> [MAISFormField] {
             var fields: [MAISFormField] = []
             var done: Set<String> = []
-            for control in controls where !control.name.isEmpty {
+            for control in controls where !control.name.isEmpty && !control.isDisabled {
                 if let replaced = values[control.name] {
                     if done.insert(control.name).inserted { fields += replaced.map { MAISFormField(name: control.name, value: $0) } }
                     continue
@@ -247,12 +251,12 @@ enum HTML {
                     form?.controls.append(Control(name: tag.attributes["name"] ?? "", type: (tag.attributes["type"] ?? "text").lowercased(),
                                                   value: tag.attributes["value"] ?? ((tag.attributes["type"] ?? "").lowercased() == "checkbox"
                                                       || (tag.attributes["type"] ?? "").lowercased() == "radio" ? "on" : ""),
-                                                  isChecked: tag.attributes["checked"] != nil))
+                                                  isChecked: tag.attributes["checked"] != nil, isDisabled: tag.attributes["disabled"] != nil))
                 case ("select", false) where form != nil:
                     closeOption()
                     inSelect = true
                     form?.controls.append(Control(name: tag.attributes["name"] ?? "", type: "select", value: "", isChecked: false,
-                                                  isMultiple: tag.attributes["multiple"] != nil))
+                                                  isMultiple: tag.attributes["multiple"] != nil, isDisabled: tag.attributes["disabled"] != nil))
                 case ("select", true):
                     closeOption()
                     inSelect = false
@@ -281,11 +285,15 @@ enum HTML {
             var rows: [[String]] = []
             var cell: String?
             var span = 1
+            var cells = 0
         }
         var stack: [Open] = []
         var tables: [[[String]]] = []
         func closeCell() {
             guard let cell = stack.last?.cell else { return }
+            stack[stack.count - 1].cell = nil
+            stack[stack.count - 1].cells += stack[stack.count - 1].span
+            guard stack[stack.count - 1].cells <= maxCells else { return }
             if stack[stack.count - 1].rows.isEmpty { stack[stack.count - 1].rows.append([]) }
             stack[stack.count - 1].rows[stack[stack.count - 1].rows.count - 1] += [collapse(cell)] + Array(repeating: "", count: stack[stack.count - 1].span - 1)
             stack[stack.count - 1].cell = nil

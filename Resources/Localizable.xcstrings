@@ -84421,6 +84421,90 @@
         }
       }
     },
+    "mais.error.groupNeeded" : {
+      "comment" : "MAIS import: the exported calendar contains several study groups or sub-groups and the user has not chosen theirs yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento rozvrh má více skupin. Nejprve si vyberte svou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Stundenplan hat mehrere Gruppen. Wähle zuerst deine."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This timetable has several groups. Choose yours first."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet emploi du temps comporte plusieurs groupes. Choisissez d’abord le vôtre."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ebben az órarendben több csoport van. Előbb válaszd ki a sajátodat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この時間割には複数のグループがあります。先に自分のグループを選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten plan ma kilka grup. Najpierw wybierz swoją."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest orar are mai multe grupe. Alege-o mai întâi pe a ta."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento rozvrh má viac skupín. Najprv si vyberte svoju."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај распоред има више група. Прво изаберите своју."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj raspored ima više grupa. Prvo izaberite svoju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У цьому розкладі кілька груп. Спершу виберіть свою."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此课表包含多个组。请先选择你的组。"
+          }
+        }
+      }
+    },
     "mais.error.noTimetable" : {
       "comment" : "MAIS import error: the university's portal has no public timetable page.",
       "extractionState" : "manual",
