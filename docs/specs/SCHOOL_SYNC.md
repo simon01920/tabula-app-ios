@@ -1,0 +1,184 @@
+# SCHOOL_SYNC: timetable, grades and homework from school systems (first: EduPage)
+
+Owner decisions 2026-12-31:
+- **The school publishes its timetable →** no sign-in: school, class, groups, done.
+- **The user also wants grades, homework, tests →** they may sign in; it is offered, never required.
+- **The school does not publish its timetable →** sign-in is required for the timetable, and the app says why.
+- Slovakia and Czechia. iOS first, then the same on Android. MAIS and AIS follow on the same base.
+
+Facts below come from public answers of real schools (V) or from open-source clients (C); nothing signed in has been tried by us.
+EduPage has no public official API: keep it in its own folder, so it can be repaired or removed alone. Tabula is not connected with
+aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupage-api`); MIT ones may be ported with a notice.
+
+## 1. Layers
+| Layer | Where | What |
+|---|---|---|
+| Sync base, no school named | `TimetableCore/SchoolSync/` | `SchoolSnapshot`, `SchoolSyncPlanner`: snapshot + database → changes |
+| EduPage format | `TimetableCore/EduPage/` | request values, decoding, → `SchoolSnapshot`. Pure, Linux-tested, no network |
+| Drafts and texts | `TimetableUI/SchoolSync/` | flow state, notices, `DatabaseMutation.applySchoolSync` |
+| Transport, Keychain, screens | `App/Sources/SchoolSync/` | `EduPageClient`, `SchoolConnectionStore`, views |
+
+## 2. Sync base
+- `SchoolSnapshot` (Codable): `source` ("edupage"), `scope` (school + class or pupil, part of every ID), bell periods, subjects, base
+  lessons, dated changes with the range they cover, grades, tasks, exams. A lesson (and a one-day change) is in a period (`periodID`,
+  `span`) or at its own times (`start`, `end`), exactly one of the two; optional `validity` (date range), `lessonType`, `building`. No
+  periods → a free-form timetable (no bell schedule), else a bell-schedule one. Every item has an `externalID`. `nil` for a part means "not asked or
+  not allowed" and changes nothing; an empty list means "there are none".
+- **IDs are derived**: `DerivedUUID.make("tabula.school.v1|<source>|<scope>|<kind>|<externalID>")`. The same item gets the same ID on every
+  device and every refresh. No schema change.
+- `SchoolSyncPlanner.plan(previous:current:database:timetableID:)` is a three-way merge. `previous` is the last snapshot applied on this device.
+  - A field is written only when it changed at the school (previous ≠ current) or the entity is new. A colour, name, note or reminder the
+    user changed stays. A value that changed at the school is written also over an older edit of the user (a student needs the new room
+    or time). Known limit (decided 2027-01-01): each device keeps its own `previous`, so when device A applied a school change, the user
+    edited that field afterwards, and device B refreshes later with an older `previous`, B writes the school value over the edit once;
+    afterwards B's `previous` is current and the edit stays when made again. Better than a device stuck on an old room for good.
+  - An entity is deleted only when it was in `previous`, is gone from `current`, and its part of the snapshot was read. Entities the user made
+    are never touched. **The user's deletion always stays:** a tombstoned item that is in this device's `previous` was deleted by the user
+    (or by another device) and never comes back because it changed at the school. Only an item that is not in `previous` and is in the
+    answer is new at the school and comes back (a lesson with "|again" where the past requires it): a lesson the school removed and
+    returned comes back on the device that saw both answers, and through sync on the others. To get a deleted school lesson back the
+    user undoes the deletion; otherwise adds it by hand, or deletes the timetable and connects again.
+  - A feed of a window (`SchoolTimetable.range`, e.g. "today + 14 days", one term) never deletes lessons outside it; a lesson that left it
+    and started earlier is shortened to the days before the window, and a lesson cut by the window start keeps its earlier start.
+    `range == nil` = the answer is the whole timetable.
+  - **The past is frozen, for every connector:** a refresh never removes or shortens anything before today, adds nothing there either,
+    and notes, attendance and edits survive (property-tested over random refresh sequences with moving windows, whole-term feeds and
+    plain files). The planner gets `today` (else a feed's window start) and: keeps the stored days before it when the school changes a
+    lesson's dates; starts a lesson a refresh creates today at the earliest; ends a removed lesson yesterday; and when the school brings
+    back a lesson it had ended, or dates that cannot join its past at the lesson's next turn (4–25 January, back from 15 February),
+    makes a new generation of it (`…|again`) and ends the old one yesterday at the latest, instead of joining across the gap. A lesson
+    wholly before today in a refresh is not read; a deleted lesson that comes back starts today.
+    Calendar feeds build runs from today on during a refresh, keep the A/B cycle once found, and get `previous` so that a run that
+    continues a lesson keeps its ID (`ICSSchoolCalendar.snapshot(…, previous:)`); IDs never depend on where a window starts.
+  - **What the user has on a lesson the school removes** (`plan(…, today:)`, the app always passes today): a lesson that already took place
+    is not deleted but ends yesterday, so its past days, its absences and its notes stay where they were. When exactly one lesson with the
+    same subject, groups (`SchoolLesson.groups`) and type left and one came, the new one also gets the old one's notes and bring list.
+    Absences always stay (they count under their subject snapshot, ABSENCES.md). A lesson that had not started yet is deleted with the
+    changes that refer to it.
+  - Homework, tests and grades the user touched (ticked, notes, subtasks, attachments, topics, a reminder choice, another weight …: the
+    stored item differs from what the school's last answer made of it) stay when the school removes them. Untouched ones are deleted with
+    their text cleared.
+  - `SchoolPart.dates` = the days inside `range` that were really read; a day without items keeps its earlier changes (holidays).
+  - A subject that left the school is deleted only when nothing uses it after the plan (lessons, grades, tasks, exams, changes, absences).
+  - A change the user made wins over the school's on that lesson and day while it exists (the school's is removed, also when another
+    device wrote it); once removed, the school's comes in again (a school change tombstoned while the own one lived comes back; one
+    the user deleted before or after stays deleted).
+  - First sync (`previous == nil`) on a database that already has the entities (another device did it) updates nothing but missing ones.
+    Known limit: when that device's answer is newer than the stored data, stored fields are not updated until the school changes them
+    again (they cannot be told apart from the user's edits without a previous answer).
+- **An empty or much smaller answer never wipes data:** for lessons, grades, tasks and exams alike, fewer than half of the previous items
+  left or more than half of them gone (counted inside the range read) is `suspiciousAnswer` — for tasks and exams only from 5 items,
+  for grades from 3 (small lists change a lot by themselves); a timetable without any lessons is `noLessons`. The user must confirm.
+- **A second phone or a reinstall** (no saved snapshot, the timetable is already there through sync): EduPage keys come from content,
+  so they match by themselves. Calendar feeds pass `database:` to `ICSSchoolCalendar.snapshot`, which recognises the stored lessons by
+  hashing their candidate external IDs (slot, "ab", first date = the start or up to 8 turns before or after it, "#n", "|again"; only
+  stored lessons in a slot of the file), so nothing is shown twice. The planner then gets `ICSSchoolCalendarResult.plannerPrevious`
+  (the recognised lessons with the stored days and cycle) as `previous`, so the first sync of that phone is a refresh: runs the file now
+  splits differently (the connect built them over the past too, the phone from today on) end yesterday or go instead of staying beside
+  the new ones. EduPage passes its own last snapshot (`nil` on a new phone; its content keys match by themselves).
+  A lesson whose room, building or time the user edited is not recognised; the feed's run is then added beside it. For this to work
+  the scope must be the same on the other phone: **the calendar-link feature must derive its scope from the link itself** (e.g. SHA-256
+  of the normalised address), not from a random value kept in the device-local connection file.
+- Known behaviour, documented only: a lesson moved within its own day shows that day only at its new place; a subject the school renames
+  becomes a new subject (the old one goes when nothing uses it); grades in a subject the user deleted stay deleted with it; two phones
+  that apply the same removal on different days end the lesson at the later of the two dates.
+- **External IDs come from content, never from a system's running numbers** when the system renumbers between versions (EduPage numbers
+  classes, groups, lessons and cards anew in every timetable file: `*1`, `*2`, …): lesson = subject name, sorted group names, day, period,
+  weeks, plus a counter for identical ones; subject = its name; scope = school + class name. The user's choice keeps names and is found
+  again after every read. Checked 2026-12-31: the public viewer serves only the current version ("Timetable does not exists" for an older
+  number), so two versions could not be compared; the `*N` IDs seen at the public schools show they are local to the file.
+- Week cycles: `SchoolWeekCycle` counts on from a reference week, or follows the printed ISO week number (`isoWeekParityOffset`, policy
+  strict: W53/2026 and W01/2027 are the same week). EduPage takes the week number when connecting across the year boundary shows it.
+  On every refresh with the dated view it checks the week again; a school that turns out to be off keeps its cycle (past weeks never
+  move) and gets `Selection.weekShift` (school week w = cycle week w − shift, checked over the real calendar with a three-week
+  cycle across W53/2026): the lessons are placed in the shifted weeks from today on (the old ones end yesterday).
+- EduPage groups are stored per division (key = the division's sorted group names; when another division of the class has the same
+  names, plus "#" and the sorted subject names of its lessons, so the order in the answer never decides; divisions equal in both get
+  "#2" by order: never asked again for good, but a school that swaps two such twins swaps the user's choice there, a known limit).
+  Keys stored before 2027-01-01 for such divisions ("…#2") are not found again: the flow asks once. When a chosen group or its
+  division is gone, the read fails with `groupsChanged` and the flow asks for the groups again.
+- Applying is one `DatabaseMutation` (one undo, validated). A backup is written before the first sync into an existing timetable.
+
+## 3. EduPage without sign-in (V: three public schools, one of them a university faculty)
+Host `https://<school>.edupage.org`. School input: "myschool", "myschool.edupage.org" or any address on that host → subdomain
+`[a-z0-9-]{1,63}`; anything else is refused before a request. Not `www`, `portal`, `help`, `login`.
+1. `GET /timetable/` → cookie `PHPSESSID`. A host that does not exist or redirects elsewhere → `schoolNotFound`.
+2. `POST /timetable/server/ttviewer.js?__func=getTTViewerData`, JSON `{"__args":[null,<school year>],"__gsh":"00000000"}` →
+   `r.regular.timetables[]` (`tt_num`, `year`, `text`, `datefrom`, `hidden`), `r.regular.default_num`, `r.current.allow`, `r.asklogin`.
+   **Private** = `asklogin == true` and no timetables. **Nothing published** = no visible timetable and no `asklogin`.
+   Pick `default_num` when it is in the list, else the visible one with the latest `datefrom` ≤ today, else the next one.
+3. `POST /timetable/server/regulartt.js?__func=regularttGetData`, args `[null,"<tt_num>"]` → `r.dbiAccessorRes.tables[]` with `data_rows`:
+   `periods`, `days`, `weeks`, `terms`, `classes`, `groups`, `divisions`, `subjects`, `teachers`, `classrooms`, `lessons`, `cards`.
+4. `POST /timetable/server/currenttt.js?__func=curentttGetData`, args `[null,{"year":Y,"datefrom":"…","dateto":"…","table":"classes","id":"<class>",
+   "showColors":true,"showIgroupsInClasses":false,"showOrig":true}]`, only when `current.allow`. One call = one week of dated items
+   (`date`, `uniperiod`, `starttime`, `endtime`, `subjectid`, `groupnames`, `teacherids`, `classroomids`, `changed`; other `type`s such as `event`).
+Mapping: card = lesson at `period`, `days` mask ("01000" → Tuesday), `weeks` mask → cycle weeks, `durationperiods` → span. Period key =
+order in `periods`, label = `name`. `studentids` are never decoded or stored. Teachers have only a short name here. Unplaced cards (empty `days` or
+`period`) are left out and counted. More than one term → the half-year of the date (February–July = the second), the user may pick one.
+- **Groups:** a class has divisions; for each division with more than one group the user picks a group or "None". Lessons for the whole class are always in.
+- **Weeks A/B:** which date is A is found by comparing the dated week with the base; if that is not clear, ask as the photo import does.
+- **Changes:** for today … +13 days, dated items of the class and chosen groups against the base lessons:
+  same place in the day and another subject, teacher or room → `modifyLesson`; missing → `cancelLesson`; extra → `addLesson`. A day with no items at
+  all is left alone (not published, or a holiday) unless an `event` item covers it. Overrides made by hand win on their lesson and day.
+
+## 4. EduPage with sign-in (C)
+- `POST /login/mauth` (form: `m` name, `h` password, `edupage`, `fromEdupage`, `mobileLogin=1`, `ajheslo=1`, `hasujheslo=1`, `ajportal=1`, `ajportallogin=1`,
+  `version=2020.0.18`, empty `plgc device_name device_id device_key os murl edid`) → `users[]`: `userid`, `edupage`, `esid`, `typ`, `firstname`,
+  `lastname`, `need2fa`. No users → wrong name (`needEdupage`) or password. `esid` is the `PHPSESSID` for that school.
+- Second factor: web login (`/login/?cmd=MainLogin&akcia=getToken`, then `akcia=login`, form field `rpcparams` = JSON), `GET /login/twofactor`
+  (`var props = {…};` → `deviceNames`, `email`), then poll `?akcia=checkIfConfirmed` every 3 s (max 5 min) or `?akcia=sendEmail` + typed code, then
+  `akcia=login` with `t2fasec`, `2fNoSave=y`, `2fform=1`. Answers may be `eqz:` + base64. A CAPTCHA request → "Sign in once at your school's EduPage
+  page, then try again".
+- Several schools or children: the user picks. A parent account selects the child with `GET /login/switchchild?studentid=` (answer starts with `OK`) before
+  every read, and the answer's `studentid` is checked: another child's data is never stored.
+- **Private timetable:** the calls of §3 with the session cookie. If they still say `asklogin`, say so honestly.
+- **Grades:** `GET /znamky/?barNoSkin=1&nadobdobie=P1` and `P2` → JSON argument of `znamkyStudentViewer(`: `vsetkyZnamky[]` (`znamkaid`, `data`, `datum`, `predmetid`,
+  `udalostid`, `provider`) joined with `vsetkyUdalosti[provider][udalostid]` (`p_meno`, `p_typ_udalosti`, `p_vaha`, `p_vaha_body`, `PredmetID`). Weight = `p_vaha`/20.
+  Type 1 = mark: plain numbers and decimals ("1", "1,5", also with a comment after a space); "2-", words and symbols count as "not a number".
+  Types 2 and 3 = points or percent (libraries disagree which is which): value and maximum decide. Points with a maximum → percent, but only in subjects without marks, because one average cannot mix scales. What was left
+  out is counted and shown.
+- **Homework, tests, projects:** `GET /exam/?datefrom=&dateto=` → argument of `homeworklist(`: `homeworks[]` (`homeworkid`, `typ`, `name`, `details`, `dateto`, `datefrom`,
+  `predmetid`, `predmet_meno`, `stav` "d" = deleted). `hw`, `etesthw` → homework; `pexam`, `projekt` → assignment; `exam`, `bexam`, `sexam`, `oexam`, `rexam`, `testing`, `test`,
+  `etest`, `etestprint` → exam; the part after `|` decides first; lessons and unknown types are left out. No due date → task without one.
+- Absences: later (only day totals are known, Tabula needs lessons).
+- JSON in pages is cut out by balanced brackets outside strings, never by searching for `);`.
+- A dead session: redirect to `/login/` or the body `notlogged`.
+
+## 5. Privacy and safety
+- The phone talks only to `https://<school>.edupage.org`. Nothing goes to a server of ours. Redirects to another host are refused.
+- Session and, with "Stay signed in" (**off by default**, visible; the password is stored only when the user turns it on), name and password
+  in the Keychain, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, not synced (refresh runs only in the open app). Never in the database,
+  backups, logs, screenshots or crash texts: in code they are `EduPageSecret` (not `Codable`, not `Hashable`, prints "•••"); `EduPageAccount`
+  carries no session, and `EduPageRequest` prints without its body. Sign Out deletes them and the session, and asks whether to keep the
+  imported data. "Delete" (Sign Out or Disconnect) also removes the saved snapshot and the automatic backups made for the sync; items the user
+  made stay.
+- Grades, homework and tests that a school removes are deleted with their text cleared (title, notes, topics), so the tombstone keeps no
+  results text; no schema change. Lessons, subjects and changes keep their tombstone fields as every other delete does.
+- The connection (school, class, groups, account name, last snapshot, last refresh) is a file on the device, excluded from backup. Another device
+  shows the synced timetable without being connected.
+- Requests one at a time, 15 s, 8 MB, at least 30 minutes between automatic refreshes, only while the app is opened. After three failures in a row
+  automatic refresh stops and Settings says why.
+
+## 6. Screens (HIG, Dynamic Type, VoiceOver, 12 languages)
+1. Import Timetable gets a section "School system" with "EduPage" (every import entry, also onboarding).
+2. **School:** field with the fixed ending ".edupage.org", Continue. Errors: not found, offline.
+3. **Published:** class list with search → groups (only when there are any; week A question when needed) → preview with counts → Add as New or into the current
+   timetable → "Also get grades and homework?" with Sign In / Not Now.
+   **Private:** "Your school shows its timetable only to signed-in users." with Sign In and "Import a Photo Instead".
+   **Nothing published:** the same without Sign In as the main choice.
+4. **Sign in:** name or e-mail, password (`.username`, `.password`), Stay signed in, one line on where the data goes. Second factor page. School/child picker.
+   What to get: Timetable, Changes, Grades, Homework, Tests and exams.
+5. Settings › School Connection: school, class, account, what is synced, last refresh, Refresh Now, Sign In / Sign Out, Disconnect (keeps the data).
+6. The timetable shows a quiet notice when a refresh changed something; a suspicious answer asks before applying.
+
+## 7. Tests
+Fixtures from public answers are cut down and **anonymised** (no real teacher names, person IDs or school names; the repo is public); signed-in ones are written by hand from the shapes in §4.
+Core: school input, every decoder on damaged, missing, wrong-type and hostile data, groups, weeks, spans, changes, planner (property: applying a snapshot twice
+changes nothing; user edits survive; nothing the user made is deleted), grades, homework, bracket cutter. App: transport refuses other hosts.
+Live check by hand only: `Tools/edupage-check` prints counts for a public school; never in CI.
+
+## 8. Open for the owner
+| # | Question | Built as |
+|---|---|---|
+| SS-1 | Points and marks in one subject | points are left out there and counted; a real solution needs a `scale` field in `Grade` |
+| SS-2 | No EduPage account to test sign-in | sign-in ships marked "Beta" until a volunteer pupil has run the list in `docs/checklists/SCHOOL_SYNC_DEVICE.md` |

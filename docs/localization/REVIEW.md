@@ -338,3 +338,17 @@ Owner decision: a timetable share code works for 7 days (worker `TTL_DAYS`). Onl
 Grammar points to check: ro "30 de zile" -> "7 zile" (no "de" below 20), pl "po 30 dniach" -> "po 7 dniach" and "przez 7 dni",
 hu "7 napig / 7 nap után", cs/sk "7 dní", uk "7 днів", sr "7 дана" / "7 dana", ja "7日間 / 7日で / 7日です", zh "7 天".
 The 30-day rule for automatic backup copies (`settings.backup.*`) is unrelated and unchanged.
+### AIS / UIS university sync (2026-12-31)
+6 new keys `ais.error.*` (errors of the AiS2 and UIS connection: request not on the read-only list, sign-in ended, system not
+answering, unknown answer, odd/even weeks, signed in as another student or study), model-authored for 11 languages (`sr-Latn` derived), all `needs_review`.
+Check: "odd/even week" uses the words students know (sk "nepárny/párny", cs "lichý/sudý", pl "nieparzysty/parzysty",
+ja "奇数週/偶数週", zh "单周/双周"); "university system" stays generic because the product name differs (AiS2 or UIS).
+
+### Calendar links that refresh by themselves (2026-12-31)
+57 new keys (`calendarLink.*`, `settings.schoolConnection.title`) and 2 changed (`import.calendar.link.footer`,
+`settings.about.privacy.online`: they no longer promise that a link is never saved), model-authored for 11 languages
+(`sr-Latn` derived), all `needs_review`. See `docs/specs/CALENDAR_LINKS.md`.
+- `calendarLink.guide.*.step*`: menu names in quotes are the university system's own words (Czech, Polish, Hungarian) and stay
+  as written in every language; only the sentence around them is translated. Hungarian Neptun steps drop the English names.
+- "Keychain" uses Apple's names: sk "kľúčenka", cs "klíčenka", pl "pęk kluczy", hu "kulcskarika", ro "breloc de chei",
+  de "Schlüsselbund", fr "trousseau", uk "в’язка ключів", sr "привезак кључева", ja "キーチェーン", zh "钥匙串" (check on a device).

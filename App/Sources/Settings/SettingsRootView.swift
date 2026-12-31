@@ -24,6 +24,7 @@ import UIKit
 struct SettingsRootView: View {
     @Environment(AppModel.self) private var model
     @Environment(LiveActivityController.self) private var liveActivities
+    @Environment(CalendarLinkSync.self) private var calendarLinks
     @Environment(\.openURL) private var openURL
     @State private var addingTimetable = false
     @State private var importing = false
@@ -223,6 +224,13 @@ struct SettingsRootView: View {
             }
             NavigationLink { SettingsImportView() } label: {
                 SettingsRowLabel("settings.import.title", symbol: "doc.viewfinder.fill", color: .cyan)
+            }
+            NavigationLink { SettingsSchoolConnectionView() } label: {
+                LabeledContent {
+                    if let host = calendarLinks.connection?.host { Text(verbatim: host) }
+                } label: {
+                    SettingsRowLabel("settings.schoolConnection.title", symbol: "link", color: .blue)
+                }
             }
             Button {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }

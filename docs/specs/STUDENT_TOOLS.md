@@ -109,7 +109,8 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - Then the existing `ShareImportPreview` (Add as New / Replace with backup). Nothing is saved before it.
 - UI: `ImportCaptureChoices` gets a section "Calendar" with "Calendar File (.ics)" and "Calendar Link", so every import entry has
   it. Link sheet: paste field, `webcal://` and `http://` become `https://`, same transport rules as §1 with 5 MB; the link may be private: never
-  logged or stored. A link with a user name or password is refused. Footer: this is a one-time copy; later changes at the university do not arrive by themselves.
+  logged. A link with a user name or password is refused. A one-time import does not keep the link; the preview's **Keep Up to Date** switch
+  (off by default) keeps it in the Keychain and refreshes the timetable (CALENDAR_LINKS.md). Footer: says both.
 
 ## 5. Grades — `TimetableCore/Model/Grade.swift`, `Schedule/GradeAverage.swift`
 - `Grade: SyncEntity` (`EntityType.grade`, root key `grades`): `timetableID`, `subjectID`, `title` (may be empty),
