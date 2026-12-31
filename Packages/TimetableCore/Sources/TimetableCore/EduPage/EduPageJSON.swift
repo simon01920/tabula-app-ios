@@ -83,8 +83,13 @@ enum EduPageJSON {
         var from = 0
         while let found = find(needle, in: bytes, from: from) {
             from = found + needle.count
-            var start = from
-            while start < bytes.count, bytes[start] == 32 || bytes[start] == 9 || bytes[start] == 10 || bytes[start] == 13 { start += 1 }
+            func skipSpaces(_ index: Int) -> Int {
+                var index = index
+                while index < bytes.count, bytes[index] == 32 || bytes[index] == 9 || bytes[index] == 10 || bytes[index] == 13 { index += 1 }
+                return index
+            }
+            var start = skipSpaces(from)
+            if start < bytes.count, bytes[start] == 40 { start = skipSpaces(start + 1) } // "call (" as well as "call("
             guard start < bytes.count, bytes[start] == 123 || bytes[start] == 91 else { continue }
             if let end = balancedEnd(bytes, from: start) { return Data(bytes[start...end]) }
         }
@@ -128,7 +133,7 @@ enum EduPageJSON {
 
     /// The object of a page call, e.g. `embeddedObject(page, call: "homeworklist")`.
     static func embeddedObject(_ page: Data, call: String) throws(EduPageError) -> [String: Any] {
-        guard let data = embedded(page, after: call + "(") else { throw .unreadable }
+        guard let data = embedded(page, after: call) else { throw .unreadable }
         return try object(data)
     }
 
