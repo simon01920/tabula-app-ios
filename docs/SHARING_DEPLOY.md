@@ -27,7 +27,8 @@ host. It is also in `ShareConfiguration.defaultDomain` (TimetableCore and Androi
 3. Dashboard → Workers & Pages → `tabula-share` → Settings: check that Observability/Logs are **off** and that no
    Logpush job exists (no request or IP logging).
 4. Encrypted transport (DATA_MAP G8), zone `simondev.app` → SSL/TLS → Edge Certificates: **Always Use HTTPS** on;
-   **HTTP Strict Transport Security** on with max-age 12 months, include subdomains on, preload **off**, No-Sniff on;
+   **HTTP Strict Transport Security** on with max-age 12 months, preload **off**, No-Sniff on; "include subdomains" only
+   if every host under simondev.app answers over HTTPS (the setting is zone-wide, so the apex header would cover them all);
    Minimum TLS Version 1.2. Network → **Network Error Logging off** (it makes browsers report to Cloudflare). The Worker
    itself also redirects plain-HTTP GETs, refuses plain-HTTP uploads (403 `https_required`) and sends HSTS, so the share
    paths are safe even before these switches; the website is not.
