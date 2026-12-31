@@ -41,20 +41,28 @@ internal fun cameraPhoto(context: Context) = File(context.cacheDir, "camera/time
 fun rememberCamera(onPhoto: (File) -> Unit, onDenied: () -> Unit, onFailure: () -> Unit): (() -> Unit)? {
     val context = LocalContext.current
     val photo = cameraPhoto(context)
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken -> if (taken) onPhoto(photo) else photo.delete() }
+    var isOpen by remember { mutableStateOf(false) }   // a quick second tap must not open the camera twice
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+        isOpen = false
+        if (taken) onPhoto(photo) else photo.delete()
+    }
     // The camera app needs no permission of ours, but Android refuses to start it for an app that declares CAMERA (for QR codes) without having it.
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (!granted) return@rememberLauncherForActivityResult onDenied()
+        if (!granted) {
+            isOpen = false
+            return@rememberLauncherForActivityResult onDenied()
+        }
         photo.delete()
         photo.parentFile?.mkdirs()
         try {
             camera.launch(FileProvider.getUriForFile(context, "${context.packageName}.files", photo))
         } catch (_: ActivityNotFoundException) {
+            isOpen = false
             onFailure()
         }
     }
     val hasCameraApp = remember { Intent(MediaStore.ACTION_IMAGE_CAPTURE).resolveActivity(context.packageManager) != null }
-    return if (hasCameraApp) ({ permission.launch(Manifest.permission.CAMERA) }) else null
+    return if (hasCameraApp) ({ if (!isOpen) { isOpen = true; permission.launch(Manifest.permission.CAMERA) } }) else null
 }
 
 /** "Which page has the timetable?" for a multi-page PDF: a grid of page previews, each rendered when its cell appears. */
