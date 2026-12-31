@@ -35,14 +35,14 @@ import java.util.Locale
 // Settings › Backup.
 //
 //   Export Backup           the document picker creates the file, then a `.tabulabackup` of the in-memory snapshot is written
-//                           into it; a failure says so and offers Try Again
+//                           into it; a failure says so and offers Try Again. No temporary copy is made (iOS shares one)
 //   Restore from Backup…    document picker → BackupImport (verified, nothing changed on failure) → Merge (default) /
 //                           Replace… → destructive alert naming what is replaced and where the automatic pre-restore copy
 //                           is kept → copy written to `<store>/Backups` FIRST (both modes), then applied and saved; the
 //                           result alert waits for the save and says when it failed
 //   Automatic copies        the archives in `<store>/Backups` (pre-restore, pre-import, pre-migration); tapping one saves it
 //                           as a file
-// Attachment files are not in a backup (BackupArchive format 1): the footer says so.
+// Attachment files are not in a backup (BackupArchive format 1): the footer says so, and that the file is not encrypted.
 
 /** A verified backup waiting for the user's choice. */
 private class PickedBackup(val createdAt: Instant, val database: TabulaDatabase)

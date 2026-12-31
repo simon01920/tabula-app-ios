@@ -13,14 +13,13 @@ import sk.simondev.tabula.logic.reminders.ReminderHealthStatus
 /**
  * Targets of the About & Feedback rows.
  *
- * PLACEHOLDERS (as on iOS): there is no support mailbox, privacy page or store listing yet. Replace them before release.
+ * Mailbox and privacy page are the website's (tabula-web), as on iOS.
  * The Rate row is absent while [reviewURL] is null (a row with nothing to show is not shown).
  */
 object AppLinks {
-    /** PLACEHOLDER mailbox (the reserved `.invalid` top-level domain never resolves). */
-    const val feedbackEmail = "feedback@tabula-app.invalid"
-    /** PLACEHOLDER privacy policy page. */
-    const val privacyPolicyURL = "https://tabula-app.invalid/privacy"
+    const val feedbackEmail = "tabula@simondev.app"
+    /** With the slash: `/privacy` answers with a redirect. */
+    const val privacyPolicyURL = "https://tabula.simondev.app/privacy/"
     /** PLACEHOLDER until the Play listing exists. */
     val reviewURL: String? = null
 
