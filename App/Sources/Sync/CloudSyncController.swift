@@ -25,6 +25,12 @@
 //              next fetch is a first sync again.
 //   purged     zone deleted (Settings › iCloud › Manage, encrypted data reset): Apple says not to re-send; local data
 //              stays and iCloud sync is switched off with a notice. Turning it on again uploads everything.
+//              An encrypted-data reset also shows as `zoneNotFound` + `CKErrorUserDidResetEncryptedDataKey` on a send or
+//              fetch (Apple, "Encrypting User Data" › Handle a User Keychain Reset): handled the same way.
+// Encryption (DATA_MAP G2, SECURITY_REQUIREMENTS S20): payload and schema version are written through
+//   `CKRecord.encryptedValues` (end-to-end encrypted with the user's iCloud Keychain keys, iOS 15). Record type, record
+//   name (the entity UUID) and the system fields stay plain: CloudKit needs them. Records of the never-deployed first
+//   layout (plain `payload` / `schemaVersion`) are still read, never written.
 // Push: CKSyncEngine creates its own CKDatabaseSubscription and handles the silent pushes; the app only needs the
 // entitlements + UIBackgroundModes remote-notification (CKSyncEngine docs). No registerForRemoteNotifications call.
 // APIs (iOS 27 SDK CloudKit.swiftinterface, docs/ENVIRONMENT.md §36): CKSyncEngine (iOS 17), .Configuration,
@@ -207,6 +213,7 @@ final class CloudSyncController: CKSyncEngineDelegate {
         case .accountChange(let change):
             accountChanged(change.changeType)
         case .fetchedDatabaseChanges(let changes):
+            // Every reason (`.deleted`, `.purged`, `.encryptedDataReset`): Tabula never deletes its zone itself.
             if changes.deletions.contains(where: { $0.zoneID == Self.zoneID }) { zoneDeleted() }
         case .fetchedRecordZoneChanges:
             break   // handled above
@@ -219,6 +226,7 @@ final class CloudSyncController: CKSyncEngineDelegate {
             operationProblem = nil
             if case .synced = status { status = .syncing } else if status == .notSyncedYet { status = .syncing }
         case .didFetchRecordZoneChanges(let done):
+            if let error = done.error, Self.isEncryptedDataReset(error) { zoneDeleted(); return }
             if done.error != nil { fetchFailed = true }
         case .didFetchChanges:
             if ledger.initialSyncDone { finishOperation() } else { await finishFirstFetch() }
@@ -345,7 +353,7 @@ final class CloudSyncController: CKSyncEngineDelegate {
         let persisted = await flushStore()
         for record in event.savedRecords where persisted && record.recordID.zoneID == Self.zoneID {
             let name = record.recordID.recordName
-            if let payload = record[CloudSyncSchema.payloadField] as? Data {
+            if let payload = Self.payload(of: record) {
                 ledger.serverHashes[name] = TabulaSHA256.hexDigest(payload)
             }
             ledger.systemFields[name] = Self.systemFields(of: record)
@@ -360,6 +368,9 @@ final class CloudSyncController: CKSyncEngineDelegate {
                 if let server = failure.error.serverRecord { conflicts.append(server) }
             case .userDeletedZone:
                 zoneDeleted()   // like a purge: keep local data, do not re-send
+                return
+            case .zoneNotFound where Self.isEncryptedDataReset(failure.error):
+                zoneDeleted()   // the server copy can never be decrypted again: like a purge, keep local data
                 return
             case .zoneNotFound, .unknownItem:
                 if failure.error.code == .zoneNotFound {
@@ -490,17 +501,29 @@ final class CloudSyncController: CKSyncEngineDelegate {
     nonisolated private static func ckRecord(_ record: CloudRecord, systemFields: Data?) -> CKRecord {
         let ckRecord = systemFields.flatMap(decodeSystemFields)
             ?? CKRecord(recordType: record.type.rawValue, recordID: CKRecord.ID(recordName: record.name, zoneID: zoneID))
-        ckRecord[CloudSyncSchema.payloadField] = record.payload
-        ckRecord[CloudSyncSchema.schemaVersionField] = Int64(record.schemaVersion)
+        ckRecord.encryptedValues[CloudSyncSchema.payloadField] = record.payload
+        ckRecord.encryptedValues[CloudSyncSchema.schemaVersionField] = Int64(record.schemaVersion)
         return ckRecord
     }
 
     /// `nil` for record types this build does not know (a newer app version).
     nonisolated private static func cloudRecord(from ckRecord: CKRecord) -> CloudRecord? {
         guard let type = EntityType(rawValue: ckRecord.recordType) else { return nil }
-        let payload = ckRecord[CloudSyncSchema.payloadField] as? Data ?? Data()
-        let version = ckRecord[CloudSyncSchema.schemaVersionField] as? Int64 ?? 0
+        let payload = Self.payload(of: ckRecord) ?? Data()
+        let version = ckRecord.encryptedValues[CloudSyncSchema.schemaVersionField] as? Int64
+            ?? ckRecord[CloudSyncSchema.legacySchemaVersionField] as? Int64 ?? 0
         return CloudRecord(type: type, name: ckRecord.recordID.recordName, payload: payload, schemaVersion: Int(version))
+    }
+
+    /// The encrypted payload, or the plain one of a development record in the first layout (never written again).
+    nonisolated private static func payload(of record: CKRecord) -> Data? {
+        record.encryptedValues[CloudSyncSchema.payloadField] as? Data ?? record[CloudSyncSchema.legacyPayloadField] as? Data
+    }
+
+    /// The user reset their encrypted iCloud data: CloudKit answers `zoneNotFound` with this `userInfo` flag, and the
+    /// old server copy is lost for good (Apple, "Encrypting User Data"; CKError.h `CKErrorUserDidResetEncryptedDataKey`).
+    nonisolated private static func isEncryptedDataReset(_ error: CKError) -> Bool {
+        error.code == .zoneNotFound && (error.userInfo[CKErrorUserDidResetEncryptedDataKey] as? NSNumber)?.boolValue == true
     }
 
     nonisolated private static func systemFields(of record: CKRecord) -> Data {

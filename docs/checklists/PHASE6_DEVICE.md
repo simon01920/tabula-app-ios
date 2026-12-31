@@ -8,8 +8,11 @@ iCloud account unless a row says otherwise. Watch the CloudKit Console (developm
 
 **Before the App Store release:** CloudKit Console → the container `iCloud.sk.simondev.tabula` → *Deploy Schema
 Changes…* from Development to **Production** (record types `timetable`, `subject`, `bellSchedule`, `lesson`, `term`,
-`calendarBreak`, `scheduleOverride`, `task`, `exam`, `reminderRule`, `settings`, `absence`; fields `payload` Bytes, `schemaVersion`
-Int64). A production build cannot create record types: without this step sync fails for every user.
+`calendarBreak`, `scheduleOverride`, `task`, `exam`, `reminderRule`, `settings`, `absence`, `grade`; fields `encryptedPayload`
+**Encrypted Bytes**, `encryptedSchemaVersion` **Encrypted Int64**). A production build cannot create record types: without this
+step sync fails for every user. Check before deploying: no record type has a plain `payload` or `schemaVersion` field (the
+first layout, never released). If the development schema has one, *Reset Development Environment* first, run S1.1 again and
+then deploy: a plain field can never be encrypted later (DATA_MAP G2).
 
 iOS version A/B: ________ · Build: TestFlight ____ · Tester: ________ · Date: ________
 
@@ -43,6 +46,8 @@ iOS version A/B: ________ · Build: TestFlight ____ · Tester: ________ · Date:
 | S1.21 | Background push: B in the background, edit on A | B updates without being opened (check the widget); if not, note it (RISKS #94) | | |
 | S1.22 | VoiceOver + largest Dynamic Type: Settings › iCloud section and the first-sync alert | Switch label "iCloud Sync, on/off"; the footer status is read; alert buttons readable, no truncation | | |
 | S1.23 | Slovak UI: the same screens | Texts from the catalog (no English, no keys) | | |
+| S1.24 | Encryption (G2): after S1.1, CloudKit Console → Records → zone `Tabula` → any record | `encryptedPayload` and `encryptedSchemaVersion` show as encrypted (no readable JSON); no `payload` field | | |
+| S1.25 | Encrypted-data reset on a **test** Apple Account (Apple's reset of end-to-end encrypted data during account recovery; look up the current path in Apple Support, it is not verified here), then open Tabula on A | Local data stays; footer "Tabula's data in iCloud was deleted…", sync off; turning it on uploads everything again and B receives it | | |
 
 ## S2 — Backup / restore and stranded data (PHASE6_PLAN decisions 5–6)
 

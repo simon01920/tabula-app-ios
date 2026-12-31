@@ -5,7 +5,11 @@ import Foundation
 //
 // Layout: private database, one custom zone (`CloudSyncSchema.zoneName`), one record per entity:
 //   record type = `EntityType.rawValue` (DOMAIN_MODEL §2.3), record name = the entity's JSON `id`,
-//   field `payload` (bytes) = the entity's canonical JSON incl. `meta` and unknown keys, field `schemaVersion` (Int64).
+//   encrypted field `encryptedPayload` (bytes) = the entity's canonical JSON incl. `meta` and unknown keys, encrypted
+//   field `encryptedSchemaVersion` (Int64). Both go through `CKRecord.encryptedValues` (DATA_MAP G2): Apple cannot read
+//   them, and CloudKit cannot turn a plain field into an encrypted one later, so the names are new. Only record type,
+//   record name and system fields are plain. The first layout (plain `payload` / `schemaVersion`) never reached
+//   Production; it is still read, never written.
 // Tombstones are ordinary records whose payload has `meta.isDeleted = true`. Tabula never deletes a CKRecord: a delete
 // must reach devices that are offline, and merge rule 3 needs the tombstone's clock. A CKRecord deletion seen on the
 // server (CloudKit Console, a zone reset) is therefore not a delete; the record is simply sent again.
@@ -21,10 +25,13 @@ import Foundation
 public enum CloudSyncSchema {
     /// The custom record zone in the private database.
     public static let zoneName = "Tabula"
-    /// Bytes field holding the entity JSON.
-    public static let payloadField = "payload"
-    /// Int64 field: the `TabulaDatabase.schemaVersion` the payload was written with.
-    public static let schemaVersionField = "schemaVersion"
+    /// Encrypted bytes field holding the entity JSON (`CKRecord.encryptedValues`).
+    public static let payloadField = "encryptedPayload"
+    /// Encrypted Int64 field: the `TabulaDatabase.schemaVersion` the payload was written with.
+    public static let schemaVersionField = "encryptedSchemaVersion"
+    /// Plain fields of the first layout (development only, never deployed): read as a fallback, never written.
+    public static let legacyPayloadField = "payload"
+    public static let legacySchemaVersionField = "schemaVersion"
     /// A CKRecord holds at most 1 MB; the payload must leave room for the system fields and the version field.
     public static let maxPayloadBytes = 900_000
 }

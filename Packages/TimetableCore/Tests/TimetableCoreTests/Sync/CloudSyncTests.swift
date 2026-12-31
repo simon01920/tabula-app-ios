@@ -193,6 +193,17 @@ struct CloudSyncTests {
         #expect(b.ledger.pending(try b.database.cloudRecords()).isEmpty)
     }
 
+    /// The field names are part of the CloudKit schema once it is deployed (a rename loses every record). The encrypted
+    /// fields must never share a name with the plain first layout: CloudKit cannot encrypt an existing field (G2).
+    @Test func recordFieldNamesAreFrozenAndEncryptedNamesAreNew() {
+        #expect(CloudSyncSchema.payloadField == "encryptedPayload")
+        #expect(CloudSyncSchema.schemaVersionField == "encryptedSchemaVersion")
+        #expect(CloudSyncSchema.legacyPayloadField == "payload")
+        #expect(CloudSyncSchema.legacySchemaVersionField == "schemaVersion")
+        let encrypted: Set = [CloudSyncSchema.payloadField, CloudSyncSchema.schemaVersionField]
+        #expect(encrypted.isDisjoint(with: [CloudSyncSchema.legacyPayloadField, CloudSyncSchema.legacySchemaVersionField]))
+    }
+
     @Test func badRecordsAreSkippedNotFatal() throws {
         let good = try Fixture.fullDatabase().cloudRecords()
         let task = try #require(good.first { $0.type == .task })
