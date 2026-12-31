@@ -35,7 +35,9 @@ public enum CalendarLinkApply: Hashable, Sendable {
 public struct CalendarLinkConnection: Codable, Hashable, Sendable {
     public static let source = "ics"
 
-    /// Random, made once: part of every derived ID, and the Keychain account of the link.
+    /// SHA-256 of the normalised link when the connection was made (`scope(for:)`): part of every derived ID and the Keychain
+    /// account. The same link on a second phone or after a reinstall finds the same timetable; Replace Link keeps it, so nothing
+    /// is doubled. It reaches the database only inside derived UUIDs.
     public var scope: String
     /// Shown instead of the link.
     public var host: String
@@ -56,9 +58,9 @@ public struct CalendarLinkConnection: Codable, Hashable, Sendable {
     /// The snapshot applied last (the planner's `previous`).
     public var previous: SchoolSnapshot?
 
-    /// A new connection for `link`; only its host is kept.
-    public init?(link: URL, scope: String, group: String?, name: String, timeZone: TimeZone, previous: SchoolSnapshot?, at date: Date) {
-        guard let host = link.host, !host.isEmpty else { return nil }
+    /// A new connection for `link`; only its host and the hash of the link are kept.
+    public init?(link: URL, group: String?, name: String, timeZone: TimeZone, previous: SchoolSnapshot?, at date: Date) {
+        guard let host = link.host, !host.isEmpty, let scope = Self.scope(for: link) else { return nil }
         self.scope = scope
         self.host = host
         self.group = group
@@ -68,6 +70,19 @@ public struct CalendarLinkConnection: Codable, Hashable, Sendable {
         lastSuccess = date
         lastAttempt = date
         failures = 0
+    }
+
+    /// The scope of a link: hex SHA-256 of its normalised https address (host in lower case, no default port, no fragment), so
+    /// the same feed always gives the same IDs. `nil` for anything that is not an https address with a host.
+    public static func scope(for link: URL) -> String? {
+        guard var parts = URLComponents(url: link, resolvingAgainstBaseURL: false), parts.scheme?.lowercased() == "https",
+              let host = parts.host, !host.isEmpty else { return nil }
+        parts.scheme = "https"
+        parts.host = host.lowercased()
+        if parts.port == 443 { parts.port = nil }
+        parts.fragment = nil
+        guard let normalised = parts.string else { return nil }
+        return TabulaSHA256.digest(Data(("tabula.calendar-link.v1|" + normalised).utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
     /// The timetable `applySchoolSync` writes into (Add as New and Replace both use it).
@@ -179,8 +194,9 @@ public enum CalendarLinkFeed {
     }
 
     /// The dates a refresh may change (CALENDAR_LINKS §4). A file cannot say whether it holds the whole term or only a moving
-    /// window, so it is always a window: from its first date, but never before `today` (the past is never deleted), to its last
-    /// date (what lies after it is kept). `nil` when the snapshot has no dated lesson or exam.
+    /// window, so it is always a window: from its first date, never before `today`, to its last date, so nothing after the file's
+    /// last date is deleted. The planner (`today`) also freezes the past; the start here keeps past exams and the days before a
+    /// feed that starts later. `nil` when the snapshot has no dated lesson or exam.
     public static func window(of snapshot: SchoolSnapshot, today: LocalDate) -> LocalDateRange? {
         let lessons = snapshot.timetable?.lessons.compactMap(\.validity) ?? []
         let dates = lessons.flatMap { [$0.start, $0.end] } + (snapshot.exams?.items.map(\.date) ?? [])
@@ -189,19 +205,17 @@ public enum CalendarLinkFeed {
         return LocalDateRange(start: start, end: max(last, start))
     }
 
-    /// The snapshot of `group` with its window.
+    /// The snapshot of `group` with its window. `previous`: the connection's last snapshot (keeps lesson IDs across refreshes);
+    /// `database`: only when there is none (a reinstall, a second phone), so the lessons already there are recognised.
     public static func snapshot(_ calendar: ICSSchoolCalendar, scope: String, name: String, group: String?, timeZone: TimeZone,
-                                today: LocalDate) throws(ICSImportError) -> ICSSchoolCalendarResult {
+                                today: LocalDate, previous: SchoolSnapshot? = nil,
+                                database: TabulaDatabase? = nil) throws(ICSImportError) -> ICSSchoolCalendarResult {
         // shortcut: the file is expanded twice (once to find its dates, once with the window); fine for 5 MB, merge the passes if it is slow.
         let whole = try calendar.snapshot(source: CalendarLinkConnection.source, scope: scope, name: name, group: group,
-                                          timeZone: timeZone, today: today)
+                                          timeZone: timeZone, today: today, previous: previous, database: database)
         guard !whole.isEmpty, let window = window(of: whole.snapshot, today: today) else { return whole }
-        var result = try calendar.snapshot(source: CalendarLinkConnection.source, scope: scope, name: name, group: group,
-                                           timeZone: timeZone, today: today, window: window)
-        // A feed without exams says nothing about them (most links carry lessons only): an empty part would delete them, or be
-        // refused as a suspicious answer.
-        if result.snapshot.exams?.items.isEmpty == true { result.snapshot.exams = nil }
-        return result
+        return try calendar.snapshot(source: CalendarLinkConnection.source, scope: scope, name: name, group: group, timeZone: timeZone,
+                                     today: today, window: window, previous: previous, database: database)
     }
 
     /// What "Delete Lessons" applies to `previous` (confirmed by the user): the same feed with nothing in it and no window, so

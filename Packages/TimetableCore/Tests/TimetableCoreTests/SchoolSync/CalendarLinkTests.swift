@@ -10,18 +10,26 @@ struct CalendarLinkTests {
     static let context = CalendarContext(timeZone: zone, firstWeekday: .monday)
     static let scope = "test-scope"
 
-    static func snapshot(_ data: Data, today: String, group: String? = nil) throws -> ICSSchoolCalendarResult {
+    static func snapshot(_ data: Data, today: String, group: String? = nil, scope: String = scope, previous: SchoolSnapshot? = nil,
+                         database: TabulaDatabase? = nil) throws -> ICSSchoolCalendarResult {
         try CalendarLinkFeed.snapshot(CalendarLinkFeed.read(data, languages: ["sk"]), scope: scope, name: "Feed", group: group,
-                                      timeZone: zone, today: Fixture.date(today))
+                                      timeZone: zone, today: Fixture.date(today), previous: previous, database: database)
     }
 
-    static func sync(_ previous: SchoolSnapshot?, _ current: SchoolSnapshot, into db: TabulaDatabase, confirmed: Bool = false) throws -> TabulaDatabase {
+    /// The planner as `applySchoolSync` runs it, with `today` (the past is frozen).
+    static func sync(_ previous: SchoolSnapshot?, _ current: SchoolSnapshot, into db: TabulaDatabase, today: String,
+                     confirmed: Bool = false) throws -> TabulaDatabase {
         var clock = TestClock()
-        return try SchoolSyncPlannerTests.sync(previous, current, into: db, clock: &clock, confirmed: confirmed)
+        let plan = try SchoolSyncPlanner.plan(previous: previous, current: current, database: db,
+                                              timetableID: SchoolSyncPlanner.timetableID(source: current.source, scope: current.scope),
+                                              confirmed: confirmed, today: Fixture.date(today))
+        let result = try SchoolSyncPlannerTests.apply(plan, to: db, clock: &clock)
+        #expect(result.validate().filter { $0.severity == .error }.isEmpty)
+        return result
     }
 
     /// "date start subject" of every lesson the timetable shows from Jan to Mar 2027.
-    static func shown(_ database: TabulaDatabase) throws -> [String] {
+    static func shown(_ database: TabulaDatabase, scope: String = scope) throws -> [String] {
         let id = SchoolSyncPlanner.timetableID(source: CalendarLinkConnection.source, scope: scope)
         let resolver = try #require(ScheduleResolver(database: database, timetableID: id, context: context))
         return resolver.days(in: LocalDateRange(start: Fixture.date("2027-01-01"), end: Fixture.date("2027-03-31"))).flatMap(\.entries)
@@ -39,11 +47,12 @@ struct CalendarLinkTests {
         let first = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 3),
                                                      Self.weekly("Fyzika", from: "20270113", count: 3)]), today: "2027-01-11")
         #expect(first.snapshot.timetable?.range == LocalDateRange(start: Fixture.date("2027-01-11"), end: Fixture.date("2027-01-27")))
-        var db = try Self.sync(nil, first.snapshot, into: SchoolSyncPlannerTests.empty)
+        var db = try Self.sync(nil, first.snapshot, into: SchoolSyncPlannerTests.empty, today: "2027-01-11")
 
         // A week later the feed starts at Jan 18 and Physics is gone: its Jan 13 lesson happened and stays, the later ones go.
-        let second = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270118", count: 3)]), today: "2027-01-18")
-        db = try Self.sync(first.snapshot, second.snapshot, into: db, confirmed: true)
+        let second = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270118", count: 3)]), today: "2027-01-18",
+                                       previous: first.snapshot)
+        db = try Self.sync(first.snapshot, second.snapshot, into: db, today: "2027-01-18", confirmed: true)
         #expect(try Self.shown(db) == [
             "2027-01-11 08:00 Algebra", "2027-01-13 08:00 Fyzika", "2027-01-18 08:00 Algebra", "2027-01-25 08:00 Algebra",
             "2027-02-01 08:00 Algebra",
@@ -54,18 +63,43 @@ struct CalendarLinkTests {
         // STAG style: the whole term. Today is Feb 1; the university later removes the Jan 11 lesson from the file.
         let term = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270104", count: 8)]), today: "2027-02-01")
         #expect(term.snapshot.timetable?.range?.start == Fixture.date("2027-02-01"))
-        var db = try Self.sync(nil, term.snapshot, into: SchoolSyncPlannerTests.empty)
+        var db = try Self.sync(nil, term.snapshot, into: SchoolSyncPlannerTests.empty, today: "2027-02-01")
         let shownBefore = try Self.shown(db)
         let edited = Feed.calendar([Feed.event("Algebra", "20270104T080000", "20270104T093000"),
                                     Self.weekly("Algebra", from: "20270118", count: 6)])
-        db = try Self.sync(term.snapshot, Self.snapshot(edited, today: "2027-02-01").snapshot, into: db, confirmed: true)
-        // Known gap (reported to feature/edupage): the run keeps its ID, and the planner's update writes its new, shorter
-        // validity even before the window, so the past Jan 11 lesson disappears. Fix belongs in SchoolSyncPlanner.lessons().
-        let after = try Self.shown(db)
-        withKnownIssue("planner shortens a kept lesson before the window") {
-            #expect(after == shownBefore)
-        }
+        db = try Self.sync(term.snapshot, Self.snapshot(edited, today: "2027-02-01", previous: term.snapshot).snapshot, into: db,
+                           today: "2027-02-01", confirmed: true)
+        #expect(try Self.shown(db) == shownBefore)
     }
+
+    @Test func aReinstallWithTheSameLinkDoublesNothingAndKeepsNotes() throws {
+        let link = try #require(URL(string: "https://feeds.example.edu/cal/student-1.ics?key=k1"))
+        let scope = try #require(CalendarLinkConnection.scope(for: link))
+        // The same address written differently gives the same scope; another link another one.
+        #expect(CalendarLinkConnection.scope(for: URL(string: "https://FEEDS.example.edu:443/cal/student-1.ics?key=k1#top")!) == scope)
+        #expect(CalendarLinkConnection.scope(for: URL(string: "https://feeds.example.edu/cal/student-1.ics?key=k2")!) != scope)
+        #expect(CalendarLinkConnection.scope(for: URL(string: "http://feeds.example.edu/cal/student-1.ics?key=k1")!) == nil)
+        #expect(scope.count == 64 && !scope.contains("k1") && !scope.contains("feeds"))
+
+        let data = Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 6), Self.weekly("Fyzika", from: "20270112", count: 6)])
+        let first = try Self.snapshot(data, today: "2027-01-11", scope: scope)
+        var db = try Self.sync(nil, first.snapshot, into: SchoolSyncPlannerTests.empty, today: "2027-01-11")
+        let shownBefore = try Self.shown(db, scope: scope)
+        let noted = try #require(db.lessons.firstIndex { !$0.isDeleted })
+        db.lessons[noted].notes = "Bring a calculator"
+
+        // Reinstalled a week later (or a second phone): no saved snapshot, the same link, the timetable is already there.
+        let again = try Self.snapshot(data, today: "2027-01-18", scope: scope, database: db)
+        db = try Self.sync(nil, again.snapshot, into: db, today: "2027-01-18")
+        let timetableID = SchoolSyncPlanner.timetableID(source: CalendarLinkConnection.source, scope: scope)
+        #expect(db.lessons.filter { !$0.isDeleted && $0.timetableID == timetableID }.count == 2)
+        #expect(db.lessons[noted].notes == "Bring a calculator" && !db.lessons[noted].isDeleted)
+        #expect(try Self.shown(db, scope: scope) == shownBefore)
+        // The database (and so backups and iCloud records, made from it) holds neither the link nor its hash.
+        let stored = String(decoding: try JSONEncoder().encode(db), as: UTF8.self)
+        #expect(!stored.contains(scope) && !stored.contains("student-1") && !stored.contains("feeds.example.edu"))
+    }
+
 
     @Test func theWindowStartsAtTheFirstDateWhenTheFeedStartsLaterAndEndsAtItsLastDate() throws {
         let later = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270301", count: 2)]), today: "2027-01-11")
@@ -88,7 +122,7 @@ struct CalendarLinkTests {
         let full = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 3),
                                                     Self.weekly("Fyzika", from: "20270112", count: 3),
                                                     Self.weekly("Chémia", from: "20270113", count: 3)]), today: "2027-01-11")
-        var db = try Self.sync(nil, full.snapshot, into: SchoolSyncPlannerTests.empty)
+        var db = try Self.sync(nil, full.snapshot, into: SchoolSyncPlannerTests.empty, today: "2027-01-11")
         let smaller = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 3)]), today: "2027-01-11")
         #expect(throws: SchoolSyncError.suspiciousAnswer) {
             try SchoolSyncPlanner.plan(previous: full.snapshot, current: smaller.snapshot, database: db,
@@ -103,7 +137,7 @@ struct CalendarLinkTests {
         own.occurrence = LessonOccurrenceRule(day: .weekday(.friday))
         own.validity = .always
         db.lessons.append(own)
-        db = try Self.sync(full.snapshot, CalendarLinkFeed.emptied(full.snapshot), into: db, confirmed: true)
+        db = try Self.sync(full.snapshot, CalendarLinkFeed.emptied(full.snapshot), into: db, today: "2027-01-11", confirmed: true)
         #expect(db.lessons.filter { !$0.isDeleted && $0.timetableID == timetableID }.map(\.id) == [own.id])
         #expect(db.subjects.filter { !$0.isDeleted }.map(\.name) == ["Algebra"])   // still used by the user's lesson
     }
@@ -126,7 +160,7 @@ struct CalendarLinkTests {
     static let canaryLink = URL(string: "https://feeds.example.edu/cal/CANARY-link-token-1.ics?key=CANARY-link-key-1")!
 
     static func connection(group: String? = nil, previous: SchoolSnapshot? = nil) -> CalendarLinkConnection {
-        CalendarLinkConnection(link: canaryLink, scope: "s", group: group, name: "n", timeZone: zone, previous: previous, at: t0)!
+        CalendarLinkConnection(link: canaryLink, group: group, name: "n", timeZone: zone, previous: previous, at: t0)!
     }
 
     @Test func refreshIsDueAfterSixHoursAndBacksOffAfterFailures() {
@@ -215,7 +249,7 @@ struct CalendarLinkTests {
         let outputs = [String(decoding: data, as: UTF8.self), String(describing: connection), String(reflecting: connection)]
             + CalendarLinkProblem.allCases.map { "\($0) \($0.l10nKey)" }
         #expect(outputs.allSatisfy { !$0.contains("CANARY") })
-        #expect(CalendarLinkConnection(link: URL(string: "file:///tmp/x.ics")!, scope: "s", group: nil, name: "n", timeZone: Self.zone,
+        #expect(CalendarLinkConnection(link: URL(string: "file:///tmp/x.ics")!, group: nil, name: "n", timeZone: Self.zone,
                                        previous: nil, at: Self.t0) == nil)
     }
 }
