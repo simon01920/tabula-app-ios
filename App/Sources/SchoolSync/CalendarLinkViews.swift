@@ -410,6 +410,9 @@ struct CalendarLinkReplaceSheet: View {
         } message: {
             if let problemKey { Text(LocalizedStringKey(problemKey)) }
         }
+        // A much smaller answer found here is asked once the sheet is gone (else it would close with it).
+        .onAppear { sync.holdsQuestion = true }
+        .onDisappear { sync.holdsQuestion = false }
     }
 }
 
@@ -427,10 +430,17 @@ struct CalendarLinkPendingQuestion: ViewModifier {
         content
             .onChange(of: sync.pending != nil, initial: true) { _, waiting in if waiting { ask() } }
             .onChange(of: phase) { _, phase in if phase == .active { ask() } }
+            .onChange(of: sync.holdsQuestion) { _, held in if !held { ask() } }
     }
 
     private func ask() {
-        guard sync.pending != nil, phase == .active, let top = Self.topViewController(), !(top is UIAlertController) else { return }
+        guard sync.pending != nil, !sync.holdsQuestion, phase == .active, let top = Self.topViewController(),
+              !(top is UIAlertController) else { return }
+        // A screen still opening or closing cannot present: ask when its transition is over.
+        if let transition = top.transitionCoordinator {
+            transition.animate(alongsideTransition: nil) { _ in MainActor.assumeIsolated { ask() } }
+            return
+        }
         let alert = UIAlertController(title: model.renderer.string(forKey: "calendarLink.suspicious.title"),
                                       message: model.renderer.string(forKey: SchoolSyncError.suspiciousAnswer.l10nKey),
                                       preferredStyle: .alert)
@@ -438,8 +448,19 @@ struct CalendarLinkPendingQuestion: ViewModifier {
             MainActor.assumeIsolated { sync.dismissPending() }   // UIKit calls handlers on the main thread
         })
         alert.addAction(UIAlertAction(title: model.renderer.string(forKey: "calendarLink.suspicious.apply"), style: .destructive) { _ in
-            Task { @MainActor in await sync.applyPending() }
+            Task { @MainActor in
+                if let key = await sync.applyPending() { tell(key) }   // never silent
+            }
         })
+        top.present(alert, animated: true)
+    }
+
+    /// A plain message about what happened to Apply Anyway.
+    private func tell(_ key: String) {
+        guard let top = Self.topViewController(), !(top is UIAlertController) else { return }
+        let alert = UIAlertController(title: model.renderer.string(forKey: "share.import.error.title"),
+                                      message: model.renderer.string(forKey: key), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: model.renderer.string(forKey: "editor.warnings.ok"), style: .default))
         top.present(alert, animated: true)
     }
 
