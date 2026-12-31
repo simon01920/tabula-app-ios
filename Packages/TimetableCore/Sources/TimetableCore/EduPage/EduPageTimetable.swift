@@ -191,38 +191,53 @@ public struct EduPageBase: Hashable, Sendable {
     }
 
     /// `true` when the lessons of the class differ between weeks of the cycle, so which week is A must be known.
-    public func needsWeekCycle(classID: String, groupIDs: Set<String>, term: Int?) -> Bool {
-        cycleLength != nil && placements(classID: classID, groupIDs: groupIDs, term: term).lessons.contains { $0.cycleWeeks != nil }
+    public func needsWeekCycle(_ selection: Selection, today: LocalDate) -> Bool {
+        guard cycleLength != nil, let chosen = resolve(selection) else { return false }
+        return placements(chosen, term: term(selection, today: today)).lessons.contains { $0.cycleWeeks != nil }
     }
 
     /// 2…6 weeks; `nil` when the timetable has one week, or more than a week cycle can hold.
     var cycleLength: Int? { WeekCycle.validLengths.contains(weeks.count) ? weeks.count : nil }
 
+    /// The half-year of `today` when the timetable has two terms (February–July = the second), else the first; `nil` with one.
+    /// EduPage's public terms have no dates.
+    public func defaultTerm(today: LocalDate) -> Int? {
+        guard terms.count > 1 else { return nil }
+        return terms.count == 2 && (2...7).contains(today.month) ? 1 : 0
+    }
+
+    func term(_ selection: Selection, today: LocalDate) -> Int? { selection.term ?? defaultTerm(today: today) }
+
     // MARK: Snapshot
 
-    /// What the user chose: the class, groups (a division with none of its groups chosen = "None"), a term when there are
-    /// several (index into `terms`), and which week of the cycle the week containing `weekAnchor.date` is.
+    /// What the user chose, by name, because EduPage numbers classes, groups, lessons and cards anew in every timetable version:
+    /// the class, groups (a division with none of its groups chosen = "None"), a term (`nil` = by date), and which week of the
+    /// cycle the week containing `weekAnchor.date` is. Found again by name after every read (`resolve`).
     public struct Selection: Codable, Hashable, Sendable {
-        public var classID: String
-        public var groupIDs: Set<String>
+        public var className: String
+        public var groupNames: Set<String>
         public var term: Int?
         public var weekAnchor: WeekAnchor?
 
-        public init(classID: String, groupIDs: Set<String> = [], term: Int? = nil, weekAnchor: WeekAnchor? = nil) {
-            self.classID = classID
-            self.groupIDs = groupIDs
+        public init(className: String, groupNames: Set<String> = [], term: Int? = nil, weekAnchor: WeekAnchor? = nil) {
+            self.className = className
+            self.groupNames = groupNames
             self.term = term
             self.weekAnchor = weekAnchor
         }
     }
 
+    /// The week containing `date` is cycle week `week`; with `isoWeekParityOffset` the cycle follows the printed ISO week number
+    /// (`SchoolWeekCycle.isoWeekParityOffset`) and `date`/`week` only record what was seen.
     public struct WeekAnchor: Codable, Hashable, Sendable {
         public var date: LocalDate
         public var week: Int
+        public var isoWeekParityOffset: Int?
 
-        public init(date: LocalDate, week: Int) {
+        public init(date: LocalDate, week: Int, isoWeekParityOffset: Int? = nil) {
             self.date = date
             self.week = week
+            self.isoWeekParityOffset = isoWeekParityOffset
         }
     }
 
@@ -238,22 +253,40 @@ public struct EduPageBase: Hashable, Sendable {
         public init() {}
     }
 
-    /// The scope of a class connection: school and class (part of every ID).
-    public static func scope(school: EduPageSchool, classID: String) -> String { school.subdomain + "|class:" + classID }
+    /// The class and the user's groups in this timetable version, by their IDs here; `offered` = groups of divisions the user
+    /// picks in.
+    struct Chosen {
+        var classID: String
+        var groupIDs: Set<String>
+        var offered: Set<String>
+    }
+
+    /// The class of `selection` in this version, found by name; `nil` when it is gone.
+    func resolve(_ selection: Selection) -> Chosen? {
+        guard let schoolClass = classes.first(where: { $0.name == selection.className }) else { return nil }
+        let own = groups.values.filter { $0.classID == schoolClass.id }
+        return Chosen(classID: schoolClass.id, groupIDs: Set(own.filter { selection.groupNames.contains($0.name) }.map(\.id)),
+                      offered: Set(divisions(ofClass: schoolClass.id).flatMap { $0.groups.map(\.id) }))
+    }
+
+    /// The scope of a class connection: school and class name (part of every ID; class numbers change between versions).
+    public static func scope(school: EduPageSchool, className: String) -> String { school.subdomain + "|class:" + className }
 
     /// The weekly timetable of the chosen class and groups as a snapshot (subjects by name; colours come from the planner).
-    /// A cycle without `selection.weekAnchor` takes the week of `today` as week 1: ask first (`needsWeekCycle`,
-    /// `EduPageDated.detectWeek`).
+    /// Every external ID comes from content (subject name, groups, day, period, weeks), never from EduPage's numbers.
+    /// A cycle without `selection.weekAnchor` takes the week of `today` as week 1: ask first (`needsWeekCycle`, `detectWeek`).
     public func snapshot(school: EduPageSchool, selection: Selection, today: LocalDate) throws(EduPageError) -> (SchoolSnapshot, LeftOut) {
-        guard let schoolClass = classes.first(where: { $0.id == selection.classID }) else { throw .classNotFound }
-        var (lessons, leftOut) = placements(classID: selection.classID, groupIDs: selection.groupIDs, term: selection.term)
+        guard let chosen = resolve(selection) else { throw .classNotFound }
+        var (lessons, leftOut) = placements(chosen, term: term(selection, today: today))
         var cycle: SchoolWeekCycle?
         if let length = cycleLength, lessons.contains(where: { $0.cycleWeeks != nil }) {
             let anchor = selection.weekAnchor ?? WeekAnchor(date: today, week: 1)
             let labels = weeks.map { $0.short ?? $0.name }
-            cycle = SchoolWeekCycle(length: length, labels: Set(labels).count == length ? labels : nil,
-                                    anchorDate: RotationResolver(scheme: .none, firstWeekday: .monday).startOfWeek(containing: anchor.date),
-                                    anchorWeek: min(max(anchor.week, 1), length))
+            let names = Set(labels).count == length ? labels : nil
+            cycle = anchor.isoWeekParityOffset.map { SchoolWeekCycle(length: length, labels: names, isoWeekParityOffset: $0) }
+                ?? SchoolWeekCycle(length: length, labels: names,
+                                   anchorDate: RotationResolver(scheme: .none, firstWeekday: .monday).startOfWeek(containing: anchor.date),
+                                   anchorWeek: min(max(anchor.week, 1), length))
         } else {
             for index in lessons.indices { lessons[index].cycleWeeks = nil }
         }
@@ -263,11 +296,23 @@ public struct EduPageBase: Hashable, Sendable {
         }
         let days = Set(self.days.indices.compactMap { Weekday(rawValue: $0 + 1) }).union(lessons.map(\.weekday))
         let snapshot = SchoolSnapshot(
-            source: "edupage", scope: Self.scope(school: school, classID: selection.classID), name: schoolClass.name,
+            source: "edupage", scope: Self.scope(school: school, className: selection.className), name: selection.className,
             subjects: schoolSubjects(Set(lessons.map(\.subjectID))),
             timetable: SchoolTimetable(periods: periods.map { SchoolPeriod(externalID: $0.key, label: $0.label, start: $0.start, end: $0.end) },
                                        days: days.isEmpty ? Weekday.workweek : days, weekCycle: cycle, lessons: lessons))
         return (snapshot, leftOut)
+    }
+
+    /// `selection` with the week of the cycle found again in the dated weeks (every refresh, when the school allows the dated
+    /// view: a school may restart its A/B count, e.g. after the ISO week 53 of 2026); unchanged when they do not say.
+    public func refreshed(_ selection: Selection, dated: [EduPageDated], today: LocalDate) -> Selection {
+        guard case .found(let anchor) = detectWeek(dated, selection: selection, today: today) else { return selection }
+        // Odd/even calendar weeks found once stay while the weeks still fit them (they differ only after a 53-week year).
+        if let offset = selection.weekAnchor?.isoWeekParityOffset, anchor.isoWeekParityOffset == nil, let length = cycleLength,
+           LocalDate.floorMod(anchor.date.isoWeek.week - 1 + offset, length) + 1 == anchor.week { return selection }
+        var result = selection
+        result.weekAnchor = anchor
+        return result
     }
 
     /// Name order with numbers compared as numbers ("2.A" before "10.A"), the same on every device; ties by ID.
@@ -276,31 +321,29 @@ public struct EduPageBase: Hashable, Sendable {
         return order == .orderedSame ? a.id < b.id : order == .orderedAscending
     }
 
-    /// Subjects with these IDs, by name.
-    func schoolSubjects(_ ids: Set<String>) -> [SchoolSubject] {
-        ids.compactMap { subjects[$0] }.sorted(by: Self.byName)
-            .map { SchoolSubject(externalID: $0.id, name: $0.name, shortName: $0.short) }
+    /// The subjects with these names (a subject's external ID is its name), by name.
+    func schoolSubjects(_ names: Set<String>) -> [SchoolSubject] {
+        var seen = Set<String>()
+        return subjects.values.sorted(by: Self.byName).filter { names.contains($0.name) && seen.insert($0.name).inserted }
+            .map { SchoolSubject(externalID: $0.name, name: $0.name, shortName: $0.short) }
     }
+
+    /// The name of the subject with this ID in this version.
+    func subjectName(_ id: String?) -> String? { id.flatMap { subjects[$0]?.name } }
 
     /// Groups of the class the user is in: the whole class, the chosen ones, and groups nobody chooses (a division of one).
-    func isUsersGroup(_ group: Group, chosen: Set<String>, offered: Set<String>) -> Bool {
-        group.entireClass || chosen.contains(group.id) || !offered.contains(group.id)
+    func isUsersGroup(_ group: Group, _ chosen: Chosen) -> Bool {
+        group.entireClass || chosen.groupIDs.contains(group.id) || !chosen.offered.contains(group.id)
     }
 
-    /// `true` when a lesson with these groups is for the user (a lesson naming no group of the class is for the whole class).
-    func isForUser(groupIDs: [String], classID: String, chosen: Set<String>) -> Bool {
-        let own = groupIDs.compactMap { groups[$0] }.filter { $0.classID == classID }
-        guard !own.isEmpty else { return true }
-        let offered = Set(divisions(ofClass: classID).flatMap { $0.groups.map(\.id) })
-        return own.contains { isUsersGroup($0, chosen: chosen, offered: offered) }
+    /// The groups of the class a lesson names; empty = the whole class.
+    func ownGroups(_ groupIDs: [String], _ chosen: Chosen) -> [Group] {
+        groupIDs.compactMap { groups[$0] }.filter { $0.classID == chosen.classID }
     }
 
-    /// Names of the user's groups in the class, plus "" for the whole class (dated items name groups, not IDs), and the names of
-    /// every group of the class.
-    func groupNames(classID: String, chosen: Set<String>) -> (users: Set<String>, all: Set<String>) {
-        let offered = Set(divisions(ofClass: classID).flatMap { $0.groups.map(\.id) })
-        let own = groups.values.filter { $0.classID == classID }
-        return (Set(own.filter { isUsersGroup($0, chosen: chosen, offered: offered) }.map(\.name)).union([""]), Set(own.map(\.name)))
+    /// Names of the user's groups in the class, plus "" for the whole class (dated items name groups, not IDs).
+    func groupNames(_ chosen: Chosen) -> Set<String> {
+        Set(groups.values.filter { $0.classID == chosen.classID && isUsersGroup($0, chosen) }.map(\.name)).union([""])
     }
 
     func teacherText(_ ids: [String]) -> String? {
@@ -314,19 +357,24 @@ public struct EduPageBase: Hashable, Sendable {
     }
 
     /// The weekly lessons of the class: one per card and day. Masks of any length are read position by position (day 0 =
-    /// Monday); an empty weeks mask, or one with every week of the cycle, is every week.
-    func placements(classID: String, groupIDs: Set<String>, term: Int?) -> (lessons: [SchoolLesson], leftOut: LeftOut) {
+    /// Monday); an empty weeks mask, or one with every week of the cycle, is every week. External ID = subject name, groups,
+    /// day, period and weeks, plus a counter for identical ones (in room and teacher order).
+    func placements(_ chosen: Chosen, term: Int?) -> (lessons: [SchoolLesson], leftOut: LeftOut) {
         var result: [SchoolLesson] = [], leftOut = LeftOut()
         let periodKeys = Set(periods.map(\.key))
         let weekCount = weeks.count
         for card in cards {
-            guard let lesson = lessons[card.lessonID], lesson.classIDs.contains(classID),
-                  isForUser(groupIDs: lesson.groupIDs, classID: classID, chosen: groupIDs) else { continue }
+            guard let lesson = lessons[card.lessonID], lesson.classIDs.contains(chosen.classID) else { continue }
+            let own = ownGroups(lesson.groupIDs, chosen)
+            guard own.isEmpty || own.contains(where: { isUsersGroup($0, chosen) }) else { continue }
             let termMask = Array(lesson.terms)
             // Like weeks: a position missing from a shorter mask is off.
             if let term, terms.count > 1, !termMask.isEmpty, (termMask.indices.contains(term) ? termMask[term] : "0") != "1" { continue }
             let days = Array(card.days).enumerated().filter { $0.element == "1" }.compactMap { Weekday(rawValue: $0.offset + 1) }
-            guard periodKeys.contains(card.period), !days.isEmpty, subjects[lesson.subjectID] != nil else { leftOut.unplaced += 1; continue }
+            guard periodKeys.contains(card.period), !days.isEmpty, let subject = subjectName(lesson.subjectID) else {
+                leftOut.unplaced += 1
+                continue
+            }
             var cycleWeeks: Set<Int>?
             let mask = Array(card.weeks)
             if weekCount > 1, !mask.isEmpty {
@@ -337,12 +385,23 @@ public struct EduPageBase: Hashable, Sendable {
                     cycleWeeks = on
                 }
             }
+            let groupKey = own.filter { !$0.entireClass }.map(\.name).sorted().joined(separator: ",")
             for day in days {
-                result.append(SchoolLesson(externalID: days.count == 1 ? card.id : card.id + "|" + String(day.rawValue),
-                                           subjectID: lesson.subjectID, weekday: day, cycleWeeks: cycleWeeks, periodID: card.period,
+                let weeksKey = cycleWeeks.map { $0.sorted().map(String.init).joined(separator: ",") } ?? "*"
+                result.append(SchoolLesson(externalID: "\(subject)|\(groupKey)|\(day.rawValue)|\(card.period)|\(weeksKey)",
+                                           subjectID: subject, weekday: day, cycleWeeks: cycleWeeks, periodID: card.period,
                                            span: span(lesson.span, from: card.period), room: roomText(card.classroomIDs),
-                                           teacher: teacherText(lesson.teacherIDs)))
+                                           teacher: teacherText(lesson.teacherIDs), groups: groupKey))
             }
+        }
+        // Identical keys (two lessons of one subject and group in one period) get a counter, in a stable order.
+        result.sort { ($0.externalID, $0.room ?? "", $0.teacher ?? "", $0.span) < ($1.externalID, $1.room ?? "", $1.teacher ?? "", $1.span) }
+        var counts: [String: Int] = [:]
+        for index in result.indices {
+            let key = result[index].externalID
+            let count = counts[key, default: 0]
+            counts[key] = count + 1
+            if count > 0 { result[index].externalID = key + "|" + String(count) }
         }
         return (result, leftOut)
     }

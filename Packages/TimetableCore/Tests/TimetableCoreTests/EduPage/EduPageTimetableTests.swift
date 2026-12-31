@@ -124,23 +124,27 @@ struct EduPageTimetableTests {
         let divisions = base.divisions(ofClass: "c1")
         #expect(divisions.map { $0.groups.map(\.name) } == [["1.skupina", "2.skupina"], ["1.sk-etv", "2.sk-etv"], ["etv", "nbv1", "nbv2"],
                                                             ["ch 1", "ch 2", "d"], ["etv1", "etv2"]])
-        let first = Set(divisions.compactMap { $0.groups.first?.id })
-        let second = Set(divisions.compactMap { $0.groups.dropFirst().first?.id })
-        let (a, leftOut) = try base.snapshot(school: Self.school, selection: .init(classID: "c1", groupIDs: first), today: Self.today)
-        let (b, _) = try base.snapshot(school: Self.school, selection: .init(classID: "c1", groupIDs: second), today: Self.today)
-        let (none, _) = try base.snapshot(school: Self.school, selection: .init(classID: "c1"), today: Self.today)
+        let first = Set(divisions.compactMap { $0.groups.first?.name })
+        let second = Set(divisions.compactMap { $0.groups.dropFirst().first?.name })
+        let (a, leftOut) = try base.snapshot(school: Self.school, selection: .init(className: "1.A", groupNames: first), today: Self.today)
+        let (b, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.A", groupNames: second), today: Self.today)
+        let (none, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.A"), today: Self.today)
         #expect(leftOut == EduPageBase.LeftOut())
         #expect(a.timetable?.lessons.count == 31 && none.timetable?.lessons.count == 18)
         #expect(a.timetable?.lessons != b.timetable?.lessons) // groups of the same division
         #expect(a.timetable?.weekCycle == nil && a.timetable?.days == Weekday.workweek)
         #expect(a.timetable?.lessons.contains { $0.span == 3 } == true && a.timetable?.lessons.contains { $0.span == 2 } == true)
-        #expect(a.scope == "school-a|class:c1" && a.source == "edupage" && a.name == "1.A")
+        #expect(a.scope == "school-a|class:1.A" && a.source == "edupage" && a.name == "1.A")
+        // Keys come from content (subject name, groups, day, period, weeks), never from EduPage's numbers.
+        #expect(a.timetable!.lessons.allSatisfy { $0.externalID.hasPrefix($0.subjectID + "|") })
+        #expect(Set(a.timetable!.lessons.map(\.externalID)).count == a.timetable!.lessons.count)
+        #expect(a.subjects.map(\.externalID) == a.subjects.map(\.name))
         // A lesson for both classes is in both.
-        let otherGroups = Set(base.divisions(ofClass: "c2").compactMap { $0.groups.first?.id })
-        let (other, _) = try base.snapshot(school: Self.school, selection: .init(classID: "c2", groupIDs: otherGroups), today: Self.today)
+        let otherGroups = Set(base.divisions(ofClass: "c2").compactMap { $0.groups.first?.name })
+        let (other, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.B", groupNames: otherGroups), today: Self.today)
         let shared = Set(a.timetable!.lessons.map(\.externalID)).intersection(other.timetable!.lessons.map(\.externalID))
         #expect(!shared.isEmpty)
-        #expect(throws: EduPageError.classNotFound) { try base.snapshot(school: Self.school, selection: .init(classID: "zz"), today: Self.today) }
+        #expect(throws: EduPageError.classNotFound) { try base.snapshot(school: Self.school, selection: .init(className: "zz"), today: Self.today) }
         #expect(a.subjects.allSatisfy { $0.name.hasPrefix("Subject ") })
     }
 
@@ -149,21 +153,21 @@ struct EduPageTimetableTests {
         let group = try #require(base.classes.first)
         #expect(base.weeks.count == 5) // five named weeks, every card in all of them: no cycle
         let division = try #require(base.divisions(ofClass: group.id).first)
-        let (snapshot, leftOut) = try base.snapshot(school: Self.school, selection: .init(classID: group.id, groupIDs: [division.groups[0].id]),
+        let (snapshot, leftOut) = try base.snapshot(school: Self.school, selection: .init(className: group.name, groupNames: [division.groups[0].name]),
                                                    today: Self.today)
         #expect(snapshot.timetable?.weekCycle == nil && leftOut.unsupportedWeeks == 0)
         #expect(snapshot.timetable?.lessons.count == 11)
         #expect(snapshot.timetable?.periods.first?.label == "8:25")
-        #expect(!base.needsWeekCycle(classID: group.id, groupIDs: [], term: nil))
+        #expect(!base.needsWeekCycle(.init(className: group.name), today: Self.today))
     }
 
     /// Fixture → snapshot → plan → database: the timetable shows the base week and the dated changes.
     @Test func endToEndIntoTheDatabase() throws {
         let base = try EduPageBase(answer: Self.fixture("school-a-tt"))
         let dated = try EduPageDated(answer: Self.fixture("school-a-cur"))
-        let chosen = Set(base.divisions(ofClass: "c1").compactMap { $0.groups.first?.id })
-        let selection = EduPageBase.Selection(classID: "c1", groupIDs: chosen)
-        #expect(base.detectWeek([dated], selection: selection) == .notNeeded)
+        let chosen = Set(base.divisions(ofClass: "c1").compactMap { $0.groups.first?.name })
+        let selection = EduPageBase.Selection(className: "1.A", groupNames: chosen)
+        #expect(base.detectWeek([dated], selection: selection, today: Self.today) == .notNeeded)
         let (snapshot, _) = try base.snapshot(school: Self.school, selection: selection, today: Self.today)
         let range = LocalDateRange(start: Self.today, end: Self.today.adding(days: 13))
         let (current, unreadable) = base.addingChanges([dated], to: snapshot, selection: selection, range: range)
@@ -183,7 +187,7 @@ struct EduPageTimetableTests {
         let tuesday = resolver.day(Fixture.date("2026-12-15")).entries
         #expect(tuesday.filter { $0.status == .cancelled }.count == 3)
         // The resolved Monday equals the dated Monday of the user's groups.
-        let names = base.groupNames(classID: "c1", chosen: chosen).users
+        let names = base.groupNames(base.resolve(selection)!)
         let mondayItems = dated.items.filter { $0.date == Self.today && $0.kind == .lesson && $0.groupNames.contains { names.contains($0) } }
         let resolved = resolver.day(Self.today).entries.filter { $0.status != .cancelled }
         #expect(resolved.count == mondayItems.count)
@@ -226,34 +230,85 @@ struct EduPageTimetableTests {
         ]
         let base = try EduPageBase(answer: Self.smallBase(weeks: ["A", "B"], cards: cards))
         #expect(base.periods.map(\.start.isoString) == ["08:00", "08:55", "09:50"])
-        #expect(base.needsWeekCycle(classID: "7", groupIDs: [], term: nil))
+        #expect(base.needsWeekCycle(.init(className: "2.B"), today: Self.today))
         let anchor = EduPageBase.WeekAnchor(date: Fixture.date("2027-01-13"), week: 2)
-        let (snapshot, leftOut) = try base.snapshot(school: Self.school, selection: .init(classID: "7", weekAnchor: anchor), today: Self.today)
+        let (snapshot, leftOut) = try base.snapshot(school: Self.school, selection: .init(className: "2.B", weekAnchor: anchor), today: Self.today)
         let lessons = try #require(snapshot.timetable?.lessons)
         #expect(leftOut.unplaced == 3)
-        #expect(lessons.map(\.externalID) == ["a", "b", "c", "d", "h|1", "h|3", "j"])
-        #expect(lessons.map(\.cycleWeeks) == [[1], [2], nil, nil, nil, nil, [1]])
-        #expect(lessons[0].weekday == .tuesday && lessons[0].room == "Lab" && lessons[0].teacher == "TT")
+        // Subject, groups, day, period, weeks: the same lessons get the same keys in every timetable version.
+        #expect(lessons.map(\.externalID) == ["Maths||1|1|*", "Maths||2|1|1", "Maths||2|2|2", "Maths||3|3|*", "Physics||1|2|*",
+                                              "Physics||3|2|*", "Physics||5|3|1"])
+        #expect(lessons.map(\.cycleWeeks) == [nil, [1], [2], nil, nil, nil, [1]])
+        #expect(lessons[1].weekday == .tuesday && lessons[1].room == "Lab" && lessons[1].teacher == "TT")
         #expect(lessons[4].span == 2 && lessons[4].weekday == .monday && lessons[5].weekday == .wednesday)
         #expect(snapshot.timetable?.weekCycle == SchoolWeekCycle(length: 2, labels: ["A", "B"], anchorDate: Fixture.date("2027-01-11"), anchorWeek: 2))
         // Seven weeks cannot be a cycle: lessons in only some weeks are left out, every-week ones stay.
         let long = try EduPageBase(answer: Self.smallBase(weeks: ["1", "2", "3", "4", "5", "6", "7"], cards: [
             ["id": "a", "lessonid": "L1", "period": "1", "days": "1", "weeks": "1000000"],
             ["id": "b", "lessonid": "L1", "period": "2", "days": "1", "weeks": "1111111"]]))
-        let (longSnapshot, longLeft) = try long.snapshot(school: Self.school, selection: .init(classID: "7"), today: Self.today)
-        #expect(longLeft.unsupportedWeeks == 1 && longSnapshot.timetable?.lessons.map(\.externalID) == ["b"])
+        let (longSnapshot, longLeft) = try long.snapshot(school: Self.school, selection: .init(className: "2.B"), today: Self.today)
+        #expect(longLeft.unsupportedWeeks == 1 && longSnapshot.timetable?.lessons.map(\.externalID) == ["Maths||1|2|*"])
         #expect(longSnapshot.timetable?.weekCycle == nil)
     }
 
     @Test func termsFilterLessons() throws {
         let cards: [[String: Any]] = [["id": "a", "lessonid": "L1", "period": "1", "days": "1"], ["id": "b", "lessonid": "L2", "period": "2", "days": "1"]]
         let base = try EduPageBase(answer: Self.smallBase(weeks: ["A"], cards: cards, terms: 2))
-        func ids(_ term: Int?) throws -> [String] {
-            try base.snapshot(school: Self.school, selection: .init(classID: "7", term: term), today: Self.today).0.timetable!.lessons.map(\.externalID)
+        func ids(_ term: Int?, today: LocalDate = Self.today) throws -> [String] {
+            try base.snapshot(school: Self.school, selection: .init(className: "2.B", term: term), today: today).0.timetable!.lessons.map(\.externalID)
         }
-        #expect(try ids(0) == ["a"])
-        #expect(try ids(1) == ["b"])
-        #expect(try ids(nil) == ["a", "b"])
+        #expect(try ids(0) == ["Maths||1|1|*"])
+        #expect(try ids(1) == ["Physics||1|2|*"])
+        // Without a pick the half-year follows the date.
+        #expect(try ids(nil) == ["Maths||1|1|*"])
+        #expect(try ids(nil, today: Fixture.date("2027-03-01")) == ["Physics||1|2|*"])
+    }
+
+    /// B1: EduPage numbers classes, groups, lessons and cards anew in a new timetable version. The same timetable with every
+    /// number changed gives the same snapshot, so a refresh changes nothing and the user's notes stay on their lessons.
+    @Test func renumberedVersionGivesTheSameSnapshot() throws {
+        func version(_ p: String) -> Data {
+            Self.base([
+                "periods": Self.periods,
+                "classes": [["id": p + "7", "name": "2.B"], ["id": p + "8", "name": "2.C"]],
+                "groups": [["id": p + "g0", "name": "Whole", "classid": p + "7", "entireclass": true],
+                           ["id": p + "g1", "name": "Group 1", "classid": p + "7"], ["id": p + "g2", "name": "Group 2", "classid": p + "7"]],
+                "divisions": [["id": p + "d", "classid": p + "7", "groupids": [p + "g1", p + "g2"]]],
+                "subjects": [["id": p + "m", "name": "Maths"], ["id": p + "p", "name": "Physics"]],
+                "lessons": [["id": p + "L1", "subjectid": p + "m", "classids": [p + "7"], "groupids": [p + "g1"]],
+                            ["id": p + "L2", "subjectid": p + "p", "classids": [p + "7", p + "8"]]],
+                "cards": [["id": p + "a", "lessonid": p + "L1", "period": "1", "days": "1"], ["id": p + "b", "lessonid": p + "L2", "period": "2", "days": "1"],
+                          ["id": p + "c", "lessonid": p + "L2", "period": "2", "days": "01"]],
+            ])
+        }
+        let selection = EduPageBase.Selection(className: "2.B", groupNames: ["Group 1"])
+        let old = try EduPageBase(answer: version("*")).snapshot(school: Self.school, selection: selection, today: Self.today).0
+        let new = try EduPageBase(answer: version("-9")).snapshot(school: Self.school, selection: selection, today: Self.today).0
+        #expect(old == new && old.timetable?.lessons.count == 3)
+        var clock = TestClock()
+        let id = SchoolSyncPlanner.timetableID(source: old.source, scope: old.scope)
+        var db = try SchoolSyncPlannerTests.sync(nil, old, into: SchoolSyncPlannerTests.empty, clock: &clock)
+        db.lessons[0].notes = "bring compass"
+        #expect(try SchoolSyncPlanner.plan(previous: old, current: new, database: db, timetableID: id).isEmpty)
+    }
+
+    /// H2: a large school (8000 cards) is read in reasonable time (divisions are found once per read, not per card).
+    @Test func largeTimetableIsFast() throws {
+        let groups: [[String: Any]] = (0..<40).map { ["id": "g\($0)", "name": "Group \($0 % 2)", "classid": "c\($0 / 2)"] }
+        let base = Self.base([
+            "periods": Self.periods,
+            "classes": (0..<20).map { ["id": "c\($0)", "name": "Class \($0)"] },
+            "groups": groups,
+            "divisions": (0..<20).map { ["id": "d\($0)", "classid": "c\($0)", "groupids": ["g\($0 * 2)", "g\($0 * 2 + 1)"]] },
+            "subjects": (0..<30).map { ["id": "s\($0)", "name": "Subject \($0)"] },
+            "lessons": (0..<4000).map { ["id": "l\($0)", "subjectid": "s\($0 % 30)", "classids": ["c\($0 % 20)"], "groupids": ["g\($0 % 40)"]] },
+            "cards": (0..<8000).map { ["id": "k\($0)", "lessonid": "l\($0 % 4000)", "period": String($0 % 3 + 1), "days": "1"] },
+        ])
+        let start = Date()
+        let decoded = try EduPageBase(answer: base)
+        let (snapshot, _) = try decoded.snapshot(school: Self.school, selection: .init(className: "Class 0", groupNames: ["Group 0"]), today: Self.today)
+        #expect(snapshot.timetable?.lessons.isEmpty == false)
+        #expect(Date().timeIntervalSince(start) < 10)
     }
 
     // MARK: Week A
@@ -269,16 +324,47 @@ struct EduPageTimetableTests {
         let cards: [[String: Any]] = [["id": "a", "lessonid": "L1", "period": "1", "days": "1", "weeks": "10"],
                                       ["id": "b", "lessonid": "L2", "period": "1", "days": "1", "weeks": "01"]]
         let base = try EduPageBase(answer: Self.smallBase(weeks: ["A", "B"], cards: cards))
-        let selection = EduPageBase.Selection(classID: "7")
+        let selection = EduPageBase.Selection(className: "2.B")
         // Monday 2027-01-11 has Physics (week B), the next Monday Maths (week A): consistent.
         let both = try Self.dated([Self.item("2027-01-11", "1", "p"), Self.item("2027-01-18", "1", "m")])
-        #expect(base.detectWeek([both], selection: selection) == .found(.init(date: Fixture.date("2027-01-11"), week: 2)))
+        #expect(base.detectWeek([both], selection: selection, today: Self.today) == .found(.init(date: Fixture.date("2027-01-11"), week: 2)))
         // The same subject both weeks contradicts the cycle; nothing dated says nothing.
         let contradiction = try Self.dated([Self.item("2027-01-11", "1", "p"), Self.item("2027-01-18", "1", "p")])
-        #expect(base.detectWeek([contradiction], selection: selection) == .unclear)
-        #expect(base.detectWeek([try Self.dated([])], selection: selection) == .unclear)
+        #expect(base.detectWeek([contradiction], selection: selection, today: Self.today) == .unclear)
+        #expect(base.detectWeek([try Self.dated([])], selection: selection, today: Self.today) == .unclear)
         let flat = try EduPageBase(answer: Self.smallBase(weeks: ["A"], cards: [["id": "a", "lessonid": "L1", "period": "1", "days": "1"]]))
-        #expect(flat.detectWeek([both], selection: selection) == .notNeeded)
+        #expect(flat.detectWeek([both], selection: selection, today: Self.today) == .notNeeded)
+    }
+
+    /// 2026 has 53 ISO weeks: a school that goes by the printed week number has week A in W53 and again in W01. Counting on
+    /// contradicts that, the week number explains it, so the cycle switches to odd/even calendar weeks.
+    @Test func weekCycleAcrossTheISOWeek53() throws {
+        let cards: [[String: Any]] = [["id": "a", "lessonid": "L1", "period": "1", "days": "1", "weeks": "10"],
+                                      ["id": "b", "lessonid": "L2", "period": "1", "days": "1", "weeks": "01"]]
+        let base = try EduPageBase(answer: Self.smallBase(weeks: ["A", "B"], cards: cards))
+        var selection = EduPageBase.Selection(className: "2.B", weekAnchor: .init(date: Fixture.date("2026-12-07"), week: 2))
+        let dated = try Self.dated([Self.item("2026-12-21", "1", "p"), Self.item("2026-12-28", "1", "m"), Self.item("2027-01-04", "1", "m")])
+        let found = base.detectWeek([dated], selection: selection, today: Self.today)
+        #expect(found == .found(.init(date: Fixture.date("2026-12-21"), week: 2, isoWeekParityOffset: 0)))
+        selection = base.refreshed(selection, dated: [dated], today: Self.today)
+        let (snapshot, _) = try base.snapshot(school: Self.school, selection: selection, today: Self.today)
+        #expect(snapshot.timetable?.weekCycle?.anchor == .isoWeekParity(policy: .strict, offset: 0))
+        var clock = TestClock()
+        let id = SchoolSyncPlanner.timetableID(source: snapshot.source, scope: snapshot.scope)
+        let plan = try SchoolSyncPlanner.plan(previous: nil, current: snapshot, database: SchoolSyncPlannerTests.empty, timetableID: id)
+        let db = try SchoolSyncPlannerTests.apply(plan, to: SchoolSyncPlannerTests.empty, clock: &clock)
+        let resolver = try #require(ScheduleResolver(database: db, timetableID: id, context: Self.context))
+        func subject(_ date: String) -> [String] { resolver.day(Fixture.date(date)).entries.map(\.subject.name) }
+        #expect(subject("2026-12-21") == ["Physics"] && subject("2026-12-28") == ["Maths"] && subject("2027-01-04") == ["Maths"])
+        #expect(subject("2027-01-11") == ["Physics"])
+        // Later weeks that fit the calendar weeks keep them; without the year boundary a reference week stays a reference week.
+        let plain = try Self.dated([Self.item("2027-01-11", "1", "p"), Self.item("2027-01-18", "1", "m")])
+        #expect(base.refreshed(selection, dated: [plain], today: Self.today) == selection)
+        let counted = EduPageBase.Selection(className: "2.B", weekAnchor: .init(date: Fixture.date("2027-01-11"), week: 1))
+        #expect(base.refreshed(counted, dated: [plain], today: Self.today).weekAnchor == .init(date: Fixture.date("2027-01-11"), week: 2))
+        // Weeks that fit neither: the selection is kept as it was.
+        let none = try Self.dated([Self.item("2027-01-11", "1", "p"), Self.item("2027-01-18", "1", "p")])
+        #expect(base.refreshed(selection, dated: [none], today: Self.today) == selection)
     }
 
     // MARK: Changes (hand-written)
@@ -287,7 +373,7 @@ struct EduPageTimetableTests {
         let cards: [[String: Any]] = [["id": "a", "lessonid": "L1", "period": "1", "days": "11000"],
                                       ["id": "b", "lessonid": "L2", "period": "2", "days": "11000"]]
         let base = try EduPageBase(answer: Self.smallBase(weeks: ["A"], cards: cards))
-        let selection = EduPageBase.Selection(classID: "7")
+        let selection = EduPageBase.Selection(className: "2.B")
         let (snapshot, _) = try base.snapshot(school: Self.school, selection: selection, today: Self.today)
         let range = LocalDateRange(start: Fixture.date("2027-01-11"), end: Fixture.date("2027-01-24"))
         let dated = try Self.dated([
@@ -310,16 +396,18 @@ struct EduPageTimetableTests {
         let changes = current.changes!.items.map { "\($0.date) \($0.kind.rawValue) \($0.lessonID ?? "-") \($0.subjectID ?? "") \($0.teacher ?? "") \($0.note ?? "")" }
         #expect(unreadable == 2)
         #expect(changes == [
-            "2027-01-11 cancel b|1   ",
-            "2027-01-11 add - p TT ",
-            "2027-01-12 modify a|2   ",
-            "2027-01-12 modify b|2 m  ",
+            "2027-01-11 cancel Physics||1|2|*   ",
+            "2027-01-11 add - Physics TT ",
+            "2027-01-12 modify Maths||2|1|*   ",
+            "2027-01-12 modify Physics||2|2|* Maths  ",
             "2027-01-18 cancelDay -   Ski trip",
-            "2027-01-19 cancel b|2   ",
+            "2027-01-19 cancel Physics||2|2|*   ",
         ])
         // The substitute's name is unknown: no teacher change is made up; the room change is kept.
         #expect(current.changes?.items[2].teacher == nil && current.changes?.items[2].room == "Lab")
         #expect(current.changes?.range == range)
+        // Only the days with items count as read: Wednesday 13th (nothing for this class) keeps whatever it had.
+        #expect(current.changes?.dates == Set(["2027-01-11", "2027-01-12", "2027-01-18", "2027-01-19"].map(Fixture.date)))
     }
 
     /// S15: pupils, names and other fields EduPage sends are never kept; only what `SchoolSnapshot` names is.
@@ -334,7 +422,7 @@ struct EduPageTimetableTests {
             "cards": [["id": "a", "lessonid": "L1", "period": "1", "days": "1"]],
         ])
         let base = try EduPageBase(answer: answer)
-        let (snapshot, _) = try base.snapshot(school: Self.school, selection: .init(classID: "7"), today: Self.today)
+        let (snapshot, _) = try base.snapshot(school: Self.school, selection: .init(className: "2.B"), today: Self.today)
         let encoded = String(decoding: try TabulaJSON.makeEncoder().encode(snapshot), as: UTF8.self)
         #expect(!encoded.contains("CANARY") && encoded.contains("TT"))
         #expect(!"\(base)".contains("CANARY"))
@@ -361,7 +449,7 @@ struct EduPageTimetableTests {
         let base = try EduPageBase(answer: weird)
         #expect(base.periods.map(\.key) == ["3"]) // bad times dropped, overlapping period 4 dropped
         #expect(base.classes.map(\.name) == ["1.A"])
-        let (snapshot, _) = try base.snapshot(school: Self.school, selection: .init(classID: "1"), today: Self.today)
+        let (snapshot, _) = try base.snapshot(school: Self.school, selection: .init(className: "1.A"), today: Self.today)
         #expect(snapshot.timetable?.lessons.map(\.span) == [1])
         #expect(snapshot.subjects.first?.name == "Sevil")
         // eqz: answers decode.

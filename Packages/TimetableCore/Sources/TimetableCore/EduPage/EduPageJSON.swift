@@ -80,8 +80,10 @@ enum EduPageJSON {
     static func embedded(_ page: Data, after marker: String) -> Data? {
         guard page.count <= maxBytes else { return nil }
         let bytes = [UInt8](page), needle = [UInt8](marker.utf8)
-        var from = 0
-        while let found = find(needle, in: bytes, from: from) {
+        var from = 0, tries = 0
+        // A page that names the call many times (in strings, scripts) costs a few cuts, never one per occurrence.
+        while tries < 64, let found = find(needle, in: bytes, from: from) {
+            tries += 1
             from = found + needle.count
             func skipSpaces(_ index: Int) -> Int {
                 var index = index

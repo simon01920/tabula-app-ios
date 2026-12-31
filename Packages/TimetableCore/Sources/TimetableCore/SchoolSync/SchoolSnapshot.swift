@@ -55,10 +55,13 @@ extension SchoolSnapshot {
 public struct SchoolPart<Item: Codable & Hashable & Sendable>: Codable, Hashable, Sendable {
     public var items: [Item]
     public var range: LocalDateRange?
+    /// The days inside `range` that were really read (a day the school did not publish keeps its earlier items); `nil` = all.
+    public var dates: Set<LocalDate>?
 
-    public init(items: [Item], range: LocalDateRange? = nil) {
+    public init(items: [Item], range: LocalDateRange? = nil, dates: Set<LocalDate>? = nil) {
         self.items = items
         self.range = range
+        self.dates = dates
     }
 }
 
@@ -111,18 +114,33 @@ public struct SchoolPeriod: Codable, Hashable, Sendable {
     }
 }
 
-/// A cycle of 2…6 weeks; the week containing `anchorDate` is `anchorWeek` (`WeekCycleAnchor.referenceWeek`).
+/// A cycle of 2…6 weeks. By default the week containing `anchorDate` is `anchorWeek` and weeks count on continuously
+/// (`WeekCycleAnchor.referenceWeek`). With `isoWeekParityOffset` the cycle follows the printed calendar week number instead
+/// (`WeekCycleAnchor.isoWeekParity`, policy `.strict`): cycle week = (ISO week − 1 + offset) mod length + 1, so after a 53-week
+/// year (2026) W53 and W01 are the same week; `anchorDate`/`anchorWeek` are then unused.
 public struct SchoolWeekCycle: Codable, Hashable, Sendable {
     public var length: Int
     public var labels: [String]?
     public var anchorDate: LocalDate
     public var anchorWeek: Int
+    public var isoWeekParityOffset: Int?
 
     public init(length: Int, labels: [String]?, anchorDate: LocalDate, anchorWeek: Int) {
         self.length = length
         self.labels = labels
         self.anchorDate = anchorDate
         self.anchorWeek = anchorWeek
+    }
+
+    /// A cycle by the printed ISO week number (odd/even weeks for length 2).
+    public init(length: Int, labels: [String]?, isoWeekParityOffset offset: Int) {
+        self.init(length: length, labels: labels, anchorDate: .earliest, anchorWeek: 1)
+        isoWeekParityOffset = offset
+    }
+
+    /// The model's anchor.
+    public var anchor: WeekCycleAnchor {
+        isoWeekParityOffset.map { .isoWeekParity(policy: .strict, offset: $0) } ?? .referenceWeek(date: anchorDate, cycleWeek: anchorWeek)
     }
 }
 
@@ -145,10 +163,13 @@ public struct SchoolLesson: Codable, Hashable, Sendable {
     public var building: String?
     public var teacher: String?
     public var lessonType: LessonType?
+    /// Which part of the class it is for (e.g. sorted group names); not stored, only used to find a lesson that merely moved.
+    public var groups: String?
 
     public init(externalID: String, subjectID: String, weekday: Weekday, cycleWeeks: Set<Int>? = nil, periodID: String? = nil, span: Int = 1,
                 start: LocalTime? = nil, end: LocalTime? = nil, validity: LocalDateRange? = nil, room: String? = nil,
-                building: String? = nil, teacher: String? = nil, lessonType: LessonType? = nil) {
+                building: String? = nil, teacher: String? = nil, lessonType: LessonType? = nil, groups: String? = nil) {
+        self.groups = groups
         self.externalID = externalID
         self.subjectID = subjectID
         self.weekday = weekday

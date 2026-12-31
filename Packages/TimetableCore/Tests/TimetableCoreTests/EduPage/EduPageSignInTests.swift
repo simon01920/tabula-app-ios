@@ -31,7 +31,9 @@ struct EduPageSignInTests {
             Issue.record("web login"); return
         }
         #expect(first.value == "s1" && second.value == "s2")
-        #expect(throws: EduPageError.wrongPassword) { try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"fail","err":{"error_id":"bad"}}"#)) }
+        #expect(throws: EduPageError.wrongPassword) { try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"fail","err":{"error_id":"BadPassword"}}"#)) }
+        #expect(throws: EduPageError.wrongName) { try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"fail","error":"Unknown user"}"#)) }
+        #expect(throws: EduPageError.unreadable) { try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"fail","err":{"error_id":"x9"}}"#)) }
         #expect(throws: EduPageError.captcha) { try EduPageSignIn.webLogin(answer: Self.data(#"{"status":"fail","error":"Captcha needed"}"#)) }
         let page = Self.data("<html><script>\n  var props = {\"deviceNames\":[\"Phone\",\"Tablet\"],\"email\":\"a***@x.sk\",\"text\":\"a);b}\"};\n</script>")
         let factor = try EduPageSignIn.secondFactor(page: page)
@@ -106,7 +108,7 @@ struct EduPageSignInTests {
         #expect(byID["g6"]?.valueHundredths == 7500 && byID["g6"]?.weightHundredths == 100)
         #expect(byID["g7"]?.valueHundredths == 8500)
         // The subject comes from the event when the grade says "vsetky"; its name from the short name.
-        #expect(byID["g10"]?.subjectID == "12")
+        #expect(byID["g10"]?.subjectID == "INF")
         #expect(Set(result.grades.map(\.externalID)) == ["g1", "g2", "g3", "g6", "g7", "g10"])
         // g4 "2-", g5 a word, g8 points in a subject with marks, g9 more points than the maximum, g11 no date.
         #expect(result.leftOut == 5)
@@ -139,7 +141,8 @@ struct EduPageSignInTests {
         #expect(result.tasks[1].kind == .assignment && result.tasks[1].due == nil)
         #expect(result.exams.map { "\($0.externalID) \($0.kind.rawValue) \($0.date)" } == ["h3 written 2026-12-18", "h4 oral 2026-12-19"])
         #expect(result.leftOut == 4) // h5 no date, h6 lesson, h8 unknown, h9 no name; h7 deleted is simply not there
-        #expect(result.subjects.map(\.name) == ["Matematika", "11"])
+        #expect(result.subjects.map(\.name) == ["Matematika"]) // h2 has no subject name: no subject
+        #expect(result.tasks[0].subjectID == "Matematika" && result.tasks[1].subjectID == nil)
         #expect(throws: EduPageError.wrongChild) { try EduPageHomework.result(page: Self.data(Self.homeworkPage), studentID: "999") }
     }
 
@@ -153,7 +156,7 @@ struct EduPageSignInTests {
         snapshot.grades = SchoolPart(items: grades.grades)
         snapshot.tasks = SchoolPart(items: homework.tasks, range: LocalDateRange(start: Fixture.date("2026-12-14"), end: Fixture.date("2027-01-31")))
         snapshot.exams = SchoolPart(items: homework.exams, range: snapshot.tasks?.range)
-        #expect(snapshot.subjects.map(\.externalID) == ["10", "11", "12"])
+        #expect(snapshot.subjects.map(\.externalID) == ["Matematika", "Fyzika", "INF"]) // by name, as in the timetable
         var clock = TestClock()
         let id = SchoolSyncPlanner.timetableID(source: snapshot.source, scope: snapshot.scope)
         let plan = try SchoolSyncPlanner.plan(previous: nil, current: snapshot, database: SchoolSyncPlannerTests.empty, timetableID: id)
