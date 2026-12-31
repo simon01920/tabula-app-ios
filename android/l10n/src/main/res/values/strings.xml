@@ -1428,7 +1428,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Acknowledgments"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Send Feedback"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Your timetables stay on your device and, if you turn on Google Drive sync, in a private app folder in your own Google Drive. When you share a timetable with a code, a copy is kept on Tabula's share server for 30 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Your timetables stay on your device. If backup is on in Android, an end-to-end encrypted copy is also kept in your Google Account. When you share a timetable with a code, a copy is kept on Tabula's share server for 30 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."</string>
     <string name="settings_about_privacy_online" formatted="false">"When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."</string>
     <string name="settings_about_privacy_title" formatted="false">"Privacy"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Privacy Policy"</string>
@@ -1469,7 +1469,7 @@
     <string name="settings_backup_export" formatted="false">"Export Backup"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"The backup file couldn't be prepared. Tap Try Again."</string>
     <string name="settings_backup_export_retry" formatted="false">"Try Again"</string>
-    <string name="settings_backup_footer" formatted="false">"A backup contains your timetables, subjects, lessons, tasks, exams, reminders and settings. Attachment files (photos, documents, voice notes) are not included."</string>
+    <string name="settings_backup_footer" formatted="false">"A backup contains your timetables, subjects, lessons, tasks, exams, grades, absences, reminders and settings. Attachment files (photos, documents, voice notes) are not included. The file is not encrypted: anyone who has it can read it, so keep it in a safe place."</string>
     <string name="settings_backup_mode_merge" formatted="false">"Merge"</string>
     <string name="settings_backup_mode_message" formatted="false">"Backup from %1$s. Merge combines the backup with the data on this device; where both changed the same item, the newer change wins. Replace makes this device match the backup."</string>
     <string name="settings_backup_mode_replace" formatted="false">"Replace…"</string>
@@ -1535,6 +1535,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Not synced yet."</string>
     <string name="settings_icloud_status_off" formatted="false">"Your data stays on this device and is not copied to Google Drive."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Your Google Drive storage is full. Free up space in your Google Account to keep syncing."</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"Google Drive can't store some of your data, for example on a managed or child Google Account. It stays on this device."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Last synced %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Syncing…"</string>
     <string name="settings_icloud_title" formatted="false">"Google Drive Sync"</string>

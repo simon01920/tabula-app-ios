@@ -1428,7 +1428,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Danksagungen"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Feedback senden"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Deine Stundenpläne bleiben auf deinem Gerät und, wenn du die Google-Drive-Synchronisierung einschaltest, in einem privaten App-Ordner in deinem eigenen Google Drive. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Deine Stundenpläne bleiben auf deinem Gerät. Wenn in Android die Sicherung eingeschaltet ist, wird auch eine Ende-zu-Ende-verschlüsselte Kopie in deinem Google-Konto gespeichert. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."</string>
     <string name="settings_about_privacy_online" formatted="false">"Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst, und nie gespeichert."</string>
     <string name="settings_about_privacy_title" formatted="false">"Datenschutz"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Datenschutzerklärung"</string>
@@ -1469,7 +1469,7 @@
     <string name="settings_backup_export" formatted="false">"Backup exportieren"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"Die Backup-Datei konnte nicht vorbereitet werden. Tippe auf „Erneut versuchen“."</string>
     <string name="settings_backup_export_retry" formatted="false">"Erneut versuchen"</string>
-    <string name="settings_backup_footer" formatted="false">"Ein Backup enthält deine Stundenpläne, Fächer, Stunden, Aufgaben, Prüfungen, Erinnerungen und Einstellungen. Angehängte Dateien (Fotos, Dokumente, Sprachnotizen) sind nicht enthalten."</string>
+    <string name="settings_backup_footer" formatted="false">"Ein Backup enthält deine Stundenpläne, Fächer, Stunden, Aufgaben, Prüfungen, Noten, Fehlzeiten, Erinnerungen und Einstellungen. Angehängte Dateien (Fotos, Dokumente, Sprachnotizen) sind nicht enthalten. Die Datei ist nicht verschlüsselt: Jeder, der sie hat, kann sie lesen. Bewahre sie deshalb an einem sicheren Ort auf."</string>
     <string name="settings_backup_mode_merge" formatted="false">"Zusammenführen"</string>
     <string name="settings_backup_mode_message" formatted="false">"Backup vom %1$s. „Zusammenführen“ kombiniert das Backup mit den Daten auf diesem Gerät; wurde dasselbe Element an beiden Stellen geändert, gilt die neuere Änderung. „Ersetzen“ gleicht dieses Gerät an das Backup an."</string>
     <string name="settings_backup_mode_replace" formatted="false">"Ersetzen …"</string>
@@ -1535,6 +1535,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Noch nicht synchronisiert."</string>
     <string name="settings_icloud_status_off" formatted="false">"Deine Daten bleiben auf diesem Gerät und werden nicht in Google Drive kopiert."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Dein Google-Drive-Speicher ist voll. Gib in deinem Google-Konto Speicherplatz frei, um weiter zu synchronisieren."</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"Google Drive kann einen Teil deiner Daten nicht speichern, zum Beispiel bei einem verwalteten oder Kinder-Google-Konto. Sie bleiben auf diesem Gerät."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Zuletzt synchronisiert: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Wird synchronisiert …"</string>
     <string name="settings_icloud_title" formatted="false">"Google-Drive-Synchronisierung"</string>

@@ -1364,7 +1364,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"謝辞"</string>
     <string name="settings_about_build" formatted="false">"ビルド"</string>
     <string name="settings_about_feedback" formatted="false">"フィードバックを送信"</string>
-    <string name="settings_about_privacy_body" formatted="false">"時間割はあなたのデバイスに保存され、Google ドライブ同期をオンにした場合はあなた自身のGoogle ドライブの非公開のアプリ用フォルダにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"</string>
+    <string name="settings_about_privacy_body" formatted="false">"時間割はあなたのデバイスに保存されます。Androidのバックアップがオンの場合は、エンドツーエンドで暗号化されたコピーがあなたのGoogle アカウントにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"</string>
     <string name="settings_about_privacy_online" formatted="false">"休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは入力したときにだけ開き、保存することはありません。"</string>
     <string name="settings_about_privacy_title" formatted="false">"プライバシー"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"プライバシーポリシー"</string>
@@ -1405,7 +1405,7 @@
     <string name="settings_backup_export" formatted="false">"バックアップを書き出す"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"バックアップファイルを準備できませんでした。「再試行」をタップしてください。"</string>
     <string name="settings_backup_export_retry" formatted="false">"再試行"</string>
-    <string name="settings_backup_footer" formatted="false">"バックアップには、時間割、科目、授業、課題、試験、リマインダー、設定が含まれます。添付ファイル（写真、書類、ボイスメモ）は含まれません。"</string>
+    <string name="settings_backup_footer" formatted="false">"バックアップには、時間割、科目、授業、課題、試験、成績、欠席、リマインダー、設定が含まれます。添付ファイル（写真、書類、ボイスメモ）は含まれません。ファイルは暗号化されていないため、持っている人は誰でも読むことができます。安全な場所に保管してください。"</string>
     <string name="settings_backup_mode_merge" formatted="false">"結合"</string>
     <string name="settings_backup_mode_message" formatted="false">"%1$sのバックアップです。「結合」はバックアップとこのデバイスのデータを組み合わせます。同じ項目が両方で変更されている場合は、新しい変更が優先されます。「置き換え」はこのデバイスをバックアップと同じ状態にします。"</string>
     <string name="settings_backup_mode_replace" formatted="false">"置き換え…"</string>
@@ -1468,6 +1468,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"まだ同期されていません。"</string>
     <string name="settings_icloud_status_off" formatted="false">"データはこのデバイスにのみ保存され、Google ドライブにはコピーされません。"</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Google ドライブの保存容量がいっぱいです。同期を続けるには、Google アカウントの空き容量を増やしてください。"</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"管理対象または子ども用のGoogle アカウントなどの理由で、Google ドライブに一部のデータを保存できません。データはこのデバイスに残ります。"</string>
     <string name="settings_icloud_status_synced" formatted="false">"最終同期：%1$s。"</string>
     <string name="settings_icloud_status_syncing" formatted="false">"同期中…"</string>
     <string name="settings_icloud_title" formatted="false">"Google ドライブ同期"</string>

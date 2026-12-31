@@ -1428,7 +1428,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Köszönetnyilvánítás"</string>
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Visszajelzés küldése"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Az órarendjeid az eszközödön maradnak, és ha bekapcsolod a Google Drive-szinkronizálást, a saját Google Drive-od egy privát alkalmazásmappájában is. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Az órarendjeid az eszközödön maradnak. Ha az Androidon be van kapcsolva a biztonsági mentés, a Google-fiókod is megőriz egy végpontok közötti titkosítással védett másolatot. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."</string>
     <string name="settings_about_privacy_online" formatted="false">"Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, és soha nem menti."</string>
     <string name="settings_about_privacy_title" formatted="false">"Adatvédelem"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Adatvédelmi irányelvek"</string>
@@ -1469,7 +1469,7 @@
     <string name="settings_backup_export" formatted="false">"Mentés exportálása"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"A mentésfájlt nem sikerült előkészíteni. Koppints az Újra gombra."</string>
     <string name="settings_backup_export_retry" formatted="false">"Újra"</string>
-    <string name="settings_backup_footer" formatted="false">"A mentés tartalmazza az órarendjeidet, tantárgyaidat, óráidat, feladataidat, vizsgáidat, emlékeztetőidet és beállításaidat. A csatolt fájlok (fotók, dokumentumok, hangjegyzetek) nincsenek benne."</string>
+    <string name="settings_backup_footer" formatted="false">"A mentés tartalmazza az órarendjeidet, tantárgyaidat, óráidat, feladataidat, vizsgáidat, jegyeidet, hiányzásaidat, emlékeztetőidet és beállításaidat. A csatolt fájlok (fotók, dokumentumok, hangjegyzetek) nincsenek benne. A fájl nincs titkosítva: bárki elolvashatja, akinél megvan, ezért tartsd biztonságos helyen."</string>
     <string name="settings_backup_mode_merge" formatted="false">"Egyesítés"</string>
     <string name="settings_backup_mode_message" formatted="false">"Mentés ekkor: %1$s. Az Egyesítés összevonja a mentést az eszközön lévő adatokkal; ha ugyanaz az elem mindkét helyen változott, az újabb módosítás érvényes. A Csere az eszközt a mentéssel teszi azonossá."</string>
     <string name="settings_backup_mode_replace" formatted="false">"Csere…"</string>
@@ -1535,6 +1535,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Még nincs szinkronizálva."</string>
     <string name="settings_icloud_status_off" formatted="false">"Az adataid ezen az eszközön maradnak, és nem kerülnek a Google Drive-ra."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Megtelt a Google Drive-tárhelyed. Szabadíts fel helyet a Google-fiókodban a szinkronizálás folytatásához."</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"A Google Drive nem tudja tárolni az adataid egy részét, például felügyelt vagy gyermek Google-fiók esetén. Ezek ezen az eszközön maradnak."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Utolsó szinkronizálás: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Szinkronizálás…"</string>
     <string name="settings_icloud_title" formatted="false">"Google Drive-szinkronizálás"</string>

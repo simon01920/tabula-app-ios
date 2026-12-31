@@ -1364,7 +1364,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"致谢"</string>
     <string name="settings_about_build" formatted="false">"构建版本"</string>
     <string name="settings_about_feedback" formatted="false">"发送反馈"</string>
-    <string name="settings_about_privacy_body" formatted="false">"你的课表保存在你的设备上；如果开启 Google 云端硬盘同步，也会保存在你自己云端硬盘的私密应用文件夹中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"</string>
+    <string name="settings_about_privacy_body" formatted="false">"你的课表保存在你的设备上。如果 Android 的备份功能已开启，你的 Google 账号中还会保留一份端到端加密的副本。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"</string>
     <string name="settings_about_privacy_online" formatted="false">"查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入时打开，绝不保存。"</string>
     <string name="settings_about_privacy_title" formatted="false">"隐私"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"隐私政策"</string>
@@ -1405,7 +1405,7 @@
     <string name="settings_backup_export" formatted="false">"导出备份"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"无法准备备份文件。请点按“重试”。"</string>
     <string name="settings_backup_export_retry" formatted="false">"重试"</string>
-    <string name="settings_backup_footer" formatted="false">"备份包含你的课表、科目、课程、作业、考试、提醒和设置。不包含附件文件（照片、文稿、语音备忘录）。"</string>
+    <string name="settings_backup_footer" formatted="false">"备份包含你的课表、科目、课程、作业、考试、成绩、缺勤、提醒和设置。不包含附件文件（照片、文稿、语音备忘录）。该文件未加密：任何拿到它的人都能读取，请将其存放在安全的地方。"</string>
     <string name="settings_backup_mode_merge" formatted="false">"合并"</string>
     <string name="settings_backup_mode_message" formatted="false">"%1$s 的备份。“合并”会将备份与此设备上的数据合并；如果同一项目在两处都有更改，以较新的更改为准。“替换”会使此设备与备份完全一致。"</string>
     <string name="settings_backup_mode_replace" formatted="false">"替换…"</string>
@@ -1468,6 +1468,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"尚未同步。"</string>
     <string name="settings_icloud_status_off" formatted="false">"你的数据保留在这台设备上，不会复制到 Google 云端硬盘。"</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"你的 Google 云端硬盘存储空间已满。请在 Google 账号中释放空间以继续同步。"</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"Google 云端硬盘无法存储你的部分数据，例如在受管理或儿童 Google 账号上。这些数据会保留在此设备上。"</string>
     <string name="settings_icloud_status_synced" formatted="false">"上次同步：%1$s。"</string>
     <string name="settings_icloud_status_syncing" formatted="false">"正在同步…"</string>
     <string name="settings_icloud_title" formatted="false">"Google 云端硬盘同步"</string>

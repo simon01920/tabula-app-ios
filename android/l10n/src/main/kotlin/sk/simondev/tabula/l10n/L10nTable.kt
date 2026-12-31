@@ -1456,6 +1456,7 @@ object L10nTable {
         m["settings.icloud.status.notSyncedYet"] = R.string.settings_icloud_status_notSyncedYet
         m["settings.icloud.status.off"] = R.string.settings_icloud_status_off
         m["settings.icloud.status.quotaExceeded"] = R.string.settings_icloud_status_quotaExceeded
+        m["settings.icloud.status.saveRefused"] = R.string.settings_icloud_status_saveRefused
         m["settings.icloud.status.synced"] = R.string.settings_icloud_status_synced
         m["settings.icloud.status.syncing"] = R.string.settings_icloud_status_syncing
         m["settings.icloud.title"] = R.string.settings_icloud_title
@@ -1724,9 +1725,9 @@ object L10nTable {
         m["tasks.editor.repeat.weekdaysNote"] = R.string.tasks_editor_repeat_weekdaysNote
         m["tasks.editor.section.due"] = R.string.tasks_editor_section_due
         m["tasks.editor.study.end"] = R.string.tasks_editor_study_end
-        m["tasks.editor.study.start"] = R.string.tasks_editor_study_start
     }
     private fun part4(m: MutableMap<String, Int>) {
+        m["tasks.editor.study.start"] = R.string.tasks_editor_study_start
         m["tasks.editor.subtask.add"] = R.string.tasks_editor_subtask_add
         m["tasks.editor.subtask.doneReordering"] = R.string.tasks_editor_subtask_doneReordering
         m["tasks.editor.subtask.new"] = R.string.tasks_editor_subtask_new

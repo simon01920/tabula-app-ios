@@ -1556,7 +1556,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Podziękowania"</string>
     <string name="settings_about_build" formatted="false">"Kompilacja"</string>
     <string name="settings_about_feedback" formatted="false">"Wyślij opinię"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Twoje plany pozostają na Twoim urządzeniu, a jeśli włączysz synchronizację z Dyskiem Google, także w prywatnym folderze aplikacji na Twoim Dysku Google. Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 30 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Twoje plany pozostają na Twoim urządzeniu. Jeśli w Androidzie jest włączona kopia zapasowa, na Twoim koncie Google jest też przechowywana kopia chroniona pełnym szyfrowaniem (end-to-end). Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 30 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."</string>
     <string name="settings_about_privacy_online" formatted="false">"Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz, i nigdy nie jest zapisywany."</string>
     <string name="settings_about_privacy_title" formatted="false">"Prywatność"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Polityka prywatności"</string>
@@ -1597,7 +1597,7 @@
     <string name="settings_backup_export" formatted="false">"Eksportuj kopię zapasową"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"Nie udało się przygotować pliku kopii zapasowej. Stuknij Spróbuj ponownie."</string>
     <string name="settings_backup_export_retry" formatted="false">"Spróbuj ponownie"</string>
-    <string name="settings_backup_footer" formatted="false">"Kopia zapasowa zawiera Twoje plany lekcji, przedmioty, lekcje, zadania, sprawdziany, przypomnienia i ustawienia. Załączone pliki (zdjęcia, dokumenty, notatki głosowe) nie są w niej uwzględnione."</string>
+    <string name="settings_backup_footer" formatted="false">"Kopia zapasowa zawiera Twoje plany lekcji, przedmioty, lekcje, zadania, sprawdziany, oceny, nieobecności, przypomnienia i ustawienia. Załączone pliki (zdjęcia, dokumenty, notatki głosowe) nie są w niej uwzględnione. Plik nie jest zaszyfrowany: każdy, kto go ma, może go odczytać, więc przechowuj go w bezpiecznym miejscu."</string>
     <string name="settings_backup_mode_merge" formatted="false">"Scal"</string>
     <string name="settings_backup_mode_message" formatted="false">"Kopia z %1$s. Scal łączy kopię z danymi na tym urządzeniu; jeśli ten sam element zmieniono w obu miejscach, wygrywa nowsza zmiana. Zastąp sprawia, że to urządzenie będzie zgodne z kopią."</string>
     <string name="settings_backup_mode_replace" formatted="false">"Zastąp…"</string>
@@ -1669,6 +1669,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Jeszcze nie zsynchronizowano."</string>
     <string name="settings_icloud_status_off" formatted="false">"Dane pozostają na tym urządzeniu i nie są kopiowane na Dysk Google."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Miejsce na Dysku Google jest zapełnione. Zwolnij miejsce na koncie Google, aby kontynuować synchronizację."</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"Dysk Google nie może zapisać części Twoich danych, na przykład na zarządzanym lub dziecięcym koncie Google. Pozostają na tym urządzeniu."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Ostatnia synchronizacja: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Synchronizowanie…"</string>
     <string name="settings_icloud_title" formatted="false">"Synchronizacja z Dyskiem Google"</string>

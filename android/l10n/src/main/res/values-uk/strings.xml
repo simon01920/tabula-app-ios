@@ -1556,7 +1556,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Подяки"</string>
     <string name="settings_about_build" formatted="false">"Збірка"</string>
     <string name="settings_about_feedback" formatted="false">"Надіслати відгук"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Ваші розклади залишаються на вашому пристрої, а якщо ви ввімкнете синхронізацію з Google Диском, то й у приватній теці застосунку на вашому Google Диску. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Ваші розклади залишаються на вашому пристрої. Якщо в Android увімкнено резервне копіювання, у вашому обліковому записі Google також зберігається копія з наскрізним шифруванням. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."</string>
     <string name="settings_about_privacy_online" formatted="false">"Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите, і ніколи не зберігається."</string>
     <string name="settings_about_privacy_title" formatted="false">"Конфіденційність"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Політика конфіденційності"</string>
@@ -1597,7 +1597,7 @@
     <string name="settings_backup_export" formatted="false">"Експортувати резервну копію"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"Не вдалося підготувати файл резервної копії. Торкніться «Спробувати ще раз»."</string>
     <string name="settings_backup_export_retry" formatted="false">"Спробувати ще раз"</string>
-    <string name="settings_backup_footer" formatted="false">"Резервна копія містить ваші розклади, предмети, уроки, завдання, іспити, нагадування й параметри. Вкладені файли (фото, документи, голосові нотатки) не включено."</string>
+    <string name="settings_backup_footer" formatted="false">"Резервна копія містить ваші розклади, предмети, уроки, завдання, іспити, оцінки, пропуски, нагадування й параметри. Вкладені файли (фото, документи, голосові нотатки) не включено. Файл не зашифровано: будь-хто, у кого він є, може його прочитати, тож зберігайте його в безпечному місці."</string>
     <string name="settings_backup_mode_merge" formatted="false">"Об’єднати"</string>
     <string name="settings_backup_mode_message" formatted="false">"Резервна копія від %1$s. «Об’єднати» поєднує резервну копію з даними на цьому пристрої; якщо той самий елемент змінено в обох місцях, перемагає новіша зміна. «Замінити» робить цей пристрій таким, як резервна копія."</string>
     <string name="settings_backup_mode_replace" formatted="false">"Замінити…"</string>
@@ -1669,6 +1669,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Ще не синхронізовано."</string>
     <string name="settings_icloud_status_off" formatted="false">"Ваші дані залишаються на цьому пристрої і не копіюються на Google Диск."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Сховище Google Диска заповнене. Звільніть місце в обліковому записі Google, щоб продовжити синхронізацію."</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"Google Диск не може зберегти частину ваших даних, наприклад на керованому або дитячому обліковому записі Google. Вони залишаються на цьому пристрої."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Остання синхронізація: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Синхронізація…"</string>
     <string name="settings_icloud_title" formatted="false">"Синхронізація з Google Диском"</string>

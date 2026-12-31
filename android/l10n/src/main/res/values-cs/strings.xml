@@ -1556,7 +1556,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Poděkování"</string>
     <string name="settings_about_build" formatted="false">"Sestavení"</string>
     <string name="settings_about_feedback" formatted="false">"Odeslat zpětnou vazbu"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Vaše rozvrhy zůstávají ve vašem zařízení a, pokud zapnete synchronizaci s Diskem Google, v soukromé složce aplikace na vašem Disku Google. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Vaše rozvrhy zůstávají ve vašem zařízení. Pokud je v Androidu zapnuté zálohování, ve vašem účtu Google se uchovává i jejich kopie chráněná koncovým šifrováním. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."</string>
     <string name="settings_about_privacy_online" formatted="false">"Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte, a nikdy se neukládá."</string>
     <string name="settings_about_privacy_title" formatted="false">"Soukromí"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Zásady ochrany osobních údajů"</string>
@@ -1597,7 +1597,7 @@
     <string name="settings_backup_export" formatted="false">"Exportovat zálohu"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"Soubor zálohy se nepodařilo připravit. Klepněte na Zkusit znovu."</string>
     <string name="settings_backup_export_retry" formatted="false">"Zkusit znovu"</string>
-    <string name="settings_backup_footer" formatted="false">"Záloha obsahuje vaše rozvrhy, předměty, hodiny, úkoly, písemky, připomínky a nastavení. Připojené soubory (fotky, dokumenty, hlasové poznámky) v ní nejsou."</string>
+    <string name="settings_backup_footer" formatted="false">"Záloha obsahuje vaše rozvrhy, předměty, hodiny, úkoly, písemky, známky, absence, připomínky a nastavení. Připojené soubory (fotky, dokumenty, hlasové poznámky) v ní nejsou. Soubor není zašifrovaný: přečíst ho může každý, kdo ho má, proto ho uložte na bezpečné místo."</string>
     <string name="settings_backup_mode_merge" formatted="false">"Sloučit"</string>
     <string name="settings_backup_mode_message" formatted="false">"Záloha z %1$s. Sloučit spojí zálohu s daty v tomto zařízení; pokud se stejná položka změnila na obou místech, vyhraje novější změna. Nahradit sladí toto zařízení se zálohou."</string>
     <string name="settings_backup_mode_replace" formatted="false">"Nahradit…"</string>
@@ -1669,6 +1669,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Zatím nesynchronizováno."</string>
     <string name="settings_icloud_status_off" formatted="false">"Vaše data zůstávají v tomto zařízení a nekopírují se na Disk Google."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Úložiště Disku Google je plné. Chcete-li pokračovat v synchronizaci, uvolněte místo v účtu Google."</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"Disk Google nemůže uložit část vašich dat, například u spravovaného nebo dětského účtu Google. Zůstávají v tomto zařízení."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Naposledy synchronizováno %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Synchronizace…"</string>
     <string name="settings_icloud_title" formatted="false">"Synchronizace s Diskem Google"</string>

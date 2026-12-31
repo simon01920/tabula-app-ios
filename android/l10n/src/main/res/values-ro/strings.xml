@@ -1492,7 +1492,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Mulțumiri"</string>
     <string name="settings_about_build" formatted="false">"Versiune de build"</string>
     <string name="settings_about_feedback" formatted="false">"Trimite feedback"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Orarele tale rămân pe dispozitivul tău și, dacă activezi sincronizarea Google Drive, într-un dosar privat al aplicației din propriul tău Google Drive. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Orarele tale rămân pe dispozitivul tău. Dacă în Android este activată copierea de rezervă, o copie criptată end-to-end este păstrată și în Contul tău Google. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."</string>
     <string name="settings_about_privacy_online" formatted="false">"Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci și nu este salvat niciodată."</string>
     <string name="settings_about_privacy_title" formatted="false">"Confidențialitate"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Politica de confidențialitate"</string>
@@ -1533,7 +1533,7 @@
     <string name="settings_backup_export" formatted="false">"Exportă backupul"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"Fișierul de backup nu a putut fi pregătit. Atinge Încearcă din nou."</string>
     <string name="settings_backup_export_retry" formatted="false">"Încearcă din nou"</string>
-    <string name="settings_backup_footer" formatted="false">"Un backup conține orarele, materiile, orele, temele, examenele, mementourile și setările tale. Fișierele atașate (poze, documente, note vocale) nu sunt incluse."</string>
+    <string name="settings_backup_footer" formatted="false">"Un backup conține orarele, materiile, orele, temele, examenele, notele, absențele, mementourile și setările tale. Fișierele atașate (poze, documente, note vocale) nu sunt incluse. Fișierul nu este criptat: oricine îl are îl poate citi, așa că păstrează-l într-un loc sigur."</string>
     <string name="settings_backup_mode_merge" formatted="false">"Combină"</string>
     <string name="settings_backup_mode_message" formatted="false">"Backup din %1$s. Combină unește backupul cu datele de pe acest dispozitiv; dacă același element s-a schimbat în ambele locuri, câștigă modificarea mai nouă. Înlocuiește face ca acest dispozitiv să corespundă backupului."</string>
     <string name="settings_backup_mode_replace" formatted="false">"Înlocuiește…"</string>
@@ -1602,6 +1602,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Nesincronizat încă."</string>
     <string name="settings_icloud_status_off" formatted="false">"Datele tale rămân pe acest dispozitiv și nu sunt copiate în Google Drive."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Spațiul tău Google Drive este plin. Eliberează spațiu în Contul Google pentru a continua sincronizarea."</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"Google Drive nu poate stoca o parte din datele tale, de exemplu pe un cont Google gestionat sau pentru copii. Ele rămân pe acest dispozitiv."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Ultima sincronizare: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Se sincronizează…"</string>
     <string name="settings_icloud_title" formatted="false">"Sincronizare Google Drive"</string>

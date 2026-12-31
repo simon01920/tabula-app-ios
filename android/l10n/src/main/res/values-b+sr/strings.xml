@@ -1492,7 +1492,7 @@
     <string name="settings_about_acknowledgements_title" formatted="false">"Захвалнице"</string>
     <string name="settings_about_build" formatted="false">"Верзија изградње"</string>
     <string name="settings_about_feedback" formatted="false">"Пошаљи повратну информацију"</string>
-    <string name="settings_about_privacy_body" formatted="false">"Ваши распореди остају на вашем уређају и, ако укључите синхронизацију са Google диском, у приватној фасцикли апликације на вашем Google диску. Када делите распоред помоћу кода, копија се 30 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."</string>
+    <string name="settings_about_privacy_body" formatted="false">"Ваши распореди остају на вашем уређају. Ако је на Android-у укључено прављење резервних копија, на вашем Google налогу чува се и копија са потпуним шифровањем (end-to-end). Када делите распоред помоћу кода, копија се 30 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."</string>
     <string name="settings_about_privacy_online" formatted="false">"Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете и никада се не чува."</string>
     <string name="settings_about_privacy_title" formatted="false">"Приватност"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Политика приватности"</string>
@@ -1533,7 +1533,7 @@
     <string name="settings_backup_export" formatted="false">"Извези резервну копију"</string>
     <string name="settings_backup_export_failedRetry" formatted="false">"Датотека резервне копије није могла да се припреми. Додирните Покушај поново."</string>
     <string name="settings_backup_export_retry" formatted="false">"Покушај поново"</string>
-    <string name="settings_backup_footer" formatted="false">"Резервна копија садржи ваше распореде, предмете, часове, задатке, испите, подсетнике и подешавања. Приложене датотеке (фотографије, документи, гласовне белешке) нису укључене."</string>
+    <string name="settings_backup_footer" formatted="false">"Резервна копија садржи ваше распореде, предмете, часове, задатке, испите, оцене, изостанке, подсетнике и подешавања. Приложене датотеке (фотографије, документи, гласовне белешке) нису укључене. Датотека није шифрована: свако ко је има може да је прочита, зато је чувајте на безбедном месту."</string>
     <string name="settings_backup_mode_merge" formatted="false">"Споји"</string>
     <string name="settings_backup_mode_message" formatted="false">"Резервна копија од %1$s. Споји комбинује резервну копију са подацима на овом уређају; ако је иста ставка промењена на оба места, важи новија промена. Замени усклађује овај уређај са резервном копијом."</string>
     <string name="settings_backup_mode_replace" formatted="false">"Замени…"</string>
@@ -1602,6 +1602,7 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Још није синхронизовано."</string>
     <string name="settings_icloud_status_off" formatted="false">"Ваши подаци остају на овом уређају и не копирају се на Google диск."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Ваш простор на Google диску је пун. Ослободите простор на Google налогу да бисте наставили синхронизацију."</string>
+    <string name="settings_icloud_status_saveRefused" formatted="false">"Google диск не може да сачува део ваших података, на пример на управљаном или дечјем Google налогу. Они остају на овом уређају."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Последња синхронизација: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Синхронизација…"</string>
     <string name="settings_icloud_title" formatted="false">"Синхронизација са Google диском"</string>
