@@ -232,7 +232,8 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
   update: find out what a new entry does and sends before you add it.
 - ML Kit would send Google usage data with a per-installation ID through `datatransport`. The manifest removes its three components; then
   the transport finds no backend and drops each event before storing it (logcat: "Transport backend 'cct' is not registered"). Google does not document
-  this, so repeat the network capture after an ML Kit update. The document scanner runs inside Google Play services and is not covered.
+  this, so check that logcat line and one photo import again after an ML Kit update, **with a release build**: R8 once
+  removed ML Kit's constructors and only release builds crashed (`app/proguard-rules.pro`). The document scanner runs inside Google Play services and is not covered.
 - New secrets, sessions and connection files go to `noBackupFilesDir`: Android never copies it, neither to the cloud nor to a new phone.
 - iOS only: `settings.icloud.status.saveRefused` and `CloudFailure` (CloudKit's error codes); Drive has its own errors.
 

@@ -48,8 +48,8 @@ Everything here was built and tried on emulators only. Tick, or note what you sa
   The same phone or an old one **without** a screen lock: after installing again Tabula starts empty.
 - [ ] H5 Set up a new phone by cable or Wi-Fi from the old one: timetable, tasks and attachments are there, reminders work.
 - [ ] H6 A shared code says 7 days: on the Share page, on the page that explains the code, and after typing a code that does not exist (share service needed).
-- [ ] H7 Photo import and scanning a QR code work with the release build in flight mode. With Pi-hole or another DNS log: no request to
-  `firebaselogging.googleapis.com` or `firebaselogging-pa.googleapis.com` from this phone's Tabula while doing it (other apps also use these).
+- [ ] H7 **Release build**: photo import, scanning a QR code with the camera and the document scanner work, also in flight mode. If your network logs or blocks
+  addresses: no request to `firebaselogging.googleapis.com` while you do it (close other apps, they use it too).
 
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
