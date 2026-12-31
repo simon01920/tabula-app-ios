@@ -122,9 +122,15 @@ struct CalendarLinkTests {
     // MARK: Policy and state
 
     static let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+    /// An invented private feed address; it must never appear in anything the connection writes or prints.
+    static let canaryLink = URL(string: "https://feeds.example.edu/cal/CANARY-link-token-1.ics?key=CANARY-link-key-1")!
+
+    static func connection(group: String? = nil, previous: SchoolSnapshot? = nil) -> CalendarLinkConnection {
+        CalendarLinkConnection(link: canaryLink, scope: "s", group: group, name: "n", timeZone: zone, previous: previous, at: t0)!
+    }
 
     @Test func refreshIsDueAfterSixHoursAndBacksOffAfterFailures() {
-        var connection = CalendarLinkConnection(scope: "s", host: "example.edu", group: nil, name: "n", previous: nil, at: Self.t0)
+        var connection = Self.connection()
         #expect(!CalendarLinkPolicy.isDue(connection, now: Self.t0.addingTimeInterval(5 * 3600)))
         #expect(CalendarLinkPolicy.isDue(connection, now: Self.t0.addingTimeInterval(6 * 3600 + 1)))
         // A clock that moved back does not block refreshing.
@@ -147,8 +153,40 @@ struct CalendarLinkTests {
         #expect(connection.etag == "\"v2\"")
     }
 
+    @Test func notNowIsAskedAgainOnlyAfterSixHours() throws {
+        let feed = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 3)]), today: "2027-01-11")
+        var connection = Self.connection(previous: feed.snapshot)
+        let asked = Self.t0.addingTimeInterval(7 * 3600)
+        let ask = connection.record(.suspicious, snapshot: feed.snapshot, etag: "e", lastModified: nil, at: asked)
+        #expect(ask)
+        #expect(connection.lastSuccess == Self.t0 && connection.etag == nil && connection.failures == 0)
+        #expect(!CalendarLinkPolicy.isDue(connection, now: asked.addingTimeInterval(5 * 3600)))
+        #expect(CalendarLinkPolicy.isDue(connection, now: asked.addingTimeInterval(6 * 3600 + 1)))
+    }
+
+    @Test func eachApplyOutcomeLeavesTheRightState() throws {
+        let feed = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 3)]), today: "2027-01-11")
+        var applied = Self.connection()
+        let asksAfterApply = applied.record(.applied, snapshot: feed.snapshot, etag: "e1", lastModified: "m1", at: Self.t0)
+        #expect(!asksAfterApply)
+        #expect(applied.previous == feed.snapshot && applied.etag == "e1" && applied.problem == nil)
+        var deleted = Self.connection()
+        _ = deleted.record(.timetableDeleted, snapshot: feed.snapshot, etag: nil, lastModified: nil, at: Self.t0)
+        #expect(deleted.problem == .timetableDeleted && deleted.isPaused && deleted.previous == nil)
+        var refused = Self.connection()
+        _ = refused.record(.refused, snapshot: feed.snapshot, etag: nil, lastModified: nil, at: Self.t0)
+        #expect(refused.problem == .refused && refused.failures == 1 && refused.previous == nil)
+
+        // Cancelled background time is not a failure; Remove forgets the link only after Delete Lessons worked.
+        #expect(CalendarLinkPolicy.problem(for: URLError(.cancelled)) == nil)
+        #expect(CalendarLinkPolicy.problem(for: URLError(.timedOut)) == .download)
+        #expect(CalendarLinkPolicy.problem(for: URLError(.dataLengthExceedsMaximum)) == .tooLarge)
+        #expect(CalendarLinkPolicy.mayForget(after: .applied) && CalendarLinkPolicy.mayForget(after: .timetableDeleted))
+        #expect(!CalendarLinkPolicy.mayForget(after: .refused) && !CalendarLinkPolicy.mayForget(after: .suspicious))
+    }
+
     @Test func aDeadLinkStopsAutomaticRefreshWithoutCountingAsAFailure() {
-        var connection = CalendarLinkConnection(scope: "s", host: "example.edu", group: nil, name: "n", previous: nil, at: Self.t0)
+        var connection = Self.connection()
         for status in [401, 403, 404, 410] { #expect(CalendarLinkPolicy.answer(status: status) == .linkGone) }
         #expect(CalendarLinkPolicy.answer(status: 200) == .content && CalendarLinkPolicy.answer(status: 304) == .notModified)
         for status in [301, 429, 500, 503] { #expect(CalendarLinkPolicy.answer(status: status) == .failed) }
@@ -159,17 +197,25 @@ struct CalendarLinkTests {
         #expect(!connection.isPaused && connection.etag == nil && connection.host == "new.example.edu")
     }
 
-    @Test func theConnectionFileHoldsOnlyItsFixedFields() throws {
+    @Test func theConnectionFileHoldsOnlyItsFixedFieldsAndNeverTheLink() throws {
         let feed = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 3)]), today: "2027-01-11")
-        var connection = CalendarLinkConnection(scope: UUID().uuidString, host: "example.edu", group: "2. skupina", name: "Feed",
-                                                previous: feed.snapshot, at: Self.t0)
+        var connection = Self.connection(group: "2. skupina", previous: feed.snapshot)
         connection.failed(.download, at: Self.t0)
         connection.etag = "\"v1\""
         connection.lastModified = "Mon, 11 Jan 2027 08:00:00 GMT"
         let data = try JSONEncoder().encode(connection)
         let keys = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any]).keys
-        #expect(Set(keys) == ["scope", "host", "group", "name", "lastSuccess", "lastAttempt", "failures", "problem", "etag",
-                              "lastModified", "previous"])
+        #expect(Set(keys) == ["scope", "host", "group", "name", "timeZoneID", "lastSuccess", "lastAttempt", "failures", "problem",
+                              "etag", "lastModified", "previous"])
         #expect(try JSONDecoder().decode(CalendarLinkConnection.self, from: data) == connection)
+        #expect(connection.host == "feeds.example.edu" && connection.timeZoneID == "Europe/Bratislava")
+        #expect(connection.timeZone(fallback: .gmt) == Self.zone)
+
+        // Canary: the link's path and query are in no encoded form, description or problem text key.
+        let outputs = [String(decoding: data, as: UTF8.self), String(describing: connection), String(reflecting: connection)]
+            + CalendarLinkProblem.allCases.map { "\($0) \($0.l10nKey)" }
+        #expect(outputs.allSatisfy { !$0.contains("CANARY") })
+        #expect(CalendarLinkConnection(link: URL(string: "file:///tmp/x.ics")!, scope: "s", group: nil, name: "n", timeZone: Self.zone,
+                                       previous: nil, at: Self.t0) == nil)
     }
 }

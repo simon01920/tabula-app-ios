@@ -16,8 +16,19 @@ public enum CalendarLinkProblem: String, Codable, Hashable, Sendable, CaseIterab
     case tooLarge
     /// The user deleted the connection's timetable.
     case timetableDeleted
+    /// The calendar was read but the database refused the change (validation, read-only store).
+    case refused
 
     public var l10nKey: String { "calendarLink.problem." + rawValue }
+}
+
+/// What applying a refreshed snapshot did (the app maps `AppModel.apply`'s result to it).
+public enum CalendarLinkApply: Hashable, Sendable {
+    case applied
+    /// Far fewer lessons than last time: the user is asked first.
+    case suspicious
+    case timetableDeleted
+    case refused
 }
 
 /// One calendar link connection, as kept in the device-local connection file (never the link).
@@ -32,6 +43,8 @@ public struct CalendarLinkConnection: Codable, Hashable, Sendable {
     public var group: String?
     /// Name of the timetable it creates.
     public var name: String
+    /// The zone of floating times, fixed when the connection is made: travelling never moves the lessons.
+    public var timeZoneID: String
     public var lastSuccess: Date?
     public var lastAttempt: Date?
     /// Failed refreshes in a row.
@@ -43,11 +56,14 @@ public struct CalendarLinkConnection: Codable, Hashable, Sendable {
     /// The snapshot applied last (the planner's `previous`).
     public var previous: SchoolSnapshot?
 
-    public init(scope: String, host: String, group: String?, name: String, previous: SchoolSnapshot?, at date: Date) {
+    /// A new connection for `link`; only its host is kept.
+    public init?(link: URL, scope: String, group: String?, name: String, timeZone: TimeZone, previous: SchoolSnapshot?, at date: Date) {
+        guard let host = link.host, !host.isEmpty else { return nil }
         self.scope = scope
         self.host = host
         self.group = group
         self.name = name
+        timeZoneID = timeZone.identifier
         self.previous = previous
         lastSuccess = date
         lastAttempt = date
@@ -56,6 +72,9 @@ public struct CalendarLinkConnection: Codable, Hashable, Sendable {
 
     /// The timetable `applySchoolSync` writes into (Add as New and Replace both use it).
     public var timetableID: Timetable.ID { SchoolSyncPlanner.timetableID(source: Self.source, scope: scope) }
+
+    /// The connection's zone; the timetable's when the stored one is unknown to this system.
+    public func timeZone(fallback: TimeZone) -> TimeZone { TimeZone(identifier: timeZoneID) ?? fallback }
 
     /// Automatic refresh has stopped: the link is dead, the timetable is gone, or it failed too often. A manual refresh still runs.
     public var isPaused: Bool {
@@ -82,6 +101,20 @@ public struct CalendarLinkConnection: Codable, Hashable, Sendable {
         if problem != .linkGone && problem != .timetableDeleted { failures += 1 }
     }
 
+    /// The outcome of applying `snapshot` (already written to disk when `.applied`). `true` = ask the user about a much smaller
+    /// answer; until then nothing changes and the next automatic refresh waits the usual 6 hours ("Not Now" is not asked again
+    /// at every opening).
+    public mutating func record(_ result: CalendarLinkApply, snapshot: SchoolSnapshot, etag: String?, lastModified: String?,
+                                at date: Date) -> Bool {
+        switch result {
+        case .applied: succeeded(at: date, etag: etag, lastModified: lastModified, snapshot: snapshot)
+        case .suspicious: lastAttempt = date
+        case .timetableDeleted: failed(.timetableDeleted, at: date)
+        case .refused: failed(.refused, at: date)
+        }
+        return result == .suspicious
+    }
+
     /// A new link for the same connection (same scope, so the same IDs): the old validators and problems no longer apply.
     public mutating func linkReplaced(host: String) {
         self.host = host
@@ -94,7 +127,7 @@ public struct CalendarLinkConnection: Codable, Hashable, Sendable {
 
 /// When to refresh, and what an answer means.
 public enum CalendarLinkPolicy {
-    /// Opening the app refreshes when the last success is older.
+    /// Opening the app refreshes when the last try (successful, or answered with "Not Now") is older.
     public static let refreshAfter: TimeInterval = 6 * 60 * 60
     /// Wait before the next automatic try after the first, the second failure; after `maxFailures` automatic refresh stops.
     public static let retryAfter: [TimeInterval] = [60 * 60, 3 * 60 * 60]
@@ -103,7 +136,9 @@ public enum CalendarLinkPolicy {
     /// An automatic refresh (app opened, background) is due.
     public static func isDue(_ connection: CalendarLinkConnection, now: Date) -> Bool {
         guard !connection.isPaused else { return false }
-        if let last = connection.lastSuccess, now.timeIntervalSince(last) < refreshAfter, now >= last { return false }
+        // Without failures the last try counts too: a much smaller answer the user put off is asked again after 6 hours.
+        let tries = connection.failures == 0 ? [connection.lastSuccess, connection.lastAttempt] : [connection.lastSuccess]
+        if let last = tries.compactMap(\.self).max(), now.timeIntervalSince(last) < refreshAfter, now >= last { return false }
         if connection.failures > 0, let attempt = connection.lastAttempt, now >= attempt,
            now.timeIntervalSince(attempt) < retryAfter[min(connection.failures, retryAfter.count) - 1] {
             return false
@@ -122,6 +157,18 @@ public enum CalendarLinkPolicy {
         default: .failed
         }
     }
+
+    /// What a transport error means; `nil` = cancelled (background time ran out, the user left): not a failure, nothing changes.
+    public static func problem(for error: URLError) -> CalendarLinkProblem? {
+        switch error.code {
+        case .cancelled: nil
+        case .dataLengthExceedsMaximum: .tooLarge
+        default: .download
+        }
+    }
+
+    /// Remove Connection may forget the link and the file only after Delete Lessons did its work (or there is no timetable left).
+    public static func mayForget(after result: CalendarLinkApply) -> Bool { result == .applied || result == .timetableDeleted }
 }
 
 /// A calendar feed as a `SchoolSnapshot` with the dates it may change.
