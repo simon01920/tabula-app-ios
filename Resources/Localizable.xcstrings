@@ -12728,85 +12728,85 @@
       }
     },
     "calendarLink.connect.footer" : {
-      "comment" : "Calendar link preview: where the kept link is stored (privacy).",
+      "comment" : "Calendar link preview: where the kept link is stored (privacy; say device, the app also runs on iPad).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odkaz se uchovává jen v klíčence tohoto iPhonu, nikdy v zálohách ani na iCloudu."
+            "value" : "Odkaz se uchovává jen v klíčence tohoto zařízení, nikdy v zálohách ani na iCloudu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Link wird nur im Schlüsselbund dieses iPhone gespeichert, nie in Backups oder iCloud."
+            "value" : "Der Link wird nur im Schlüsselbund dieses Geräts gespeichert, nie in Backups oder iCloud."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The link is kept only in this iPhone's keychain, never in backups or iCloud."
+            "value" : "The link is kept only in this device's keychain, never in backups or iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le lien est conservé uniquement dans le trousseau de cet iPhone, jamais dans les sauvegardes ni dans iCloud."
+            "value" : "Le lien est conservé uniquement dans le trousseau de cet appareil, jamais dans les sauvegardes ni dans iCloud."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A hivatkozást csak ennek az iPhone-nak a kulcskarikája tárolja, soha nem a biztonsági mentések vagy az iCloud."
+            "value" : "A hivatkozást csak ennek az eszköznek a kulcskarikája tárolja, soha nem a biztonsági mentések vagy az iCloud."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "リンクはこのiPhoneのキーチェーンにのみ保存され、バックアップやiCloudには保存されません。"
+            "value" : "リンクはこのデバイスのキーチェーンにのみ保存され、バックアップやiCloudには保存されません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link jest przechowywany tylko w pęku kluczy tego iPhone'a, nigdy w kopiach zapasowych ani w iCloud."
+            "value" : "Link jest przechowywany tylko w pęku kluczy tego urządzenia, nigdy w kopiach zapasowych ani w iCloud."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Linkul este păstrat doar în brelocul de chei al acestui iPhone, niciodată în copii de rezervă sau în iCloud."
+            "value" : "Linkul este păstrat doar în brelocul de chei al acestui dispozitiv, niciodată în copii de rezervă sau în iCloud."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odkaz sa uchováva iba v kľúčenke tohto iPhonu, nikdy v zálohách ani v iCloude."
+            "value" : "Odkaz sa uchováva iba v kľúčenke tohto zariadenia, nikdy v zálohách ani v iCloude."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Линк се чува само у привеску кључева овог iPhone уређаја, никада у резервним копијама ни у iCloud-у."
+            "value" : "Линк се чува само у привеску кључева овог уређаја, никада у резервним копијама ни у iCloud-у."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link se čuva samo u privesku ključeva ovog iPhone uređaja, nikada u rezervnim kopijama ni u iCloud-u."
+            "value" : "Link se čuva samo u privesku ključeva ovog uređaja, nikada u rezervnim kopijama ni u iCloud-u."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Посилання зберігається лише у в’язці ключів цього iPhone, ніколи в резервних копіях чи iCloud."
+            "value" : "Посилання зберігається лише у в’язці ключів цього пристрою, ніколи в резервних копіях чи iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "链接只保存在这台 iPhone 的钥匙串中，绝不会出现在备份或 iCloud 中。"
+            "value" : "链接只保存在此设备的钥匙串中，绝不会出现在备份或 iCloud 中。"
           }
         }
       }
@@ -13148,85 +13148,85 @@
       }
     },
     "calendarLink.error.keychain" : {
-      "comment" : "Calendar link: the Keychain refused to store the link; nothing was imported.",
+      "comment" : "Calendar link: the Keychain refused to store the link; nothing was imported (say device: also iPad).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nemohla odkaz uložit v tomto iPhonu. Nic se nezměnilo."
+            "value" : "Tabula nemohla odkaz uložit v tomto zařízení. Nic se nezměnilo."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula konnte den Link auf diesem iPhone nicht speichern. Es wurde nichts geändert."
+            "value" : "Tabula konnte den Link auf diesem Gerät nicht speichern. Es wurde nichts geändert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula could not keep the link on this iPhone. Nothing was changed."
+            "value" : "Tabula could not keep the link on this device. Nothing was changed."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula n’a pas pu garder le lien sur cet iPhone. Rien n’a été modifié."
+            "value" : "Tabula n’a pas pu garder le lien sur cet appareil. Rien n’a été modifié."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Tabula nem tudta megtartani a hivatkozást ezen az iPhone-on. Semmi sem változott."
+            "value" : "A Tabula nem tudta megtartani a hivatkozást ezen az eszközön. Semmi sem változott."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このiPhoneにリンクを保存できませんでした。何も変更されていません。"
+            "value" : "このデバイスにリンクを保存できませんでした。何も変更されていません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nie mogła zachować linku na tym iPhonie. Nic nie zostało zmienione."
+            "value" : "Tabula nie mogła zachować linku na tym urządzeniu. Nic nie zostało zmienione."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nu a putut păstra linkul pe acest iPhone. Nu s-a schimbat nimic."
+            "value" : "Tabula nu a putut păstra linkul pe acest dispozitiv. Nu s-a schimbat nimic."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nemohla odkaz uložiť v tomto iPhone. Nič sa nezmenilo."
+            "value" : "Tabula nemohla odkaz uložiť v tomto zariadení. Nič sa nezmenilo."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula није могла да сачува линк на овом iPhone уређају. Ништа није промењено."
+            "value" : "Tabula није могла да сачува линк на овом уређају. Ништа није промењено."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nije mogla da sačuva link na ovom iPhone uređaju. Ništa nije promenjeno."
+            "value" : "Tabula nije mogla da sačuva link na ovom uređaju. Ništa nije promenjeno."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula не вдалося зберегти посилання на цьому iPhone. Нічого не змінено."
+            "value" : "Tabula не вдалося зберегти посилання на цьому пристрої. Нічого не змінено."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula 无法在这台 iPhone 上保存链接。未做任何更改。"
+            "value" : "Tabula 无法在此设备上保存链接。未做任何更改。"
           }
         }
       }
@@ -15668,85 +15668,85 @@
       }
     },
     "calendarLink.keep.footer" : {
-      "comment" : "Calendar link preview: footer under the Keep Up to Date switch.",
+      "comment" : "Calendar link preview: footer under the Keep Up to Date switch (the app also runs on iPad: say device).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula si tento odkaz ponechá v tomto iPhonu a kontroluje v něm změny. Vaše vlastní úpravy, úkoly a docházka zůstanou."
+            "value" : "Tabula si tento odkaz ponechá v tomto zařízení a kontroluje v něm změny. Vaše vlastní úpravy, úkoly a docházka zůstanou."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula behält diesen Link auf diesem iPhone und prüft ihn auf Änderungen. Deine eigenen Änderungen, Hausaufgaben und Anwesenheiten bleiben."
+            "value" : "Tabula behält diesen Link auf diesem Gerät und prüft ihn auf Änderungen. Deine eigenen Änderungen, Hausaufgaben und Anwesenheiten bleiben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula keeps this link on this iPhone and checks it for changes. Your own changes, homework and attendance stay."
+            "value" : "Tabula keeps this link on this device and checks it for changes. Your own changes, homework and attendance stay."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula garde ce lien sur cet iPhone et y vérifie les changements. Vos propres modifications, devoirs et présences restent."
+            "value" : "Tabula garde ce lien sur cet appareil et y vérifie les changements. Vos propres modifications, devoirs et présences restent."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Tabula megtartja ezt a hivatkozást ezen az iPhone-on, és figyeli a változásokat. A saját módosításaid, feladataid és jelenléteid megmaradnak."
+            "value" : "A Tabula megtartja ezt a hivatkozást ezen az eszközön, és figyeli a változásokat. A saját módosításaid, feladataid és jelenléteid megmaradnak."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "TabulaはこのリンクをこのiPhoneに保存し、変更を確認します。自分で加えた変更、課題、出欠はそのまま残ります。"
+            "value" : "Tabulaはこのリンクをこのデバイスに保存し、変更を確認します。自分で加えた変更、課題、出欠はそのまま残ります。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zachowa ten link na tym iPhonie i będzie sprawdzać zmiany. Twoje własne zmiany, zadania i obecności zostaną."
+            "value" : "Tabula zachowa ten link na tym urządzeniu i będzie sprawdzać zmiany. Twoje własne zmiany, zadania i obecności zostaną."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula păstrează acest link pe acest iPhone și verifică modificările. Modificările tale, temele și prezențele rămân."
+            "value" : "Tabula păstrează acest link pe acest dispozitiv și verifică modificările. Modificările tale, temele și prezențele rămân."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula si tento odkaz ponechá v tomto iPhone a kontroluje v ňom zmeny. Vaše vlastné úpravy, úlohy a dochádzka zostanú."
+            "value" : "Tabula si tento odkaz ponechá v tomto zariadení a kontroluje v ňom zmeny. Vaše vlastné úpravy, úlohy a dochádzka zostanú."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula чува овај линк на овом iPhone уређају и проверава измене. Ваше измене, домаћи задаци и присуства остају."
+            "value" : "Tabula чува овај линк на овом уређају и проверава измене. Ваше измене, домаћи задаци и присуства остају."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula čuva ovaj link na ovom iPhone uređaju i proverava izmene. Vaše izmene, domaći zadaci i prisustva ostaju."
+            "value" : "Tabula čuva ovaj link na ovom uređaju i proverava izmene. Vaše izmene, domaći zadaci i prisustva ostaju."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula зберігає це посилання на цьому iPhone і перевіряє зміни. Ваші власні зміни, завдання й відвідування залишаться."
+            "value" : "Tabula зберігає це посилання на цьому пристрої і перевіряє зміни. Ваші власні зміни, завдання й відвідування залишаться."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula 会在这台 iPhone 上保存此链接并检查更改。你自己做的修改、作业和考勤都会保留。"
+            "value" : "Tabula 会在此设备上保存此链接并检查更改。你自己做的修改、作业和考勤都会保留。"
           }
         }
       }
@@ -76694,85 +76694,85 @@
       }
     },
     "import.calendar.link.footer" : {
-      "comment" : "Calendar link page: footer below the text field.",
+      "comment" : "Calendar link page: footer below the text field (say device: the app also runs on iPad).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na webu školy hledejte odkaz iCal, ICS nebo odkaz k odběru. Jednorázový import odkaz neuchovává; s volbou Udržovat aktuální zůstane v klíčence tohoto iPhonu."
+            "value" : "Na webu školy hledejte odkaz iCal, ICS nebo odkaz k odběru. Jednorázový import odkaz neuchovává; s volbou Udržovat aktuální zůstane v klíčence tohoto zařízení."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suche auf der Website deiner Schule nach einem iCal-, ICS- oder Abo-Link. Ein einmaliger Import behält den Link nicht; mit „Aktuell halten“ bleibt er im Schlüsselbund dieses iPhone."
+            "value" : "Suche auf der Website deiner Schule nach einem iCal-, ICS- oder Abo-Link. Ein einmaliger Import behält den Link nicht; mit „Aktuell halten“ bleibt er im Schlüsselbund dieses Geräts."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Look for an iCal, ICS or subscription link on your school's website. A one-time import doesn't keep the link; with Keep Up to Date it stays in this iPhone's keychain."
+            "value" : "Look for an iCal, ICS or subscription link on your school's website. A one-time import doesn't keep the link; with Keep Up to Date it stays in this device's keychain."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cherchez un lien iCal, ICS ou d’abonnement sur le site de votre école. Un import unique ne garde pas le lien ; avec Tenir à jour, il reste dans le trousseau de cet iPhone."
+            "value" : "Cherchez un lien iCal, ICS ou d’abonnement sur le site de votre école. Un import unique ne garde pas le lien ; avec Tenir à jour, il reste dans le trousseau de cet appareil."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskolád weboldalán. Az egyszeri importálás nem tartja meg a hivatkozást; a Naprakészen tartás beállítással ennek az iPhone-nak a kulcskarikájában marad."
+            "value" : "Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskolád weboldalán. Az egyszeri importálás nem tartja meg a hivatkozást; a Naprakészen tartás beállítással ennek az eszköznek a kulcskarikájában marad."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校のWebサイトでiCal、ICS、または照会用のリンクを探してください。一度だけの読み込みではリンクは保存されません。「最新の状態に保つ」をオンにすると、このiPhoneのキーチェーンに保存されます。"
+            "value" : "学校のWebサイトでiCal、ICS、または照会用のリンクを探してください。一度だけの読み込みではリンクは保存されません。「最新の状態に保つ」をオンにすると、このデバイスのキーチェーンに保存されます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. Jednorazowy import nie zachowuje linku; z opcją Aktualizuj na bieżąco zostaje on w pęku kluczy tego iPhone'a."
+            "value" : "Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. Jednorazowy import nie zachowuje linku; z opcją Aktualizuj na bieżąco zostaje on w pęku kluczy tego urządzenia."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Caută pe site-ul școlii un link iCal, ICS sau de abonare. Un import unic nu păstrează linkul; cu Ține la zi, rămâne în brelocul de chei al acestui iPhone."
+            "value" : "Caută pe site-ul școlii un link iCal, ICS sau de abonare. Un import unic nu păstrează linkul; cu Ține la zi, rămâne în brelocul de chei al acestui dispozitiv."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Jednorazový import odkaz neuchováva; s voľbou Udržiavať aktuálne zostane v kľúčenke tohto iPhonu."
+            "value" : "Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Jednorazový import odkaz neuchováva; s voľbou Udržiavať aktuálne zostane v kľúčenke tohto zariadenia."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Потражите на сајту школе iCal, ICS или линк за претплату. Једнократан увоз не чува линк; уз Ажурирај аутоматски остаје у привеску кључева овог iPhone уређаја."
+            "value" : "Потражите на сајту школе iCal, ICS или линк за претплату. Једнократан увоз не чува линк; уз Ажурирај аутоматски остаје у привеску кључева овог уређаја."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Potražite na sajtu škole iCal, ICS ili link za pretplatu. Jednokratan uvoz ne čuva link; uz Ažuriraj automatski ostaje u privesku ključeva ovog iPhone uređaja."
+            "value" : "Potražite na sajtu škole iCal, ICS ili link za pretplatu. Jednokratan uvoz ne čuva link; uz Ažuriraj automatski ostaje u privesku ključeva ovog uređaja."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пошукайте на сайті закладу посилання iCal, ICS або посилання для підписки. Одноразовий імпорт не зберігає посилання; з «Оновлювати автоматично» воно залишається у в’язці ключів цього iPhone."
+            "value" : "Пошукайте на сайті закладу посилання iCal, ICS або посилання для підписки. Одноразовий імпорт не зберігає посилання; з «Оновлювати автоматично» воно залишається у в’язці ключів цього пристрою."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在学校网站上查找 iCal、ICS 或订阅链接。一次性导入不会保存链接；开启“保持最新”后，链接会保存在这台 iPhone 的钥匙串中。"
+            "value" : "在学校网站上查找 iCal、ICS 或订阅链接。一次性导入不会保存链接；开启“保持最新”后，链接会保存在此设备的钥匙串中。"
           }
         }
       }
@@ -125750,85 +125750,85 @@
       }
     },
     "settings.about.privacy.online" : {
-      "comment" : "About page, Privacy: second paragraph, about the holiday lookup and calendar links (a kept link is stored in the Keychain only).",
+      "comment" : "About page, Privacy: second paragraph, about the holiday lookup and calendar links (a kept link is stored in the Keychain only; say device, also iPad).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte nebo udržujete aktuální; uchovaný odkaz zůstává v klíčence tohoto iPhonu, nikdy v zálohách ani na iCloudu."
+            "value" : "Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte nebo udržujete aktuální; uchovaný odkaz zůstává v klíčence tohoto zařízení, nikdy v zálohách ani na iCloudu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst oder aktuell hältst; ein behaltener Link bleibt im Schlüsselbund dieses iPhone, nie in Backups oder iCloud."
+            "value" : "Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst oder aktuell hältst; ein behaltener Link bleibt im Schlüsselbund dieses Geräts, nie in Backups oder iCloud."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it or keep it up to date; a kept link stays in this iPhone's keychain, never in backups or iCloud."
+            "value" : "When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it or keep it up to date; a kept link stays in this device's keychain, never in backups or iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez ou le tenez à jour ; un lien gardé reste dans le trousseau de cet iPhone, jamais dans les sauvegardes ni dans iCloud."
+            "value" : "Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez ou le tenez à jour ; un lien gardé reste dans le trousseau de cet appareil, jamais dans les sauvegardes ni dans iCloud."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, vagy naprakészen tartod; a megtartott hivatkozás ennek az iPhone-nak a kulcskarikájában marad, soha nem a biztonsági mentésekben vagy az iCloudban."
+            "value" : "Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, vagy naprakészen tartod; a megtartott hivatkozás ennek az eszköznek a kulcskarikájában marad, soha nem a biztonsági mentésekben vagy az iCloudban."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは、入力したときと最新の状態に保つときだけ開きます。保存したリンクはこのiPhoneのキーチェーンにのみ残り、バックアップやiCloudには保存されません。"
+            "value" : "休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは、入力したときと最新の状態に保つときだけ開きます。保存したリンクはこのデバイスのキーチェーンにのみ残り、バックアップやiCloudには保存されません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz lub aktualizujesz na bieżąco; zachowany link zostaje w pęku kluczy tego iPhone'a, nigdy w kopiach zapasowych ani w iCloud."
+            "value" : "Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz lub aktualizujesz na bieżąco; zachowany link zostaje w pęku kluczy tego urządzenia, nigdy w kopiach zapasowych ani w iCloud."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci sau îl ții la zi; un link păstrat rămâne în brelocul de chei al acestui iPhone, niciodată în copii de rezervă sau în iCloud."
+            "value" : "Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci sau îl ții la zi; un link păstrat rămâne în brelocul de chei al acestui dispozitiv, niciodată în copii de rezervă sau în iCloud."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte alebo udržiavate aktuálny; uchovaný odkaz zostáva v kľúčenke tohto iPhonu, nikdy v zálohách ani v iCloude."
+            "value" : "Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte alebo udržiavate aktuálny; uchovaný odkaz zostáva v kľúčenke tohto zariadenia, nikdy v zálohách ani v iCloude."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете или аутоматски ажурирате; сачувани линк остаје у привеску кључева овог iPhone уређаја, никада у резервним копијама ни у iCloud-у."
+            "value" : "Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете или аутоматски ажурирате; сачувани линк остаје у привеску кључева овог уређаја, никада у резервним копијама ни у iCloud-у."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete ili automatski ažurirate; sačuvani link ostaje u privesku ključeva ovog iPhone uređaja, nikada u rezervnim kopijama ni u iCloud-u."
+            "value" : "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete ili automatski ažurirate; sačuvani link ostaje u privesku ključeva ovog uređaja, nikada u rezervnim kopijama ni u iCloud-u."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите або оновлюєте автоматично; збережене посилання залишається у в’язці ключів цього iPhone, ніколи в резервних копіях чи iCloud."
+            "value" : "Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите або оновлюєте автоматично; збережене посилання залишається у в’язці ключів цього пристрою, ніколи в резервних копіях чи iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入它或保持其最新时打开；保存的链接只留在这台 iPhone 的钥匙串中，绝不会出现在备份或 iCloud 中。"
+            "value" : "查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入它或保持其最新时打开；保存的链接只留在此设备的钥匙串中，绝不会出现在备份或 iCloud 中。"
           }
         }
       }
