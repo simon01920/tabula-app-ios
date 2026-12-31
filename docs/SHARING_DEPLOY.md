@@ -37,7 +37,7 @@ host. It is also in `ShareConfiguration.defaultDomain` (TimetableCore and Androi
 ```sh
 D=https://tabula.simondev.app
 curl -si -X POST "$D/v1/share" -H 'content-type: application/json' -d '{"v":1,"payload":"1.AAAA"}'
-#   201 {"code":"7KX2M9QH","url":"https://…/c/7KX2M9QH","expiresAt":"…"}   (30 days ahead)
+#   201 {"code":"7KX2M9QH","url":"https://…/c/7KX2M9QH","expiresAt":"…"}   (7 days ahead)
 curl -si "$D/v1/share/7KX2M9QH"      # 200 {"v":1,"payload":"1.AAAA"}
 curl -si "$D/v1/share/22222222"      # 404
 curl -si -X POST "$D/v1/share" -H 'content-type: text/plain' -d x     # 415

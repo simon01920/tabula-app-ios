@@ -116510,85 +116510,85 @@
       }
     },
     "settings.about.privacy.body" : {
-      "comment" : "Short privacy summary. Must stay accurate: iCloud sync is on by default; share codes store a copy of the timetable on the share server for 30 days (worker TTL_SECONDS).",
+      "comment" : "Short privacy summary. Must stay accurate: iCloud sync is on by default; share codes store a copy of the timetable on the share server for 7 days (worker TTL_SECONDS).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše rozvrhy zůstávají ve vašem zařízení a, pokud nevypnete synchronizaci iCloud, i ve vašem vlastním iCloudu. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."
+            "value" : "Vaše rozvrhy zůstávají ve vašem zařízení a, pokud nevypnete synchronizaci iCloud, i ve vašem vlastním iCloudu. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 7 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Stundenpläne bleiben auf deinem Gerät und, solange du die iCloud-Synchronisierung nicht ausschaltest, in deiner eigenen iCloud. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."
+            "value" : "Deine Stundenpläne bleiben auf deinem Gerät und, solange du die iCloud-Synchronisierung nicht ausschaltest, in deiner eigenen iCloud. Wenn du einen Stundenplan mit einem Code teilst, wird 7 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your timetables stay on your device and, unless you turn off iCloud sync, in your own iCloud. When you share a timetable with a code, a copy is kept on Tabula's share server for 30 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."
+            "value" : "Your timetables stay on your device and, unless you turn off iCloud sync, in your own iCloud. When you share a timetable with a code, a copy is kept on Tabula's share server for 7 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos emplois du temps restent sur votre appareil et, sauf si vous désactivez la synchronisation iCloud, dans votre propre iCloud. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 30 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."
+            "value" : "Vos emplois du temps restent sur votre appareil et, sauf si vous désactivez la synchronisation iCloud, dans votre propre iCloud. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 7 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az órarendjeid az eszközödön maradnak, és ha nem kapcsolod ki az iCloud-szinkronizálást, a saját iCloudodban is. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."
+            "value" : "Az órarendjeid az eszközödön maradnak, és ha nem kapcsolod ki az iCloud-szinkronizálást, a saját iCloudodban is. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 7 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "時間割はあなたのデバイスに保存され、iCloud同期をオフにしない限り、あなた自身のiCloudにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"
+            "value" : "時間割はあなたのデバイスに保存され、iCloud同期をオフにしない限り、あなた自身のiCloudにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに7日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Twoje plany pozostają na Twoim urządzeniu, a jeśli nie wyłączysz synchronizacji iCloud, także w Twoim własnym iCloud. Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 30 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."
+            "value" : "Twoje plany pozostają na Twoim urządzeniu, a jeśli nie wyłączysz synchronizacji iCloud, także w Twoim własnym iCloud. Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 7 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Orarele tale rămân pe dispozitivul tău și, dacă nu dezactivezi sincronizarea iCloud, în propriul tău iCloud. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."
+            "value" : "Orarele tale rămân pe dispozitivul tău și, dacă nu dezactivezi sincronizarea iCloud, în propriul tău iCloud. Când partajezi un orar cu un cod, o copie este păstrată 7 zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše rozvrhy zostávajú vo vašom zariadení a, ak nevypnete synchronizáciu iCloud, aj vo vašom vlastnom iCloude. Keď zdieľate rozvrh pomocou kódu, kópia sa 30 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy."
+            "value" : "Vaše rozvrhy zostávajú vo vašom zariadení a, ak nevypnete synchronizáciu iCloud, aj vo vašom vlastnom iCloude. Keď zdieľate rozvrh pomocou kódu, kópia sa 7 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ваши распореди остају на вашем уређају и, ако не искључите iCloud синхронизацију, у вашем сопственом iCloud-у. Када делите распоред помоћу кода, копија се 30 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."
+            "value" : "Ваши распореди остају на вашем уређају и, ако не искључите iCloud синхронизацију, у вашем сопственом iCloud-у. Када делите распоред помоћу кода, копија се 7 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaši rasporedi ostaju na vašem uređaju i, ako ne isključite iCloud sinhronizaciju, u vašem sopstvenom iCloud-u. Kada delite raspored pomoću koda, kopija se 30 dana čuva na Tabula serveru za deljenje, a zatim se uklanja. Tabula nema naloge, praćenje, analitiku ni reklame."
+            "value" : "Vaši rasporedi ostaju na vašem uređaju i, ako ne isključite iCloud sinhronizaciju, u vašem sopstvenom iCloud-u. Kada delite raspored pomoću koda, kopija se 7 dana čuva na Tabula serveru za deljenje, a zatim se uklanja. Tabula nema naloge, praćenje, analitiku ni reklame."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ваші розклади залишаються на вашому пристрої, а якщо ви не вимкнете синхронізацію iCloud, то й у вашому власному iCloud. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."
+            "value" : "Ваші розклади залишаються на вашому пристрої, а якщо ви не вимкнете синхронізацію iCloud, то й у вашому власному iCloud. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 7 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "你的课表保存在你的设备上；除非你关闭 iCloud 同步，否则也会保存在你自己的 iCloud 中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"
+            "value" : "你的课表保存在你的设备上；除非你关闭 iCloud 同步，否则也会保存在你自己的 iCloud 中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 7 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"
           }
         }
       }
@@ -139994,79 +139994,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pro tento kód nebyl nalezen žádný rozvrh. Kódy platí 30 dní, požádejte o nový."
+            "value" : "Pro tento kód nebyl nalezen žádný rozvrh. Kódy platí 7 dní, požádejte o nový."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für diesen Code wurde kein Stundenplan gefunden. Codes laufen nach 30 Tagen ab, also bitte um einen neuen."
+            "value" : "Für diesen Code wurde kein Stundenplan gefunden. Codes laufen nach 7 Tagen ab, also bitte um einen neuen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No timetable was found for this code. Codes expire after 30 days, so ask for a new one."
+            "value" : "No timetable was found for this code. Codes expire after 7 days, so ask for a new one."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun emploi du temps trouvé pour ce code. Les codes expirent après 30 jours : demandez-en un nouveau."
+            "value" : "Aucun emploi du temps trouvé pour ce code. Les codes expirent après 7 jours : demandez-en un nouveau."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ehhez a kódhoz nem található órarend. A kódok 30 nap után lejárnak, kérj újat."
+            "value" : "Ehhez a kódhoz nem található órarend. A kódok 7 nap után lejárnak, kérj újat."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このコードの時間割が見つかりません。コードは30日で失効するので、新しいコードをもらってください。"
+            "value" : "このコードの時間割が見つかりません。コードは7日で失効するので、新しいコードをもらってください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nie znaleziono planu dla tego kodu. Kody wygasają po 30 dniach, poproś o nowy."
+            "value" : "Nie znaleziono planu dla tego kodu. Kody wygasają po 7 dniach, poproś o nowy."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nu s-a găsit niciun orar pentru acest cod. Codurile expiră după 30 de zile, așa că cere unul nou."
+            "value" : "Nu s-a găsit niciun orar pentru acest cod. Codurile expiră după 7 zile, așa că cere unul nou."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pre tento kód sa nenašiel žiadny rozvrh. Kódy platia 30 dní, požiadajte o nový."
+            "value" : "Pre tento kód sa nenašiel žiadny rozvrh. Kódy platia 7 dní, požiadajte o nový."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "За овај код није пронађен распоред. Кодови истичу после 30 дана, затражите нови."
+            "value" : "За овај код није пронађен распоред. Кодови истичу после 7 дана, затражите нови."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Za ovaj kod nije pronađen raspored. Kodovi ističu posle 30 dana, zatražite novi."
+            "value" : "Za ovaj kod nije pronađen raspored. Kodovi ističu posle 7 dana, zatražite novi."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Для цього коду розклад не знайдено. Коди діють 30 днів, тож попросіть новий."
+            "value" : "Для цього коду розклад не знайдено. Коди діють 7 днів, тож попросіть новий."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "未找到此代码对应的课程表。代码在 30 天后失效，请索取新代码。"
+            "value" : "未找到此代码对应的课程表。代码在 7 天后失效，请索取新代码。"
           }
         }
       }
@@ -140414,79 +140414,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na druhém telefonu otevřete Nastavení › Importovat rozvrh a zadejte tento kód. Platí 30 dní."
+            "value" : "Na druhém telefonu otevřete Nastavení › Importovat rozvrh a zadejte tento kód. Platí 7 dní."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öffne auf dem anderen Telefon Einstellungen › Stundenplan importieren und gib diesen Code ein. Er gilt 30 Tage."
+            "value" : "Öffne auf dem anderen Telefon Einstellungen › Stundenplan importieren und gib diesen Code ein. Er gilt 7 Tage."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the other phone, open Settings › Import Timetable and enter this code. It works for 30 days."
+            "value" : "On the other phone, open Settings › Import Timetable and enter this code. It works for 7 days."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sur l’autre téléphone, ouvrez Réglages › Importer un emploi du temps et saisissez ce code. Il est valable 30 jours."
+            "value" : "Sur l’autre téléphone, ouvrez Réglages › Importer un emploi du temps et saisissez ce code. Il est valable 7 jours."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A másik telefonon nyisd meg a Beállítások › Órarend importálása menüt, és add meg ezt a kódot. 30 napig érvényes."
+            "value" : "A másik telefonon nyisd meg a Beállítások › Órarend importálása menüt, és add meg ezt a kódot. 7 napig érvényes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "相手の電話で「設定」›「時間割を読み込む」を開き、このコードを入力します。有効期間は30日です。"
+            "value" : "相手の電話で「設定」›「時間割を読み込む」を開き、このコードを入力します。有効期間は7日です。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na drugim telefonie otwórz Ustawienia › Importuj plan i wpisz ten kod. Działa przez 30 dni."
+            "value" : "Na drugim telefonie otwórz Ustawienia › Importuj plan i wpisz ten kod. Działa przez 7 dni."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pe celălalt telefon, deschide Setări › Importă orarul și introdu acest cod. Funcționează 30 de zile."
+            "value" : "Pe celălalt telefon, deschide Setări › Importă orarul și introdu acest cod. Funcționează 7 zile."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na druhom telefóne otvorte Nastavenia › Importovať rozvrh a zadajte tento kód. Platí 30 dní."
+            "value" : "Na druhom telefóne otvorte Nastavenia › Importovať rozvrh a zadajte tento kód. Platí 7 dní."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На другом телефону отворите Подешавања › Увези распоред и унесите овај код. Важи 30 дана."
+            "value" : "На другом телефону отворите Подешавања › Увези распоред и унесите овај код. Важи 7 дана."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na drugom telefonu otvorite Podešavanja › Uvezi raspored i unesite ovaj kod. Važi 30 dana."
+            "value" : "Na drugom telefonu otvorite Podešavanja › Uvezi raspored i unesite ovaj kod. Važi 7 dana."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На іншому телефоні відкрийте Параметри › Імпортувати розклад і введіть цей код. Він дійсний 30 днів."
+            "value" : "На іншому телефоні відкрийте Параметри › Імпортувати розклад і введіть цей код. Він дійсний 7 днів."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在另一部手机上打开“设置”›“导入课程表”，然后输入此代码。有效期为 30 天。"
+            "value" : "在另一部手机上打开“设置”›“导入课程表”，然后输入此代码。有效期为 7 天。"
           }
         }
       }
@@ -140744,85 +140744,85 @@
       }
     },
     "share.sheet.footer.code" : {
-      "comment" : "Share sheet privacy footer for a short code (stored 30 days on the share service).",
+      "comment" : "Share sheet privacy footer for a short code (stored 7 days on the share service).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh může 30 dní importovat kdokoli s tímto kódem."
+            "value" : "Rozvrh může 7 dní importovat kdokoli s tímto kódem."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wer diesen Code hat, kann den Stundenplan 30 Tage lang importieren."
+            "value" : "Wer diesen Code hat, kann den Stundenplan 7 Tage lang importieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anyone with this code can import the timetable for 30 days."
+            "value" : "Anyone with this code can import the timetable for 7 days."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toute personne disposant de ce code peut importer l’emploi du temps pendant 30 jours."
+            "value" : "Toute personne disposant de ce code peut importer l’emploi du temps pendant 7 jours."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bárki importálhatja az órarendet 30 napig, akinél ez a kód van."
+            "value" : "Bárki importálhatja az órarendet 7 napig, akinél ez a kód van."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このコードを持っている人は誰でも30日間、時間割を読み込めます。"
+            "value" : "このコードを持っている人は誰でも7日間、時間割を読み込めます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Każdy, kto ma ten kod, może zaimportować plan przez 30 dni."
+            "value" : "Każdy, kto ma ten kod, może zaimportować plan przez 7 dni."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oricine are acest cod poate importa orarul timp de 30 de zile."
+            "value" : "Oricine are acest cod poate importa orarul timp de 7 zile."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh môže 30 dní importovať ktokoľvek s týmto kódom."
+            "value" : "Rozvrh môže 7 dní importovať ktokoľvek s týmto kódom."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Свако ко има овај код може да увезе распоред током 30 дана."
+            "value" : "Свако ко има овај код може да увезе распоред током 7 дана."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Svako ko ima ovaj kod može da uveze raspored tokom 30 dana."
+            "value" : "Svako ko ima ovaj kod može da uveze raspored tokom 7 dana."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Будь-хто з цим кодом може імпортувати розклад протягом 30 днів."
+            "value" : "Будь-хто з цим кодом може імпортувати розклад протягом 7 днів."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "任何拥有此代码的人都可以在 30 天内导入课程表。"
+            "value" : "任何拥有此代码的人都可以在 7 天内导入课程表。"
           }
         }
       }

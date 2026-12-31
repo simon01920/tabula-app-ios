@@ -17,7 +17,7 @@ import UIKit
 enum ShareServiceClient {
     private static let session = URLSession(configuration: .tabula(timeout: ShareService.requestTimeout))
 
-    /// Stores `envelope` for 30 days and returns its code.
+    /// Stores `envelope` for 7 days and returns its code.
     static func upload(envelope: String) async -> Result<ShortCode, ShareServiceProblem> {
         var request = URLRequest(url: ShareService.uploadURL)
         request.httpMethod = "POST"

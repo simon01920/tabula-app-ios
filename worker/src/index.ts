@@ -9,7 +9,7 @@ export const MAX_ENVELOPE_BYTES = 65_536;
 export const MAX_BODY_BYTES = MAX_ENVELOPE_BYTES + 256; // room for {"v":1,"payload":"…"} and whitespace
 // The one place the share lifetime is set (DATA_MAP G14). Changing it also changes the landing page; the app's texts
 // (`share.*`, `settings.about.privacy.body`) and the privacy policy name the days themselves and must follow.
-export const TTL_DAYS = 30;
+export const TTL_DAYS = 7;
 export const TTL_SECONDS = TTL_DAYS * 24 * 60 * 60;
 /** HSTS (DATA_MAP G8): one year, this host and below it. No `preload`: that list is hard to leave again. */
 export const HSTS = "max-age=31536000; includeSubDomains";
