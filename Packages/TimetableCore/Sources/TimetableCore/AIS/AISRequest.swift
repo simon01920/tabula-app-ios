@@ -29,11 +29,11 @@ public struct AISRequest: Hashable, Sendable {
         case home
     }
 
-    public var kind: Kind
-    public var method: Method
-    public var url: URL
+    public let kind: Kind
+    public let method: Method
+    public let url: URL
     /// Complete header set, cookie included (the transport adds nothing and stores no cookie).
-    public var headers: [String: String]
+    public let headers: [String: String]
 
     init(_ kind: Kind, _ method: Method, _ university: AISUniversity, _ pathAndQuery: String, headers: [String: String])
         throws(AISError) {
