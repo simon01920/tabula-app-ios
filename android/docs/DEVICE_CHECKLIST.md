@@ -39,6 +39,18 @@ Everything here was built and tried on emulators only. Tick, or note what you sa
 - [ ] G7 Restart the phone in a lesson: silent again after the first unlock. Samsung and Xiaomi: check G4 for a whole day.
 - [ ] G8 Quick Settings: add the tile "Add Homework"; tap it unlocked and on the lock screen.
 
+## H. Privacy
+- [ ] H1 Settings › About & Feedback: Privacy Policy opens tabula.simondev.app/privacy/, Send Feedback writes to tabula@simondev.app. The privacy text mentions
+  Android's backup, not Google Drive. It reads well in your language.
+- [ ] H2 Settings › Backup: the text names grades and absences and says that the file is not encrypted. Export a backup and restore it.
+- [ ] H3 Timetable › Export › Share to Gmail, then close Tabula at once: the attachment arrives complete. Export again and Save as File: it opens.
+- [ ] H4 Phone with a screen lock, Android backup on: Android Settings › Backup › Back up now, delete Tabula, install it again: the timetable is back.
+  The same phone or an old one **without** a screen lock: after installing again Tabula starts empty.
+- [ ] H5 Set up a new phone by cable or Wi-Fi from the old one: timetable, tasks and attachments are there, reminders work.
+- [ ] H6 A shared code says 7 days: on the Share page, on the page that explains the code, and after typing a code that does not exist (share service needed).
+- [ ] H7 Photo import and scanning a QR code work with the release build in flight mode. With Pi-hole or another DNS log: no request to
+  `firebaselogging.googleapis.com` or `firebaselogging-pa.googleapis.com` from this phone's Tabula while doing it (other apps also use these).
+
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
 - [ ] E2 Change a lesson on the phone with the watch app closed: the complication and the tile follow.

@@ -177,8 +177,9 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Sync: Drive cannot refuse an outdated write, so each phone writes one file of its own and merges the others' (`CloudSyncEngine`); iCloud
   has one record per item. The two clouds never meet. Drive has no silent push without a server: in the background a job syncs once after the
   app was left and then every hour. The settings have a "Sign In to Google" button while no account is chosen (iOS uses the system's account).
-- Sync identity (clock node, ledger) belongs to one phone: it is not backed up, and is made anew when `ANDROID_ID` differs from the one noted
-  with it (`DeviceIdentity`). A restored phone is therefore asked the first-sync question again.
+- Sync identity (clock node, ledger) belongs to one phone: it is not backed up, and is made anew when the random name of this installation
+  (`no_backup/device-id`) differs from the one noted with it (`DeviceIdentity`). A tool that copies the whole app folder, `no_backup` too, is not noticed. A restored phone is therefore asked the first-sync question again.
+- Android's cloud backup runs only where it is end-to-end encrypted (the phone has a screen lock); a transfer from phone to phone always works.
 - Android's cloud backup leaves attachments and the automatic archives out (it stops for the whole app above 25 MB); a restored attachment
   says "Not available on this device". A transfer from phone to phone takes them along.
 - Attachments: "Preview" opens another app (or the share sheet when none fits), Android has no built-in Quick Look. A recording stops when
@@ -196,7 +197,8 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
   hidden, as on an iPhone without a camera scanner.
 - Share: the message and the link are one text, because the Android share sheet has no separate fields.
 - Export: after "Export" a dialog offers Share or Save as File (the Android share sheet has no "Save to Files"). Shared files stay in the
-  cache for an hour, because Android does not tell when the other app has finished reading.
+  cache for an hour, because Android does not tell when the other app has finished reading; the next start of the app deletes them. A file
+  that was not shared goes with the sheet or the next export.
 
 - Reminders: Android keeps no pending requests for an app, so `ReminderSchedule` does (device-only preferences, not in backups) and arms two system
   alarms, for the next notification and the next loud alarm. One that comes late (phone off, clock moved) is still shown on its day, a lesson's only
@@ -223,12 +225,26 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Share links (`https://<domain>/t`, `/c/…`) open the import screen directly. Android verifies the domain only after it serves
   `/.well-known/assetlinks.json` with the signing key; until then such links open in the browser.
 
+## Privacy
+- `privacyCheck` (`android/build.gradle.kts`) reads the merged release manifests of phone and watch and the sources, before every release build and app
+  test. It fails on any component or permission that is not in `manifest-allowed.txt`, on Google's `datatransport`, on clear text, on a cloud
+  backup without end-to-end encryption, and on code that opens a connection without `TabulaConnection` or reads `ANDROID_ID`. After a library
+  update: find out what a new entry does and sends before you add it.
+- ML Kit would send Google usage data with a per-installation ID through `datatransport`. The manifest removes its three components; then
+  the transport finds no backend and drops each event before storing it (logcat: "Transport backend 'cct' is not registered"). Google does not document
+  this, so repeat the network capture after an ML Kit update. The document scanner runs inside Google Play services and is not covered.
+- New secrets, sessions and connection files go to `noBackupFilesDir`: Android never copies it, neither to the cloud nor to a new phone.
+- iOS only: `settings.icloud.status.saveRefused` and `CloudFailure` (CloudKit's error codes); Drive has its own errors.
+
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
   battery optimisation. `health.hiddenApp.*` means force-stopped or in the locked private space.
 - `settings.language.footer`, `onboarding.language.hint`: done (the row is hidden on Android 12). `reminders.permission.why`: Android 12 has no permission prompt; do not show the pre-explainer there.
 - `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
 - Android system terms were written from memory: a native speaker should check them.
+- Needs review in all 12 languages (machine translation, 2026-12-31): `settings.about.privacy.body`, `settings.backup.footer` (from iOS),
+  and the 7 days of a share code: `share.service.notFound`, `share.sheet.code.footer`, `share.sheet.footer.code`. These three are in `l10n/overrides/share` only
+  until the iOS catalog says 7 days too: then delete that folder and run the converter.
 - Fonts and symbols are our own set (Inter, Open Runde, own drawings): SF may not ship on Android. Letters differ slightly.
 - Text size: Android goes to 200 % (body 34pt), iOS to 53pt. Layouts stack from 150 %, as from iOS AX1.
 - Tapping the label of a toggle row switches it too (TalkBack reads one control); on iOS only the switch reacts.
@@ -250,7 +266,7 @@ Differences:
   **Known limit:** after a force stop in the middle of a lesson nothing of the app runs, so Do Not Disturb stays on until the app is opened or the user
   ends it; the same after "Clear storage", which also takes the access away. A restart keeps the state until the first unlock, then it is right again.
 - The access page of Android 12 and newer lists all apps; the page of one app is no public API.
-- `HttpsFetch` and `ShareServiceClient` share their connection. `InputStream.readNBytes` exists only from Android 13: use `readAtMost`.
+- `TabulaConnection` (`:logic`) opens every connection: `HttpsFetch`, `ShareServiceClient`, `GoogleDriveTransport`. `InputStream.readNBytes` exists only from Android 13: use `readAtMost`.
 - Calendar file: the file picker shows every file, because many apps and drives name no type for `.ics`. "Paste" is a normal button (Android tells the user
   that the clipboard was read). A spinner covers the page as on iOS; Back stops the download.
 - `HolidayLookupView` gets `onAdd` instead of a binding to the draft. Country and region search ignores accents with `ImportText.fold`.

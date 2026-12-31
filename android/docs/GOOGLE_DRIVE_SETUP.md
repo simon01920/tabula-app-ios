@@ -28,7 +28,8 @@ The app is signed with a different key on this PC, in your release build and by 
 ## 3. Switch it on
 1. Set `buildConfigField("boolean", "GOOGLE_DRIVE_SYNC", "true")` in `android/app/build.gradle.kts`.
 2. The settings section must show the switch when `CloudSyncController.isAvailable` is true (iOS: `CloudSyncSettingsSection`).
-3. Build and install.
+3. Say so in the app: `settings.about.privacy.body` in `android/l10n/overrides/platform/` (all 13 languages) does not mention Google Drive while it is off.
+4. Build and install.
 
 ## 4. Check on two phones (or a phone and an emulator with Google Play)
 1. Phone A with data: turn sync on, choose the account, allow. The line under the switch says "Last synced …".
