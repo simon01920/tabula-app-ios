@@ -1,5 +1,0 @@
-{
- "share.service.notFound": "Aucun emploi du temps trouvé pour ce code. Les codes expirent après 7 jours : demandez-en un nouveau.",
- "share.sheet.code.footer": "Sur l’autre téléphone, ouvrez Réglages › Importer un emploi du temps et saisissez ce code. Il est valable 7 jours.",
- "share.sheet.footer.code": "Toute personne disposant de ce code peut importer l’emploi du temps pendant 7 jours."
-}

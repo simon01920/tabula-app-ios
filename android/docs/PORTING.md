@@ -244,8 +244,7 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
 - Android system terms were written from memory: a native speaker should check them.
 - Needs review in all 12 languages (machine translation, 2026-12-31): `settings.about.privacy.body`, `settings.backup.footer` (from iOS),
-  and the 7 days of a share code: `share.service.notFound`, `share.sheet.code.footer`, `share.sheet.footer.code`. These three are in `l10n/overrides/share` only
-  until the iOS catalog says 7 days too: then delete that folder and run the converter.
+  and the 7 days of a share code: `share.service.notFound`, `share.sheet.code.footer`, `share.sheet.footer.code`.
 - Fonts and symbols are our own set (Inter, Open Runde, own drawings): SF may not ship on Android. Letters differ slightly.
 - Text size: Android goes to 200 % (body 34pt), iOS to 53pt. Layouts stack from 150 %, as from iOS AX1.
 - Tapping the label of a toggle row switches it too (TalkBack reads one control); on iOS only the switch reacts.
