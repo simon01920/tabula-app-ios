@@ -27,6 +27,8 @@ enum SettingsRoutes: RouteProvider {
             AppRoute("settings.grid-layout", .tabRoot(.settings)) { NavigationStack { SettingsGridLayoutView() } },
             AppRoute("settings.timetable-new", .sheet(over: .settings)) { NewTimetableSheet() },
             AppRoute("settings.import-model", .tabRoot(.settings)) { NavigationStack { SettingsImportView() } },
+            AppRoute("settings.school-connection", .tabRoot(.settings)) { NavigationStack { SettingsSchoolConnectionView() } },
+            AppRoute("calendar-link.guide", .tabRoot(.settings)) { NavigationStack { CalendarLinkGuideView() } },
             AppRoute("settings.absences", .tabRoot(.settings)) { NavigationStack { AbsencesSettingsView() } },
         ]
     }

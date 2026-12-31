@@ -41,6 +41,7 @@ struct TabulaRootApp: App {
     var body: some Scene {
         let reminders = services.reminders
         let liveActivities = services.liveActivities
+        let calendarLinks = services.calendarLinks
         WindowGroup {
             AppRootView(launchRoute: launchRoute)
                 .environment(services.model)
@@ -48,11 +49,18 @@ struct TabulaRootApp: App {
                 .environment(services.reminders)
                 .environment(services.liveActivities)
                 .environment(services.sampleContent)
+                .environment(services.calendarLinks)
+                .modifier(CalendarLinkPendingAlert(sync: services.calendarLinks))
                 #if TABULA_CLOUDKIT
                 .environment(services.cloudSync)
                 .modifier(FirstSyncAlert(cloudSync: services.cloudSync))
                 #endif
                 .task { await services.model.load() }
+                // A calendar link refreshes when the app opens and the last success is over 6 hours old (CALENDAR_LINKS §3).
+                .task {
+                    await services.model.load()
+                    await services.calendarLinks.refresh(manual: false)
+                }
                 #if DEBUG
                 .task { ScreenshotOrientation.apply() }   // `-TabulaOrientation` (CI screenshots only)
                 #endif
@@ -86,6 +94,7 @@ struct TabulaRootApp: App {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 services.model.sceneDidBecomeActive()
+                Task { await services.calendarLinks.refresh(manual: false) }
             } else {
                 if phase == .background {
                     services.model.sceneDidEnterBackground()
@@ -97,11 +106,13 @@ struct TabulaRootApp: App {
         }
         // The BGAppRefreshTask handler: loads the store if the app was launched for it, re-plans the reminders and
         // submits the next request (first, so a slow ActivityKit call can never cut the refresh chain; the request uses
-        // the Live Activity hint of the previous run), then updates / ends the Live Activities (Phase 4 B2).
+        // the Live Activity hint of the previous run), then updates / ends the Live Activities (Phase 4 B2), then a calendar
+        // link that is due (CALENDAR_LINKS §3).
         // Returning completes the task (SwiftUI cancels it when the time is up).
         .backgroundTask(.appRefresh(BackgroundRefreshPolicy.taskIdentifier)) {
             await reminders.backgroundRefresh()
             await liveActivities.backgroundRefresh()
+            await calendarLinks.backgroundRefresh()   // only when due; skipped while locked (Keychain item unreadable)
         }
     }
 }

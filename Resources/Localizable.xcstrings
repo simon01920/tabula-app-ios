@@ -12055,6 +12055,4710 @@
         }
       }
     },
+    "calendarLink.connect.allGroups" : {
+      "comment" : "Calendar link: group picker choice that keeps the lessons of every group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Všechny skupiny"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle Gruppen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Groups"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tous les groupes"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Összes csoport"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "すべてのグループ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wszystkie grupy"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toate grupele"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Všetky skupiny"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Све групе"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sve grupe"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Усі групи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "所有小组"
+          }
+        }
+      }
+    },
+    "calendarLink.connect.empty" : {
+      "comment" : "Calendar link preview: the calendar has nothing to import at the moment.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendář teď nemá žádné hodiny ani zkoušky. Zkuste to později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Kalender hat gerade keine Stunden oder Prüfungen. Versuche es später noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar has no lessons or exams right now. Try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le calendrier n’a pour l’instant ni cours ni examens. Réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A naptárban most nincs óra és vizsga. Próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "現在、このカレンダーには授業も試験もありません。後でもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendarz nie ma teraz zajęć ani egzaminów. Spróbuj później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calendarul nu are acum ore sau examene. Încearcă mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendár momentálne nemá žiadne hodiny ani skúšky. Skúste to neskôr."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар тренутно нема часове ни испите. Покушајте касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendar trenutno nema časove ni ispite. Pokušajte kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Зараз у календарі немає занять чи іспитів. Спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此日历目前没有课程或考试。请稍后再试。"
+          }
+        }
+      }
+    },
+    "calendarLink.connect.footer" : {
+      "comment" : "Calendar link preview: where the kept link is stored (privacy).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odkaz se uchovává jen v klíčence tohoto iPhonu, nikdy v zálohách ani na iCloudu. Jiná zařízení dostanou hodiny, ne odkaz."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Link wird nur im Schlüsselbund dieses iPhone gespeichert, nie in Backups oder iCloud. Andere Geräte bekommen die Stunden, nicht den Link."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The link is kept only in this iPhone's keychain, never in backups or iCloud. Other devices get the lessons, not the link."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le lien est conservé uniquement dans le trousseau de cet iPhone, jamais dans les sauvegardes ni dans iCloud. Les autres appareils reçoivent les cours, pas le lien."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A hivatkozást csak ennek az iPhone-nak a kulcskarikája tárolja, soha nem a biztonsági mentések vagy az iCloud. Más eszközök az órákat kapják meg, a hivatkozást nem."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "リンクはこのiPhoneのキーチェーンにのみ保存され、バックアップやiCloudには保存されません。ほかのデバイスには授業だけが届き、リンクは届きません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link jest przechowywany tylko w pęku kluczy tego iPhone'a, nigdy w kopiach zapasowych ani w iCloud. Inne urządzenia dostaną zajęcia, nie link."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Linkul este păstrat doar în brelocul de chei al acestui iPhone, niciodată în copii de rezervă sau în iCloud. Alte dispozitive primesc orele, nu linkul."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odkaz sa uchováva iba v kľúčenke tohto iPhonu, nikdy v zálohách ani v iCloude. Iné zariadenia dostanú hodiny, nie odkaz."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Линк се чува само у привеску кључева овог iPhone уређаја, никада у резервним копијама ни у iCloud-у. Други уређаји добијају часове, не линк."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link se čuva samo u privesku ključeva ovog iPhone uređaja, nikada u rezervnim kopijama ni u iCloud-u. Drugi uređaji dobijaju časove, ne link."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Посилання зберігається лише у в’язці ключів цього iPhone, ніколи в резервних копіях чи iCloud. Інші пристрої отримують заняття, а не посилання."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "链接只保存在这台 iPhone 的钥匙串中，绝不会出现在备份或 iCloud 中。其他设备只会收到课程，不会收到链接。"
+          }
+        }
+      }
+    },
+    "calendarLink.connect.from" : {
+      "comment" : "Calendar link: row label; the value is the web address host the calendar comes from (never the whole link).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zdroj"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quelle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Source"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forrás"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "取得元"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Źródło"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sursă"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zdroj"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Извор"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izvor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Джерело"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "来源"
+          }
+        }
+      }
+    },
+    "calendarLink.connect.group" : {
+      "comment" : "Calendar link: label of the picker of the student's study group, and the row showing the chosen group.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupina"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gruppe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Groupe"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Csoport"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "グループ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupa"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupă"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupina"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Група"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupa"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Група"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小组"
+          }
+        }
+      }
+    },
+    "calendarLink.connect.group.footer" : {
+      "comment" : "Calendar link: footer under the group picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendář uvádí skupiny. Vyberte svou a hodiny ostatních se vynechají."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Kalender nennt Gruppen. Wähle deine, damit die Stunden der anderen wegfallen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar names groups. Pick yours to leave out the lessons of the others."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le calendrier nomme des groupes. Choisissez le vôtre pour laisser de côté les cours des autres."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A naptár csoportokat nevez meg. Válaszd ki a sajátodat, hogy a többiek órái kimaradjanak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このカレンダーにはグループがあります。自分のグループを選ぶと、ほかのグループの授業は除かれます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendarz podaje grupy. Wybierz swoją, aby pominąć zajęcia pozostałych."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calendarul numește grupe. Alege-o pe a ta ca să fie lăsate deoparte orele celorlalți."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendár uvádza skupiny. Vyberte svoju a hodiny ostatných sa vynechajú."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар наводи групе. Изаберите своју да бисте изоставили часове осталих."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendar navodi grupe. Izaberite svoju da biste izostavili časove ostalih."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар називає групи. Виберіть свою, щоб пропустити заняття інших."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此日历列出了小组。选择你的小组，即可略去其他小组的课程。"
+          }
+        }
+      }
+    },
+    "calendarLink.error.keychain" : {
+      "comment" : "Calendar link: the Keychain refused to store the link; nothing was imported.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla odkaz uložit v tomto iPhonu. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula konnte den Link auf diesem iPhone nicht speichern. Es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not keep the link on this iPhone. Nothing was changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a pas pu garder le lien sur cet iPhone. Rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem tudta megtartani a hivatkozást ezen az iPhone-on. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このiPhoneにリンクを保存できませんでした。何も変更されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie mogła zachować linku na tym iPhonie. Nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu a putut păstra linkul pe acest iPhone. Nu s-a schimbat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla odkaz uložiť v tomto iPhone. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није могла да сачува линк на овом iPhone уређају. Ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije mogla da sačuva link na ovom iPhone uređaju. Ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не вдалося зберегти посилання на цьому iPhone. Нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 无法在这台 iPhone 上保存链接。未做任何更改。"
+          }
+        }
+      }
+    },
+    "calendarLink.error.save" : {
+      "comment" : "Calendar link: the lessons were imported but the connection could not be stored.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hodiny se přidaly, ale Tabula nemohla odkaz uložit, takže se nebudou aktualizovat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Stunden wurden hinzugefügt, aber Tabula konnte den Link nicht speichern, daher werden sie nicht aktualisiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The lessons were added, but Tabula could not keep the link, so they will not be updated."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les cours ont été ajoutés, mais Tabula n’a pas pu garder le lien : ils ne seront donc pas mis à jour."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az órák bekerültek, de a Tabula nem tudta megtartani a hivatkozást, így nem frissülnek."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "授業は追加されましたが、リンクを保存できなかったため、更新されません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zajęcia zostały dodane, ale Tabula nie mogła zachować linku, więc nie będą aktualizowane."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orele au fost adăugate, dar Tabula nu a putut păstra linkul, așa că nu vor fi actualizate."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hodiny sa pridali, ale Tabula nemohla odkaz uložiť, takže sa nebudú aktualizovať."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Часови су додати, али Tabula није могла да сачува линк, па се неће ажурирати."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Časovi su dodati, ali Tabula nije mogla da sačuva link, pa se neće ažurirati."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Заняття додано, але Tabula не вдалося зберегти посилання, тому вони не оновлюватимуться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课程已添加，但 Tabula 无法保存链接，因此它们不会更新。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.candle.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Candle (Comenius University FMFI).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete candle.fmph.uniba.sk/kruzky a najděte svůj studijní kroužek."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne candle.fmph.uniba.sk/kruzky und suche deine Studiengruppe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open candle.fmph.uniba.sk/kruzky and find your study group."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez candle.fmph.uniba.sk/kruzky et trouvez votre groupe d’étude."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a candle.fmph.uniba.sk/kruzky oldalt, és keresd meg a tanulócsoportodat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "candle.fmph.uniba.sk/kruzky を開き、自分の学習グループを探します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz candle.fmph.uniba.sk/kruzky i znajdź swoją grupę."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide candle.fmph.uniba.sk/kruzky și găsește-ți grupa de studiu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte candle.fmph.uniba.sk/kruzky a nájdite svoj študijný krúžok."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите candle.fmph.uniba.sk/kruzky и пронађите своју студијску групу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite candle.fmph.uniba.sk/kruzky i pronađite svoju studijsku grupu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте candle.fmph.uniba.sk/kruzky і знайдіть свою навчальну групу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开 candle.fmph.uniba.sk/kruzky，找到你的学习小组。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.candle.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Candle.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendář kroužku je jeho adresa s „.ics“ na konci, například candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Kalender deiner Gruppe ist ihre Adresse mit „.ics“ am Ende, zum Beispiel candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your group's calendar is its address with “.ics” at the end, for example candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le calendrier de votre groupe est son adresse suivie de « .ics », par exemple candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A csoport naptára a címe „.ics” végződéssel, például candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "グループのカレンダーは、そのアドレスの末尾に「.ics」を付けたものです。例：candle.fmph.uniba.sk/kruzky/1BIN.ics"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendarz grupy to jej adres z „.ics” na końcu, na przykład candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calendarul grupei este adresa ei cu „.ics” la final, de exemplu candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendár krúžku je jeho adresa s „.ics“ na konci, napríklad candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар групе је њена адреса са „.ics” на крају, на пример candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendar grupe je njena adresa sa „.ics” na kraju, na primer candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар групи — це її адреса з «.ics» у кінці, наприклад candle.fmph.uniba.sk/kruzky/1BIN.ics."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小组日历就是其地址末尾加上“.ics”，例如 candle.fmph.uniba.sk/kruzky/1BIN.ics。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.fit.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. ČVUT FIT; the text is a web address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete timetable.fit.cvut.cz/new."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne timetable.fit.cvut.cz/new."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open timetable.fit.cvut.cz/new."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez timetable.fit.cvut.cz/new."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a timetable.fit.cvut.cz/new oldalt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "timetable.fit.cvut.cz/new を開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz timetable.fit.cvut.cz/new."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide timetable.fit.cvut.cz/new."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte timetable.fit.cvut.cz/new."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите timetable.fit.cvut.cz/new."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite timetable.fit.cvut.cz/new."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте timetable.fit.cvut.cz/new."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开 timetable.fit.cvut.cz/new。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.fit.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. ČVUT FIT.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klepněte na ikonu kalendáře a zkopírujte odkaz."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tippe auf das Kalendersymbol und kopiere den Link."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the calendar icon and copy the link."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Touchez l’icône du calendrier et copiez le lien."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Koppints a naptár ikonra, és másold ki a hivatkozást."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "カレンダーのアイコンをタップし、リンクをコピーします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stuknij ikonę kalendarza i skopiuj link."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atinge pictograma calendarului și copiază linkul."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ťuknite na ikonu kalendára a skopírujte odkaz."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додирните икону календара и копирајте линк."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodirnite ikonu kalendara i kopirajte link."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Торкніться значка календаря й скопіюйте посилання."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "轻点日历图标并复制链接。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.help" : {
+      "comment" : "Find your university: button that opens the university system's own help page in Safari.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stránka nápovědy"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hilfeseite"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help Page"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Page d’aide"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Súgóoldal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ヘルプページ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Strona pomocy"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pagina de ajutor"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stránka pomocníka"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Страница помоћи"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stranica pomoći"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сторінка довідки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "帮助页面"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.ismu.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. IS MU (Masaryk University and others).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V Informačním systému otevřete „Kalendář“."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne im Informationssystem „Kalendář“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Information System, open “Kalendář”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans le système d’information, ouvrez « Kalendář »."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az információs rendszerben nyisd meg a „Kalendář” részt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "情報システムで「Kalendář」を開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W systemie informacyjnym otwórz „Kalendář”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În sistemul informațional, deschide „Kalendář”."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V Informačnom systéme otvorte „Kalendář“."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У информационом систему отворите „Kalendář”."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U informacionom sistemu otvorite „Kalendář”."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В інформаційній системі відкрийте «Kalendář»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在信息系统中打开“Kalendář”。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.ismu.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. IS MU.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete „Nastavení synchronizace“ a zkopírujte adresu. Zahrnuty jsou jen vrstvy kalendáře, které máte zobrazené."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne „Nastavení synchronizace“ und kopiere die Adresse. Nur die eingeblendeten Kalenderebenen sind enthalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open “Nastavení synchronizace” and copy the address. Only the calendar layers you show are included."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez « Nastavení synchronizace » et copiez l’adresse. Seules les couches de calendrier affichées sont incluses."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a „Nastavení synchronizace” részt, és másold ki a címet. Csak a megjelenített naptárrétegek kerülnek bele."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「Nastavení synchronizace」を開き、アドレスをコピーします。表示しているカレンダーレイヤーだけが含まれます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz „Nastavení synchronizace” i skopiuj adres. Uwzględniane są tylko widoczne warstwy kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide „Nastavení synchronizace” și copiază adresa. Sunt incluse doar straturile de calendar pe care le afișezi."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte „Nastavení synchronizace“ a skopírujte adresu. Zahrnuté sú len vrstvy kalendára, ktoré máte zobrazené."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите „Nastavení synchronizace” и копирајте адресу. Укључени су само слојеви календара које приказујете."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite „Nastavení synchronizace” i kopirajte adresu. Uključeni su samo slojevi kalendara koje prikazujete."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте «Nastavení synchronizace» і скопіюйте адресу. Включено лише ті шари календаря, які у вас показано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开“Nastavení synchronizace”并复制地址。只包含你显示的日历图层。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.neptun.note" : {
+      "comment" : "Find your university, Neptun: the menu path in the older Neptun web; quoted names stay as written.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ve starším Neptunu: „Oktatás“ › „Órarend“ › „Naptár Export“."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Im älteren Neptun: „Oktatás“ › „Órarend“ › „Naptár Export“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the older Neptun: “Oktatás” › “Órarend” › “Naptár Export”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans l’ancien Neptun : « Oktatás » › « Órarend » › « Naptár Export »."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A régebbi Neptunban: „Oktatás” › „Órarend” › „Naptár Export”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "以前のNeptunでは：「Oktatás」›「Órarend」›「Naptár Export」"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W starszym Neptunie: „Oktatás” › „Órarend” › „Naptár Export”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În Neptun-ul mai vechi: „Oktatás” › „Órarend” › „Naptár Export”."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V staršom Neptune: „Oktatás“ › „Órarend“ › „Naptár Export“."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У старијем Neptun-у: „Oktatás” › „Órarend” › „Naptár Export”."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U starijem Neptun-u: „Oktatás” › „Órarend” › „Naptár Export”."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У старішому Neptun: «Oktatás» › «Órarend» › «Naptár Export»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在旧版 Neptun 中：“Oktatás”›“Órarend”›“Naptár Export”。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.neptun.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Neptun (Hungarian universities); the English menu name is given in brackets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlaste se do Neptunu a otevřete „Naptár“ (anglicky „Calendar“)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melde dich bei Neptun an und öffne „Naptár“ (auf Englisch „Calendar“)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to Neptun and open “Naptár” (in English: “Calendar”)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connectez-vous à Neptun et ouvrez « Naptár » (en anglais « Calendar »)."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jelentkezz be a Neptunba, és nyisd meg a „Naptár” menüt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neptunにサインインし、「Naptár」（英語では「Calendar」）を開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaloguj się do Neptuna i otwórz „Naptár” (po angielsku „Calendar”)."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectează-te la Neptun și deschide „Naptár” (în engleză „Calendar”)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihláste sa do Neptunu a otvorte „Naptár“ (po anglicky „Calendar“)."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријавите се у Neptun и отворите „Naptár” (на енглеском „Calendar”)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijavite se u Neptun i otvorite „Naptár” (na engleskom „Calendar”)."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увійдіть у Neptun і відкрийте «Naptár» (англійською «Calendar»)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登录 Neptun，打开“Naptár”（英文为“Calendar”）。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.neptun.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Neptun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete „Naptár kezelése“ (anglicky „Download calendar“)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne „Naptár kezelése“ (auf Englisch „Download calendar“)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open “Naptár kezelése” (in English: “Download calendar”)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez « Naptár kezelése » (en anglais « Download calendar »)."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a „Naptár kezelése” részt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「Naptár kezelése」（英語では「Download calendar」）を開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz „Naptár kezelése” (po angielsku „Download calendar”)."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide „Naptár kezelése” (în engleză „Download calendar”)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte „Naptár kezelése“ (po anglicky „Download calendar“)."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите „Naptár kezelése” (на енглеском „Download calendar”)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite „Naptár kezelése” (na engleskom „Download calendar”)."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте «Naptár kezelése» (англійською «Download calendar»)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开“Naptár kezelése”（英文为“Download calendar”）。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.neptun.step3" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Neptun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klepněte na „Feliratkozási link másolása“ (anglicky „Copy subscription link“)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tippe auf „Feliratkozási link másolása“ (auf Englisch „Copy subscription link“)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap “Feliratkozási link másolása” (in English: “Copy subscription link”)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Touchez « Feliratkozási link másolása » (en anglais « Copy subscription link »)."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Koppints a „Feliratkozási link másolása” gombra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「Feliratkozási link másolása」（英語では「Copy subscription link」）をタップします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stuknij „Feliratkozási link másolása” (po angielsku „Copy subscription link”)."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atinge „Feliratkozási link másolása” (în engleză „Copy subscription link”)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ťuknite na „Feliratkozási link másolása“ (po anglicky „Copy subscription link“)."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додирните „Feliratkozási link másolása” (на енглеском „Copy subscription link”)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodirnite „Feliratkozási link másolása” (na engleskom „Copy subscription link”)."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Торкніться «Feliratkozási link másolása» (англійською «Copy subscription link»)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "轻点“Feliratkozási link másolása”（英文为“Copy subscription link”）。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.others" : {
+      "comment" : "Find your university: footer under the list (only some countries are covered yet).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na dalších zemích pracujeme."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weitere Länder sind in Arbeit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other countries are in the works."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "D’autres pays sont en préparation."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "További országokon dolgozunk."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ほかの国にも対応予定です。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pracujemy nad kolejnymi krajami."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lucrăm la alte țări."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na ďalších krajinách pracujeme."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Радимо на другим земљама."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Radimo na drugim zemljama."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Над іншими країнами працюємо."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "其他国家和地区正在开发中。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.paste" : {
+      "comment" : "Find your university: footer under the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pak se vraťte a vložte odkaz sem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Komm dann zurück und füge den Link hier ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then come back and paste the link here."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revenez ensuite et collez le lien ici."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ezután térj vissza, és illeszd be ide a hivatkozást."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "その後ここに戻り、リンクを貼り付けてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Potem wróć i wklej link tutaj."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apoi revino și lipește linkul aici."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Potom sa vráťte a vložte odkaz sem."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Затим се вратите и налепите линк овде."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zatim se vratite i nalepite link ovde."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Потім поверніться й вставте посилання сюди."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "然后回到这里粘贴链接。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.search" : {
+      "comment" : "Find your university: search field prompt.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzita nebo systém"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hochschule oder System"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "University or system"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Université ou système"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyetem vagy rendszer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学またはシステム"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uczelnia lub system"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitate sau sistem"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzita alebo systém"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Универзитет или систем"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzitet ili sistem"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Університет або система"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学或系统"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.sis.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. SIS (Charles University).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlaste se do SIS a otevřete „Rozvrh NG“."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melde dich bei SIS an und öffne „Rozvrh NG“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to SIS and open “Rozvrh NG”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connectez-vous à SIS et ouvrez « Rozvrh NG »."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jelentkezz be a SIS-be, és nyisd meg a „Rozvrh NG” részt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "SISにサインインし、「Rozvrh NG」を開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaloguj się do SIS i otwórz „Rozvrh NG”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectează-te la SIS și deschide „Rozvrh NG”."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihláste sa do SIS a otvorte „Rozvrh NG“."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријавите се у SIS и отворите „Rozvrh NG”."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijavite se u SIS i otvorite „Rozvrh NG”."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увійдіть у SIS і відкрийте «Rozvrh NG»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登录 SIS，打开“Rozvrh NG”。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.sis.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. SIS.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V části „Můj rozvrh“ otevřete kartu „Export“ a zapněte export."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne unter „Můj rozvrh“ den Tab „Export“ und schalte den Export ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In “Můj rozvrh”, open the “Export” tab and turn on the export."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans « Můj rozvrh », ouvrez l’onglet « Export » et activez l’export."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A „Můj rozvrh” részben nyisd meg az „Export” lapot, és kapcsold be az exportot."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「Můj rozvrh」で「Export」タブを開き、エクスポートをオンにします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W „Můj rozvrh” otwórz kartę „Export” i włącz eksport."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În „Můj rozvrh”, deschide fila „Export” și activează exportul."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V časti „Můj rozvrh“ otvorte kartu „Export“ a zapnite export."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У одељку „Můj rozvrh” отворите картицу „Export” и укључите извоз."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U odeljku „Můj rozvrh” otvorite karticu „Export” i uključite izvoz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У розділі «Můj rozvrh» відкрийте вкладку «Export» і ввімкніть експорт."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在“Můj rozvrh”中打开“Export”标签页并开启导出。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.sis.step3" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. SIS.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zkopírujte odkaz, který se zobrazí."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopiere den Link, der erscheint."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy the link that appears."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiez le lien qui apparaît."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Másold ki a megjelenő hivatkozást."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "表示されたリンクをコピーします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skopiuj link, który się pojawi."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiază linkul care apare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skopírujte odkaz, ktorý sa zobrazí."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Копирајте линк који се појави."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopirajte link koji se pojavi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скопіюйте посилання, що з’явиться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "复制显示的链接。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.stag.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. IS/STAG (Czech universities).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlaste se na portál IS/STAG své univerzity."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melde dich im IS/STAG-Portal deiner Hochschule an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to the IS/STAG portal of your university."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connectez-vous au portail IS/STAG de votre université."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jelentkezz be az egyetemed IS/STAG portáljára."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のIS/STAGポータルにサインインします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaloguj się do portalu IS/STAG swojej uczelni."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectează-te la portalul IS/STAG al universității tale."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihláste sa na portál IS/STAG svojej univerzity."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријавите се на IS/STAG портал свог универзитета."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijavite se na IS/STAG portal svog univerziteta."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увійдіть на портал IS/STAG свого університету."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登录你所在大学的 IS/STAG 门户。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.stag.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. IS/STAG.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na titulní stránce otevřete aplikaci „Rozcestník“."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne auf der Startseite die App „Rozcestník“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the title page, open the “Rozcestník” app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sur la page d’accueil, ouvrez l’app « Rozcestník »."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A címlapon nyisd meg a „Rozcestník” alkalmazást."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "タイトルページで「Rozcestník」アプリを開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na stronie tytułowej otwórz aplikację „Rozcestník”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pe pagina de titlu, deschide aplicația „Rozcestník”."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na titulnej stránke otvorte aplikáciu „Rozcestník“."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "На насловној страници отворите апликацију „Rozcestník”."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na naslovnoj stranici otvorite aplikaciju „Rozcestník”."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "На титульній сторінці відкрийте застосунок «Rozcestník»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在首页打开“Rozcestník”应用。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.stag.step3" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. IS/STAG.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete odkaz na svůj kalendář a zkopírujte ho. Obsahuje rozvrh i termíny zkoušek."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne den Link zu deinem Kalender und kopiere ihn. Er enthält deinen Stundenplan und deine Prüfungstermine."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the link to your calendar and copy it. It has your timetable and exam dates."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez le lien vers votre calendrier et copiez-le. Il contient votre emploi du temps et vos dates d’examen."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a naptárad hivatkozását, és másold ki. Tartalmazza az órarendet és a vizsgaidőpontokat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "カレンダーへのリンクを開いてコピーします。時間割と試験日が含まれます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz link do swojego kalendarza i skopiuj go. Zawiera plan zajęć i terminy egzaminów."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide linkul către calendarul tău și copiază-l. Conține orarul și datele examenelor."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte odkaz na svoj kalendár a skopírujte ho. Obsahuje rozvrh aj termíny skúšok."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите линк ка свом календару и копирајте га. Садржи распоред и датуме испита."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite link ka svom kalendaru i kopirajte ga. Sadrži raspored i datume ispita."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте посилання на свій календар і скопіюйте його. У ньому розклад і дати іспитів."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开你的日历链接并复制。它包含你的课表和考试日期。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.title" : {
+      "comment" : "Calendar link page: row and page title of the list that shows where to find the link per university.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Najděte svou univerzitu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Hochschule finden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find Your University"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trouver votre université"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyetem keresése"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学を探す"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Znajdź swoją uczelnię"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Găsește-ți universitatea"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nájdite svoju univerzitu"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пронађите свој универзитет"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pronađite svoj univerzitet"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Знайдіть свій університет"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查找你的大学"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.usos.note" : {
+      "comment" : "Find your university, USOS: note under the steps (the USOS link holds only the coming weeks).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento odkaz ukazuje jen nadcházející týdny. Tabula si hodiny, které už proběhly, ponechá."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Link zeigt nur die kommenden Wochen. Tabula behält die Stunden, die schon vorbei sind."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link shows only the coming weeks. Tabula keeps the lessons that have passed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce lien ne montre que les semaines à venir. Tabula garde les cours déjà passés."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a hivatkozás csak a következő heteket mutatja. A Tabula megtartja a már lezajlott órákat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このリンクには今後数週間の分だけが表示されます。終わった授業はTabulaに残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten link pokazuje tylko najbliższe tygodnie. Tabula zachowa zajęcia, które już się odbyły."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest link arată doar săptămânile următoare. Tabula păstrează orele care au trecut."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento odkaz ukazuje len nasledujúce týždne. Tabula si hodiny, ktoré už prebehli, ponechá."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај линк приказује само наредне недеље. Tabula чува часове који су прошли."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj link prikazuje samo naredne nedelje. Tabula čuva časove koji su prošli."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Це посилання показує лише найближчі тижні. Tabula зберігає заняття, які вже минули."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此链接只显示接下来几周。已经上过的课程会保留在 Tabula 中。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.usos.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. USOS (Polish universities).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlaste se do USOSweb a otevřete „Mój USOSweb“."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melde dich bei USOSweb an und öffne „Mój USOSweb“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to USOSweb and open “Mój USOSweb”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connectez-vous à USOSweb et ouvrez « Mój USOSweb »."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jelentkezz be az USOSwebbe, és nyisd meg a „Mój USOSweb” részt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "USOSwebにサインインし、「Mój USOSweb」を開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaloguj się do USOSweb i otwórz „Mój USOSweb”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectează-te la USOSweb și deschide „Mój USOSweb”."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihláste sa do USOSweb a otvorte „Mój USOSweb“."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријавите се у USOSweb и отворите „Mój USOSweb”."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijavite se u USOSweb i otvorite „Mój USOSweb”."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увійдіть у USOSweb і відкрийте «Mój USOSweb»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登录 USOSweb，打开“Mój USOSweb”。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.usos.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. USOS.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete „Plan zajęć“ a klepněte na „eksportuj“."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne „Plan zajęć“ und tippe auf „eksportuj“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open “Plan zajęć” and tap “eksportuj”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez « Plan zajęć » et touchez « eksportuj »."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a „Plan zajęć” részt, és koppints az „eksportuj” gombra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「Plan zajęć」を開き、「eksportuj」をタップします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz „Plan zajęć” i stuknij „eksportuj”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide „Plan zajęć” și atinge „eksportuj”."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte „Plan zajęć“ a ťuknite na „eksportuj“."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите „Plan zajęć” и додирните „eksportuj”."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite „Plan zajęć” i dodirnite „eksportuj”."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте «Plan zajęć» і торкніться «eksportuj»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开“Plan zajęć”，轻点“eksportuj”。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.usos.step3" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. USOS.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zkopírujte odkaz."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopiere den Link."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy the link."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiez le lien."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Másold ki a hivatkozást."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "リンクをコピーします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skopiuj link."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiază linkul."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skopírujte odkaz."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Копирајте линк."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kopirajte link."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скопіюйте посилання."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "复制链接。"
+          }
+        }
+      }
+    },
+    "calendarLink.keep.footer" : {
+      "comment" : "Calendar link preview: footer under the Keep Up to Date switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula si tento odkaz ponechá v tomto iPhonu a kontroluje v něm změny. Vaše vlastní úpravy, úkoly a docházka zůstanou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula behält diesen Link auf diesem iPhone und prüft ihn auf Änderungen. Deine eigenen Änderungen, Hausaufgaben und Anwesenheiten bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula keeps this link on this iPhone and checks it for changes. Your own changes, homework and attendance stay."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula garde ce lien sur cet iPhone et y vérifie les changements. Vos propres modifications, devoirs et présences restent."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula megtartja ezt a hivatkozást ezen az iPhone-on, és figyeli a változásokat. A saját módosításaid, feladataid és jelenléteid megmaradnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TabulaはこのリンクをこのiPhoneに保存し、変更を確認します。自分で加えた変更、課題、出欠はそのまま残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula zachowa ten link na tym iPhonie i będzie sprawdzać zmiany. Twoje własne zmiany, zadania i obecności zostaną."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula păstrează acest link pe acest iPhone și verifică modificările. Modificările tale, temele și prezențele rămân."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula si tento odkaz ponechá v tomto iPhone a kontroluje v ňom zmeny. Vaše vlastné úpravy, úlohy a dochádzka zostanú."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula чува овај линк на овом iPhone уређају и проверава измене. Ваше измене, домаћи задаци и присуства остају."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čuva ovaj link na ovom iPhone uređaju i proverava izmene. Vaše izmene, domaći zadaci i prisustva ostaju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula зберігає це посилання на цьому iPhone і перевіряє зміни. Ваші власні зміни, завдання й відвідування залишаться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 会在这台 iPhone 上保存此链接并检查更改。你自己做的修改、作业和考勤都会保留。"
+          }
+        }
+      }
+    },
+    "calendarLink.keep.toggle" : {
+      "comment" : "Calendar link preview: switch that keeps the link and refreshes the timetable by itself (off by default).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Udržovat aktuální"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aktuell halten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Up to Date"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tenir à jour"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Naprakészen tartás"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "最新の状態に保つ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aktualizuj na bieżąco"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ține la zi"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Udržiavať aktuálne"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ажурирај аутоматски"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ažuriraj automatski"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оновлювати автоматично"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "保持最新"
+          }
+        }
+      }
+    },
+    "calendarLink.problem.download" : {
+      "comment" : "School Connection: the last refresh failed (offline, timeout, server error).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendář se nepodařilo načíst. Tabula to zkusí později znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Kalender konnte nicht geladen werden. Tabula versucht es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar could not be loaded. Tabula tries again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le calendrier n’a pas pu être chargé. Tabula réessaiera plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A naptárt nem sikerült betölteni. A Tabula később újra megpróbálja."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "カレンダーを読み込めませんでした。Tabulaが後でもう一度試します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się wczytać kalendarza. Tabula spróbuje ponownie później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calendarul nu a putut fi încărcat. Tabula încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendár sa nepodarilo načítať. Tabula to skúsi neskôr znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар није могао да се учита. Tabula ће покушати касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendar nije mogao da se učita. Tabula će pokušati kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдалося завантажити календар. Tabula спробує пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法加载日历。Tabula 稍后会再试。"
+          }
+        }
+      }
+    },
+    "calendarLink.problem.linkGone" : {
+      "comment" : "School Connection: the calendar link answered 401/403/404/410; the data stays.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odkaz už nefunguje. Vaše hodiny zůstávají. Získejte od univerzity nový odkaz a klepněte na Nahradit odkaz."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Link funktioniert nicht mehr. Deine Stunden bleiben. Hol dir einen neuen Link von deiner Hochschule und tippe auf „Link ersetzen“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The link no longer works. Your lessons stay. Get a new link from your university and tap Replace Link."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le lien ne fonctionne plus. Vos cours restent. Demandez un nouveau lien à votre université et touchez Remplacer le lien."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A hivatkozás már nem működik. Az óráid megmaradnak. Kérj új hivatkozást az egyetemedtől, és koppints a Hivatkozás cseréje gombra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このリンクは使えなくなりました。授業はそのまま残ります。大学から新しいリンクを取得し、「リンクを置き換える」をタップしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link już nie działa. Twoje zajęcia zostają. Pobierz nowy link z uczelni i stuknij Zastąp link."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Linkul nu mai funcționează. Orele tale rămân. Ia un link nou de la universitate și atinge Înlocuiește linkul."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odkaz už nefunguje. Vaše hodiny zostávajú. Získajte od univerzity nový odkaz a ťuknite na Nahradiť odkaz."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Линк више не ради. Ваши часови остају. Узмите нови линк од универзитета и додирните Замени линк."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link više ne radi. Vaši časovi ostaju. Uzmite novi link od univerziteta i dodirnite Zameni link."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Посилання більше не працює. Ваші заняття залишаються. Отримайте нове посилання в університеті й торкніться «Замінити посилання»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此链接已失效。你的课程会保留。请从大学获取新链接，然后轻点“替换链接”。"
+          }
+        }
+      }
+    },
+    "calendarLink.problem.timetableDeleted" : {
+      "comment" : "School Connection: the user deleted the timetable this calendar link kept up to date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh tohoto odkazu byl smazán. Odstraňte propojení a pak odkaz přidejte znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Stundenplan dieses Links wurde gelöscht. Entferne die Verbindung und füge den Link dann erneut hinzu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timetable of this link was deleted. Remove the connection, then add the link again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps de ce lien a été supprimé. Supprimez la connexion, puis ajoutez à nouveau le lien."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ennek a hivatkozásnak az órarendje törölve lett. Távolítsd el a kapcsolatot, majd add hozzá újra a hivatkozást."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このリンクの時間割は削除されました。連携を解除してから、もう一度リンクを追加してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan tego linku został usunięty. Usuń połączenie, a potem dodaj link ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul acestui link a fost șters. Elimină conexiunea, apoi adaugă linkul din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh tohto odkazu bol vymazaný. Odstráňte prepojenie a potom odkaz pridajte znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред овог линка је обрисан. Уклоните везу, па поново додајте линк."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored ovog linka je obrisan. Uklonite vezu, pa ponovo dodajte link."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад цього посилання видалено. Видаліть підключення, а потім додайте посилання знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此链接的课表已被删除。请移除连接，然后重新添加链接。"
+          }
+        }
+      }
+    },
+    "calendarLink.problem.tooLarge" : {
+      "comment" : "School Connection: the calendar is over the 5 MB limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendář je větší než 5 MB, proto se nenačetl."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Kalender ist größer als 5 MB und wurde daher nicht geladen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar is larger than 5 MB, so it was not loaded."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le calendrier dépasse 5 Mo, il n’a donc pas été chargé."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A naptár nagyobb 5 MB-nál, ezért nem lett betöltve."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "カレンダーが5 MBを超えているため、読み込みませんでした。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendarz jest większy niż 5 MB, więc nie został wczytany."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calendarul are peste 5 MB, așa că nu a fost încărcat."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendár je väčší ako 5 MB, preto sa nenačítal."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар је већи од 5 MB, па није учитан."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendar je veći od 5 MB, pa nije učitan."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар більший за 5 МБ, тому його не завантажено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "日历超过 5 MB，因此未加载。"
+          }
+        }
+      }
+    },
+    "calendarLink.problem.unreadable" : {
+      "comment" : "School Connection: the link returned something that is not a calendar (e.g. a sign-in page).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odkaz nevrátil kalendář. Tabula to zkusí později znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Link hat keinen Kalender geliefert. Tabula versucht es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The link did not return a calendar. Tabula tries again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le lien n’a pas renvoyé de calendrier. Tabula réessaiera plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A hivatkozás nem naptárt adott vissza. A Tabula később újra megpróbálja."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "リンクからカレンダーが返されませんでした。Tabulaが後でもう一度試します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link nie zwrócił kalendarza. Tabula spróbuje ponownie później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Linkul nu a returnat un calendar. Tabula încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odkaz nevrátil kalendár. Tabula to skúsi neskôr znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Линк није вратио календар. Tabula ће покушати касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link nije vratio kalendar. Tabula će pokušati kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Посилання не повернуло календар. Tabula спробує пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此链接没有返回日历。Tabula 稍后会再试。"
+          }
+        }
+      }
+    },
+    "calendarLink.remove.delete" : {
+      "comment" : "Remove the calendar link: destructive choice that deletes the lessons and exams that came from the link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Smazat hodiny"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stunden löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Lessons"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer les cours"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Órák törlése"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "授業を削除"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuń zajęcia"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Șterge orele"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vymazať hodiny"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Обриши часове"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obriši časove"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видалити заняття"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "删除课程"
+          }
+        }
+      }
+    },
+    "calendarLink.remove.keep" : {
+      "comment" : "Remove the calendar link: keep the imported lessons as normal lessons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ponechat hodiny"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stunden behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Lessons"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Garder les cours"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Órák megtartása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "授業を残す"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zachowaj zajęcia"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Păstrează orele"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ponechať hodiny"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Задржи часове"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zadrži časove"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Залишити заняття"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "保留课程"
+          }
+        }
+      }
+    },
+    "calendarLink.remove.message" : {
+      "comment" : "Remove the calendar link: dialog message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula odkaz zapomene. Hodiny z něj mohou zůstat jako běžné hodiny, nebo se mohou smazat. Co jste přidali sami, zůstane."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula vergisst den Link. Die Stunden daraus können als normale Stunden bleiben oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula forgets the link. The lessons from it can stay as normal lessons, or be deleted. What you added yourself stays."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula oublie le lien. Les cours qui en viennent peuvent rester comme cours normaux, ou être supprimés. Ce que vous avez ajouté vous-même reste."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula elfelejti a hivatkozást. Az onnan érkezett órák megmaradhatnak normál óraként, vagy törölhetők. Amit te adtál hozzá, megmarad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabulaはリンクを忘れます。リンクから取り込んだ授業は通常の授業として残すことも、削除することもできます。自分で追加したものは残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula zapomni link. Zajęcia z niego mogą zostać jako zwykłe zajęcia albo zostać usunięte. To, co dodałeś sam, zostanie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula uită linkul. Orele din el pot rămâne ca ore obișnuite sau pot fi șterse. Ce ai adăugat tu rămâne."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula odkaz zabudne. Hodiny z neho môžu zostať ako bežné hodiny, alebo sa môžu vymazať. Čo ste pridali sami, zostane."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula заборавља линк. Часови из њега могу остати као обични часови или бити обрисани. Оно што сте сами додали остаје."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula zaboravlja link. Časovi iz njega mogu ostati kao obični časovi ili biti obrisani. Ono što ste sami dodali ostaje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula забуде посилання. Заняття з нього можуть залишитися звичайними заняттями або бути видалені. Те, що ви додали самі, залишиться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 会忘记此链接。来自它的课程可以作为普通课程保留，也可以删除。你自己添加的内容会保留。"
+          }
+        }
+      }
+    },
+    "calendarLink.remove.title" : {
+      "comment" : "Remove the calendar link: dialog title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstranit odkaz na kalendář?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalenderlink entfernen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the calendar link?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer le lien de calendrier ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eltávolítod a naptárhivatkozást?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "カレンダーリンクを削除しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usunąć link do kalendarza?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimini linkul de calendar?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstrániť odkaz na kalendár?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уклонити линк календара?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukloniti link kalendara?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видалити посилання на календар?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "要移除日历链接吗？"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.add" : {
+      "comment" : "School Connection: button that opens the calendar link page with Keep Up to Date on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přidat odkaz na kalendář"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalenderlink hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Calendar Link"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajouter un lien de calendrier"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Naptárhivatkozás hozzáadása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "カレンダーリンクを追加"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj link do kalendarza"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adaugă link de calendar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pridať odkaz na kalendár"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додај линк календара"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj link kalendara"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додати посилання на календар"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "添加日历链接"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.empty.footer" : {
+      "comment" : "School Connection: footer when no calendar link is connected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přidejte jednou odkaz na kalendář své univerzity a Tabula bude váš rozvrh a zkoušky udržovat aktuální."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Füge den Kalenderlink deiner Hochschule einmal hinzu, und Tabula hält deinen Stundenplan und deine Prüfungen aktuell."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add your university's calendar link once, and Tabula keeps your timetable and exams up to date."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajoutez une fois le lien de calendrier de votre université, et Tabula garde votre emploi du temps et vos examens à jour."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add hozzá egyszer az egyetemed naptárhivatkozását, és a Tabula naprakészen tartja az órarendedet és a vizsgáidat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のカレンダーリンクを一度追加すれば、Tabulaが時間割と試験を最新の状態に保ちます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj raz link do kalendarza swojej uczelni, a Tabula będzie aktualizować Twój plan i egzaminy."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adaugă o singură dată linkul calendarului universității tale, iar Tabula îți ține la zi orarul și examenele."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pridajte raz odkaz na kalendár svojej univerzity a Tabula bude váš rozvrh a skúšky udržiavať aktuálne."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додајте једном линк календара свог универзитета и Tabula ће ажурирати Ваш распоред и испите."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodajte jednom link kalendara svog univerziteta i Tabula će ažurirati Vaš raspored i ispite."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додайте один раз посилання на календар свого університету, і Tabula оновлюватиме ваш розклад та іспити."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "只需添加一次大学的日历链接，Tabula 就会让你的课表和考试保持最新。"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.footer" : {
+      "comment" : "School Connection: footer when a calendar link is connected (never promise a time).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula odkaz zkontroluje, když otevřete aplikaci, a občas i na pozadí. Vaše vlastní úpravy, úkoly a docházka zůstanou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula prüft den Link, wenn du die App öffnest, und ab und zu im Hintergrund. Deine eigenen Änderungen, Hausaufgaben und Anwesenheiten bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula checks the link when you open the app, and now and then in the background. Your own changes, homework and attendance stay."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula vérifie le lien quand vous ouvrez l’app, et de temps en temps en arrière-plan. Vos propres modifications, devoirs et présences restent."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula ellenőrzi a hivatkozást, amikor megnyitod az alkalmazást, és időnként a háttérben is. A saját módosításaid, feladataid és jelenléteid megmaradnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabulaはアプリを開いたときと、ときどきバックグラウンドでリンクを確認します。自分で加えた変更、課題、出欠はそのまま残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula sprawdza link, gdy otwierasz aplikację, a czasem także w tle. Twoje własne zmiany, zadania i obecności zostaną."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula verifică linkul când deschizi aplicația și, din când în când, în fundal. Modificările tale, temele și prezențele rămân."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula odkaz skontroluje, keď otvoríte aplikáciu, a občas aj na pozadí. Vaše vlastné úpravy, úlohy a dochádzka zostanú."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula проверава линк када отворите апликацију и повремено у позадини. Ваше измене, домаћи задаци и присуства остају."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula proverava link kada otvorite aplikaciju i povremeno u pozadini. Vaše izmene, domaći zadaci i prisustva ostaju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula перевіряє посилання, коли ви відкриваєте застосунок, і час від часу у фоновому режимі. Ваші власні зміни, завдання й відвідування залишаться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 会在你打开应用时以及不时在后台检查链接。你自己做的修改、作业和考勤都会保留。"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.paused" : {
+      "comment" : "School Connection: automatic refresh stopped after three failures in a row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatické aktualizace jsou po třech neúspěšných pokusech pozastavené. Klepněte na Obnovit teď a zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatische Aktualisierungen sind nach drei fehlgeschlagenen Versuchen pausiert. Tippe auf „Jetzt aktualisieren“, um es erneut zu versuchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic updates are paused after three failed tries. Tap Refresh Now to try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les mises à jour automatiques sont suspendues après trois échecs. Touchez Actualiser maintenant pour réessayer."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az automatikus frissítés három sikertelen próbálkozás után szünetel. Koppints a Frissítés most gombra az újrapróbáláshoz."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "3回続けて失敗したため、自動更新を一時停止しています。「今すぐ更新」をタップすると再試行します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatyczne aktualizacje są wstrzymane po trzech nieudanych próbach. Stuknij Odśwież teraz, aby spróbować ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Actualizările automate sunt oprite după trei încercări nereușite. Atinge Reîmprospătează acum ca să încerci din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatické aktualizácie sú po troch neúspešných pokusoch pozastavené. Ťuknite na Obnoviť teraz a skúste to znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Аутоматска ажурирања су паузирана после три неуспела покушаја. Додирните Освежи сада да покушате поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatska ažuriranja su pauzirana posle tri neuspela pokušaja. Dodirnite Osveži sada da pokušate ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Автоматичні оновлення призупинено після трьох невдалих спроб. Торкніться «Оновити зараз», щоб спробувати знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "连续三次失败后，自动更新已暂停。轻点“立即刷新”重试。"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.refresh" : {
+      "comment" : "School Connection: button that loads the calendar link now.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obnovit teď"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jetzt aktualisieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh Now"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Actualiser maintenant"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Frissítés most"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "今すぐ更新"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odśwież teraz"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reîmprospătează acum"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obnoviť teraz"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Освежи сада"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Osveži sada"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оновити зараз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "立即刷新"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.remove" : {
+      "comment" : "School Connection: destructive button that asks whether to keep or delete the lessons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstranit propojení…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verbindung entfernen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Connection…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer la connexion…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kapcsolat eltávolítása…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "連携を解除…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuń połączenie…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimină conexiunea…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstrániť prepojenie…"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уклони везу…"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukloni vezu…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видалити підключення…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除连接…"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.replaceLink" : {
+      "comment" : "School Connection: button to paste a new link from the university for the same connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nahradit odkaz…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link ersetzen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace Link…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remplacer le lien…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hivatkozás cseréje…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "リンクを置き換える…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zastąp link…"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Înlocuiește linkul…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nahradiť odkaz…"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Замени линк…"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zameni link…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Замінити посилання…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "替换链接…"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.updated" : {
+      "comment" : "School Connection: row label; the value is when the calendar was last loaded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Naposledy aktualizováno"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zuletzt aktualisiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last Updated"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dernière mise à jour"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utolsó frissítés"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "最終更新"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ostatnia aktualizacja"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ultima actualizare"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Naposledy aktualizované"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Последње ажурирање"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poslednje ažuriranje"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Останнє оновлення"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "上次更新"
+          }
+        }
+      }
+    },
+    "calendarLink.settings.updatedAt" : {
+      "comment" : "School Connection: value of Last Updated. %1$@ = day (e.g. Today, Yesterday, a date), %2$@ = time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ v %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ um %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ at %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ à %2$@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ o %2$@"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ у %2$@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ u %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ о %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "calendarLink.suspicious.apply" : {
+      "comment" : "Alert button: apply the much smaller calendar (lessons that are missing get removed).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přesto použít"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trotzdem übernehmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply Anyway"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appliquer quand même"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alkalmazás mégis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "それでも適用"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zastosuj mimo to"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplică oricum"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Napriek tomu použiť"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ипак примени"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ipak primeni"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Усе одно застосувати"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "仍然应用"
+          }
+        }
+      }
+    },
+    "calendarLink.suspicious.notNow" : {
+      "comment" : "Alert button: change nothing now.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teď ne"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas maintenant"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Most nem"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "今はしない"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie teraz"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu acum"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teraz nie"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не сада"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne sada"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не зараз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "以后再说"
+          }
+        }
+      }
+    },
+    "calendarLink.suspicious.title" : {
+      "comment" : "Alert title when a refreshed calendar has far fewer lessons than before; the message is schoolSync.error.suspiciousAnswer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použít nový kalendář?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neuen Kalender übernehmen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply the new calendar?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appliquer le nouveau calendrier ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alkalmazod az új naptárt?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新しいカレンダーを適用しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zastosować nowy kalendarz?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplici noul calendar?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použiť nový kalendár?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Применити нови календар?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Primeniti novi kalendar?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосувати новий календар?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "要应用新的日历吗？"
+          }
+        }
+      }
+    },
     "conflict.invalidTimeRange" : {
       "comment" : "Schedule conflict. Arg 1 = number of affected lessons.",
       "extractionState" : "manual",
@@ -70988,79 +75692,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na webu školy hledejte odkaz iCal, ICS nebo odkaz k odběru. Je to jednorázová kopie: pozdější změny ve škole se samy nepřenesou. Odkaz se neukládá."
+            "value" : "Na webu školy hledejte odkaz iCal, ICS nebo odkaz k odběru. Jednorázový import odkaz neuchovává; s volbou Udržovat aktuální zůstane v klíčence tohoto iPhonu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suche auf der Website deiner Schule nach einem iCal-, ICS- oder Abo-Link. Dies ist eine einmalige Kopie: Spätere Änderungen an deiner Schule kommen nicht von selbst an. Der Link wird nicht gespeichert."
+            "value" : "Suche auf der Website deiner Schule nach einem iCal-, ICS- oder Abo-Link. Ein einmaliger Import behält den Link nicht; mit „Aktuell halten“ bleibt er im Schlüsselbund dieses iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Look for iCal, ICS or subscription link on your school's website. This is a one-time copy: later changes at your school don't arrive by themselves. The link isn't saved."
+            "value" : "Look for an iCal, ICS or subscription link on your school's website. A one-time import doesn't keep the link; with Keep Up to Date it stays in this iPhone's keychain."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cherchez un lien iCal, ICS ou d’abonnement sur le site de votre école. C’est une copie unique : les changements ultérieurs n’arrivent pas tout seuls. Le lien n’est pas enregistré."
+            "value" : "Cherchez un lien iCal, ICS ou d’abonnement sur le site de votre école. Un import unique ne garde pas le lien ; avec Tenir à jour, il reste dans le trousseau de cet iPhone."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskolád weboldalán. Ez egyszeri másolat: a későbbi iskolai változások nem jelennek meg maguktól. A hivatkozást nem mentjük."
+            "value" : "Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskolád weboldalán. Az egyszeri importálás nem tartja meg a hivatkozást; a Naprakészen tartás beállítással ennek az iPhone-nak a kulcskarikájában marad."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校のWebサイトでiCal、ICS、または照会用のリンクを探してください。これは一度だけのコピーです。後の変更は自動では反映されません。リンクは保存されません。"
+            "value" : "学校のWebサイトでiCal、ICS、または照会用のリンクを探してください。一度だけの読み込みではリンクは保存されません。「最新の状態に保つ」をオンにすると、このiPhoneのキーチェーンに保存されます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. To jednorazowa kopia: późniejsze zmiany w szkole nie pojawią się same. Link nie jest zapisywany."
+            "value" : "Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. Jednorazowy import nie zachowuje linku; z opcją Aktualizuj na bieżąco zostaje on w pęku kluczy tego iPhone'a."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Caută pe site-ul școlii un link iCal, ICS sau de abonare. Este o copie unică: modificările ulterioare de la școală nu apar singure. Linkul nu este salvat."
+            "value" : "Caută pe site-ul școlii un link iCal, ICS sau de abonare. Un import unic nu păstrează linkul; cu Ține la zi, rămâne în brelocul de chei al acestui iPhone."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Je to jednorazová kópia: neskoršie zmeny v škole sa neprenesú samy. Odkaz sa neukladá."
+            "value" : "Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Jednorazový import odkaz neuchováva; s voľbou Udržiavať aktuálne zostane v kľúčenke tohto iPhonu."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Потражите на сајту школе iCal, ICS или линк за претплату. Ово је једнократна копија: касније измене у школи не стижу саме. Линк се не чува."
+            "value" : "Потражите на сајту школе iCal, ICS или линк за претплату. Једнократан увоз не чува линк; уз Ажурирај аутоматски остаје у привеску кључева овог iPhone уређаја."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Potražite na sajtu škole iCal, ICS ili link za pretplatu. Ovo je jednokratna kopija: kasnije izmene u školi ne stižu same. Link se ne čuva."
+            "value" : "Potražite na sajtu škole iCal, ICS ili link za pretplatu. Jednokratan uvoz ne čuva link; uz Ažuriraj automatski ostaje u privesku ključeva ovog iPhone uređaja."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пошукайте на сайті закладу посилання iCal, ICS або посилання для підписки. Це одноразова копія: пізніші зміни самі не з’являться. Посилання не зберігається."
+            "value" : "Пошукайте на сайті закладу посилання iCal, ICS або посилання для підписки. Одноразовий імпорт не зберігає посилання; з «Оновлювати автоматично» воно залишається у в’язці ключів цього iPhone."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在学校网站上查找 iCal、ICS 或订阅链接。这是一次性副本：学校之后的改动不会自动同步。链接不会被保存。"
+            "value" : "在学校网站上查找 iCal、ICS 或订阅链接。一次性导入不会保存链接；开启“保持最新”后，链接会保存在这台 iPhone 的钥匙串中。"
           }
         }
       }
@@ -117980,85 +122684,85 @@
       }
     },
     "settings.about.privacy.online" : {
-      "comment" : "About page, Privacy: second paragraph, about the holiday lookup and the calendar import by link.",
+      "comment" : "About page, Privacy: second paragraph, about the holiday lookup and calendar links (a kept link is stored in the Keychain only).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte, a nikdy se neukládá."
+            "value" : "Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte nebo udržujete aktuální; uchovaný odkaz zůstává v klíčence tohoto iPhonu, nikdy v zálohách ani na iCloudu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst, und nie gespeichert."
+            "value" : "Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst oder aktuell hältst; ein behaltener Link bleibt im Schlüsselbund dieses iPhone, nie in Backups oder iCloud."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."
+            "value" : "When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it or keep it up to date; a kept link stays in this iPhone's keychain, never in backups or iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez et n’est jamais enregistré."
+            "value" : "Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez ou le tenez à jour ; un lien gardé reste dans le trousseau de cet iPhone, jamais dans les sauvegardes ni dans iCloud."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, és soha nem menti."
+            "value" : "Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, vagy naprakészen tartod; a megtartott hivatkozás ennek az iPhone-nak a kulcskarikájában marad, soha nem a biztonsági mentésekben vagy az iCloudban."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは入力したときにだけ開き、保存することはありません。"
+            "value" : "休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは、入力したときと最新の状態に保つときだけ開きます。保存したリンクはこのiPhoneのキーチェーンにのみ残り、バックアップやiCloudには保存されません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz, i nigdy nie jest zapisywany."
+            "value" : "Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz lub aktualizujesz na bieżąco; zachowany link zostaje w pęku kluczy tego iPhone'a, nigdy w kopiach zapasowych ani w iCloud."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci și nu este salvat niciodată."
+            "value" : "Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci sau îl ții la zi; un link păstrat rămâne în brelocul de chei al acestui iPhone, niciodată în copii de rezervă sau în iCloud."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte, a nikdy sa neukladá."
+            "value" : "Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte alebo udržiavate aktuálny; uchovaný odkaz zostáva v kľúčenke tohto iPhonu, nikdy v zálohách ani v iCloude."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете и никада се не чува."
+            "value" : "Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете или аутоматски ажурирате; сачувани линк остаје у привеску кључева овог iPhone уређаја, никада у резервним копијама ни у iCloud-у."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete i nikada se ne čuva."
+            "value" : "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete ili automatski ažurirate; sačuvani link ostaje u privesku ključeva ovog iPhone uređaja, nikada u rezervnim kopijama ni u iCloud-u."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите, і ніколи не зберігається."
+            "value" : "Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите або оновлюєте автоматично; збережене посилання залишається у в’язці ключів цього iPhone, ніколи в резервних копіях чи iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入时打开，绝不保存。"
+            "value" : "查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入它或保持其最新时打开；保存的链接只留在这台 iPhone 的钥匙串中，绝不会出现在备份或 iCloud 中。"
           }
         }
       }
@@ -132381,6 +137085,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "提醒"
+          }
+        }
+      }
+    },
+    "settings.schoolConnection.title" : {
+      "comment" : "Settings: row and page title for connections to school systems (calendar link now; EduPage, MAIS, AIS later).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Propojení se školou"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schulverbindung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "School Connection"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connexion à l’école"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iskolai kapcsolat"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校との連携"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Połączenie ze szkołą"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conexiune cu școala"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prepojenie so školou"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Веза са школом"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veza sa školom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підключення до закладу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校连接"
           }
         }
       }

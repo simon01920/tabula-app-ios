@@ -1,0 +1,82 @@
+// "Find your university" (docs/specs/CALENDAR_LINKS.md §5): where a student finds the calendar link in their university's system.
+// Only systems whose steps the research files document (school_timetable-research: cz-unis.md, pl-unis.md, hu.md, ais.md); a help
+// page only where the research found one. Menu names stay in the system's own words inside the translated steps.
+import Foundation
+
+public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
+    /// Region codes; the screen names them with `Locale.localizedString(forRegionCode:)`.
+    public enum Country: String, CaseIterable, Sendable { case sk = "SK", cz = "CZ", pl = "PL", hu = "HU" }
+
+    public let id: String
+    public let country: Country
+    /// The system's own name, shown as written.
+    public let system: String
+    /// Universities named in the research, as written there (abbreviation and name), for the search.
+    public let universities: [String]
+    let stepCount: Int
+    let hasNote: Bool
+    public let help: URL?
+
+    public var stepKeys: [String] { (1...stepCount).map { "calendarLink.guide.\(id).step\($0)" } }
+    public var noteKey: String? { hasNote ? "calendarLink.guide.\(id).note" : nil }
+
+    /// Every word of `query` is in the system's name or a university's name (case and accents ignored).
+    public func matches(_ query: String) -> Bool {
+        let words = Self.fold(query).split(separator: " ")
+        let text = Self.fold(([system] + universities).joined(separator: " "))
+        return words.allSatisfy { text.contains($0) }
+    }
+
+    static func fold(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+    }
+
+    /// The guides that match `query` (all of them for an empty query), in country order.
+    public static func search(_ query: String) -> [CalendarLinkGuide] {
+        query.trimmingCharacters(in: .whitespaces).isEmpty ? all : all.filter { $0.matches(query) }
+    }
+
+    public static var allL10nKeys: [String] { all.flatMap { $0.stepKeys + ($0.noteKey.map { [$0] } ?? []) } }
+
+    public static let all: [CalendarLinkGuide] = [
+        // ais.md §3: Candle's group calendars are public .ics links (1BIN.ics opened, text/calendar).
+        CalendarLinkGuide(id: "candle", country: .sk, system: "Candle",
+                          universities: ["UK – Univerzita Komenského v Bratislave, FMFI"], stepCount: 2, hasNote: false,
+                          help: URL(string: "https://candle.fmph.uniba.sk/kruzky")),
+        // cz-unis.md §3: official STAG help, current to 31.12.2026; the ten universities it names.
+        CalendarLinkGuide(id: "stag", country: .cz, system: "IS/STAG", universities: [
+            "ZČU – Západočeská univerzita v Plzni", "UPOL – Univerzita Palackého v Olomouci",
+            "JČU – Jihočeská univerzita v Českých Budějovicích", "OSU – Ostravská univerzita", "UHK – Univerzita Hradec Králové",
+            "VFU – Veterinární univerzita Brno", "UJEP – Univerzita Jana Evangelisty Purkyně v Ústí nad Labem",
+            "TUL – Technická univerzita v Liberci", "UPCE – Univerzita Pardubice", "UTB – Univerzita Tomáše Bati ve Zlíně",
+        ], stepCount: 3, hasNote: false,
+                          help: URL(string: "https://is-stag.zcu.cz/opencms/napoveda/stag-v-portalu/portal-doplnujici_kalendar.html")),
+        // cz-unis.md §3: Rozvrh NG › Můj rozvrh › Export, confirmed by the Matfyz wiki (30.12.2026).
+        CalendarLinkGuide(id: "sis", country: .cz, system: "SIS", universities: ["UK – Univerzita Karlova"], stepCount: 3,
+                          hasNote: false, help: URL(string: "https://wiki.matfyz.cz/SIS")),
+        // cz-unis.md §2, §3: IS MU family, help seen (as search excerpts) for each of these.
+        CalendarLinkGuide(id: "ismu", country: .cz, system: "IS MU", universities: [
+            "MU – Masarykova univerzita", "AMBIS", "SU – Slezská univerzita v Opavě", "VŠEM", "VŠTE – Vysoká škola technická a ekonomická",
+            "VŠFS – Vysoká škola finanční a správní", "NEWTON", "JAMU – Janáčkova akademie múzických umění", "MVŠO", "UCP", "JABOK",
+        ], stepCount: 2, hasNote: false, help: nil),
+        // cz-unis.md §3: timetable.fit.cvut.cz/new › calendar icon.
+        CalendarLinkGuide(id: "fit", country: .cz, system: "ČVUT FIT", universities: ["ČVUT – České vysoké učení technické v Praze, FIT"],
+                          stepCount: 2, hasNote: false, help: URL(string: "https://timetable.fit.cvut.cz/new")),
+        // pl-unis.md §3: Mój USOSweb › Plan zajęć › eksportuj (PANS Chełm guide, usos-widget code); only the coming weeks.
+        CalendarLinkGuide(id: "usos", country: .pl, system: "USOS", universities: [
+            "UW – Uniwersytet Warszawski", "UJ – Uniwersytet Jagielloński", "UAM – Uniwersytet im. Adama Mickiewicza w Poznaniu",
+            "UŁ – Uniwersytet Łódzki", "UWr – Uniwersytet Wrocławski", "PW – Politechnika Warszawska", "PWr – Politechnika Wrocławska",
+            "UKEN – Uniwersytet Komisji Edukacji Narodowej", "UMK – Uniwersytet Mikołaja Kopernika", "UŚ – Uniwersytet Śląski",
+            "PolSl – Politechnika Śląska", "UMCS – Uniwersytet Marii Curie-Skłodowskiej", "UWM – Uniwersytet Warmińsko-Mazurski",
+            "UEK – Uniwersytet Ekonomiczny w Krakowie", "PP – Politechnika Poznańska", "SGH – Szkoła Główna Handlowa",
+            "UEP – Uniwersytet Ekonomiczny w Poznaniu", "UPWr – Uniwersytet Przyrodniczy we Wrocławiu",
+            "WAT – Wojskowa Akademia Techniczna", "AGH – Akademia Górniczo-Hutnicza", "ZUT – Zachodniopomorski Uniwersytet Technologiczny",
+        ], stepCount: 3, hasNote: true, help: nil),
+        // hu.md §3: the vendor's documentation (2026.1 Hungarian, 2026.3 English) and the old web's menu.
+        CalendarLinkGuide(id: "neptun", country: .hu, system: "Neptun", universities: [
+            "ELTE – Eötvös Loránd Tudományegyetem", "BME – Budapesti Műszaki és Gazdaságtudományi Egyetem", "DE – Debreceni Egyetem",
+            "Corvinus – Budapesti Corvinus Egyetem", "ÓE – Óbudai Egyetem", "NJE – Neumann János Egyetem",
+        ], stepCount: 3, hasNote: true,
+                          help: URL(string: "https://campuscodeworks.atlassian.net/wiki/spaces/NHDHU20261/pages/51085747")),
+    ]
+}

@@ -42,6 +42,8 @@ file, so **every feed is treated as a window**, the safe choice:
 - Before the window (the past, and days before a feed that starts later) nothing is deleted; a lesson that left the feed keeps its earlier weeks.
 - After the last date in the file nothing is deleted either (a feed that ends early, holidays at the end).
 - Inside the window the planner's normal three-way merge runs: what the university removed goes, what the user changed stays.
+- A feed without exams leaves the exams part `nil` (not read), so it never deletes exams or trips the suspicious check; the same for
+  lessons in a file with only exams.
 - An empty file, or one without any lesson or exam, changes nothing (the previous snapshot stays). Fewer than half of the last lessons:
   the existing question (`schoolSync.error.suspiciousAnswer`) with Apply Anyway / Not Now; nothing changes until the user says so.
 - The user's own lessons, homework, notes, attendance and past lessons survive (planner rules + the window). The timetable the user deleted is
@@ -72,8 +74,8 @@ MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own co
 
 ## 7. Removing
 Settings › School Connection › Remove Connection asks: **Keep Lessons** (they stay as normal lessons, no longer updated) or **Delete Lessons**
-(`applySchoolSync` with an empty answer, confirmed: everything that came from the link goes, past included; what the user made stays). Both delete
-the Keychain item, the file with its snapshot, and the `calendar-link` backups. Works offline and at once. The iOS app has no "Delete all data"
+(`applySchoolSync` with an empty answer, confirmed: everything that came from the link goes, past included; what the user made stays; the
+`calendar-link` backups go too, S23). Both delete the Keychain item and the file with its snapshot. Works offline and at once. The iOS app has no "Delete all data"
 action today; when it gets one it must call `CalendarLinkSync.remove(deleteLessons: true)` (deleting the app removes the file; §6 removes the item).
 
 ## 8. Texts changed with this feature (G13)

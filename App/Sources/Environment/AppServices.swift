@@ -24,6 +24,8 @@ final class AppServices {
     let intents: AppIntentHost
     /// The "Just look around" sample-data record and its Remove banner (Phase 4U U6).
     let sampleContent: SampleContentController
+    /// Calendar links that refresh by themselves (CALENDAR_LINKS.md); seed runs keep it in memory.
+    let calendarLinks: CalendarLinkSync
     #if TABULA_CLOUDKIT
     /// iCloud sync (Phase 6 S1); `nil` for seed runs. Only in paid builds (TABULA_CLOUDKIT, RISKS #34).
     let cloudSync: CloudSyncController?
@@ -41,6 +43,11 @@ final class AppServices {
         self.model = model
         self.navigation = navigation
         sampleContent = SampleContentController(localStore: environment.onboardingStore)
+        if case .seed = environment.dataSource {
+            calendarLinks = CalendarLinkSync(model: model, store: .inMemory)
+        } else {
+            calendarLinks = CalendarLinkSync(model: model, store: .live)
+        }
         self.reminders = reminders
         notificationDelegate = NotificationResponseDelegate { action, delivered in
             await reminders.handle(action, delivered)   // both live as long as the app (no cycle: the coordinator does not hold the delegate)

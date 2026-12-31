@@ -1,6 +1,6 @@
 // Calendar import (STUDENT_TOOLS.md §4): an .ics file or link → `ICSImport` (core) → ShareImportPreview (Add as New /
-// Replace with backup). A stage of the photo import's sheet, so every import entry has it. A link can be private: it lives
-// in the text field only, and is never logged or stored.
+// Replace with backup). A stage of the photo import's sheet, so every import entry has it. A link can be private: never
+// logged; a one-time import does not keep it, Keep Up to Date puts it in the Keychain (CALENDAR_LINKS.md).
 // HIG: entering-data.md (paste over typing), privacy.md, writing.md (an error says what to do).
 // APIs: FileHandle(forReadingFrom:), read(upToCount:), PasteButton(payloadType:onPaste:), View.keyboardType(.URL),
 //   View.textContentType(.URL).
@@ -35,19 +35,30 @@ struct CalendarImport: Sendable {
         let key: String
     }
 
+    /// A link that was read, for "Keep Up to Date" (memory only, while the sheet is open).
+    struct Link: Sendable {
+        let url: URL
+        let calendar: ICSSchoolCalendar
+    }
+
     let resolved: ResolvedShare
     let notices: [LocalizedText]
+    var link: Link?
 
     /// Loads and reads `source`, off the main actor.
     @concurrent
     static func read(_ source: Source, options: Options) async -> Result<CalendarImport, Problem> {
         do {
-            let data: Data
             switch source {
-            case .file(let url): data = try readPicked(url)
-            case .link(let url): data = try await HTTPSFetch.data(from: url, maxBytes: ICSImport.maxBytes)
+            case .file(let url):
+                return .success(try parse(readPicked(url), options: options))
+            case .link(let url):
+                let data = try await HTTPSFetch.data(from: url, maxBytes: ICSImport.maxBytes)
+                var read = try parse(data, options: options)
+                read.link = (try? CalendarLinkFeed.read(data, languages: Bundle.main.preferredLocalizations))
+                    .map { Link(url: url, calendar: $0) }
+                return .success(read)
             }
-            return .success(try parse(data, options: options))
         } catch let error as ICSImportError {
             return .failure(Problem(key: error.l10nKey))
         } catch let error as URLError {
@@ -104,6 +115,11 @@ struct CalendarLinkView: View {
                 Text("import.calendar.link.field")
             } footer: {
                 Text("import.calendar.link.footer")
+            }
+            Section {
+                NavigationLink { CalendarLinkGuideView() } label: {
+                    Label { Text("calendarLink.guide.title") } icon: { Image(systemName: "building.columns") }
+                }
             }
         }
         .disabled(isLoading)
