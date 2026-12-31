@@ -83,7 +83,7 @@ object Decode {
         }
 
     private fun mismatch(expected: String, json: JSONValue): Nothing =
-        throw DecodingError("Expected $expected, found ${json.toString().take(80)}")
+        throw DecodingError("Expected $expected, found ${json::class.simpleName}") // no content: the message can reach the log
 }
 
 /** The member [key], required (Swift `container.decode(_:forKey:)`). */
