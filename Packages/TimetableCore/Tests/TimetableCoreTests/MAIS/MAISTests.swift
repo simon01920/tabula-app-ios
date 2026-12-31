@@ -182,7 +182,7 @@ struct MAISTests {
         #expect(s1.isMultiple && s1.options.map(\.value) == ["1", "Two", "3"] && s1.options[0].label == "One & šŠ&bogus; \u{FFFD}")
         #expect(form.submission().map { "\($0.name)=\($0.value)" } == ["a=1", "b=on", "s1=1", "s1=3", "s2="])
         #expect(form.submission(["s2": ["z"], "new": ["n"]]).map(\.name) == ["a", "b", "s1", "s1", "s2", "new"])
-        let tables = HTML.tables(tokens)
+        let tables = try #require(HTML.tables(tokens))
         #expect(tables.contains([["inner"]]))
         #expect(tables.contains([["Head", "", "X"], ["1 2", "", "after"]]))
 
@@ -262,8 +262,8 @@ struct MAISTests {
             event(6, "Taktika\\, 6/5 " + (20..<50).map { "G\($0)aX" }.joined(separator: "\\, ") + "\\, G11aX - C", "20270128", "0800", "1115", room: "R101"),
             event(7, "Riadna dovolenka G11aX\\, G14aY - PZ", "20270129", "0800", "1500", room: "R101"),
             event(8, "Matematika I\\, Príprava na test G11aX - C", "20270113", "0800", "0930", room: "R103"),
-            // Cut short by the server inside a code: its groups exclude nobody.
-            event(9, "Fyzika I\\, 2/1 G11cX\\, G1", "20270112", "0800", "0930", room: "R104"),
+            // No " - type" (MAIS always sends one): the groups still decide.
+            event(9, "Strelba G11bX\\, G11cX", "20270112", "0800", "0930", room: "R104"),
         ].joined()
         return Data(("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nX-WR-TIMEZONE:Europe/Bratislava\r\n" + body + "END:VCALENDAR\r\n").utf8)
     }
@@ -294,16 +294,15 @@ struct MAISTests {
         let calendar = try MAISCalendar.read(Self.aosExport(uid: "1798723144509"))
         let choice = MAISChoice(faculty: "1", term: "2086016", programme: "2142913", year: "PRVY", groups: [], fileGroups: ["G11aX"])
         let levels = MAISCalendar.groups(calendar, choice: choice)
-        #expect(levels.subgroups.isEmpty && levels.studyGroups.count == 34 && levels.studyGroups.contains("G49aX") && !levels.studyGroups.contains("G1"))
+        #expect(levels.subgroups.isEmpty && levels.studyGroups.count == 34 && levels.studyGroups.contains("G49aX") && levels.studyGroups.contains("G11bX"))
         let aos = MAISUniversity.all.first { $0.id == "aos" }!
         let result = try MAISCalendar.snapshot(calendar, university: aos, choice: choice, connection: "C-2", name: "A", today: Self.today)
         let snapshot = result.snapshot
-        // Topics differ every week, the lesson is the same: one weekly run; the leave is no lesson; the cut title is kept.
+        // Topics differ every week, the lesson is the same: one weekly run; the leave is no lesson; another group's "Strelba" is out.
         #expect(Set(snapshot.timetable!.lessons.map { "\($0.subjectID) \($0.lessonType?.rawValue ?? "-") \($0.validity!.start)…\($0.validity!.end)" }) == [
             "name:taktika tutorial 2027-01-07…2027-01-28", "name:matematika i tutorial 2027-01-13…2027-01-13",
-            "name:fyzika i - 2027-01-12…2027-01-12",
         ])
-        #expect(result.otherGroups == 1)
+        #expect(result.otherGroups == 2)
         #expect(snapshot.exams?.items.map { "\($0.date) \($0.kind.rawValue) \($0.title) \($0.subjectID ?? "")" } == [
             "2027-01-15 test Priebežný test 2 name:anglicky jazyk i",
         ])
@@ -321,6 +320,13 @@ struct MAISTests {
         #expect(read("Fyzika - Úvod") == "Fyzika - Úvod | - |  | -")
         #expect(read("Základy služby PZ (Z6 ) - Odborná prax") == "Základy služby PZ | - |  | -")
         #expect(read("Ruský jazyk 1 (AJXb) (9XX/RJ1/22) - Seminár") == "Ruský jazyk 1 | seminar |  | -")
+        #expect(read("Matematika (pre informatikov) (123) - Prednáška") == "Matematika (pre informatikov) | lecture |  | -")
+        #expect(read("Matematika I (123) - Príprava na test") == "Matematika I | - |  | -")
+        #expect(read("Strelba G11bX, G11cX") == "Strelba | - | G11bX,G11cX | -")
+        // shortcut: in the AOS shape a subject name with a comma keeps only its first part ("Matematika, štatistika" → "Matematika");
+        // upgrade when a real export shows such a name.
+        #expect(read("Matematika, štatistika G - P") == "Matematika | lecture |  | -")
+        #expect(MAISCalendar.isLeave(ICSEventInfo(subject: "Riadna dovolenka")) && !MAISCalendar.isLeave(ICSEventInfo(subject: "Dovolenka a regenerácia")))
         #expect(read("  ") == "nil")
     }
 
@@ -508,7 +514,8 @@ struct MAISTests {
             return flow
         }
         for location in ["/student/terminy.mais?akcia=prihlas", "/maisportal/../student/x", "report.htm;jsessionid=1", "report.htm#x",
-                         "https://student.unipo.sk:8443/maisportal/report.htm", "/maisportalX/report.htm"] {
+                         "https://student.unipo.sk:8443/maisportal/report.htm", "/maisportalX/report.htm", "report.htm?x=1",
+                         "%2e%2e/student/home.mais", "rep%6Frt.htm", "a/report.htm"] {
             var flow = try ready()
             #expect(throws: MAISError.notAllowed, "\(location)") {
                 try flow.read(MAISResponse(status: 302, url: Self.portal, location: location, body: Data()))
@@ -536,8 +543,10 @@ struct MAISTests {
         #expect(!tokens.contains(.text("Jana Vzorová")))
         // A page cut by the token limit is not read at all.
         #expect(HTML.tokens(Data(String(repeating: "<b>", count: HTML.maxTokens + 1).utf8)) == nil)
-        #expect(HTML.tables(try #require(HTML.tokens(Data(("<table><tr>" + String(repeating: "<td>x", count: HTML.maxCells + 10)).utf8))))
-            .first?.first?.count == HTML.maxCells)
+        let huge = Data(("<p>Jana Vzorová</p><table><tr><th>Predmet</th><th>Hodnotenie</th><th>Dátum</th></tr><tr>"
+            + String(repeating: "<td>x", count: HTML.maxCells + 10)).utf8)
+        #expect(HTML.tables(try #require(HTML.tokens(huge))) == nil)
+        #expect(throws: MAISError.tooLarge) { try MAISStudentReader.grades(fromPage: huge, owner: "Jana Vzorová") }
 
         func grades(_ head: String, owner: String) -> Bool {
             (try? MAISStudentReader.grades(fromPage: Data("\(head)<table><tr><th>Predmet</th><th>Hodnotenie</th><th>Dátum</th></tr><tr><td>Mat</td><td>A</td><td>15.01.2027</td></tr></table>".utf8),

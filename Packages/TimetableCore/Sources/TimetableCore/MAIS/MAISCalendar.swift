@@ -88,7 +88,7 @@ public enum MAISCalendar {
         return (info.groups.filter { $0 != sub }, sub)
     }
 
-    static func isLeave(_ info: ICSEventInfo) -> Bool { ImportText.fold(info.subject).contains("dovolenk") }
+    static func isLeave(_ info: ICSEventInfo) -> Bool { ImportText.fold(info.subject) == "riadna dovolenka" }
 
     private static func natural(_ names: Set<String>) -> [String] {
         names.sorted { (a: String, b: String) -> Bool in
@@ -143,8 +143,9 @@ public enum MAISCalendar {
             if !inner.isEmpty {
                 code = inner
                 name = head[..<open].trimmingCharacters(in: .whitespaces)
-                // "Ruský jazyk 1 (AJAKb)": a programme note before the code is no part of the subject's name.
-                if name.hasSuffix(")"), let note = name.lastIndex(of: "("), note > name.startIndex {
+                // "Ruský jazyk 1 (AJAKb)": a one-word programme note before the code is no part of the subject's name;
+                // "Matematika (pre informatikov)" is.
+                if name.hasSuffix(")"), let note = name.lastIndex(of: "("), note > name.startIndex, !name[note...].contains(" ") {
                     name = name[..<note].trimmingCharacters(in: .whitespaces)
                 }
             }
@@ -159,15 +160,13 @@ public enum MAISCalendar {
             }
             name = parts[0]
             topic = parts.count > 1 ? parts.dropFirst().joined(separator: ", ") : nil
-            // Without the closing " - type" the title may be cut short (inside a code): its groups exclude nobody.
-            if typeText.isEmpty { groups = [] }
         }
         name = ICSExpansion.clean(name)
         topic = topic.map(ICSExpansion.clean)
         guard !name.isEmpty else { return nil }
         groups += ICSSchoolText.group(text.description).map { [$0] } ?? []
         // "Príprava na test", "Konzultácia ku skúške" are lessons.
-        let isPreparation = ["priprava", "konzult"].contains { ImportText.fold(topic ?? "").contains($0) }
+        let isPreparation = ["priprava", "konzult"].contains { ImportText.fold((topic ?? "") + " " + typeText).contains($0) }
         let exam = isPreparation ? nil : ICSSchoolText.examKind(topic ?? "") ?? ICSSchoolText.examKind(typeText)
         let place = place(text.location)
         return ICSEventInfo(subject: name, code: code, lessonType: type, groups: groups, teacher: ICSSchoolText.teacher(text.description),

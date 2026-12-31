@@ -196,7 +196,8 @@ public enum MAISStudentReader {
         let parts = words(owner).split(separator: " ").map(String.init)
         let phrases = [parts, parts.reversed()].map { " " + $0.joined(separator: " ") + " " }
         guard parts.count >= 2, phrases.contains(where: page.contains) else { throw .notYourData }
-        for table in HTML.tables(tokens) {
+        guard let tables = HTML.tables(tokens) else { throw .tooLarge }
+        for table in tables {
             for (index, row) in table.enumerated() {
                 let columns = header(row)
                 guard required.allSatisfy({ columns[$0] != nil }) else { continue }

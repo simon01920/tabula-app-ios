@@ -280,7 +280,8 @@ enum HTML {
     // MARK: Tables
 
     /// Every table as rows of cell texts; a cell with `colspan` fills that many columns. Inner tables are their own tables.
-    static func tables(_ tokens: [Token]) -> [[[String]]] {
+    /// `nil` when a table has more than `maxCells` cells: a table read in part is not read at all.
+    static func tables(_ tokens: [Token]) -> [[[String]]]? {
         struct Open {
             var rows: [[String]] = []
             var cell: String?
@@ -289,11 +290,15 @@ enum HTML {
         }
         var stack: [Open] = []
         var tables: [[[String]]] = []
+        var isOver = false
         func closeCell() {
             guard let cell = stack.last?.cell else { return }
             stack[stack.count - 1].cell = nil
             stack[stack.count - 1].cells += stack[stack.count - 1].span
-            guard stack[stack.count - 1].cells <= maxCells else { return }
+            guard stack[stack.count - 1].cells <= maxCells else {
+                isOver = true
+                return
+            }
             if stack[stack.count - 1].rows.isEmpty { stack[stack.count - 1].rows.append([]) }
             stack[stack.count - 1].rows[stack[stack.count - 1].rows.count - 1] += [collapse(cell)] + Array(repeating: "", count: stack[stack.count - 1].span - 1)
             stack[stack.count - 1].cell = nil
@@ -330,6 +335,6 @@ enum HTML {
             closeCell()
             tables.append(stack.removeLast().rows)
         }
-        return tables
+        return isOver ? nil : tables
     }
 }

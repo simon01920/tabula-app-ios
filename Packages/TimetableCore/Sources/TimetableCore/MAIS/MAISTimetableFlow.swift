@@ -139,12 +139,13 @@ public struct MAISTimetableFlow: Sendable, CustomStringConvertible, CustomReflec
         return request
     }
 
-    /// The export's redirect: HTTPS, the portal's host, below the portal's path, no ";…" part or fragment.
+    /// The export's redirect: exactly the portal's "report.htm" (SCHOOL_SYNC_MAIS §1), HTTPS, no query, fragment or escapes.
     func allowsRedirect(to url: URL) -> Bool {
         guard let portal = university.portal, MAISUniversity.isOnHost(url, of: portal),
-              let components = URLComponents(url: url, resolvingAgainstBaseURL: false), components.fragment == nil else { return false }
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false), components.fragment == nil,
+              components.percentEncodedQuery == nil else { return false }
         let path = components.percentEncodedPath
-        return path.hasPrefix(portal.path.hasSuffix("/") ? portal.path : portal.path + "/") && !path.contains(";") && !path.contains("..")
+        return !path.contains("%") && path == (portal.path.hasSuffix("/") ? portal.path : portal.path + "/") + "report.htm"
     }
 
     /// Reads the answer to the last request.

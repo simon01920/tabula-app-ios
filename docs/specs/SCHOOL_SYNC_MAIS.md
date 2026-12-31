@@ -35,11 +35,11 @@ a post the server ignores stops with `pageChanged`), `MAISCalendar` (title shape
 AOS `Name[, topic] G1, G2 - C|P|PZ|V|Proj`; LOCATION `Street, name (room)`; a test topic → exam). Scope = university, faculty, **term**,
 programme, year: each term is its own timetable, so the last term stays as it was (the spec had left the term open).
 Home page at the timetable address (no form) = `noTimetable`; part of the form missing = `pageChanged`.
-Review fixes: groups and type are read from the whole title (AOS lists ~40 groups, more than 100 characters); a title without its closing
-" - type" (cut by the server) excludes nobody. Two group levels (`MAISCalendar.groups`): study groups in SUMMARY, sub-groups in DESCRIPTION;
+Review fixes: groups and type are read from the whole title (AOS lists ~40 groups, more than 100 characters; MAIS does not cut titles,
+all 1,367 real ones end with their type). Two group levels (`MAISCalendar.groups`): study groups in SUMMARY, sub-groups in DESCRIPTION;
 `MAISChoice.fileGroups` needs one or more per level (`groupNeeded`); when the portal already exported only the chosen groups, titles are
-not filtered again. "Riadna dovolenka" is no lesson; "Príprava na test" stays a lesson. The export redirect is followed only below the
-portal's path (no ";", at most 3), and a run makes at most 12 requests. Owner pages are cleaned with `scripts/clean-mais-page.py`.
+not filtered again. "Riadna dovolenka" is no lesson; "Príprava na test" stays a lesson. The export redirect is followed only to the
+portal's `report.htm` (no query, no `%`, at most 3), and a run makes at most 12 requests. Owner pages are cleaned with `scripts/clean-mais-page.py`.
 
 ## 2. Sign-in for grades, exam dates, subjects (O)
 - The student signs in on the university's own page in a web view (`…/student/login.mais?site_preference=mobile` at Trnava); Tabula never sees the password. Then the cookie
