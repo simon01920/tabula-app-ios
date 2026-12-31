@@ -143,7 +143,7 @@ Nothing here was compiled or run in the container that wrote it.
 - [ ] F4 Delete every timetable (or a fresh install that skips onboarding): Today and Timetable show the explanation and "Add Timetable", which opens the new-timetable sheet.
 - [ ] F5 Japanese: exam location and attachment details use "、", not ", ".
 - [ ] F6 AX5: the Settings row emoji and the subject symbol cells are not clipped.
-- [ ] F7 Settings › About › Privacy text mentions the 30-day share-code copy; fits in all languages.
+- [ ] F7 Settings › About › Privacy text mentions the 7-day share-code copy; fits in all languages.
 - [ ] F8 Day Change editor: Undo on an existing change asks first; Cancel keeps it.
 - [ ] F9 Voice note: Record again after a take asks "Replace this recording?"; Cancel keeps the take.
 - [ ] F10 Week start set to Sunday in Settings while the region starts on Monday: date pickers in editors start on Sunday.

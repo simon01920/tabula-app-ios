@@ -45,7 +45,7 @@ iOS version A/B: ________ · Build: xtool / TestFlight ____ · Tester: ________ 
 | H1.17 | Type `O`, `0`, `1`, `I` or `L` | Red hint "Codes use only letters and digits, never 0, O, 1, I or L."; Find Timetable disabled | | |
 | H1.18 | Type 9 characters | "A code has 8 characters." | | |
 | H1.19 | **[service]** Type A's code (H1.6) with a dash or spaces → Find Timetable (or Return) | Preview opens | | |
-| H1.20 | Valid-looking unknown code → Find Timetable | **[service]** "No timetable was found for this code. Codes expire after 30 days…"; before H2: "The share service isn't available right now." | | |
+| H1.20 | Valid-looking unknown code → Find Timetable | **[service]** "No timetable was found for this code. Codes expire after 7 days…"; before H2: "The share service isn't available right now." | | |
 | H1.21 | Copy A's link (H1.4) → **Paste** | No paste-permission prompt (system PasteButton); preview opens | | |
 | H1.22 | Copy any other text (e.g. `https://example.com`) → Paste | Alert "Can't Open This Timetable" — "This isn't a Tabula share link." | | |
 

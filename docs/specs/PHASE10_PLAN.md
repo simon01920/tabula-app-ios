@@ -50,7 +50,7 @@ Translations of the new keys go in each WP (catalog rule). A final localisation-
 | # | Decision | Default used in Phase 10 |
 |---|---|---|
 | P10-1 | **Undo of a completed repeating task (B8).** The next occurrence it created stays. Should it be removed? DOMAIN_MODEL §3.9's tombstone rule would block it forever. | Keep the current behaviour; document it |
-| P10-2 | **App Privacy label (U2).** Share codes store a timetable on the worker for 30 days. Declare "User Content — not linked — App Functionality"? | The in-app privacy text is corrected to say so; the label is decided at Phase 12 |
+| P10-2 | **App Privacy label (U2).** Share codes store a timetable on the worker for 7 days. Declare "User Content — not linked — App Functionality"? | The in-app privacy text is corrected to say so; the label is decided at Phase 12 |
 | P10-3 | **Real domain (U3) for share links, privacy policy and support email.** All are placeholders. | validate warns (does not fail) while `.invalid` / `{{DOMAIN}}` remain; must be fixed before Phase 12 |
 | P10-4 | **Week-view export taller than the page (P8-3, B1).** | Fit the day to the page by computing the hour height (no scaling, no extra pages) |
 | P10-6 | **Backup retention (QA).** Count-only pruning could delete the copy the app promised after a restore. | Keep the newest 5 per label and anything younger than 30 days |
