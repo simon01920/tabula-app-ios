@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Voice notes; asked for when Record is tapped. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -31,7 +31,13 @@
         android:label="Tabula"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="false"
-        android:theme="@style/Tabula">
+        android:theme="@style/Tabula"
+        android:usesCleartextTraffic="false">
+        <!-- ML Kit reports usage and a per-installation ID to Google through this transport. Without its backend it drops every event before
+             storing it; recognition does not use it. `privacyCheck` fails when a dependency brings these or other unknown components. -->
+        <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />
+        <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" tools:node="remove" />
+        <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" tools:node="remove" />
         <!-- Everything is Compose: configuration changes recompose instead of losing open sheets and drafts. -->
         <activity
             android:name=".MainActivity"

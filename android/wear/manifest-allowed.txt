@@ -1,0 +1,12 @@
+android.permission.WAKE_LOCK
+android.support.wearable.complications.SUPPORTED_TYPES
+android.support.wearable.complications.UPDATE_PERIOD_SECONDS
+androidx.emoji2.text.EmojiCompatInitializer
+androidx.lifecycle.ProcessLifecycleInitializer
+androidx.profileinstaller.ProfileInstallReceiver
+androidx.profileinstaller.ProfileInstallerInitializer
+androidx.startup.InitializationProvider
+androidx.wear.tiles.PREVIEW
+com.google.android.gms.common.api.GoogleApiActivity
+com.google.android.gms.version
+com.google.android.wearable.standalone

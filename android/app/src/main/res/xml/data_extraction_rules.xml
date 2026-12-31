@@ -1,14 +1,18 @@
-<!-- Pending alarms, live updates and the sync identity describe this phone only (`Context.devicePreferences`). The sync ledger is in
-     no_backup, which Android never copies.
+<!-- Google gets a cloud backup only when it is end-to-end encrypted, which needs a screen lock; without one there is none. (Android 11's
+     `fullBackupContent` is never read: minSdk 31, and both sections are here.)
+     Pending alarms, live updates and the sync identity describe this phone only (`Context.devicePreferences`), ML Kit's file holds its
+     installation ID. The sync ledger is in no_backup, which Android never copies; secrets and connections belong there too.
      Cloud backup stops for the whole app above 25 MB, so attachments and the automatic archives must not cost the timetable its backup;
      after a cloud restore an attachment says that its file is not on this device. A transfer to a new phone has no such limit. -->
 <data-extraction-rules>
-    <cloud-backup>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
         <exclude domain="sharedpref" path="tabula-device.xml" />
+        <exclude domain="sharedpref" path="com.google.mlkit.internal.xml" />
         <exclude domain="file" path="Tabula/Attachments" />
         <exclude domain="file" path="Tabula/Backups" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="tabula-device.xml" />
+        <exclude domain="sharedpref" path="com.google.mlkit.internal.xml" />
     </device-transfer>
 </data-extraction-rules>
