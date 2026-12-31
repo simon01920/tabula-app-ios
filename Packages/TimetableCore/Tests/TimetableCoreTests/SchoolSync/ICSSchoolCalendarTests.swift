@@ -24,8 +24,9 @@ struct ICSSchoolCalendarTests {
         try ICSSchoolCalendar.read(data) { ICSEventInfo.standard($0, languages: ["sk"]) }
     }
 
-    static func snapshot(_ data: Data, group: String? = nil, window: LocalDateRange? = nil) throws -> ICSSchoolCalendarResult {
-        try read(data).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: group, timeZone: zone, today: today, window: window)
+    static func snapshot(_ data: Data, group: String? = nil, window: LocalDateRange? = nil, previous: SchoolSnapshot? = nil) throws -> ICSSchoolCalendarResult {
+        try read(data).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: group, timeZone: zone, today: today, window: window,
+                                previous: previous)
     }
 
     static func apply(_ snapshot: SchoolSnapshot, previous: SchoolSnapshot?, to database: TabulaDatabase) throws -> (TabulaDatabase, SchoolSyncPlan) {
@@ -53,9 +54,9 @@ struct ICSSchoolCalendarTests {
     // An export shaped like a MAIS one (UNIPO style: group in DESCRIPTION, floating times, a holiday cut out by EXDATE).
     static let groupsSample = calendar([
         event("Jazyk 1 (1XX/KJ1/22) - Seminár", "20260921T080000", "20260921T094000", rule: "FREQ=WEEKLY;WKST=MO;UNTIL=20261214T094000;BYDAY=MO",
-              extra: ["DESCRIPTION:2. skupina", "CATEGORIES:Rozvrh", "LOCATION:Ulica 1\\, 202 Aa (202 Aa)"]),
+              extra: ["DESCRIPTION:2. skupina", "CATEGORIES:Rozvrh", "LOCATION:Ulica 1\\, 101 Xx (101 Xx)"]),
         event("Jazyk 1 (1XX/KJ1/22) - Seminár", "20260922T080000", "20260922T094000", rule: "FREQ=WEEKLY;WKST=TU;UNTIL=20261215T094000;BYDAY=TU",
-              extra: ["DESCRIPTION:1. skupina", "LOCATION:Ulica 1\\, 202 Aa (202 Aa)"]),
+              extra: ["DESCRIPTION:1. skupina", "LOCATION:Ulica 1\\, 101 Xx (101 Xx)"]),
         event("Informatika 1 (9XX/IT1/22) - Cvičenie", "20260922T155500", "20260922T173000",
               rule: "FREQ=WEEKLY;WKST=TU;UNTIL=20270511T173000;BYDAY=TU",
               extra: ["EXDATE:20261222T155500,20261229T155500,20270105T155500", "DESCRIPTION:Bc. Jana Vzorová"]),
@@ -81,7 +82,7 @@ struct ICSSchoolCalendarTests {
         // Dec 22 … Jan 5 are left out: two runs, no lesson in the holes.
         #expect(lessons.map { "\($0.validity!.start)…\($0.validity!.end)" } == ["2026-09-22…2026-12-15", "2027-01-12…2027-05-11"])
         #expect(lessons.allSatisfy { $0.teacher == "Bc. Jana Vzorová" && $0.lessonType == .tutorial })
-        #expect(ICSSchoolText.teacher("Hurt - uč. 8220, Ráz - uč. 8225") == nil)
+        #expect(ICSSchoolText.teacher("Alfa - uč. 101, Beta - uč. 102") == nil)
         #expect(ICSSchoolText.teacher("07:15 - 07:50 hod.") == nil)
         #expect(ICSSchoolText.group("2. skupina") == "2. skupina" && ICSSchoolText.group("skupina B") == "skupina B")
         #expect(ICSSchoolText.group("cvičenie s KB") == nil)
@@ -238,7 +239,7 @@ struct ICSSchoolCalendarTests {
         let window2 = LocalDateRange(start: Fixture.date("2027-01-11"), end: Fixture.date("2027-01-24"))
         let one = try Self.snapshot(feed(from: "2027-01-04", weeks: 2), window: window1).snapshot
         // A week later: Algebra runs on, Fyzika moved from Monday to Tuesday.
-        let two = try Self.snapshot(feed(from: "2027-01-11", weeks: 2, tuesdayFrom: "2027-01-12"), window: window2).snapshot
+        let two = try Self.snapshot(feed(from: "2027-01-11", weeks: 2, tuesdayFrom: "2027-01-12"), window: window2, previous: one).snapshot
         #expect(one.timetable!.lessons.first { $0.subjectID == "name:algebra" }!.externalID
                 == two.timetable!.lessons.first { $0.subjectID == "name:algebra" }!.externalID)
         let (first, _) = try Self.apply(one, previous: nil, to: SchoolSyncPlannerTests.empty)
@@ -252,7 +253,7 @@ struct ICSSchoolCalendarTests {
         // Fyzika ended: its lessons lie before the third window and stay.
         let window3 = LocalDateRange(start: Fixture.date("2027-01-25"), end: Fixture.date("2027-02-07"))
         let three = try Self.snapshot(Self.calendar([Self.event("Algebra", "20270125T080000", "20270125T090000", rule: "FREQ=WEEKLY;COUNT=2")]),
-                                      window: window3).snapshot
+                                      window: window3, previous: two).snapshot
         let (third, plan3) = try Self.apply(three, previous: two, to: second)
         #expect(plan3.deletedLessons.isEmpty && plan3.counts[.lessons]?.removed == 0)
         #expect(try Self.shown(third).count == 8)

@@ -57,6 +57,7 @@ struct CloudSyncSettingsSection: View {
         case .itemsTooLarge: return model.renderer.string(forKey: "settings.icloud.status.itemsTooLarge")
         case .newerAppVersion: return model.renderer.string(forKey: "settings.icloud.status.newerAppVersion")
         case .iCloudDataDeleted: return model.renderer.string(forKey: "settings.icloud.status.iCloudDataDeleted")
+        case .saveRefused: return model.renderer.string(forKey: "settings.icloud.status.saveRefused")
         }
     }
     #endif

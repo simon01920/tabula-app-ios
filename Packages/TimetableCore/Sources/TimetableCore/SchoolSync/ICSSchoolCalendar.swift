@@ -119,8 +119,16 @@ public struct ICSSchoolCalendar: Sendable {
     ///
     /// A calendar without any lesson or exam (holidays, an empty window) gives a snapshot with `timetable` and `exams` `nil`:
     /// it changes nothing, and the caller keeps its previous snapshot (`ICSSchoolCalendarResult.isEmpty`).
+    ///
+    /// `previous`: the last snapshot of this feed. A run that continues one of its lessons (same slot, overlapping or adjacent
+    /// dates) keeps that lesson's external ID, so neither a moving window nor a dropped week renames a lesson (and loses the
+    /// user's notes on it). Pass it on every refresh.
+    ///
+    /// `database`: without a saved `previous` (a second phone, a reinstall) the lessons the timetable already has are recognised by
+    /// their derived IDs and used in its place, so they are not shown twice.
     public func snapshot(source: String, scope: String, name: String, group: String?, timeZone: TimeZone, today: LocalDate,
-                         window: LocalDateRange? = nil) throws(ICSImportError) -> ICSSchoolCalendarResult {
+                         window: LocalDateRange? = nil, previous: SchoolSnapshot? = nil,
+                         database: TabulaDatabase? = nil) throws(ICSImportError) -> ICSSchoolCalendarResult {
         // Each kept event's SUMMARY becomes the index of its info, so the expansion keeps what tells lessons apart.
         var kept = file
         kept.events = []
@@ -157,6 +165,9 @@ public struct ICSSchoolCalendar: Sendable {
                                            otherGroups: otherGroups)
         }
 
+        let known = previous?.timetable?.lessons
+            ?? database.map { Self.recovered(from: $0, source: source, scope: scope, subjects: keys.map(Self.subjectID)) } ?? []
+        let refreshing = previous != nil || !known.isEmpty
         var slots: [Slot: [LocalDate]] = [:]
         var exams: [String: SchoolExam] = [:]
         for occurrence in expansion.occurrences {
@@ -167,13 +178,16 @@ public struct ICSSchoolCalendar: Sendable {
                 let notes = ["\(occurrence.start.isoString)–\(occurrence.end.isoString)", info.room, info.building].compactMap { $0 }
                 exams[id] = SchoolExam(externalID: id, subjectID: Self.subjectID(info), title: info.examTitle ?? info.subject, kind: kind,
                                        date: occurrence.date, notes: notes.joined(separator: " · "))
-            } else {
+            } else if !refreshing || occurrence.date >= today {
+                // On a refresh the past is frozen (SCHOOL_SYNC §2): runs are built from today on, so a week dropped from the past
+                // can neither split a run nor turn a weekly lesson into an A/B one.
                 slots[Slot(key: Int(occurrence.subject)!, weekday: occurrence.date.weekday, start: occurrence.start, end: occurrence.end),
                       default: []].append(occurrence.date)
             }
         }
 
-        let lessons = Self.lessons(slots, keys: keys, covered: window)
+        let lessons = Self.lessons(slots, keys: keys, previous: known, today: today,
+                                   anchor: previous?.timetable?.weekCycle?.anchorDate ?? database.flatMap { Self.cycleAnchor($0, source: source, scope: scope) })
         var subjects: [String: SchoolSubject] = [:]
         for info in keys.sorted(by: { ($0.subject, $0.code ?? "") < ($1.subject, $1.code ?? "") }) where subjects[Self.subjectID(info)] == nil {
             subjects[Self.subjectID(info)] = SchoolSubject(externalID: Self.subjectID(info), name: info.subject)
@@ -185,7 +199,8 @@ public struct ICSSchoolCalendar: Sendable {
             // Only exams in the file (an exam window): the lessons were not read, so they stay as they are.
             timetable: lessons.lessons.isEmpty ? nil : SchoolTimetable(periods: [], days: Weekday.workweek.union(lessons.lessons.map(\.weekday)),
                                                                        weekCycle: lessons.cycle, lessons: lessons.lessons, range: window),
-            exams: SchoolPart(items: exams.values.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }, range: window))
+            // No exam in the file: not read (an empty part would ask the user about a "suspicious" answer every time).
+            exams: exams.isEmpty ? nil : SchoolPart(items: exams.values.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }, range: window))
         return ICSSchoolCalendarResult(snapshot: snapshot, notices: expansion.notices, otherGroups: otherGroups)
     }
 
@@ -198,6 +213,44 @@ public struct ICSSchoolCalendar: Sendable {
         var end: LocalTime
     }
 
+    /// The lessons of this feed's timetable in `database`, with the external IDs they were made from: each candidate (slot, "ab",
+    /// first date = the lesson's start, "#2"…, "|again" generations) is hashed and compared with the lesson's ID. A lesson the user
+    /// changed in room, building or time is not found (it stays; the feed's run is then added next to it).
+    static func recovered(from database: TabulaDatabase, source: String, scope: String, subjects: [String]) -> [SchoolLesson] {
+        let timetableID = SchoolSyncPlanner.timetableID(source: source, scope: scope)
+        let subjectByID = Dictionary(Set(subjects).map { (SchoolSyncPlanner.id("subject", $0, source: source, scope: scope) as Subject.ID, $0) },
+                                     uniquingKeysWith: { first, _ in first })
+        var result: [SchoolLesson] = []
+        for lesson in database.lessons where !lesson.isDeleted && lesson.timetableID == timetableID {
+            guard let subject = subjectByID[lesson.subjectID], case let .time(start, end) = lesson.slot, case .range(let range) = lesson.validity,
+                  case .weekday(let weekday) = lesson.occurrence.day else { continue }
+            let base = slotKey(subject, lesson.lessonType, weekday, start, end, lesson.room, lesson.building) + "|"
+                + (lesson.occurrence.cycleWeeks == nil ? "" : "ab") + range.start.isoString
+            let found = ([""] + (2...6).map { "#\($0)" }).lazy.map { base + $0 }.first { external in
+                ["", "|again", "|again|again"].contains { SchoolSyncPlanner.id("lesson", external + $0, source: source, scope: scope) == lesson.id }
+            }
+            guard let external = found else { continue }
+            result.append(SchoolLesson(externalID: external, subjectID: subject, weekday: weekday, cycleWeeks: lesson.occurrence.cycleWeeks,
+                                       start: start, end: end, validity: range, room: lesson.room, building: lesson.building,
+                                       teacher: lesson.teacher, lessonType: lesson.lessonType))
+        }
+        return result.sorted { $0.externalID < $1.externalID }
+    }
+
+    /// Week 1 of the stored timetable's A/B cycle, so a second phone counts the same weeks.
+    static func cycleAnchor(_ database: TabulaDatabase, source: String, scope: String) -> LocalDate? {
+        let id = SchoolSyncPlanner.timetableID(source: source, scope: scope)
+        guard let timetable = database.timetables.first(where: { $0.id == id && !$0.isDeleted }), case .weekCycle(let cycle) = timetable.rotation,
+              case .referenceWeek(let date, 1) = cycle.anchor else { return nil }
+        return date
+    }
+
+    static func slotKey(_ subject: String, _ type: LessonType?, _ weekday: Weekday, _ start: LocalTime?, _ end: LocalTime?, _ room: String?,
+                        _ building: String?) -> String {
+        [subject, type?.rawValue ?? "", String(weekday.rawValue), start?.isoString ?? "", end?.isoString ?? "", room ?? "", building ?? ""]
+            .joined(separator: "|")
+    }
+
     static func subjectID(_ info: ICSEventInfo) -> String {
         info.code.map { "code:" + $0 } ?? "name:" + ImportText.fold(info.subject)
     }
@@ -205,13 +258,17 @@ public struct ICSSchoolCalendar: Sendable {
     /// Weekly lessons that resolve to exactly the dates of each slot: a run of every week, or of every second week (A/B, at
     /// least three dates), ends where a week is missing. Week 1 of the cycle is the week of the first lesson.
     ///
-    /// The ID holds the run's first date, so a lesson that moves or is renamed is a new one (the old one leaves). A run that may
-    /// have started before the `covered` window has "~" instead: a feed of a moving window keeps its ID from refresh to refresh.
-    private static func lessons(_ slots: [Slot: [LocalDate]], keys: [ICSEventInfo],
-                                covered: LocalDateRange?) -> (lessons: [SchoolLesson], cycle: SchoolWeekCycle?) {
+    /// The ID is the slot (subject, type, weekday, times, place) and the run's first date, so a lesson that moves or is renamed is
+    /// a new one (the old one leaves). A run that continues a lesson of `previous` (the same slot, dates overlapping or within one
+    /// step) keeps that lesson's ID instead: IDs never depend on where a window starts. When a dropped week split it, the ID goes
+    /// to the run that reaches today, else to the run in the past (the planner keeps the past and adds no past-only lesson), else
+    /// to the future run it overlaps most.
+    /// `anchor`: week 1 of an A/B cycle found earlier, so the cycle does not move with a window (else the week of the first lesson).
+    private static func lessons(_ slots: [Slot: [LocalDate]], keys: [ICSEventInfo], previous: [SchoolLesson],
+                                today: LocalDate, anchor known: LocalDate?) -> (lessons: [SchoolLesson], cycle: SchoolWeekCycle?) {
         guard let first = slots.values.flatMap({ $0 }).min() else { return ([], nil) }
-        let anchor = first.adding(days: -LocalDate.floorMod(first.weekday.rawValue - Weekday.monday.rawValue, 7))
-        func cycleWeek(_ date: LocalDate) -> Int { anchor.days(to: date) / 7 % 2 + 1 }
+        let anchor = known ?? first.adding(days: -LocalDate.floorMod(first.weekday.rawValue - Weekday.monday.rawValue, 7))
+        func cycleWeek(_ date: LocalDate) -> Int { LocalDate.floorMod(anchor.days(to: date) / 7, 2) + 1 }
 
         var lessons: [(lesson: SchoolLesson, teacher: String)] = []
         var isAlternating = false
@@ -229,9 +286,9 @@ public struct ICSSchoolCalendar: Sendable {
                 let run = alternates ? alternate : weekly
                 remaining.subtract(run)
                 isAlternating = isAlternating || alternates
-                let id = [subjectID(info), info.lessonType?.rawValue ?? "", String(slot.weekday.rawValue), slot.start.isoString,
-                          slot.end.isoString, info.room ?? "", info.building ?? "",
-                          covered.map { date.adding(days: alternates ? -14 : -7) < $0.start } == true ? "~" : date.isoString].joined(separator: "|")
+                // Every second week is another lesson than every week (the past of one must not turn into the other).
+                let id = slotKey(subjectID(info), info.lessonType, slot.weekday, slot.start, slot.end, info.room, info.building)
+                    + "|" + (alternates ? "ab" : "") + date.isoString
                 lessons.append((SchoolLesson(externalID: id, subjectID: subjectID(info), weekday: slot.weekday,
                                              cycleWeeks: alternates ? [cycleWeek(date)] : nil, start: slot.start, end: slot.end,
                                              validity: LocalDateRange(start: date, end: run.last!), room: info.room,
@@ -246,10 +303,47 @@ public struct ICSSchoolCalendar: Sendable {
             seen[id, default: 0] += 1
             if seen[id]! > 1 { lessons[index].lesson.externalID += "#\(seen[id]!)" }
         }
-        let sorted = lessons.map(\.lesson).sorted {
+        // Continuations keep the ID they had: the best pairs of a lesson of `previous` and a run of the same slot go first.
+        var carried = lessons.map(\.lesson)
+        var taken = Set<String>(), carriedIndices = Set<Int>()
+        var pairs: [(score: (Int, Int, LocalDate), old: String, index: Int)] = []
+        for old in previous {
+            guard let had = old.validity else { continue }
+            let key = slotKey(old.subjectID, old.lessonType, old.weekday, old.start, old.end, old.room, old.building)
+            let step = old.cycleWeeks == nil ? 7 : 14
+            for index in carried.indices where carried[index].cycleWeeks == old.cycleWeeks {
+                let lesson = carried[index]
+                guard let range = lesson.validity,
+                      slotKey(lesson.subjectID, lesson.lessonType, lesson.weekday, lesson.start, lesson.end, lesson.room, lesson.building) == key,
+                      range.start.adding(days: -step) <= had.end, had.start.adding(days: -step) <= range.end else { continue }
+                // A lesson that already took place continues only into a run that goes on from today (the planner joins the two;
+                // a later run would make the weeks between show the lesson).
+                if had.start < today, range.start >= today.adding(days: step) { continue }
+                let overlap = max(range.start, had.start).days(to: min(range.end, had.end))
+                pairs.append(((range.start < today ? 1 : 0, overlap, range.end), old.externalID, index))
+            }
+        }
+        for pair in pairs.sorted(by: { a, b in
+            (a.score.0, a.score.1, a.score.2, b.old, b.index) > (b.score.0, b.score.1, b.score.2, a.old, a.index)
+        })
+            where !taken.contains(pair.old) && !carriedIndices.contains(pair.index) {
+            carried[pair.index].externalID = pair.old
+            taken.insert(pair.old)
+            carriedIndices.insert(pair.index)
+        }
+        // A fresh ID never takes one of `previous`: the planner would read that as the old lesson going on.
+        var used = Set(previous.map(\.externalID))
+        for index in carried.indices where !carriedIndices.contains(index) {
+            var id = carried[index].externalID, counter = 2
+            while used.contains(id) { id = carried[index].externalID + "#\(counter)"; counter += 1 }
+            carried[index].externalID = id
+            used.insert(id)
+        }
+        let sorted = carried.sorted {
             ($0.weekday, $0.start!, $0.end!, $0.validity!.start, $0.externalID) < ($1.weekday, $1.start!, $1.end!, $1.validity!.start, $1.externalID)
         }
-        return (sorted, isAlternating ? SchoolWeekCycle(length: 2, labels: nil, anchorDate: anchor, anchorWeek: 1) : nil)
+        // A cycle found once stays: dropping it would make the past A/B lessons show every week.
+        return (sorted, isAlternating || known != nil ? SchoolWeekCycle(length: 2, labels: nil, anchorDate: anchor, anchorWeek: 1) : nil)
     }
 }
 

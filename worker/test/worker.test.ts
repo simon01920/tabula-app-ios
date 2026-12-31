@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash as nodeHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
-import worker, { ALPHABET, CODE_LENGTH, MAX_ENVELOPE_BYTES, TTL_SECONDS, handle, isEnvelope, newCode } from "../src/index.ts";
+import worker, { ALPHABET, CODE_LENGTH, HSTS, MAX_ENVELOPE_BYTES, TTL_DAYS, TTL_SECONDS, handle, isEnvelope, newCode } from "../src/index.ts";
 import type { Env } from "../src/index.ts";
 import { SCRIPT, STYLE } from "../src/landing.ts";
 
@@ -53,7 +53,7 @@ const post = (body: string, headers: Record<string, string> = {}, ip = "203.0.11
 const get = (path: string, ip = "203.0.113.7") => new Request(`${ORIGIN}${path}`, { headers: { "cf-connecting-ip": ip } });
 const share = (payload: unknown) => JSON.stringify({ v: 1, payload });
 
-test("POST stores a valid envelope under a fresh code with a 30-day TTL; GET returns it", async () => {
+test("POST stores a valid envelope under a fresh code with a 7-day TTL; GET returns it", async () => {
   const { env, puts } = fakeEnv();
   const res = await handle(post(share(ENVELOPE)), env);
   assert.equal(res.status, 201);
@@ -61,7 +61,7 @@ test("POST stores a valid envelope under a fresh code with a 30-day TTL; GET ret
   assert.match(body.code, new RegExp(`^[${ALPHABET}]{${CODE_LENGTH}}$`));
   assert.equal(body.url, `${ORIGIN}/c/${body.code}`);
   assert.ok(Math.abs(Date.parse(body.expiresAt) - (Date.now() + TTL_SECONDS * 1000)) < 5000);
-  assert.deepEqual(puts, [{ key: body.code, value: ENVELOPE, options: { expirationTtl: 30 * 86400 } }]);
+  assert.deepEqual(puts, [{ key: body.code, value: ENVELOPE, options: { expirationTtl: 7 * 86400 } }]);
   assert.equal(res.headers.get("access-control-allow-origin"), null);
 
   const read = await handle(get(`/v1/share/${body.code}`), env);
@@ -219,6 +219,50 @@ test("landing pages: app link carries the code, fragment script, strict CSP, no 
   assert.equal(t.status, 200);
   assert.match(await t.text(), /href="tabula:\/\/import"/);
   assert.equal((await handle(get("/c/../../etc"), env)).status, 404);
+});
+
+test("plain HTTP: GET/HEAD redirect to the same https address, uploads are refused and store nothing (G8)", async () => {
+  const { env, puts } = fakeEnv();
+  const plain = "http://tabula.simondev.app";
+  for (const method of ["GET", "HEAD"]) {
+    const res = await handle(new Request(`${plain}/c/7KX2M9QH?x=1`, { method }), env);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), `${ORIGIN}/c/7KX2M9QH?x=1`);
+    assert.equal(res.headers.get("strict-transport-security"), null); // HSTS over http is ignored by browsers anyway
+  }
+  const read = await handle(new Request(`${plain}/v1/share/22222222`), env);
+  assert.equal(read.status, 301);
+  const upload = await handle(
+    new Request(`${plain}/v1/share`, { method: "POST", body: share(ENVELOPE), headers: { "content-type": "application/json" } }),
+    env,
+  );
+  assert.equal(upload.status, 403);
+  assert.deepEqual(await upload.json(), { error: "https_required" });
+  assert.equal(puts.length, 0);
+});
+
+test("HSTS on every HTTPS answer: API, errors, landing pages, well-known files (G8)", async () => {
+  const { env } = fakeEnv();
+  const answers = [
+    await handle(post(share(ENVELOPE)), env),
+    await handle(post("garbage"), env),
+    await handle(get("/v1/share/22222222"), env),
+    await handle(get("/c/7KX2M9QH"), env),
+    await handle(get("/t"), env),
+    await handle(get("/.well-known/apple-app-site-association"), env),
+    await handle(get("/nothing"), env),
+    await handle(new Request(`${ORIGIN}/v1/share`, { method: "DELETE" }), env),
+  ];
+  for (const res of answers) assert.equal(res.headers.get("strict-transport-security"), HSTS, `${res.status}`);
+  assert.match(HSTS, /^max-age=31536000; includeSubDomains$/);
+});
+
+test("share lifetime is one constant: KV TTL and the landing page text follow TTL_DAYS (G14)", async () => {
+  const { env } = fakeEnv();
+  assert.equal(TTL_SECONDS, TTL_DAYS * 86_400);
+  assert.match(await (await handle(get("/t"), env)).text(), new RegExp(`expire after ${TTL_DAYS} days`));
+  const dir = new URL("../src/", import.meta.url);
+  for (const file of readdirSync(dir)) assert.doesNotMatch(readFileSync(new URL(file, dir), "utf8"), /\b30 days\b/, file);
 });
 
 test("no logging: handler never writes to the console and the source has no console calls", async () => {

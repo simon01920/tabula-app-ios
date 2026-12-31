@@ -322,6 +322,28 @@ footer's view name must match `timetable.view.grid`.
   Apple has no Serbian guide; sr keeps "Фокус". Please check sk and uk on a device.
 - ro: the setup steps use Apple's "Configurări" for the iPhone Settings app; older strings say "Setări" (reviewer decides).
 
+### Privacy texts (2026-12-31)
+2 keys rewritten in English, translations redone for 11 languages (`sr-Latn` derived), all `needs_review`:
+- `settings.backup.footer`: now names grades and absences and says the file is not encrypted (DATA_MAP G5). Terms
+  follow `grades.title` / `settings.absences.title` (sk "známky, absencie", cs "známky, absence").
+- `settings.about.privacy.body`: "if you turn on iCloud sync" became "unless you turn off iCloud sync" (sync is on by
+  default); sk "ak nevypnete … aj vo vašom vlastnom iCloude", cs "pokud nevypnete … i ve vašem vlastním iCloudu".
+- New key `settings.icloud.status.saveRefused` (iCloud refused some records for good, e.g. a managed or child Apple
+  Account), 11 languages model-authored (`sr-Latn` derived), `needs_review`. sk "spravovanom alebo detskom Apple účte".
+
+### Share code lifetime 30 -> 7 days (2026-12-31)
+Owner decision: a timetable share code works for 7 days (worker `TTL_DAYS`). Only the number and its grammar changed in
+4 keys, 12 languages, all `needs_review` (machine-adjusted, no native review): `settings.about.privacy.body`,
+`share.service.notFound`, `share.sheet.code.footer`, `share.sheet.footer.code`, plus their translator comments.
+Grammar points to check: ro "30 de zile" -> "7 zile" (no "de" below 20), pl "po 30 dniach" -> "po 7 dniach" and "przez 7 dni",
+hu "7 napig / 7 nap után", cs/sk "7 dní", uk "7 днів", sr "7 дана" / "7 dana", ja "7日間 / 7日で / 7日です", zh "7 天".
+The 30-day rule for automatic backup copies (`settings.backup.*`) is unrelated and unchanged.
+### AIS / UIS university sync (2026-12-31)
+6 new keys `ais.error.*` (errors of the AiS2 and UIS connection: request not on the read-only list, sign-in ended, system not
+answering, unknown answer, odd/even weeks, signed in as another student or study), model-authored for 11 languages (`sr-Latn` derived), all `needs_review`.
+Check: "odd/even week" uses the words students know (sk "nepárny/párny", cs "lichý/sudý", pl "nieparzysty/parzysty",
+ja "奇数週/偶数週", zh "单周/双周"); "university system" stays generic because the product name differs (AiS2 or UIS).
+
 ### Calendar links that refresh by themselves (2026-12-31)
 57 new keys (`calendarLink.*`, `settings.schoolConnection.title`) and 2 changed (`import.calendar.link.footer`,
 `settings.about.privacy.online`: they no longer promise that a link is never saved), model-authored for 11 languages

@@ -41,7 +41,7 @@ calendar link import). Security: research `privacy/SECURITY_REQUIREMENTS.md` S1,
 - **Replace Link** loads and reads the new link first; the old one is replaced only when that worked, otherwise its real error is shown.
 - **401, 403, 404, 410** → "The link no longer works": the data stays, automatic refresh stops, Settings offers Replace Link and Remove.
 - Locked device in the background: the Keychain item and the protected file cannot be read; the refresh is skipped, not counted. In
-  practice most background runs are skipped (RISKS #127).
+  practice most background runs are skipped (RISKS #128).
 - The question about a much smaller answer is a UIKit alert on the topmost screen (also above a sheet); while it cannot be shown it waits
   and is asked at the next activation.
 
@@ -80,7 +80,7 @@ MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own co
 - USOS: the steps are confirmed at PANS Chełm (its guide) and Vistula (usos-widget); the other USOS members are listed because they run
   USOSweb, and the note says the menu is "usually" the same.
 - SIS and IS MU: a note says the system may refuse requests that do not come from a browser, and to import the file from Safari instead
-  (RISKS #128).
+  (RISKS #129).
 
 ## 6. Secrets and storage
 - The link is a secret (S9, S14): Keychain, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, `kSecAttrSynchronizable` false, no access group;

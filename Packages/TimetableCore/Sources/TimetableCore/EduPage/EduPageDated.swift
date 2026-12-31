@@ -59,12 +59,18 @@ extension EduPageBase {
         case unclear
     }
 
-    /// The items of the class and the user's groups. Items naming only groups the class does not have are left out.
+    /// The items of the class and the user's groups, with the subject named (`subjectID` = name, `nil` when unknown). Items
+    /// naming only groups the class does not have are left out.
     func userItems(_ dated: [EduPageDated], selection: Selection) -> [EduPageDated.Item] {
-        let names = groupNames(classID: selection.classID, chosen: selection.groupIDs)
+        guard let chosen = try? resolve(selection) else { return [] }
+        let names = groupNames(chosen)
         return dated.flatMap(\.items).filter { item in
-            (item.classIDs.isEmpty || item.classIDs.contains(selection.classID))
-                && (item.groupNames.isEmpty || item.groupNames.contains { names.users.contains($0) })
+            (item.classIDs.isEmpty || item.classIDs.contains(chosen.classID))
+                && (item.groupNames.isEmpty || item.groupNames.contains { names.contains($0) })
+        }.map { item in
+            var named = item
+            named.subjectID = subjectName(item.subjectID)
+            return named
         }
     }
 
@@ -75,9 +81,9 @@ extension EduPageBase {
     }
 
     /// Which week of the cycle the dated weeks are, from the lessons that differ between weeks.
-    public func detectWeek(_ dated: [EduPageDated], selection: Selection) -> WeekDetection {
-        let alternating = placements(classID: selection.classID, groupIDs: selection.groupIDs, term: selection.term).lessons
-            .filter { $0.cycleWeeks != nil }
+    public func detectWeek(_ dated: [EduPageDated], selection: Selection, today: LocalDate) -> WeekDetection {
+        guard let chosen = try? resolve(selection) else { return .unclear }
+        let alternating = placements(chosen, term: term(selection, today: today)).lessons.filter { $0.cycleWeeks != nil }
         guard let length = cycleLength, !alternating.isEmpty else { return .notNeeded }
         let weekStart = RotationResolver(scheme: .none, firstWeekday: .monday)
         var votes: [LocalDate: Int] = [:]
@@ -96,23 +102,29 @@ extension EduPageBase {
             if best > 0, score.filter({ $0 == best }).count == 1, let week = score.firstIndex(of: best) { votes[monday] = week }
         }
         guard let first = votes.keys.min() else { return .unclear }
-        let implied = Set(votes.map { monday, week in ((week - 1 - first.days(to: monday) / 7) % length + length) % length + 1 })
-        return implied.count == 1 ? .found(WeekAnchor(date: first, week: implied.first!)) : .unclear
+        let implied = Set(votes.map { monday, week in LocalDate.floorMod(week - 1 - first.days(to: monday) / 7, length) + 1 })
+        if implied.count == 1 { return .found(WeekAnchor(date: first, week: implied.first!)) }
+        // Counting on contradicts the weeks, the printed week number explains all of them (a 53-week year in between): clear
+        // evidence that the school goes by odd/even calendar weeks.
+        let offsets = Set(votes.map { monday, week in LocalDate.floorMod(week - 1 - (monday.isoWeek.week - 1), length) })
+        if offsets.count == 1 { return .found(WeekAnchor(date: first, week: votes[first]!, isoWeekParityOffset: offsets.first!)) }
+        return .unclear
     }
 
     /// `snapshot` (from `snapshot(school:selection:today:)`) with the one-day changes of `range` found in `dated`: against the
     /// weekly lessons, the same period with another subject, teacher, room or length is `modify`, a missing lesson `cancel`, an
     /// extra one `add`. A day without any item is left alone (not published, or a holiday) unless an event covers it; a day with
     /// only events cancels the lessons they cover, the whole day when they cover all of it. Subjects of added lessons join the
-    /// snapshot; items that cannot be placed are counted.
+    /// snapshot; items that cannot be placed are counted. `dates` of the result = the days really read, so a later answer
+    /// without items for a day keeps that day's earlier changes.
     public func addingChanges(_ dated: [EduPageDated], to snapshot: SchoolSnapshot, selection: Selection,
                               range: LocalDateRange) -> (SchoolSnapshot, unreadable: Int) {
         guard let timetable = snapshot.timetable else { return (snapshot, 0) }
         let resolver = RotationResolver(scheme: timetable.weekCycle.map {
-            .weekCycle(WeekCycle(length: $0.length, anchor: .referenceWeek(date: $0.anchorDate, cycleWeek: $0.anchorWeek)))
+            .weekCycle(WeekCycle(length: $0.length, anchor: $0.anchor))
         } ?? .none, firstWeekday: .monday)
         let items = Dictionary(grouping: userItems(dated, selection: selection).filter { range.contains($0.date) }, by: \.date)
-        var changes: [SchoolChange] = [], unreadable = 0, extraSubjects = Set<String>()
+        var changes: [SchoolChange] = [], unreadable = 0, extraSubjects = Set<String>(), read = Set<LocalDate>()
         let known = Set(snapshot.subjects.map(\.externalID))
         func text(_ ids: [String], _ names: [String: String]) -> String? {
             if ids.isEmpty { return "" }
@@ -126,13 +138,14 @@ extension EduPageBase {
                 .sorted { ($0.periodID ?? "", $0.externalID) < ($1.periodID ?? "", $1.externalID) }
             var lessons: [(key: String, item: EduPageDated.Item)] = []
             for item in day where item.kind == .lesson {
-                guard let key = periodKey(item), let subject = item.subjectID, subjects[subject] != nil else { unreadable += 1; continue }
+                guard let key = periodKey(item), item.subjectID != nil else { unreadable += 1; continue }
                 lessons.append((key, item))
             }
             let hasContent = day.contains { $0.kind == .lesson || $0.kind == .cancelled }
             if !hasContent {
                 let events = day.filter { $0.kind == .event }
                 guard !events.isEmpty else { continue }
+                read.insert(date)
                 let covered = base.filter { lesson in
                     guard let period = periods.first(where: { $0.key == lesson.periodID }) else { return false }
                     return events.contains { $0.allDay || ($0.start.map { $0 < period.end } ?? false) && ($0.end.map { $0 > period.start } ?? false) }
@@ -144,6 +157,7 @@ extension EduPageBase {
                 }
                 continue
             }
+            read.insert(date)
             var open = base
             func teacher(_ item: EduPageDated.Item) -> String? { text(item.teacherIDs, teachers) }
             func room(_ item: EduPageDated.Item) -> String? { text(item.classroomIDs, classrooms) }
@@ -193,7 +207,7 @@ extension EduPageBase {
         }
         var result = snapshot
         result.subjects += schoolSubjects(extraSubjects)
-        result.changes = SchoolPart(items: changes, range: range)
+        result.changes = SchoolPart(items: changes, range: range, dates: read)
         return (result, unreadable)
     }
 }

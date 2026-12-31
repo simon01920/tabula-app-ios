@@ -68,7 +68,10 @@ public enum EduPageSignIn {
         guard EduPageJSON.string(root["status"])?.lowercased() == "ok" else {
             let error = [EduPageJSON.string(EduPageJSON.object(root["err"])?["error_id"]), EduPageJSON.string(root["error"])]
                 .compactMap { $0?.lowercased() }.joined(separator: " ")
-            throw error.contains("captcha") ? .captcha : .wrongPassword
+            if error.contains("captcha") { throw .captcha }
+            if error.contains("password") || error.contains("heslo") { throw .wrongPassword }
+            if error.contains("user") || error.contains("meno") || error.contains("name") || error.contains("login") { throw .wrongName }
+            throw .unreadable
         }
         let session = EduPageJSON.text(root["session"]).map(EduPageSecret.init)
         return EduPageJSON.bool(root["need2fa"]) ? .secondFactor(session: session) : .signedIn(session: session)
@@ -130,10 +133,10 @@ public enum EduPageSignIn {
         return body.count < 64 && String(decoding: body, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines) == "notlogged"
     }
 
-    /// Throws `wrongChild` when a page of pupil data names another pupil than `studentID`.
+    /// Throws `wrongChild` when a page of pupil data names another pupil than `studentID`, or none at all.
     static func check(_ data: [String: Any], studentID: String?) throws(EduPageError) {
-        guard let studentID, let found = EduPageJSON.text(data["studentid"]) else { return }
-        if found != studentID { throw .wrongChild }
+        guard let studentID else { return }
+        if EduPageJSON.text(data["studentid"]) != studentID { throw .wrongChild }
     }
 }
 
@@ -174,10 +177,11 @@ public enum EduPageGrades {
         for row in EduPageJSON.objects(data["vsetkyZnamky"]) {
             guard let id = EduPageJSON.text(row["znamkaid"]), seen.insert(id).inserted else { continue }
             let event = EduPageJSON.text(row["udalostid"]).flatMap { events[EduPageJSON.text(row["provider"]) ?? "edupage"]?[$0] } ?? [:]
-            let subject = [EduPageJSON.text(row["predmetid"]), EduPageJSON.text(event["PredmetID"])].compactMap { $0 }.first { $0 != "vsetky" }
-            guard let subject, let date = EduPageJSON.date(row["datum"]), let raw = EduPageJSON.text(row["data"]) else { leftOut += 1; continue }
+            let subjectID = [EduPageJSON.text(row["predmetid"]), EduPageJSON.text(event["PredmetID"])].compactMap { $0 }.first { $0 != "vsetky" }
+            // Without its event the grade's type is unknown: a 3 could be a mark or points.
+            guard let subjectID, let subject = names[subjectID]?.name, let date = EduPageJSON.date(row["datum"]),
+                  let raw = EduPageJSON.text(row["data"]), let type = EduPageJSON.string(event["p_typ_udalosti"]) else { leftOut += 1; continue }
             let weight = EduPageJSON.double(event["p_vaha"]).map { Int(($0 * 5).rounded()) } ?? 100
-            let type = EduPageJSON.string(event["p_typ_udalosti"]) ?? "1"
             var value: Int?
             if type == "1" {
                 value = mark(raw)
@@ -189,20 +193,22 @@ public enum EduPageGrades {
                 }
             }
             let grade = value.map { SchoolGrade(externalID: id, subjectID: subject, title: EduPageJSON.name(event["p_meno"]) ?? "", valueHundredths: $0,
-                                                weightHundredths: weight == 0 ? 100 : weight, date: date) }
+                                                weightHundredths: weight, date: date) }
             guard let grade, Grade.valueRange.contains(grade.valueHundredths), Grade.weightRange.contains(grade.weightHundredths) else {
                 leftOut += 1; continue
             }
-            if names[subject] == nil { names[subject] = SchoolSubject(externalID: subject, name: subject) }
             if type == "1" { marks.append(grade) } else { points.append(grade) }
         }
         let markSubjects = Set(marks.map(\.subjectID))
         let kept = points.filter { !markSubjects.contains($0.subjectID) }
         leftOut += points.count - kept.count
         let grades = marks + kept
-        let used = Set(grades.map(\.subjectID))
-        return Result(grades: grades, subjects: names.values.filter { used.contains($0.externalID) }.sorted { $0.externalID < $1.externalID },
-                      leftOut: leftOut)
+        let usedNames = Set(grades.map(\.subjectID))
+        // A subject's external ID is its name, as in the timetable (EduPage's numbers change between versions).
+        var seenNames = Set<String>()
+        let subjects = names.sorted { $0.key < $1.key }.map(\.value).filter { usedNames.contains($0.name) && seenNames.insert($0.name).inserted }
+            .map { SchoolSubject(externalID: $0.name, name: $0.name, shortName: $0.shortName) }
+        return Result(grades: grades, subjects: subjects, leftOut: leftOut)
     }
 
     /// A plain number in hundredths ("1", "1,5", "1.5", "2 (better)"); `nil` for "2-", words and symbols.
@@ -236,10 +242,9 @@ public enum EduPageHomework {
             guard let id = EduPageJSON.text(row["homeworkid"]), seen.insert(id).inserted, EduPageJSON.string(row["stav"]) != "d" else { continue }
             let parts = (EduPageJSON.string(row["typ"]) ?? "").lowercased().split(separator: "|").map(String.init)
             guard let kind = (parts.reversed().lazy.compactMap(kind).first), let title = EduPageJSON.name(row["name"]) else { leftOut += 1; continue }
-            let subject = EduPageJSON.text(row["predmetid"])
-            if let subject, subjects[subject] == nil {
-                subjects[subject] = SchoolSubject(externalID: subject, name: EduPageJSON.name(row["predmet_meno"]) ?? subject)
-            }
+            // By name, as in the timetable; an item without a subject name has no subject.
+            let subject = EduPageJSON.name(row["predmet_meno"])
+            if let subject, subjects[subject] == nil { subjects[subject] = SchoolSubject(externalID: subject, name: subject) }
             let due = EduPageJSON.date(row["dateto"])
             let notes = EduPageJSON.notes(row["details"])
             switch kind {

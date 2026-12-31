@@ -16,6 +16,8 @@ public enum EduPageError: String, Error, Hashable, Sendable, CaseIterable {
     case tooLarge
     /// The class is not in this timetable any more.
     case classNotFound
+    /// A group the user chose is not in this timetable any more: choose the groups again.
+    case groupsChanged
     /// Sign-in: no account with this name at this school.
     case wrongName
     /// Sign-in: the password is wrong.

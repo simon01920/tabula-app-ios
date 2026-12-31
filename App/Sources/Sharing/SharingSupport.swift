@@ -1,6 +1,6 @@
 // Sharing glue that needs Apple frameworks (Phase 7 H1): the share-service client (URLSession) and the QR renderer
 // (CoreImage). The decisions (links, plan, contract, problems) are pure in TimetableUI/Sharing/ShareFlow.swift.
-// Privacy: an ephemeral session (no cookies, no cache, no credential storage); only the envelope is sent.
+// Privacy: `URLSessionConfiguration.tabula` (ephemeral, no cookies or cache, `User-Agent: Tabula`); only the envelope is sent.
 // APIs: URLSession(configuration: .ephemeral), URLSession.data(for:) (async), URLError codes, CIFilter.qrCodeGenerator()
 //       (CIFilterBuiltins: `message` Data, `correctionLevel` "L"/"M"/"Q"/"H"; iPhoneOS27.0.sdk CIFilterBuiltins.h
 //       `@protocol CIQRCodeGenerator`), CIContext.createCGImage(_:from:). The generator emits one pixel per module; the
@@ -15,15 +15,9 @@ import TimetableUI
 import UIKit
 
 enum ShareServiceClient {
-    private static let session: URLSession = {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.timeoutIntervalForRequest = ShareService.requestTimeout
-        configuration.timeoutIntervalForResource = ShareService.requestTimeout * 2
-        configuration.waitsForConnectivity = false
-        return URLSession(configuration: configuration)
-    }()
+    private static let session = URLSession(configuration: .tabula(timeout: ShareService.requestTimeout))
 
-    /// Stores `envelope` for 30 days and returns its code.
+    /// Stores `envelope` for 7 days and returns its code.
     static func upload(envelope: String) async -> Result<ShortCode, ShareServiceProblem> {
         var request = URLRequest(url: ShareService.uploadURL)
         request.httpMethod = "POST"

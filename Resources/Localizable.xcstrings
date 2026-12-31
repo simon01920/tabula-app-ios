@@ -6343,6 +6343,510 @@
         }
       }
     },
+    "ais.error.notAllowed" : {
+      "comment" : "Error after a request to the university system (AiS2 or UIS) was refused before sending, because it is not on Tabula's read-only list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čte z tvé univerzity jen pevný seznam stránek. Tento požadavek v něm není, proto se nic neodeslalo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula liest von deiner Hochschule nur eine feste Liste von Seiten. Diese Anfrage steht nicht darauf, daher wurde nichts gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula reads only a fixed list of pages from your university. This request is not on it, so nothing was sent."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ne lit qu’une liste fixe de pages de ton université. Cette requête n’y figure pas, donc rien n’a été envoyé."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula csak egy rögzített oldallistát olvas az egyetemed rendszeréből. Ez a kérés nincs rajta, ezért semmi sem lett elküldve."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は大学から決められたページだけを読み込みます。このリクエストはその一覧にないため、何も送信していません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula odczytuje z Twojej uczelni tylko stałą listę stron. Tego żądania na niej nie ma, więc nic nie zostało wysłane."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula citește de la universitatea ta doar o listă fixă de pagini. Această cerere nu este pe ea, așa că nu s-a trimis nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula číta z tvojej univerzity len pevný zoznam stránok. Táto požiadavka v ňom nie je, preto sa nič neodoslalo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula чита са твог универзитета само утврђен списак страница. Овај захтев није на њему, па ништа није послато."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čita sa tvog univerziteta samo utvrđen spisak stranica. Ovaj zahtev nije na njemu, pa ništa nije poslato."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula читає з твого університету лише фіксований список сторінок. Цього запиту в ньому немає, тому нічого не надіслано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 只读取你学校系统中固定列表里的页面。此请求不在列表中，因此没有发送任何内容。"
+          }
+        }
+      }
+    },
+    "ais.error.sessionExpired" : {
+      "comment" : "Error when the session with the university system (AiS2 or UIS) is over; the screen offers a Sign In button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tvé přihlášení do univerzitního systému skončilo. Přihlas se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Anmeldung beim Hochschulsystem ist abgelaufen. Melde dich erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your university sign-in has ended. Sign in again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta connexion au système de l’université a expiré. Reconnecte-toi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetemi bejelentkezésed lejárt. Jelentkezz be újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学システムへのサインインが切れました。もう一度サインインしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twoje logowanie do systemu uczelni wygasło. Zaloguj się ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectarea ta la sistemul universității a expirat. Conectează-te din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tvoje prihlásenie do univerzitného systému skončilo. Prihlás sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Твоја пријава на универзитетски систем је истекла. Пријави се поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tvoja prijava na univerzitetski sistem je istekla. Prijavi se ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Твій вхід до університетської системи завершився. Увійди ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你在学校系统的登录已失效。请重新登录。"
+          }
+        }
+      }
+    },
+    "ais.error.unavailable" : {
+      "comment" : "Error when the university system (AiS2 or UIS) is down or asks to slow down.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systém tvé univerzity právě neodpovídá. Zkus to později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das System deiner Hochschule antwortet gerade nicht. Versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your university's system is not answering right now. Try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le système de ton université ne répond pas pour le moment. Réessaie plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetemed rendszere most nem válaszol. Próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のシステムが現在応答していません。あとでもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "System Twojej uczelni teraz nie odpowiada. Spróbuj później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistemul universității tale nu răspunde acum. Încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systém tvojej univerzity práve neodpovedá. Skús to neskôr."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Систем твог универзитета тренутно не одговара. Покушај поново касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistem tvog univerziteta trenutno ne odgovara. Pokušaj ponovo kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Система твого університету зараз не відповідає. Спробуй пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你学校的系统暂时没有响应。请稍后再试。"
+          }
+        }
+      }
+    },
+    "ais.error.unexpectedAnswer" : {
+      "comment" : "Error when the answer of the university system (AiS2 or UIS) has fields Tabula does not understand; the screen can offer to send a report of the field names.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systém tvé univerzity odpověděl způsobem, který Tabula zatím nezná. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das System deiner Hochschule hat auf eine Weise geantwortet, die Tabula noch nicht kennt. Es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your university's system answered in a way Tabula does not know yet. Nothing was changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le système de ton université a répondu d’une manière que Tabula ne connaît pas encore. Rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetemed rendszere olyan választ adott, amelyet a Tabula még nem ismer. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のシステムから Tabula がまだ知らない形式の応答がありました。何も変更していません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "System Twojej uczelni odpowiedział w sposób, którego Tabula jeszcze nie zna. Nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistemul universității tale a răspuns într-un mod pe care Tabula nu îl cunoaște încă. Nu s-a schimbat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systém tvojej univerzity odpovedal spôsobom, ktorý Tabula ešte nepozná. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Систем твог универзитета је одговорио на начин који Tabula још не познаје. Ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistem tvog univerziteta je odgovorio na način koji Tabula još ne poznaje. Ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Система твого університету відповіла так, як Tabula ще не знає. Нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你学校的系统返回了 Tabula 尚不认识的内容。未作任何更改。"
+          }
+        }
+      }
+    },
+    "ais.error.weekParityNeeded" : {
+      "comment" : "Shown before importing a university timetable with lessons in odd/even weeks; the user then picks which week is odd.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Některé hodiny jsou jen v lichých nebo sudých týdnech. Vyber, který týden je lichý."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Einige Lehrveranstaltungen finden nur in ungeraden oder geraden Wochen statt. Wähle, welche Woche ungerade ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some lessons take place only in odd or even weeks. Choose which week is odd."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Certains cours n’ont lieu que les semaines impaires ou paires. Choisis quelle semaine est impaire."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyes órák csak páratlan vagy páros heteken vannak. Válaszd ki, melyik hét páratlan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "奇数週または偶数週だけの授業があります。どの週が奇数週か選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niektóre zajęcia odbywają się tylko w tygodnie nieparzyste lub parzyste. Wybierz, który tydzień jest nieparzysty."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unele ore au loc doar în săptămânile impare sau pare. Alege care săptămână este impară."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niektoré hodiny sú len v nepárnych alebo párnych týždňoch. Vyber, ktorý týždeň je nepárny."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Неки часови се одржавају само непарним или парним недељама. Изабери која недеља је непарна."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neki časovi se održavaju samo neparnim ili parnim nedeljama. Izaberi koja nedelja je neparna."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Деякі заняття бувають лише в непарні або парні тижні. Вибери, який тиждень непарний."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "部分课程只在单周或双周上。请选择哪一周是单周。"
+          }
+        }
+      }
+    },
+    "ais.error.wrongPerson" : {
+      "comment" : "Error when the university sign-in (AiS2 or UIS) belongs to another person or another study (e.g. a new Master's study) than the saved connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem, nebo připoj nové studium jako nový rozvrh."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du bist als andere Person oder in einem anderen Studium angemeldet als bei dieser Verbindung. Es wurde nichts importiert. Melde dich mit dem richtigen Konto an oder verbinde das neue Studium als neuen Stundenplan."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are signed in as another student or to another study than this connection. Nothing was imported. Sign in with the right account, or connect the new study as a new timetable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu es connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connecte-toi avec le bon compte ou ajoute le nouveau cursus comme nouvel emploi du temps."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egy másik hallgatóként vagy egy másik képzésbe vagy bejelentkezve, mint ami ehhez a kapcsolathoz tartozik. Semmi sem lett importálva. Jelentkezz be a megfelelő fiókkal, vagy kapcsold az új képzést új órarendként."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この接続とは別の学生、または別の課程でサインインしています。何も取り込んでいません。正しいアカウントでサインインするか、新しい課程を新しい時間割として接続してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zalogowano Cię jako innego studenta lub do innych studiów niż w tym połączeniu. Nic nie zostało zaimportowane. Zaloguj się właściwym kontem albo połącz nowe studia jako nowy plan."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ești conectat ca alt student sau la alt program de studii decât această conexiune. Nu s-a importat nimic. Conectează-te cu contul corect sau adaugă noul program ca orar nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toto prihlásenie patrí inej osobe alebo inému štúdiu, než má toto prepojenie. Nič sa neimportovalo. Prihlás sa správnym účtom alebo pripoj nové štúdium ako nový rozvrh."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријављен си као други студент или на друге студије него што има ова веза. Ништа није увезено. Пријави се правим налогом или повежи нове студије као нови распоред."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijavljen si kao drugi student ili na druge studije nego što ima ova veza. Ništa nije uvezeno. Prijavi se pravim nalogom ili poveži nove studije kao novi raspored."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ти увійшов як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійди з правильним обліковим записом або підключи нове навчання як новий розклад."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你登录的是另一名学生或另一个学业，与此连接不符。未导入任何内容。请用正确的账户登录，或将新学业作为新课表连接。"
+          }
+        }
+      }
+    },
     "alarm.button.done" : {
       "comment" : "Secondary button of a loud alarm (full-screen alarm) for a task or exam reminder: marks the item as done. Very short.",
       "extractionState" : "manual",
@@ -50527,6 +51031,90 @@
         }
       }
     },
+    "edupage.error.groupsChanged" : {
+      "comment" : "EduPage: a group the user chose (for example 1st group, ethics) is no longer in the school's timetable; the user picks the groups again. Group = part of a class (Slovak: skupina).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupiny vaší třídy se ve škole změnily. Vyberte své skupiny znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Gruppen deiner Klasse haben sich an der Schule geändert. Wähle deine Gruppen erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The groups of your class have changed at school. Choose your groups again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les groupes de ta classe ont changé à l’école. Choisis à nouveau tes groupes."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az osztályod csoportjai megváltoztak az iskolában. Válaszd ki újra a csoportjaidat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校でクラスのグループが変わりました。グループをもう一度選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupy twojej klasy zmieniły się w szkole. Wybierz swoje grupy ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupele clasei tale s-au schimbat la școală. Alege din nou grupele tale."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupiny vašej triedy sa v škole zmenili. Vyberte svoje skupiny znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Групе вашег одељења су се у школи промениле. Поново изаберите своје групе."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupe vašeg odeljenja su se u školi promenile. Ponovo izaberite svoje grupe."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Групи вашого класу в закладі змінилися. Виберіть свої групи знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你班级的分组在学校发生了变化。请重新选择你的分组。"
+          }
+        }
+      }
+    },
     "edupage.error.invalidSchool" : {
       "comment" : "EduPage connection error: the school field is not an EduPage school name or address. 'myschool' is an example name; keep it as it is.",
       "extractionState" : "manual",
@@ -90133,6 +90721,1980 @@
         }
       }
     },
+    "mais.error.choiceGone" : {
+      "comment" : "MAIS refresh error: the saved faculty, term, programme, year or group no longer exists.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložená volba už není nabízena. Vyberte znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine gespeicherte Auswahl wird nicht mehr angeboten. Wähle neu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your saved choice is no longer offered. Choose again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre choix enregistré n’est plus proposé. Choisissez à nouveau."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A mentett választás már nem elérhető. Válassz újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "保存した選択はもう提供されていません。もう一度選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapisany wybór nie jest już dostępny. Wybierz ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alegerea salvată nu mai este oferită. Alege din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložená voľba sa už neponúka. Vyberte znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сачувани избор се више не нуди. Изаберите поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sačuvani izbor se više ne nudi. Izaberite ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Збережений вибір більше не пропонується. Виберіть знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你保存的选择已不再提供。请重新选择。"
+          }
+        }
+      }
+    },
+    "mais.error.damaged" : {
+      "comment" : "MAIS import error: the exported calendar is cut off or malformed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendář od univerzity je poškozený."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Kalender der Hochschule ist beschädigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar from the university is damaged."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le calendrier de l’université est endommagé."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetemtől kapott naptár sérült."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のカレンダーが破損しています。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendarz od uczelni jest uszkodzony."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calendarul primit de la universitate este deteriorat."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendár od univerzity je poškodený."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар са универзитета је оштећен."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalendar sa univerziteta je oštećen."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Календар від університету пошкоджений."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "来自大学的日历已损坏。"
+          }
+        }
+      }
+    },
+    "mais.error.emptyAnswer" : {
+      "comment" : "MAIS import error: the server answered with nothing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server univerzity poslal prázdnou odpověď. Zkuste to později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Server der Hochschule hat eine leere Antwort gesendet. Versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The university's server sent an empty answer. Try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le serveur de l’université a envoyé une réponse vide. Réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetem szervere üres választ küldött. Próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のサーバーから空の応答が返されました。あとでもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serwer uczelni wysłał pustą odpowiedź. Spróbuj później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serverul universității a trimis un răspuns gol. Încearcă mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server univerzity poslal prázdnu odpoveď. Skúste to neskôr."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сервер универзитета је послао празан одговор. Покушајте касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server univerziteta je poslao prazan odgovor. Pokušajte kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сервер університету надіслав порожню відповідь. Спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学服务器返回了空响应。请稍后再试。"
+          }
+        }
+      }
+    },
+    "mais.error.emptyTimetable" : {
+      "comment" : "MAIS import error: the exported calendar contains no lessons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh pro tuto volbu nemá žádné hodiny."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Stundenplan für diese Auswahl hat keine Stunden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timetable for this choice has no lessons."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps de ce choix ne contient aucun cours."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ehhez a választáshoz nincs óra az órarendben."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この選択の時間割には授業がありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan dla tego wyboru nie ma zajęć."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul pentru această alegere nu are ore."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh pre túto voľbu nemá žiadne hodiny."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред за овај избор нема часова."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored za ovaj izbor nema časova."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У розкладі для цього вибору немає занять."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此选择的课表中没有课程。"
+          }
+        }
+      }
+    },
+    "mais.error.groupNeeded" : {
+      "comment" : "MAIS import: the exported calendar contains several study groups or sub-groups and the user has not chosen theirs yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento rozvrh má více skupin. Nejprve si vyberte svou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Stundenplan hat mehrere Gruppen. Wähle zuerst deine."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This timetable has several groups. Choose yours first."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet emploi du temps comporte plusieurs groupes. Choisissez d’abord le vôtre."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ebben az órarendben több csoport van. Előbb válaszd ki a sajátodat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この時間割には複数のグループがあります。先に自分のグループを選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten plan ma kilka grup. Najpierw wybierz swoją."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest orar are mai multe grupe. Alege-o mai întâi pe a ta."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento rozvrh má viac skupín. Najprv si vyberte svoju."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај распоред има више група. Прво изаберите своју."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj raspored ima više grupa. Prvo izaberite svoju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У цьому розкладі кілька груп. Спершу виберіть свою."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此课表包含多个组。请先选择你的组。"
+          }
+        }
+      }
+    },
+    "mais.error.noTimetable" : {
+      "comment" : "MAIS import error: the university's portal has no public timetable page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato univerzita nezveřejňuje rozvrh v MAIS."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Hochschule veröffentlicht ihren Stundenplan nicht in MAIS."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This university does not publish its timetable in MAIS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette université ne publie pas son emploi du temps dans MAIS."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az egyetem nem teszi közzé az órarendjét a MAIS-ban."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この大学は MAIS で時間割を公開していません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta uczelnia nie publikuje planu zajęć w MAIS."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această universitate nu își publică orarul în MAIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto univerzita nezverejňuje rozvrh v MAIS."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај универзитет не објављује распоред у MAIS-у."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj univerzitet ne objavljuje raspored u MAIS-u."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цей університет не публікує розклад у MAIS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这所大学未在 MAIS 中公开课表。"
+          }
+        }
+      }
+    },
+    "mais.error.notACalendar" : {
+      "comment" : "MAIS import error: the export answer is not an iCalendar file.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzita poslala webovou stránku místo kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Hochschule hat eine Webseite statt eines Kalenders gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The university sent a web page instead of a calendar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’université a envoyé une page web au lieu d’un calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetem naptár helyett weboldalt küldött."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学からカレンダーではなく Web ページが送られました。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uczelnia wysłała stronę internetową zamiast kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitatea a trimis o pagină web în loc de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzita poslala webovú stránku namiesto kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Универзитет је послао веб-страницу уместо календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzitet je poslao veb-stranicu umesto kalendara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Університет надіслав вебсторінку замість календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学发送的是网页，而不是日历。"
+          }
+        }
+      }
+    },
+    "mais.error.notAllowed" : {
+      "comment" : "MAIS error: a request or redirect outside the allowed read-only addresses was refused.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula tuto adresu neotevírá."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula öffnet diese Adresse nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula does not open this address."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’ouvre pas cette adresse."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem nyitja meg ezt a címet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula はこのアドレスを開きません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie otwiera tego adresu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu deschide această adresă."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula túto adresu neotvára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не отвара ову адресу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ne otvara ovu adresu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не відкриває цю адресу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 不会打开此地址。"
+          }
+        }
+      }
+    },
+    "mais.error.notSupportedYet" : {
+      "comment" : "MAIS error: grades or exam pages are not supported yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tuto stránku MAIS Tabula zatím neumí přečíst."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula kann diese MAIS-Seite noch nicht lesen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula cannot read this MAIS page yet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ne sait pas encore lire cette page MAIS."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula ezt a MAIS oldalt még nem tudja beolvasni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula はこの MAIS ページをまだ読み取れません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie potrafi jeszcze odczytać tej strony MAIS."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu poate citi încă această pagină MAIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Túto stránku MAIS Tabula zatiaľ nevie prečítať."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula још не уме да прочита ову страницу MAIS-а."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula još ne ume da pročita ovu stranicu MAIS-a."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula поки не вміє читати цю сторінку MAIS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 暂时无法读取此 MAIS 页面。"
+          }
+        }
+      }
+    },
+    "mais.error.notYourData" : {
+      "comment" : "MAIS error: a signed-in page does not show the connected student's name, or shows someone else's.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na stránce není vidět, že je vaše, proto ji Tabula nečetla."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Seite zeigt nicht, dass sie deine ist, daher hat Tabula sie nicht gelesen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This page does not show that it is yours, so Tabula did not read it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このページがあなたのものだと確認できないため、Tabula は読み取りませんでした。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta strona nie pokazuje, że należy do Ciebie, więc Tabula jej nie odczytała."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pagina nu arată că este a ta, așa că Tabula nu a citit-o."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na stránke nie je vidieť, že je vaša, preto ju Tabula nečítala."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "На страници се не види да је ваша, па је Tabula није прочитала."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "На сторінці не видно, що вона ваша, тому Tabula її не прочитала."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此页面未显示属于你，因此 Tabula 没有读取它。"
+          }
+        }
+      }
+    },
+    "mais.error.nothingOffered" : {
+      "comment" : "MAIS import error: a picker (faculty, term, programme, year) has no options.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zatím tu není z čeho vybírat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hier gibt es noch nichts zur Auswahl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is nothing to choose here yet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il n’y a encore rien à choisir ici."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Itt még nincs miből választani."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ここにはまだ選べる項目がありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na razie nie ma tu nic do wyboru."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deocamdată nu ai din ce alege aici."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zatiaľ tu nie je z čoho vyberať."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овде још нема шта да се изабере."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovde još nema šta da se izabere."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Тут поки нічого вибрати."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这里暂时没有可选项。"
+          }
+        }
+      }
+    },
+    "mais.error.pageChanged" : {
+      "comment" : "MAIS import error: the page structure is not recognised (probably a MAIS update).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stránka MAIS vypadá jinak, než ji Tabula zná. Mohla ji změnit aktualizace."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die MAIS-Seite sieht anders aus, als Tabula sie kennt. Ein Update hat sie vielleicht geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The MAIS page looks different from what Tabula knows. An update may have changed it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La page MAIS ne ressemble pas à celle que connaît Tabula. Une mise à jour l’a peut-être modifiée."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A MAIS oldal másképp néz ki, mint ahogy a Tabula ismeri. Egy frissítés megváltoztathatta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS のページが Tabula の知っている形と異なります。アップデートで変更された可能性があります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Strona MAIS wygląda inaczej, niż zna ją Tabula. Mogła ją zmienić aktualizacja."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pagina MAIS arată altfel decât o cunoaște Tabula. Poate a schimbat-o o actualizare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stránka MAIS vyzerá inak, než ju Tabula pozná. Mohla ju zmeniť aktualizácia."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Страница MAIS изгледа другачије него што је Tabula зна. Можда ју је променило ажурирање."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stranica MAIS izgleda drugačije nego što je Tabula zna. Možda ju je promenilo ažuriranje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сторінка MAIS виглядає інакше, ніж її знає Tabula. Можливо, її змінило оновлення."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "该 MAIS 页面与 Tabula 已知的样子不同，可能已被更新修改。"
+          }
+        }
+      }
+    },
+    "mais.error.sessionExpired" : {
+      "comment" : "MAIS error: the signed-in session expired.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlášení do MAIS skončilo. Přihlaste se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine MAIS-Anmeldung ist abgelaufen. Melde dich erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your MAIS sign-in has ended. Sign in again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre connexion à MAIS a expiré. Reconnectez-vous."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A MAIS-bejelentkezés lejárt. Jelentkezz be újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS のサインインが終了しました。もう一度サインインしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Logowanie do MAIS wygasło. Zaloguj się ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectarea la MAIS a expirat. Conectează-te din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihlásenie do MAIS skončilo. Prihláste sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријава у MAIS је истекла. Пријавите се поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijava u MAIS je istekla. Prijavite se ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вхід до MAIS завершився. Увійдіть знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的 MAIS 登录已过期。请重新登录。"
+          }
+        }
+      }
+    },
+    "mais.error.tooLarge" : {
+      "comment" : "MAIS import error: the answer exceeds a size limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpověď univerzity je příliš velká."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Antwort der Hochschule ist zu groß."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The answer from the university is too large."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La réponse de l’université est trop volumineuse."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetem válasza túl nagy."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学からの応答が大きすぎます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpowiedź uczelni jest za duża."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Răspunsul universității este prea mare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpoveď univerzity je príliš veľká."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Одговор универзитета је превелик."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odgovor univerziteta je prevelik."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відповідь університету завелика."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学的响应过大。"
+          }
+        }
+      }
+    },
+    "mais.error.unavailable" : {
+      "comment" : "MAIS error: the server answered with an error status.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server univerzity je teď nedostupný. Zkuste to později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Server der Hochschule ist gerade nicht erreichbar. Versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The university's server is not available right now. Try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le serveur de l’université n’est pas disponible pour le moment. Réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetem szervere most nem érhető el. Próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のサーバーは現在利用できません。あとでもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serwer uczelni jest teraz niedostępny. Spróbuj później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serverul universității nu este disponibil acum. Încearcă mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server univerzity je teraz nedostupný. Skúste to neskôr."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сервер универзитета тренутно није доступан. Покушајте касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server univerziteta trenutno nije dostupan. Pokušajte kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сервер університету зараз недоступний. Спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学服务器暂时不可用。请稍后再试。"
+          }
+        }
+      }
+    },
+    "mais.notice.leftOut" : {
+      "comment" : "MAIS notice: grade or exam rows that could not be read (plural on the count).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld řádky nešly přečíst a byly vynechány."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld řádku nešlo přečíst a bylo vynecháno."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld řádek nešel přečíst a byl vynechán."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld řádků nešlo přečíst a bylo vynecháno."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Zeile konnte nicht gelesen werden und wurde ausgelassen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Zeilen konnten nicht gelesen werden und wurden ausgelassen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld row could not be read and was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rows could not be read and were left out."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ligne n’a pas pu être lue et a été ignorée."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lignes n’ont pas pu être lues et ont été ignorées."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld sort nem sikerült beolvasni, kimaradt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld sort nem sikerült beolvasni, kimaradtak."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "読み取れなかった %lld 行を除外しました。"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Nie udało się odczytać %lld wierszy; pominięto je."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Nie udało się odczytać %lld wierszy; pominięto je."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Nie udało się odczytać %lld wiersza; pominięto go."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Nie udało się odczytać %lld wiersza; pominięto je."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld rânduri nu au putut fi citite și au fost omise."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld rând nu a putut fi citit și a fost omis."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de rânduri nu au putut fi citite și au fost omise."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld riadky sa nedali prečítať a boli vynechané."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld riadka sa nedalo prečítať a bolo vynechaných."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld riadok sa nedal prečítať a bol vynechaný."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld riadkov sa nedalo prečítať a bolo vynechaných."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld реда нису могла да се прочитају и изостављена су."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ред није могао да се прочита и изостављен је."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld редова није могло да се прочита и изостављено је."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld reda nisu mogla da se pročitaju i izostavljena su."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld red nije mogao da se pročita i izostavljen je."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld redova nije moglo da se pročita i izostavljeno je."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Не вдалося прочитати %lld рядки, їх пропущено."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Не вдалося прочитати %lld рядків, їх пропущено."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Не вдалося прочитати %lld рядок, його пропущено."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Не вдалося прочитати %lld рядка, їх пропущено."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "有 %lld 行无法读取，已略过。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mais.step.faculty" : {
+      "comment" : "MAIS timetable picker title: the faculty.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fakulta"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fakultät"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faculty"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Faculté"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学部"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wydział"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Facultate"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fakulta"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Факултет"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fakultet"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Факультет"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学院"
+          }
+        }
+      }
+    },
+    "mais.step.groups" : {
+      "comment" : "MAIS timetable picker title: study groups (several may be chosen).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupiny"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gruppen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groups"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Groupes"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Csoportok"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "グループ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupy"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupe"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupiny"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Групе"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupe"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Групи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "小组"
+          }
+        }
+      }
+    },
+    "mais.step.programme" : {
+      "comment" : "MAIS timetable picker title: the study programme.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Studijní program"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Studiengang"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study Programme"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Programme d’études"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szak"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "専攻"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kierunek studiów"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Program de studii"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Študijný program"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Студијски програм"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Studijski program"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Освітня програма"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "专业"
+          }
+        }
+      }
+    },
+    "mais.step.term" : {
+      "comment" : "MAIS timetable picker title: the term (semester).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Období"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semester"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Term"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semestre"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Félév"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学期"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semestr"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semestru"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obdobie"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Семестар"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semestar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Семестр"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学期"
+          }
+        }
+      }
+    },
+    "mais.step.year" : {
+      "comment" : "MAIS timetable picker title: the year of study.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ročník"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Studienjahr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Year"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Année"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Évfolyam"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学年"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rok"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "An"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ročník"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Година"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Godina"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Курс"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "年级"
+          }
+        }
+      }
+    },
     "now.marker" : {
       "comment" : "The highlighter marker on the lesson happening right now (Today, timetable cells, widgets). Shown in capitals by the app; VoiceOver reads it as written. One short word.",
       "extractionState" : "manual",
@@ -122431,86 +124993,170 @@
         }
       }
     },
-    "schoolSync.error.suspiciousAnswer" : {
-      "comment" : "School timetable sync: the new answer has no lessons or less than half of the previous ones; the user must confirm before lessons are removed.",
+    "schoolSync.error.noLessons" : {
+      "comment" : "School timetable sync: the school's answer has no lessons at all (on the first connection, or the school emptied it); the user may confirm.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola poslala mnohem méně hodin než minule, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte rozvrh své školy."
+            "value" : "Rozvrh ze školy nemá žádné hodiny. Zkontrolujte, zda jste vybrali správnou třídu, nebo ho přesto použijte."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Schule hat viel weniger Stunden als beim letzten Mal gesendet, daher wurde nichts geändert. Prüfe den Stundenplan deiner Schule, bevor du ihn trotzdem übernimmst."
+            "value" : "Der Stundenplan der Schule enthält keine Stunden. Prüfe, ob du die richtige Klasse gewählt hast, oder übernimm ihn trotzdem."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The school sent far fewer lessons than last time, so nothing was changed. Check the timetable of your school before you apply it anyway."
+            "value" : "The timetable from the school has no lessons. Check that you chose the right class, or apply it anyway."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’école a envoyé beaucoup moins de cours que la dernière fois, rien n’a donc été modifié. Vérifie l’emploi du temps de ton école avant de l’appliquer quand même."
+            "value" : "L’emploi du temps de l’école ne contient aucun cours. Vérifie que tu as choisi la bonne classe, ou applique-le quand même."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az iskola sokkal kevesebb órát küldött, mint legutóbb, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az iskolád órarendjét."
+            "value" : "Az iskola órarendjében nincs egyetlen óra sem. Ellenőrizd, hogy a jó osztályt választottad-e, vagy alkalmazd mégis."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校から届いた授業が前回よりかなり少ないため、何も変更していません。それでも適用する前に、学校の時間割を確認してください。"
+            "value" : "学校の時間割に授業がありません。正しいクラスを選んだか確認するか、このまま適用してください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Szkoła wysłała dużo mniej lekcji niż ostatnio, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź plan lekcji swojej szkoły."
+            "value" : "Plan lekcji ze szkoły nie zawiera żadnych lekcji. Sprawdź, czy wybrano właściwą klasę, albo mimo to go zastosuj."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Școala a trimis mult mai puține ore decât data trecută, așa că nu s-a schimbat nimic. Verifică orarul școlii tale înainte să îl aplici totuși."
+            "value" : "Orarul de la școală nu are nicio oră. Verifică dacă ai ales clasa potrivită sau aplică-l totuși."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola poslala oveľa menej hodín ako minule, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte rozvrh svojej školy."
+            "value" : "Rozvrh zo školy nemá žiadne hodiny. Skontrolujte, či ste vybrali správnu triedu, alebo ho aj tak použite."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Школа је послала много мање часова него прошли пут, па ништа није промењено. Проверите распоред своје школе пре него што га ипак примените."
+            "value" : "Распоред из школе нема ниједан час. Проверите да ли сте изабрали право одељење или га ипак примените."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola je poslala mnogo manje časova nego prošli put, pa ništa nije promenjeno. Proverite raspored svoje škole pre nego što ga ipak primenite."
+            "value" : "Raspored iz škole nema nijedan čas. Proverite da li ste izabrali pravo odeljenje ili ga ipak primenite."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Заклад надіслав набагато менше уроків, ніж минулого разу, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте розклад свого закладу."
+            "value" : "У розкладі від закладу немає жодного уроку. Перевірте, чи вибрано правильний клас, або все одно застосуйте його."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校发送的课程比上次少很多，因此没有做任何更改。若仍要应用，请先查看你学校的课表。"
+            "value" : "学校的课表中没有任何课程。请确认选择了正确的班级，或仍然应用它。"
+          }
+        }
+      }
+    },
+    "schoolSync.error.suspiciousAnswer" : {
+      "comment" : "School sync: lessons, grades, homework or tests: less than half of the previous ones are left, or more than half are gone. The user must confirm before data is removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola poslala mnohem méně než minule nebo je většina údajů nová, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte údaje ve své škole."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Schule hat viel weniger als beim letzten Mal gesendet oder das meiste ist neu, daher wurde nichts geändert. Prüfe die Daten bei deiner Schule, bevor du sie trotzdem übernimmst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school sent much less than last time, or most of it is new, so nothing was changed. Check the data at your school before you apply it anyway."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifie les données de ton école avant de les appliquer quand même."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola sokkal kevesebbet küldött, mint legutóbb, vagy az adatok többsége új, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az adatokat az iskoládnál."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校から届いた内容が前回よりかなり少ないか、ほとんどが新しいため、何も変更していません。それでも適用する前に、学校のデータを確認してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła wysłała dużo mniej niż ostatnio albo większość danych jest nowa, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź dane w swojej szkole."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala a trimis mult mai puțin decât data trecută sau majoritatea datelor sunt noi, așa că nu s-a schimbat nimic. Verifică datele la școala ta înainte să le aplici totuși."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola poslala oveľa menej ako minule alebo je väčšina údajov nová, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje vo svojej škole."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа је послала много мање него прошли пут или је већина података нова, па ништа није промењено. Проверите податке у својој школи пре него што их ипак примените."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola je poslala mnogo manje nego prošli put ili je većina podataka nova, pa ništa nije promenjeno. Proverite podatke u svojoj školi pre nego što ih ipak primenite."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Заклад надіслав набагато менше, ніж минулого разу, або більшість даних нові, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте дані у своєму закладі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校发送的内容比上次少很多，或大部分是新的，因此没有做任何更改。若仍要应用，请先查看你学校的数据。"
           }
         }
       }
@@ -123020,85 +125666,85 @@
       }
     },
     "settings.about.privacy.body" : {
-      "comment" : "Short privacy summary. Must stay accurate: share codes store a copy of the timetable on the share server for 30 days (worker TTL_SECONDS).",
+      "comment" : "Short privacy summary. Must stay accurate: iCloud sync is on by default; share codes store a copy of the timetable on the share server for 7 days (worker TTL_SECONDS).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše rozvrhy zůstávají ve vašem zařízení a, pokud zapnete synchronizaci iCloud, ve vašem vlastním iCloudu. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."
+            "value" : "Vaše rozvrhy zůstávají ve vašem zařízení a, pokud nevypnete synchronizaci iCloud, i ve vašem vlastním iCloudu. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 7 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Stundenpläne bleiben auf deinem Gerät und, wenn du die iCloud-Synchronisierung einschaltest, in deiner eigenen iCloud. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."
+            "value" : "Deine Stundenpläne bleiben auf deinem Gerät und, solange du die iCloud-Synchronisierung nicht ausschaltest, in deiner eigenen iCloud. Wenn du einen Stundenplan mit einem Code teilst, wird 7 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your timetables stay on your device and, if you turn on iCloud sync, in your own iCloud. When you share a timetable with a code, a copy is kept on Tabula's share server for 30 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."
+            "value" : "Your timetables stay on your device and, unless you turn off iCloud sync, in your own iCloud. When you share a timetable with a code, a copy is kept on Tabula's share server for 7 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos emplois du temps restent sur votre appareil et, si vous activez la synchronisation iCloud, dans votre propre iCloud. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 30 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."
+            "value" : "Vos emplois du temps restent sur votre appareil et, sauf si vous désactivez la synchronisation iCloud, dans votre propre iCloud. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 7 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az órarendjeid az eszközödön maradnak, és ha bekapcsolod az iCloud-szinkronizálást, a saját iCloudodban. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."
+            "value" : "Az órarendjeid az eszközödön maradnak, és ha nem kapcsolod ki az iCloud-szinkronizálást, a saját iCloudodban is. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 7 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "時間割はあなたのデバイスに保存され、iCloud同期をオンにした場合はあなた自身のiCloudにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"
+            "value" : "時間割はあなたのデバイスに保存され、iCloud同期をオフにしない限り、あなた自身のiCloudにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに7日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Twoje plany pozostają na Twoim urządzeniu, a jeśli włączysz synchronizację iCloud, także w Twoim własnym iCloud. Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 30 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."
+            "value" : "Twoje plany pozostają na Twoim urządzeniu, a jeśli nie wyłączysz synchronizacji iCloud, także w Twoim własnym iCloud. Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 7 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Orarele tale rămân pe dispozitivul tău și, dacă activezi sincronizarea iCloud, în propriul tău iCloud. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."
+            "value" : "Orarele tale rămân pe dispozitivul tău și, dacă nu dezactivezi sincronizarea iCloud, în propriul tău iCloud. Când partajezi un orar cu un cod, o copie este păstrată 7 zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše rozvrhy zostávajú vo vašom zariadení a, ak zapnete synchronizáciu iCloud, vo vašom vlastnom iCloude. Keď zdieľate rozvrh pomocou kódu, kópia sa 30 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy."
+            "value" : "Vaše rozvrhy zostávajú vo vašom zariadení a, ak nevypnete synchronizáciu iCloud, aj vo vašom vlastnom iCloude. Keď zdieľate rozvrh pomocou kódu, kópia sa 7 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ваши распореди остају на вашем уређају и, ако укључите iCloud синхронизацију, у вашем сопственом iCloud-у. Када делите распоред помоћу кода, копија се 30 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."
+            "value" : "Ваши распореди остају на вашем уређају и, ако не искључите iCloud синхронизацију, у вашем сопственом iCloud-у. Када делите распоред помоћу кода, копија се 7 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaši rasporedi ostaju na vašem uređaju i, ako uključite iCloud sinhronizaciju, u vašem sopstvenom iCloud-u. Kada delite raspored pomoću koda, kopija se 30 dana čuva na Tabula serveru za deljenje, a zatim se uklanja. Tabula nema naloge, praćenje, analitiku ni reklame."
+            "value" : "Vaši rasporedi ostaju na vašem uređaju i, ako ne isključite iCloud sinhronizaciju, u vašem sopstvenom iCloud-u. Kada delite raspored pomoću koda, kopija se 7 dana čuva na Tabula serveru za deljenje, a zatim se uklanja. Tabula nema naloge, praćenje, analitiku ni reklame."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ваші розклади залишаються на вашому пристрої, а якщо ви ввімкнете синхронізацію iCloud, то й у вашому власному iCloud. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."
+            "value" : "Ваші розклади залишаються на вашому пристрої, а якщо ви не вимкнете синхронізацію iCloud, то й у вашому власному iCloud. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 7 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "你的课表保存在你的设备上；如果开启 iCloud 同步，也会保存在你自己的 iCloud 中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"
+            "value" : "你的课表保存在你的设备上；除非你关闭 iCloud 同步，否则也会保存在你自己的 iCloud 中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 7 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"
           }
         }
       }
@@ -126464,85 +129110,85 @@
       }
     },
     "settings.backup.footer" : {
-      "comment" : "Footer under Export Backup / Restore from Backup….",
+      "comment" : "Footer under Export Backup / Restore from Backup…. Must stay accurate (DATA_MAP G5): the file also contains grades and absences, and it is not encrypted.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Záloha obsahuje vaše rozvrhy, předměty, hodiny, úkoly, písemky, připomínky a nastavení. Připojené soubory (fotky, dokumenty, hlasové poznámky) v ní nejsou."
+            "value" : "Záloha obsahuje vaše rozvrhy, předměty, hodiny, úkoly, písemky, známky, absence, připomínky a nastavení. Připojené soubory (fotky, dokumenty, hlasové poznámky) v ní nejsou. Soubor není zašifrovaný: přečíst ho může každý, kdo ho má, proto ho uložte na bezpečné místo."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Backup enthält deine Stundenpläne, Fächer, Stunden, Aufgaben, Prüfungen, Erinnerungen und Einstellungen. Angehängte Dateien (Fotos, Dokumente, Sprachnotizen) sind nicht enthalten."
+            "value" : "Ein Backup enthält deine Stundenpläne, Fächer, Stunden, Aufgaben, Prüfungen, Noten, Fehlzeiten, Erinnerungen und Einstellungen. Angehängte Dateien (Fotos, Dokumente, Sprachnotizen) sind nicht enthalten. Die Datei ist nicht verschlüsselt: Jeder, der sie hat, kann sie lesen. Bewahre sie deshalb an einem sicheren Ort auf."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A backup contains your timetables, subjects, lessons, tasks, exams, reminders and settings. Attachment files (photos, documents, voice notes) are not included."
+            "value" : "A backup contains your timetables, subjects, lessons, tasks, exams, grades, absences, reminders and settings. Attachment files (photos, documents, voice notes) are not included. The file is not encrypted: anyone who has it can read it, so keep it in a safe place."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une sauvegarde contient vos emplois du temps, matières, cours, devoirs, examens, rappels et réglages. Les pièces jointes (photos, documents, mémos vocaux) ne sont pas incluses."
+            "value" : "Une sauvegarde contient vos emplois du temps, matières, cours, devoirs, examens, notes, absences, rappels et réglages. Les pièces jointes (photos, documents, mémos vocaux) ne sont pas incluses. Le fichier n’est pas chiffré : toute personne qui l’a peut le lire, alors conservez-le en lieu sûr."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A mentés tartalmazza az órarendjeidet, tantárgyaidat, óráidat, feladataidat, vizsgáidat, emlékeztetőidet és beállításaidat. A csatolt fájlok (fotók, dokumentumok, hangjegyzetek) nincsenek benne."
+            "value" : "A mentés tartalmazza az órarendjeidet, tantárgyaidat, óráidat, feladataidat, vizsgáidat, jegyeidet, hiányzásaidat, emlékeztetőidet és beállításaidat. A csatolt fájlok (fotók, dokumentumok, hangjegyzetek) nincsenek benne. A fájl nincs titkosítva: bárki elolvashatja, akinél megvan, ezért tartsd biztonságos helyen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "バックアップには、時間割、科目、授業、課題、試験、リマインダー、設定が含まれます。添付ファイル（写真、書類、ボイスメモ）は含まれません。"
+            "value" : "バックアップには、時間割、科目、授業、課題、試験、成績、欠席、リマインダー、設定が含まれます。添付ファイル（写真、書類、ボイスメモ）は含まれません。ファイルは暗号化されていないため、持っている人は誰でも読むことができます。安全な場所に保管してください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kopia zapasowa zawiera Twoje plany lekcji, przedmioty, lekcje, zadania, sprawdziany, przypomnienia i ustawienia. Załączone pliki (zdjęcia, dokumenty, notatki głosowe) nie są w niej uwzględnione."
+            "value" : "Kopia zapasowa zawiera Twoje plany lekcji, przedmioty, lekcje, zadania, sprawdziany, oceny, nieobecności, przypomnienia i ustawienia. Załączone pliki (zdjęcia, dokumenty, notatki głosowe) nie są w niej uwzględnione. Plik nie jest zaszyfrowany: każdy, kto go ma, może go odczytać, więc przechowuj go w bezpiecznym miejscu."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un backup conține orarele, materiile, orele, temele, examenele, mementourile și setările tale. Fișierele atașate (poze, documente, note vocale) nu sunt incluse."
+            "value" : "Un backup conține orarele, materiile, orele, temele, examenele, notele, absențele, mementourile și setările tale. Fișierele atașate (poze, documente, note vocale) nu sunt incluse. Fișierul nu este criptat: oricine îl are îl poate citi, așa că păstrează-l într-un loc sigur."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Záloha obsahuje vaše rozvrhy, predmety, hodiny, úlohy, písomky, pripomienky a nastavenia. Priložené súbory (fotky, dokumenty, hlasové poznámky) v nej nie sú."
+            "value" : "Záloha obsahuje vaše rozvrhy, predmety, hodiny, úlohy, písomky, známky, absencie, pripomienky a nastavenia. Priložené súbory (fotky, dokumenty, hlasové poznámky) v nej nie sú. Súbor nie je zašifrovaný: prečítať ho môže každý, kto ho má, preto ho uložte na bezpečné miesto."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Резервна копија садржи ваше распореде, предмете, часове, задатке, испите, подсетнике и подешавања. Приложене датотеке (фотографије, документи, гласовне белешке) нису укључене."
+            "value" : "Резервна копија садржи ваше распореде, предмете, часове, задатке, испите, оцене, изостанке, подсетнике и подешавања. Приложене датотеке (фотографије, документи, гласовне белешке) нису укључене. Датотека није шифрована: свако ко је има може да је прочита, зато је чувајте на безбедном месту."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rezervna kopija sadrži vaše rasporede, predmete, časove, zadatke, ispite, podsetnike i podešavanja. Priložene datoteke (fotografije, dokumenti, glasovne beleške) nisu uključene."
+            "value" : "Rezervna kopija sadrži vaše rasporede, predmete, časove, zadatke, ispite, ocene, izostanke, podsetnike i podešavanja. Priložene datoteke (fotografije, dokumenti, glasovne beleške) nisu uključene. Datoteka nije šifrovana: svako ko je ima može da je pročita, zato je čuvajte na bezbednom mestu."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Резервна копія містить ваші розклади, предмети, уроки, завдання, іспити, нагадування й параметри. Вкладені файли (фото, документи, голосові нотатки) не включено."
+            "value" : "Резервна копія містить ваші розклади, предмети, уроки, завдання, іспити, оцінки, пропуски, нагадування й параметри. Вкладені файли (фото, документи, голосові нотатки) не включено. Файл не зашифровано: будь-хто, у кого він є, може його прочитати, тож зберігайте його в безпечному місці."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "备份包含你的课表、科目、课程、作业、考试、提醒和设置。不包含附件文件（照片、文稿、语音备忘录）。"
+            "value" : "备份包含你的课表、科目、课程、作业、考试、成绩、缺勤、提醒和设置。不包含附件文件（照片、文稿、语音备忘录）。该文件未加密：任何拿到它的人都能读取，请将其存放在安全的地方。"
           }
         }
       }
@@ -131793,6 +134439,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你的 iCloud 储存空间已满。请在“设置”App 中释放空间以继续同步。"
+          }
+        }
+      }
+    },
+    "settings.icloud.status.saveRefused" : {
+      "comment" : "Settings › iCloud footer status: iCloud refused to save some records for good (account restrictions such as a school-managed or child Apple Account). Nothing is lost locally.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud nemůže uložit část vašich dat, například u spravovaného nebo dětského Apple účtu. Zůstávají v tomto zařízení."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud kann einen Teil deiner Daten nicht speichern, zum Beispiel bei einem verwalteten oder Kinder-Apple-Account. Sie bleiben auf diesem Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud can't store some of your data, for example on a managed or child Apple Account. It stays on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud ne peut pas stocker une partie de vos données, par exemple avec un compte Apple géré ou un compte enfant. Elles restent sur cet appareil."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iCloud nem tudja tárolni az adataid egy részét, például felügyelt vagy gyermek Apple-fiók esetén. Ezek ezen az eszközön maradnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "管理対象または子ども用のApple Accountなどの理由で、iCloudに一部のデータを保存できません。データはこのデバイスに残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud nie może zapisać części Twoich danych, na przykład na zarządzanym lub dziecięcym koncie Apple. Pozostają na tym urządzeniu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud nu poate stoca o parte din datele tale, de exemplu pe un cont Apple gestionat sau pentru copii. Ele rămân pe acest dispozitiv."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud nemôže uložiť časť vašich údajov, napríklad pri spravovanom alebo detskom Apple účte. Zostávajú v tomto zariadení."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud не може да сачува део ваших података, на пример на управљаном или дечјем Apple налогу. Они остају на овом уређају."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud ne može da sačuva deo vaših podataka, na primer na upravljanom ili dečjem Apple nalogu. Oni ostaju na ovom uređaju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud не може зберегти частину ваших даних, наприклад на керованому або дитячому обліковому записі Apple. Вони залишаються на цьому пристрої."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud 无法存储你的部分数据，例如在受管理或儿童 Apple 账户上。这些数据会保留在此设备上。"
           }
         }
       }
@@ -146504,79 +149234,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pro tento kód nebyl nalezen žádný rozvrh. Kódy platí 30 dní, požádejte o nový."
+            "value" : "Pro tento kód nebyl nalezen žádný rozvrh. Kódy platí 7 dní, požádejte o nový."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für diesen Code wurde kein Stundenplan gefunden. Codes laufen nach 30 Tagen ab, also bitte um einen neuen."
+            "value" : "Für diesen Code wurde kein Stundenplan gefunden. Codes laufen nach 7 Tagen ab, also bitte um einen neuen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No timetable was found for this code. Codes expire after 30 days, so ask for a new one."
+            "value" : "No timetable was found for this code. Codes expire after 7 days, so ask for a new one."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun emploi du temps trouvé pour ce code. Les codes expirent après 30 jours : demandez-en un nouveau."
+            "value" : "Aucun emploi du temps trouvé pour ce code. Les codes expirent après 7 jours : demandez-en un nouveau."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ehhez a kódhoz nem található órarend. A kódok 30 nap után lejárnak, kérj újat."
+            "value" : "Ehhez a kódhoz nem található órarend. A kódok 7 nap után lejárnak, kérj újat."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このコードの時間割が見つかりません。コードは30日で失効するので、新しいコードをもらってください。"
+            "value" : "このコードの時間割が見つかりません。コードは7日で失効するので、新しいコードをもらってください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nie znaleziono planu dla tego kodu. Kody wygasają po 30 dniach, poproś o nowy."
+            "value" : "Nie znaleziono planu dla tego kodu. Kody wygasają po 7 dniach, poproś o nowy."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nu s-a găsit niciun orar pentru acest cod. Codurile expiră după 30 de zile, așa că cere unul nou."
+            "value" : "Nu s-a găsit niciun orar pentru acest cod. Codurile expiră după 7 zile, așa că cere unul nou."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pre tento kód sa nenašiel žiadny rozvrh. Kódy platia 30 dní, požiadajte o nový."
+            "value" : "Pre tento kód sa nenašiel žiadny rozvrh. Kódy platia 7 dní, požiadajte o nový."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "За овај код није пронађен распоред. Кодови истичу после 30 дана, затражите нови."
+            "value" : "За овај код није пронађен распоред. Кодови истичу после 7 дана, затражите нови."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Za ovaj kod nije pronađen raspored. Kodovi ističu posle 30 dana, zatražite novi."
+            "value" : "Za ovaj kod nije pronađen raspored. Kodovi ističu posle 7 dana, zatražite novi."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Для цього коду розклад не знайдено. Коди діють 30 днів, тож попросіть новий."
+            "value" : "Для цього коду розклад не знайдено. Коди діють 7 днів, тож попросіть новий."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "未找到此代码对应的课程表。代码在 30 天后失效，请索取新代码。"
+            "value" : "未找到此代码对应的课程表。代码在 7 天后失效，请索取新代码。"
           }
         }
       }
@@ -146924,79 +149654,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na druhém telefonu otevřete Nastavení › Importovat rozvrh a zadejte tento kód. Platí 30 dní."
+            "value" : "Na druhém telefonu otevřete Nastavení › Importovat rozvrh a zadejte tento kód. Platí 7 dní."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öffne auf dem anderen Telefon Einstellungen › Stundenplan importieren und gib diesen Code ein. Er gilt 30 Tage."
+            "value" : "Öffne auf dem anderen Telefon Einstellungen › Stundenplan importieren und gib diesen Code ein. Er gilt 7 Tage."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the other phone, open Settings › Import Timetable and enter this code. It works for 30 days."
+            "value" : "On the other phone, open Settings › Import Timetable and enter this code. It works for 7 days."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sur l’autre téléphone, ouvrez Réglages › Importer un emploi du temps et saisissez ce code. Il est valable 30 jours."
+            "value" : "Sur l’autre téléphone, ouvrez Réglages › Importer un emploi du temps et saisissez ce code. Il est valable 7 jours."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A másik telefonon nyisd meg a Beállítások › Órarend importálása menüt, és add meg ezt a kódot. 30 napig érvényes."
+            "value" : "A másik telefonon nyisd meg a Beállítások › Órarend importálása menüt, és add meg ezt a kódot. 7 napig érvényes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "相手の電話で「設定」›「時間割を読み込む」を開き、このコードを入力します。有効期間は30日です。"
+            "value" : "相手の電話で「設定」›「時間割を読み込む」を開き、このコードを入力します。有効期間は7日です。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na drugim telefonie otwórz Ustawienia › Importuj plan i wpisz ten kod. Działa przez 30 dni."
+            "value" : "Na drugim telefonie otwórz Ustawienia › Importuj plan i wpisz ten kod. Działa przez 7 dni."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pe celălalt telefon, deschide Setări › Importă orarul și introdu acest cod. Funcționează 30 de zile."
+            "value" : "Pe celălalt telefon, deschide Setări › Importă orarul și introdu acest cod. Funcționează 7 zile."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na druhom telefóne otvorte Nastavenia › Importovať rozvrh a zadajte tento kód. Platí 30 dní."
+            "value" : "Na druhom telefóne otvorte Nastavenia › Importovať rozvrh a zadajte tento kód. Platí 7 dní."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На другом телефону отворите Подешавања › Увези распоред и унесите овај код. Важи 30 дана."
+            "value" : "На другом телефону отворите Подешавања › Увези распоред и унесите овај код. Важи 7 дана."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na drugom telefonu otvorite Podešavanja › Uvezi raspored i unesite ovaj kod. Važi 30 dana."
+            "value" : "Na drugom telefonu otvorite Podešavanja › Uvezi raspored i unesite ovaj kod. Važi 7 dana."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На іншому телефоні відкрийте Параметри › Імпортувати розклад і введіть цей код. Він дійсний 30 днів."
+            "value" : "На іншому телефоні відкрийте Параметри › Імпортувати розклад і введіть цей код. Він дійсний 7 днів."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在另一部手机上打开“设置”›“导入课程表”，然后输入此代码。有效期为 30 天。"
+            "value" : "在另一部手机上打开“设置”›“导入课程表”，然后输入此代码。有效期为 7 天。"
           }
         }
       }
@@ -147254,85 +149984,85 @@
       }
     },
     "share.sheet.footer.code" : {
-      "comment" : "Share sheet privacy footer for a short code (stored 30 days on the share service).",
+      "comment" : "Share sheet privacy footer for a short code (stored 7 days on the share service).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh může 30 dní importovat kdokoli s tímto kódem."
+            "value" : "Rozvrh může 7 dní importovat kdokoli s tímto kódem."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wer diesen Code hat, kann den Stundenplan 30 Tage lang importieren."
+            "value" : "Wer diesen Code hat, kann den Stundenplan 7 Tage lang importieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anyone with this code can import the timetable for 30 days."
+            "value" : "Anyone with this code can import the timetable for 7 days."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toute personne disposant de ce code peut importer l’emploi du temps pendant 30 jours."
+            "value" : "Toute personne disposant de ce code peut importer l’emploi du temps pendant 7 jours."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bárki importálhatja az órarendet 30 napig, akinél ez a kód van."
+            "value" : "Bárki importálhatja az órarendet 7 napig, akinél ez a kód van."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このコードを持っている人は誰でも30日間、時間割を読み込めます。"
+            "value" : "このコードを持っている人は誰でも7日間、時間割を読み込めます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Każdy, kto ma ten kod, może zaimportować plan przez 30 dni."
+            "value" : "Każdy, kto ma ten kod, może zaimportować plan przez 7 dni."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oricine are acest cod poate importa orarul timp de 30 de zile."
+            "value" : "Oricine are acest cod poate importa orarul timp de 7 zile."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh môže 30 dní importovať ktokoľvek s týmto kódom."
+            "value" : "Rozvrh môže 7 dní importovať ktokoľvek s týmto kódom."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Свако ко има овај код може да увезе распоред током 30 дана."
+            "value" : "Свако ко има овај код може да увезе распоред током 7 дана."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Svako ko ima ovaj kod može da uveze raspored tokom 30 dana."
+            "value" : "Svako ko ima ovaj kod može da uveze raspored tokom 7 dana."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Будь-хто з цим кодом може імпортувати розклад протягом 30 днів."
+            "value" : "Будь-хто з цим кодом може імпортувати розклад протягом 7 днів."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "任何拥有此代码的人都可以在 30 天内导入课程表。"
+            "value" : "任何拥有此代码的人都可以在 7 天内导入课程表。"
           }
         }
       }
