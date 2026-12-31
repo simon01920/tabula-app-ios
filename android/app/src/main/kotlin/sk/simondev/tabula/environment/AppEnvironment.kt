@@ -1,13 +1,11 @@
 package sk.simondev.tabula.environment
 
-import android.annotation.SuppressLint
 import android.app.LocaleManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
-import android.provider.Settings
 import android.text.format.DateFormat
 import android.util.Log
 import androidx.core.content.edit
@@ -93,12 +91,11 @@ class AppEnvironment(
             )
         }
 
-        /** Before the clock and the ledger are read. `ANDROID_ID` (per device and signing key) stays in this phone's private storage. */
-        @SuppressLint("HardwareIds")
+        /** Before the clock and the ledger are read. */
         private fun claimIdentity(context: Context) {
             val device = context.devicePreferences
             DeviceIdentity.claim(
-                Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID).orEmpty(), device.getString(ownerKey, null),
+                DeviceIdentity.device(File(context.noBackupFilesDir, "device-id")), device.getString(ownerKey, null),
                 forget = {
                     CloudSyncController.ledger(context).delete()
                     device.edit(commit = true) { remove(PreferencesClockStore.key) }

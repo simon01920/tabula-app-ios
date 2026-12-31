@@ -325,13 +325,17 @@ class CloudSyncTests {
         a.sync()
         val clone = File(folder, "clone.json")
         a.ledger.copyTo(clone)
-        var owner: String? = "phone a"
+        var owner: String? = null
         var node: ULong? = 0xD0uL
         fun claim(phone: String) = DeviceIdentity.claim(phone, owner, { clone.delete(); node = null }) { owner = it }
-        claim("phone a")
+        val names = listOf("a", "b").map { File(folder, "device-id-$it") }
+        val (phoneA, phoneB) = names.map(DeviceIdentity::device)
+        expect(phoneA != phoneB && DeviceIdentity.device(names[0]) == phoneA) // random, and the same at the next start
+        owner = phoneA
+        claim(phoneA)
         expect(clone.exists() && node != null) // the same phone keeps its identity
-        claim("phone b")
-        expect(!clone.exists() && node == null && owner == "phone b")
+        claim(phoneB)
+        expect(!clone.exists() && node == null && owner == phoneB)
         val fresh = ClockBootstrap.resume(null, a.store.database, a.now)
         expect(fresh.node != 0xD0uL && fresh.last > a.store.database.latestTimestamp!!)
         val b = Device(drive, a.store.database, fresh.node.toLong(), clone)
