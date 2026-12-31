@@ -229,14 +229,26 @@ public struct EduPageBase: Hashable, Sendable {
         }
     }
 
-    /// The key of a division in a selection: its sorted group names, with "#2", "#3" for further divisions of the class with the
-    /// same names (so equal names in two divisions never mix).
+    /// The key of a division in a selection: its sorted group names; when another division of the class has the same names, plus
+    /// "#" and the sorted subject names of its lessons, so the key never depends on the order in the answer. Divisions equal in
+    /// both ("twins") get "#2", "#3" by order; `resolve` accepts a choice in them only when it is the same in every twin.
     public func divisionKeys(ofClass classID: String) -> [(division: Division, key: String)] {
+        keyedDivisions(ofClass: classID).map { ($0.division, $0.key) }
+    }
+
+    /// `divisionKeys` with the key without the twin counter (`base`), shared by twins.
+    func keyedDivisions(ofClass classID: String) -> [(division: Division, key: String, base: String)] {
+        let all = divisions(ofClass: classID)
+        let allNames = all.map { $0.groups.map(\.name).sorted().joined(separator: "|") }
         var seen: [String: Int] = [:]
-        return divisions(ofClass: classID).map { division in
-            let names = division.groups.map(\.name).sorted().joined(separator: "|")
-            seen[names, default: 0] += 1
-            return (division, seen[names]! == 1 ? names : names + "#\(seen[names]!)")
+        return zip(all, allNames).map { division, names in
+            guard allNames.filter({ $0 == names }).count > 1 else { return (division, names, names) }
+            let ids = Set(division.groups.map(\.id))
+            let subjects = Set(lessons.values.filter { $0.classIDs.contains(classID) && !ids.isDisjoint(with: $0.groupIDs) }
+                .compactMap { subjectName($0.subjectID) }).sorted().joined(separator: ",")
+            let base = names + "#" + subjects
+            seen[base, default: 0] += 1
+            return (division, seen[base]! == 1 ? base : base + "#\(seen[base]!)", base)
         }
     }
 
@@ -281,10 +293,12 @@ public struct EduPageBase: Hashable, Sendable {
     /// group or its division that is gone is `groupsChanged` (ask again: never silently fewer lessons).
     func resolve(_ selection: Selection) throws(EduPageError) -> Chosen {
         guard let schoolClass = classes.first(where: { $0.name == selection.className }) else { throw .classNotFound }
-        let keyed = divisionKeys(ofClass: schoolClass.id)
+        let keyed = keyedDivisions(ofClass: schoolClass.id)
         var chosen = Set<String>()
         for (key, name) in selection.groups {
-            guard let group = keyed.first(where: { $0.key == key })?.division.groups.first(where: { $0.name == name }) else {
+            guard let entry = keyed.first(where: { $0.key == key }), let group = entry.division.groups.first(where: { $0.name == name }),
+                  // Twins follow the order in the answer: only the same choice in all of them is safe from a swap.
+                  keyed.allSatisfy({ $0.base != entry.base || selection.groups[$0.key] == name }) else {
                 throw .groupsChanged
             }
             chosen.insert(group.id)

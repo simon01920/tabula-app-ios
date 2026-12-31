@@ -50,14 +50,51 @@ struct EduPageTimetableTests {
             ])
         }
         let base = try EduPageBase(answer: version(groupName: "Group 1"))
-        #expect(base.divisionKeys(ofClass: "7").map(\.key) == ["Group 1|Group 2", "Group 1|Group 2#2"])
+        #expect(base.divisionKeys(ofClass: "7").map(\.key) == ["Group 1|Group 2#Maths", "Group 1|Group 2#English"])
         // Group 1 in the first division, Group 2 in the second: Maths (a1) and English (b2), not a2 or b1.
-        let selection = EduPageBase.Selection(className: "2.B", groups: ["Group 1|Group 2": "Group 1", "Group 1|Group 2#2": "Group 2"])
+        let selection = EduPageBase.Selection(className: "2.B", groups: ["Group 1|Group 2#Maths": "Group 1", "Group 1|Group 2#English": "Group 2"])
         let lessons = try base.snapshot(school: Self.school, selection: selection, today: Self.today).0.timetable!.lessons
         #expect(lessons.map(\.subjectID).sorted() == ["English", "Maths"])
         let renamed = try EduPageBase(answer: version(groupName: "Group 3"))
         #expect(throws: EduPageError.groupsChanged) { try renamed.snapshot(school: Self.school, selection: selection, today: Self.today) }
         #expect(throws: EduPageError.groupsChanged) { try renamed.check(selection) }
+    }
+
+    /// Two divisions with the same group names, swapped in the next answer: the user keeps their own groups (the key names the
+    /// division's subjects, not its place). Twins with the same subjects too cannot be told apart: a choice that differs between
+    /// them asks again, the same choice in both is safe.
+    @Test func swappedDivisionsWithTheSameNamesKeepTheGroups() throws {
+        func version(swapped: Bool, secondSubject: String = "e") -> Data {
+            let divisions: [[String: Any]] = [["id": "A", "classid": "7", "groupids": ["a1", "a2"]], ["id": "B", "classid": "7", "groupids": ["b1", "b2"]]]
+            return Self.base([
+                "periods": Self.periods,
+                "classes": [["id": "7", "name": "2.B"]],
+                "groups": [["id": "a1", "name": "Group 1", "classid": "7"], ["id": "a2", "name": "Group 2", "classid": "7"],
+                           ["id": "b1", "name": "Group 1", "classid": "7"], ["id": "b2", "name": "Group 2", "classid": "7"]],
+                "divisions": swapped ? divisions.reversed() : divisions,
+                "subjects": [["id": "m", "name": "Maths"], ["id": "e", "name": "English"]],
+                "lessons": [["id": "L1", "subjectid": "m", "classids": ["7"], "groupids": ["a1"]],
+                            ["id": "L2", "subjectid": secondSubject, "classids": ["7"], "groupids": ["b2"]]],
+                "cards": [["id": "x", "lessonid": "L1", "period": "1", "days": "1"], ["id": "y", "lessonid": "L2", "period": "2", "days": "1"]],
+            ])
+        }
+        let first = try EduPageBase(answer: version(swapped: false))
+        let keys = first.divisionKeys(ofClass: "7").map(\.key)
+        // Group 1 in the Maths division (a1), Group 2 in the English one (b2).
+        let selection = EduPageBase.Selection(className: "2.B", groups: [keys[0]: "Group 1", keys[1]: "Group 2"])
+        for swapped in [false, true] {
+            let lessons = try EduPageBase(answer: version(swapped: swapped)).snapshot(school: Self.school, selection: selection, today: Self.today).0
+            #expect(lessons.timetable!.lessons.map(\.subjectID).sorted() == ["English", "Maths"], "swapped \(swapped)")
+        }
+        let twins = try EduPageBase(answer: version(swapped: false, secondSubject: "m"))
+        let twinKeys = twins.divisionKeys(ofClass: "7").map(\.key)
+        #expect(Set(twinKeys).count == 2)
+        let differs = EduPageBase.Selection(className: "2.B", groups: [twinKeys[0]: "Group 1", twinKeys[1]: "Group 2"])
+        #expect(throws: EduPageError.groupsChanged) { try twins.check(differs) }
+        let same = EduPageBase.Selection(className: "2.B", groups: [twinKeys[0]: "Group 1", twinKeys[1]: "Group 1"])
+        let swappedTwins = try EduPageBase(answer: version(swapped: true, secondSubject: "m"))
+        #expect(try twins.snapshot(school: Self.school, selection: same, today: Self.today).0
+            == swappedTwins.snapshot(school: Self.school, selection: same, today: Self.today).0)
     }
 
     // MARK: School input
@@ -422,6 +459,38 @@ struct EduPageTimetableTests {
         db = try SchoolSyncPlannerTests.apply(plan, to: db, clock: &clock)
         #expect(try shown(db, past) == before)
         #expect(try shown(db, ["2027-01-04", "2027-01-11", "2027-01-18"]) == ["2027-01-04 Physics", "2027-01-11 Maths", "2027-01-18 Physics"])
+    }
+
+    /// The sign of `weekShift` over the real calendar, in a three-week cycle (with two weeks +1 and −1 are the same): counting on
+    /// from 7 December 2026 (A) makes 4 January B, the school restarts with A in W01 after the 53-week 2026. The shift (2) puts
+    /// A on 4 January, B on 11 and C on 18 January, labels follow, and the past stays.
+    @Test func weekShiftSignInAThreeWeekCycleAcrossNewYear() throws {
+        let cards: [[String: Any]] = [["id": "a", "lessonid": "L1", "period": "1", "days": "1", "weeks": "100"],
+                                      ["id": "b", "lessonid": "L2", "period": "1", "days": "1", "weeks": "010"]]
+        let base = try EduPageBase(answer: Self.smallBase(weeks: ["A", "B", "C"], cards: cards))
+        let connected = EduPageBase.Selection(className: "2.B", weekAnchor: .init(date: Fixture.date("2026-12-07"), week: 1))
+        let first = try base.snapshot(school: Self.school, selection: connected, today: Fixture.date("2026-12-07")).0
+        var clock = TestClock()
+        let id = SchoolSyncPlanner.timetableID(source: first.source, scope: first.scope)
+        var db = try SchoolSyncPlannerTests.sync(nil, first, into: SchoolSyncPlannerTests.empty, clock: &clock)
+        func shown(_ dates: [String]) throws -> [String] {
+            let resolver = try #require(ScheduleResolver(database: db, timetableID: id, context: Self.context))
+            return dates.map { "\($0) " + resolver.day(Fixture.date($0)).entries.map(\.subject.name).joined(separator: ",") }
+        }
+        let past = ["2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28"]
+        let before = try shown(past)
+        #expect(before == ["2026-12-07 Maths", "2026-12-14 Physics", "2026-12-21 ", "2026-12-28 Maths"])
+        let today = Fixture.date("2027-01-04")
+        let dated = try Self.dated([Self.item("2027-01-04", "1", "m"), Self.item("2027-01-11", "1", "p")])
+        let corrected = base.refreshed(connected, dated: [dated], today: today)
+        #expect(corrected.weekShift == 2)
+        let second = try base.snapshot(school: Self.school, selection: corrected, today: today).0
+        #expect(second.timetable?.weekCycle?.labels == ["C", "A", "B"])
+        let plan = try SchoolSyncPlanner.plan(previous: first, current: second, database: db, timetableID: id, confirmed: true, today: today)
+        db = try SchoolSyncPlannerTests.apply(plan, to: db, clock: &clock)
+        #expect(try shown(past) == before)
+        #expect(try shown(["2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"])
+            == ["2027-01-04 Maths", "2027-01-11 Physics", "2027-01-18 ", "2027-01-25 Maths"])
     }
 
     // MARK: Changes (hand-written)

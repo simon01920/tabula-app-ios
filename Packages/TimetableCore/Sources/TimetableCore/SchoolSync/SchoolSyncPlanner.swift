@@ -492,13 +492,31 @@ public enum SchoolSyncPlanner {
             let live = liveSubjects
             let ours = Set(((previous?.changes?.items ?? []) + currentPart.items).map { id("change", $0.externalID) as ScheduleOverride.ID })
             var handLessons = Set<String>(), handDays = Set<LocalDate>()
+            // Removed own changes ("date|lesson", "date|" for a day) → when each one lived (created … deleted).
+            var removed: [String: [ClosedRange<HLCTimestamp>]] = [:]
             // A change the user made wins over the school's on that lesson and day (only while it exists).
-            for item in database.overrides where !item.isDeleted && item.timetableID == timetableID && !ours.contains(item.id) {
+            for item in database.overrides where item.timetableID == timetableID && !ours.contains(item.id) {
+                let key: String
                 switch item.change {
-                case .cancelLesson(let lesson), .modifyLesson(let lesson, _): handLessons.insert("\(item.date)|\(lesson)")
-                case .cancelDay: handDays.insert(item.date)
-                default: break
+                case .cancelLesson(let lesson), .modifyLesson(let lesson, _): key = "\(item.date)|\(lesson)"
+                case .cancelDay: key = "\(item.date)|"
+                default: continue
                 }
+                if item.isDeleted {
+                    if item.meta.createdAt <= item.meta.updatedAt { removed[key, default: []].append(item.meta.createdAt...item.meta.updatedAt) }
+                } else if key.hasSuffix("|") {
+                    handDays.insert(item.date)
+                } else {
+                    handLessons.insert(key)
+                }
+            }
+            let storedByID = Dictionary(database.overrides.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            // A school change tombstoned while an own change was on its lesson and day (this sync removed it) comes back once that
+            // own change is gone: merged as new. One the user deleted before or after stays deleted.
+            func freed(_ item: SchoolChange) -> Bool {
+                guard let stored = storedByID[id("change", item.externalID)], stored.isDeleted else { return false }
+                let keys = ["\(item.date)|"] + (item.lessonID.map { ["\(item.date)|\(self.lessonID($0, revive: false, in: known))"] } ?? [])
+                return keys.contains { removed[$0]?.contains { $0.contains(stored.meta.updatedAt) } ?? false }
             }
             func change(_ item: SchoolChange) -> OverrideChange? {
                 let lessonID = item.lessonID.map { self.lessonID($0, revive: false, in: known) }
@@ -521,20 +539,34 @@ public enum SchoolSyncPlanner {
                     return .cancelDay(note: item.note)
                 }
             }
-            let kept = currentPart.items.filter { item in
-                !handDays.contains(item.date) && !(item.lessonID.map { lesson in
-                    handLessons.contains("\(item.date)|\(self.lessonID(lesson, revive: false, in: known))") } ?? false) && change(item) != nil
+            func blocked(_ item: SchoolChange) -> Bool {
+                handDays.contains(item.date) || (item.lessonID.map { lesson in
+                    handLessons.contains("\(item.date)|\(self.lessonID(lesson, revive: false, in: known))") } ?? false)
             }
-            let result = merge(idKind: "change", previous: previous?.changes, current: SchoolPart(items: kept, range: currentPart.range, dates: currentPart.dates),
+            let kept = currentPart.items.filter { !blocked($0) && change($0) != nil }
+            let freedIDs = Set(kept.filter(freed).map(\.externalID))
+            let before = previous?.changes.map { part in
+                SchoolPart(items: part.items.filter { !freedIDs.contains($0.externalID) }, range: part.range, dates: part.dates)
+            }
+            let result = merge(idKind: "change", previous: before, current: SchoolPart(items: kept, range: currentPart.range, dates: currentPart.dates),
                                externalID: \.externalID, date: \.date, stored: database.overrides, make: { item, _ in
                 ScheduleOverride(id: id("change", item.externalID), meta: .created(at: .zero), timetableID: timetableID, date: item.date,
                                  change: change(item)!)
             }, update: { old, new, override in
                 if old != new, let made = change(new) { override.date = new.date; override.change = made }
             })
-            plan.counts[.changes] = result.count
+            var count = result.count, deletes = result.deletes
+            // Also a school change that is still in the answer gives way to an own one (another device may have written it after
+            // the own change was made, or the own change is newer than this device's last answer).
+            for item in currentPart.items where blocked(item) {
+                let changeID: ScheduleOverride.ID = id("change", item.externalID)
+                guard storedByID[changeID]?.isDeleted == false, !deletes.contains(changeID) else { continue }
+                deletes.append(changeID)
+                count.removed += 1
+            }
+            plan.counts[.changes] = count
             plan.overrides = result.upserts
-            plan.deletedOverrides = result.deletes
+            plan.deletedOverrides = deletes
         }
 
         // MARK: Grades, tasks, exams

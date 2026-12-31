@@ -53,7 +53,9 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     their text cleared.
   - `SchoolPart.dates` = the days inside `range` that were really read; a day without items keeps its earlier changes (holidays).
   - A subject that left the school is deleted only when nothing uses it after the plan (lessons, grades, tasks, exams, changes, absences).
-  - A change the user made wins over the school's on that lesson and day while it exists; once removed, the school's comes in.
+  - A change the user made wins over the school's on that lesson and day while it exists (the school's is removed, also when another
+    device wrote it); once removed, the school's comes in again (a school change tombstoned while the own one lived comes back; one
+    the user deleted before or after stays deleted).
   - First sync (`previous == nil`) on a database that already has the entities (another device did it) updates nothing but missing ones.
     Known limit: when that device's answer is newer than the stored data, stored fields are not updated until the school changes them
     again (they cannot be told apart from the user's edits without a previous answer).
@@ -62,7 +64,9 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   for grades from 3 (small lists change a lot by themselves); a timetable without any lessons is `noLessons`. The user must confirm.
 - **A second phone or a reinstall** (no saved snapshot, the timetable is already there through sync): EduPage keys come from content,
   so they match by themselves. Calendar feeds pass `database:` to `ICSSchoolCalendar.snapshot`, which recognises the stored lessons by
-  hashing their candidate external IDs (slot, "ab", start date, "#n", "|again"), so nothing is shown twice. A lesson whose room, building
+  hashing their candidate external IDs (slot, "ab", first date = the start or up to 8 turns before or after it, "#n", "|again"; only
+  stored lessons in a slot of the file), so nothing is shown twice. Known limit: right after a connect that built runs over the
+  past, a second phone that builds them from today on can split them differently and add some beside them. A lesson whose room, building
   or time the user edited is not recognised; the feed's run is then added beside it. For this to work the scope must be the same on the
   other phone: **the calendar-link feature must derive its scope from the link itself** (e.g. SHA-256 of the normalised address), not
   from a random value kept in the device-local connection file.
@@ -77,9 +81,13 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
 - Week cycles: `SchoolWeekCycle` counts on from a reference week, or follows the printed ISO week number (`isoWeekParityOffset`, policy
   strict: W53/2026 and W01/2027 are the same week). EduPage takes the week number when connecting across the year boundary shows it.
   On every refresh with the dated view it checks the week again; a school that turns out to be off keeps its cycle (past weeks never
-  move) and gets `Selection.weekShift`: the lessons are placed in the shifted weeks from today on (the old ones end yesterday).
-- EduPage groups are stored per division (key = the division's sorted group names, "#2" for a second division with the same names);
-  when a chosen group or its division is gone, the read fails with `groupsChanged` and the flow asks for the groups again.
+  move) and gets `Selection.weekShift` (school week w = cycle week w − shift, checked over the real calendar with a three-week
+  cycle across W53/2026): the lessons are placed in the shifted weeks from today on (the old ones end yesterday).
+- EduPage groups are stored per division (key = the division's sorted group names; when another division of the class has the same
+  names, plus "#" and the sorted subject names of its lessons, so the order in the answer never decides; divisions equal in both get
+  "#2" and are accepted only with the same choice in each, else `groupsChanged`). Keys stored before 2027-01-01 for such divisions
+  ("…#2") are not found again: the flow asks once. When a chosen group or its division is gone, the read fails with `groupsChanged`
+  and the flow asks for the groups again.
 - Applying is one `DatabaseMutation` (one undo, validated). A backup is written before the first sync into an existing timetable.
 
 ## 3. EduPage without sign-in (V: three public schools, one of them a university faculty)

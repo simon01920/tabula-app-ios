@@ -156,6 +156,46 @@ struct SchoolSyncReviewTests {
         #expect(blocked.overrides.isEmpty)
     }
 
+    // The school cancels a lesson, the user's own change on that lesson and day removes the school's, the user removes theirs:
+    // the next refresh brings the school's back. One the user deleted before making their own stays deleted.
+    @Test func aRemovedOwnChangeBringsTheSchoolsBack() throws {
+        let range = LocalDateRange(start: T.monday, end: T.monday.adding(days: 13))
+        let answer = T.snapshot(T.base, changes: SchoolPart(items: [SchoolChange(externalID: "x", date: T.monday, kind: .cancel, lessonID: "c1")],
+                                                            range: range))
+        let schoolID: ScheduleOverride.ID = SchoolSyncPlanner.id("change", "x", source: answer.source, scope: answer.scope)
+        func school(_ db: TabulaDatabase) -> Bool? { db.overrides.first { $0.id == schoolID }.map { !$0.isDeleted } }
+        func run(userDeletesTheSchoolsFirst: Bool) throws -> TabulaDatabase {
+            var clock = TestClock()
+            var db = try T.sync(nil, answer, into: T.empty, clock: &clock)
+            #expect(school(db) == true)
+            if userDeletesTheSchoolsFirst {
+                let index = try #require(db.overrides.firstIndex { $0.id == schoolID })
+                db.overrides[index] = try MutationStamper.delete(db.overrides[index], clock: &clock, now: Fixture.now)
+            }
+            let lesson = try #require(T.lesson(db, answer, "c1"))
+            let own = try MutationStamper.stamp(old: nil, new: ScheduleOverride(id: ScheduleOverride.ID(UUID()), meta: .created(at: .zero),
+                                                                              timetableID: Self.tt, date: T.monday,
+                                                                              change: .modifyLesson(lesson.id, LessonPatch(room: "Lab"))),
+                                                clock: &clock, now: Fixture.now)
+            db.overrides.append(own)
+            db = try T.sync(answer, answer, into: db, clock: &clock)
+            #expect(school(db) == false)
+            let index = try #require(db.overrides.firstIndex { $0.id == own.id })
+            db.overrides[index] = try MutationStamper.delete(db.overrides[index], clock: &clock, now: Fixture.now)
+            db = try T.sync(answer, answer, into: db, clock: &clock)
+            #expect(try Self.plan(answer, answer, db).isEmpty)
+            return db
+        }
+        var back = try run(userDeletesTheSchoolsFirst: false)
+        #expect(school(back) == true)
+        #expect(school(try run(userDeletesTheSchoolsFirst: true)) == false)
+        // Deleted by the user after it came back: stays deleted.
+        var clock = TestClock(node: 9)
+        let index = try #require(back.overrides.firstIndex { $0.id == schoolID })
+        back.overrides[index] = try MutationStamper.delete(back.overrides[index], clock: &clock, now: Fixture.now.addingTimeInterval(60))
+        #expect(try Self.plan(answer, answer, back).isEmpty)
+    }
+
     // ISO week parity: a cycle by the printed week number goes through the planner and repeats week A after W53 of 2026.
     @Test func isoWeekParityCycle() throws {
         var clock = TestClock()
@@ -197,12 +237,36 @@ struct SchoolSyncReviewTests {
                     a.tasks[index] = try MutationStamper.stamp(old: a.tasks[index], new: { var t = a.tasks[index]; t.completedAt = Fixture.now; return t }(),
                                                                clock: &clockA, now: Fixture.now)
                 }
+                // The user on A makes an own change on the lesson the school cancels, or removes theirs again.
+                let schoolIDs = Set((current.changes?.items ?? []).map { SchoolSyncPlanner.id("change", $0.externalID, source: current.source,
+                                                                                               scope: current.scope) as ScheduleOverride.ID })
+                // (From the second step on: B's first sync attaches and removes nothing, so it cannot block yet.)
+                if step > 0, Bool.random(using: &rng) {
+                    if let index = a.overrides.indices.first(where: { !schoolIDs.contains(a.overrides[$0].id) && !a.overrides[$0].isDeleted }) {
+                        a.overrides[index] = try MutationStamper.delete(a.overrides[index], clock: &clockA, now: Fixture.now)
+                    } else if let first = lessons.first, let lesson = T.lesson(a, current, first.externalID) {
+                        a.overrides.append(try MutationStamper.stamp(old: nil, new: ScheduleOverride(
+                            id: ScheduleOverride.ID(DerivedUUID.make("own|\(round)|\(step)")), meta: .created(at: .zero), timetableID: Self.tt,
+                            date: T.monday, change: .modifyLesson(lesson.id, LessonPatch(room: "Own"))), clock: &clockA, now: Fixture.now))
+                    }
+                }
                 b = try SyncMerge.merge(local: b, remote: a)
+                clockB.receive(a.latestTimestamp)
                 b = try T.sync(previousB, current, into: b, clock: &clockB, confirmed: true)
                 a = try SyncMerge.merge(local: a, remote: b)
+                clockA.receive(b.latestTimestamp)
                 b = try SyncMerge.merge(local: b, remote: a)
                 previousA = current
                 previousB = current
+                // The school's change shows exactly while no own change is on its lesson and day.
+                // (From the second step on: B's first sync attaches and removes nothing.)
+                if step > 0, let first = lessons.first, let lesson = T.lesson(a, current, first.externalID), !lesson.isDeleted {
+                    let own = a.overrides.contains {
+                        !schoolIDs.contains($0.id) && !$0.isDeleted && $0.change == .modifyLesson(lesson.id, LessonPatch(room: "Own"))
+                    }
+                    let shown = a.overrides.contains { schoolIDs.contains($0.id) && !$0.isDeleted }
+                    if shown == own { budget.record("round \(round) step \(step): own change \(own), school's change shown \(shown)") }
+                }
                 if a.canonicalized() != b.canonicalized() { budget.record("round \(round) step \(step): devices differ") }
                 if !a.validate().filter({ $0.severity == .error }).isEmpty { budget.record("round \(round) step \(step): invalid") }
                 if !(try Self.plan(current, current, a)).isEmpty { budget.record("round \(round) step \(step): re-plan not empty") }
