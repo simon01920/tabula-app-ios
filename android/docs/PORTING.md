@@ -194,7 +194,8 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
   capture screen says so. Android repairs a misread weekday and warns when lessons have no day (`WeekdayRepair.kt`, `docs/IMPORT_EVAL.md`); iOS does not.
 - PDF export: digits are the font's plain ones (not tabular), because a PDF reader cannot copy or search the tabular glyphs. The image export keeps them.
 - "Take Photo" is hidden without a camera app. The page is not straightened as by Apple's scanner. Android asks for the camera permission, because
-  the app declares it for QR codes. The photo is one file in the cache, deleted once read; a left one goes at the first start after an hour.
+  the app declares it for QR codes. The photo is one file in the cache, deleted once read or at the next start. When Android
+  ends Tabula while the camera or file picker is open, the import page is closed on return, as with "Choose File".
 - Share: the message and the link are one text, because the Android share sheet has no separate fields.
 - Export: after "Export" a dialog offers Share or Save as File (the Android share sheet has no "Save to Files"). Shared files stay in the
   cache for an hour, because Android does not tell when the other app has finished reading; the next start of the app deletes them. A file

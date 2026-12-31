@@ -30,7 +30,7 @@ import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.timetable.shared.plainButton
 import java.io.File
 
-/** The one photo of the camera app. A fixed name, so it is found again when Android ends our process while the camera is open. */
+/** The one photo of the camera app, deleted once read. */
 internal fun cameraPhoto(context: Context) = File(context.cacheDir, "camera/timetable.jpg")
 
 /**
