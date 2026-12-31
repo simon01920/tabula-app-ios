@@ -1,17 +1,11 @@
-// One GET over HTTPS for the holiday lookup and calendar links (STUDENT_TOOLS.md §1, §4). Same session style as
-// `ShareServiceClient` (ephemeral: no cookies, cache or credentials). Links can be private: nothing here logs a URL.
+// One GET over HTTPS for the holiday lookup and calendar links (STUDENT_TOOLS.md §1, §4). Same session as
+// `ShareServiceClient` (`URLSessionConfiguration.tabula`). Links can be private: nothing here logs a URL.
 // APIs (docs JSON checked 2026-12-28): URLSession.bytes(for:delegate:) (iOS 15), URLSessionTaskDelegate
 //   urlSession(_:task:willPerformHTTPRedirection:newRequest:) async -> URLRequest? (`nil` = do not follow).
 import Foundation
 
 enum HTTPSFetch {
-    private static let session: URLSession = {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.timeoutIntervalForRequest = 15
-        configuration.timeoutIntervalForResource = 30
-        configuration.waitsForConnectivity = false
-        return URLSession(configuration: configuration)
-    }()
+    private static let session = URLSession(configuration: .tabula(timeout: 15))
 
     /// The body of a 200 answer of at most `maxBytes`; `.dataLengthExceedsMaximum` when it is larger.
     @concurrent
@@ -34,6 +28,23 @@ enum HTTPSFetch {
         } catch {
             throw URLError(error is CancellationError ? .cancelled : .unknown)
         }
+    }
+}
+
+extension URLSessionConfiguration {
+    /// Every Tabula request (DATA_MAP G15, SECURITY_REQUIREMENTS S6): ephemeral, no cookies kept or sent even within the
+    /// session, no cache, and `User-Agent: Tabula` instead of the default that names the iOS and CFNetwork versions.
+    static func tabula(timeout: TimeInterval) -> URLSessionConfiguration {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpCookieStorage = nil
+        configuration.httpShouldSetCookies = false
+        configuration.httpCookieAcceptPolicy = .never
+        configuration.urlCache = nil
+        configuration.httpAdditionalHeaders = ["User-Agent": "Tabula"]
+        configuration.timeoutIntervalForRequest = timeout
+        configuration.timeoutIntervalForResource = timeout * 2
+        configuration.waitsForConnectivity = false
+        return configuration
     }
 }
 
