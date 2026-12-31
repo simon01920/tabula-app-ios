@@ -3,7 +3,7 @@
 Status: started 2026-10-31 under the human's /goal. Follow `ponytail` (token reduction) and `apple-design` (HIG: sharing, QR / camera, alerts).
 
 **Specs:**
-- SHARING.md: inline link `#payload` when the compressed payload is ≤ 2 KB, otherwise a short code `/c/<code>`, plus manual code entry. Worker + KV: `POST/GET /v1/share`, 30-day TTL, per-IP rate limit, no logs. The importer previews before importing and never overwrites silently.
+- SHARING.md: inline link `#payload` when the compressed payload is ≤ 2 KB, otherwise a short code `/c/<code>`, plus manual code entry. Worker + KV: `POST/GET /v1/share`, 7-day TTL, per-IP rate limit, no logs. The importer previews before importing and never overwrites silently.
 - SHARE_FORMAT.md: v1 codec. It is complete and tested in `TimetableCore/Share/` (13 files).
 
 Free tier (PRODUCT/MONETIZATION).

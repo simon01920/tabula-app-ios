@@ -10,7 +10,7 @@ Versioned JSON schema (`v: 1`): timetable, subjects, grid, lessons, rotation set
 
 ## Worker (Cloudflare Worker + KV, free tier first)
 - `POST /v1/share` {payload, v} → {code, expiresAt}; `GET /v1/share/:code` → payload.
-- TTL 30 days; max payload size enforced; strict schema validation; rate limit per IP; CORS minimal; no logging of payloads; no accounts; no analytics.
+- TTL 7 days; max payload size enforced; strict schema validation; rate limit per IP; CORS minimal; no logging of payloads; no accounts; no analytics.
 - Optional hardening (decide at gate): App Attest token to prevent abuse of the free tier.
 - Verify and record current Cloudflare free-tier limits; add a usage alarm note to the README.
 - Hosts the `apple-app-site-association` for universal links, and a tiny landing page for people without the app (App Store link).

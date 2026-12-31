@@ -53,7 +53,7 @@ const post = (body: string, headers: Record<string, string> = {}, ip = "203.0.11
 const get = (path: string, ip = "203.0.113.7") => new Request(`${ORIGIN}${path}`, { headers: { "cf-connecting-ip": ip } });
 const share = (payload: unknown) => JSON.stringify({ v: 1, payload });
 
-test("POST stores a valid envelope under a fresh code with a 30-day TTL; GET returns it", async () => {
+test("POST stores a valid envelope under a fresh code with a 7-day TTL; GET returns it", async () => {
   const { env, puts } = fakeEnv();
   const res = await handle(post(share(ENVELOPE)), env);
   assert.equal(res.status, 201);
@@ -61,7 +61,7 @@ test("POST stores a valid envelope under a fresh code with a 30-day TTL; GET ret
   assert.match(body.code, new RegExp(`^[${ALPHABET}]{${CODE_LENGTH}}$`));
   assert.equal(body.url, `${ORIGIN}/c/${body.code}`);
   assert.ok(Math.abs(Date.parse(body.expiresAt) - (Date.now() + TTL_SECONDS * 1000)) < 5000);
-  assert.deepEqual(puts, [{ key: body.code, value: ENVELOPE, options: { expirationTtl: 30 * 86400 } }]);
+  assert.deepEqual(puts, [{ key: body.code, value: ENVELOPE, options: { expirationTtl: 7 * 86400 } }]);
   assert.equal(res.headers.get("access-control-allow-origin"), null);
 
   const read = await handle(get(`/v1/share/${body.code}`), env);
