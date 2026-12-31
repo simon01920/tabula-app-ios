@@ -116510,85 +116510,85 @@
       }
     },
     "settings.about.privacy.body" : {
-      "comment" : "Short privacy summary. Must stay accurate: share codes store a copy of the timetable on the share server for 30 days (worker TTL_SECONDS).",
+      "comment" : "Short privacy summary. Must stay accurate: iCloud sync is on by default; share codes store a copy of the timetable on the share server for 30 days (worker TTL_SECONDS).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše rozvrhy zůstávají ve vašem zařízení a, pokud zapnete synchronizaci iCloud, ve vašem vlastním iCloudu. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."
+            "value" : "Vaše rozvrhy zůstávají ve vašem zařízení a, pokud nevypnete synchronizaci iCloud, i ve vašem vlastním iCloudu. Když sdílíte rozvrh pomocí kódu, uchovává se jeho kopie 30 dní na sdílecím serveru Tabuly a poté se odstraní. Tabula nemá účty, sledování, analytiku ani reklamy."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Stundenpläne bleiben auf deinem Gerät und, wenn du die iCloud-Synchronisierung einschaltest, in deiner eigenen iCloud. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."
+            "value" : "Deine Stundenpläne bleiben auf deinem Gerät und, solange du die iCloud-Synchronisierung nicht ausschaltest, in deiner eigenen iCloud. Wenn du einen Stundenplan mit einem Code teilst, wird 30 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your timetables stay on your device and, if you turn on iCloud sync, in your own iCloud. When you share a timetable with a code, a copy is kept on Tabula's share server for 30 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."
+            "value" : "Your timetables stay on your device and, unless you turn off iCloud sync, in your own iCloud. When you share a timetable with a code, a copy is kept on Tabula's share server for 30 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos emplois du temps restent sur votre appareil et, si vous activez la synchronisation iCloud, dans votre propre iCloud. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 30 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."
+            "value" : "Vos emplois du temps restent sur votre appareil et, sauf si vous désactivez la synchronisation iCloud, dans votre propre iCloud. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 30 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az órarendjeid az eszközödön maradnak, és ha bekapcsolod az iCloud-szinkronizálást, a saját iCloudodban. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."
+            "value" : "Az órarendjeid az eszközödön maradnak, és ha nem kapcsolod ki az iCloud-szinkronizálást, a saját iCloudodban is. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 30 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "時間割はあなたのデバイスに保存され、iCloud同期をオンにした場合はあなた自身のiCloudにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"
+            "value" : "時間割はあなたのデバイスに保存され、iCloud同期をオフにしない限り、あなた自身のiCloudにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに30日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Twoje plany pozostają na Twoim urządzeniu, a jeśli włączysz synchronizację iCloud, także w Twoim własnym iCloud. Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 30 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."
+            "value" : "Twoje plany pozostają na Twoim urządzeniu, a jeśli nie wyłączysz synchronizacji iCloud, także w Twoim własnym iCloud. Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 30 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Orarele tale rămân pe dispozitivul tău și, dacă activezi sincronizarea iCloud, în propriul tău iCloud. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."
+            "value" : "Orarele tale rămân pe dispozitivul tău și, dacă nu dezactivezi sincronizarea iCloud, în propriul tău iCloud. Când partajezi un orar cu un cod, o copie este păstrată 30 de zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše rozvrhy zostávajú vo vašom zariadení a, ak zapnete synchronizáciu iCloud, vo vašom vlastnom iCloude. Keď zdieľate rozvrh pomocou kódu, kópia sa 30 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy."
+            "value" : "Vaše rozvrhy zostávajú vo vašom zariadení a, ak nevypnete synchronizáciu iCloud, aj vo vašom vlastnom iCloude. Keď zdieľate rozvrh pomocou kódu, kópia sa 30 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ваши распореди остају на вашем уређају и, ако укључите iCloud синхронизацију, у вашем сопственом iCloud-у. Када делите распоред помоћу кода, копија се 30 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."
+            "value" : "Ваши распореди остају на вашем уређају и, ако не искључите iCloud синхронизацију, у вашем сопственом iCloud-у. Када делите распоред помоћу кода, копија се 30 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaši rasporedi ostaju na vašem uređaju i, ako uključite iCloud sinhronizaciju, u vašem sopstvenom iCloud-u. Kada delite raspored pomoću koda, kopija se 30 dana čuva na Tabula serveru za deljenje, a zatim se uklanja. Tabula nema naloge, praćenje, analitiku ni reklame."
+            "value" : "Vaši rasporedi ostaju na vašem uređaju i, ako ne isključite iCloud sinhronizaciju, u vašem sopstvenom iCloud-u. Kada delite raspored pomoću koda, kopija se 30 dana čuva na Tabula serveru za deljenje, a zatim se uklanja. Tabula nema naloge, praćenje, analitiku ni reklame."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ваші розклади залишаються на вашому пристрої, а якщо ви ввімкнете синхронізацію iCloud, то й у вашому власному iCloud. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."
+            "value" : "Ваші розклади залишаються на вашому пристрої, а якщо ви не вимкнете синхронізацію iCloud, то й у вашому власному iCloud. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 30 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "你的课表保存在你的设备上；如果开启 iCloud 同步，也会保存在你自己的 iCloud 中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"
+            "value" : "你的课表保存在你的设备上；除非你关闭 iCloud 同步，否则也会保存在你自己的 iCloud 中。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 30 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"
           }
         }
       }
@@ -119954,85 +119954,85 @@
       }
     },
     "settings.backup.footer" : {
-      "comment" : "Footer under Export Backup / Restore from Backup….",
+      "comment" : "Footer under Export Backup / Restore from Backup…. Must stay accurate (DATA_MAP G5): the file also contains grades and absences, and it is not encrypted.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Záloha obsahuje vaše rozvrhy, předměty, hodiny, úkoly, písemky, připomínky a nastavení. Připojené soubory (fotky, dokumenty, hlasové poznámky) v ní nejsou."
+            "value" : "Záloha obsahuje vaše rozvrhy, předměty, hodiny, úkoly, písemky, známky, absence, připomínky a nastavení. Připojené soubory (fotky, dokumenty, hlasové poznámky) v ní nejsou. Soubor není zašifrovaný: přečíst ho může každý, kdo ho má, proto ho uložte na bezpečné místo."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Backup enthält deine Stundenpläne, Fächer, Stunden, Aufgaben, Prüfungen, Erinnerungen und Einstellungen. Angehängte Dateien (Fotos, Dokumente, Sprachnotizen) sind nicht enthalten."
+            "value" : "Ein Backup enthält deine Stundenpläne, Fächer, Stunden, Aufgaben, Prüfungen, Noten, Fehlzeiten, Erinnerungen und Einstellungen. Angehängte Dateien (Fotos, Dokumente, Sprachnotizen) sind nicht enthalten. Die Datei ist nicht verschlüsselt: Jeder, der sie hat, kann sie lesen. Bewahre sie deshalb an einem sicheren Ort auf."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A backup contains your timetables, subjects, lessons, tasks, exams, reminders and settings. Attachment files (photos, documents, voice notes) are not included."
+            "value" : "A backup contains your timetables, subjects, lessons, tasks, exams, grades, absences, reminders and settings. Attachment files (photos, documents, voice notes) are not included. The file is not encrypted: anyone who has it can read it, so keep it in a safe place."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une sauvegarde contient vos emplois du temps, matières, cours, devoirs, examens, rappels et réglages. Les pièces jointes (photos, documents, mémos vocaux) ne sont pas incluses."
+            "value" : "Une sauvegarde contient vos emplois du temps, matières, cours, devoirs, examens, notes, absences, rappels et réglages. Les pièces jointes (photos, documents, mémos vocaux) ne sont pas incluses. Le fichier n’est pas chiffré : toute personne qui l’a peut le lire, alors conservez-le en lieu sûr."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A mentés tartalmazza az órarendjeidet, tantárgyaidat, óráidat, feladataidat, vizsgáidat, emlékeztetőidet és beállításaidat. A csatolt fájlok (fotók, dokumentumok, hangjegyzetek) nincsenek benne."
+            "value" : "A mentés tartalmazza az órarendjeidet, tantárgyaidat, óráidat, feladataidat, vizsgáidat, jegyeidet, hiányzásaidat, emlékeztetőidet és beállításaidat. A csatolt fájlok (fotók, dokumentumok, hangjegyzetek) nincsenek benne. A fájl nincs titkosítva: bárki elolvashatja, akinél megvan, ezért tartsd biztonságos helyen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "バックアップには、時間割、科目、授業、課題、試験、リマインダー、設定が含まれます。添付ファイル（写真、書類、ボイスメモ）は含まれません。"
+            "value" : "バックアップには、時間割、科目、授業、課題、試験、成績、欠席、リマインダー、設定が含まれます。添付ファイル（写真、書類、ボイスメモ）は含まれません。ファイルは暗号化されていないため、持っている人は誰でも読むことができます。安全な場所に保管してください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kopia zapasowa zawiera Twoje plany lekcji, przedmioty, lekcje, zadania, sprawdziany, przypomnienia i ustawienia. Załączone pliki (zdjęcia, dokumenty, notatki głosowe) nie są w niej uwzględnione."
+            "value" : "Kopia zapasowa zawiera Twoje plany lekcji, przedmioty, lekcje, zadania, sprawdziany, oceny, nieobecności, przypomnienia i ustawienia. Załączone pliki (zdjęcia, dokumenty, notatki głosowe) nie są w niej uwzględnione. Plik nie jest zaszyfrowany: każdy, kto go ma, może go odczytać, więc przechowuj go w bezpiecznym miejscu."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un backup conține orarele, materiile, orele, temele, examenele, mementourile și setările tale. Fișierele atașate (poze, documente, note vocale) nu sunt incluse."
+            "value" : "Un backup conține orarele, materiile, orele, temele, examenele, notele, absențele, mementourile și setările tale. Fișierele atașate (poze, documente, note vocale) nu sunt incluse. Fișierul nu este criptat: oricine îl are îl poate citi, așa că păstrează-l într-un loc sigur."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Záloha obsahuje vaše rozvrhy, predmety, hodiny, úlohy, písomky, pripomienky a nastavenia. Priložené súbory (fotky, dokumenty, hlasové poznámky) v nej nie sú."
+            "value" : "Záloha obsahuje vaše rozvrhy, predmety, hodiny, úlohy, písomky, známky, absencie, pripomienky a nastavenia. Priložené súbory (fotky, dokumenty, hlasové poznámky) v nej nie sú. Súbor nie je zašifrovaný: prečítať ho môže každý, kto ho má, preto ho uložte na bezpečné miesto."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Резервна копија садржи ваше распореде, предмете, часове, задатке, испите, подсетнике и подешавања. Приложене датотеке (фотографије, документи, гласовне белешке) нису укључене."
+            "value" : "Резервна копија садржи ваше распореде, предмете, часове, задатке, испите, оцене, изостанке, подсетнике и подешавања. Приложене датотеке (фотографије, документи, гласовне белешке) нису укључене. Датотека није шифрована: свако ко је има може да је прочита, зато је чувајте на безбедном месту."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rezervna kopija sadrži vaše rasporede, predmete, časove, zadatke, ispite, podsetnike i podešavanja. Priložene datoteke (fotografije, dokumenti, glasovne beleške) nisu uključene."
+            "value" : "Rezervna kopija sadrži vaše rasporede, predmete, časove, zadatke, ispite, ocene, izostanke, podsetnike i podešavanja. Priložene datoteke (fotografije, dokumenti, glasovne beleške) nisu uključene. Datoteka nije šifrovana: svako ko je ima može da je pročita, zato je čuvajte na bezbednom mestu."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Резервна копія містить ваші розклади, предмети, уроки, завдання, іспити, нагадування й параметри. Вкладені файли (фото, документи, голосові нотатки) не включено."
+            "value" : "Резервна копія містить ваші розклади, предмети, уроки, завдання, іспити, оцінки, пропуски, нагадування й параметри. Вкладені файли (фото, документи, голосові нотатки) не включено. Файл не зашифровано: будь-хто, у кого він є, може його прочитати, тож зберігайте його в безпечному місці."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "备份包含你的课表、科目、课程、作业、考试、提醒和设置。不包含附件文件（照片、文稿、语音备忘录）。"
+            "value" : "备份包含你的课表、科目、课程、作业、考试、成绩、缺勤、提醒和设置。不包含附件文件（照片、文稿、语音备忘录）。该文件未加密：任何拿到它的人都能读取，请将其存放在安全的地方。"
           }
         }
       }
