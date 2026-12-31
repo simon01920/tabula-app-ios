@@ -61,8 +61,8 @@ struct EduPageTimetableTests {
     }
 
     /// Two divisions with the same group names, swapped in the next answer: the user keeps their own groups (the key names the
-    /// division's subjects, not its place). Twins with the same subjects too cannot be told apart: a choice that differs between
-    /// them asks again, the same choice in both is safe.
+    /// division's subjects, not its place). Twins with the same subjects too cannot be told apart: they are taken by order (a swap
+    /// would mix them, documented), never asked again for good; the same choice in both is safe from a swap.
     @Test func swappedDivisionsWithTheSameNamesKeepTheGroups() throws {
         func version(swapped: Bool, secondSubject: String = "e") -> Data {
             let divisions: [[String: Any]] = [["id": "A", "classid": "7", "groupids": ["a1", "a2"]], ["id": "B", "classid": "7", "groupids": ["b1", "b2"]]]
@@ -90,7 +90,8 @@ struct EduPageTimetableTests {
         let twinKeys = twins.divisionKeys(ofClass: "7").map(\.key)
         #expect(Set(twinKeys).count == 2)
         let differs = EduPageBase.Selection(className: "2.B", groups: [twinKeys[0]: "Group 1", twinKeys[1]: "Group 2"])
-        #expect(throws: EduPageError.groupsChanged) { try twins.check(differs) }
+        // Never asked again for good: twins are taken by order ("#2"), a choice that differs between them included.
+        #expect(try twins.snapshot(school: Self.school, selection: differs, today: Self.today).0.timetable?.lessons.count == 2)
         let same = EduPageBase.Selection(className: "2.B", groups: [twinKeys[0]: "Group 1", twinKeys[1]: "Group 1"])
         let swappedTwins = try EduPageBase(answer: version(swapped: true, secondSubject: "m"))
         #expect(try twins.snapshot(school: Self.school, selection: same, today: Self.today).0

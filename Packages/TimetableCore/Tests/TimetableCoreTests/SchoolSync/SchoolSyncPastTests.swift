@@ -136,13 +136,21 @@ struct SchoolSyncPastTests {
                     let twice = Dictionary(grouping: days, by: { $0 }).filter { $0.value.count > 1 }.keys.sorted()
                     budget.record("round \(round) step \(step) moving \(moving): a past lesson twice \(today) \(twice)")
                 }
-                // A second phone (no snapshot, this database) recognises every lesson after a refresh: it adds none. (Right after the
-                // connect it may not: the connect built runs over the past too, the phone builds them from today on.)
-                let other = try C.read(Self.feed(feed)).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: nil, timeZone: C.zone,
-                                                                 today: today, window: window, database: db).snapshot
-                let added = try SchoolSyncPlanner.plan(previous: nil, current: other, database: db, timetableID: Self.id, confirmed: true,
-                                                       today: today).lessons
-                if previous != nil, !added.isEmpty { budget.record("round \(round) step \(step) mode \(mode): a second phone adds \(added.count) lessons") }
+                // A second phone (no snapshot, this database) passes the result's `plannerPrevious`: it shows exactly what this one
+                // shows, keeps the past with its notes, and nothing twice, right after the connect too.
+                let result = try C.read(Self.feed(feed)).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: nil, timeZone: C.zone,
+                                                                  today: today, window: window, database: db)
+                var clockOther = TestClock(node: 3)
+                clockOther.receive(db.latestTimestamp)
+                let other = try SchoolSyncPlannerTests.apply(SchoolSyncPlanner.plan(previous: result.plannerPrevious, current: result.snapshot,
+                                                                                    database: db, timetableID: Self.id, confirmed: true, today: today),
+                                                             to: db, clock: &clockOther)
+                let everything = start.adding(days: 80)
+                func plain(_ lines: [String]) -> [String] { lines.map { $0.split(separator: " ").prefix(3).joined(separator: " ") } }
+                if try Self.past(other, from: start, before: today) != after
+                    || plain(try Self.past(other, from: start, before: everything)) != plain(try Self.past(db, from: start, before: everything)) {
+                    budget.record("round \(round) step \(step) mode \(mode) today \(today): a second phone shows something else")
+                }
                 // The user writes a note on every lesson.
                 for index in db.lessons.indices where !db.lessons[index].isDeleted && db.lessons[index].notes == nil {
                     db.lessons[index].notes = "note \(index)"
@@ -218,6 +226,11 @@ struct SchoolSyncPastTests {
         let b = try phoneB(a)
         #expect(b.timetable?.lessons.map(\.externalID) == second.timetable?.lessons.map(\.externalID))
         #expect(try SchoolSyncPlanner.plan(previous: nil, current: b, database: a, timetableID: Self.id, confirmed: true, today: today).lessons.isEmpty)
+        let result = try C.read(file(dropFirst: true)).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: nil, timeZone: C.zone,
+                                                                today: today, database: a)
+        #expect(result.plannerPrevious?.timetable?.lessons.map(\.externalID).sorted() == second.timetable?.lessons.map(\.externalID).sorted())
+        #expect(try SchoolSyncPlanner.plan(previous: result.plannerPrevious, current: result.snapshot, database: a, timetableID: Self.id,
+                                           today: today).isEmpty)
         // Forgetting `database:` makes new lessons beside the stored ones (shown twice).
         #expect(try SchoolSyncPlanner.plan(previous: nil, current: phoneB(nil), database: a, timetableID: Self.id, confirmed: true,
                                            today: today).lessons.count == 2)

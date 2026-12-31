@@ -214,24 +214,28 @@ struct SchoolSyncReviewTests {
     }
 
     /// Two devices sync the same answers with every part, edit, and merge through `SyncMerge` after each step: they end equal,
-    /// valid, and a re-plan on the merged data changes nothing.
+    /// valid, and a re-plan on the merged data changes nothing. B refreshes less often (an older `previous`); the user on A makes
+    /// and removes own changes and deletes lessons: a lesson the user deleted stays deleted while every answer since has it.
     @Test func propertyTwoDevicesMergedThroughSyncMerge() throws {
         var rng = TestRNG(seed: 0x7E57)
         var budget = FailureBudget()
-        for round in 0..<12 {
+        for round in 0..<24 {
             var clockA = TestClock(node: 1), clockB = TestClock(node: 2)
             var a = T.empty, b = T.empty
             var previousA: SchoolSnapshot?, previousB: SchoolSnapshot?
+            var userDeleted = Set<String>()
             let range = LocalDateRange(start: T.monday, end: T.monday.adding(days: 13))
-            for step in 0..<4 {
+            for step in 0..<6 {
                 let lessons = T.base.filter { _ in Int.random(in: 0...3, using: &rng) > 0 }
                     + [T.lesson("x\(Int.random(in: 0...2, using: &rng))", 4, .friday, period: Int.random(in: 0...5, using: &rng))]
+                // A lesson the school removed may come back when it returns (new at the school).
+                userDeleted = userDeleted.filter { external in lessons.contains { $0.externalID == external } }
                 var current = Self.withParts(T.snapshot(lessons), grades: Int.random(in: 3...4, using: &rng), tasks: Int.random(in: 3...4, using: &rng),
                                              exams: 4)
                 current.changes = SchoolPart(items: lessons.prefix(1).map {
                     SchoolChange(externalID: "c|\($0.externalID)", date: T.monday, kind: .cancel, lessonID: $0.externalID)
                 }, range: range)
-                // Device A syncs, the user ticks a task there; device B syncs after the merge.
+                // Device A syncs, the user ticks a task there; device B syncs after the merge (not every time).
                 a = try T.sync(previousA, current, into: a, clock: &clockA, confirmed: true)
                 if let index = a.tasks.indices.first(where: { !a.tasks[$0].isDeleted && a.tasks[$0].completedAt == nil }) {
                     a.tasks[index] = try MutationStamper.stamp(old: a.tasks[index], new: { var t = a.tasks[index]; t.completedAt = Fixture.now; return t }(),
@@ -250,17 +254,30 @@ struct SchoolSyncReviewTests {
                             date: T.monday, change: .modifyLesson(lesson.id, LessonPatch(room: "Own"))), clock: &clockA, now: Fixture.now))
                     }
                 }
+                // The user on A deletes a lesson both devices' last answers have.
+                if step > 0, Bool.random(using: &rng),
+                   let victim = lessons.filter({ lesson in previousB?.timetable?.lessons.contains { $0.externalID == lesson.externalID } == true })
+                       .randomElement(using: &rng),
+                   let index = a.lessons.firstIndex(where: { $0.id == T.lesson(a, current, victim.externalID)?.id && !$0.isDeleted }) {
+                    a.lessons[index] = try MutationStamper.delete(a.lessons[index], clock: &clockA, now: Fixture.now)
+                    userDeleted.insert(victim.externalID)
+                }
                 b = try SyncMerge.merge(local: b, remote: a)
                 clockB.receive(a.latestTimestamp)
-                b = try T.sync(previousB, current, into: b, clock: &clockB, confirmed: true)
+                let bRefreshes = step == 0 || Int.random(in: 0...2, using: &rng) > 0
+                if bRefreshes {
+                    b = try T.sync(previousB, current, into: b, clock: &clockB, confirmed: true)
+                    previousB = current
+                }
                 a = try SyncMerge.merge(local: a, remote: b)
                 clockA.receive(b.latestTimestamp)
                 b = try SyncMerge.merge(local: b, remote: a)
                 previousA = current
-                previousB = current
-                // The school's change shows exactly while no own change is on its lesson and day.
-                // (From the second step on: B's first sync attaches and removes nothing.)
-                if step > 0, let first = lessons.first, let lesson = T.lesson(a, current, first.externalID), !lesson.isDeleted {
+                for external in userDeleted.sorted() where T.lesson(a, current, external)?.isDeleted != true {
+                    budget.record("round \(round) step \(step): the user's deleted lesson \(external) is back")
+                }
+                // The school's change shows exactly while no own change is on its lesson and day (once B synced after the edit).
+                if step > 0, bRefreshes, let first = lessons.first, let lesson = T.lesson(a, current, first.externalID), !lesson.isDeleted {
                     let own = a.overrides.contains {
                         !schoolIDs.contains($0.id) && !$0.isDeleted && $0.change == .modifyLesson(lesson.id, LessonPatch(room: "Own"))
                     }
@@ -269,7 +286,7 @@ struct SchoolSyncReviewTests {
                 }
                 if a.canonicalized() != b.canonicalized() { budget.record("round \(round) step \(step): devices differ") }
                 if !a.validate().filter({ $0.severity == .error }).isEmpty { budget.record("round \(round) step \(step): invalid") }
-                if !(try Self.plan(current, current, a)).isEmpty { budget.record("round \(round) step \(step): re-plan not empty") }
+                if bRefreshes, !(try Self.plan(current, current, a)).isEmpty { budget.record("round \(round) step \(step): re-plan not empty") }
             }
         }
         #expect(budget.count == 0)

@@ -74,6 +74,11 @@ public struct ICSSchoolCalendarResult: Hashable, Sendable {
     public var notices: [ICSImportNotice]
     /// Events of other groups than the chosen one.
     public var otherGroups: Int
+    /// **Pass this as `SchoolSyncPlanner.plan(previous:)`** (calendar links and MAIS; EduPage has no such result and passes its
+    /// own last snapshot): the `previous` given to `snapshot`, or, on a phone without one, `snapshot` with the lessons recognised
+    /// in `database` in place of the file's. The planner then treats the first sync of a second phone as a refresh: stored runs
+    /// the file now splits differently end yesterday or go, instead of staying beside the new ones. `nil` = nothing known.
+    public var plannerPrevious: SchoolSnapshot?
 
     /// No lesson and no exam: apply nothing and keep the previous snapshot.
     public var isEmpty: Bool { snapshot.timetable == nil && snapshot.exams == nil }
@@ -127,7 +132,8 @@ public struct ICSSchoolCalendar: Sendable {
     /// `database`: without a saved `previous` (a second phone, a reinstall) the lessons the timetable already has are recognised by
     /// their derived IDs and used in its place, so they are not shown twice. **Pass it whenever `previous` is `nil`**, the first
     /// connect included (this phone cannot know whether another one connected the feed already): left out, every lesson another
-    /// phone made is added a second time beside it (pinned by `aSecondPhoneRecognisesLessonsWhoseStartMovedLater`).
+    /// phone made is added a second time beside it (pinned by `aSecondPhoneRecognisesLessonsWhoseStartMovedLater`). Then plan with
+    /// the result's `plannerPrevious`, not `previous`.
     public func snapshot(source: String, scope: String, name: String, group: String?, timeZone: TimeZone, today: LocalDate,
                          window: LocalDateRange? = nil, previous: SchoolSnapshot? = nil,
                          database: TabulaDatabase? = nil) throws(ICSImportError) -> ICSSchoolCalendarResult {
@@ -209,7 +215,15 @@ public struct ICSSchoolCalendar: Sendable {
                                                                        weekCycle: lessons.cycle, lessons: lessons.lessons, range: window),
             // No exam in the file: not read (an empty part would ask the user about a "suspicious" answer every time).
             exams: exams.isEmpty ? nil : SchoolPart(items: exams.values.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }, range: window))
-        return ICSSchoolCalendarResult(snapshot: snapshot, notices: expansion.notices, otherGroups: otherGroups)
+        // What the stored timetable already has: its lessons, days and cycle (so a cycle found now is written).
+        var recognised = snapshot
+        recognised.timetable?.lessons = known
+        let storedID = SchoolSyncPlanner.timetableID(source: source, scope: scope)
+        if let stored = database?.timetables.first(where: { $0.id == storedID }) { recognised.timetable?.days = stored.enabledDays }
+        recognised.timetable?.weekCycle = database.flatMap { Self.cycleAnchor($0, source: source, scope: scope) }
+            .map { SchoolWeekCycle(length: 2, labels: nil, anchorDate: $0, anchorWeek: 1) }
+        return ICSSchoolCalendarResult(snapshot: snapshot, notices: expansion.notices, otherGroups: otherGroups,
+                                       plannerPrevious: previous ?? (known.isEmpty ? nil : recognised))
     }
 
     // MARK: Lessons

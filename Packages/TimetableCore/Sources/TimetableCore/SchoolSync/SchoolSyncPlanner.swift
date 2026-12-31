@@ -54,7 +54,7 @@ public struct SchoolSyncPlan: Hashable, Sendable {
 /// - A field is written only when the school changed it (`previous` ≠ `current`) or the entity is new: what the user edited stays.
 /// - An entity is deleted only when it was in `previous`, is gone from `current`, and its part (and date range) was read.
 ///   Subjects still used by something else, and finished tasks and exams, stay.
-/// - A tombstone comes back only when the school changed the item.
+/// - A tombstone comes back only when the item is new at the school (not in `previous`): the user's deletion always stays.
 /// - `previous == nil`: into a timetable that is missing or deleted, everything is written ("connect"); into a live one (another
 ///   device connected it), only entities that do not exist yet are created.
 /// - A one-day change the user made by hand (cancel, modify on a lesson, or a cancelled day) wins over the school's on that lesson
@@ -161,7 +161,9 @@ public enum SchoolSyncPlanner {
                 var edited = existing
                 update(before, item, &edited)
                 if existing.isDeleted {
-                    guard before == nil || edited != existing else { continue }
+                    // In this device's last answer and deleted since: the user (or another device) deleted it, and that stays.
+                    // Only an item new at the school (not in `previous`) comes back.
+                    guard before == nil else { continue }
                     edited.meta.isDeleted = false
                     upserts.append(edited)
                     count.added += 1
