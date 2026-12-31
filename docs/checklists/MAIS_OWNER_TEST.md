@@ -1,79 +1,67 @@
-# MAIS owner test: Trnava University (grades, exam dates, subjects)
+# Test MAIS na Trnavskej univerzite: známky a termíny skúšok
 
-Why: Tabula can read MAIS grades and exam dates only after it has seen the real pages. Nobody on the team has seen them yet.
-This list collects them once, from your own account, without your password ever being recorded. Spec: `docs/specs/SCHOOL_SYNC_MAIS.md` §2.
+Na čo to je: Tabula vie čítať známky a termíny z MAIS až vtedy, keď raz uvidí skutočné stránky. Nikto z tímu ich ešte nevidel.
+Tento postup ich získa z vášho účtu tak, aby sa vaše heslo nikde nezaznamenalo. Technický popis: `docs/specs/SCHOOL_SYNC_MAIS.md` §2.
 
-Time: about 45 minutes, plus four short checks spread over two hours (step 9).
-You need: a computer with Chrome or Edge, your Trnava MAIS sign-in, a text editor.
+Potrebujete: počítač s prehliadačom Chrome alebo Edge, svoje prihlásenie do MAIS, Python 3 (na vyčistenie súborov).
 
-**Never press "Prihlás" or "Odhlás"** on any exam page. They sign you on or off a real exam date. Do not press "Uložiť", "Zapísať"
-or any other button that saves something. Looking, choosing filters and opening pages is fine.
+**Nikdy nestláčajte „Prihlás“ ani „Odhlás“** na stránkach s termínmi. Tieto tlačidlá vás naozaj prihlásia na termín skúšky
+alebo z neho odhlásia. Nestláčajte ani „Uložiť“, „Zapísať“ ani nič, čo niečo ukladá. Pozerať, meniť filtre a otvárať stránky môžete.
 
-## 1. Sign in first, then open the developer tools
-1. Open `https://student.truni.sk/student/login.mais?site_preference=mobile`.
-2. Sign in as usual.
-3. Only now press F12 and open the **Network** tab. Tick **Preserve log**.
-   (If developer tools are open while you sign in, the password ends up in the recording.)
-4. Write down every menu item you see, in order, with its address (hover or open it).
+## Časť A (povinná, najviac 15 minút): mobilná verzia, známky a termíny
 
-## 2. Grades
-1. Open the page with your grades (in the mobile version it is probably "Index"; in the normal version look for "Index", "Hodnotenie"
-   or "Výsledky").
-2. Write down: the address in the address bar, the column names exactly as written, and whether there is a term or year picker or an
-   export button. Also write down where your name appears on the page (top bar, heading): Tabula reads a page only when it shows
-   that the page is yours.
-3. In Network, click the top `.mais` request of this page → **Response** → select all → copy into a new file `index.html`.
-4. Also note the request method (GET or POST) and, for POST, the form field names under **Payload**.
+1. Otvorte `https://student.truni.sk/student/login.mais?site_preference=mobile` a prihláste sa ako obvykle.
+2. Až teraz stlačte F12 a otvorte kartu **Network** (Sieť). Zaškrtnite **Preserve log** (Zachovať záznam).
+   (Ak sú vývojárske nástroje otvorené už pri prihlasovaní, heslo sa ocitne v zázname.)
+3. **Známky:** otvorte stránku so známkami (v mobilnej verzii asi „Index“).
+   - Zapíšte si adresu z riadku s adresou a názvy stĺpcov presne tak, ako sú napísané.
+   - Zapíšte si, kde na stránke vidno vaše meno (horný pruh, nadpis). Tabula číta stránku, len keď je na nej meno.
+   - V karte Network kliknite na horný riadok končiaci na `.mais` › **Response** (Odpoveď) › označte všetko › skopírujte
+     do nového súboru `index.html`.
+   - Zapíšte si, či išlo o GET alebo POST.
+4. **Termíny skúšok:** otvorte **Termíny › Prihlásenie**, vyberte „Všetky“ a „Všetky termíny“, aby boli vidno všetky dátumy.
+   **Nestláčajte Prihlás ani Odhlás.** Zapíšte si adresu a názvy stĺpcov a odpoveď uložte do `terminy.html` ako v kroku 3.
+5. Zatvorte prehliadač.
 
-## 3. Exam dates
-1. Open **Termíny › Prihlásenie**. Choose "Všetky" and "Všetky termíny" so that every date is listed.
-2. Write down the address and the column names. **Do not press Prihlás or Odhlás.**
-3. Copy the response into `terminy.html` as in 2.3. Note method and form fields.
+## Vyčistenie súborov (pred odoslaním)
 
-## 4. Enrolled subjects
-1. Open the page that lists your subjects (try "Zápis" or "Štúdium"). Do not submit anything.
-2. Write down address and column names; copy the response into `predmety.html`.
+Najjednoduchšie skriptom, ktorý beží iba na vašom počítači a nikam nič neposiela:
 
-## 5. Timetable
-1. If there is a "Rozvrh" item, open it. Look for "Export do iCal".
-2. Write down whether it gives a file or a link, and what the file is called. Do not share the file yet.
+1. Skopírujte `scripts/clean-mais-page.py` do priečinka so súbormi.
+2. V tom priečinku spustite `python3 clean-mais-page.py index.html terminy.html` (vo Windows môže byť `python` alebo `py`).
+3. Skript sa opýta na vaše meno a priezvisko a na login. Vytvorí `index.clean.html` a `terminy.clean.html` a vypíše, čo ešte
+   vyzerá osobne. Pôvodné súbory nemení.
+4. Ak vypíše „STILL IN THE FILE“, nájdite to miesto v súbore a prepíšte ho ručne. Každý vyčistený súbor aj tak raz otvorte a pozrite.
 
-## 6. Normal version
-1. Switch to "Normálna verzia" (link at the bottom or top of the page).
-2. Repeat 2 to 4 there. Save as `index-normal.html`, `terminy-normal.html`, `predmety-normal.html`.
-3. Write down what only one of the two versions shows.
+Ak skript použiť nemôžete, v textovom editore nahraďte všade:
+- svoje meno, priezvisko a mená iných ľudí → `Meno Priezvisko`; login, e-mail, adresu, telefón → `x`;
+- rodné číslo, študentské číslo, variabilné symboly, IBAN → `0000000000`;
+- vyhľadajte `jsessionid` a dlhý kód hneď za ním nahraďte písmenom `X`;
+- dlhé čísla v `value="…"` nahraďte `0`;
+- riadky, ktoré začínajú `Cookie:` alebo `Set-Cookie:`, vymažte.
+Značky, `id`, `name`, `class`, názvy stĺpcov a dátumy nechajte. Známky môžete zmeniť.
 
-## 7. Session length
-1. Leave one MAIS page open and do nothing. After 15, 30, 60 and 120 minutes, reload it (F5) once.
-2. Write down the first time the sign-in page appears instead of your page.
-3. Close the browser completely and open the page again: are you still signed in?
-4. Sign in on your phone too, then reload the computer's page: is the computer still signed in?
+## Čo poslať a kedy
 
-## 8. Clean the files before sharing
-Open each saved `.html` file in the text editor and replace (search and replace, all occurrences):
-- your first name, last name and any other person's name → `Meno Priezvisko`
-- your login / TUID, e-mail, address, phone number → `x`
-- birth number, the 10-digit student number, variable symbols, IBAN → `0000000000`
-- anything after `jsessionid=` up to the next `"` or `?` → `X`
-- lines that start with `Cookie:` or `Set-Cookie:` → delete them
+- Iba vyčistené súbory (`*.clean.html`) a svoje poznámky: adresy, názvy stĺpcov, GET alebo POST, kde je vidno meno.
+- Pošlite ich až **na druhý deň** alebo až potom, čo sa po obnovení stránky objavila prihlasovacia stránka (relácia skončila).
+  Tak už nič zo súborov nemôže otvoriť váš účet.
+- Súbory nikdy nepatria do verejného repozitára v takom stave, v akom sú; tím z nich urobí skrátené vzorky bez osobných údajov.
+- Súbor HAR neposielajte, kým o neho nepožiadame.
 
-Keep tags, `id`, `name`, `class` attributes, column names and dates. You may change grades if you want.
-Then search each file again for your surname and your login: there must be no hit.
+## Časť B (nepovinná)
 
-## 9. End the session
-Close the browser. Then remove the site's cookies: Settings › Privacy › Cookies and site data › See all site data › search
-`truni.sk` › delete. (No button on a MAIS page is needed for this.)
+1. **Normálna verzia:** prepnite na „Normálna verzia“ a zopakujte kroky 3 a 4 (`index-normal.html`, `terminy-normal.html`).
+   Zapíšte si, čo ukazuje iba jedna z verzií.
+2. **Zapísané predmety:** otvorte stránku so zoznamom predmetov („Zápis“ alebo „Štúdium“), nič neodosielajte, uložte `predmety.html`.
+3. **Dĺžka relácie:** nechajte jednu stránku MAIS otvorenú a nič nerobte. Po 15, 30, 60 a 120 minútach ju raz obnovte (F5).
+   Zapíšte si, kedy sa prvý raz objaví prihlasovacia stránka. Potom zatvorte prehliadač a znova ho otvorte: otvorí sa MAIS bez nového prihlásenia?
+4. **Rozvrh:** ak je v menu „Rozvrh“, pozrite, či má „Export do iCal“ a či dáva súbor, alebo odkaz. Súbor zatiaľ neposielajte.
+5. Pri rozvrhu z fakulty: ktorá strana v `4z.pdf` zodpovedá vášmu týždňu a čo v ňom meníte ručne.
 
-## 10. What to send
-- The cleaned files: `index.html`, `terminy.html`, `predmety.html` and the `-normal` versions.
-- Your notes: menu items with addresses, column names per page, methods and form fields, the session times from step 7.
-- For the timetable: which group page in the faculty PDF (`4z.pdf`) matches your week, and what you change by hand.
-- Do not send a HAR file unless asked. If one is needed: record it after sign-in, export it with "Export HAR (sanitized)", and clean it
-  as in step 8 (it still contains every page).
-
-## Result (filled in by the team)
-| Page | Address | Method | Columns | Parser written |
-|---|---|---|---|---|
-| Grades | | | | no |
-| Exam dates | | | | no |
-| Subjects | | | | no |
+## Výsledok (vyplní tím)
+| Stránka | Adresa | Metóda | Stĺpce | Kde je meno | Čítačka hotová |
+|---|---|---|---|---|---|
+| Známky | | | | | nie |
+| Termíny | | | | | nie |
+| Predmety | | | | | nie |
