@@ -98,8 +98,10 @@ public enum SchoolSyncPlanner {
             let now = Set(new.map(key))
             return new.filter(inRange).count * 2 < before.count || before.filter { !now.contains(key($0)) }.count * 2 > before.count
         }
-        func part<Item>(_ old: SchoolPart<Item>?, _ new: SchoolPart<Item>?, _ key: (Item) -> String, _ date: (Item) -> LocalDate?) -> Bool {
-            guard let old, let new else { return false }
+        /// `least`: small lists change a lot by themselves (one homework done), so they are checked only from this many items.
+        func part<Item>(_ old: SchoolPart<Item>?, _ new: SchoolPart<Item>?, _ key: (Item) -> String, _ date: (Item) -> LocalDate?,
+                        least: Int) -> Bool {
+            guard let old, let new, old.items.count >= least else { return false }
             return shrunk(old.items, new.items, key) { item in
                 guard let day = date(item) else { return true }
                 return (new.range?.contains(day) ?? true) && (new.dates?.contains(day) ?? true)
@@ -113,8 +115,9 @@ public enum SchoolSyncPlanner {
                 window.map { range in lesson.validity.map { $0.overlaps(range) } ?? true } ?? true
             }) { throw .suspiciousAnswer }
         }
-        if part(previous?.grades, current.grades, \.externalID, \.date) || part(previous?.tasks, current.tasks, \.externalID, \.due)
-            || part(previous?.exams, current.exams, \.externalID, \.date) { throw .suspiciousAnswer }
+        if part(previous?.grades, current.grades, \.externalID, \.date, least: 3)
+            || part(previous?.tasks, current.tasks, \.externalID, \.due, least: 5)
+            || part(previous?.exams, current.exams, \.externalID, \.date, least: 5) { throw .suspiciousAnswer }
     }
 
     private enum Mode { case connect, attach, refresh }
@@ -321,7 +324,7 @@ public enum SchoolSyncPlanner {
 
         /// The lesson entity of an external ID. A lesson this sync ended in the past (frozen) that the school brings back later is
         /// a new generation ("|again"), so its past days stay as they were and the new run does not join them across a gap.
-        func lessonID(_ external: String, revive: Bool, in known: [Lesson.ID: Lesson]) -> Lesson.ID {
+        func lessonID(_ external: String, revive: Bool, in known: [Lesson.ID: Lesson], force: Bool = false) -> Lesson.ID {
             var key = external
             var candidate: Lesson.ID = id("lesson", key)
             while let stored = known[candidate] {
@@ -331,6 +334,7 @@ public enum SchoolSyncPlanner {
                     candidate = next
                     continue
                 }
+                if force { return next }
                 if revive, mode == .refresh, let border = frozenBefore, case .range(let range) = stored.validity, range.end < border {
                     return next
                 }
@@ -345,16 +349,59 @@ public enum SchoolSyncPlanner {
             return known
         }
 
+        /// Lessons whose new dates cannot join the stored lesson's past without filling days in between (4–25 January, back from
+        /// 15 February): they get a new generation, and the stored lesson ends yesterday at the latest.
+        func gaps(_ stored: [Lesson.ID: Lesson]) -> (external: Set<String>, endings: [Lesson]) {
+            guard mode == .refresh, let border = frozenBefore else { return ([], []) }
+            let old = Dictionary((previous?.timetable?.lessons ?? []).map { ($0.externalID, $0) }, uniquingKeysWith: { first, _ in first })
+            let all = LocalDateRange(start: .earliest, end: .latest)
+            var external = Set<String>(), endings: [Lesson] = []
+            for item in current.timetable?.lessons ?? [] where old[item.externalID]?.validity != item.validity || old[item.externalID] == nil {
+                guard var lesson = stored[lessonID(item.externalID, revive: false, in: stored)], !lesson.isDeleted else { continue }
+                let had: LocalDateRange
+                switch lesson.validity {
+                case .range(let range): had = range
+                case .always: had = all
+                case .terms, .unknown: continue
+                }
+                let now = item.validity ?? all
+                guard had.start < border, now.end >= border else { continue }
+                // Joined only when the school's dates go on at the lesson's next turn after its last stored day: anything else would
+                // fill days in between (past ones that are frozen, or future ones the school left out).
+                let pastEnd = min(had.end, border.adding(days: -1))
+                let length = current.timetable?.weekCycle?.length ?? 2
+                let step = item.cycleWeeks.map { $0.count == 1 ? 7 * length : 7 } ?? 7
+                let last = pastEnd.adding(days: -LocalDate.floorMod(pastEnd.weekday.rawValue - item.weekday.rawValue, 7))
+                guard max(now.start, border) > last.adding(days: step) else { continue }
+                external.insert(item.externalID)
+                if had.end > pastEnd {
+                    lesson.validity = .range(LocalDateRange(start: had.start, end: pastEnd))
+                    endings.append(lesson)
+                }
+            }
+            return (external, endings)
+        }
+
         mutating func lessons() {
             let live = liveSubjects
             let stored = knownLessons
+            let gapped = gaps(stored)
+            // On a refresh a lesson that lies wholly before today is not read at all: the past is frozen, so it neither adds those
+            // days nor rewrites a lesson that has none (that one leaves like any removed lesson).
+            let border = mode == .refresh ? frozenBefore : nil
+            let readable = current.timetable.map { timetable in
+                SchoolPart(items: timetable.lessons.filter { lesson in
+                    guard let border, let range = lesson.validity else { return true }
+                    return range.end >= border
+                })
+            }
             let result = merge(idKind: "lesson", previous: previous?.timetable.map { SchoolPart(items: $0.lessons) },
-                               current: current.timetable.map { SchoolPart(items: $0.lessons) }, externalID: \.externalID,
+                               current: readable, externalID: \.externalID,
                                date: { _ in nil }, stored: database.lessons, make: { item, _ in
                 let subjectID: Subject.ID = id("subject", item.subjectID)
                 guard live.contains(subjectID), let slot = slot(item) else { return nil }
                 guard let validity = refreshValidity(item.validity) else { return nil }
-                return Lesson(id: lessonID(item.externalID, revive: true, in: stored), meta: .created(at: .zero), timetableID: timetableID, subjectID: subjectID,
+                return Lesson(id: lessonID(item.externalID, revive: true, in: stored, force: gapped.external.contains(item.externalID)), meta: .created(at: .zero), timetableID: timetableID, subjectID: subjectID,
                               occurrence: LessonOccurrenceRule(day: .weekday(item.weekday), cycleWeeks: item.cycleWeeks),
                               slot: slot, validity: validity, room: item.room,
                               building: item.building, teacher: item.teacher, lessonType: item.lessonType)
@@ -365,15 +412,20 @@ public enum SchoolSyncPlanner {
                 }
                 if old.flatMap({ slot($0) }) != slot(new), let slot = slot(new) { lesson.slot = slot }
                 if old.map({ $0.validity != new.validity }) ?? true {
-                    lesson.validity = keepingPast(lesson.validity, new.validity)
+                    // A deleted lesson has no past to keep: coming back, it starts today at the earliest like a new one.
+                    lesson.validity = lesson.isDeleted ? refreshValidity(new.validity) ?? lesson.validity : keepingPast(lesson.validity, new.validity)
                 }
                 if old.map({ $0.room != new.room }) ?? true { lesson.room = new.room }
                 if old.map({ $0.building != new.building }) ?? true { lesson.building = new.building }
                 if old.map({ $0.teacher != new.teacher }) ?? true { lesson.teacher = new.teacher }
                 if old.map({ $0.lessonType != new.lessonType }) ?? true { lesson.lessonType = new.lessonType }
-            }, resolve: { external, revive in lessonID(external, revive: revive, in: stored) })
+            }, resolve: { external, revive in lessonID(external, revive: revive, in: stored, force: gapped.external.contains(external)) })
             var count = result.count
             var upserts = result.upserts, deletes: [Lesson.ID] = []
+            for ending in gapped.endings where !upserts.contains(where: { $0.id == ending.id }) {
+                upserts.append(ending)
+                count.changed += 1
+            }
             let byID = Dictionary(database.lessons.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             // A feed of a window (`SchoolTimetable.range`): a lesson that left it keeps its dates outside the window.
             for lessonID in result.deletes {
@@ -440,8 +492,8 @@ public enum SchoolSyncPlanner {
             let live = liveSubjects
             let ours = Set(((previous?.changes?.items ?? []) + currentPart.items).map { id("change", $0.externalID) as ScheduleOverride.ID })
             var handLessons = Set<String>(), handDays = Set<LocalDate>()
-            // A change the user made, or made and removed again, wins over the school's on that lesson and day.
-            for item in database.overrides where item.timetableID == timetableID && !ours.contains(item.id) {
+            // A change the user made wins over the school's on that lesson and day (only while it exists).
+            for item in database.overrides where !item.isDeleted && item.timetableID == timetableID && !ours.contains(item.id) {
                 switch item.change {
                 case .cancelLesson(let lesson), .modifyLesson(let lesson, _): handLessons.insert("\(item.date)|\(lesson)")
                 case .cancelDay: handDays.insert(item.date)

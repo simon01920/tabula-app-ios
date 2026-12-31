@@ -27,19 +27,23 @@ struct SchoolSyncReviewTests {
     // B1, B3: much smaller or renumbered parts need confirmation.
     @Test func everyPartIsCheckedForSuspiciousAnswers() throws {
         var clock = TestClock()
-        let first = Self.withParts(T.snapshot(T.base), grades: 4, tasks: 4, exams: 4)
+        let first = Self.withParts(T.snapshot(T.base), grades: 4, tasks: 6, exams: 6)
         let db = try T.sync(nil, first, into: T.empty, clock: &clock)
         // Every lesson renumbered: as many lessons, but all of them "new".
         let renumbered = T.snapshot(T.base.map { var lesson = $0; lesson.externalID += "x"; return lesson })
-        #expect(throws: SchoolSyncError.suspiciousAnswer) { try Self.plan(first, Self.withParts(renumbered, grades: 4, tasks: 4, exams: 4), db) }
-        for (grades, tasks, exams) in [(0, 4, 4), (4, 1, 4), (4, 4, 0)] {
+        #expect(throws: SchoolSyncError.suspiciousAnswer) { try Self.plan(first, Self.withParts(renumbered, grades: 4, tasks: 6, exams: 6), db) }
+        for (grades, tasks, exams) in [(0, 6, 6), (4, 2, 6), (4, 6, 0)] {
             #expect(throws: SchoolSyncError.suspiciousAnswer, "\(grades) \(tasks) \(exams)") {
                 try Self.plan(first, Self.withParts(T.snapshot(T.base), grades: grades, tasks: tasks, exams: exams), db)
             }
         }
-        #expect((try? Self.plan(first, Self.withParts(T.snapshot(T.base), grades: 2, tasks: 3, exams: 4), db)) != nil)
+        #expect((try? Self.plan(first, Self.withParts(T.snapshot(T.base), grades: 2, tasks: 4, exams: 6), db)) != nil)
+        // Small lists change a lot by themselves: fewer than 5 tasks or exams, fewer than 3 grades, are never asked about.
+        let small = Self.withParts(T.snapshot(T.base), grades: 2, tasks: 4, exams: 4)
+        let smallDB = try T.sync(nil, small, into: T.empty, clock: &clock)
+        #expect((try? Self.plan(small, Self.withParts(T.snapshot(T.base), grades: 0, tasks: 0, exams: 0), smallDB)) != nil)
         // Items outside the range read now do not count as gone.
-        var later = Self.withParts(T.snapshot(T.base), grades: 4, tasks: 0, exams: 4)
+        var later = Self.withParts(T.snapshot(T.base), grades: 4, tasks: 0, exams: 6)
         later.tasks?.range = LocalDateRange(start: T.monday.adding(days: 60), end: T.monday.adding(days: 90))
         #expect((try? Self.plan(first, later, db)) != nil)
         // A first connect without lessons says so in its own words.
@@ -134,8 +138,8 @@ struct SchoolSyncReviewTests {
         #expect(plan.deletedSubjects == [T.subject(db, first, "s3")!.id])
     }
 
-    // LOW: a change the user made and removed again keeps the school's change away on that lesson and day.
-    @Test func aRemovedOwnChangeStillWins() throws {
+    // A change the user made wins while it exists; once the user removes it, the school's change comes in.
+    @Test func aRemovedOwnChangeNoLongerBlocks() throws {
         var clock = TestClock()
         let range = LocalDateRange(start: T.monday, end: T.monday.adding(days: 13))
         let schoolCancel = SchoolChange(externalID: "x", date: T.monday, kind: .cancel, lessonID: "c1")
@@ -145,7 +149,11 @@ struct SchoolSyncReviewTests {
         db.overrides.append(own)
         let plan = try Self.plan(T.snapshot(T.base, changes: SchoolPart(items: [], range: range)),
                                  T.snapshot(T.base, changes: SchoolPart(items: [schoolCancel], range: range)), db)
-        #expect(plan.overrides.isEmpty)
+        #expect(plan.overrides.count == 1)
+        db.overrides[db.overrides.count - 1].meta.isDeleted = false
+        let blocked = try Self.plan(T.snapshot(T.base, changes: SchoolPart(items: [], range: range)),
+                                    T.snapshot(T.base, changes: SchoolPart(items: [schoolCancel], range: range)), db)
+        #expect(blocked.overrides.isEmpty)
     }
 
     // ISO week parity: a cycle by the printed week number goes through the planner and repeats week A after W53 of 2026.

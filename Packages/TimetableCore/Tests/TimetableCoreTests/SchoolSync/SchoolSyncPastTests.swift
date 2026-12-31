@@ -71,8 +71,33 @@ struct SchoolSyncPastTests {
         #expect(try Self.past(db, from: day1, before: day2.adding(days: 21)).allSatisfy { $0.hasSuffix("read chapter 2") })
     }
 
+    /// A lesson of 4–25 January that the school brings back from 15 February (same ID, today 10 February): a new generation
+    /// starts, the old one keeps its days, and 1 and 8 February stay empty.
+    @Test func aLessonBackAfterAGapIsNotJoinedAcrossIt() throws {
+        var clock = TestClock()
+        typealias T = SchoolSyncPlannerTests
+        func lesson(_ range: LocalDateRange) -> SchoolLesson {
+            SchoolLesson(externalID: "L", subjectID: "s0", weekday: .monday, start: Fixture.time("08:00"), end: Fixture.time("09:00"), validity: range)
+        }
+        func snapshot(_ range: LocalDateRange) -> SchoolSnapshot {
+            SchoolSnapshot(source: "calendar", scope: "feed-1", name: "Feed", subjects: [T.subjects[0]],
+                           timetable: SchoolTimetable(periods: [], days: Weekday.workweek, lessons: [lesson(range)]))
+        }
+        let first = snapshot(LocalDateRange(start: Fixture.date("2027-01-04"), end: Fixture.date("2027-01-25")))
+        var db = try Self.sync(nil, first, into: T.empty, today: Fixture.date("2027-01-04"), clock: &clock)
+        let today = Fixture.date("2027-02-10")
+        let before = try Self.past(db, from: Fixture.date("2027-01-01"), before: today)
+        let second = snapshot(LocalDateRange(start: Fixture.date("2027-02-15"), end: Fixture.date("2027-03-08")))
+        db = try Self.sync(first, second, into: db, today: today, clock: &clock)
+        #expect(try Self.past(db, from: Fixture.date("2027-01-01"), before: today) == before)
+        #expect(try Self.past(db, from: Fixture.date("2027-01-01"), before: Fixture.date("2027-03-09")).count == 4 + 4)
+        // The next refresh with the same answer changes nothing; the new generation is the one that follows the school.
+        #expect(try SchoolSyncPlanner.plan(previous: second, current: second, database: db, timetableID: Self.id, today: today).isEmpty)
+    }
+
     /// Random refresh sequences, whole-term and moving-window feeds, weeks dropped and added, notes on every lesson: after each
-    /// refresh every lesson shown before today is still shown with its note, and no past lesson is shown twice.
+    /// refresh the days before today show exactly what they showed before (nothing lost, nothing added, notes kept), and no past
+    /// lesson is shown twice.
     @Test func propertyNothingBeforeTodayIsLost() throws {
         var rng = TestRNG(seed: 0x9A57)
         var budget = FailureBudget()
@@ -101,8 +126,10 @@ struct SchoolSyncPastTests {
                 db = try Self.sync(previous, current, into: db, today: today, clock: &clock)
                 if !db.validate().filter({ $0.severity == .error }).isEmpty { budget.record("round \(round) step \(step): invalid") }
                 let after = try Self.past(db, from: start, before: today)
-                if !Set(before).isSubset(of: Set(after)) {
-                    budget.record("round \(round) step \(step) moving \(moving): lost \(Set(before).subtracting(after).sorted())")
+                // Connecting fills the past; every refresh after it leaves the past exactly as it was.
+                if previous != nil, before != after {
+                    budget.record("round \(round) step \(step) moving \(moving): lost \(Set(before).subtracting(after).sorted()) "
+                                  + "added \(Set(after).subtracting(before).sorted())")
                 }
                 let days = after.map { $0.split(separator: " ").prefix(3).joined(separator: " ") }
                 if Set(days).count != days.count {
@@ -110,6 +137,47 @@ struct SchoolSyncPastTests {
                     budget.record("round \(round) step \(step) moving \(moving): a past lesson twice \(today) \(twice)")
                 }
                 // The user writes a note on every lesson.
+                for index in db.lessons.indices where !db.lessons[index].isDeleted && db.lessons[index].notes == nil {
+                    db.lessons[index].notes = "note \(index)"
+                }
+                previous = current
+                today = today.adding(days: 7)
+            }
+        }
+        #expect(budget.count == 0)
+    }
+
+    /// The same rule for connectors with stable IDs and date ranges (MAIS, AIS): random ranges per lesson, lessons leaving and
+    /// coming back, today moving on. The past never changes after the connect, and no past day shows a lesson twice.
+    @Test func propertyStableIDsKeepThePast() throws {
+        typealias T = SchoolSyncPlannerTests
+        var rng = TestRNG(seed: 0x51AB)
+        var budget = FailureBudget()
+        let start = Fixture.date("2027-01-04")
+        for round in 0..<60 {
+            var clock = TestClock()
+            var db = T.empty
+            var previous: SchoolSnapshot?
+            var today = start.adding(days: Int.random(in: 0...6, using: &rng))
+            for step in 0..<7 {
+                let lessons = (0..<3).compactMap { index -> SchoolLesson? in
+                    guard Int.random(in: 0...4, using: &rng) > 0 else { return nil }
+                    let first = start.adding(days: 7 * Int.random(in: 0...7, using: &rng) + index)
+                    let range = LocalDateRange(start: first, end: first.adding(days: 7 * Int.random(in: 0...5, using: &rng)))
+                    return SchoolLesson(externalID: "L\(index)", subjectID: "s\(index)", weekday: first.weekday, start: Fixture.time("08:00"),
+                                        end: Fixture.time("09:00"), validity: range)
+                }
+                guard !lessons.isEmpty else { today = today.adding(days: 7); continue }
+                let current = SchoolSnapshot(source: "calendar", scope: "feed-1", name: "Feed", subjects: Array(T.subjects.prefix(3)),
+                                             timetable: SchoolTimetable(periods: [], days: Weekday.workweek, lessons: lessons))
+                let before = try Self.past(db, from: start, before: today)
+                db = try Self.sync(previous, current, into: db, today: today, clock: &clock)
+                let after = try Self.past(db, from: start, before: today)
+                if previous != nil, before != after {
+                    budget.record("round \(round) step \(step): lost \(Set(before).subtracting(after).sorted()) added \(Set(after).subtracting(before).sorted())")
+                }
+                let days = after.map { $0.split(separator: " ").prefix(3).joined(separator: " ") }
+                if Set(days).count != days.count { budget.record("round \(round) step \(step): a past lesson twice") }
                 for index in db.lessons.indices where !db.lessons[index].isDeleted && db.lessons[index].notes == nil {
                     db.lessons[index].notes = "note \(index)"
                 }
