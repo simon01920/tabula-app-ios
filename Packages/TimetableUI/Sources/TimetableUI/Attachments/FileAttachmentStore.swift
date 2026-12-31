@@ -8,11 +8,12 @@
 // renamed to `<UUID>` (`FileManager.moveItem` = rename(2) on one volume), so a crash leaves either no folder or a
 // complete one; abandoned staging folders are removed by the next cleanup.
 // File protection: `.completeUnlessOpen` on folders and files (iOS/watchOS, since 2026-12-31): unreadable while the
-// device is locked. Nothing outside the open app reads attachments (widgets, watch, reminders and background refresh use
-// the database and the snapshots only); a copy-in still running when the device locks keeps its open file, and the
-// cleanup only removes files, which needs no key. iCloud Backup still saves them while locked (Apple Platform Security,
-// "iCloud Backup security": per-file keys of classes not readable while locked are wrapped with the iCloud Backup
-// keybag). Older files keep the class they were written with. Backup: nothing is excluded, so attachments are in device
+// device is locked. Widgets, watch, reminders and background refresh read only the database and the snapshots. The one
+// background reader is `StrandedStoreMigration.copyAttachments` (first launch of an App Group build): the app runs it
+// only once protected data is available (`AppModel.performLoad`). A copy-in still running when the device locks keeps
+// its open file, and the cleanup only removes files, which needs no key. iCloud Backup still saves them while locked
+// (https://support.apple.com/guide/security/icloud-backup-security-sec2c21e7f49/web: per-file keys of classes not
+// readable while locked are wrapped with the iCloud Backup keybag). Older files keep the class they were written with. Backup: nothing is excluded, so attachments are in device
 // backups together with the database (Apple, "Optimizing your app's data for iCloud backup": only purgeable data
 // should be excluded; attachments are user data).
 // APIs: FileManager.copyItem/moveItem/removeItem/createDirectory/attributesOfItem/setAttributes/contentsOfDirectory,

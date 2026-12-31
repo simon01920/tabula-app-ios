@@ -105,6 +105,15 @@ struct StrandedStoreMigrationTests {
         #expect(await StrandedStoreMigration.run(fallbackDirectory: fallback, groupDirectory: group, now: now) == .nothingToDo)
     }
 
+    @Test func pendingOnlyWhileAFallbackStoreWaitsToMove() async throws {
+        let (fallback, group) = try await makeStores(fallback: SampleScenarios.secondary().database, group: nil)
+        #expect(StrandedStoreMigration.isPending(fallbackDirectory: fallback))
+        #expect(await StrandedStoreMigration.run(fallbackDirectory: fallback, groupDirectory: group, now: now) == .movedIn)
+        #expect(!StrandedStoreMigration.isPending(fallbackDirectory: fallback))   // marker written
+        let (empty, _) = try await makeStores(fallback: nil, group: nil)
+        #expect(!StrandedStoreMigration.isPending(fallbackDirectory: empty))      // nothing to move: never wait for an unlock
+    }
+
     @Test func noFallbackDatabaseIsNothingToDo() async throws {
         let (fallback, group) = try await makeStores(fallback: nil, group: nil)
         #expect(await StrandedStoreMigration.run(fallbackDirectory: fallback, groupDirectory: group, now: now) == .nothingToDo)
