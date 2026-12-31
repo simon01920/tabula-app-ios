@@ -20,10 +20,11 @@ import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.environment.appNavigation
 import sk.simondev.tabula.routing.AppTab
+import sk.simondev.tabula.sharing.CameraDeniedAlert
 import sk.simondev.tabula.sharing.ShareImportPreview
 
 /**
- * "Import Timetable" from a photo, scan or PDF (onboarding, the timetables manager, the Timetable menu, Settings › Import):
+ * "Import Timetable" from a photo or PDF (onboarding, the timetables manager, the Timetable menu, Settings › Import):
  * capture → (PDF page) → processing → review → Approve → `ShareImportPreview`; capture → calendar file or link → `ShareImportPreview`. While the review holds edits, a swipe does not close it and a deep
  * link waits. [profile]: the school type chosen in onboarding. [initial], [enteringLink]: a later stage (screenshot routes). [extra]: more capture sections.
  */
@@ -46,7 +47,8 @@ fun PhotoImportView(
     )
     fun start(source: PhotoImportModel.Source) = flow.start(context, source, options())
 
-    val scan = rememberDocumentScanner({ start(PhotoImportModel.Source.Picked(it)) }) { flow.problemKey = "import.error.camera" }
+    var cameraDenied by remember { mutableStateOf(false) }
+    val takePhoto = rememberCamera({ start(PhotoImportModel.Source.Camera(it)) }, { cameraDenied = true }) { flow.problemKey = "import.error.camera" }
     val choosePhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) start(PhotoImportModel.Source.Picked(uri))
     }
@@ -84,7 +86,7 @@ fun PhotoImportView(
             PhotoImportModel.Stage.Capture -> NavigationPage(l10n("import.capture.title"), leading = cancel) {
                 Disabled(flow.isOpeningFile) {
                     ImportCaptureChoices(
-                        scan, { choosePhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                        takePhoto, { choosePhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                         { chooseFile.launch(arrayOf("image/*", "application/pdf")) },
                         // Many apps and drives name no type for an .ics file, so every file can be chosen; the reader says when it is none.
                         { chooseCalendar.launch(arrayOf("text/calendar", "*/*")) }, { isEnteringLink = true },
@@ -102,12 +104,13 @@ fun PhotoImportView(
     }
     val problem = flow.problemKey
     Alert(l10n("import.error.title"), problem != null, { flow.problemKey = null }, problem?.let { l10n(it) }, listOf(AlertAction(l10n("editor.warnings.ok"))))
+    CameraDeniedAlert(cameraDenied, { cameraDenied = false }, l10n("import.camera.denied"))
 }
 
 /** The first screen: what the import does and the sources. */
 @Composable
 private fun ImportCaptureChoices(
-    scan: (() -> Unit)?, choosePhoto: () -> Unit, chooseFile: () -> Unit, chooseCalendar: () -> Unit, enterLink: () -> Unit, extra: @Composable () -> Unit,
+    takePhoto: (() -> Unit)?, choosePhoto: () -> Unit, chooseFile: () -> Unit, chooseCalendar: () -> Unit, enterLink: () -> Unit, extra: @Composable () -> Unit,
 ) = Form {
     // At accessibility sizes the sources come first: the intro alone would fill the screen.
     if (!AdaptiveLayout.isStacked) Intro()
@@ -117,7 +120,7 @@ private fun ImportCaptureChoices(
             Text(l10n("import.capture.noCyrillic"))
         }
     }) {
-        if (scan != null) ButtonRow(l10n("import.capture.scan"), scan, icon = "doc.viewfinder")
+        if (takePhoto != null) ButtonRow(l10n("import.capture.camera"), takePhoto, icon = "camera.fill")
         ButtonRow(l10n("import.capture.photo"), choosePhoto, icon = "photo.on.rectangle")
         ButtonRow(l10n("import.capture.file"), chooseFile, icon = "folder")
     }

@@ -70,7 +70,6 @@
  "settings.icloud.status.itemsTooLarge": "Některé položky jsou pro Disk Google příliš velké a zůstávají jen v tomto zařízení.",
  "settings.icloud.status.noAccount": "Chcete-li synchronizovat s ostatními zařízeními, přihlaste se k účtu Google.",
  "settings.icloud.status.off": "Vaše data zůstávají v tomto zařízení a nekopírují se na Disk Google.",
- "settings.icloud.status.saveRefused": "Disk Google nemůže uložit část vašich dat, například u spravovaného nebo dětského účtu Google. Zůstávají v tomto zařízení.",
  "settings.icloud.status.quotaExceeded": "Úložiště Disku Google je plné. Chcete-li pokračovat v synchronizaci, uvolněte místo v účtu Google.",
  "settings.icloud.title": "Synchronizace s Diskem Google",
  "settings.icloud.unavailable.footer": "Synchronizace s Diskem Google v této verzi zatím není k dispozici. Data zůstávají v tomto zařízení; přenést je můžete souborem se zálohou.",

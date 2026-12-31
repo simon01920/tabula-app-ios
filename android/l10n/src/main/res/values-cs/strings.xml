@@ -953,13 +953,13 @@
     </plurals>
     <string name="import_camera_denied" formatted="false">"Povolte Tabule přístup k fotoaparátu v Nastavení, nebo místo toho vyberte fotku či soubor."</string>
     <string name="import_capture_ai" formatted="false">"Používá AI na tomto zařízení"</string>
+    <string name="import_capture_camera" formatted="false">"Vyfotit"</string>
     <string name="import_capture_file" formatted="false">"Vybrat soubor"</string>
     <string name="import_capture_footer" formatted="false">"Text se čte na tomto zařízení. Nic se neodesílá."</string>
     <string name="import_capture_headline" formatted="false">"Z fotky rozvrh"</string>
-    <string name="import_capture_message" formatted="false">"Naskenujte vytištěný rozvrh, nebo vyberte snímek obrazovky či PDF. Vše zkontrolujete před uložením."</string>
+    <string name="import_capture_message" formatted="false">"Vyfoťte vytištěný rozvrh, nebo vyberte snímek obrazovky či PDF. Vše zkontrolujete před uložením."</string>
     <string name="import_capture_noCyrillic" formatted="false">"Cyrilici přečíst nelze. Rozvrhy v cyrilici je třeba zadat ručně."</string>
     <string name="import_capture_photo" formatted="false">"Vybrat fotku"</string>
-    <string name="import_capture_scan" formatted="false">"Skenovat dokument"</string>
     <string name="import_capture_title" formatted="false">"Importovat rozvrh"</string>
     <string name="import_cell_needsChecking" formatted="false">"Je třeba zkontrolovat"</string>
     <string name="import_cell_position" formatted="false">"%1$s, %2$d. hodina"</string>
@@ -1160,7 +1160,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Otevřít ukázku"</string>
     <string name="onboarding_start_import" formatted="false">"Importovat sdílený rozvrh…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Naskenujte QR kód, zadejte kód nebo vložte odkaz."</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Naskenujte nebo vyberte obrázek rozvrhu, případně otevřete soubor nebo odkaz kalendáře."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Vyfoťte rozvrh nebo vyberte jeho obrázek, případně otevřete soubor nebo odkaz kalendáře."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Jen se porozhlédnout"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Ukázkový rozvrh pro váš typ školy, který můžete kdykoli odstranit"</string>
     <string name="onboarding_start_setUp" formatted="false">"Nastavit můj rozvrh"</string>
@@ -1669,7 +1669,6 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Zatím nesynchronizováno."</string>
     <string name="settings_icloud_status_off" formatted="false">"Vaše data zůstávají v tomto zařízení a nekopírují se na Disk Google."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Úložiště Disku Google je plné. Chcete-li pokračovat v synchronizaci, uvolněte místo v účtu Google."</string>
-    <string name="settings_icloud_status_saveRefused" formatted="false">"Disk Google nemůže uložit část vašich dat, například u spravovaného nebo dětského účtu Google. Zůstávají v tomto zařízení."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Naposledy synchronizováno %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Synchronizace…"</string>
     <string name="settings_icloud_title" formatted="false">"Synchronizace s Diskem Google"</string>

@@ -131,8 +131,14 @@ fun ShareImportView(initial: ShareInbound? = null, profile: UserProfile? = null)
         }
     }
     Alert(l10n("share.import.error.title"), problem != null, { problem = null }, problem, listOf(AlertAction(l10n("editor.warnings.ok"))))
+    CameraDeniedAlert(cameraDenied, { cameraDenied = false }, l10n("share.import.camera.denied"))
+}
+
+@Composable
+internal fun CameraDeniedAlert(isPresented: Boolean, onDismiss: () -> Unit, message: String) {
+    val context = LocalContext.current
     Alert(
-        l10n("share.import.camera.title"), cameraDenied, { cameraDenied = false }, l10n("share.import.camera.denied"),
+        l10n("share.import.camera.title"), isPresented, onDismiss, message,
         listOf(
             AlertAction(l10n("health.action.openSettings")) {
                 context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))

@@ -917,13 +917,13 @@
     </plurals>
     <string name="import_camera_denied" formatted="false">"Permite accesul Tabula la cameră în Setări sau alege în schimb o fotografie ori un fișier."</string>
     <string name="import_capture_ai" formatted="false">"Folosește AI pe acest dispozitiv"</string>
+    <string name="import_capture_camera" formatted="false">"Fă o fotografie"</string>
     <string name="import_capture_file" formatted="false">"Alege un fișier"</string>
     <string name="import_capture_footer" formatted="false">"Textul este citit pe acest dispozitiv. Nimic nu este încărcat."</string>
     <string name="import_capture_headline" formatted="false">"Din fotografie în orar"</string>
-    <string name="import_capture_message" formatted="false">"Scanează orarul tipărit sau alege o captură de ecran ori un PDF. Verifici totul înainte de salvare."</string>
+    <string name="import_capture_message" formatted="false">"Fotografiază orarul tipărit sau alege o captură de ecran ori un PDF. Verifici totul înainte de salvare."</string>
     <string name="import_capture_noCyrillic" formatted="false">"Alfabetul chirilic nu poate fi citit. Orarele în chirilică trebuie introduse manual."</string>
     <string name="import_capture_photo" formatted="false">"Alege o fotografie"</string>
-    <string name="import_capture_scan" formatted="false">"Scanează documentul"</string>
     <string name="import_capture_title" formatted="false">"Importă orarul"</string>
     <string name="import_cell_needsChecking" formatted="false">"Trebuie verificat"</string>
     <string name="import_cell_position" formatted="false">"%1$s, ora %2$d"</string>
@@ -1117,7 +1117,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Deschide exemplul"</string>
     <string name="onboarding_start_import" formatted="false">"Importă un orar partajat…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Scanează un cod QR, introdu un cod sau lipește un link."</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Scanează sau alege o imagine a orarului ori deschide un fișier sau un link de calendar."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Fotografiază orarul sau alege o imagine a lui ori deschide un fișier sau un link de calendar."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Doar arunc o privire"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Un orar exemplu pentru tipul tău de școală, pe care îl poți elimina oricând"</string>
     <string name="onboarding_start_setUp" formatted="false">"Configurează-mi orarul"</string>
@@ -1602,7 +1602,6 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Nesincronizat încă."</string>
     <string name="settings_icloud_status_off" formatted="false">"Datele tale rămân pe acest dispozitiv și nu sunt copiate în Google Drive."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Spațiul tău Google Drive este plin. Eliberează spațiu în Contul Google pentru a continua sincronizarea."</string>
-    <string name="settings_icloud_status_saveRefused" formatted="false">"Google Drive nu poate stoca o parte din datele tale, de exemplu pe un cont Google gestionat sau pentru copii. Ele rămân pe acest dispozitiv."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Ultima sincronizare: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Se sincronizează…"</string>
     <string name="settings_icloud_title" formatted="false">"Sincronizare Google Drive"</string>

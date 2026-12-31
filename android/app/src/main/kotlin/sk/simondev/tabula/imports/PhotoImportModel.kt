@@ -2,6 +2,7 @@ package sk.simondev.tabula.imports
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.ImageDecoder
 import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,6 +44,8 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
     sealed interface Source {
         data class Image(val bitmap: Bitmap) : Source
         data class Picked(val uri: Uri) : Source
+        /** Our own copy from the camera app: deleted once read. */
+        data class Camera(val file: File) : Source
         data class Pdf(val file: File, val page: Int) : Source
     }
 
@@ -154,6 +157,11 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
             is Source.Image -> source.bitmap
             is Source.Picked -> ImportImageLoader.image(context.contentResolver, source.uri)
             is Source.Pdf -> ImportImageLoader.render(source.file, source.page)
+            is Source.Camera -> try {
+                ImportImageLoader.decode { ImageDecoder.createSource(source.file) }
+            } finally {
+                source.file.delete()
+            }
         } ?: return fail("import.error.unreadable")
         coroutineContext.ensureActive()
         image = picture

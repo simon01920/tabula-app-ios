@@ -1,11 +1,12 @@
 package sk.simondev.tabula.imports
 
-import android.app.Activity
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
-import android.net.Uri
-import androidx.activity.compose.LocalActivity
+import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,36 +24,37 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.GoogleApiAvailabilityLight
-import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
-import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
-import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
+import androidx.core.content.FileProvider
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.timetable.shared.plainButton
 import java.io.File
 
+/** The one photo of the camera app. A fixed name, so it is found again when Android ends our process while the camera is open. */
+internal fun cameraPhoto(context: Context) = File(context.cacheDir, "camera/timetable.jpg")
+
 /**
- * Google's document scanner (perspective-corrected pages; it asks for the camera itself), or null on a device without Play services. The returned
- * function opens it; [onScan] gets the first page (a timetable is one page), [onFailure] is called when it cannot start.
+ * Opens the phone's own camera app; null on a device without one. [onPhoto] gets the picture: read it, then delete it. [onDenied]: no camera
+ * permission. [onFailure]: the camera app did not start.
  */
 @Composable
-fun rememberDocumentScanner(onScan: (Uri) -> Unit, onFailure: () -> Unit): (() -> Unit)? {
+fun rememberCamera(onPhoto: (File) -> Unit, onDenied: () -> Unit, onFailure: () -> Unit): (() -> Unit)? {
     val context = LocalContext.current
-    val activity = LocalActivity.current
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) GmsDocumentScanningResult.fromActivityResultIntent(result.data)?.pages?.firstOrNull()?.let { onScan(it.imageUri) }
+    val photo = cameraPhoto(context)
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken -> if (taken) onPhoto(photo) else photo.delete() }
+    // The camera app needs no permission of ours, but Android refuses to start it for an app that declares CAMERA (for QR codes) without having it.
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (!granted) return@rememberLauncherForActivityResult onDenied()
+        photo.delete()
+        photo.parentFile?.mkdirs()
+        try {
+            camera.launch(FileProvider.getUriForFile(context, "${context.packageName}.files", photo))
+        } catch (_: ActivityNotFoundException) {
+            onFailure()
+        }
     }
-    val isSupported = remember { GoogleApiAvailabilityLight.getInstance().isGooglePlayServicesAvailable(context) == ConnectionResult.SUCCESS }
-    if (!isSupported || activity == null) return null
-    return {
-        val options = GmsDocumentScannerOptions.Builder().setPageLimit(1).setGalleryImportAllowed(false)
-            .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG).setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_BASE).build()
-        GmsDocumentScanning.getClient(options).getStartScanIntent(activity)
-            .addOnSuccessListener(activity) { launcher.launch(IntentSenderRequest.Builder(it).build()) }
-            .addOnFailureListener(activity) { onFailure() }
-    }
+    val hasCameraApp = remember { Intent(MediaStore.ACTION_IMAGE_CAPTURE).resolveActivity(context.packageManager) != null }
+    return if (hasCameraApp) ({ permission.launch(Manifest.permission.CAMERA) }) else null
 }
 
 /** "Which page has the timetable?" for a multi-page PDF: a grid of page previews, each rendered when its cell appears. */

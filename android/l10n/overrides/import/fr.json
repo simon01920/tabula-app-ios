@@ -1,5 +1,8 @@
 {
  "import.capture.noCyrillic": "L’alphabet cyrillique ne peut pas être lu. Les emplois du temps en cyrillique doivent être saisis à la main.",
  "import.notice.lessonsWithoutDay": "Le nom d’un jour n’a pas pu être lu : des cours peuvent manquer ou être au mauvais jour. Comparez avec l’image.",
- "share.import.link.paste": "Coller"
+ "share.import.link.paste": "Coller",
+ "import.capture.camera": "Prendre une photo",
+ "import.capture.message": "Photographiez votre emploi du temps imprimé, ou choisissez une capture d’écran ou un PDF. Vous vérifiez tout avant l’enregistrement.",
+ "onboarding.start.importPhoto.detail": "Photographiez votre emploi du temps ou choisissez-en une image, ou ouvrez un fichier ou un lien de calendrier."
 }

@@ -97,7 +97,7 @@ for ALL 13 languages, then `py -3 android/tools/xcstrings_to_android.py`. Never 
 | WidgetKit | Glance widgets, same four widgets, sizes and content |
 | App Shortcuts, Siri | launcher app shortcuts, same actions |
 | Vision OCR | ML Kit text recognition on the device (Latin, Japanese and Chinese models; no Cyrillic model exists, say so honestly) |
-| VisionKit document camera | ML Kit document scanner |
+| VisionKit document camera | "Take Photo" with the phone's camera app (owner decision 2026-12-31: no Google document scanner, it runs in Play services and we cannot say what it reports) |
 | Apple Intelligence normaliser | not available: the deterministic parser runs alone, the AI rows show the "not available on this device" state |
 | iCloud / CKSyncEngine | Google Drive app-data folder behind the same transport seam (`CloudSync` in core) |
 | Share sheet, Files, Photos picker, QuickLook | Android share sheet, document picker, photo picker, `ACTION_VIEW` |
@@ -193,8 +193,8 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Photo import: ML Kit reads Latin, Japanese and Chinese (the model of the app's language first; others when the weekdays call for them), not Cyrillic; the
   capture screen says so. Android repairs a misread weekday and warns when lessons have no day (`WeekdayRepair.kt`, `docs/IMPORT_EVAL.md`); iOS does not.
 - PDF export: digits are the font's plain ones (not tabular), because a PDF reader cannot copy or search the tabular glyphs. The image export keeps them.
-- The document scanner needs Play services: without them its row is
-  hidden, as on an iPhone without a camera scanner.
+- "Take Photo" is hidden without a camera app. The page is not straightened as by Apple's scanner. Android asks for the camera permission, because
+  the app declares it for QR codes. The photo is one file in the cache, deleted once read; a left one goes at the first start after an hour.
 - Share: the message and the link are one text, because the Android share sheet has no separate fields.
 - Export: after "Export" a dialog offers Share or Save as File (the Android share sheet has no "Save to Files"). Shared files stay in the
   cache for an hour, because Android does not tell when the other app has finished reading; the next start of the app deletes them. A file
@@ -232,10 +232,10 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
   update: find out what a new entry does and sends before you add it.
 - ML Kit would send Google usage data with a per-installation ID through `datatransport`. The manifest removes its three components; then
   the transport finds no backend and drops each event before storing it (logcat: "Transport backend 'cct' is not registered"). Google does not document
-  this, so check that logcat line and one photo import again after an ML Kit update, **with a release build**: R8 once
-  removed ML Kit's constructors and only release builds crashed (`app/proguard-rules.pro`). The document scanner runs inside Google Play services and is not covered.
+  this, so check that logcat line and one photo import again after an ML Kit update, with a release build. R8 once
+  removed ML Kit's constructors and only release builds crashed: `registrarCheck` now fails such a build.
 - New secrets, sessions and connection files go to `noBackupFilesDir`: Android never copies it, neither to the cloud nor to a new phone.
-- iOS only: `settings.icloud.status.saveRefused` and `CloudFailure` (CloudKit's error codes); Drive has its own errors.
+- iOS only: `CloudFailure` (CloudKit's error codes); Drive has its own errors. Texts Android never shows are in `LEFT_OUT` of the converter.
 
 ## Open points from the wording pass (owner: whoever ports the screen)
 - `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
@@ -244,6 +244,7 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
 - Android system terms were written from memory: a native speaker should check them.
 - Needs review in all 12 languages (machine translation, 2026-12-31): `settings.about.privacy.body`, `settings.backup.footer` (from iOS),
+  `import.capture.camera`, `import.capture.message`, `onboarding.start.importPhoto.detail`,
   and the 7 days of a share code: `share.service.notFound`, `share.sheet.code.footer`, `share.sheet.footer.code`.
 - Fonts and symbols are our own set (Inter, Open Runde, own drawings): SF may not ship on Android. Letters differ slightly.
 - Text size: Android goes to 200 % (body 34pt), iOS to 53pt. Layouts stack from 150 %, as from iOS AX1.

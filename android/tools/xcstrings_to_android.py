@@ -6,6 +6,8 @@ from xml.sax.saxutils import escape
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "android/l10n/src/main"
 DIRS = {"en": "values", "sr": "values-b+sr", "sr-Latn": "values-b+sr+Latn", "zh-Hans": "values-b+zh+Hans"}
+# iOS only: a CloudKit error, and Apple's document scanner.
+LEFT_OUT = {"settings.icloud.status.saveRefused", "import.capture.scan"}
 SPEC = re.compile(r"%(?:(\d+)\$)?(@|l*[du])|%%")
 
 def res_name(key): return re.sub(r"[^A-Za-z0-9_]", "_", key)
@@ -28,6 +30,7 @@ def forms(loc):
 
 def main():
     catalog = json.loads((ROOT / "Resources/Localizable.xcstrings").read_text("utf-8"))["strings"]
+    for key in LEFT_OUT: del catalog[key]
     langs = sorted(next(iter(catalog.values()))["localizations"], key=lambda l: (l != "en", l))
     keys, plural_arg = set(), {}
     for old in OUT.glob("res/values*/strings.xml"): old.unlink()

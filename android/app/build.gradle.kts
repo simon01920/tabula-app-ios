@@ -32,7 +32,6 @@ dependencies {
     implementation(libs.mlkit.text.japanese)
     implementation(libs.mlkit.text.chinese)
     implementation(libs.mlkit.barcode)
-    implementation(libs.mlkit.docscan)
     implementation(libs.zxing.core)
     implementation(libs.camera.camera2)
     implementation(libs.camera.lifecycle)

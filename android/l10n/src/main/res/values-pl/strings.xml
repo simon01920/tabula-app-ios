@@ -953,13 +953,13 @@
     </plurals>
     <string name="import_camera_denied" formatted="false">"Zezwól Tabuli na dostęp do aparatu w Ustawieniach albo wybierz zdjęcie lub plik."</string>
     <string name="import_capture_ai" formatted="false">"Używa AI na tym urządzeniu"</string>
+    <string name="import_capture_camera" formatted="false">"Zrób zdjęcie"</string>
     <string name="import_capture_file" formatted="false">"Wybierz plik"</string>
     <string name="import_capture_footer" formatted="false">"Tekst jest odczytywany na tym urządzeniu. Nic nie jest wysyłane."</string>
     <string name="import_capture_headline" formatted="false">"Ze zdjęcia plan lekcji"</string>
-    <string name="import_capture_message" formatted="false">"Zeskanuj wydrukowany plan albo wybierz zrzut ekranu lub PDF. Wszystko sprawdzisz przed zapisaniem."</string>
+    <string name="import_capture_message" formatted="false">"Zrób zdjęcie wydrukowanego planu albo wybierz zrzut ekranu lub PDF. Wszystko sprawdzisz przed zapisaniem."</string>
     <string name="import_capture_noCyrillic" formatted="false">"Cyrylicy nie można odczytać. Plany lekcji w cyrylicy trzeba wpisać ręcznie."</string>
     <string name="import_capture_photo" formatted="false">"Wybierz zdjęcie"</string>
-    <string name="import_capture_scan" formatted="false">"Skanuj dokument"</string>
     <string name="import_capture_title" formatted="false">"Importuj plan"</string>
     <string name="import_cell_needsChecking" formatted="false">"Do sprawdzenia"</string>
     <string name="import_cell_position" formatted="false">"%1$s, lekcja %2$d"</string>
@@ -1160,7 +1160,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Otwórz przykład"</string>
     <string name="onboarding_start_import" formatted="false">"Importuj udostępniony plan…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Zeskanuj kod QR, wpisz kod albo wklej link."</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Zeskanuj lub wybierz zdjęcie planu albo otwórz plik lub link kalendarza."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Sfotografuj plan lub wybierz jego zdjęcie albo otwórz plik lub link kalendarza."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Tylko się rozejrzę"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Przykładowy plan dla Twojego typu szkoły, który możesz w każdej chwili usunąć"</string>
     <string name="onboarding_start_setUp" formatted="false">"Skonfiguruj mój plan"</string>
@@ -1669,7 +1669,6 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Jeszcze nie zsynchronizowano."</string>
     <string name="settings_icloud_status_off" formatted="false">"Dane pozostają na tym urządzeniu i nie są kopiowane na Dysk Google."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Miejsce na Dysku Google jest zapełnione. Zwolnij miejsce na koncie Google, aby kontynuować synchronizację."</string>
-    <string name="settings_icloud_status_saveRefused" formatted="false">"Dysk Google nie może zapisać części Twoich danych, na przykład na zarządzanym lub dziecięcym koncie Google. Pozostają na tym urządzeniu."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Ostatnia synchronizacja: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Synchronizowanie…"</string>
     <string name="settings_icloud_title" formatted="false">"Synchronizacja z Dyskiem Google"</string>

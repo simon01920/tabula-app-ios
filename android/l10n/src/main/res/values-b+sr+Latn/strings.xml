@@ -917,13 +917,13 @@
     </plurals>
     <string name="import_camera_denied" formatted="false">"Dozvolite Tabuli pristup kameri u Podešavanjima ili umesto toga izaberite fotografiju ili fajl."</string>
     <string name="import_capture_ai" formatted="false">"Koristi AI na ovom uređaju"</string>
+    <string name="import_capture_camera" formatted="false">"Napravi fotografiju"</string>
     <string name="import_capture_file" formatted="false">"Izaberi fajl"</string>
     <string name="import_capture_footer" formatted="false">"Tekst se čita na ovom uređaju. Ništa se ne otprema."</string>
     <string name="import_capture_headline" formatted="false">"Od fotografije do rasporeda"</string>
-    <string name="import_capture_message" formatted="false">"Skenirajte odštampani raspored ili izaberite snimak ekrana ili PDF. Sve proveravate pre čuvanja."</string>
+    <string name="import_capture_message" formatted="false">"Fotografišite odštampani raspored ili izaberite snimak ekrana ili PDF. Sve proveravate pre čuvanja."</string>
     <string name="import_capture_noCyrillic" formatted="false">"Ćirilica ne može da se pročita. Rasporedi na ćirilici moraju da se unesu ručno."</string>
     <string name="import_capture_photo" formatted="false">"Izaberi fotografiju"</string>
-    <string name="import_capture_scan" formatted="false">"Skeniraj dokument"</string>
     <string name="import_capture_title" formatted="false">"Uvezi raspored"</string>
     <string name="import_cell_needsChecking" formatted="false">"Treba proveriti"</string>
     <string name="import_cell_position" formatted="false">"%1$s, %2$d. čas"</string>
@@ -1117,7 +1117,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Otvori primer"</string>
     <string name="onboarding_start_import" formatted="false">"Uvezi podeljeni raspored…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Skenirajte QR kod, unesite kod ili nalepite link."</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Skenirajte ili izaberite sliku rasporeda, ili otvorite fajl ili link kalendara."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Fotografišite raspored ili izaberite njegovu sliku, ili otvorite fajl ili link kalendara."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Samo da pogledam"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Primer rasporeda za vašu vrstu škole, koji možete ukloniti u bilo kom trenutku"</string>
     <string name="onboarding_start_setUp" formatted="false">"Podesi moj raspored"</string>
@@ -1602,7 +1602,6 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Još nije sinhronizovano."</string>
     <string name="settings_icloud_status_off" formatted="false">"Vaši podaci ostaju na ovom uređaju i ne kopiraju se na Google disk."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Vaš prostor na Google disku je pun. Oslobodite prostor na Google nalogu da biste nastavili sinhronizaciju."</string>
-    <string name="settings_icloud_status_saveRefused" formatted="false">"Google disk ne može da sačuva deo vaših podataka, na primer na upravljanom ili dečjem Google nalogu. Oni ostaju na ovom uređaju."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Poslednja sinhronizacija: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Sinhronizacija…"</string>
     <string name="settings_icloud_title" formatted="false">"Sinhronizacija sa Google diskom"</string>

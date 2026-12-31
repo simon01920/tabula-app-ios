@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only attachment files can be handed to other apps (read grants per file): never the database, backups or preferences. -->
+<!-- What other apps may get, with a grant per file: never the database, backups or preferences. -->
 <paths>
     <files-path name="attachments" path="Tabula/Attachments/" />
     <!-- Sample data of debug runs. -->
     <cache-path name="sample-attachments" path="TabulaSeed/Attachments/" />
     <cache-path name="exports" path="exports/" />
+    <!-- The camera app writes the photo of a timetable here. -->
+    <cache-path name="camera" path="camera/" />
 </paths>

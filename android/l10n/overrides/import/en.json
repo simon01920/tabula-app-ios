@@ -1,5 +1,8 @@
 {
  "import.capture.noCyrillic": "Cyrillic cannot be read. Timetables in Cyrillic have to be entered by hand.",
  "import.notice.lessonsWithoutDay": "A day name could not be read, so some lessons may be missing or on the wrong day. Compare with the image.",
- "share.import.link.paste": "Paste"
+ "share.import.link.paste": "Paste",
+ "import.capture.camera": "Take Photo",
+ "import.capture.message": "Take a photo of your printed timetable, or choose a screenshot or PDF. You check everything before it is saved.",
+ "onboarding.start.importPhoto.detail": "Photograph your timetable or choose a picture of it, or open a calendar file or link."
 }

@@ -1,5 +1,8 @@
 {
  "import.capture.noCyrillic": "Cyrilika sa nedá prečítať. Rozvrhy v cyrilike treba zadať ručne.",
  "import.notice.lessonsWithoutDay": "Názov jedného dňa sa nepodarilo prečítať, preto môžu niektoré hodiny chýbať alebo byť v nesprávny deň. Porovnajte ich s obrázkom.",
- "share.import.link.paste": "Prilepiť"
+ "share.import.link.paste": "Prilepiť",
+ "import.capture.camera": "Odfotiť",
+ "import.capture.message": "Odfoťte vytlačený rozvrh alebo vyberte snímku obrazovky či PDF. Všetko skontrolujete pred uložením.",
+ "onboarding.start.importPhoto.detail": "Odfoťte rozvrh alebo vyberte jeho fotku, prípadne otvorte súbor alebo odkaz kalendára."
 }

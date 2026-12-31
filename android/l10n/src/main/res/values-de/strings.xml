@@ -881,13 +881,13 @@
     </plurals>
     <string name="import_camera_denied" formatted="false">"Erlaube Tabula in den Einstellungen den Kamerazugriff oder wähle stattdessen ein Foto oder eine Datei."</string>
     <string name="import_capture_ai" formatted="false">"Nutzt KI auf diesem Gerät"</string>
+    <string name="import_capture_camera" formatted="false">"Foto aufnehmen"</string>
     <string name="import_capture_file" formatted="false">"Datei auswählen"</string>
     <string name="import_capture_footer" formatted="false">"Der Text wird auf diesem Gerät gelesen. Nichts wird hochgeladen."</string>
     <string name="import_capture_headline" formatted="false">"Vom Foto zum Stundenplan"</string>
-    <string name="import_capture_message" formatted="false">"Scanne deinen gedruckten Stundenplan oder wähle einen Screenshot oder ein PDF. Du prüfst alles, bevor es gespeichert wird."</string>
+    <string name="import_capture_message" formatted="false">"Fotografiere deinen gedruckten Stundenplan oder wähle einen Screenshot oder ein PDF. Du prüfst alles, bevor es gespeichert wird."</string>
     <string name="import_capture_noCyrillic" formatted="false">"Kyrillische Schrift kann nicht gelesen werden. Stundenpläne in kyrillischer Schrift musst du von Hand eingeben."</string>
     <string name="import_capture_photo" formatted="false">"Foto auswählen"</string>
-    <string name="import_capture_scan" formatted="false">"Dokument scannen"</string>
     <string name="import_capture_title" formatted="false">"Stundenplan importieren"</string>
     <string name="import_cell_needsChecking" formatted="false">"Muss geprüft werden"</string>
     <string name="import_cell_position" formatted="false">"%1$s, %2$d. Stunde"</string>
@@ -1074,7 +1074,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Beispiel öffnen"</string>
     <string name="onboarding_start_import" formatted="false">"Geteilten Stundenplan importieren …"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Scanne einen QR-Code, gib einen Code ein oder füge einen Link ein."</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Scanne oder wähle ein Bild deines Stundenplans oder öffne eine Kalenderdatei bzw. einen Link."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Fotografiere deinen Stundenplan oder wähle ein Bild davon, oder öffne eine Kalenderdatei bzw. einen Link."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Nur umsehen"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Ein Beispielstundenplan für deine Schulart, den du jederzeit entfernen kannst"</string>
     <string name="onboarding_start_setUp" formatted="false">"Meinen Stundenplan einrichten"</string>
@@ -1535,7 +1535,6 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Noch nicht synchronisiert."</string>
     <string name="settings_icloud_status_off" formatted="false">"Deine Daten bleiben auf diesem Gerät und werden nicht in Google Drive kopiert."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Dein Google-Drive-Speicher ist voll. Gib in deinem Google-Konto Speicherplatz frei, um weiter zu synchronisieren."</string>
-    <string name="settings_icloud_status_saveRefused" formatted="false">"Google Drive kann einen Teil deiner Daten nicht speichern, zum Beispiel bei einem verwalteten oder Kinder-Google-Konto. Sie bleiben auf diesem Gerät."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Zuletzt synchronisiert: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Wird synchronisiert …"</string>
     <string name="settings_icloud_title" formatted="false">"Google-Drive-Synchronisierung"</string>

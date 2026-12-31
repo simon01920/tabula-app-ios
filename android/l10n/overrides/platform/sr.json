@@ -69,7 +69,6 @@
  "settings.icloud.status.itemsTooLarge": "Неке ставке су превелике за Google диск и остају само на овом уређају.",
  "settings.icloud.status.noAccount": "Пријавите се на Google налог да бисте синхронизовали са другим уређајима.",
  "settings.icloud.status.off": "Ваши подаци остају на овом уређају и не копирају се на Google диск.",
- "settings.icloud.status.saveRefused": "Google диск не може да сачува део ваших података, на пример на управљаном или дечјем Google налогу. Они остају на овом уређају.",
  "settings.icloud.status.quotaExceeded": "Ваш простор на Google диску је пун. Ослободите простор на Google налогу да бисте наставили синхронизацију.",
  "settings.icloud.title": "Синхронизација са Google диском",
  "settings.icloud.unavailable.footer": "Синхронизација са Google диском још није доступна у овој верзији. Ваши подаци остају на овом уређају; можете их пренети датотеком резервне копије.",

@@ -6,7 +6,7 @@
     <!-- Sharing: short codes, and whether a failure means "offline". -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Scanning a shared QR code. -->
+    <!-- Scanning a shared QR code. Because it is declared, "Take Photo" with the camera app needs it too. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <!-- Reminders at the minute the user chose. Android 13+: USE_EXACT_ALARM, which Play allows for calendar apps that notify about events. -->
@@ -21,6 +21,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Live updates in the status bar (Android 16). -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
+    <!-- Whether there is a camera app for "Take Photo". -->
+    <queries>
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+    </queries>
 
     <application
         android:name=".TabulaApplication"

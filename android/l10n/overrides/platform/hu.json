@@ -68,7 +68,6 @@
  "settings.icloud.status.itemsTooLarge": "Néhány elem túl nagy a Google Drive-hoz, ezért csak ezen az eszközön marad.",
  "settings.icloud.status.noAccount": "Jelentkezz be a Google-fiókodba, hogy szinkronizálhass a többi eszközöddel.",
  "settings.icloud.status.off": "Az adataid ezen az eszközön maradnak, és nem kerülnek a Google Drive-ra.",
- "settings.icloud.status.saveRefused": "A Google Drive nem tudja tárolni az adataid egy részét, például felügyelt vagy gyermek Google-fiók esetén. Ezek ezen az eszközön maradnak.",
  "settings.icloud.status.quotaExceeded": "Megtelt a Google Drive-tárhelyed. Szabadíts fel helyet a Google-fiókodban a szinkronizálás folytatásához.",
  "settings.icloud.title": "Google Drive-szinkronizálás",
  "settings.icloud.unavailable.footer": "A Google Drive-szinkronizálás ebben a verzióban még nem érhető el. Az adataid ezen az eszközön maradnak; biztonsági mentési fájllal viheted át őket.",

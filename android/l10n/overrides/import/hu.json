@@ -1,5 +1,8 @@
 {
  "import.capture.noCyrillic": "A cirill betűk nem olvashatók be. A cirill betűs órarendeket kézzel kell megadni.",
  "import.notice.lessonsWithoutDay": "Az egyik nap neve nem volt olvasható, ezért néhány óra hiányozhat vagy rossz napon lehet. Hasonlítsd össze a képpel.",
- "share.import.link.paste": "Beillesztés"
+ "share.import.link.paste": "Beillesztés",
+ "import.capture.camera": "Fotó készítése",
+ "import.capture.message": "Fotózd le a nyomtatott órarendet, vagy válassz képernyőképet vagy PDF-et. Mentés előtt mindent ellenőrizhetsz.",
+ "onboarding.start.importPhoto.detail": "Fotózd le az órarendet, vagy válaszd ki a képét, vagy nyiss meg egy naptárfájlt vagy -hivatkozást."
 }

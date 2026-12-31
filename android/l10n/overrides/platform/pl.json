@@ -70,7 +70,6 @@
  "settings.icloud.status.itemsTooLarge": "Niektóre elementy są za duże dla Dysku Google i pozostają tylko na tym urządzeniu.",
  "settings.icloud.status.noAccount": "Zaloguj się na konto Google, aby synchronizować z innymi urządzeniami.",
  "settings.icloud.status.off": "Dane pozostają na tym urządzeniu i nie są kopiowane na Dysk Google.",
- "settings.icloud.status.saveRefused": "Dysk Google nie może zapisać części Twoich danych, na przykład na zarządzanym lub dziecięcym koncie Google. Pozostają na tym urządzeniu.",
  "settings.icloud.status.quotaExceeded": "Miejsce na Dysku Google jest zapełnione. Zwolnij miejsce na koncie Google, aby kontynuować synchronizację.",
  "settings.icloud.title": "Synchronizacja z Dyskiem Google",
  "settings.icloud.unavailable.footer": "Synchronizacja z Dyskiem Google nie jest jeszcze dostępna w tej wersji. Dane pozostają na tym urządzeniu; możesz je przenieść za pomocą pliku kopii zapasowej.",

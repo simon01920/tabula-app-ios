@@ -70,7 +70,6 @@
  "settings.icloud.status.itemsTooLarge": "Деякі елементи завеликі для Google Диска і залишаються лише на цьому пристрої.",
  "settings.icloud.status.noAccount": "Увійдіть в обліковий запис Google, щоб синхронізувати з іншими пристроями.",
  "settings.icloud.status.off": "Ваші дані залишаються на цьому пристрої і не копіюються на Google Диск.",
- "settings.icloud.status.saveRefused": "Google Диск не може зберегти частину ваших даних, наприклад на керованому або дитячому обліковому записі Google. Вони залишаються на цьому пристрої.",
  "settings.icloud.status.quotaExceeded": "Сховище Google Диска заповнене. Звільніть місце в обліковому записі Google, щоб продовжити синхронізацію.",
  "settings.icloud.title": "Синхронізація з Google Диском",
  "settings.icloud.unavailable.footer": "Синхронізація з Google Диском у цій версії ще недоступна. Ваші дані залишаються на цьому пристрої; їх можна перенести файлом резервної копії.",

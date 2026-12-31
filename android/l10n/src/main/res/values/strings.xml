@@ -881,13 +881,13 @@
     </plurals>
     <string name="import_camera_denied" formatted="false">"Allow camera access for Tabula in Settings, or choose a photo or file instead."</string>
     <string name="import_capture_ai" formatted="false">"Uses AI on this device"</string>
+    <string name="import_capture_camera" formatted="false">"Take Photo"</string>
     <string name="import_capture_file" formatted="false">"Choose File"</string>
     <string name="import_capture_footer" formatted="false">"The text is read on this device. Nothing is uploaded."</string>
     <string name="import_capture_headline" formatted="false">"From photo to timetable"</string>
-    <string name="import_capture_message" formatted="false">"Scan your printed timetable, or choose a screenshot or PDF. You check everything before it is saved."</string>
+    <string name="import_capture_message" formatted="false">"Take a photo of your printed timetable, or choose a screenshot or PDF. You check everything before it is saved."</string>
     <string name="import_capture_noCyrillic" formatted="false">"Cyrillic cannot be read. Timetables in Cyrillic have to be entered by hand."</string>
     <string name="import_capture_photo" formatted="false">"Choose Photo"</string>
-    <string name="import_capture_scan" formatted="false">"Scan Document"</string>
     <string name="import_capture_title" formatted="false">"Import Timetable"</string>
     <string name="import_cell_needsChecking" formatted="false">"Needs checking"</string>
     <string name="import_cell_position" formatted="false">"%1$s, period %2$d"</string>
@@ -1074,7 +1074,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Open Example"</string>
     <string name="onboarding_start_import" formatted="false">"Import a Shared Timetable…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Scan a QR code, enter a code or paste a link."</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Scan or choose a picture of your timetable, or open a calendar file or link."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Photograph your timetable or choose a picture of it, or open a calendar file or link."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Just look around"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"A sample timetable for your school type that you can remove anytime"</string>
     <string name="onboarding_start_setUp" formatted="false">"Set up my timetable"</string>
@@ -1535,7 +1535,6 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Not synced yet."</string>
     <string name="settings_icloud_status_off" formatted="false">"Your data stays on this device and is not copied to Google Drive."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Your Google Drive storage is full. Free up space in your Google Account to keep syncing."</string>
-    <string name="settings_icloud_status_saveRefused" formatted="false">"Google Drive can't store some of your data, for example on a managed or child Google Account. It stays on this device."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Last synced %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Syncing…"</string>
     <string name="settings_icloud_title" formatted="false">"Google Drive Sync"</string>

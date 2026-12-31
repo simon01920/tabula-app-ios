@@ -1,5 +1,8 @@
 {
  "import.capture.noCyrillic": "Cyrylicy nie można odczytać. Plany lekcji w cyrylicy trzeba wpisać ręcznie.",
  "import.notice.lessonsWithoutDay": "Nie udało się odczytać nazwy dnia, więc niektórych lekcji może brakować lub mogą być w złym dniu. Porównaj z obrazem.",
- "share.import.link.paste": "Wklej"
+ "share.import.link.paste": "Wklej",
+ "import.capture.camera": "Zrób zdjęcie",
+ "import.capture.message": "Zrób zdjęcie wydrukowanego planu albo wybierz zrzut ekranu lub PDF. Wszystko sprawdzisz przed zapisaniem.",
+ "onboarding.start.importPhoto.detail": "Sfotografuj plan lub wybierz jego zdjęcie albo otwórz plik lub link kalendarza."
 }

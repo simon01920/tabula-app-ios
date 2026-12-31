@@ -891,13 +891,13 @@ object L10nTable {
         m["import.calendar.notice.unsupportedRepeat"] = R.plurals.import_calendar_notice_unsupportedRepeat
         m["import.camera.denied"] = R.string.import_camera_denied
         m["import.capture.ai"] = R.string.import_capture_ai
+        m["import.capture.camera"] = R.string.import_capture_camera
         m["import.capture.file"] = R.string.import_capture_file
         m["import.capture.footer"] = R.string.import_capture_footer
         m["import.capture.headline"] = R.string.import_capture_headline
         m["import.capture.message"] = R.string.import_capture_message
         m["import.capture.noCyrillic"] = R.string.import_capture_noCyrillic
         m["import.capture.photo"] = R.string.import_capture_photo
-        m["import.capture.scan"] = R.string.import_capture_scan
         m["import.capture.title"] = R.string.import_capture_title
         m["import.cell.needsChecking"] = R.string.import_cell_needsChecking
         m["import.cell.position"] = R.string.import_cell_position
@@ -1456,7 +1456,6 @@ object L10nTable {
         m["settings.icloud.status.notSyncedYet"] = R.string.settings_icloud_status_notSyncedYet
         m["settings.icloud.status.off"] = R.string.settings_icloud_status_off
         m["settings.icloud.status.quotaExceeded"] = R.string.settings_icloud_status_quotaExceeded
-        m["settings.icloud.status.saveRefused"] = R.string.settings_icloud_status_saveRefused
         m["settings.icloud.status.synced"] = R.string.settings_icloud_status_synced
         m["settings.icloud.status.syncing"] = R.string.settings_icloud_status_syncing
         m["settings.icloud.title"] = R.string.settings_icloud_title
@@ -1725,9 +1724,9 @@ object L10nTable {
         m["tasks.editor.repeat.weekdaysNote"] = R.string.tasks_editor_repeat_weekdaysNote
         m["tasks.editor.section.due"] = R.string.tasks_editor_section_due
         m["tasks.editor.study.end"] = R.string.tasks_editor_study_end
+        m["tasks.editor.study.start"] = R.string.tasks_editor_study_start
     }
     private fun part4(m: MutableMap<String, Int>) {
-        m["tasks.editor.study.start"] = R.string.tasks_editor_study_start
         m["tasks.editor.subtask.add"] = R.string.tasks_editor_subtask_add
         m["tasks.editor.subtask.doneReordering"] = R.string.tasks_editor_subtask_doneReordering
         m["tasks.editor.subtask.new"] = R.string.tasks_editor_subtask_new

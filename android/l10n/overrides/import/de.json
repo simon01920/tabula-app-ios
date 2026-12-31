@@ -1,5 +1,8 @@
 {
  "import.capture.noCyrillic": "Kyrillische Schrift kann nicht gelesen werden. Stundenpläne in kyrillischer Schrift musst du von Hand eingeben.",
  "import.notice.lessonsWithoutDay": "Ein Wochentag konnte nicht gelesen werden. Deshalb können Stunden fehlen oder am falschen Tag stehen. Vergleiche mit dem Bild.",
- "share.import.link.paste": "Einsetzen"
+ "share.import.link.paste": "Einsetzen",
+ "import.capture.camera": "Foto aufnehmen",
+ "import.capture.message": "Fotografiere deinen gedruckten Stundenplan oder wähle einen Screenshot oder ein PDF. Du prüfst alles, bevor es gespeichert wird.",
+ "onboarding.start.importPhoto.detail": "Fotografiere deinen Stundenplan oder wähle ein Bild davon, oder öffne eine Kalenderdatei bzw. einen Link."
 }

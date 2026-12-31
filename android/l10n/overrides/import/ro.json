@@ -1,5 +1,8 @@
 {
  "import.capture.noCyrillic": "Alfabetul chirilic nu poate fi citit. Orarele în chirilică trebuie introduse manual.",
  "import.notice.lessonsWithoutDay": "Numele unei zile nu a putut fi citit, așa că unele ore pot lipsi sau pot fi în ziua greșită. Compară cu imaginea.",
- "share.import.link.paste": "Lipește"
+ "share.import.link.paste": "Lipește",
+ "import.capture.camera": "Fă o fotografie",
+ "import.capture.message": "Fotografiază orarul tipărit sau alege o captură de ecran ori un PDF. Verifici totul înainte de salvare.",
+ "onboarding.start.importPhoto.detail": "Fotografiază orarul sau alege o imagine a lui ori deschide un fișier sau un link de calendar."
 }

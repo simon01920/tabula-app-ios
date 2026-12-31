@@ -68,7 +68,6 @@
  "settings.icloud.status.itemsTooLarge": "Certains éléments sont trop volumineux pour Google Drive et restent uniquement sur cet appareil.",
  "settings.icloud.status.noAccount": "Connectez-vous à votre compte Google pour synchroniser avec vos autres appareils.",
  "settings.icloud.status.off": "Vos données restent sur cet appareil et ne sont pas copiées dans Google Drive.",
- "settings.icloud.status.saveRefused": "Google Drive ne peut pas stocker une partie de vos données, par exemple avec un compte Google géré ou un compte enfant. Elles restent sur cet appareil.",
  "settings.icloud.status.quotaExceeded": "Votre stockage Google Drive est plein. Libérez de l’espace dans votre compte Google pour continuer la synchronisation.",
  "settings.icloud.title": "Synchronisation Google Drive",
  "settings.icloud.unavailable.footer": "La synchronisation Google Drive n’est pas encore disponible dans cette version. Vos données restent sur cet appareil ; vous pouvez les transférer avec un fichier de sauvegarde.",

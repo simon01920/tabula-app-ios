@@ -69,7 +69,6 @@
  "settings.icloud.status.itemsTooLarge": "Unele elemente sunt prea mari pentru Google Drive și rămân doar pe acest dispozitiv.",
  "settings.icloud.status.noAccount": "Conectează-te la Contul Google pentru a sincroniza cu celelalte dispozitive.",
  "settings.icloud.status.off": "Datele tale rămân pe acest dispozitiv și nu sunt copiate în Google Drive.",
- "settings.icloud.status.saveRefused": "Google Drive nu poate stoca o parte din datele tale, de exemplu pe un cont Google gestionat sau pentru copii. Ele rămân pe acest dispozitiv.",
  "settings.icloud.status.quotaExceeded": "Spațiul tău Google Drive este plin. Eliberează spațiu în Contul Google pentru a continua sincronizarea.",
  "settings.icloud.title": "Sincronizare Google Drive",
  "settings.icloud.unavailable.footer": "Sincronizarea Google Drive nu este încă disponibilă în această versiune. Datele tale rămân pe acest dispozitiv; le poți muta cu un fișier de rezervă.",

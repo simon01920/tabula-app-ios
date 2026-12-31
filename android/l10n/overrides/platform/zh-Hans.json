@@ -67,7 +67,6 @@
  "settings.icloud.status.itemsTooLarge": "部分项目对 Google 云端硬盘来说太大，仅保留在这台设备上。",
  "settings.icloud.status.noAccount": "登录你的 Google 账号，即可与你的其他设备同步。",
  "settings.icloud.status.off": "你的数据保留在这台设备上，不会复制到 Google 云端硬盘。",
- "settings.icloud.status.saveRefused": "Google 云端硬盘无法存储你的部分数据，例如在受管理或儿童 Google 账号上。这些数据会保留在此设备上。",
  "settings.icloud.status.quotaExceeded": "你的 Google 云端硬盘存储空间已满。请在 Google 账号中释放空间以继续同步。",
  "settings.icloud.title": "Google 云端硬盘同步",
  "settings.icloud.unavailable.footer": "此版本尚不支持 Google 云端硬盘同步。你的数据仅保存在这台设备上，可以用备份文件转移。",

@@ -953,13 +953,13 @@
     </plurals>
     <string name="import_camera_denied" formatted="false">"Дозвольте Tabula доступ до камери в Налаштуваннях або виберіть фото чи файл."</string>
     <string name="import_capture_ai" formatted="false">"Використовує ШІ на цьому пристрої"</string>
+    <string name="import_capture_camera" formatted="false">"Зробити фото"</string>
     <string name="import_capture_file" formatted="false">"Вибрати файл"</string>
     <string name="import_capture_footer" formatted="false">"Текст розпізнається на цьому пристрої. Нічого не надсилається."</string>
     <string name="import_capture_headline" formatted="false">"Від фото до розкладу"</string>
-    <string name="import_capture_message" formatted="false">"Відскануйте надрукований розклад або виберіть знімок екрана чи PDF. Ви все перевірите перед збереженням."</string>
+    <string name="import_capture_message" formatted="false">"Сфотографуйте надрукований розклад або виберіть знімок екрана чи PDF. Ви все перевірите перед збереженням."</string>
     <string name="import_capture_noCyrillic" formatted="false">"Кирилицю розпізнати не можна. Розклади кирилицею потрібно ввести вручну."</string>
     <string name="import_capture_photo" formatted="false">"Вибрати фото"</string>
-    <string name="import_capture_scan" formatted="false">"Сканувати документ"</string>
     <string name="import_capture_title" formatted="false">"Імпортувати розклад"</string>
     <string name="import_cell_needsChecking" formatted="false">"Потрібно перевірити"</string>
     <string name="import_cell_position" formatted="false">"%1$s, урок %2$d"</string>
@@ -1160,7 +1160,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"Відкрити зразок"</string>
     <string name="onboarding_start_import" formatted="false">"Імпортувати поширений розклад…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"Відскануйте QR-код, введіть код або вставте посилання."</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"Відскануйте або виберіть зображення розкладу чи відкрийте файл або посилання календаря."</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"Сфотографуйте розклад або виберіть його зображення чи відкрийте файл або посилання календаря."</string>
     <string name="onboarding_start_lookAround" formatted="false">"Просто подивитися"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"Зразок розкладу для вашого типу закладу, який можна будь-коли видалити"</string>
     <string name="onboarding_start_setUp" formatted="false">"Налаштувати мій розклад"</string>
@@ -1669,7 +1669,6 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"Ще не синхронізовано."</string>
     <string name="settings_icloud_status_off" formatted="false">"Ваші дані залишаються на цьому пристрої і не копіюються на Google Диск."</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"Сховище Google Диска заповнене. Звільніть місце в обліковому записі Google, щоб продовжити синхронізацію."</string>
-    <string name="settings_icloud_status_saveRefused" formatted="false">"Google Диск не може зберегти частину ваших даних, наприклад на керованому або дитячому обліковому записі Google. Вони залишаються на цьому пристрої."</string>
     <string name="settings_icloud_status_synced" formatted="false">"Остання синхронізація: %1$s."</string>
     <string name="settings_icloud_status_syncing" formatted="false">"Синхронізація…"</string>
     <string name="settings_icloud_title" formatted="false">"Синхронізація з Google Диском"</string>

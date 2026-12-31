@@ -67,7 +67,6 @@
  "settings.icloud.status.itemsTooLarge": "一部の項目はGoogle ドライブには大きすぎるため、このデバイスにのみ保存されます。",
  "settings.icloud.status.noAccount": "ほかのデバイスと同期するには、Google アカウントにログインしてください。",
  "settings.icloud.status.off": "データはこのデバイスにのみ保存され、Google ドライブにはコピーされません。",
- "settings.icloud.status.saveRefused": "管理対象または子ども用のGoogle アカウントなどの理由で、Google ドライブに一部のデータを保存できません。データはこのデバイスに残ります。",
  "settings.icloud.status.quotaExceeded": "Google ドライブの保存容量がいっぱいです。同期を続けるには、Google アカウントの空き容量を増やしてください。",
  "settings.icloud.title": "Google ドライブ同期",
  "settings.icloud.unavailable.footer": "このバージョンでは、Google ドライブ同期はまだ利用できません。データはこのデバイスに保存されます。バックアップファイルで移行できます。",

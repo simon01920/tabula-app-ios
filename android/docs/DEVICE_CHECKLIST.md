@@ -23,7 +23,7 @@ Everything here was built and tried on emulators only. Tick, or note what you sa
 - [ ] C4 Long-press the app icon: the shortcuts work.
 
 ## D. Import, sharing, attachments
-- [ ] D1 Photograph a real timetable (document scanner and camera): check the review screen carefully. Test pictures: 94 % right, handwriting worse.
+- [ ] D1 Import › Take Photo: photograph a real timetable upright and sideways: the picture is shown upright; check the review screen carefully. Test pictures: 94 % right, handwriting worse.
 - [ ] D2 Share a timetable as QR from an iPhone to Android and back. Links need the deployed share service.
 - [ ] D3 Attach a photo, a PDF and a voice note; open each; reorder by dragging.
 - [ ] D4 Export PDF, Excel, calendar; open them in other apps.
@@ -48,8 +48,9 @@ Everything here was built and tried on emulators only. Tick, or note what you sa
   The same phone or an old one **without** a screen lock: after installing again Tabula starts empty.
 - [ ] H5 Set up a new phone by cable or Wi-Fi from the old one: timetable, tasks and attachments are there, reminders work.
 - [ ] H6 A shared code says 7 days: on the Share page, on the page that explains the code, and after typing a code that does not exist (share service needed).
-- [ ] H7 **Release build**: photo import, scanning a QR code with the camera and the document scanner work, also in flight mode. If your network logs or blocks
+- [ ] H7 **Release build**: photo import, Take Photo and scanning a QR code with the camera work, also in flight mode. If your network logs or blocks
   addresses: no request to `firebaselogging.googleapis.com` while you do it (close other apps, they use it too).
+- [ ] H8 Import › Take Photo and refuse the camera: the message leads to Settings; Choose Photo still works. Cancel in the camera app: back on the import page.
 
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**

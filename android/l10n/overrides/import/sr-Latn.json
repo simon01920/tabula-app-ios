@@ -1,5 +1,8 @@
 {
  "import.capture.noCyrillic": "Ćirilica ne može da se pročita. Rasporedi na ćirilici moraju da se unesu ručno.",
  "import.notice.lessonsWithoutDay": "Naziv jednog dana nije mogao da se pročita, pa neki časovi mogu da nedostaju ili da budu u pogrešnom danu. Uporedite sa slikom.",
- "share.import.link.paste": "Nalepi"
+ "share.import.link.paste": "Nalepi",
+ "import.capture.camera": "Napravi fotografiju",
+ "import.capture.message": "Fotografišite odštampani raspored ili izaberite snimak ekrana ili PDF. Sve proveravate pre čuvanja.",
+ "onboarding.start.importPhoto.detail": "Fotografišite raspored ili izaberite njegovu sliku, ili otvorite fajl ili link kalendara."
 }

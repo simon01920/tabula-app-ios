@@ -845,13 +845,13 @@
     </plurals>
     <string name="import_camera_denied" formatted="false">"请在“设置”中允许 Tabula 访问相机，或改为选择照片或文件。"</string>
     <string name="import_capture_ai" formatted="false">"使用这台设备上的 AI"</string>
+    <string name="import_capture_camera" formatted="false">"拍照"</string>
     <string name="import_capture_file" formatted="false">"选择文件"</string>
     <string name="import_capture_footer" formatted="false">"文字在这台设备上识别，不会上传任何内容。"</string>
     <string name="import_capture_headline" formatted="false">"从照片到课程表"</string>
-    <string name="import_capture_message" formatted="false">"扫描打印的课程表，或选择截屏或 PDF。保存前你可以检查所有内容。"</string>
+    <string name="import_capture_message" formatted="false">"拍摄打印的课程表，或选择截屏或 PDF。保存前你可以检查所有内容。"</string>
     <string name="import_capture_noCyrillic" formatted="false">"无法识别西里尔文。西里尔文的课程表需要手动输入。"</string>
     <string name="import_capture_photo" formatted="false">"选择照片"</string>
-    <string name="import_capture_scan" formatted="false">"扫描文稿"</string>
     <string name="import_capture_title" formatted="false">"导入课程表"</string>
     <string name="import_cell_needsChecking" formatted="false">"需要检查"</string>
     <string name="import_cell_position" formatted="false">"%1$s，第 %2$d 节"</string>
@@ -1031,7 +1031,7 @@
     <string name="onboarding_start_action_lookAround" formatted="false">"打开示例"</string>
     <string name="onboarding_start_import" formatted="false">"导入共享的课程表…"</string>
     <string name="onboarding_start_import_detail" formatted="false">"扫描二维码、输入代码或粘贴链接。"</string>
-    <string name="onboarding_start_importPhoto_detail" formatted="false">"扫描或选取课程表图片，或打开日历文件或链接。"</string>
+    <string name="onboarding_start_importPhoto_detail" formatted="false">"拍摄课程表或选取其图片，或打开日历文件或链接。"</string>
     <string name="onboarding_start_lookAround" formatted="false">"随便看看"</string>
     <string name="onboarding_start_lookAround_detail" formatted="false">"适合你学校类型的示例课程表，随时可以移除"</string>
     <string name="onboarding_start_setUp" formatted="false">"设置我的课程表"</string>
@@ -1468,7 +1468,6 @@
     <string name="settings_icloud_status_notSyncedYet" formatted="false">"尚未同步。"</string>
     <string name="settings_icloud_status_off" formatted="false">"你的数据保留在这台设备上，不会复制到 Google 云端硬盘。"</string>
     <string name="settings_icloud_status_quotaExceeded" formatted="false">"你的 Google 云端硬盘存储空间已满。请在 Google 账号中释放空间以继续同步。"</string>
-    <string name="settings_icloud_status_saveRefused" formatted="false">"Google 云端硬盘无法存储你的部分数据，例如在受管理或儿童 Google 账号上。这些数据会保留在此设备上。"</string>
     <string name="settings_icloud_status_synced" formatted="false">"上次同步：%1$s。"</string>
     <string name="settings_icloud_status_syncing" formatted="false">"正在同步…"</string>
     <string name="settings_icloud_title" formatted="false">"Google 云端硬盘同步"</string>

@@ -47,4 +47,3 @@ com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCom
 com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar
 com.google.mlkit.common.internal.MlKitComponentDiscoveryService
 com.google.mlkit.common.internal.MlKitInitProvider
-com.google.mlkit.vision.documentscanner.internal.GmsDocumentScanningDelegateActivity

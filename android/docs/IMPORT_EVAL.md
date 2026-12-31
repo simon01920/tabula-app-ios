@@ -86,7 +86,7 @@ There is no Vision run of these pictures to compare with. A page in Japanese or 
 with the Latin model.
 
 **Limits.** The rules were chosen on these same pictures, so expect a new layout to do somewhat worse. The pictures are drawn by a script and the
-photos are simulated. The document scanner, a real camera and a real phone are not tested. Cyrillic cannot be read
+photos are simulated. A real camera and a real phone are not tested. Cyrillic cannot be read
 (the capture screen says so), nor can Greek and other scripts that no app language uses.
 
 ## Run it again
