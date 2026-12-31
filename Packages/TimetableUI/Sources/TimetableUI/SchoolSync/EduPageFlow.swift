@@ -90,7 +90,7 @@ public struct EduPageFlow: Sendable {
     public mutating func received(timetable answer: Data) {
         guard let base = record({ try EduPageBase(answer: answer) }) else { return }
         self.base = base
-        if let id = selection?.classID, base.classes.contains(where: { $0.id == id }) {
+        if let id = classID, base.classes.contains(where: { $0.id == id }) {
             step = base.divisions(ofClass: id).isEmpty ? .preview : .chooseGroups
         } else {
             selection = nil
@@ -106,27 +106,30 @@ public struct EduPageFlow: Sendable {
         return (base?.classes ?? []).filter { search.isEmpty || $0.name.range(of: search, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
     }
 
-    public var divisions: [EduPageBase.Division] { selection.flatMap { base?.divisions(ofClass: $0.classID) } ?? [] }
+    /// The chosen class's ID in the timetable read last (the selection keeps names: EduPage renumbers between versions).
+    var classID: String? { selection.flatMap { selection in base?.classes.first { $0.name == selection.className }?.id } }
+
+    public var divisions: [EduPageBase.Division] { classID.flatMap { base?.divisions(ofClass: $0) } ?? [] }
 
     public mutating func chooseClass(_ id: String) {
-        guard let base, base.classes.contains(where: { $0.id == id }) else { error = .classNotFound; return }
-        selection = EduPageBase.Selection(classID: id, term: base.terms.count > 1 ? 0 : nil)
+        guard let base, let chosen = base.classes.first(where: { $0.id == id }) else { error = .classNotFound; return }
+        selection = EduPageBase.Selection(className: chosen.name)
         step = base.divisions(ofClass: id).isEmpty ? .preview : .chooseGroups
     }
 
     /// The group chosen in a division; `nil` = "None".
     public func group(in division: EduPageBase.Division) -> String? {
-        division.groups.first { selection?.groupIDs.contains($0.id) == true }?.id
+        division.groups.first { selection?.groupNames.contains($0.name) == true }?.id
     }
 
     public mutating func setGroup(_ groupID: String?, in division: EduPageBase.Division) {
         guard var selection else { return }
-        selection.groupIDs.subtract(division.groups.map(\.id))
-        if let groupID, division.groups.contains(where: { $0.id == groupID }) { selection.groupIDs.insert(groupID) }
+        selection.groupNames.subtract(division.groups.map(\.name))
+        if let group = division.groups.first(where: { $0.id == groupID }) { selection.groupNames.insert(group.name) }
         self.selection = selection
     }
 
-    /// Picks the term when the timetable has several (index into `base.terms`).
+    /// Picks the term when the timetable has several (index into `base.terms`); without a pick it follows the date.
     public mutating func setTerm(_ term: Int) {
         guard let count = base?.terms.count, (0..<count).contains(term) else { return }
         selection?.term = term
@@ -136,7 +139,7 @@ public struct EduPageFlow: Sendable {
     /// else the user is.
     public mutating func confirmGroups(today: LocalDate) -> [EduPageRequest] {
         guard let base, let selection else { return [] }
-        guard base.needsWeekCycle(classID: selection.classID, groupIDs: selection.groupIDs, term: selection.term), selection.weekAnchor == nil else {
+        guard base.needsWeekCycle(selection, today: today), selection.weekAnchor == nil else {
             step = .preview
             return []
         }
@@ -149,7 +152,7 @@ public struct EduPageFlow: Sendable {
 
     /// One request per week of `changeRange` (EduPage answers one week per call).
     public func datedRequests(today: LocalDate) -> [EduPageRequest] {
-        guard let classID = selection?.classID, list?.datedAllowed == true else { return [] }
+        guard let classID, list?.datedAllowed == true else { return [] }
         let range = Self.changeRange(today: today)
         var monday = RotationResolver(scheme: .none, firstWeekday: .monday).startOfWeek(containing: range.start)
         var requests: [EduPageRequest] = []
@@ -162,10 +165,10 @@ public struct EduPageFlow: Sendable {
     }
 
     /// The dated answers asked by `confirmGroups`: week A found → preview, unclear → ask.
-    public mutating func received(dated answers: [Data]) {
+    public mutating func received(dated answers: [Data], today: LocalDate) {
         guard let base, let selection else { return }
         let dated = answers.compactMap { try? EduPageDated(answer: $0) }
-        switch base.detectWeek(dated, selection: selection) {
+        switch base.detectWeek(dated, selection: selection, today: today) {
         case .found(let anchor):
             self.selection?.weekAnchor = anchor
             step = .preview
@@ -188,12 +191,16 @@ public struct EduPageFlow: Sendable {
     // MARK: Preview
 
     /// The snapshot to preview and apply, with what was left out; `dated` (from `datedRequests`) adds the changes when they are
-    /// asked for.
+    /// asked for. When one week could not be read, no changes are applied this time (`changes == nil` changes nothing).
     public func snapshot(today: LocalDate, dated: [Data] = []) throws(EduPageError) -> (SchoolSnapshot, EduPageBase.LeftOut) {
         guard let base, let school, let selection else { throw .unreadable }
         var (snapshot, leftOut) = try base.snapshot(school: school, selection: selection, today: today)
         if parts.contains(.changes), !dated.isEmpty {
             let decoded = dated.compactMap { try? EduPageDated(answer: $0) }
+            guard decoded.count == dated.count else {
+                leftOut.unreadableChanges = dated.count - decoded.count
+                return (snapshot, leftOut)
+            }
             let result = base.addingChanges(decoded, to: snapshot, selection: selection, range: Self.changeRange(today: today))
             snapshot = result.0
             leftOut.unreadableChanges = result.unreadable

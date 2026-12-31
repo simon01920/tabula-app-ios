@@ -118,6 +118,26 @@ struct EduPageSignInTests {
         #expect(EduPageGrades.mark("1.") == nil && EduPageGrades.mark("½") == nil && EduPageGrades.mark("-1") == nil && EduPageGrades.mark("10") == 1000)
     }
 
+    /// B5, M5, LOW: a page without `studentid` for a set child is refused; weight 0 and grades without their event row are left
+    /// out (a "3" could be a mark or points).
+    @Test func refusedPagesAndLeftOutGrades() throws {
+        let page = Self.data(#"znamkyStudentViewer({"predmety":{"m":{"p_meno":"Maths"}},"vsetkyUdalosti":{"edupage":{"e":{"p_typ_udalosti":"1","p_vaha":"0"},"f":{"p_typ_udalosti":"1"}}},"vsetkyZnamky":[{"znamkaid":"1","data":"2","datum":"2026-12-01","predmetid":"m","udalostid":"e"},{"znamkaid":"2","data":"3","datum":"2026-12-01","predmetid":"m"},{"znamkaid":"3","data":"1","datum":"2026-12-02","predmetid":"m","udalostid":"f"}]})"#)
+        let result = try EduPageGrades.result(page: page)
+        #expect(result.grades.map(\.externalID) == ["3"] && result.leftOut == 2)
+        #expect(throws: EduPageError.wrongChild) { try EduPageGrades.result(page: page, studentID: "111") }
+        #expect(throws: EduPageError.wrongChild) {
+            try EduPageHomework.result(page: Self.data(#"homeworklist({"homeworks":[]})"#), studentID: "111")
+        }
+    }
+
+    /// M6: a page that names the call many times before the real one stops after 64 tries instead of cutting every occurrence.
+    @Test func cutterTriesAreCapped() {
+        let decoys = String(repeating: "homeworklist(\"x\") ", count: 70)
+        #expect(EduPageJSON.embedded(Self.data(decoys + #"homeworklist({"a":1})"#), after: "homeworklist") == nil)
+        let few = String(repeating: "homeworklist(\"x\") ", count: 10)
+        #expect(EduPageJSON.embedded(Self.data(few + #"homeworklist({"a":1})"#), after: "homeworklist") != nil)
+    }
+
     // MARK: Homework
 
     static let homeworkPage = #"""

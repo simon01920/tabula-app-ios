@@ -117307,86 +117307,170 @@
         }
       }
     },
-    "schoolSync.error.suspiciousAnswer" : {
-      "comment" : "School timetable sync: the new answer has no lessons or less than half of the previous ones; the user must confirm before lessons are removed.",
+    "schoolSync.error.noLessons" : {
+      "comment" : "School timetable sync: the school's answer has no lessons at all (on the first connection, or the school emptied it); the user may confirm.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola poslala mnohem méně hodin než minule, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte rozvrh své školy."
+            "value" : "Rozvrh ze školy nemá žádné hodiny. Zkontrolujte, zda jste vybrali správnou třídu, nebo ho přesto použijte."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Schule hat viel weniger Stunden als beim letzten Mal gesendet, daher wurde nichts geändert. Prüfe den Stundenplan deiner Schule, bevor du ihn trotzdem übernimmst."
+            "value" : "Der Stundenplan der Schule enthält keine Stunden. Prüfe, ob du die richtige Klasse gewählt hast, oder übernimm ihn trotzdem."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The school sent far fewer lessons than last time, so nothing was changed. Check the timetable of your school before you apply it anyway."
+            "value" : "The timetable from the school has no lessons. Check that you chose the right class, or apply it anyway."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’école a envoyé beaucoup moins de cours que la dernière fois, rien n’a donc été modifié. Vérifie l’emploi du temps de ton école avant de l’appliquer quand même."
+            "value" : "L’emploi du temps de l’école ne contient aucun cours. Vérifie que tu as choisi la bonne classe, ou applique-le quand même."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az iskola sokkal kevesebb órát küldött, mint legutóbb, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az iskolád órarendjét."
+            "value" : "Az iskola órarendjében nincs egyetlen óra sem. Ellenőrizd, hogy a jó osztályt választottad-e, vagy alkalmazd mégis."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校から届いた授業が前回よりかなり少ないため、何も変更していません。それでも適用する前に、学校の時間割を確認してください。"
+            "value" : "学校の時間割に授業がありません。正しいクラスを選んだか確認するか、このまま適用してください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Szkoła wysłała dużo mniej lekcji niż ostatnio, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź plan lekcji swojej szkoły."
+            "value" : "Plan lekcji ze szkoły nie zawiera żadnych lekcji. Sprawdź, czy wybrano właściwą klasę, albo mimo to go zastosuj."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Școala a trimis mult mai puține ore decât data trecută, așa că nu s-a schimbat nimic. Verifică orarul școlii tale înainte să îl aplici totuși."
+            "value" : "Orarul de la școală nu are nicio oră. Verifică dacă ai ales clasa potrivită sau aplică-l totuși."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola poslala oveľa menej hodín ako minule, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte rozvrh svojej školy."
+            "value" : "Rozvrh zo školy nemá žiadne hodiny. Skontrolujte, či ste vybrali správnu triedu, alebo ho aj tak použite."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Школа је послала много мање часова него прошли пут, па ништа није промењено. Проверите распоред своје школе пре него што га ипак примените."
+            "value" : "Распоред из школе нема ниједан час. Проверите да ли сте изабрали право одељење или га ипак примените."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola je poslala mnogo manje časova nego prošli put, pa ništa nije promenjeno. Proverite raspored svoje škole pre nego što ga ipak primenite."
+            "value" : "Raspored iz škole nema nijedan čas. Proverite da li ste izabrali pravo odeljenje ili ga ipak primenite."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Заклад надіслав набагато менше уроків, ніж минулого разу, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте розклад свого закладу."
+            "value" : "У розкладі від закладу немає жодного уроку. Перевірте, чи вибрано правильний клас, або все одно застосуйте його."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校发送的课程比上次少很多，因此没有做任何更改。若仍要应用，请先查看你学校的课表。"
+            "value" : "学校的课表中没有任何课程。请确认选择了正确的班级，或仍然应用它。"
+          }
+        }
+      }
+    },
+    "schoolSync.error.suspiciousAnswer" : {
+      "comment" : "School sync: lessons, grades, homework or tests: less than half of the previous ones are left, or more than half are gone. The user must confirm before data is removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola poslala mnohem méně než minule nebo je většina údajů nová, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte údaje ve své škole."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Schule hat viel weniger als beim letzten Mal gesendet oder das meiste ist neu, daher wurde nichts geändert. Prüfe die Daten bei deiner Schule, bevor du sie trotzdem übernimmst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school sent much less than last time, or most of it is new, so nothing was changed. Check the data at your school before you apply it anyway."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifie les données de ton école avant de les appliquer quand même."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola sokkal kevesebbet küldött, mint legutóbb, vagy az adatok többsége új, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az adatokat az iskoládnál."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校から届いた内容が前回よりかなり少ないか、ほとんどが新しいため、何も変更していません。それでも適用する前に、学校のデータを確認してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła wysłała dużo mniej niż ostatnio albo większość danych jest nowa, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź dane w swojej szkole."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala a trimis mult mai puțin decât data trecută sau majoritatea datelor sunt noi, așa că nu s-a schimbat nimic. Verifică datele la școala ta înainte să le aplici totuși."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola poslala oveľa menej ako minule alebo je väčšina údajov nová, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje vo svojej škole."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа је послала много мање него прошли пут или је већина података нова, па ништа није промењено. Проверите податке у својој школи пре него што их ипак примените."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola je poslala mnogo manje nego prošli put ili je većina podataka nova, pa ništa nije promenjeno. Proverite podatke u svojoj školi pre nego što ih ipak primenite."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Заклад надіслав набагато менше, ніж минулого разу, або більшість даних нові, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте дані у своєму закладі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校发送的内容比上次少很多，或大部分是新的，因此没有做任何更改。若仍要应用，请先查看你学校的数据。"
           }
         }
       }

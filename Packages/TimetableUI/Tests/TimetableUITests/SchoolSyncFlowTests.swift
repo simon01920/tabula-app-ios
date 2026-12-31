@@ -94,10 +94,46 @@ struct SchoolSyncMutationTests {
         second.grades?.items = []
         second.tasks?.items = []
         second.exams?.items = []
-        let removed = try apply(.applySchoolSync(previous: first, current: second), to: added)
+        let removed = try apply(.applySchoolSync(previous: first, current: second, confirmed: true), to: added)
         let text = String(decoding: try removed.encoded(), as: UTF8.self)
         #expect(!text.contains("CANARY"))
         #expect(removed.grades.contains { $0.isDeleted } && removed.tasks.contains { $0.isDeleted && $0.title.isEmpty })
+    }
+
+    @Test func replacingTheSyncedTimetableIsARefresh() throws {
+        let added = try apply(.applySchoolSync(previous: nil, current: SyncSample.first), to: database)
+        let id = SchoolSyncPlanner.timetableID(source: "edupage", scope: "school-a|class:c1")
+        let again = try apply(.applySchoolSync(previous: SyncSample.first, current: SyncSample.first, replacing: id), to: added)
+        #expect(again.timetables.first { $0.id == id }?.isDeleted == false && again == added)
+    }
+
+    @Test func replacingMovesGradesAbsencesAndHomeworkBySubjectName() throws {
+        // The old timetable has "Maths" (moves) and "History" (no namesake: its grade and absence would go).
+        let old = try #require(database.timetables.first { !$0.isDeleted })
+        var db = database
+        let maths = Subject(id: Subject.ID(UUID()), meta: EditorEntities.placeholderMeta, timetableID: old.id, name: " maths ",
+                            color: ColorValue(hex: "#112233")!)
+        let history = Subject(id: Subject.ID(UUID()), meta: EditorEntities.placeholderMeta, timetableID: old.id, name: "History",
+                              color: ColorValue(hex: "#445566")!)
+        db = try apply(.batch([.upsert(maths), .upsert(history)]), to: db)
+        let lesson = try #require(db.lessons.first { !$0.isDeleted && $0.timetableID == old.id })
+        let grades = [Grade(id: Grade.ID(UUID()), meta: EditorEntities.placeholderMeta, timetableID: old.id, subjectID: maths.id, title: "Typed",
+                            valueHundredths: 100, date: today),
+                      Grade(id: Grade.ID(UUID()), meta: EditorEntities.placeholderMeta, timetableID: old.id, subjectID: history.id, title: "Gone",
+                            valueHundredths: 200, date: today)]
+        let absence = Absence(meta: EditorEntities.placeholderMeta, timetableID: old.id, lessonID: lesson.id, date: today, subjectID: maths.id)
+        let task = TaskItem(id: TaskItem.ID(UUID()), meta: EditorEntities.placeholderMeta, title: "Revise", subjectID: maths.id, timetableID: old.id)
+        db = try apply(.batch(grades.map { .upsert($0) } + [.upsert(absence), .upsert(task)]), to: db)
+        let impact = DatabaseMutation.schoolSyncReplaceImpact(SyncSample.first, replacing: old.id, in: db)
+        #expect(impact.grades == db.grades.filter { !$0.isDeleted && $0.timetableID == old.id && $0.subjectID != maths.id }.count)
+        let replaced = try apply(.applySchoolSync(previous: nil, current: SyncSample.first, replacing: old.id), to: db)
+        let id = SchoolSyncPlanner.timetableID(source: "edupage", scope: "school-a|class:c1")
+        let newMaths = try #require(replaced.subjects.first { $0.timetableID == id && $0.name == "Maths" })
+        #expect(replaced.grades.first { $0.id == grades[0].id }.map { ($0.timetableID, $0.subjectID, $0.isDeleted) } ?? (old.id, maths.id, true)
+                    == (id, newMaths.id, false))
+        #expect(replaced.grades.first { $0.id == grades[1].id }?.isDeleted == true)
+        #expect(replaced.absences.first { $0.id == absence.id }.map { !$0.isDeleted && $0.timetableID == id && $0.subjectID == newMaths.id } == true)
+        #expect(replaced.tasks.first { $0.id == task.id }.map { $0.timetableID == id && $0.subjectID == newMaths.id } == true)
     }
 
     @Test func suspiciousAnswersAreRefusedUntilConfirmed() throws {
@@ -109,6 +145,7 @@ struct SchoolSyncMutationTests {
         let confirmed = try apply(.applySchoolSync(previous: SyncSample.first, current: empty, confirmed: true), to: added)
         let id = SchoolSyncPlanner.timetableID(source: "edupage", scope: "school-a|class:c1")
         #expect(confirmed.lessons.filter { $0.timetableID == id && !$0.isDeleted }.isEmpty)
+        #expect(throws: MutationError.schoolSync(.noLessons)) { try apply(.applySchoolSync(previous: nil, current: empty), to: database) }
     }
 }
 
@@ -136,6 +173,10 @@ struct EduPageFlowTests {
         #expect(requests.count == 2) // 14–20 and 21–27 December
         let (snapshot, leftOut) = try flow.snapshot(today: today, dated: [try fixture("school-a-cur")])
         #expect(leftOut.unplaced == 0 && snapshot.changes?.items.isEmpty == false)
+        #expect(flow.selection?.className == "1.A" && flow.selection?.groupNames.contains("1.skupina") == true)
+        // A week that could not be read: no changes this time (nothing is deleted for days that were not read).
+        let (partial, partialLeft) = try flow.snapshot(today: today, dated: [try fixture("school-a-cur"), Data("<html>".utf8)])
+        #expect(partial.changes == nil && partialLeft.unreadableChanges == 1)
         let counts = try EduPageFlow.preview(snapshot, database: SampleScenarios.secondary().database).get()
         #expect(counts[.lessons]?.added == snapshot.timetable?.lessons.count)
     }
@@ -172,11 +213,11 @@ struct EduPageFlowTests {
         #expect(flow.step == .preview || flow.step == .chooseGroups)
         #expect(flow.confirmGroups(today: today).count == 2)
         let monday: [String: Any] = ["r": ["ttitems": [["type": "card", "date": "2026-12-14", "uniperiod": "1", "subjectid": "p", "classids": ["7"]]]]]
-        flow.received(dated: [try JSONSerialization.data(withJSONObject: monday)])
+        flow.received(dated: [try JSONSerialization.data(withJSONObject: monday)], today: today)
         #expect(flow.step == .preview && flow.selection?.weekAnchor == .init(date: today, week: 2))
         // Nothing dated: the user is asked, and answers.
         var asked = flow
-        asked.received(dated: [])
+        asked.received(dated: [], today: today)
         #expect(asked.step == .chooseWeek && asked.weekNames == ["A", "B"])
         asked.chooseWeek(1, containing: today)
         let (snapshot, _) = try asked.snapshot(today: today)
@@ -209,8 +250,8 @@ struct EduPageFlowTests {
         let requests = flow.confirmParts(today: today)
         #expect(requests.map(\.path) == ["/znamky/?barNoSkin=1&nadobdobie=P1", "/znamky/?barNoSkin=1&nadobdobie=P2",
                                          "/exam/?datefrom=2026-11-14&dateto=2027-04-13"])
-        let grades = Data(#"znamkyStudentViewer({"predmety":{"m":{"p_meno":"Maths"}},"vsetkyZnamky":[{"znamkaid":"1","data":"2","datum":"2026-12-01","predmetid":"m"}]})"#.utf8)
-        let homework = Data(#"homeworklist({"homeworks":[{"homeworkid":"h","typ":"hw","name":"Read","predmetid":"m","dateto":"2026-12-20"},{"homeworkid":"t","typ":"test","name":"Test","dateto":"2026-12-21"}]})"#.utf8)
+        let grades = Data(#"znamkyStudentViewer({"predmety":{"m":{"p_meno":"Maths"}},"vsetkyUdalosti":{"edupage":{"e":{"p_typ_udalosti":"1"}}},"vsetkyZnamky":[{"znamkaid":"1","data":"2","datum":"2026-12-01","predmetid":"m","udalostid":"e"}]})"#.utf8)
+        let homework = Data(#"homeworklist({"homeworks":[{"homeworkid":"h","typ":"hw","name":"Read","predmetid":"m","predmet_meno":"Maths","dateto":"2026-12-20"},{"homeworkid":"t","typ":"test","name":"Test","dateto":"2026-12-21"}]})"#.utf8)
         let base = SchoolSnapshot(source: "edupage", scope: "school-a|class:c1", name: "1.A")
         let (snapshot, leftOut) = try flow.adding(gradePages: [grades], homeworkPage: homework, to: base, today: today)
         #expect(leftOut == 0 && snapshot.grades?.items.count == 1 && snapshot.tasks?.items.count == 1)
