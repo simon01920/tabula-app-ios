@@ -123,8 +123,12 @@ public struct ICSSchoolCalendar: Sendable {
     /// `previous`: the last snapshot of this feed. A run that continues one of its lessons (same slot, overlapping or adjacent
     /// dates) keeps that lesson's external ID, so neither a moving window nor a dropped week renames a lesson (and loses the
     /// user's notes on it). Pass it on every refresh.
+    ///
+    /// `database`: without a saved `previous` (a second phone, a reinstall) the lessons the timetable already has are recognised by
+    /// their derived IDs and used in its place, so they are not shown twice.
     public func snapshot(source: String, scope: String, name: String, group: String?, timeZone: TimeZone, today: LocalDate,
-                         window: LocalDateRange? = nil, previous: SchoolSnapshot? = nil) throws(ICSImportError) -> ICSSchoolCalendarResult {
+                         window: LocalDateRange? = nil, previous: SchoolSnapshot? = nil,
+                         database: TabulaDatabase? = nil) throws(ICSImportError) -> ICSSchoolCalendarResult {
         // Each kept event's SUMMARY becomes the index of its info, so the expansion keeps what tells lessons apart.
         var kept = file
         kept.events = []
@@ -161,6 +165,9 @@ public struct ICSSchoolCalendar: Sendable {
                                            otherGroups: otherGroups)
         }
 
+        let known = previous?.timetable?.lessons
+            ?? database.map { Self.recovered(from: $0, source: source, scope: scope, subjects: keys.map(Self.subjectID)) } ?? []
+        let refreshing = previous != nil || !known.isEmpty
         var slots: [Slot: [LocalDate]] = [:]
         var exams: [String: SchoolExam] = [:]
         for occurrence in expansion.occurrences {
@@ -171,7 +178,7 @@ public struct ICSSchoolCalendar: Sendable {
                 let notes = ["\(occurrence.start.isoString)–\(occurrence.end.isoString)", info.room, info.building].compactMap { $0 }
                 exams[id] = SchoolExam(externalID: id, subjectID: Self.subjectID(info), title: info.examTitle ?? info.subject, kind: kind,
                                        date: occurrence.date, notes: notes.joined(separator: " · "))
-            } else if previous == nil || occurrence.date >= today {
+            } else if !refreshing || occurrence.date >= today {
                 // On a refresh the past is frozen (SCHOOL_SYNC §2): runs are built from today on, so a week dropped from the past
                 // can neither split a run nor turn a weekly lesson into an A/B one.
                 slots[Slot(key: Int(occurrence.subject)!, weekday: occurrence.date.weekday, start: occurrence.start, end: occurrence.end),
@@ -179,8 +186,8 @@ public struct ICSSchoolCalendar: Sendable {
             }
         }
 
-        let lessons = Self.lessons(slots, keys: keys, previous: previous?.timetable?.lessons ?? [], today: today,
-                                   anchor: previous?.timetable?.weekCycle?.anchorDate)
+        let lessons = Self.lessons(slots, keys: keys, previous: known, today: today,
+                                   anchor: previous?.timetable?.weekCycle?.anchorDate ?? database.flatMap { Self.cycleAnchor($0, source: source, scope: scope) })
         var subjects: [String: SchoolSubject] = [:]
         for info in keys.sorted(by: { ($0.subject, $0.code ?? "") < ($1.subject, $1.code ?? "") }) where subjects[Self.subjectID(info)] == nil {
             subjects[Self.subjectID(info)] = SchoolSubject(externalID: Self.subjectID(info), name: info.subject)
@@ -203,6 +210,38 @@ public struct ICSSchoolCalendar: Sendable {
         var weekday: Weekday
         var start: LocalTime
         var end: LocalTime
+    }
+
+    /// The lessons of this feed's timetable in `database`, with the external IDs they were made from: each candidate (slot, "ab",
+    /// first date = the lesson's start, "#2"…, "|again" generations) is hashed and compared with the lesson's ID. A lesson the user
+    /// changed in room, building or time is not found (it stays; the feed's run is then added next to it).
+    static func recovered(from database: TabulaDatabase, source: String, scope: String, subjects: [String]) -> [SchoolLesson] {
+        let timetableID = SchoolSyncPlanner.timetableID(source: source, scope: scope)
+        let subjectByID = Dictionary(Set(subjects).map { (SchoolSyncPlanner.id("subject", $0, source: source, scope: scope) as Subject.ID, $0) },
+                                     uniquingKeysWith: { first, _ in first })
+        var result: [SchoolLesson] = []
+        for lesson in database.lessons where !lesson.isDeleted && lesson.timetableID == timetableID {
+            guard let subject = subjectByID[lesson.subjectID], case let .time(start, end) = lesson.slot, case .range(let range) = lesson.validity,
+                  case .weekday(let weekday) = lesson.occurrence.day else { continue }
+            let base = slotKey(subject, lesson.lessonType, weekday, start, end, lesson.room, lesson.building) + "|"
+                + (lesson.occurrence.cycleWeeks == nil ? "" : "ab") + range.start.isoString
+            let found = ([""] + (2...6).map { "#\($0)" }).lazy.map { base + $0 }.first { external in
+                ["", "|again", "|again|again"].contains { SchoolSyncPlanner.id("lesson", external + $0, source: source, scope: scope) == lesson.id }
+            }
+            guard let external = found else { continue }
+            result.append(SchoolLesson(externalID: external, subjectID: subject, weekday: weekday, cycleWeeks: lesson.occurrence.cycleWeeks,
+                                       start: start, end: end, validity: range, room: lesson.room, building: lesson.building,
+                                       teacher: lesson.teacher, lessonType: lesson.lessonType))
+        }
+        return result.sorted { $0.externalID < $1.externalID }
+    }
+
+    /// Week 1 of the stored timetable's A/B cycle, so a second phone counts the same weeks.
+    static func cycleAnchor(_ database: TabulaDatabase, source: String, scope: String) -> LocalDate? {
+        let id = SchoolSyncPlanner.timetableID(source: source, scope: scope)
+        guard let timetable = database.timetables.first(where: { $0.id == id && !$0.isDeleted }), case .weekCycle(let cycle) = timetable.rotation,
+              case .referenceWeek(let date, 1) = cycle.anchor else { return nil }
+        return date
     }
 
     static func slotKey(_ subject: String, _ type: LessonType?, _ weekday: Weekday, _ start: LocalTime?, _ end: LocalTime?, _ room: String?,

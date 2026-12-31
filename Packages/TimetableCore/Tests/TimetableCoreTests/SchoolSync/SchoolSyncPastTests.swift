@@ -187,4 +187,57 @@ struct SchoolSyncPastTests {
         }
         #expect(budget.count == 0)
     }
+
+    /// A connects on 11 January with a 14-day window, B (a second phone, no saved snapshot) on 25 January; both refresh every
+    /// week and merge through `SyncMerge`: no day shows a lesson twice, and B's first answer recognises A's lessons.
+    @Test func aSecondPhoneWithoutASnapshotShowsNothingTwice() throws {
+        let term = (0..<12).map { Fixture.date("2027-01-04").adding(days: 7 * $0) }
+        func feed(_ today: LocalDate) -> (Data, LocalDateRange) {
+            let window = LocalDateRange(start: today, end: today.adding(days: 13))
+            let dates = term.filter(window.contains)
+            return (Self.feed([("Algebra", dates, "080000", "093000"), ("Physics", dates.map { $0.adding(days: 1) }, "100000", "113000")]), window)
+        }
+        func snapshot(_ today: LocalDate, previous: SchoolSnapshot?, database: TabulaDatabase?) throws -> SchoolSnapshot {
+            let (data, window) = feed(today)
+            return try C.read(data).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: nil, timeZone: C.zone, today: today,
+                                             window: window, previous: previous, database: database).snapshot
+        }
+        func doubled(_ db: TabulaDatabase) throws -> [String] {
+            let shown = try Self.past(db, from: Fixture.date("2027-01-01"), before: Fixture.date("2027-04-01"))
+                .map { $0.split(separator: " ").prefix(3).joined(separator: " ") }
+            return Dictionary(grouping: shown, by: { $0 }).filter { $0.value.count > 1 }.keys.sorted()
+        }
+        var clockA = TestClock(node: 1), clockB = TestClock(node: 2)
+        var today = Fixture.date("2027-01-11")
+        var previousA = try snapshot(today, previous: nil, database: nil)
+        var a = try Self.sync(nil, previousA, into: SchoolSyncPlannerTests.empty, today: today, clock: &clockA)
+        today = Fixture.date("2027-01-18")
+        let nextA = try snapshot(today, previous: previousA, database: nil)
+        a = try Self.sync(previousA, nextA, into: a, today: today, clock: &clockA)
+        previousA = nextA
+        today = Fixture.date("2027-01-25")
+        var b = a
+        var previousB = try snapshot(today, previous: nil, database: b)
+        #expect(previousB.timetable?.lessons.map(\.externalID).allSatisfy { external in
+            previousA.timetable!.lessons.contains { $0.externalID == external }
+        } == true)
+        b = try Self.sync(nil, previousB, into: b, today: today, clock: &clockB)
+        #expect(try doubled(b).isEmpty)
+        for _ in 0..<6 {
+            let nextA = try snapshot(today, previous: previousA, database: nil)
+            a = try Self.sync(previousA, nextA, into: a, today: today, clock: &clockA)
+            previousA = nextA
+            b = try SyncMerge.merge(local: b, remote: a)
+            let nextB = try snapshot(today, previous: previousB, database: nil)
+            b = try Self.sync(previousB, nextB, into: b, today: today, clock: &clockB)
+            previousB = nextB
+            a = try SyncMerge.merge(local: a, remote: b)
+            b = try SyncMerge.merge(local: b, remote: a)
+            #expect(try doubled(a).isEmpty, "\(today)")
+            today = today.adding(days: 7)
+        }
+        // Every week from A's first window on, Monday and Tuesday, once.
+        let shown = try Self.past(a, from: Fixture.date("2027-01-01"), before: today)
+        #expect(shown.count == 2 * term.filter { $0 >= Fixture.date("2027-01-11") && $0 < today }.count, "\(shown)")
+    }
 }
