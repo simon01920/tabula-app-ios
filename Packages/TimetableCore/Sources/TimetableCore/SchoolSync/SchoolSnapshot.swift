@@ -1,0 +1,249 @@
+import Foundation
+
+// What a school system said, in Tabula's terms (docs/specs/SCHOOL_SYNC.md §2). No school system is named here: EduPage, MAIS
+// and AIS each map their answers to this. Every item has an `externalID`, stable at that system, which `SchoolSyncPlanner` turns
+// into a derived entity ID. A `nil` part means "not asked or not allowed" and changes nothing; an empty list means "there are none".
+
+/// One answer of a school system, ready for `SchoolSyncPlanner`. Also kept on the device as the `previous` of the next refresh.
+public struct SchoolSnapshot: Codable, Hashable, Sendable {
+    /// Format of this value (the device-local connection file stores it).
+    public static let currentVersion = 1
+
+    public var version: Int
+    /// The system, e.g. "edupage". Part of every derived ID.
+    public var source: String
+    /// School plus class or pupil, e.g. "school-a|class:-25". Part of every derived ID.
+    public var scope: String
+    /// Name of a timetable created from it (cleaned name text).
+    public var name: String
+    /// Every subject an item below refers to, in display order.
+    public var subjects: [SchoolSubject]
+    /// The weekly timetable.
+    public var timetable: SchoolTimetable?
+    /// One-day changes; `range` is required (the days that were read).
+    public var changes: SchoolPart<SchoolChange>?
+    public var grades: SchoolPart<SchoolGrade>?
+    public var tasks: SchoolPart<SchoolTask>?
+    public var exams: SchoolPart<SchoolExam>?
+
+    public init(source: String, scope: String, name: String, subjects: [SchoolSubject] = [], timetable: SchoolTimetable? = nil,
+                changes: SchoolPart<SchoolChange>? = nil, grades: SchoolPart<SchoolGrade>? = nil,
+                tasks: SchoolPart<SchoolTask>? = nil, exams: SchoolPart<SchoolExam>? = nil) {
+        self.version = Self.currentVersion
+        self.source = source
+        self.scope = scope
+        self.name = name
+        self.subjects = subjects
+        self.timetable = timetable
+        self.changes = changes
+        self.grades = grades
+        self.tasks = tasks
+        self.exams = exams
+    }
+}
+
+/// A list that was read, and the dates it covers: `range == nil` = everything the system has. Items outside `range` that are
+/// missing from a later answer were simply not asked for, so they are never deleted.
+public struct SchoolPart<Item: Codable & Hashable & Sendable>: Codable, Hashable, Sendable {
+    public var items: [Item]
+    public var range: LocalDateRange?
+
+    public init(items: [Item], range: LocalDateRange? = nil) {
+        self.items = items
+        self.range = range
+    }
+}
+
+public struct SchoolSubject: Codable, Hashable, Sendable {
+    public var externalID: String
+    public var name: String
+    public var shortName: String?
+
+    public init(externalID: String, name: String, shortName: String? = nil) {
+        self.externalID = externalID
+        self.name = name
+        self.shortName = shortName
+    }
+}
+
+/// The weekly timetable: bell periods, school days, an optional week cycle and the lessons. With `periods` empty the timetable
+/// is free-form (lessons at their own times, no bell schedule); otherwise it uses a bell schedule of these periods.
+public struct SchoolTimetable: Codable, Hashable, Sendable {
+    /// Ascending, not overlapping.
+    public var periods: [SchoolPeriod]
+    public var days: Set<Weekday>
+    public var weekCycle: SchoolWeekCycle?
+    public var lessons: [SchoolLesson]
+
+    public init(periods: [SchoolPeriod], days: Set<Weekday>, weekCycle: SchoolWeekCycle? = nil, lessons: [SchoolLesson]) {
+        self.periods = periods
+        self.days = days
+        self.weekCycle = weekCycle
+        self.lessons = lessons
+    }
+}
+
+public struct SchoolPeriod: Codable, Hashable, Sendable {
+    public var externalID: String
+    /// What the school calls it ("0", "1."), `nil` = numbered by the app.
+    public var label: String?
+    public var start: LocalTime
+    public var end: LocalTime
+
+    public init(externalID: String, label: String?, start: LocalTime, end: LocalTime) {
+        self.externalID = externalID
+        self.label = label
+        self.start = start
+        self.end = end
+    }
+}
+
+/// A cycle of 2…6 weeks; the week containing `anchorDate` is `anchorWeek` (`WeekCycleAnchor.referenceWeek`).
+public struct SchoolWeekCycle: Codable, Hashable, Sendable {
+    public var length: Int
+    public var labels: [String]?
+    public var anchorDate: LocalDate
+    public var anchorWeek: Int
+
+    public init(length: Int, labels: [String]?, anchorDate: LocalDate, anchorWeek: Int) {
+        self.length = length
+        self.labels = labels
+        self.anchorDate = anchorDate
+        self.anchorWeek = anchorWeek
+    }
+}
+
+/// A weekly lesson in a bell period (`periodID`, `span`) or at its own times (`start`, `end`): exactly one of the two forms, else
+/// the planner leaves it out.
+public struct SchoolLesson: Codable, Hashable, Sendable {
+    public var externalID: String
+    public var subjectID: String
+    public var weekday: Weekday
+    /// 1-based weeks of `SchoolTimetable.weekCycle`; `nil` = every week.
+    public var cycleWeeks: Set<Int>?
+    public var periodID: String?
+    /// Consecutive periods, ≥ 1 (period form only).
+    public var span: Int
+    public var start: LocalTime?
+    public var end: LocalTime?
+    /// Only on these dates (block teaching, part of a term); `nil` = always.
+    public var validity: LocalDateRange?
+    public var room: String?
+    public var building: String?
+    public var teacher: String?
+    public var lessonType: LessonType?
+
+    public init(externalID: String, subjectID: String, weekday: Weekday, cycleWeeks: Set<Int>? = nil, periodID: String? = nil, span: Int = 1,
+                start: LocalTime? = nil, end: LocalTime? = nil, validity: LocalDateRange? = nil, room: String? = nil,
+                building: String? = nil, teacher: String? = nil, lessonType: LessonType? = nil) {
+        self.externalID = externalID
+        self.subjectID = subjectID
+        self.weekday = weekday
+        self.cycleWeeks = cycleWeeks
+        self.periodID = periodID
+        self.span = span
+        self.start = start
+        self.end = end
+        self.validity = validity
+        self.room = room
+        self.building = building
+        self.teacher = teacher
+        self.lessonType = lessonType
+    }
+}
+
+/// A change on one date. `lessonID` names the weekly lesson for `cancel` and `modify`; for `modify` a non-nil field is the new
+/// value (an empty room, building or teacher clears it; `periodID` or `start`+`end` moves it); `add` needs `subjectID` and a slot
+/// in one of the two forms of `SchoolLesson`; `cancelDay` may carry a `note`.
+public struct SchoolChange: Codable, Hashable, Sendable {
+    public enum Kind: String, Codable, Hashable, Sendable { case cancel, modify, add, cancelDay }
+
+    public var externalID: String
+    public var date: LocalDate
+    public var kind: Kind
+    public var lessonID: String?
+    public var subjectID: String?
+    public var periodID: String?
+    public var span: Int?
+    public var start: LocalTime?
+    public var end: LocalTime?
+    public var room: String?
+    public var building: String?
+    public var teacher: String?
+    public var note: String?
+
+    public init(externalID: String, date: LocalDate, kind: Kind, lessonID: String? = nil, subjectID: String? = nil,
+                periodID: String? = nil, span: Int? = nil, start: LocalTime? = nil, end: LocalTime? = nil, room: String? = nil,
+                building: String? = nil, teacher: String? = nil, note: String? = nil) {
+        self.externalID = externalID
+        self.date = date
+        self.kind = kind
+        self.lessonID = lessonID
+        self.subjectID = subjectID
+        self.periodID = periodID
+        self.span = span
+        self.start = start
+        self.end = end
+        self.room = room
+        self.building = building
+        self.teacher = teacher
+        self.note = note
+    }
+}
+
+/// A grade in hundredths (`Grade`'s scale rules).
+public struct SchoolGrade: Codable, Hashable, Sendable {
+    public var externalID: String
+    public var subjectID: String
+    public var title: String
+    public var valueHundredths: Int
+    public var weightHundredths: Int
+    public var date: LocalDate
+
+    public init(externalID: String, subjectID: String, title: String, valueHundredths: Int, weightHundredths: Int = 100,
+                date: LocalDate) {
+        self.externalID = externalID
+        self.subjectID = subjectID
+        self.title = title
+        self.valueHundredths = valueHundredths
+        self.weightHundredths = weightHundredths
+        self.date = date
+    }
+}
+
+/// Homework or an assignment (`TaskKind.homework` / `.assignment`).
+public struct SchoolTask: Codable, Hashable, Sendable {
+    public var externalID: String
+    public var subjectID: String?
+    public var title: String
+    public var kind: TaskKind
+    public var due: LocalDate?
+    public var notes: String?
+
+    public init(externalID: String, subjectID: String?, title: String, kind: TaskKind, due: LocalDate?, notes: String? = nil) {
+        self.externalID = externalID
+        self.subjectID = subjectID
+        self.title = title
+        self.kind = kind
+        self.due = due
+        self.notes = notes
+    }
+}
+
+public struct SchoolExam: Codable, Hashable, Sendable {
+    public var externalID: String
+    public var subjectID: String?
+    public var title: String
+    public var kind: ExamKind
+    public var date: LocalDate
+    public var notes: String?
+
+    public init(externalID: String, subjectID: String?, title: String, kind: ExamKind, date: LocalDate, notes: String? = nil) {
+        self.externalID = externalID
+        self.subjectID = subjectID
+        self.title = title
+        self.kind = kind
+        self.date = date
+        self.notes = notes
+    }
+}
