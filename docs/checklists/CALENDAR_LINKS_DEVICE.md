@@ -50,3 +50,13 @@ public share link), never a classmate's link. Screenshot routes without network:
 - Change the device time zone after connecting, refresh: lesson times do not move.
 - Replace Link with a broken link: the error shows in the sheet, the old link keeps working.
 - VoiceOver on a guide step reads "Step 1: …".
+
+## Reinstall and two devices (2027-01-01)
+- **Reinstall:** connect a link, add a note to a lesson and mark one absence; delete the app, install again, restore the database
+  (iCloud or a backup), add the same link with Keep Up to Date: no lesson appears twice, the note and the absence are still there.
+- **Two devices:** iPhone and iPad with iCloud sync, the same link on both. Edit a lesson's room on the iPhone, refresh on the iPad, then
+  change the test calendar and refresh on both: no doubled lesson, the user's room stays, the change arrives once (RISKS #131).
+- **Busy taps:** start Refresh Now on a slow link and tap Remove Connection at once: it finishes immediately (also in flight mode); Apply
+  Anyway during a refresh runs after it, with a message if it cannot.
+- **Leaving mid-refresh:** pull to refresh and go to the home screen at once: no "could not be loaded", the failure count does not grow.
+- **iPad:** the footer and privacy texts say "this device".
