@@ -212,9 +212,12 @@ struct CalendarLinkTests {
         #expect(refused.problem == .refused && refused.failures == 1 && refused.previous == nil)
 
         // Cancelled background time is not a failure; Remove forgets the link only after Delete Lessons worked.
-        #expect(CalendarLinkPolicy.problem(for: URLError(.cancelled)) == nil)
-        #expect(CalendarLinkPolicy.problem(for: URLError(.timedOut)) == .download)
-        #expect(CalendarLinkPolicy.problem(for: URLError(.dataLengthExceedsMaximum)) == .tooLarge)
+        #expect(CalendarLinkPolicy.problem(for: URLError(.cancelled), appActive: true) == nil)
+        #expect(CalendarLinkPolicy.problem(for: URLError(.timedOut), appActive: true) == .download)
+        #expect(CalendarLinkPolicy.problem(for: URLError(.dataLengthExceedsMaximum), appActive: true) == .tooLarge)
+        // Suspended in the background mid-request: "connection lost" is not counted.
+        #expect(CalendarLinkPolicy.problem(for: URLError(.networkConnectionLost), appActive: false) == nil)
+        #expect(CalendarLinkPolicy.problem(for: URLError(.networkConnectionLost), appActive: true) == .download)
         #expect(CalendarLinkPolicy.mayForget(after: .applied) && CalendarLinkPolicy.mayForget(after: .timetableDeleted))
         #expect(!CalendarLinkPolicy.mayForget(after: .refused) && !CalendarLinkPolicy.mayForget(after: .suspicious))
     }
