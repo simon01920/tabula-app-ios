@@ -32,7 +32,8 @@ public share link), never a classmate's link. Screenshot routes without network:
 ## Remove
 15. Remove Connection… › Keep Lessons: lessons stay, row says "Add Calendar Link".
 16. Again with a new connection › Delete Lessons: lessons, exams and subjects from the link go; a lesson or homework you added stays;
-    the calendar-link backups are gone. Works in flight mode.
+    the calendar-link backup made before Replace stays. Works in flight mode. Make Delete fail (read-only store): the error shows and
+    the connection stays.
 17. Delete the app, install again: School Connection is empty (the Keychain item was removed at launch).
 
 ## Every screen (preview, connection preview, guide list, guide detail, School Connection, Remove dialog, alert)
@@ -41,3 +42,11 @@ public share link), never a classmate's link. Screenshot routes without network:
 - Dark mode; Reduce Motion (no custom animation here); German and Hungarian (long strings); Japanese and Chinese.
 - VoiceOver: the switch reads its state; the step numbers are read before each step; the host row reads "From, host".
 - The link itself is never shown, only the host; it is not in the clipboard after the import.
+
+## Review fixes (2026-12-31)
+- Not Now, then close and reopen the app at once: no question; after 6 hours it is asked again.
+- Open any sheet (e.g. an editor), go to the home screen, change the test file to far fewer lessons, wait 6 h (or set the clock), come back:
+  the question appears above the sheet.
+- Change the device time zone after connecting, refresh: lesson times do not move.
+- Replace Link with a broken link: the error shows in the sheet, the old link keeps working.
+- VoiceOver on a guide step reads "Step 1: …".

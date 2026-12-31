@@ -26,14 +26,29 @@ calendar link import). Security: research `privacy/SECURITY_REQUIREMENTS.md` S1,
 - **When:** the app becomes active and the last success is over 6 hours ago; Settings › School Connection pull-down or Refresh Now; and inside
   the existing `BGAppRefreshTask` (the reminders' handler, after reminders and Live Activities). The UI never promises when the background runs.
 - **Rules:** one request at a time; `If-None-Match` / `If-Modified-Since` from the last 200 (304 = success, nothing changes); `HTTPSFetch`
-  (15 s request, 30 s resource, 5 MB like the one-time import, redirects only to https, ephemeral session without cookie store or cache).
+  with `URLSessionConfiguration.tabula` (15 s request, 30 s resource, 5 MB like the one-time import, ephemeral, no cookie store or cache,
+  `User-Agent: Tabula`).
+- **Redirects, exception to S3:** an https redirect is followed, also to another host (universities move feeds between hosts, and a
+  calendar link request carries no password, cookie or token: the link is the only secret and the server already has it). http and other
+  schemes are refused.
 - **Back-off:** after a failure the next automatic try waits 1 h, after the second 3 h; after three failures in a row automatic refresh stops
-  and Settings says why. A manual refresh always runs and a success resets the count.
+  and Settings says why. A manual refresh always runs and a success resets the count. Without failures the last try also counts for the
+  6 hours, so "Not Now" to a much smaller answer is asked again after 6 hours, not at every opening.
+- Cancelled requests (background time ran out, the app left) are not failures and change nothing.
+- **Order of writes:** the database is written to disk first, then the connection file names the new snapshot as `previous`; a crash in
+  between repeats the refresh instead of planning against a snapshot the database never saw. A refresh re-reads the connection after its
+  request (Replace Link, Remove or Apply Anyway may have changed it); Apply Anyway waits while a refresh runs.
+- **Replace Link** loads and reads the new link first; the old one is replaced only when that worked, otherwise its real error is shown.
 - **401, 403, 404, 410** → "The link no longer works": the data stays, automatic refresh stops, Settings offers Replace Link and Remove.
-- Locked device in the background: the Keychain item and the protected file cannot be read; the refresh is skipped, not counted.
+- Locked device in the background: the Keychain item and the protected file cannot be read; the refresh is skipped, not counted. In
+  practice most background runs are skipped (RISKS #127).
+- The question about a much smaller answer is a UIKit alert on the topmost screen (also above a sheet); while it cannot be shown it waits
+  and is asked at the next activation.
 
 ## 4. What a refresh may change (the window)
-The feed is read with `ICSSchoolCalendar` (group of the connection, the timetable's zone, `ICSEventInfo.standard`). Many university feeds show only
+The feed is read with `ICSSchoolCalendar` (group of the connection, `ICSEventInfo.standard`) in the **time zone saved in the connection
+when it was made** (`timeZoneID`, the timetable's zone at that moment): floating times always mean the same wall clock, so travelling or
+changing the device zone never moves the lessons. Many university feeds show only
 a moving window (USOS: only the coming weeks; past lessons drop out), others the whole term (STAG, SIS). Tabula cannot tell them apart from the
 file, so **every feed is treated as a window**, the safe choice:
 
@@ -62,20 +77,29 @@ found one). Only what the research files document; nothing guessed. Other countr
 | PL | USOS (USOSweb) | Mój USOSweb › Plan zajęć › eksportuj (pl-unis.md) | none found |
 | HU | Neptun | Naptár › Naptár kezelése › Feliratkozási link másolása; English: Calendar › Download calendar › Copy subscription link; old web: Oktatás › Órarend › Naptár Export (hu.md) | vendor docs |
 MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own connections in School Connection.
+- USOS: the steps are confirmed at PANS Chełm (its guide) and Vistula (usos-widget); the other USOS members are listed because they run
+  USOSweb, and the note says the menu is "usually" the same.
+- SIS and IS MU: a note says the system may refuse requests that do not come from a browser, and to import the file from Safari instead
+  (RISKS #128).
 
 ## 6. Secrets and storage
 - The link is a secret (S9, S14): Keychain, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, `kSecAttrSynchronizable` false, no access group;
   service `tabula.calendar-link`, account = the connection's random scope. Never in the database, backups, iCloud, logs, error texts or the
   clipboard; the UI shows the host only. A second device asks for the link again.
-- The rest — random scope (part of every derived ID, never derived from the link), host, group, name, last success, last try, failures, problem,
-  ETag / Last-Modified and the previous snapshot — is `Application Support/CalendarLink/connection.json`: written atomically with
+- The rest — random scope (part of every derived ID, never derived from the link), host, group, name, time zone, last success, last try,
+  failures, problem, ETag / Last-Modified and the previous snapshot — is `Application Support/CalendarLink/connection.json`: written atomically with
   `completeFileProtection`, excluded from backup. Seed runs (`-TabulaSeed`) keep it in memory only.
 - A Keychain item without a connection file (app deleted and installed again) is deleted at launch.
 
 ## 7. Removing
 Settings › School Connection › Remove Connection asks: **Keep Lessons** (they stay as normal lessons, no longer updated) or **Delete Lessons**
-(`applySchoolSync` with an empty answer, confirmed: everything that came from the link goes, past included; what the user made stays; the
-`calendar-link` backups go too, S23). Both delete the Keychain item and the file with its snapshot. Works offline and at once. The iOS app has no "Delete all data"
+(`applySchoolSync` with an empty answer, confirmed: everything that came from the link goes, past included; what the user made stays).
+The Keychain item and the file with its snapshot go only after Delete Lessons was applied (or the timetable no longer exists); a refused
+change shows the apply error and forgets nothing. Works offline and at once. The dialog says the link keeps working at the university and
+can be turned off there where the university allows it.
+- **Backups (decision for S23):** the `calendar-link` copy written before Replace is the user's own timetable from before and is always kept.
+  Other automatic copies made after connecting (pre-restore, pre-migration, pre-import) hold the database, never the link or the snapshot,
+  and cannot be told apart safely from copies the user needs: they are kept and age out by the normal backup rules. The iOS app has no "Delete all data"
 action today; when it gets one it must call `CalendarLinkSync.remove(deleteLessons: true)` (deleting the app removes the file; §6 removes the item).
 
 ## 8. Texts changed with this feature (G13)
@@ -83,6 +107,7 @@ action today; when it gets one it must call `CalendarLinkSync.remove(deleteLesso
 is never saved: a one-time import does not keep it; Keep Up to Date keeps it in the Keychain.
 
 ## 9. Tests
-Core: window (moving feed keeps the past, full-term feed, empty, exams only), policy (6 h, back-off, stop after three, dead link, manual),
-status mapping, state after each outcome, connection file has no link (canary), Codable round trip. UI package: guide search, keys exist.
+Core: window (moving feed keeps the past, full-term feed, empty, exams only), policy (6 h, Not Now after 6 h, back-off, stop after three,
+dead link, cancelled is no failure), status mapping, state after each apply outcome, Remove forgets only after it worked, connection file
+holds its fixed fields and no link (canary in encoding and descriptions), Codable round trip. UI package: guide search, keys exist.
 Device: `docs/checklists/CALENDAR_LINKS_DEVICE.md`.
