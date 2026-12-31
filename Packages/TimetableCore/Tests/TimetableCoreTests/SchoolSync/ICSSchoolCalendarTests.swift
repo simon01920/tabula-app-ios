@@ -24,8 +24,9 @@ struct ICSSchoolCalendarTests {
         try ICSSchoolCalendar.read(data) { ICSEventInfo.standard($0, languages: ["sk"]) }
     }
 
-    static func snapshot(_ data: Data, group: String? = nil, window: LocalDateRange? = nil) throws -> ICSSchoolCalendarResult {
-        try read(data).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: group, timeZone: zone, today: today, window: window)
+    static func snapshot(_ data: Data, group: String? = nil, window: LocalDateRange? = nil, previous: SchoolSnapshot? = nil) throws -> ICSSchoolCalendarResult {
+        try read(data).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: group, timeZone: zone, today: today, window: window,
+                                previous: previous)
     }
 
     static func apply(_ snapshot: SchoolSnapshot, previous: SchoolSnapshot?, to database: TabulaDatabase) throws -> (TabulaDatabase, SchoolSyncPlan) {
@@ -238,7 +239,7 @@ struct ICSSchoolCalendarTests {
         let window2 = LocalDateRange(start: Fixture.date("2027-01-11"), end: Fixture.date("2027-01-24"))
         let one = try Self.snapshot(feed(from: "2027-01-04", weeks: 2), window: window1).snapshot
         // A week later: Algebra runs on, Fyzika moved from Monday to Tuesday.
-        let two = try Self.snapshot(feed(from: "2027-01-11", weeks: 2, tuesdayFrom: "2027-01-12"), window: window2).snapshot
+        let two = try Self.snapshot(feed(from: "2027-01-11", weeks: 2, tuesdayFrom: "2027-01-12"), window: window2, previous: one).snapshot
         #expect(one.timetable!.lessons.first { $0.subjectID == "name:algebra" }!.externalID
                 == two.timetable!.lessons.first { $0.subjectID == "name:algebra" }!.externalID)
         let (first, _) = try Self.apply(one, previous: nil, to: SchoolSyncPlannerTests.empty)
@@ -252,7 +253,7 @@ struct ICSSchoolCalendarTests {
         // Fyzika ended: its lessons lie before the third window and stay.
         let window3 = LocalDateRange(start: Fixture.date("2027-01-25"), end: Fixture.date("2027-02-07"))
         let three = try Self.snapshot(Self.calendar([Self.event("Algebra", "20270125T080000", "20270125T090000", rule: "FREQ=WEEKLY;COUNT=2")]),
-                                      window: window3).snapshot
+                                      window: window3, previous: two).snapshot
         let (third, plan3) = try Self.apply(three, previous: two, to: second)
         #expect(plan3.deletedLessons.isEmpty && plan3.counts[.lessons]?.removed == 0)
         #expect(try Self.shown(third).count == 8)

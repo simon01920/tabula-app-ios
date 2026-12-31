@@ -34,6 +34,15 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   - A feed of a window (`SchoolTimetable.range`, e.g. "today + 14 days", one term) never deletes lessons outside it; a lesson that left it
     and started earlier is shortened to the days before the window, and a lesson cut by the window start keeps its earlier start.
     `range == nil` = the answer is the whole timetable.
+  - **The past is frozen, for every connector:** a refresh never removes or shortens anything before today, adds nothing there either,
+    and notes, attendance and edits survive (property-tested over random refresh sequences with moving windows, whole-term feeds and
+    plain files). The planner gets `today` (else a feed's window start) and: keeps the stored days before it when the school changes a
+    lesson's dates; starts a lesson a refresh creates today at the earliest; ends a removed lesson yesterday; and when the school brings
+    back a lesson it had ended, makes a new generation of it (`…|again`) instead of joining the two across the gap.
+    Calendar feeds build runs from today on during a refresh, keep the A/B cycle once found, and get `previous` so that a run that
+    continues a lesson keeps its ID (`ICSSchoolCalendar.snapshot(…, previous:)`); IDs never depend on where a window starts.
+    Known limit: correcting the A/B week of a cycle (EduPage `refreshed`) also moves its past weeks, because the cycle belongs to the
+    whole timetable.
   - **What the user has on a lesson the school removes** (`plan(…, today:)`, the app always passes today): a lesson that already took place
     is not deleted but ends yesterday, so its past days, its absences and its notes stay where they were. When exactly one lesson with the
     same subject, groups (`SchoolLesson.groups`) and type left and one came, the new one also gets the old one's notes and bring list.
