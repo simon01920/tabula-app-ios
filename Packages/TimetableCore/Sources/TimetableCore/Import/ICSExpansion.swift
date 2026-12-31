@@ -15,8 +15,11 @@ struct ICSExpansion {
     private var zones: [String: CalendarContext?] = [:]
     private var titles: [String: (subject: String, type: LessonType?)] = [:]
 
-    init(file: ICSFile, timeZone: TimeZone, period: LocalDateRange, languages: [String]) {
+    /// `titles`: subject and type already known for a SUMMARY text (school sync names its events itself).
+    init(file: ICSFile, timeZone: TimeZone, period: LocalDateRange, languages: [String],
+         titles: [String: (subject: String, type: LessonType?)] = [:]) {
         self.file = file
+        self.titles = titles
         target = CalendarContext(timeZone: timeZone, firstWeekday: .monday)
         self.period = period
         self.languages = languages

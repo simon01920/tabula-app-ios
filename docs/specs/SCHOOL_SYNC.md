@@ -31,6 +31,9 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     user changed stays.
   - An entity is deleted only when it was in `previous`, is gone from `current`, and its part of the snapshot was read. Entities the user made
     are never touched. An entity the user deleted does not come back unless it changed at the school.
+  - A feed of a window (`SchoolTimetable.range`, e.g. "today + 14 days", one term) never deletes lessons outside it; a lesson that left it
+    and started earlier is shortened to the days before the window, and a lesson cut by the window start keeps its earlier start.
+    `range == nil` = the answer is the whole timetable.
   - Homework the user ticked stays ticked. Lessons that are gone take their absences with them only as the existing delete rules say.
   - First sync (`previous == nil`) on a database that already has the entities (another device did it) updates nothing but missing ones.
 - **An empty or much smaller answer never wipes data:** fewer than half of the previous lessons, or no lessons, is an error
