@@ -164,6 +164,9 @@ final class AppModel {
 
     private func performLoad() async {
         if let stranded = environment.strandedStore {
+            // The fallback's attachments are completeUnlessOpen: in a locked background launch the copy would fail and
+            // this process would show (and could write) the empty group store. Migration and load wait for the unlock.
+            if StrandedStoreMigration.isPending(fallbackDirectory: stranded.fallback) { await Self.protectedDataAvailable() }
             strandedMigration = await StrandedStoreMigration.run(fallbackDirectory: stranded.fallback,
                                                                  groupDirectory: stranded.group, now: now)
         }
@@ -188,6 +191,12 @@ final class AppModel {
         observeSystemChanges()
         onChange?(.loaded)
         cleanUpSessions()
+    }
+
+    /// Returns once files protected `completeUnlessOpen` / `complete` can be read (the device is unlocked).
+    private static func protectedDataAvailable() async {
+        // Polled: an app suspended while the phone is unlocked may never get protectedDataDidBecomeAvailable.
+        while !UIApplication.shared.isProtectedDataAvailable { try? await Task.sleep(for: .seconds(1)) }
     }
 
     /// Deletes revision sessions that became pointless (after loading and on a new day). Usually there are none, and nothing is

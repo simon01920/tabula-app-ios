@@ -526,6 +526,15 @@ if placeholders:
 else:
     ok("no .invalid / {{DOMAIN}} placeholders left in App/Sources (P10-3)")
 
+# DATA_MAP G15 / SECURITY_REQUIREMENTS S6: every URL session is `URLSessionConfiguration.tabula` (no cookies, no cache,
+# `User-Agent: Tabula`); no shared session and no other configuration in shipped sources.
+session_rx = re.compile(r"URLSession\.shared|URLSessionConfiguration\.(default|background)|URLSession\(configuration:(?!\s*\.tabula\()")
+bad_sessions = sorted({f"{f.relative_to(ROOT)}:{n}" for f in src_files + list((ROOT / "Packages/TimetableCore/Sources").rglob("*.swift"))
+                       for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
+                       if session_rx.search(re.sub(r"//.*", "", line))})
+check(not bad_sessions, "every URLSession uses URLSessionConfiguration.tabula (no cookies, neutral User-Agent; G15)",
+      f"URLSession without the Tabula configuration (cookies/User-Agent, G15): {bad_sessions}")
+
 # Watch app + complications (CI path only): one manifest, the widget extension's content, in both watch targets.
 watch_privacy = "Config/Privacy/Watch/PrivacyInfo.xcprivacy"
 check(plistlib.load(open(ROOT / watch_privacy, "rb")) == plistlib.load(open(ROOT / "Config/Privacy/Widgets/PrivacyInfo.xcprivacy", "rb"))

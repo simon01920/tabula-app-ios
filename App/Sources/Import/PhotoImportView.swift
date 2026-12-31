@@ -34,17 +34,21 @@ struct PhotoImportView: View {
     @State private var cameraDenied = false
     /// The one file importer picks a calendar instead of a picture (two importers on a view would replace each other).
     @State private var choosesCalendar = false
-    @State private var enteringLink: Bool
+    /// The pages pushed on top of `content`. A path, not `navigationDestination(isPresented:)`: that one sometimes rebuilt the
+    /// link page in a loop when it was pushed, and the app froze until the loop ended (ENVIRONMENT §44).
+    @State private var path: [Page]
+
+    private enum Page: Hashable { case calendarLink }
 
     /// `flow` and `enteringLink` let the screenshot routes start in a later stage.
     init(profile: UserProfile? = nil, flow: PhotoImportModel = PhotoImportModel(), enteringLink: Bool = false) {
         self.profile = profile
-        _enteringLink = State(initialValue: enteringLink)
+        _path = State(initialValue: enteringLink ? [.calendarLink] : [])
         _flow = State(initialValue: flow)
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             content
                 .navigationTitle(Text(title))
                 .navigationBarTitleDisplayMode(.inline)
@@ -60,7 +64,7 @@ struct PhotoImportView: View {
                         } label: { Text("editor.common.cancel") }
                     }
                 }
-                .navigationDestination(isPresented: $enteringLink) {
+                .navigationDestination(for: Page.self) { _ in
                     CalendarLinkView(isLoading: flow.isOpeningFile) { link in
                         switch link {
                         case .success(let url): flow.open(calendar: .link(url), options: .init(model: model))
@@ -70,7 +74,7 @@ struct PhotoImportView: View {
                     .onDisappear { if flow.isOpeningFile { flow.cancel() } }   // Back stops the download
                 }
         }
-        .onChange(of: flow.stage) { _, stage in if stage == .calendar { enteringLink = false } }
+        .onChange(of: flow.stage) { _, stage in if stage == .calendar { path = [] } }
         .interactiveDismissDisabled(flow.stage == .review || flow.stage == .processing)
         .onDisappear {   // QA: a deep link closing the sheet stops Vision (and a file still being read)
             if flow.stage == .processing || flow.isOpeningFile { flow.cancel() }
@@ -147,7 +151,7 @@ struct PhotoImportView: View {
         switch flow.stage {
         case .capture:
             ImportCaptureChoices(scan: scan, choosePhoto: { choosingPhoto = true }, chooseFile: { chooseFile(calendar: false) },
-                                 chooseCalendar: { chooseFile(calendar: true) }, enterLink: { enteringLink = true }) {
+                                 chooseCalendar: { chooseFile(calendar: true) }, enterLink: { path = [.calendarLink] }) {
                 #if DEBUG
                 ImportSampleSection { start(.image($0)) }
                 #endif

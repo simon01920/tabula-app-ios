@@ -350,9 +350,10 @@ numbered steps once with 1 timetable and once with 2 or more.
 2. Fixed time zone: choosing it opens the searchable list; the explanation under the group matches the mode.
 
 ### About & Feedback (L4)
-1. Version and Build rows; "Send Feedback" opens Mail with the subject "Tabula <version>" to the PLACEHOLDER address
-   (feedback@tabula-app.invalid; replace before TestFlight); "Privacy Policy" opens Safari on the PLACEHOLDER URL; there is NO
-   "Rate Tabula" row yet (it appears when `AppLinks.reviewURL` is set); privacy summary; Acknowledgements pushes a page.
+1. Version and Build rows; "Send Feedback" opens Mail with the subject "Tabula <version>" to tabula@simondev.app;
+   "Privacy Policy" opens Safari on https://tabula.simondev.app/privacy/ (no redirect, no error page); there is NO
+   "Rate Tabula" row yet (it appears when `AppLinks.reviewURL` is set); privacy summary says "unless you turn off iCloud
+   sync"; Acknowledgements pushes a page.
 2. No "built with Swift" text anywhere.
 
 ## U4 — Timetable

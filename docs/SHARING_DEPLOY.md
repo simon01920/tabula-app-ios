@@ -20,12 +20,18 @@ host. It is also in `ShareConfiguration.defaultDomain` (TimetableCore and Androi
 3. `APPLE_TEAM_ID` stays `""` until the paid account exists (the AASA route answers 404 until then; see §6).
 
 ## 3. Deploy and DNS
-1. `npm test` (13 tests, `node:test`) then `npx wrangler deploy`.
+1. `npm test` (16 tests, `node:test`) then `npx wrangler deploy`.
 2. `routes` takes only the share paths and runs in front of the website Worker, which keeps the host (DNS record and
    certificate). Never deploy this Worker with `custom_domain = true` or `/*`: the website would go offline. After the deploy,
    check that https://tabula.simondev.app still shows the website. `workers_dev = false`: no `*.workers.dev` URL.
 3. Dashboard → Workers & Pages → `tabula-share` → Settings: check that Observability/Logs are **off** and that no
    Logpush job exists (no request or IP logging).
+4. Encrypted transport (DATA_MAP G8), zone `simondev.app` → SSL/TLS → Edge Certificates: **Always Use HTTPS** on;
+   **HTTP Strict Transport Security** on with max-age 12 months, preload **off**, No-Sniff on; "include subdomains" only
+   if every host under simondev.app answers over HTTPS (the setting is zone-wide, so the apex header would cover them all);
+   Minimum TLS Version 1.2. Network → **Network Error Logging off** (it makes browsers report to Cloudflare). The Worker
+   itself also redirects plain-HTTP GETs, refuses plain-HTTP uploads (403 `https_required`) and sends HSTS, so the share
+   paths are safe even before these switches; the website is not.
 
 ## 4. Verify with curl
 ```sh
@@ -37,6 +43,10 @@ curl -si "$D/v1/share/22222222"      # 404
 curl -si -X POST "$D/v1/share" -H 'content-type: text/plain' -d x     # 415
 curl -si "$D/c/7KX2M9QH" | head -20  # 200 text/html, content-security-policy: default-src 'none' …
 curl -si "$D/.well-known/apple-app-site-association"   # 404 until APPLE_TEAM_ID is set
+curl -sI "$D/c/7KX2M9QH" | grep -i strict-transport   # strict-transport-security: max-age=31536000; includeSubDomains
+curl -sI "http://tabula.simondev.app/c/7KX2M9QH"      # 301 (Always Use HTTPS) → https://…, never 200
+curl -si -X POST "http://tabula.simondev.app/v1/share" -H 'content-type: application/json' -d '{"v":1,"payload":"1.AAAA"}'
+#   301 from Cloudflare (Always Use HTTPS) or 403 https_required from the Worker; never 201
 for i in 1 2 3 4 5 6 7; do curl -s -o /dev/null -w '%{http_code}\n' -X POST "$D/v1/share" \
   -H 'content-type: application/json' -d '{"v":1,"payload":"1.AAAA"}'; done   # 201 ×5, then 429
 ```
