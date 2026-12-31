@@ -27,11 +27,15 @@ alebo z neho odhlásia. Nestláčajte ani „Uložiť“, „Zapísať“ ani ni
 
 Najjednoduchšie skriptom, ktorý beží iba na vašom počítači a nikam nič neposiela:
 
-1. Skopírujte `scripts/clean-mais-page.py` do priečinka so súbormi.
-2. V tom priečinku spustite `python3 clean-mais-page.py index.html terminy.html` (vo Windows môže byť `python` alebo `py`).
-3. Skript sa opýta na vaše meno a priezvisko a na login. Vytvorí `index.clean.html` a `terminy.clean.html` a vypíše, čo ešte
-   vyzerá osobne. Pôvodné súbory nemení.
-4. Ak vypíše „STILL IN THE FILE“, nájdite to miesto v súbore a prepíšte ho ručne. Každý vyčistený súbor aj tak raz otvorte a pozrite.
+1. Skopírujte `scripts/clean-mais-page.py` do priečinka so súbormi `index.html` a `terminy.html`.
+2. Vo Windows 11 kliknite v Prieskumníkovi na ten priečinok pravým tlačidlom › **Otvoriť v termináli** (Open in Terminal).
+3. Napíšte `py clean-mais-page.py index.html terminy.html` a stlačte Enter. (Ak `py` nepozná, nainštalujte Python z python.org.)
+4. Skript sa opýta na vaše meno a priezvisko, login, iné mená na odstránenie (napr. vyučujúcich, oddelené čiarkou; môžete nechať
+   prázdne) a študentské číslo (môžete nechať prázdne). Vytvorí `index.clean.html` a `terminy.clean.html`; pôvodné súbory nemení.
+5. Pri každom súbore vypíše na konci jeden z dvoch riadkov:
+   - `HOTOVO: index.clean.html` – nič osobné nenašiel. Súbor aj tak raz otvorte a pozrite.
+   - `POZOR: skontrolujte index.clean.html, riadok 12 (meno): …` – na tom riadku ešte niečo zostalo. Otvorte vyčistený súbor
+     v textovom editore, prejdite na ten riadok a prepíšte to ručne. Potom skript spustite znova na pôvodný súbor.
 
 Ak skript použiť nemôžete, v textovom editore nahraďte všade:
 - svoje meno, priezvisko a mená iných ľudí → `Meno Priezvisko`; login, e-mail, adresu, telefón → `x`;
