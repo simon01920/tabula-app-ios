@@ -27,7 +27,11 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   not allowed" and changes nothing; an empty list means "there are none".
 - **IDs are derived**: `DerivedUUID.make("tabula.school.v1|<source>|<scope>|<kind>|<externalID>")`. The same item gets the same ID on every
   device and every refresh. No schema change.
-- `SchoolSyncPlanner.plan(previous:current:database:timetableID:)` is a three-way merge. `previous` is the last snapshot applied on this device.
+- `SchoolSyncPlanner.plan(previous:current:database:timetableID:)` is a three-way merge. `previous` is the last snapshot applied on this device,
+  **stored as `current.keepingUnread(from: previous)`, never the bare answer**: a part not read (`nil`) stays as `previous` had it, and
+  items of a read part dated on days it did not read stay too (with their subjects), so a deletion by the user stays and a withdrawal
+  by the school is carried out at the next read that covers them. Every connector does this (calendar links in
+  `CalendarLinkConnection.succeeded`; EduPage, MAIS and AIS in their app layers).
   - A field is written only when it changed at the school (previous ≠ current) or the entity is new. A colour, name, note or reminder the
     user changed stays. A value that changed at the school is written also over an older edit of the user (a student needs the new room
     or time). Known limit (decided 2027-01-01): each device keeps its own `previous`, so when device A applied a school change, the user
