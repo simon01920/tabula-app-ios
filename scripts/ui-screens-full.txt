@@ -137,4 +137,5 @@ edupage.signed-in-private@secondary
 edupage.lookup-found@secondary
 edupage.lookup-choose@secondary
 edupage.lookup-none@secondary
+edupage.lookup-unconfirmed@secondary
 edupage.lookup-found@secondary@sk

@@ -13,6 +13,7 @@
 //   edupage.problem-session / -groups / -private / -paused / -parts   the connected screen with that problem
 //   edupage.signed-in-private  signed in, the school still private (own message)
 //   edupage.lookup-found / -choose / -none   a school's own website typed: one, two or no EduPage names found
+//   edupage.lookup-unconfirmed   one name only on the website, not confirmed by EduPage ("check that it is your school")
 // Add entries here only; see Routing/RouteRegistry.swift.
 import SwiftUI
 import TimetableCore
@@ -62,6 +63,7 @@ enum EduPageScenario: String, CaseIterable {
     case lookupFound = "edupage.lookup-found"
     case lookupChoose = "edupage.lookup-choose"
     case lookupNone = "edupage.lookup-none"
+    case lookupUnconfirmed = "edupage.lookup-unconfirmed"
 
     var isConnected: Bool { rawValue.hasPrefix("edupage.connected") || rawValue.hasPrefix("edupage.problem") }
 
@@ -130,10 +132,14 @@ private struct EduPageScenarioView: View {
             switch scenario {
             case .school: break
             case .notFound, .offline, .private, .nothing, .classes: await school()
-            case .lookupFound, .lookupChoose, .lookupNone:
+            case .lookupFound, .lookupChoose, .lookupNone, .lookupUnconfirmed:
                 // A school's own website typed: the EduPage name found from it (or not).
-                connect.steps.flow.schoolInput = scenario == .lookupFound ? EduPageFixtureWire.ownSite
-                    : scenario == .lookupChoose ? EduPageFixtureWire.groupSite : EduPageFixtureWire.plainSite
+                connect.steps.flow.schoolInput = switch scenario {
+                case .lookupFound: EduPageFixtureWire.ownSite
+                case .lookupChoose: EduPageFixtureWire.groupSite
+                case .lookupUnconfirmed: EduPageFixtureWire.unconfirmedSite
+                default: EduPageFixtureWire.plainSite
+                }
                 await connect.run(from: nil) { try await $0.openSchool(today: today) }.value
             case .signedInPrivate:
                 await school()

@@ -188,6 +188,7 @@ struct EduPageConnectView: View {
 private struct EduPageConnectStack: View {
     @Bindable var model: EduPageConnectModel
     let onFinish: (EduPageFinish) -> Void
+    @Environment(AppModel.self) private var app
 
     var body: some View {
         NavigationStack(path: $model.path) {
@@ -198,7 +199,7 @@ private struct EduPageConnectStack: View {
         .alert(Text("import.error.title"), isPresented: Binding(get: { model.problemKey != nil }, set: { if !$0 { model.problemKey = nil } })) {
             Button { } label: { Text("editor.warnings.ok") }
         } message: {
-            if let key = model.problemKey { Text(LocalizedStringKey(key)) }
+            if let key = model.problemKey { Text(verbatim: app.renderer.string(forKey: key)) }   // examples in it never become links
         }
         .onDisappear { model.cancel() }
         // A much smaller answer of a refresh meanwhile is asked once this sheet is gone (else it would close with it).
@@ -258,33 +259,38 @@ private struct EduPageSchoolPage: View {
     @Bindable var model: EduPageConnectModel
     let page: EduPageFlow.Step?
     let onFinish: (EduPageFinish) -> Void
+    @Environment(AppModel.self) private var app
     @FocusState private var focused: Bool
 
+    /// A lookup result for the address as it is typed: Continue takes the one school, waits for a choice among several, and
+    /// never repeats the same search (typing clears the result).
+    private var found: [EduPageSchool]? { model.steps.found }
+    private var canContinue: Bool {
+        !model.steps.flow.schoolInput.trimmingCharacters(in: .whitespaces).isEmpty && (found == nil || found?.count == 1)
+    }
+
     // No country picker: every EduPage school, in Slovakia and in Czechia, is `<school>.edupage.org`, so the choice would change
-    // nothing (owner feedback 2027-01-01 asked to say so rather than keep a choice without effect). The footer names the countries.
+    // nothing (owner feedback 2027-01-01 asked to say so rather than keep a choice without effect). "How It Works" names the countries.
     var body: some View {
         Form {
             Section {
                 // No fixed ".edupage.org" beside the field: schools with their own website would read it as "not for you".
-                TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .keyboardType(.URL)
-                    .textContentType(.URL)
-                    .submitLabel(.continue)
-                    .focused($focused)
-                    .onSubmit(next)
+                TextField(text: $model.steps.flow.schoolInput, prompt: Text(verbatim: app.renderer.string(forKey: "edupage.school.prompt"))) {
+                    Text("edupage.school.field")
+                }
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .keyboardType(.URL)
+                .textContentType(.URL)
+                .submitLabel(.continue)
+                .focused($focused)
+                .onSubmit(next)
             } header: {
                 Text("edupage.school.field")
             } footer: {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("edupage.school.footer")
-                    Text("edupage.school.where")
-                    Text("edupage.school.privacy")
-                    Text("edupage.school.otherCountries")
-                    Text("edupage.notAffiliated")
-                }
+                Text("edupage.school.footer")   // one short line; the rest is under "How It Works"
             }
+            // The result comes right under the field (above the keyboard's reach once it closes).
             EduPageFoundSchools(model: model, page: page, onFinish: onFinish)
             Section {
                 Button { model.change(from: page) { $0.startSignIn() } } label: {
@@ -293,15 +299,45 @@ private struct EduPageSchoolPage: View {
             } footer: {
                 Text("edupage.school.signIn.footer")
             }
+            Section {
+                DisclosureGroup {
+                    ForEach(["edupage.school.where", "edupage.school.privacy", "edupage.school.otherCountries", "edupage.notAffiliated"],
+                            id: \.self) { key in
+                        Text(verbatim: app.renderer.string(forKey: key))
+                            .font(.footnote)
+                            .foregroundStyle(Color.pencil)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                } label: {
+                    Label { Text("edupage.school.howItWorks") } icon: { Image(AppSymbol.info) }
+                }
+            }
         }
         .navigationTitle(Text("edupage.name"))
-        .mainAction("edupage.continue", isWorking: model.isWorking,
-                    isEnabled: !model.steps.flow.schoolInput.trimmingCharacters(in: .whitespaces).isEmpty, action: next)
+        .mainAction("edupage.continue", isWorking: model.isWorking, isEnabled: canContinue, action: next)
         .onAppear { if model.steps.flow.schoolInput.isEmpty { focused = true } }
+        // A result belongs to the address it was found for.
+        .onChange(of: model.steps.flow.schoolInput) { if model.steps.found != nil { model.steps.clearFound() } }
+        .onChange(of: model.steps.found) { _, found in
+            guard let found else { return }
+            focused = false
+            AccessibilityNotification.Announcement(announcement(found)).post()
+        }
+    }
+
+    private func announcement(_ found: [EduPageSchool]) -> String {
+        if found.isEmpty { return ["edupage.lookup.none.header", "edupage.lookup.none"].map(app.renderer.string(forKey:)).joined(separator: ". ") }
+        return ([app.renderer.string(forKey: "edupage.lookup.found.header")] + found.map(\.host)).joined(separator: ", ")
     }
 
     private func next() {
         focused = false
+        if let found {
+            // The one school found is what Continue means; several wait for a tap (Continue is disabled).
+            guard found.count == 1 else { return }
+            model.run(from: page) { [today = model.today] in try await $0.choose(found[0], today: today) }
+            return
+        }
         model.run(from: page) { [today = model.today] in try await $0.openSchool(today: today) }
     }
 }
@@ -314,12 +350,14 @@ private struct EduPageFoundSchools: View {
     @Bindable var model: EduPageConnectModel
     let page: EduPageFlow.Step?
     let onFinish: ((EduPageFinish) -> Void)?
+    @Environment(AppModel.self) private var app
 
     var body: some View {
         if let found = model.steps.found {
             Section {
                 if found.isEmpty {
-                    Text("edupage.lookup.none").fixedSize(horizontal: false, vertical: true)
+                    // Verbatim: ".edupage.org" in a LocalizedStringKey may turn into a link (no example address is ever one).
+                    Text(verbatim: app.renderer.string(forKey: "edupage.lookup.none")).fixedSize(horizontal: false, vertical: true)
                     if let onFinish {
                         Button { onFinish(.photoInstead) } label: {
                             Label { Text("edupage.photoInstead") } icon: { Image(systemName: "doc.viewfinder") }
@@ -380,7 +418,7 @@ private struct EduPageClosedPage: View {
         Form {
             Section {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(isPrivate ? "edupage.private.title" : "edupage.nothing.title")
+                    Text(signedInButPrivate ? "edupage.accountNoTimetable.title" : isPrivate ? "edupage.private.title" : "edupage.nothing.title")
                         .font(.title3.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
@@ -614,13 +652,11 @@ private struct EduPagePreviewPage: View {
 
     private var actions: some View {
         VStack(spacing: 10) {
-            Button { connect(replacing: nil) } label: {
+            EduPageMainButton(isEnabled: snapshot != nil && canAdd && !app.isReadOnly && !model.isConnecting) {
+                connect(replacing: nil)
+            } label: {
                 Text("share.preview.add")
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .onInkLabel()
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(snapshot == nil || !canAdd || app.isReadOnly || model.isConnecting)
             if let target = replaceTarget {
                 Button(role: .destructive) { confirmingReplace = true } label: {
                     Text(verbatim: app.renderer.format(key: "share.preview.replace", arguments: [.text(target.name)]))
@@ -864,19 +900,45 @@ private struct MainAction: ViewModifier {
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom) {
-            Button(action: action) {
+            EduPageMainButton(isEnabled: isEnabled && !isWorking, action: action) {
                 HStack(spacing: 8) {
-                    if isWorking { ProgressView().tint(Color.onInk) }
+                    if isWorking { ProgressView() }
                     Text(title)
                 }
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .onInkLabel()
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(!isEnabled || isWorking)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .background(.bar)
+        }
+    }
+}
+
+/// The prominent button of the sheet (main action, Add): the system style while it can be tapped; disabled, an own look with
+/// fixed colours, because the system's dimmed prominent style left a white label on a near-white fill (unreadable, light and
+/// dark). Pencil on the tertiary fill: about 4.6:1 light, 6:1 dark; Increase Contrast darkens both.
+struct EduPageMainButton<Title: View>: View {
+    let isEnabled: Bool
+    let action: () -> Void
+    @ViewBuilder let label: () -> Title
+
+    var body: some View {
+        if isEnabled {
+            Button(action: action) {
+                label().frame(maxWidth: .infinity, minHeight: 44).onInkLabel()
+            }
+            .buttonStyle(.borderedProminent)
+        } else {
+            Button(action: action) {
+                label()
+                    .foregroundStyle(Color.pencil)
+                    .tint(Color.pencil)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .padding(.vertical, 3)
+                    .background(Color(uiColor: .tertiarySystemFill), in: .capsule)
+                    .overlay { Capsule().strokeBorder(Color.pencil.opacity(0.45), lineWidth: 1) }
+            }
+            .buttonStyle(.plain)
+            .disabled(true)
         }
     }
 }

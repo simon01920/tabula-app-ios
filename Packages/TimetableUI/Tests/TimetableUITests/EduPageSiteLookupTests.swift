@@ -133,6 +133,10 @@ struct EduPageSiteLookupTests {
         none.flow.schoolInput = EduPageFixtureWire.plainSite
         try await none.openSchool(today: today)
         #expect(none.found == [] && none.error == nil)
+        var unsure = EduPageConnecting(wire: EduPageFixtureWire(delay: .zero), pause: .zero)
+        unsure.flow.schoolInput = EduPageFixtureWire.unconfirmedSite
+        try await unsure.openSchool(today: today)
+        #expect(unsure.found?.map(\.subdomain) == [EduPageFixtureWire.school] && unsure.foundUnconfirmed)
         // Sign-in with a website in the school field: first the name is confirmed; no login request yet.
         var signIn = EduPageConnecting(wire: EduPageFixtureWire(mode: .ownSite, delay: .zero), pause: .zero)
         signIn.flow.schoolInput = EduPageFixtureWire.ownSite

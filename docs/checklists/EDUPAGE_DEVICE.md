@@ -13,9 +13,12 @@ Every screen below also exists as a network-free DEBUG route on the made-up scho
 1. Settings › School Connection: an "EduPage" section with Connect EduPage, above Calendar Link.
 2. Import Timetable (Timetable ⋯ › Import, or Settings › Import): a "School System" section with EduPage. In onboarding it is
    absent (no timetable to write into yet).
-3. School page: no country choice (every EduPage address is <school>.edupage.org); the footer says "For schools in Slovakia and
-   Czechia. Other countries are in the works."; the field takes the EduPage name, the EduPage address or the school's website (no fixed
-   ending); Continue is off while the field is empty; the keyboard has no autocorrect or capitals.
+3. School page: no country choice; under the field ONE line ("Name in EduPage, or your school's website; both work."), no
+   example address anywhere is blue or tappable (also the placeholder "www.mojaskola.sk", which is not cut off); countries, where to
+   find the address, what is opened and "not affiliated" are behind the "How It Works" row at the end; Continue is off while the
+   field is empty; the keyboard has no autocorrect or capitals.
+3a. The disabled main button ("Continue", "Sign In", "Add as New") is readable (grey label, grey capsule with a thin outline) in
+   light, dark and Settings › Accessibility › Increase Contrast; enabled it is the blue prominent button.
 4. Type "nonsense!": "Enter the EduPage name of your school…". Type a name that does not exist: "No EduPage school has this
    name…". Flight mode: "Tabula could not reach the school…".
 5. A published school: the class list with search ("b" finds the B classes; no match shows the system "No results").
@@ -53,6 +56,15 @@ Every screen below also exists as a network-free DEBUG route on the made-up scho
 30. A school with its own website: type "www.<school>.sk" (or paste it from the browser): "Your School on EduPage" shows
     <name>.edupage.org; tap it: the class list. The same with the EduPage name and the EduPage address. A website without EduPage:
     "EduPage Not Found" with the photo import. (Routes: `edupage.lookup-found`, `.lookup-choose`, `.lookup-none`.)
+31. The result appears directly under the field, the keyboard closes, VoiceOver reads "Your School on EduPage, <address>" (or
+    "EduPage Not Found…"). One school found: Continue opens it (same as tapping the row). Several: Continue stays off until one
+    is tapped. None: Continue is off; editing the address clears the result and turns Continue on again (no repeated search).
+32. A name only on the website and not confirmed by EduPage: its row says "Found on the school's website; check that it is your
+    school" (route `edupage.lookup-unconfirmed`). Slovak: "EduPage sa nenašiel" (masculine).
+33. Signed in, the school still shows no timetable: title "Timetable Not Available" ("Rozvrh nie je dostupný"), not "Sign-In Needed"
+    (route `edupage.signed-in-private`).
+34. Preview › Add as New, then Cancel right away: no connection appears in Settings (if the change was already applied, it
+    stays complete). A refresh running in Settings does not block swiping the sheet down.
 
 ## Leave
 18. Remove Connection… › Keep Lessons: lessons stay, the section offers Connect EduPage again. In flight mode too.

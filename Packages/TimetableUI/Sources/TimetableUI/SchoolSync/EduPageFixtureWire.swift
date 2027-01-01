@@ -28,8 +28,10 @@ public struct EduPageFixtureWire: EduPageWire {
         case ownSiteNone
     }
 
-    /// The made-up websites of those modes.
-    public static let ownSite = "www.demo-school.example", groupSite = "www.demo-group.example", plainSite = "www.demo-none.example"
+    /// The made-up websites of those modes. `unconfirmedSite` (any mode): its page links the school, whose EduPage home page
+    /// does not redirect back, so the name is offered as not confirmed.
+    public static let ownSite = "www.demo-school.example", groupSite = "www.demo-group.example", plainSite = "www.demo-none.example",
+                      unconfirmedSite = "www.demo-site.example"
 
     public var mode: Mode
     public var delay: Duration
