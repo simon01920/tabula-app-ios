@@ -915,7 +915,7 @@ private struct MainAction: ViewModifier {
 
 /// The prominent button of the sheet (main action, Add): the system style while it can be tapped; disabled, an own look with
 /// fixed colours, because the system's dimmed prominent style left a white label on a near-white fill (unreadable, light and
-/// dark). Pencil on the tertiary fill: about 4.6:1 light, 6:1 dark; Increase Contrast darkens both.
+/// dark). `UndimmedStyle` instead of `.plain`: that one fades a disabled label to half (measured 2:1 on screenshots).
 struct EduPageMainButton<Title: View>: View {
     let isEnabled: Bool
     let action: () -> Void
@@ -937,9 +937,13 @@ struct EduPageMainButton<Title: View>: View {
                     .background(Color(uiColor: .tertiarySystemFill), in: .capsule)
                     .overlay { Capsule().strokeBorder(Color.pencil.opacity(0.45), lineWidth: 1) }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(UndimmedStyle())
             .disabled(true)
         }
+    }
+
+    private struct UndimmedStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View { configuration.label }
     }
 }
 
