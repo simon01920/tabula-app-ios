@@ -120,7 +120,7 @@ final class EduPageSync {
             stay = false
         }
         var made = EduPageConnection(school: result.school, selection: result.selection, account: result.account, parts: result.parts,
-                                     staySignedIn: stay, previous: result.snapshot, at: model.now)
+                                     staySignedIn: stay, previous: result.snapshot.keepingUnread(from: previous), at: model.now)
         if let account = result.account { made.signedIn(account, staySignedIn: made.staySignedIn) }
         connection = made
         pending = nil

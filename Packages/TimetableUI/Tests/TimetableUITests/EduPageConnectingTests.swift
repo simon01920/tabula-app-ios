@@ -631,3 +631,38 @@ struct EduPageReviewTests {
         #expect(connection.autoSignInBlocked)
     }
 }
+
+/// H1 (review): a refresh that could not read a part (a week of changes failed) keeps that part of `previous`, so a school change
+/// the user deleted does not come back at the next full read.
+@Suite("EduPage unread parts")
+struct EduPageUnreadPartTests {
+    @Test func aDeletedChangeStaysDeletedAcrossAnUnreadRefresh() throws {
+        let scope = "school-a|class:c1"
+        func snap(changes: SchoolPart<SchoolChange>?) -> SchoolSnapshot {
+            SchoolSnapshot(source: "edupage", scope: scope, name: "1.A", subjects: [SchoolSubject(externalID: "m", name: "Maths")],
+                           timetable: SchoolTimetable(periods: [SchoolPeriod(externalID: "1", label: "1", start: LocalTime("08:00")!, end: LocalTime("08:45")!)],
+                                                      days: Weekday.workweek,
+                                                      lessons: [SchoolLesson(externalID: "a", subjectID: "m", weekday: .tuesday, periodID: "1", room: "R1")]),
+                           changes: changes)
+        }
+        let range = LocalDateRange(start: today, end: today.adding(days: 13))
+        let withChange = snap(changes: SchoolPart(items: [SchoolChange(externalID: "x", date: today.adding(days: 1), kind: .cancel, lessonID: "a")], range: range))
+        let unread = snap(changes: nil)
+        var db = SampleScenarios.secondary().database
+        var clock = HybridLogicalClock(node: 0x5C)
+        func apply(_ m: DatabaseMutation) throws {
+            clock.receive(db.latestTimestamp, now: SampleScenarios.referenceNow)
+            db = try m.apply(to: db, clock: &clock, now: SampleScenarios.referenceNow)
+        }
+        try apply(.applySchoolSync(previous: nil, current: withChange, today: today))
+        let changeID: ScheduleOverride.ID = SchoolSyncPlanner.id("change", "x", source: "edupage", scope: scope)
+        try apply(.delete(changeID))
+        var connection = EduPageConnection(school: try EduPageSchool(input: "school-a"), selection: EduPageBase.Selection(className: "1.A"),
+                                           account: nil, parts: [.timetable, .changes], staySignedIn: false, previous: withChange, at: Date())
+        try apply(.applySchoolSync(previous: connection.previous, current: unread, today: today))
+        connection.succeeded(at: Date(), snapshot: unread, selection: connection.selection)
+        #expect(connection.previous?.changes == withChange.changes)
+        try apply(.applySchoolSync(previous: connection.previous, current: withChange, today: today))
+        #expect(db.overrides.first { $0.id == changeID }?.isDeleted == true, "the user's deletion stays")
+    }
+}

@@ -102,7 +102,7 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
         lastAttempt = date
         failures = 0
         problem = nil
-        previous = snapshot
+        previous = snapshot.keepingUnread(from: previous)   // H1: a part not read this time keeps what the planner knew
         self.selection = selection
     }
 
