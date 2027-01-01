@@ -126,11 +126,12 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
 
     /// A refresh that arrived, applied with `applied`. `true` = ask about the much smaller answer (nothing changed yet).
     public mutating func recordRefresh(_ result: EduPageRefresh.Result, applied: CalendarLinkApply, at date: Date) -> Bool {
+        // The sign-in failed whatever the database did with the answer (S5: the password is not sent again by itself).
+        if result.passwordRefused || result.stopAutoSignIn { autoSignInBlocked = true }
         switch applied {
         case .applied:
             succeeded(at: date, snapshot: result.snapshot, selection: result.selection)
             problem = result.partsProblem
-            if result.passwordRefused { autoSignInBlocked = true }
         case .suspicious:
             lastAttempt = date
             return true
@@ -168,12 +169,16 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
         failures = 0
     }
 
-    /// Signed out: the published timetable only (when the school publishes it).
+    /// Signed out: the published timetable only (when the school publishes it). The grades, homework and tests that stay (Keep)
+    /// are the user's own from then on: the snapshot forgets them, so no later sync (Change Class, a new sign-in) removes them.
     public mutating func signedOut() {
         account = nil
         staySignedIn = false
         autoSignInBlocked = false
         parts = parts.intersection([.timetable, .changes])
+        previous?.grades = nil
+        previous?.tasks = nil
+        previous?.exams = nil
         if problem == .sessionExpired || problem == .passwordRefused { problem = nil }
     }
 
@@ -209,42 +214,51 @@ public enum EduPageRefresh {
         public var partsProblem: EduPageConnection.Problem?
         /// EduPage refused the saved password on the way: the app deletes it and signs in by itself no more (S5).
         public var passwordRefused = false
+        /// The automatic sign-in brought no working session (a second factor, an unknown account, a fresh session dead on a
+        /// page): no further automatic sign-in until the user signs in, else the password would go every 6 hours (S5).
+        public var stopAutoSignIn = false
     }
 
-    /// Reads the connection again. `session`: the Keychain's (`nil` = published only). `savedLogin`: with "Stay signed in", at
-    /// most one new sign-in when the session ended (S5); never after EduPage refused it, and never with a second factor.
-    /// Throws `EduPageConnection.Problem` or `CancellationError`.
+    /// Reads the connection again. `session`: the Keychain's (`nil` with an account = the item is gone, read as an ended
+    /// session). `savedLogin`: with "Stay signed in", at most one new sign-in when the session ended (S5); never after it
+    /// failed before (`autoSignInBlocked`), and never with a second factor. Throws `EduPageConnection.Problem` or `CancellationError`.
     public static func run(_ connection: EduPageConnection, wire: any EduPageWire, session: EduPageSecret?,
                            savedLogin: (name: String, password: EduPageSecret)?, today: LocalDate,
                            pause: Duration = .milliseconds(250)) async throws -> Result {
-        do {
-            return try await read(connection, wire: wire, session: session, today: today, pause: pause)
-        } catch EduPageConnection.Problem.sessionExpired where session != nil {
-            var refused = false
-            if let savedLogin, connection.staySignedIn, !connection.autoSignInBlocked, let account = connection.account {
-                do {
-                    let fresh = try await signInAgain(account, login: savedLogin, wire: wire, pause: pause)
-                    var result = try await read(connection, wire: wire, session: fresh, today: today, pause: pause,
-                                                privateWithSession: .accountNoTimetable)
-                    result.newSession = fresh
-                    return result
-                } catch EduPageConnection.Problem.sessionExpired {
-                    // a second factor, or the account is gone: on to the published timetable
-                } catch EduPageConnection.Problem.passwordRefused {
-                    refused = true
-                }
-            }
-            // The published timetable without the session; grades, homework and tests are not read, so they stay as they are.
-            var published = connection
-            published.parts.subtract([.grades, .homework, .exams])
+        if session != nil || connection.account == nil {
             do {
-                var result = try await read(published, wire: wire, session: nil, today: today, pause: pause)
-                result.partsProblem = .signInForParts
-                result.passwordRefused = refused
-                return result
-            } catch EduPageConnection.Problem.schoolPrivate {
-                throw refused ? EduPageConnection.Problem.passwordRefused : EduPageConnection.Problem.sessionExpired
+                return try await read(connection, wire: wire, session: session, today: today, pause: pause)
+            } catch EduPageConnection.Problem.sessionExpired where session != nil {
+                // on to one new sign-in, else the published timetable
             }
+        }
+        // The session ended, or its item is gone.
+        var refused = false, tried = false
+        if let savedLogin, connection.staySignedIn, !connection.autoSignInBlocked, let account = connection.account {
+            tried = true
+            do {
+                let fresh = try await signInAgain(account, login: savedLogin, wire: wire, pause: pause)
+                var result = try await read(connection, wire: wire, session: fresh, today: today, pause: pause,
+                                            privateWithSession: .accountNoTimetable)
+                result.newSession = fresh
+                return result
+            } catch EduPageConnection.Problem.sessionExpired {
+                // a second factor, the account is gone, or the fresh session is dead too: on to the published timetable
+            } catch EduPageConnection.Problem.passwordRefused {
+                refused = true
+            }
+        }
+        // The published timetable without the session; grades, homework and tests are not read, so they stay as they are.
+        var published = connection
+        published.parts.subtract([.grades, .homework, .exams])
+        do {
+            var result = try await read(published, wire: wire, session: nil, today: today, pause: pause)
+            result.partsProblem = .signInForParts
+            result.passwordRefused = refused
+            result.stopAutoSignIn = tried
+            return result
+        } catch EduPageConnection.Problem.schoolPrivate {
+            throw refused ? EduPageConnection.Problem.passwordRefused : EduPageConnection.Problem.sessionExpired
         }
     }
 

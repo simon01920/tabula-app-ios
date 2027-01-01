@@ -666,3 +666,91 @@ struct EduPageUnreadPartTests {
         #expect(db.overrides.first { $0.id == changeID }?.isDeleted == true, "the user's deletion stays")
     }
 }
+
+/// The second review round (2027-01-01): automatic sign-in, kept grades, a missing session.
+@Suite("EduPage review round 2")
+struct EduPageReviewRound2Tests {
+    static let account = EduPageReviewTests.account
+
+    func connection(parts: Set<EduPageFlow.Part>) async throws -> EduPageConnection {
+        let (steps, preview) = try await previewed(try FakeWire.published())
+        return EduPageConnection(school: try EduPageSchool(input: "school-a"), selection: try #require(steps.flow.selection),
+                                 account: Self.account, parts: parts, staySignedIn: true, previous: preview.snapshot,
+                                 at: Date(timeIntervalSince1970: 0))
+    }
+
+    /// S5: a second factor, an unknown account or a fresh session dead on the grades page stop the automatic sign-in until the
+    /// user signs in; the published timetable still comes every 6 hours, the password goes once.
+    @Test(arguments: [#"{"users":[{"userid":"Student1","edupage":"school-a","esid":"n","typ":"Student","need2fa":"1"}]}"#,
+                      #"{"users":[{"userid":"Other","edupage":"school-a","esid":"n","typ":"Student"}]}"#,
+                      #"{"users":[{"userid":"Student1","edupage":"school-a","esid":"n","typ":"Student"}]}"#])
+    func failedAutoSignInIsNotRepeated(answer: String) async throws {
+        var connection = try await connection(parts: Set(EduPageFlow.Part.allCases))
+        let wire = try FakeWire.published { path in
+            if path == "/login/mauth" { return EduPageAnswer(status: 200, body: data(answer)) }
+            return path.hasPrefix("/znamky") ? EduPageAnswer(status: 302, location: "/login/") : nil   // every session dead there
+        }
+        let login = (name: "pupil", password: EduPageSecret("CANARY-password-1"))
+        var now = Date(timeIntervalSince1970: 0)
+        for _ in 0..<3 {
+            now = now.addingTimeInterval(7 * 3600)
+            #expect(connection.isDue(now: now))
+            let result = try await EduPageRefresh.run(connection, wire: wire, session: EduPageSecret("dead"), savedLogin: login,
+                                                      today: today, pause: .zero)
+            #expect(result.partsProblem == .signInForParts && result.snapshot.timetable?.lessons.isEmpty == false)
+            _ = connection.recordRefresh(result, applied: .applied, at: now)
+        }
+        #expect(wire.paths.filter { $0 == "/login/mauth" }.count == 1 && connection.autoSignInBlocked && !connection.isPaused)
+        connection.signedIn(Self.account, staySignedIn: true)
+        #expect(!connection.autoSignInBlocked)
+    }
+
+    /// An unlocked phone whose session item is gone: the same way as a dead session (timetable goes on, signInForParts).
+    @Test func missingSessionKeepsThePublishedTimetable() async throws {
+        let connection = try await connection(parts: Set(EduPageFlow.Part.allCases))
+        let wire = try FakeWire.published()
+        let result = try await EduPageRefresh.run(connection, wire: wire, session: nil, savedLogin: nil, today: today, pause: .zero)
+        #expect(result.partsProblem == .signInForParts && result.snapshot.grades == nil && !wire.requests.contains { FakeWire.hasSession($0) })
+        // With a saved password: the one automatic sign-in.
+        let signIn = try FakeWire.published { path in
+            path == "/login/mauth" ? EduPageAnswer(status: 200, body: data(#"{"users":[{"userid":"Student1","edupage":"school-a","esid":"CANARY-session-new","typ":"Student"}]}"#)) : nil
+        }
+        var published = connection
+        published.parts = [.timetable, .changes]
+        let renewed = try await EduPageRefresh.run(published, wire: signIn, session: nil, savedLogin: ("pupil", EduPageSecret("pw")),
+                                                   today: today, pause: .zero)
+        #expect(renewed.newSession?.value == "CANARY-session-new" && renewed.partsProblem == nil)
+    }
+
+    private func snap(_ scope: String, grades: Bool) -> SchoolSnapshot {
+        SchoolSnapshot(source: "edupage", scope: scope, name: scope, subjects: [SchoolSubject(externalID: "m", name: "Maths")],
+                       timetable: SchoolTimetable(periods: [SchoolPeriod(externalID: "1", label: "1", start: LocalTime("08:00")!, end: LocalTime("08:45")!)],
+                                                  days: Weekday.workweek,
+                                                  lessons: [SchoolLesson(externalID: "a", subjectID: "m", weekday: .tuesday, periodID: "1", room: "R1")]),
+                       grades: grades ? SchoolPart(items: [SchoolGrade(externalID: "g1", subjectID: "m", title: "Kept", valueHundredths: 100, date: today)]) : nil)
+    }
+
+    /// Change Class retires only what the new connection reads: grades it does not read (not signed in, parent, part off) stay.
+    @Test func changeClassKeepsGradesItDoesNotRead() throws {
+        var db = SampleScenarios.secondary().database
+        var clock = HybridLogicalClock(node: 0x5C)
+        func apply(_ m: DatabaseMutation) throws {
+            clock.receive(db.latestTimestamp, now: SampleScenarios.referenceNow)
+            db = try m.apply(to: db, clock: &clock, now: SampleScenarios.referenceNow)
+        }
+        let old = snap("school-a|class:1.A", grades: true)
+        try apply(.applySchoolSync(previous: nil, current: old, today: today))
+        try apply(.applySchoolSync(previous: nil, current: snap("school-a|class:1.B", grades: false), retiring: old, confirmed: true, today: today))
+        #expect(db.grades.filter { !$0.isDeleted && $0.title == "Kept" }.count == 1)
+    }
+
+    /// Sign Out with Keep: the grades, homework and tests are the user's own from then on, so the snapshot forgets them.
+    @Test func signOutKeepForgetsTheSignedInParts() async throws {
+        var connection = try await connection(parts: Set(EduPageFlow.Part.allCases))
+        let scope = connection.scope
+        connection.previous?.grades = snap(scope, grades: true).grades
+        connection.signedOut()
+        #expect(connection.previous?.grades == nil && connection.previous?.tasks == nil && connection.previous?.exams == nil)
+        #expect(connection.previous?.timetable != nil && connection.account == nil)
+    }
+}

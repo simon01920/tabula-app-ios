@@ -83,9 +83,14 @@ extension DatabaseMutation {
     /// Change Class (a new scope for the same pupil): first the old connection's grades, homework and tests go, as when the
     /// school removes them (untouched ones with their texts; ones the user touched stay), then `current` is synced, in one change
     /// (one undo), so the same marks are never imported twice under new IDs. An old timetable the user deleted is skipped.
+    /// Only parts `current` reads are retired: the others (not signed in, a parent account, a part switched off) stay.
     public static func applySchoolSync(previous: SchoolSnapshot?, current: SchoolSnapshot, retiring old: SchoolSnapshot,
                                        replacing: Timetable.ID? = nil, confirmed: Bool = false, today: LocalDate? = nil) -> DatabaseMutation {
-        let retire = applySchoolSync(previous: old, current: EduPageConnection.withoutSignedInParts(old), confirmed: true, today: today)
+        var emptied = EduPageConnection.withoutSignedInParts(old)
+        if current.grades == nil { emptied.grades = nil }
+        if current.tasks == nil { emptied.tasks = nil }
+        if current.exams == nil { emptied.exams = nil }
+        let retire = applySchoolSync(previous: old, current: emptied, confirmed: true, today: today)
         let sync = applySchoolSync(previous: previous, current: current, replacing: replacing, confirmed: confirmed, today: today)
         return DatabaseMutation(label: sync.label) { database, clock, now in
             do {
