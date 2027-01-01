@@ -6,6 +6,8 @@
 #   run.sh fuzz <n> <seed> <file>  a longer import-fuzz.json; test it with TABULA_FUZZ=<file> bash android/gw :core:test
 #   run.sh formats        only formats.json (dates, times, numbers per locale)
 #   run.sh ics            only ics.json and ics-fuzz.json (calendar import)
+#   run.sh school         only school.json (school connections: snapshots, plans, databases)
+#   run.sh school <n> <seed> <file>  n times the random scenarios; test it with TABULA_SCHOOL=<file> bash android/gw :logic:test
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 # shellcheck source=../../../scripts/lib/toolchain.sh
