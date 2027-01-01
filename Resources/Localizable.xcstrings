@@ -51308,7 +51308,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage demande une vérification supplémentaire. Connecte-toi une fois sur la page EduPage de ton école, puis réessaie."
+            "value" : "EduPage demande une vérification supplémentaire. Connectez-vous une fois sur la page EduPage de votre école, puis réessayez."
           }
         },
         "hu" : {
@@ -51392,7 +51392,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette classe ne figure plus dans l’emploi du temps de l’école. Choisis à nouveau ta classe."
+            "value" : "Cette classe ne figure plus dans l’emploi du temps de l’école. Choisissez à nouveau votre classe."
           }
         },
         "hu" : {
@@ -51476,7 +51476,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les groupes de ta classe ont changé à l’école. Choisis à nouveau tes groupes."
+            "value" : "Les groupes de votre classe ont changé à l’école. Choisissez à nouveau vos groupes."
           }
         },
         "hu" : {
@@ -51494,7 +51494,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Grupy twojej klasy zmieniły się w szkole. Wybierz swoje grupy ponownie."
+            "value" : "Grupy Twojej klasy zmieniły się w szkole. Wybierz swoje grupy ponownie."
           }
         },
         "ro" : {
@@ -51560,7 +51560,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saisis le nom EduPage de ton école, par exemple myschool dans myschool.edupage.org."
+            "value" : "Saisissez le nom EduPage de votre école, par exemple myschool dans myschool.edupage.org."
           }
         },
         "hu" : {
@@ -51812,7 +51812,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucune école EduPage ne porte ce nom. Vérifie l’orthographe."
+            "value" : "Aucune école EduPage ne porte ce nom. Vérifiez l’orthographe."
           }
         },
         "hu" : {
@@ -51896,7 +51896,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La connexion n’a pas été confirmée à temps. Réessaie."
+            "value" : "La connexion n’a pas été confirmée à temps. Réessayez."
           }
         },
         "hu" : {
@@ -51962,7 +51962,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage vás odhlásila. Přihlaste se znovu."
+            "value" : "EduPage vás odhlásil. Přihlaste se znovu."
           }
         },
         "de" : {
@@ -51980,7 +51980,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ta session EduPage a expiré. Reconnecte-toi."
+            "value" : "Votre session EduPage a expiré. Reconnectez-vous."
           }
         },
         "hu" : {
@@ -51998,7 +51998,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wylogowano cię z EduPage. Zaloguj się ponownie."
+            "value" : "Wylogowano Cię z EduPage. Zaloguj się ponownie."
           }
         },
         "ro" : {
@@ -52010,7 +52010,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage vás odhlásila. Prihláste sa znova."
+            "value" : "EduPage vás odhlásil. Prihláste sa znova."
           }
         },
         "sr" : {
@@ -52298,7 +52298,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage poslala odpověď, kterou Tabula neumí přečíst. Zkuste to později znovu nebo importujte fotku rozvrhu."
+            "value" : "EduPage poslal odpověď, kterou Tabula neumí přečíst. Zkuste to později znovu nebo importujte fotku rozvrhu."
           }
         },
         "de" : {
@@ -52316,7 +52316,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage a envoyé une réponse que Tabula ne peut pas lire. Réessaie plus tard ou importe une photo de l’emploi du temps."
+            "value" : "EduPage a envoyé une réponse que Tabula ne peut pas lire. Réessayez plus tard ou importez une photo de l’emploi du temps."
           }
         },
         "hu" : {
@@ -52334,7 +52334,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage wysłało odpowiedź, której Tabula nie potrafi odczytać. Spróbuj ponownie później albo zaimportuj zdjęcie planu lekcji."
+            "value" : "EduPage wysłał odpowiedź, której Tabula nie potrafi odczytać. Spróbuj ponownie później albo zaimportuj zdjęcie planu lekcji."
           }
         },
         "ro" : {
@@ -52346,7 +52346,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage poslala odpoveď, ktorú Tabula nevie prečítať. Skúste to neskôr znova alebo importujte fotku rozvrhu."
+            "value" : "EduPage poslal odpoveď, ktorú Tabula nevie prečítať. Skúste to neskôr znova alebo importujte fotku rozvrhu."
           }
         },
         "sr" : {
@@ -52364,7 +52364,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage надіслала відповідь, яку Tabula не може прочитати. Спробуйте пізніше або імпортуйте фото розкладу."
+            "value" : "EduPage надіслав відповідь, яку Tabula не може прочитати. Спробуйте пізніше або імпортуйте фото розкладу."
           }
         },
         "zh-Hans" : {
@@ -52382,7 +52382,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage poslala údaje jiného žáka, proto se nic neuložilo. Zkuste to znovu."
+            "value" : "EduPage poslal údaje jiného žáka, proto se nic neuložilo. Zkuste to znovu."
           }
         },
         "de" : {
@@ -52400,7 +52400,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage a envoyé les données d’un autre élève, rien n’a donc été enregistré. Réessaie."
+            "value" : "EduPage a envoyé les données d’un autre élève, rien n’a donc été enregistré. Réessayez."
           }
         },
         "hu" : {
@@ -52418,7 +52418,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage wysłało dane innego ucznia, więc nic nie zapisano. Spróbuj ponownie."
+            "value" : "EduPage wysłał dane innego ucznia, więc nic nie zapisano. Spróbuj ponownie."
           }
         },
         "ro" : {
@@ -52430,7 +52430,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage poslala údaje iného žiaka, preto sa nič neuložilo. Skúste to znova."
+            "value" : "EduPage poslal údaje iného žiaka, preto sa nič neuložilo. Skúste to znova."
           }
         },
         "sr" : {
@@ -52448,7 +52448,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage надіслала дані іншого учня, тому нічого не збережено. Спробуйте знову."
+            "value" : "EduPage надіслав дані іншого учня, тому нічого не збережено. Спробуйте знову."
           }
         },
         "zh-Hans" : {
@@ -52502,7 +52502,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage nie zna tej nazwy w tej szkole."
+            "value" : "EduPage nie zna takiej nazwy użytkownika w tej szkole."
           }
         },
         "ro" : {
@@ -53043,6 +53043,258 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "小组"
+          }
+        }
+      }
+    },
+    "edupage.import.connected.message" : {
+      "comment" : "Import Timetable › EduPage while an EduPage connection exists: alert message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula udržuje jedno propojení s EduPage. Třídu změníte nebo propojení odeberete v části Nastavení › Propojení se školou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula behält eine EduPage-Verbindung. Ändere die Klasse oder entferne die Verbindung in Einstellungen › Schulverbindung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula keeps one EduPage connection. Change the class or remove the connection in Settings › School Connection."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ne gère qu’une seule connexion EduPage. Changez de classe ou supprimez la connexion dans Réglages › Connexion à l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula egy EduPage-kapcsolatot tart fenn. Az osztályt módosíthatod, vagy a kapcsolatot eltávolíthatod itt: Beállítások › Iskolai kapcsolat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TabulaはEduPageとの接続を1つだけ保持します。クラスの変更や接続の削除は、設定 › 学校との連携で行えます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula obsługuje jedno połączenie z EduPage. Zmień klasę lub usuń połączenie w Ustawienia › Połączenie ze szkołą."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula păstrează o singură conexiune EduPage. Schimbă clasa sau elimină conexiunea în Setări › Conexiune cu școala."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula udržiava jedno prepojenie s EduPage. Triedu zmeníte alebo prepojenie odstránite v časti Nastavenia › Prepojenie so školou."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula држи једну везу са EduPage-ом. Промените разред или уклоните везу у Подешавања › Веза са школом."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula drži jednu vezu sa EduPage-om. Promenite razred ili uklonite vezu u Podešavanja › Veza sa školom."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula підтримує одне підключення до EduPage. Змініть клас або вилучіть підключення в Параметри › Підключення до закладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 只保留一个 EduPage 连接。请在“设置 › 学校连接”中更改班级或移除连接。"
+          }
+        }
+      }
+    },
+    "edupage.import.connected.open" : {
+      "comment" : "Import Timetable › EduPage while connected: button that closes the import and opens the Settings tab.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřít nastavení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Einstellungen öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir les réglages"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beállítások megnyitása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "設定を開く"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz ustawienia"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide setările"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvoriť nastavenia"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отвори подешавања"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvori podešavanja"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрити параметри"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开设置"
+          }
+        }
+      }
+    },
+    "edupage.import.connected.title" : {
+      "comment" : "Import Timetable › EduPage while an EduPage connection exists: alert title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Již připojeno k EduPage"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bereits mit EduPage verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already Connected to EduPage"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connexion à EduPage déjà établie"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Már csatlakoztatva az EduPage-hez"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageには接続済みです"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Już połączono z EduPage"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage este deja conectat"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Už pripojené k EduPage"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Већ повезано са EduPage-ом"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Već povezano sa EduPage-om"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уже підключено до EduPage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已连接 EduPage"
           }
         }
       }
@@ -53846,7 +54098,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic więcej nie jest pobierane. Oceny, zadania domowe i sprawdziany trafiają prosto ze szkoły na to urządzenie, a Tabula nigdzie ich nie wysyła."
+            "value" : "Nic więcej nie jest pobierane. Oceny, prace domowe i sprawdziany trafiają prosto ze szkoły na to urządzenie, a Tabula nigdzie ich nie wysyła."
           }
         },
         "ro" : {
@@ -54440,7 +54692,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula aktualizuje tento rozvrh z EduPage při otevření aplikace. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co jste upravili, použije se verze školy."
+            "value" : "Tabula aktualizuje tento rozvrh z EduPage při otevření aplikace. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co bylo upraveno ručně, použije se verze školy."
           }
         },
         "de" : {
@@ -54476,7 +54728,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula aktualizuje ten plan z EduPage po otwarciu aplikacji. Twoje notatki, prace domowe i frekwencja zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co edytowałeś lub edytowałaś, obowiązuje wersja szkoły."
+            "value" : "Tabula aktualizuje ten plan z EduPage po otwarciu aplikacji. Twoje notatki, prace domowe i frekwencja zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co zostało zmienione ręcznie, obowiązuje wersja szkoły."
           }
         },
         "ro" : {
@@ -54488,7 +54740,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula aktualizuje tento rozvrh z EduPage pri otvorení aplikácie. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo ste upravili, použije sa verzia školy."
+            "value" : "Tabula aktualizuje tento rozvrh z EduPage pri otvorení aplikácie. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo bolo upravené ručne, použije sa verzia školy."
           }
         },
         "sr" : {
@@ -55196,7 +55448,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Volitelné: přihlaste se do EduPage, abyste získali i známky, domácí úkoly a písemky. Rozvrh funguje i bez toho."
+            "value" : "Volitelné: po přihlášení do EduPage se načtou i známky, domácí úkoly a písemky. Rozvrh funguje i bez toho."
           }
         },
         "de" : {
@@ -55244,7 +55496,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voliteľné: prihláste sa do EduPage, aby ste získali aj známky, domáce úlohy a písomky. Rozvrh funguje aj bez toho."
+            "value" : "Voliteľné: po prihlásení do EduPage sa načítajú aj známky, domáce úlohy a písomky. Rozvrh funguje aj bez toho."
           }
         },
         "sr" : {
@@ -55521,6 +55773,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "需要登录"
+          }
+        }
+      }
+    },
+    "edupage.problem.accountNoTimetable" : {
+      "comment" : "EduPage: signed in, yet the school still shows the timetable only to others (no Sign In button: it would loop).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu, nebo se zeptejte ve škole."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Schule zeigt den Stundenplan auch diesem EduPage-Konto nicht. Importiere ein Foto deines Stundenplans oder frage bei deiner Schule nach."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your school does not show its timetable to this EduPage account either. Import a photo of your timetable, or ask your school."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre école n’affiche pas non plus son emploi du temps à ce compte EduPage. Importez une photo de votre emploi du temps ou renseignez-vous auprès de votre école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskolád ennek az EduPage-fióknak sem mutatja az órarendet. Importáld az órarended fotóját, vagy kérdezd meg az iskolát."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校はこのEduPageアカウントにも時間割を表示していません。時間割の写真を読み込むか、学校に問い合わせてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twoja szkoła nie pokazuje planu także temu kontu EduPage. Zaimportuj zdjęcie planu lub zapytaj w szkole."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala ta nu arată orarul nici acestui cont EduPage. Importă o fotografie a orarului sau întreabă la școală."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaša škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu, alebo sa opýtajte v škole."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваша школа не приказује распоред ни овом EduPage налогу. Увезите фотографију распореда или питајте у школи."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaša škola ne prikazuje raspored ni ovom EduPage nalogu. Uvezite fotografiju rasporeda ili pitajte u školi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваш заклад не показує розклад і цьому обліковому запису EduPage. Імпортуйте фото розкладу або зверніться до закладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校也没有向这个 EduPage 账户显示课程表。请导入课程表的照片，或咨询学校。"
           }
         }
       }
@@ -55857,6 +56193,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你的学校不再允许未登录查看课程表。请登录 EduPage，或移除连接。"
+          }
+        }
+      }
+    },
+    "edupage.problem.signInForParts" : {
+      "comment" : "EduPage Settings problem row: the session ended; the published timetable is still refreshed, the signed-in parts are not. Does not stop automatic updates.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage vás odhlásil, proto se známky, domácí úkoly a písemky neaktualizují. Rozvrh se aktualizuje dál. Přihlaste se znovu, aby se načetly."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage hat dich abgemeldet, daher werden Noten, Hausaufgaben und Tests nicht aktualisiert. Der Stundenplan schon. Melde dich erneut an, um sie zu erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EduPage signed you out, so grades, homework and tests are not updated. The timetable still is. Sign in again to get them."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre session EduPage a pris fin ; les notes, devoirs et contrôles ne sont donc plus mis à jour, contrairement à l’emploi du temps. Reconnectez-vous pour les récupérer."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EduPage kijelentkeztetett, ezért a jegyek, a házi feladatok és a dolgozatok nem frissülnek. Az órarend továbbra is frissül. Jelentkezz be újra, hogy megkapd őket."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageからサインアウトされたため、成績、宿題、テストは更新されません。時間割は引き続き更新されます。もう一度サインインすると取得できます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage wylogował Cię, więc oceny, prace domowe i sprawdziany nie są aktualizowane. Plan nadal jest aktualizowany. Zaloguj się ponownie, aby je pobierać."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage te-a deconectat, așa că notele, temele și testele nu se actualizează. Orarul se actualizează în continuare. Autentifică-te din nou ca să le primești."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage vás odhlásil, preto sa známky, domáce úlohy a písomky neaktualizujú. Rozvrh sa aktualizuje ďalej. Prihláste sa znova, aby sa načítali."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage вас је одјавио, па се оцене, домаћи задаци и тестови не ажурирају. Распоред се и даље ажурира. Пријавите се поново да бисте их добили."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage vas je odjavio, pa se ocene, domaći zadaci i testovi ne ažuriraju. Raspored se i dalje ažurira. Prijavite se ponovo da biste ih dobili."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage завершив ваш сеанс, тому оцінки, домашні завдання та контрольні не оновлюються. Розклад оновлюється. Увійдіть знову, щоб отримувати їх."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage 已将你登出，因此成绩、作业和测验不再更新，课程表仍会更新。请重新登录以获取它们。"
           }
         }
       }
@@ -57212,7 +57632,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula kontroluje EduPage při otevření aplikace a občas i na pozadí. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co jste upravili, použije se verze školy."
+            "value" : "Tabula kontroluje EduPage při otevření aplikace a občas i na pozadí. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co bylo upraveno ručně, použije se verze školy."
           }
         },
         "de" : {
@@ -57248,7 +57668,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula sprawdza EduPage po otwarciu aplikacji oraz od czasu do czasu w tle. Twoje notatki, prace domowe i frekwencja zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co edytowałeś lub edytowałaś, obowiązuje wersja szkoły."
+            "value" : "Tabula sprawdza EduPage po otwarciu aplikacji oraz od czasu do czasu w tle. Twoje notatki, prace domowe i frekwencja zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co zostało zmienione ręcznie, obowiązuje wersja szkoły."
           }
         },
         "ro" : {
@@ -57260,7 +57680,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula kontroluje EduPage pri otvorení aplikácie a občas aj na pozadí. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo ste upravili, použije sa verzia školy."
+            "value" : "Tabula kontroluje EduPage pri otvorení aplikácie a občas aj na pozadí. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo bolo upravené ručne, použije sa verzia školy."
           }
         },
         "sr" : {
@@ -58088,7 +58508,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nazwa lub e-mail"
+            "value" : "Nazwa użytkownika lub e-mail"
           }
         },
         "ro" : {
@@ -58718,85 +59138,85 @@
       }
     },
     "edupage.signOut.message" : {
-      "comment" : "EduPage Sign Out confirmation message.",
+      "comment" : "EduPage Sign Out confirmation message. Say 'device', not 'iPhone'.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zapomene přihlášení v tomto iPhonu. Rozvrh zůstane propojený, pokud ho vaše škola zveřejňuje. Známky, domácí úkoly a písemky z EduPage mohou zůstat bez dalších aktualizací, nebo se mohou smazat."
+            "value" : "Tabula zapomene přihlášení v tomto zařízení. Rozvrh zůstane propojený, pokud ho vaše škola zveřejňuje. Známky, domácí úkoly a písemky z EduPage mohou zůstat bez dalších aktualizací, nebo se mohou smazat."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula vergisst die Anmeldung auf diesem iPhone. Der Stundenplan bleibt verbunden, wenn deine Schule ihn veröffentlicht. Noten, Hausaufgaben und Tests von EduPage können ohne weitere Aktualisierung bleiben oder gelöscht werden."
+            "value" : "Tabula vergisst die Anmeldung auf diesem Gerät. Der Stundenplan bleibt verbunden, wenn deine Schule ihn veröffentlicht. Noten, Hausaufgaben und Tests von EduPage können ohne weitere Aktualisierung bleiben oder gelöscht werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula forgets the sign-in on this iPhone. The timetable stays connected if your school publishes it. Grades, homework and tests from EduPage can stay, no longer updated, or be deleted."
+            "value" : "Tabula forgets the sign-in on this device. The timetable stays connected if your school publishes it. Grades, homework and tests from EduPage can stay, no longer updated, or be deleted."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula oublie la connexion sur cet iPhone. L’emploi du temps reste connecté si votre école le publie. Les notes, devoirs et contrôles d’EduPage peuvent rester, sans mise à jour, ou être supprimés."
+            "value" : "Tabula oublie la connexion sur cet appareil. L’emploi du temps reste connecté si votre école le publie. Les notes, devoirs et contrôles d’EduPage peuvent rester, sans mise à jour, ou être supprimés."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Tabula elfelejti a bejelentkezést ezen az iPhone-on. Az órarend összekapcsolva marad, ha az iskolád közzéteszi. Az EduPage-ről származó jegyek, házi feladatok és dolgozatok frissítés nélkül megmaradhatnak, vagy törölhetők."
+            "value" : "A Tabula elfelejti a bejelentkezést ezen az eszközön. Az órarend összekapcsolva marad, ha az iskolád közzéteszi. Az EduPage-ről származó jegyek, házi feladatok és dolgozatok frissítés nélkül megmaradhatnak, vagy törölhetők."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このiPhoneのサインイン情報をTabulaが消去します。学校が時間割を公開していれば、時間割は接続されたままです。EduPageの成績、宿題、テストは、更新されない状態で残すことも、削除することもできます。"
+            "value" : "このデバイスのサインイン情報をTabulaが消去します。学校が時間割を公開していれば、時間割は接続されたままです。EduPageの成績、宿題、テストは、更新されない状態で残すことも、削除することもできます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zapomni logowanie na tym iPhonie. Plan pozostanie połączony, jeśli Twoja szkoła go publikuje. Oceny, prace domowe i sprawdziany z EduPage mogą zostać bez dalszych aktualizacji albo zostać usunięte."
+            "value" : "Tabula zapomni logowanie na tym urządzeniu. Plan pozostanie połączony, jeśli Twoja szkoła go publikuje. Oceny, prace domowe i sprawdziany z EduPage mogą zostać bez dalszych aktualizacji albo zostać usunięte."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula uită autentificarea pe acest iPhone. Orarul rămâne conectat dacă școala ta îl publică. Notele, temele și testele din EduPage pot rămâne, fără actualizări, sau pot fi șterse."
+            "value" : "Tabula uită autentificarea pe acest dispozitiv. Orarul rămâne conectat dacă școala ta îl publică. Notele, temele și testele din EduPage pot rămâne, fără actualizări, sau pot fi șterse."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zabudne prihlásenie v tomto iPhone. Rozvrh zostane prepojený, ak ho vaša škola zverejňuje. Známky, domáce úlohy a písomky z EduPage môžu zostať bez ďalších aktualizácií, alebo sa môžu vymazať."
+            "value" : "Tabula zabudne prihlásenie v tomto zariadení. Rozvrh zostane prepojený, ak ho vaša škola zverejňuje. Známky, domáce úlohy a písomky z EduPage môžu zostať bez ďalších aktualizácií, alebo sa môžu vymazať."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula заборавља пријаву на овом iPhone уређају. Распоред остаје повезан ако га ваша школа објављује. Оцене, домаћи задаци и тестови са EduPage-а могу остати без даљег ажурирања или бити обрисани."
+            "value" : "Tabula заборавља пријаву на овом уређају. Распоред остаје повезан ако га ваша школа објављује. Оцене, домаћи задаци и тестови са EduPage-а могу остати без даљег ажурирања или бити обрисани."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zaboravlja prijavu na ovom iPhone uređaju. Raspored ostaje povezan ako ga vaša škola objavljuje. Ocene, domaći zadaci i testovi sa EduPage-a mogu ostati bez daljeg ažuriranja ili biti obrisani."
+            "value" : "Tabula zaboravlja prijavu na ovom uređaju. Raspored ostaje povezan ako ga vaša škola objavljuje. Ocene, domaći zadaci i testovi sa EduPage-a mogu ostati bez daljeg ažuriranja ili biti obrisani."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula забуде вхід на цьому iPhone. Розклад залишиться підключеним, якщо ваш заклад його публікує. Оцінки, домашні завдання та контрольні з EduPage можуть залишитися без подальших оновлень або бути видалені."
+            "value" : "Tabula забуде вхід на цьому пристрої. Розклад залишиться підключеним, якщо ваш заклад його публікує. Оцінки, домашні завдання та контрольні з EduPage можуть залишитися без подальших оновлень або бути видалені."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula 会忘记这台 iPhone 上的登录信息。如果学校公布课程表，课程表仍保持连接。来自 EduPage 的成绩、作业和测验可以保留（不再更新），也可以删除。"
+            "value" : "Tabula 会忘记此设备上的登录信息。如果学校公布课程表，课程表仍保持连接。来自 EduPage 的成绩、作业和测验可以保留（不再更新），也可以删除。"
           }
         }
       }
@@ -59648,7 +60068,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage vás žádá, abyste chvíli počkali, než pošle kód. Zkuste to znovu za minutu."
+            "value" : "Než EduPage pošle kód, je třeba chvíli počkat. Zkuste to znovu za minutu."
           }
         },
         "de" : {
