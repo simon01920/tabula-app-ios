@@ -892,7 +892,7 @@ private struct EduPagePartsPage: View {
 
 /// The one main action of a page: the prominent button in the bottom bar (above the keyboard when it is open), as on the preview;
 /// the system greys it out when disabled, and a spinner shows inside while the step runs.
-private struct MainAction: ViewModifier {
+struct MainAction: ViewModifier {
     let title: LocalizedStringKey
     let isWorking: Bool
     let isEnabled: Bool
@@ -948,7 +948,7 @@ struct EduPageMainButton<Title: View>: View {
 }
 
 extension View {
-    fileprivate func mainAction(_ title: LocalizedStringKey, isWorking: Bool, isEnabled: Bool = true,
+    func mainAction(_ title: LocalizedStringKey, isWorking: Bool, isEnabled: Bool = true,
                                 action: @escaping () -> Void) -> some View {
         modifier(MainAction(title: title, isWorking: isWorking, isEnabled: isEnabled, action: action))
     }

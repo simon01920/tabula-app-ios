@@ -2,6 +2,7 @@
 // Only systems whose steps the research files document (school_timetable-research: cz-unis.md, pl-unis.md, hu.md, ais.md); a help
 // page only where the research found one. Menu names stay in the system's own words inside the translated steps.
 import Foundation
+import TimetableCore
 
 public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
     /// Region codes; the screen names them with `Locale.localizedString(forRegionCode:)`.
@@ -63,6 +64,42 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
             return words.allSatisfy { text.contains($0) }
         }
         .sorted { $0.name.compare($1.name, options: .caseInsensitive, locale: locale) == .orderedAscending }
+    }
+
+    /// A university Tabula connects to itself (no calendar link needed): listed by name beside the guides; its row opens that
+    /// connection with the university chosen. Today MAIS; AiS2 and UIS universities go into `connectors` the same way.
+    public struct Connector: Hashable, Sendable, Identifiable {
+        public enum System: String, Sendable { case mais }
+        public let system: System
+        /// The university's ID in its system's list (`MAISUniversity.id`).
+        public let universityID: String
+        public let name: String
+        public let country: Country
+        /// Offers a timetable without sign-in.
+        public let hasPublicTimetable: Bool
+        /// Offers grades and exam dates with sign-in.
+        public let hasSignIn: Bool
+
+        /// What it offers, in one short line.
+        public var offerKey: String {
+            hasPublicTimetable ? (hasSignIn ? "mais.offer.both" : "mais.offer.timetable") : "mais.offer.grades"
+        }
+
+        public var id: String { system.rawValue + "|" + universityID }
+    }
+
+    /// The connector universities of `country` by name, filtered like `universities(in:matching:)`.
+    public static func connectors(in country: Country, matching query: String = "") -> [Connector] {
+        let words = fold(query).split(separator: " ")
+        let mais = MAISUniversity.all.filter { $0.student != nil || $0.hasPublicTimetable }.map {
+            Connector(system: .mais, universityID: $0.id, name: $0.name, country: .sk, hasPublicTimetable: $0.hasPublicTimetable,
+                      hasSignIn: $0.student != nil)
+        }
+        return mais.filter { connector in
+            let text = fold(connector.name + " MAIS")
+            return connector.country == country && words.allSatisfy { text.contains($0) }
+        }
+            .sorted { $0.name.compare($1.name, options: .caseInsensitive, locale: Locale(identifier: "sk")) == .orderedAscending }
     }
 
     public static var allL10nKeys: [String] { all.flatMap { $0.stepKeys + ($0.noteKey.map { [$0] } ?? []) } }

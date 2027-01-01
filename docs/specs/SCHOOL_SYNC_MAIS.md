@@ -106,3 +106,79 @@ portal's `report.htm` (no query, no `%`, at most 3), and a run makes at most 12 
 | M-1 | Letter grades | numbers as above, letter in the title |
 | M-2 | Session length, second semester, other universities | `docs/checklists/MAIS_OWNER_TEST.md` |
 | M-3 | Should the overall average of a university weigh subjects by credits (the study average MAIS prints)? | plain mean of the subject means, as for every school; credits weigh only inside a subject |
+
+## 4. The app (iOS, built 2027-01-01 on feature/mais-app; nothing has run on a device yet)
+One page, Settings › School Connection › **MAIS**, with two independent parts; also reachable from "Find Your University", which
+lists the MAIS universities under Slovakia ("Connect Directly", `CalendarLinkGuide.connectors`; AiS2/UIS add their lists there).
+Each university says in one line what it offers (timetable without sign-in / grades and exam dates with sign-in / both).
+| Layer | Where | What |
+|---|---|---|
+| Step logic, transport rules, file, refresh | `TimetableUI/SchoolSync/MAISClient.swift`, `MAISConnecting.swift`, `MAISConnection.swift` | `MAISClient` (host, cookies in memory, 250 ms pacing, no redirect followed), `MAISSignInPolicy` (web view, pure), `MAISTimetableConnecting`, `MAISStudentConnecting`, `MAISConnection` (file), `MAISRefresh`, `MAISProblem`. Linux-tested (`MAISAppTests`) |
+| Made-up university | `TimetableUI/SchoolSync/MAISFixtureWire.swift` (DEBUG) | portal pickers, iCal export, signed-in pages of "Univerzita Vzorová v Demove" |
+| Bytes, Keychain, screens | `App/Sources/SchoolSync/MAIS*.swift` | the EduPage wire (bytes only), `MAISStore`, `MAISSync`, `MAISSignInWebView`, `MAISConnectionView`, `MAISSheets`, `MAISRoutes` |
+
+- **A, timetable:** university → the portal's pickers as it asks them → portal groups → groups in the file (one or more per level)
+  → preview → Add as New / Replace (backup first, label `mais`). After Back, a choice on an earlier page starts a new session with
+  the values before it, so the server's page state always matches the screen. Scope `<university>|main|term:<id>`: the key is
+  fixed ("main", not a random UUID), so a second phone derives the same IDs. Refresh: the saved choice walks the portal without
+  asking (`choiceGone` / `groupNeeded` pause and say so); `MAISCalendar.snapshot(previous:database:)`, planner gets `plannerPrevious`,
+  stored `snapshot.keepingUnread(from: plannerPrevious)`.
+- **B, grades and exam dates (Beta):** the university's `login.mais` in a web view (S7: `WKWebsiteDataStore.nonPersistent()`, no
+  script, no form reading, no challenge handler, inspection off, only https on the student host; another host is refused with
+  `otherSignInSite`, as the core lists no single sign-on host) → after a student page loaded, the JSESSIONID of exactly that host
+  (secure, student path, one value) is taken and the web view and its store go → one GET of `home.mais` (checked by
+  `MAISStudentAccess.check`) proves the session and brings the name → "Is this you?" (No = new empty web view) → Stay Signed In
+  (off by default) → where it goes (chosen once: the MAIS timetable when A is connected for the same university, else the active
+  one; changing it = sign out and connect again) and what (Grades, Exam Dates; read only, said on the page) → **every** subject once:
+  found ones and not found ones, each changeable (one of mine / Add as New / Skip; skipped subjects are kept in the file and left
+  out) → preview with counts → Add. Scope `<university>|student|<person>`, the person a SHA-256 of university and folded name without titles (never the name), so two students on one phone never share an ID and a second phone of the same student derives the same ones. Settings › MAIS › Subjects shows the same list
+  later; a change is applied at once from the last snapshot (no request).
+- **Sign-in sheet (review fixes 2027-01-01):** a "#" link stays on the page; a tapped link to another site is not opened
+  (`mais.signIn.elsewhere`), and only the sign-in itself going to another host says `otherSignInSite`. Cookies of a page that
+  finished while a check ran are checked when it ends; a signed-in page without a name is `pageChanged`. Any problem shows its
+  message and a fresh, empty web view. Cancel, swipe-down and the sheet going away stop every step; once applying began, Cancel
+  is off. Sign In on a connection refreshes the grades part only; the new session is stored only after every page was the
+  student's and the data went in. Both switches off: no request. Every page of the sheet is covered in the app switcher.
+- **Matches (core round 3):** the subjects the student picked by hand go to the planner as `corrected` in that one run (at
+  connect and after Settings › Subjects › Save); the returned `subjectMatches` are kept after every run. A pick stays in the
+  connection file (`StudentPart.corrected`) until a run with it was applied, so a failed run right after it never undoes it. After `connectedElsewhere`
+  or a deleted target, `SchoolSyncPlanner.connectedTimetable` names where the grades are, and Settings offers "Keep Syncing in
+  “…”". Every change of the timetable part goes through one helper (`MAISSync.applyTimetable`), so the shared delete and
+  connect-again fixes fit in one place.
+- **Session:** Keychain (`WhenUnlockedThisDeviceOnly`, not synced, service `tabula.mais`) only with Stay Signed In, else memory
+  only. An ended session (`sessionExpired`, or `notYourData`) deletes it and pauses B; Sign In is offered; A goes on.
+- **Refresh:** both parts one after the other, one operation at a time (`MAISSync.exclusively`, the connect sheets too), when the
+  app opens, becomes active and in the background task; 6 h / 1 h / 3 h / three failures as calendar links. Suspicious answers ask
+  (`mais.suspicious.title`). Writes: database, then the file.
+- **Leaving:** Remove (A) with Keep / Delete Lessons; Sign Out (B) with Keep / Delete Grades and Exam Dates (the emptied snapshot
+  goes `into:` the same timetable; the student's own subjects are never changed). The session goes first, offline too.
+
+### Security requirements for MAIS (research `privacy/SECURITY_REQUIREMENTS.md`)
+| # | State | How (code; test) |
+|---|---|---|
+| S1 | met | the EduPage wire (`URLSessionConfiguration.tabula`, system trust); validate bans trust and web-view script code |
+| S2 | met | `MAISClient.send` refuses another host, http, port, user, fragment before any byte (`theClientAsksOnlyItsHostAndFollowsNoRedirect`); the flows check every answer's host |
+| S3 | met | the wire follows no redirect; the flows follow only `report.htm` and the listed student pages |
+| S4 | met | only the core flows build requests (`MAISStudentAccess.check` before each signed-in one); validate: the only wires are the EduPage wire and the two DEBUG fixtures |
+| S5 | met | one operation at a time, 250 ms pacing, the core's caps (12 / 40 requests); an ended session is never retried by itself |
+| S6 | met | cookies per `MAISClient`, in memory; the web view's store is non-persistent and emptied when it goes |
+| S7 | met (device check open) | `MAISSignInWebView` + `MAISSignInPolicy` (`theWebViewStaysOnTheStudentHostAndTakesOnlyItsCookie`); the visible host line; no `evaluateJavaScript`/`WKScriptMessageHandler` (validate) |
+| S8 | n/a | USOS |
+| S9 | by code, device check open | `MAISStore`: `WhenUnlockedThisDeviceOnly`, not synchronised, no access group |
+| S10 | met | no password exists; the session is stored only with Stay Signed In (off by default), else memory |
+| S11 | met | no connection file at launch → the Keychain item goes |
+| S12 | met | `EduPageSecret` for the session; `MAISRequest`/`MAISResponse`/flows print without bodies (core); `theConnectionFileHoldsNoSessionAndKeepsItsKeys` |
+| S13 | by code, device check open | fixed keys tested; complete protection, excluded from backup |
+| S14 | n/a | calendar links |
+| S15 | met | only `SchoolSnapshot`; every signed-in page checked against the confirmed name (core); `notYourData` drops the session |
+| S16 | met | nothing in the MAIS code logs |
+| S17 | met | no dependency |
+| S18 | met | no connection data in database, backups, exports |
+| S19, S20 | n/a | Android, iCloud |
+| S21 | met (device check open) | the sign-in page is covered when the scene is not active; no password field of ours |
+| S22 | met | Sign Out and Remove cancel a running operation; the session goes at once, offline too |
+| S23 | met | Keep or Delete; Delete clears texts (planner) and drops the snapshot with the part |
+| S24, S25 | n/a | Tabula API |
+
+Open: the web view and the session handover have never met a real MAIS (M-2); single sign-on hosts of other universities are
+unknown (a university that sends its sign-in elsewhere says so); changing the target timetable later is not built (core refuses it).
