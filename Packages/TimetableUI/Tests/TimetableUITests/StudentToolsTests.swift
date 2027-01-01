@@ -425,3 +425,51 @@ struct ReminderTargetTests {
         #expect(try TabulaJSON.makeDecoder().decode(PlannedNotification.self, from: json) == old)
     }
 }
+
+@Suite("Credits on the grade pages")
+struct CreditsUITests {
+    let database = SampleScenarios.university()
+
+    @Test func cardAverageAndRows() throws {
+        let id = database.timetables[0].id
+        let model = GradesModel.make(database: database, timetableID: id, period: .all, today: today, renderer: renderer())
+        // 6 + 5 + 6 + 5 + 3 credits, PROG and AP earned; PS has grades but no credits.
+        #expect(model.credits == GradesModel.Credits(valueText: "9 of 25", fraction: 9.0 / 25.0))
+        // (6 × 78 + 5 × 91.5 + 6 × 92.67 + 5 × 84) / 22 = 86.43; the normal average is unchanged.
+        #expect(model.creditAverageText == "86.43" && model.creditAverageLeavesOut)
+        let plain = GradesModel.make(database: SampleScenarios.secondary().database, timetableID: SampleScenarios.secondary().database.timetables[0].id,
+                                     today: today, renderer: renderer())
+        #expect(plain.credits == nil && plain.creditAverageText == nil && !plain.creditAverageLeavesOut)
+        #expect(plain.rows.allSatisfy { $0.creditsText == nil })
+        let prog = try #require(model.rows.first { $0.subject.shortName == "PROG" })
+        #expect(prog.creditsText == "6 credits" && prog.creditsEarned && prog.accessibilityLabel.hasSuffix("6 credits, Earned"))
+        let ma = try #require(model.rows.first { $0.subject.shortName == "MA" })
+        #expect(ma.creditsText == "6 credits" && !ma.creditsEarned)
+        let page = SubjectGradesModel.make(database: database, subject: subject("PROG", database), period: .all, today: today,
+                                           renderer: renderer("de_DE"))
+        #expect(page.creditsEarned)
+        #expect(page.creditsText == "6 credits")   // English catalog; the number format is German
+        // Only credits, no grades: the card still shows.
+        var onlyCredits = database
+        onlyCredits.grades = []
+        #expect(GradesModel.make(database: onlyCredits, timetableID: id, today: today, renderer: renderer()).showsList)
+    }
+
+    @Test func decimalCreditsAndTheEditorRow() throws {
+        var math = subject("MA", database)
+        math.credits = SubjectCredits(hundredths: 750)
+        #expect(SubjectGradesModel.make(database: database, subject: math, period: .all, today: today, renderer: renderer()).creditsText
+                == "7.5 credits")
+        #expect(SubjectGradesModel.make(database: database, subject: math, period: .all, today: today, renderer: renderer("de_DE")).creditsText
+                == "7,5 credits")
+        var draft = SubjectDraft(subject: math, formatter: renderer("de_DE").formatter)
+        #expect(draft.creditsText == "7,5" && draft.hasCredits && !draft.creditsEarned && draft.issues.isEmpty)
+        draft.creditsEarned = true
+        #expect(draft.makeSubject()?.credits == SubjectCredits(hundredths: 750, earned: true))
+        draft.creditsText = "61"
+        #expect(draft.issues == [.badCredits] && !draft.canSave)
+        draft.creditsText = " "
+        #expect(draft.issues.isEmpty && draft.makeSubject()?.creditsHundredths == nil && draft.makeSubject()?.creditsEarned == nil)
+        #expect(SubjectDraft(subject: subject("PS", database)).creditsText.isEmpty)
+    }
+}

@@ -118,6 +118,15 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     candidates are no match.
   - The student's subject keeps its name, colour, teacher and everything else; the sync never changes or deletes it, not when its
     last school grade leaves and not when the connection is removed with its data.
+  - **The one exception: credits** (STUDENT_TOOLS §7, owner request 2027-01-01). `SchoolSubject.credits` (`nil` = not read, changes
+    nothing; `keepingUnread` keeps the last answer's when a term or cell was not read) goes onto the subject it matches, the
+    student's too: filled while the subject has none, updated while it still holds what the sync wrote (the credits in this device's
+    `previous`); a value the student typed is never changed. Without credits in `previous` (a second phone, a reinstall, the first
+    run after the update) the same number counts as the sync's, so only "earned" follows the school; another number stays.
+    School subjects that go to one subject add up (earned when all are). Subjects the sync makes get them at once. Sign Out with
+    Delete clears them only while they still are what `previous` says; connecting again (also after Delete) fills them again.
+    Only the two fields are written (the upsert stamps only those), never name, colour or anything else. The same rule runs
+    for a connection with its own timetable (`plan(…, timetableID:)`), which EduPage never feeds credits into.
   - Without a match the subject is added (derived ID) and listed in `plan.unmatchedSubjects`, so the app can ask "Which of your
     subjects is this?". The answer goes into the same map; at the next refresh the grades move there and the added subject goes when
     nothing uses it. A subject the student deleted stays deleted, with its grades, and is not asked about again (it is not in

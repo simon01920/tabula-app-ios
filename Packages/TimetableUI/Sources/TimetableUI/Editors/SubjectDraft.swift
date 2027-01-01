@@ -19,6 +19,8 @@ public struct SubjectDraft: Equatable, Sendable {
     /// A problem that blocks saving.
     public enum Issue: String, Equatable, Sendable, CaseIterable {
         case noName
+        /// Credits that are no number from 0 to 60 (two decimals at most).
+        case badCredits
 
         /// Catalog key of the explanation.
         public var l10nKey: String { "editor.subject.issue.\(rawValue)" }
@@ -48,10 +50,15 @@ public struct SubjectDraft: Equatable, Sendable {
     public var defaultBuilding: String
     public var defaultTeacher: String
     public var notes: String
+    /// Credits as typed ("6", "7,5"); empty = none (STUDENT_TOOLS §7).
+    public var creditsText: String
+    /// Only used while `creditsText` holds a number.
+    public var creditsEarned: Bool
     private let base: Subject
 
     /// Edits `subject`.
-    public init(subject: Subject) {
+    /// `formatter` writes the credits in the user's number format.
+    public init(subject: Subject, formatter: TimetableFormatter? = nil) {
         subjectID = subject.id
         timetableID = subject.timetableID
         isNew = false
@@ -77,6 +84,8 @@ public struct SubjectDraft: Equatable, Sendable {
         defaultBuilding = subject.defaultBuilding ?? ""
         defaultTeacher = subject.defaultTeacher ?? ""
         notes = subject.notes ?? ""
+        creditsText = subject.credits.map { formatter?.hundredths($0.hundredths) ?? (Decimal($0.hundredths) / 100).description } ?? ""
+        creditsEarned = subject.credits?.earned == true
     }
 
     /// A new subject in `timetable`; the colour is the first palette colour not yet used by another subject.
@@ -97,6 +106,8 @@ public struct SubjectDraft: Equatable, Sendable {
         defaultBuilding = ""
         defaultTeacher = ""
         notes = ""
+        creditsText = ""
+        creditsEarned = false
         base = Subject(id: id, meta: EditorEntities.placeholderMeta, timetableID: timetable.id, name: "", color: first.value)
     }
 
@@ -147,7 +158,17 @@ public struct SubjectDraft: Equatable, Sendable {
     }
 
     /// Problems that block saving.
-    public var issues: [Issue] { EditorText.trimmedOrNil(name) == nil ? [.noName] : [] }
+    public var issues: [Issue] {
+        (EditorText.trimmedOrNil(name) == nil ? [.noName] : []) + (hasCredits && credits == nil ? [.badCredits] : [])
+    }
+
+    /// `true` once something is typed in the credits row (the "earned" switch shows then).
+    public var hasCredits: Bool { EditorText.trimmedOrNil(creditsText) != nil }
+
+    /// The typed credits; `nil` when empty or no valid number.
+    public var credits: SubjectCredits? {
+        GradeDraft.hundredths(from: creditsText).flatMap { SubjectCredits(hundredths: $0, earned: creditsEarned as Bool?) }
+    }
 
     /// `true` when nothing blocks saving.
     public var canSave: Bool { issues.isEmpty }
@@ -171,6 +192,7 @@ public struct SubjectDraft: Equatable, Sendable {
         subject.defaultBuilding = EditorText.trimmedOrNil(defaultBuilding)
         subject.defaultTeacher = EditorText.trimmedOrNil(defaultTeacher)
         subject.notes = EditorText.trimmedOrNil(notes)
+        subject.credits = credits
         return subject
     }
 

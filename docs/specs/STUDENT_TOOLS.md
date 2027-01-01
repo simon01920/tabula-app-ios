@@ -112,7 +112,7 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
   logged. A link with a user name or password is refused. A one-time import does not keep the link; the preview's **Keep Up to Date** switch
   (off by default) keeps it in the Keychain and refreshes the timetable (CALENDAR_LINKS.md). Footer: says both.
 
-## 5. Grades — `TimetableCore/Model/Grade.swift`, `Schedule/GradeAverage.swift`
+## 5. Grades (credits: §7) — `TimetableCore/Model/Grade.swift`, `Schedule/GradeAverage.swift`
 - `Grade: SyncEntity` (`EntityType.grade`, root key `grades`): `timetableID`, `subjectID`, `title` (may be empty),
   `valueHundredths: Int` 0…100000, `weightHundredths: Int` 1…10000 (default 100), `date: LocalDate`, `examID: Exam.ID?`.
   Integers, so bytes and averages are equal on both platforms. Synced and in backups; never in share links or exports.
@@ -130,6 +130,27 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - iOS (`TABULA_APP_INTENTS` builds): `ControlWidget` "Add Homework" (Control Centre, Lock Screen, Action button) running
   `AddHomeworkIntent`. All builds: Lock Screen widget (`accessoryCircular`) "Add Homework" opening the same screen by URL.
 - Android: Quick Settings tile "Add homework" (`TileService`), unlocking first when locked.
+
+## 7. Credits — `TimetableCore/Schedule/Credits.swift` (owner request 2027-01-01)
+- `Subject.creditsHundredths: Int?` (0…6000 = 0…60 credits, 7.5 = 750) and `Subject.creditsEarned: Bool?` (`true` or absent), both
+  optional and additive like `sortIndex` (DOMAIN_MODEL §3.3). Read and written through `Subject.credits` (`SubjectCredits`), which
+  leaves damaged values out (validation error `creditsHundredths`). Synced field by field, in backups and undo; a duplicated
+  timetable copies them. Share links carry the credits (`cr`, a course property), never whether they are earned.
+- Totals (`CreditSummary.totals`): all live subjects of the timetable with credits, whatever the period: "Credits earned: 9 of 25".
+- Credit-weighted average (`CreditSummary.weightedAverage`): Σ credits × unrounded subject mean / Σ credits over the subjects with
+  credits and at least one grade in the chosen period, rounded half up like §5 (doubles, subjects in ID order, the same steps on
+  Android). Subjects with grades but no (or 0) credits are left out, and the page says so in one line. The normal average is unchanged.
+- UI: subject editor, own section after the defaults: "Credits" (decimal comma or point, empty = none) and, once a number is there,
+  the switch "Credits earned"; footer "For university courses. Leave empty otherwise." Grades page: only when a subject of the
+  timetable has credits (also without grades): the value "Credit-weighted average" under the average, a card "Credits earned 9 of 25"
+  with a plain bar (hidden from VoiceOver, the text says it; one element), each subject row "6 credits" plus a seal and the word
+  "Earned". Subject page: the credits row (only when the subject has credits), tap → subject editor.
+- School sync fills them (SCHOOL_SYNC §2 "Into your own timetable", the credits exception): MAIS and AiS2 give every subject row its
+  credits, also without a grade; earned = A…E or completed without a letter ("Absolvoval úspešne" icon, "Z"); FX or no result = not
+  earned. A subject repeated in a later term is one Tabula subject: earned once a row earned it (with that row's credits), else the
+  most recent row's.
+- Gating as Grades (no change of the Free/Pro split). Screenshot routes: `grades@university` (card, average, rows),
+  `grades.subject@university` (credits row), `grades.subject-editor@university` (editor; the credits section is near the end).
 
 ## Screenshot routes
 `holidays.lookup` (DEBUG fixture, no network), `settings.quiet`, `exams.plan-revision`, `exams.detail` (seed exam with a plan),

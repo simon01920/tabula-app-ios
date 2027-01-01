@@ -249,6 +249,8 @@ Example:
 | `notes` | String | opt | |
 | `sortIndex` | Int | opt | manual display order within the timetable, ascending. **Approved post-freeze change P3-2 (2026-10-16), Phase 4 C1.** Absent = never ordered (all data written before P3-2); written dense (`0..<n`) by a reorder |
 | `absenceAllowances` | {String: Int} | opt | absence allowance per lesson type of this subject, key = type raw value, `""` = no type (Appendix C). Added 2026-11-27; never in share payloads |
+| `creditsHundredths` | Int | opt | the course's credits × 100, 0…6000 (STUDENT_TOOLS §7). Added 2027-01-01 (owner to confirm before merge); in share payloads as `cr` |
+| `creditsEarned` | Bool | opt | `true` = credits earned, absent = not; only with `creditsHundredths`. Added 2027-01-01; never in share payloads. Older app versions keep both as unknown fields (Appendix B4) and merge them by their field clocks |
 
 **Display order** (`SubjectOrder`, every subject list and picker): `sortIndex` ascending, subjects **without** one after every
 indexed subject; then the name, compared case-insensitively with the user's locale; then the ID (UUID order). A total

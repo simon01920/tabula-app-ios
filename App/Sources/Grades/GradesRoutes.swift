@@ -2,6 +2,7 @@
 //   grades           → the Exams tab with the Grades page open
 //   grades.subject   → the subject with the most grades (the first of them)
 //   grades.editor    → sheet: the editor for that subject's newest grade (a new grade when the seed has none)
+//   grades.subject-editor → sheet: that subject's editor (the credits row is its last section before Delete)
 // The seeds `secondary` and `university` have grades.
 import SwiftUI
 import TimetableCore
@@ -13,6 +14,7 @@ enum GradesRoutes: RouteProvider {
             AppRoute("grades", .tabRoot(.exams)) { ExamsRootView(initialPath: [.grades]) },
             AppRoute("grades.subject", .tabRoot(.exams)) { GradeSubjectRouteView() },
             AppRoute("grades.editor", .sheet(over: .exams)) { GradeEditorRouteView() },
+            AppRoute("grades.subject-editor", .sheet(over: .exams)) { GradeSubjectEditorRouteView() },
         ]
     }
 }
@@ -53,5 +55,13 @@ private struct GradeEditorRouteView: View {
         } else {
             GradeEditorView(target: .new(subject: nil, exam: nil))
         }
+    }
+}
+
+private struct GradeSubjectEditorRouteView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        SubjectEditorView(subjectID: sampleSubject(in: model)?.subject.id)
     }
 }

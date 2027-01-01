@@ -35,7 +35,8 @@ public enum EntityFieldCatalog {
                     "defaultView", "density", "palettePackID", "sortIndex"]
         case .subject:
             return ["timetableID", "name", "shortName", "color", "colorName", "symbol", "defaultRoom",
-                    "defaultBuilding", "defaultTeacher", "notes", "sortIndex", "absenceAllowances"]
+                    "defaultBuilding", "defaultTeacher", "notes", "sortIndex", "absenceAllowances", "creditsHundredths",
+                    "creditsEarned"]
         case .bellSchedule:
             return ["timetableID", "name", "periods"]
         case .lesson:

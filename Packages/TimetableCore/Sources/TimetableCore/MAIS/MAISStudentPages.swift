@@ -15,6 +15,8 @@ struct MAISGradeRow: Hashable, Sendable {
     var value: Int?
     /// A result without a letter: passed ("Absolvoval úspešne" icon, CH empty) or a CH that is no letter.
     var withoutLetter: Bool
+    /// Completed without a letter ("Absolvoval úspešne" icon, "Z"): the credits are earned.
+    var completed = false
     /// From `ukazHodnotenie(N)`.
     var detailID: String?
 
@@ -148,6 +150,7 @@ public enum MAISStudentReader {
                                           letter: value == nil ? nil : letter(final), value: value,
                                           withoutLetter: value == nil && (!final.isEmpty || passed),
                                           detailID: row.onclicks.lazy.compactMap(detailID).first))
+            page.rows[page.rows.count - 1].completed = value == nil && (passed || ["z", "zapocitane", "absolvoval", "absolvoval uspesne"].contains(ImportText.fold(final)))
         }
         return page
     }
@@ -249,6 +252,7 @@ public enum MAISStudentReader {
             }
         }
         var subjects: [SchoolSubject] = [], seen: Set<String> = []
+        var credits: [String: SubjectCredits] = [:]
         var ids: [String: Int] = [:]
         func add(_ grade: SchoolGrade) {
             var grade = grade
@@ -259,6 +263,14 @@ public enum MAISStudentReader {
         for (index, row) in rows.enumerated() {
             if seen.insert(row.subject.externalID).inserted { subjects.append(row.subject) }
             if row.withoutLetter { result.withoutLetter += 1 }
+            if let hundredths = row.credits, SubjectCredits.range.contains(hundredths) {
+                // A letter A…E or a completion earns them, FX or no result does not. A subject repeated in a later term is one
+                // subject: earned once a row earned it (with that row's credits), else the first row's (the most recent term).
+                let earned = row.completed || (row.value != nil && row.letter != "FX")
+                if credits[row.subject.externalID].map({ earned && !$0.earned }) ?? true {
+                    credits[row.subject.externalID] = SubjectCredits(hundredths: hundredths, earned: earned)
+                }
+            }
             guard let value = row.value, let letter = row.letter else { continue }
             if deferred.contains(index) {
                 result.waiting += 1
@@ -286,7 +298,11 @@ public enum MAISStudentReader {
                                 weightHundredths: Grade.weightRange.lowerBound, date: entry.date ?? date))
             }
         }
-        result.subjects = subjects
+        result.subjects = subjects.map { subject in
+            var subject = subject
+            subject.credits = credits[subject.externalID]
+            return subject
+        }
         return result
     }
 

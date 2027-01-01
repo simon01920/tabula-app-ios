@@ -124,6 +124,9 @@ public struct ShareSubject: Hashable, Sendable {
     /// equal ranks allowed); `nil` = never ordered. Optional key added within `v` = 1 (P3-2, 2026-10-16): payloads
     /// without it import with `nil` (alphabetical), and older apps ignore it.
     public var sortIndex: Int?
+    /// Credits × 100 (`cr`, `SubjectCredits.range`); never whether they are earned. Optional key added within `v` = 1
+    /// (2027-01-01): older apps ignore it.
+    public var creditsHundredths: Int?
 
     /// Creates a shared subject.
     public init(name: String, shortName: String? = nil, color: ColorValue, colorName: TextValue? = nil,

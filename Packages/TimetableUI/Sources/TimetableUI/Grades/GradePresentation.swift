@@ -13,6 +13,12 @@ extension TimetableFormatter {
 
     /// An average, always with two decimals: "1.50".
     public func gradeAverage(_ value: Int) -> String { hundredths(value, minimumDigits: 2) }
+
+    /// "6 credits" (plural on whole numbers), "7.5 credits".
+    func credits(_ value: Int, renderer: LocalizedTextRenderer) -> String {
+        value % 100 == 0 ? renderer.format(key: "grades.credits", arguments: [.integer(Int64(value / 100))])
+            : renderer.format(key: "grades.credits.decimal", arguments: [.text(hundredths(value))])
+    }
 }
 
 /// The "Grades" page of one timetable.
@@ -23,9 +29,18 @@ public struct GradesModel: Equatable, Sendable {
         public let averageText: String
         /// "3 grades".
         public let countText: String
+        /// "6 credits"; `nil` without credits.
+        public let creditsText: String?
+        public let creditsEarned: Bool
         /// "Maths, average 1.50, 3 grades".
         public let accessibilityLabel: String
         public var id: Subject.ID { subject.id }
+    }
+
+    /// The credits card: "24 of 30" with the earned share 0…1.
+    public struct Credits: Equatable, Sendable {
+        public let valueText: String
+        public let fraction: Double
     }
 
     /// The periods the picker offers.
@@ -38,6 +53,14 @@ public struct GradesModel: Equatable, Sendable {
     public let rows: [SubjectRow]
     /// `true` when the timetable has grades in any period (an empty list then says "none in this period").
     public let hasAnyGrade: Bool
+    /// `nil` when no subject of the timetable has credits (STUDENT_TOOLS §7).
+    public let credits: Credits?
+    /// The credit-weighted average of the period; `nil` without credits or grades.
+    public let creditAverageText: String?
+    /// `true` when the credit-weighted average leaves subjects with grades out (none or 0 credits).
+    public let creditAverageLeavesOut: Bool
+    /// The page shows its list (else the empty state).
+    public var showsList: Bool { hasAnyGrade || credits != nil }
 
     /// `period`: the user's choice; `nil`, or one that is no longer offered, = the initial one.
     public static func make(database: TabulaDatabase, timetableID: Timetable.ID, period: GradePeriod? = nil,
@@ -52,14 +75,27 @@ public struct GradesModel: Equatable, Sendable {
             guard let result = results[subject.id] else { return nil }
             let average = renderer.formatter.gradeAverage(result.averageHundredths)
             let count = renderer.format(key: "grades.count", arguments: [.integer(Int64(result.count))])
-            let spoken = [subject.name, renderer.format(key: "a11y.grades.average", arguments: [.text(average)]), count]
-            return SubjectRow(subject: SubjectSummary(subject), averageText: average, countText: count,
+            let credits = subject.credits.map { renderer.formatter.credits($0.hundredths, renderer: renderer) }
+            let earned = subject.credits?.earned == true
+            let spoken = [subject.name, renderer.format(key: "a11y.grades.average", arguments: [.text(average)]), count, credits,
+                          earned ? renderer.string(forKey: "grades.credits.earnedMark") : nil].compactMap { $0 }
+            return SubjectRow(subject: SubjectSummary(subject), averageText: average, countText: count, creditsText: credits, creditsEarned: earned,
                               accessibilityLabel: spoken.joined(separator: renderer.string(forKey: "a11y.separator")))
         }
         let hasAny = !GradeAverage.grades(of: timetableID, in: database, period: .all, today: today).isEmpty
+        let totals = CreditSummary.totals(of: timetableID, in: database)
+        let weighted = CreditSummary.weightedAverage(of: GradeAverage.grades(of: timetableID, in: database, period: shown, today: today),
+                                                     subjects: database.subjects.filter { !$0.isDeleted })
+        let card = totals.map { totals in
+            Credits(valueText: renderer.format(key: "grades.credits.ofTotal", arguments: [.text(renderer.formatter.hundredths(totals.earnedHundredths)),
+                                                                                           .text(renderer.formatter.hundredths(totals.totalHundredths))]),
+                    fraction: totals.totalHundredths == 0 ? 0 : Double(totals.earnedHundredths) / Double(totals.totalHundredths))
+        }
         return GradesModel(periods: periods, period: shown,
                            overallText: summary.overallHundredths.map(renderer.formatter.gradeAverage), rows: rows,
-                           hasAnyGrade: hasAny)
+                           hasAnyGrade: hasAny, credits: card,
+                           creditAverageText: totals == nil ? nil : weighted.averageHundredths.map(renderer.formatter.gradeAverage),
+                           creditAverageLeavesOut: totals != nil && weighted.averageHundredths != nil && weighted.leftOut > 0)
     }
 
     /// Catalog key of a period's name.
@@ -71,7 +107,8 @@ public struct GradesModel: Equatable, Sendable {
 
     /// Keys these models look up at runtime.
     public static let catalogKeys = GradePeriod.allCases.map(periodKey) + GradeDraft.Issue.allCases.map(\.l10nKey)
-        + ["grades.count", "grades.weight", "grades.untitled", "a11y.grades.average", "a11y.separator"]
+        + ["grades.count", "grades.weight", "grades.untitled", "a11y.grades.average", "a11y.separator", "grades.credits",
+           "grades.credits.decimal", "grades.credits.ofTotal", "grades.credits.earnedMark"]
 }
 
 /// One subject's page: its grades by date.
@@ -92,6 +129,9 @@ public struct SubjectGradesModel: Equatable, Sendable {
 
     /// `nil` without grades in the period.
     public let averageText: String?
+    /// The subject's credits ("6 credits"); `nil` without.
+    public let creditsText: String?
+    public let creditsEarned: Bool
     /// Newest first.
     public let rows: [Row]
 
@@ -113,6 +153,8 @@ public struct SubjectGradesModel: Equatable, Sendable {
                        accessibilityLabel: [title, value, weight, date].compactMap { $0 }
                            .joined(separator: renderer.string(forKey: "a11y.separator")))
         }
-        return SubjectGradesModel(averageText: GradeAverage.weighted(grades).map(formatter.gradeAverage), rows: rows)
+        return SubjectGradesModel(averageText: GradeAverage.weighted(grades).map(formatter.gradeAverage),
+                                  creditsText: subject.credits.map { formatter.credits($0.hundredths, renderer: renderer) },
+                                  creditsEarned: subject.credits?.earned == true, rows: rows)
     }
 }

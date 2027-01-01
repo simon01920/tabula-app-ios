@@ -59,7 +59,7 @@ struct GradesView: View {
         if let database = model.database, let timetable = model.activeTimetable {
             let grades = GradesModel.make(database: database, timetableID: timetable.id, period: period, today: model.today,
                                           renderer: model.renderer)
-            if grades.hasAnyGrade {
+            if grades.showsList {
                 list(grades)
             } else {
                 empty
@@ -92,6 +92,14 @@ struct GradesView: View {
                     }
                     .frame(minHeight: 44)
                 }
+                if let weighted = grades.creditAverageText {
+                    LabeledContent {
+                        Text(verbatim: weighted).font(.title3.weight(.semibold)).monospacedDigit().foregroundStyle(.primary)
+                    } label: {
+                        Text("grades.credits.average")
+                    }
+                    .frame(minHeight: 44)
+                }
                 if grades.periods.count > 1 {
                     Picker(selection: Binding(get: { grades.period }, set: { period = $0 })) {
                         ForEach(grades.periods, id: \.self) {
@@ -104,6 +112,23 @@ struct GradesView: View {
                 }
             } footer: {
                 if grades.overallText != nil { Text("grades.overall.footer") }
+            }
+            if let credits = grades.credits {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        LabeledContent {
+                            Text(verbatim: credits.valueText).monospacedDigit().foregroundStyle(.primary)
+                        } label: {
+                            Text("grades.credits.earned")
+                        }
+                        // The text carries the meaning; the bar only repeats it.
+                        ProgressView(value: credits.fraction).accessibilityHidden(true)
+                    }
+                    .padding(.vertical, 4)
+                    .accessibilityElement(children: .combine)
+                } footer: {
+                    if grades.creditAverageLeavesOut { Text("grades.credits.leftOut") }
+                }
             }
             Section {
                 if grades.rows.isEmpty {
@@ -126,6 +151,9 @@ struct GradesView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: row.subject.name)
                 Text(verbatim: row.countText).font(.footnote).foregroundStyle(.secondary)
+                if let credits = row.creditsText {
+                    CreditsLine(text: credits, earned: row.creditsEarned)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Text(verbatim: row.averageText).font(.title3.weight(.semibold)).monospacedDigit()
@@ -133,6 +161,24 @@ struct GradesView: View {
         .frame(minHeight: 44)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: row.accessibilityLabel))
+    }
+}
+
+/// "6 credits" and, when earned, a seal with the word (never colour alone).
+struct CreditsLine: View {
+    let text: String
+    let earned: Bool
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(verbatim: text)
+            if earned {
+                Label { Text("grades.credits.earnedMark") } icon: { Image(systemName: "checkmark.seal") }
+                    .labelStyle(.titleAndIcon)
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
     }
 }
 
@@ -182,6 +228,21 @@ struct GradeSubjectView: View {
                         Text("grades.average")
                     }
                     .frame(minHeight: 44)
+                }
+            }
+            if let credits = grades.creditsText {
+                Section {
+                    Button { present(.subject(subjectID)) } label: {
+                        LabeledContent {
+                            CreditsLine(text: credits, earned: grades.creditsEarned)
+                        } label: {
+                            Text("editor.subject.credits").foregroundStyle(.primary)
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .disabled(model.isReadOnly)
+                    .accessibilityHint(Text("grades.credits.editHint"))
                 }
             }
             Section {

@@ -47,6 +47,8 @@ enum ExamsSheet: Identifiable, Hashable {
     case exam(ExamEditorTarget)
     case grade(GradeEditorTarget)
     case plan(Exam.ID)
+    /// The subject editor (credits on the grade subject page).
+    case subject(Subject.ID)
 
     var id: Self { self }
 }
@@ -59,6 +61,7 @@ struct ExamsSheetView: View {
         case .exam(let target): ExamEditorView(target: target)
         case .grade(let target): GradeEditorView(target: target)
         case .plan(let id): StudyPlanSheet(examID: id)
+        case .subject(let id): SubjectEditorView(subjectID: id)
         }
     }
 }

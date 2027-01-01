@@ -347,6 +347,9 @@ private struct Validator {
     private mutating func checkAbsences() {
         for subject in db.subjects where !subject.isDeleted {
             allowances(subject.absenceAllowances, owner(subject), field: "absenceAllowances")
+            if let credits = subject.creditsHundredths, !SubjectCredits.range.contains(credits) {
+                add(.error, .invalidValue, owner(subject), field: "creditsHundredths", value: String(credits))
+            }
         }
         for absence in db.absences where !absence.isDeleted {
             let me = owner(absence)
