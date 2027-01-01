@@ -181,19 +181,19 @@ public enum EduPageGrades {
             // Without its event the grade's type is unknown: a 3 could be a mark or points.
             guard let subjectID, let subject = names[subjectID]?.name, let date = EduPageJSON.date(row["datum"]),
                   let raw = EduPageJSON.text(row["data"]), let type = EduPageJSON.string(event["p_typ_udalosti"]) else { leftOut += 1; continue }
-            let weight = EduPageJSON.double(event["p_vaha"]).map { Int(($0 * 5).rounded()) } ?? 100
+            let weight = EduPageJSON.double(event["p_vaha"]).map { SchoolNumber.rounded($0 * 5) } ?? 100
             var value: Int?
             if type == "1" {
                 value = mark(raw)
             } else if let number = mark(raw).map({ Double($0) / 100 }) {
                 if let maximum = EduPageJSON.double(event["p_vaha_body"]), maximum > 0 {
-                    value = number <= maximum ? Int((number / maximum * 10_000).rounded()) : nil
+                    value = number <= maximum ? SchoolNumber.rounded(number / maximum * 10_000) : nil
                 } else if (0...100).contains(number) {
-                    value = Int((number * 100).rounded())
+                    value = SchoolNumber.rounded(number * 100)
                 }
             }
-            let grade = value.map { SchoolGrade(externalID: id, subjectID: subject, title: EduPageJSON.name(event["p_meno"]) ?? "", valueHundredths: $0,
-                                                weightHundredths: weight, date: date) }
+            let grade = value.flatMap { value in weight.map { SchoolGrade(externalID: id, subjectID: subject, title: EduPageJSON.name(event["p_meno"]) ?? "", valueHundredths: value,
+                                                weightHundredths: $0, date: date) } }
             guard let grade, Grade.valueRange.contains(grade.valueHundredths), Grade.weightRange.contains(grade.weightHundredths) else {
                 leftOut += 1; continue
             }
@@ -217,7 +217,7 @@ public enum EduPageGrades {
         let head = text.prefix { $0 != " " && $0 != "(" }.replacingOccurrences(of: ",", with: ".")
         guard !head.isEmpty, head.allSatisfy({ $0.isASCII && ($0.isNumber || $0 == ".") }), head.filter({ $0 == "." }).count <= 1,
               head.first != ".", head.last != ".", head.count <= 9, let number = Double(head) else { return nil }
-        return Int((number * 100).rounded())
+        return SchoolNumber.rounded(number * 100)
     }
 }
 

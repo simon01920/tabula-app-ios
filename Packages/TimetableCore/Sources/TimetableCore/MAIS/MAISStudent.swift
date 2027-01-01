@@ -138,7 +138,7 @@ public enum MAISStudentReader {
             }
             let subject = subjectFor(name: name, code: cell(.code))
             subjects[subject.externalID] = subjects[subject.externalID] ?? subject
-            let credits = Double(cell(.credits).replacingOccurrences(of: ",", with: ".")).map { Int(($0 * 100).rounded()) }
+            let credits = SchoolNumber.double(cell(.credits).replacingOccurrences(of: ",", with: ".")).flatMap { SchoolNumber.rounded(min(max($0, 0), 1000) * 100) }
             var id = [subject.externalID, date.isoString, cell(.attempt)].joined(separator: "|")
             ids[id, default: 0] += 1
             if ids[id]! > 1 { id += "#\(ids[id]!)" }
