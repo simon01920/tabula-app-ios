@@ -415,6 +415,11 @@ struct EduPageFixtureTests {
     }
 
     @Test func publishedToPreview() async throws {
+        // A pasted full address works as well as the name alone.
+        var pasted = steps(.published)
+        pasted.flow.schoolInput = " https://\(EduPageFixtureWire.school).edupage.org/timetable/view.php?num=1#x "
+        try await pasted.openSchool(today: today)
+        #expect(pasted.flow.step == .chooseClass && pasted.flow.school?.subdomain == EduPageFixtureWire.school)
         var steps = steps(.published)
         try await steps.openSchool(today: today)
         #expect(steps.flow.step == .chooseClass && steps.flow.classes.count == 6)

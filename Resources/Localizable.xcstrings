@@ -56785,6 +56785,90 @@
         }
       }
     },
+    "edupage.school.where" : {
+      "comment" : "EduPage school page footer: where a pupil finds the school's EduPage address; a pasted full address is accepted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Můžete vložit i celou adresu. Najdete ji v adresním řádku prohlížeče, když otevřete EduPage své školy, nebo na webu školy."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du kannst auch die ganze Adresse einfügen. Du findest sie in der Adressleiste des Browsers, wenn du das EduPage deiner Schule öffnest, oder auf der Website der Schule."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can also paste the whole address. You find it in your browser's address bar when you open your school's EduPage, or on your school's website."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous pouvez aussi coller l’adresse complète. Vous la trouvez dans la barre d’adresse du navigateur lorsque vous ouvrez l’EduPage de votre école, ou sur le site de l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A teljes címet is beillesztheted. Megtalálod a böngésző címsorában, amikor megnyitod az iskolád EduPage-oldalát, vagy az iskola honlapján."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アドレス全体を貼り付けることもできます。学校の EduPage をブラウザで開いたときのアドレスバー、または学校のウェブサイトで確認できます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Możesz też wkleić cały adres. Znajdziesz go w pasku adresu przeglądarki po otwarciu EduPage swojej szkoły albo na stronie szkoły."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poți lipi și adresa completă. O găsești în bara de adrese a browserului când deschizi EduPage-ul școlii tale sau pe site-ul școlii."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Môžete vložiť aj celú adresu. Nájdete ju v paneli s adresou prehliadača, keď otvoríte EduPage svojej školy, alebo na webe školy."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Можете да налепите и целу адресу. Налази се у траци за адресу прегледача када отворите EduPage своје школе, или на сајту школе."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Možete da nalepite i celu adresu. Nalazi se u traci za adresu pregledača kada otvorite EduPage svoje škole, ili na sajtu škole."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Можна також вставити повну адресу. Її видно в адресному рядку браузера, коли ви відкриваєте EduPage своєї школи, або на сайті школи."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "也可以粘贴完整地址。在浏览器中打开你学校的 EduPage 时可在地址栏看到，或在学校网站上找到。"
+          }
+        }
+      }
+    },
     "edupage.settings.account" : {
       "comment" : "EduPage Settings: row label of the signed-in account.",
       "extractionState" : "manual",

@@ -262,6 +262,7 @@ private struct EduPageSchoolPage: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("edupage.school.footer")
+                    Text("edupage.school.where")
                     Text("edupage.school.otherCountries")
                     Text("edupage.notAffiliated")
                 }
