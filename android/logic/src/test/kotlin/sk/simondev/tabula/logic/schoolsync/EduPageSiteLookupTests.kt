@@ -29,23 +29,23 @@ class EduPageSiteLookupTests {
     private val String.isEduPage get() = endsWith(".edupage.org")
 
     @Test fun whatTheFieldAccepts() {
-        site("skolka.sk")?.host shouldBe "skolka.sk"
-        site(" https://www.Skolka.sk/rozvrh?x=1#a ")?.host shouldBe "www.skolka.sk"
-        site("gymnazium.mesto.edu.sk")?.host shouldBe "gymnazium.mesto.edu.sk"
+        site("skolka.example")?.host shouldBe "skolka.example"
+        site(" https://www.Skolka.example/rozvrh?x=1#a ")?.host shouldBe "www.skolka.example"
+        site("gymnazium.mesto.edu.example")?.host shouldBe "gymnazium.mesto.edu.example"
         // EduPage names and addresses are not websites (they connect directly).
         for (direct in listOf("skolka", "skolka.edupage.org", "edupage.org", "https://skolka.edupage.org/x")) site(direct) shouldBe null
         // Never an IP address, a local name, a port, a user, another scheme or a non-ASCII host.
         for (hostile in listOf(
-            "192.168.1.1", "10.0.0.1/x", "[::1]", "https://[::1]/", "localhost", "printer.local", "nas.lan", "skolka.sk:8443", "user@skolka.sk", "ftp://skolka.sk",
-            "file:///etc/passwd", "škola.sk", "ѕkolka.sk", "-bad.sk", "bad-.sk", "a..sk", "skolka.s", "skolka.123", "skol ka.sk", "", "a".repeat(64) + ".sk",
+            "192.168.1.1", "10.0.0.1/x", "[::1]", "https://[::1]/", "localhost", "printer.local", "nas.lan", "skolka.example:8443", "user@skolka.example", "ftp://skolka.example",
+            "file:///etc/passwd", "škola.example", "ѕkolka.example", "-bad.example", "bad-.example", "a..sk", "skolka.s", "skolka.123", "skol ka.example", "", "a".repeat(64) + ".sk",
         )) expect(site(hostile) == null, hostile)
     }
 
     @Test fun guessesFromTheHost() {
         fun guesses(input: String) = EduPageSiteLookup.guesses(site(input)!!).map { it.subdomain }
-        guesses("www.spos-nove.sk") shouldBe listOf("spos-nove")
-        guesses("gymnazium.edu.sk") shouldBe listOf("gymnazium")   // generic second levels are skipped
-        guesses("zs.obec.sk") shouldBe listOf("obec", "zs")   // at most two, closest to the top-level domain first
+        guesses("www.skola-nova.example") shouldBe listOf("skola-nova")
+        guesses("gymnazium.edu.example") shouldBe listOf("gymnazium")   // generic second levels are skipped
+        guesses("zs.obec.example") shouldBe listOf("obec", "zs")   // at most two, closest to the top-level domain first
         guesses("www.edupage.example") shouldBe emptyList()   // EduPage's own name is never a school
     }
 
@@ -78,8 +78,8 @@ class EduPageSiteLookupTests {
 
     /** The guess is confirmed by EduPage's own redirect to the school's site: one request, nothing else fetched. */
     @Test fun guessConfirmedByTheRedirect() = runTest {
-        val wire = sites { host, path -> if (host == "skolka.edupage.org" && path == "/") status(302, "https://www.skolka.sk/") else status(404) }
-        find("skolka.sk", wire).let { expect(it.names == listOf("skolka") && it.isConfirmed) }
+        val wire = sites { host, path -> if (host == "skolka.edupage.org" && path == "/") status(302, "https://www.skolka.example/") else status(404) }
+        find("skolka.example", wire).let { expect(it.names == listOf("skolka") && it.isConfirmed) }
         wire.requests.size shouldBe 1
         expect(wire.requests.all { it.method == "GET" && it.body == null && it.headers.isEmpty() && it.url.startsWith("https://") })
     }
@@ -88,53 +88,53 @@ class EduPageSiteLookupTests {
     @Test fun fromTheHomePage() = runTest {
         val two = sites { host, _ ->
             when (host) {
-                "www.skupina.sk" -> answer("""<a href="https://prva.edupage.org">1</a> <a href="https://druha.edupage.org">2</a> tretia.edupage.org""")
-                "prva.edupage.org", "druha.edupage.org" -> status(302, "https://skupina.sk/")
+                "www.skupina.example" -> answer("""<a href="https://prva.edupage.org">1</a> <a href="https://druha.edupage.org">2</a> tretia.edupage.org""")
+                "prva.edupage.org", "druha.edupage.org" -> status(302, "https://skupina.example/")
                 else -> status(404)
             }
         }
-        find("www.skupina.sk", two).names shouldBe listOf("prva", "druha")
-        val one = sites { host, _ -> if (host == "www.jedna.sk") answer("""<a href="https://inemeno.edupage.org">Rozvrh</a>""") else status(404) }
-        find("www.jedna.sk", one).let { expect(it.names == listOf("inemeno") && !it.isConfirmed) }
-        val unconfirmed = sites { host, _ -> if (host == "www.dve.sk") answer("a.edupage.org b.edupage.org") else status(404) }
-        find("www.dve.sk", unconfirmed).names shouldBe emptyList()
+        find("www.skupina.example", two).names shouldBe listOf("prva", "druha")
+        val one = sites { host, _ -> if (host == "www.jedna.example") answer("""<a href="https://inemeno.edupage.org">Rozvrh</a>""") else status(404) }
+        find("www.jedna.example", one).let { expect(it.names == listOf("inemeno") && !it.isConfirmed) }
+        val unconfirmed = sites { host, _ -> if (host == "www.dve.example") answer("a.edupage.org b.edupage.org") else status(404) }
+        find("www.dve.example", unconfirmed).names shouldBe emptyList()
         // The website's cookies never travel.
-        val cookies = sites { host, _ -> if (host == "www.jedna.sk") answer("inemeno.edupage.org", "id" to "x") else status(404) }
-        find("www.jedna.sk", cookies)
+        val cookies = sites { host, _ -> if (host == "www.jedna.example") answer("inemeno.edupage.org", "id" to "x") else status(404) }
+        find("www.jedna.example", cookies)
         expect(cookies.requests.all { it.headers.isEmpty() })
     }
 
     /** Redirects of the school's site: https, only within the typed domain (with or without www), at most three. */
     @Test fun homePageRedirectsStayOnTheSite() = runTest {
         val within = sites { host, path ->
-            if (host == "skolka.sk" && path == "/") status(301, "https://www.skolka.sk/home") else if (path == "/home") answer("inemeno.edupage.org") else status(404)
+            if (host == "skolka.example" && path == "/") status(301, "https://www.skolka.example/home") else if (path == "/home") answer("inemeno.edupage.org") else status(404)
         }
-        find("skolka.sk", within).names shouldBe listOf("inemeno")
+        find("skolka.example", within).names shouldBe listOf("inemeno")
         for (location in listOf(
-            "http://www.skolka.sk/", "https://127.0.0.1/", "https://router.local/", "https://skolka.sk:8443/", "https://u@skolka.sk/", "https://192.168.1.1.nip.io/",
-            "https://other.sk/", "https://sub.skolka.sk/", "https://edupage.org.evil.example/", "file:///etc/passwd", "mailto:a@skolka.sk", "::", null,
+            "http://www.skolka.example/", "https://127.0.0.1/", "https://router.local/", "https://skolka.example:8443/", "https://u@skolka.example/", "https://192.168.1.1.nip.io/",
+            "https://other.example/", "https://sub.skolka.example/", "https://edupage.org.evil.example/", "file:///etc/passwd", "mailto:a@skolka.example", "::", null,
         )) {
-            val away = sites { host, _ -> if (host.isEduPage) status(404) else if (host == "www.skolka.sk") status(302, location) else answer("evil.edupage.org") }
-            expect(find("www.skolka.sk", away).schools.isEmpty(), location)
-            expect(away.requests.all { it.host == "www.skolka.sk" || it.host.isEduPage }, location)
+            val away = sites { host, _ -> if (host.isEduPage) status(404) else if (host == "www.skolka.example") status(302, location) else answer("evil.edupage.org") }
+            expect(find("www.skolka.example", away).schools.isEmpty(), location)
+            expect(away.requests.all { it.host == "www.skolka.example" || it.host.isEduPage }, location)
         }
         val loop = sites { host, _ -> if (host.isEduPage) status(404) else status(302, "/again") }
-        find("www.skolka.sk", loop).names shouldBe emptyList()
+        find("www.skolka.example", loop).names shouldBe emptyList()
         loop.requests.count { !it.host.isEduPage } shouldBe 4
         // To its EduPage: that names the school, and is not followed.
-        val toEduPage = sites { host, _ -> if (host == "www.skolka.sk") status(302, "https://inemeno.edupage.org/login/?x=1") else status(404) }
-        find("www.skolka.sk", toEduPage).let { expect(it.names == listOf("inemeno") && !it.isConfirmed) }
+        val toEduPage = sites { host, _ -> if (host == "www.skolka.example") status(302, "https://inemeno.edupage.org/login/?x=1") else status(404) }
+        find("www.skolka.example", toEduPage).let { expect(it.names == listOf("inemeno") && !it.isConfirmed) }
         toEduPage.requests.filter { it.host == "inemeno.edupage.org" }.map { it.route } shouldBe listOf("/")
     }
 
     @Test fun aSiteThatCannotBeReadOrNeverAnswers() = runTest {
         val offline = sites { host, _ -> if (host.isEduPage) status(404) else throw IOException() }
-        runCatching { find("www.skolka.sk", offline) }.exceptionOrNull() shouldBe EduPageError.Unreachable
+        runCatching { find("www.skolka.example", offline) }.exceptionOrNull() shouldBe EduPageError.Unreachable
         val silent = FakeWire { awaitCancellation() }
-        runCatching { find("www.skolka.sk", silent) }.exceptionOrNull() shouldBe EduPageError.Unreachable
+        runCatching { find("www.skolka.example", silent) }.exceptionOrNull() shouldBe EduPageError.Unreachable
         currentTime shouldBe 30_000   // the limit for everything together
         var error: Throwable? = null
-        val search = launch { error = runCatching { find("www.skolka.sk", silent) }.exceptionOrNull() }
+        val search = launch { error = runCatching { find("www.skolka.example", silent) }.exceptionOrNull() }
         testScheduler.runCurrent()
         search.cancelAndJoin()
         expect(error is CancellationException && currentTime == 30_000L)
@@ -153,8 +153,8 @@ class EduPageSiteLookupTests {
         steps(Mode.published, EduPageFixtureWire.unconfirmedSite).also { it.openSchool(monday) }.found shouldBe
             EduPageSiteLookup.Found(listOf(sk.simondev.tabula.core.edupage.EduPageSchool.of(EduPageFixtureWire.school)), false)
         // Sign-in with a website in the school field: first the name is confirmed; no login request yet.
-        val wire = sites { host, _ -> if (host == "skolka.edupage.org") status(302, "https://www.skolka.sk/") else status(404) }
-        val signIn = connecting(wire, "www.skolka.sk")
+        val wire = sites { host, _ -> if (host == "skolka.edupage.org") status(302, "https://www.skolka.example/") else status(404) }
+        val signIn = connecting(wire, "www.skolka.example")
         signIn.keepsLogin = true
         signIn.signIn("alex", EduPageSecret("CANARY-password-1"))
         expect(signIn.found?.schools?.size == 1 && signIn.flow.step == Step.School && signIn.login == null)

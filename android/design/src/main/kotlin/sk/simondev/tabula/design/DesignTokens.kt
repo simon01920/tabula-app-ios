@@ -69,6 +69,8 @@ val Color.Companion.separator: Color
     }
 /** `.tertiarySystemFill`: segmented control, stepper, date field; `.quaternary` as a fill in the Swift code. */
 val Color.Companion.fill: Color @Composable @ReadOnlyComposable get() = pick(0x1F767680, 0x3D767680)
+/** A quiet label on [fill] that stays readable (4.5:1 and more on bars, cards and pages): the disabled prominent button. Darker than [pencil]. */
+val Color.Companion.onFill: Color @Composable @ReadOnlyComposable get() = pick(0xFF5F5F63, 0xFFA1A1A6)
 val Color.Companion.quaternaryFill: Color @Composable @ReadOnlyComposable get() = pick(0x14747480, 0x2E767680)
 val Color.Companion.systemGray: Color get() = Color(0xFF8E8E93)
 /** `.bar`: banners and bottom bars. */

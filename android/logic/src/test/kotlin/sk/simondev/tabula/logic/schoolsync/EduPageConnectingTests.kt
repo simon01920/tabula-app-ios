@@ -169,7 +169,7 @@ class EduPageConnectingTests {
                 path == "/login/mauth" -> answer(users("CANARY-session-1", factor = true))
                 "akcia=getToken" in path -> answer("""{"token":"CANARY-token-1"}""")
                 "akcia=login" in path && polls == 0 -> answer("""{"status":"OK","need2fa":"1"}""", "PHPSESSID" to "CANARY-session-2")
-                path == "/login/twofactor" -> answer("""<script>var props = {"deviceNames":["Phone"],"email":"p***@x.sk"};</script>""")
+                path == "/login/twofactor" -> answer("""<script>var props = {"deviceNames":["Phone"],"email":"p***@x.example"};</script>""")
                 "checkIfConfirmed" in path -> answer(if (++polls < 3) """{"status":"wait"}""" else """{"status":"ok","data":"CANARY-2fa-1"}""")
                 "akcia=login" in path -> answer("""{"status":"OK"}""")
                 else -> status(404)
@@ -178,7 +178,7 @@ class EduPageConnectingTests {
         val steps = connecting(wire)
         steps.keepsLogin = true   // "Stay signed in" on: the password is handed over at the end
         steps.signIn("pupil", password)
-        steps.flow.step shouldBe Step.SecondFactor(EduPageSignIn.SecondFactor(listOf("Phone"), "p***@x.sk"))
+        steps.flow.step shouldBe Step.SecondFactor(EduPageSignIn.SecondFactor(listOf("Phone"), "p***@x.example"))
         wire.requests[1].cookie shouldBe null   // the web login starts without the mobile login's session
         steps.waitForConfirmation()
         expect(steps.flow.step == Step.ChooseParts && polls == 3 && steps.error == null)
@@ -214,7 +214,7 @@ class EduPageConnectingTests {
             when {
                 it.route == "/login/mauth" -> answer(users("CANARY-session-1", factor = true))
                 "akcia=getToken" in it.route -> answer("""{"token":"t"}""")
-                it.route == "/login/twofactor" -> answer("""var props = {"deviceNames":[],"email":"p***@x.sk"};""")
+                it.route == "/login/twofactor" -> answer("""var props = {"deviceNames":[],"email":"p***@x.example"};""")
                 "akcia=login" in it.route -> String(it.body!!).let { body ->
                     if ("t2fasec" !in body) answer("""{"status":"OK","need2fa":"1"}""")
                     else if ("111111" in body) answer("""{"status":"error","error":"wrong password"}""") else answer("""{"status":"OK","session":"CANARY-session-3"}""")
@@ -236,7 +236,7 @@ class EduPageConnectingTests {
         val before = connecting(silent)
         val steps = listOf<suspend (EduPageConnecting) -> Unit>(
             { it.openSchool(monday) }, { it.signIn("n", password) },
-            { it.flow = it.flow.withSchoolInput("www.skolka.sk"); it.openSchool(monday) },
+            { it.flow = it.flow.withSchoolInput("www.skolka.example"); it.openSchool(monday) },
         )
         for (step in steps) {
             val copy = before.copy()

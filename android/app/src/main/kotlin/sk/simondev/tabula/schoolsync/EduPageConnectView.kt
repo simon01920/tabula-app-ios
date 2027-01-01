@@ -12,8 +12,10 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -108,7 +110,6 @@ private class Bar(val leading: (@Composable () -> Unit)?, val trailing: (@Compos
 @Composable
 private fun SchoolPage(model: EduPageConnectModel, page: Step?, bar: Bar, onFinish: (EduPageFinish) -> Unit) {
     val focus = LocalFocusManager.current
-    val view = LocalView.current
     val field = remember { FocusRequester() }
     var isExplained by remember { mutableStateOf(false) }
     // The result for the address as it is typed: Continue takes the one school, waits for a choice among several, and never repeats the same search.
@@ -117,13 +118,7 @@ private fun SchoolPage(model: EduPageConnectModel, page: Step?, bar: Bar, onFini
         focus.clearFocus()
         if (found == null) model.openSchool(page) else found.schools.singleOrNull()?.let { model.choose(it, page) }
     }
-    val spoken = if (found == null) null else if (found.schools.isEmpty()) "${l10n("edupage.lookup.none.header")}. ${l10n("edupage.lookup.none")}"
-    else (listOf(l10n("edupage.lookup.found.header")) + found.schools.map { it.host }).joinToString(", ")
-    LaunchedEffect(found) {
-        if (spoken == null) return@LaunchedEffect
-        focus.clearFocus()
-        view.announceForAccessibility(spoken)
-    }
+    LaunchedEffect(found) { if (found != null) focus.clearFocus() }
     LaunchedEffect(Unit) { if (model.flow.schoolInput.isEmpty()) field.requestFocus() }
 
     // No country picker: every EduPage school, in Slovakia and in Czechia, is `<school>.edupage.org`. "How It Works" names the countries.
@@ -162,10 +157,15 @@ private fun plainKeyboard(type: KeyboardType, action: ImeAction) = KeyboardOptio
 @Composable
 private fun FoundSchools(model: EduPageConnectModel, page: Step?, onFinish: ((EduPageFinish) -> Unit)?) {
     val found = model.steps.found ?: return
-    if (found.schools.isEmpty()) Section(l10n("edupage.lookup.none.header")) {
+    /** TalkBack reads the whole result when it appears. */
+    @Composable fun Header(title: String, rest: List<String>) = Text(title, Modifier.semantics {
+        liveRegion = LiveRegionMode.Polite
+        contentDescription = (listOf(title) + rest).joinToString(", ")
+    })
+    if (found.schools.isEmpty()) Section(headerContent = { Header(l10n("edupage.lookup.none.header"), listOf(l10n("edupage.lookup.none"))) }) {
         Text(l10n("edupage.lookup.none"))
         if (onFinish != null) PhotoInstead(onFinish)
-    } else Section(l10n("edupage.lookup.found.header"), l10n("edupage.lookup.found.footer")) {
+    } else Section(headerContent = { Header(l10n("edupage.lookup.found.header"), found.schools.map { it.host }) }, footer = l10n("edupage.lookup.found.footer")) {
         for (school in found.schools) TapRow({ model.choose(school, page) }, enabled = !model.isWorking) {
             Label({ Icon("graduationcap", color = Color.ink) }) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
