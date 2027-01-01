@@ -14,6 +14,7 @@ import UIKit
 @Observable
 final class EduPageSync {
     struct Pending: Sendable {
+        let id = UUID()
         let result: EduPageRefresh.Result
     }
 
@@ -168,6 +169,7 @@ final class EduPageSync {
                 return nil
             }
         case .success(let result):
+            pending = nil   // a newer answer: an unanswered question must never be applied over it
             if let fresh = result.newSession { store.save(fresh, as: .session) }
             if result.passwordRefused { store.delete(.password) }
             let applied = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: current.previous, current: result.snapshot,
@@ -187,12 +189,15 @@ final class EduPageSync {
     /// catalog key of what went wrong, or `nil`.
     @discardableResult
     func applyPending() async -> String? {
-        await exclusively { await self.performApplyPending() }
+        let asked = pending?.id
+        return await exclusively { await self.performApplyPending(asked) }
     }
 
-    private func performApplyPending() async -> String? {
-        guard let pending, connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
-        self.pending = nil
+    /// `asked`: the answer pending when the user tapped. One that came in since was not what they agreed to.
+    private func performApplyPending(_ asked: UUID?) async -> String? {
+        guard connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
+        defer { self.pending = nil }
+        guard let pending, pending.id == asked else { return nil }   // a newer answer is in, or the next refresh asks again
         let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: connection?.previous, current: pending.result.snapshot,
                                                                               confirmed: true, today: model.today)))
         if result == .applied, !(await model.flushForSync()) { return EduPageConnection.Problem.refused.l10nKey }

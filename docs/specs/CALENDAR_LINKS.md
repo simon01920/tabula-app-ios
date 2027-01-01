@@ -48,6 +48,8 @@ calendar link import). Security: research `privacy/SECURITY_REQUIREMENTS.md` S1,
 - **401, 403, 404, 410** → "The link no longer works": the data stays, automatic refresh stops, Settings offers Replace Link and Remove.
 - Locked device in the background: the Keychain item and the protected file cannot be read; the refresh is skipped, not counted. In
   practice most background runs are skipped (RISKS #128).
+- A newer answer (also "nothing new") withdraws an unanswered question about a much smaller one; Apply Anyway applies only the
+  answer that was pending when it was tapped, else nothing. Same for EduPage.
 - The question about a much smaller answer is a UIKit alert on the topmost screen (also above a sheet); a screen in transition is
   waited for; the Replace Link sheet holds the question until it has closed; otherwise it waits for the next activation.
 

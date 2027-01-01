@@ -16,6 +16,7 @@ import UIKit
 final class CalendarLinkSync {
     /// A much smaller answer, waiting for Apply Anyway (memory only; kept until the user answers).
     struct Pending: Sendable {
+        let id = UUID()
         let snapshot: SchoolSnapshot
         /// The planner's `previous` (`ICSSchoolCalendarResult.plannerPrevious`).
         let previous: SchoolSnapshot?
@@ -127,12 +128,15 @@ final class CalendarLinkSync {
     /// catalog key of what went wrong, or `nil`.
     @discardableResult
     func applyPending() async -> String? {
-        await exclusively { await self.performApplyPending() }
+        let asked = pending?.id
+        return await exclusively { await self.performApplyPending(asked) }
     }
 
-    private func performApplyPending() async -> String? {
-        guard let pending, connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
-        self.pending = nil
+    /// `asked`: the answer pending when the user tapped. One that came in since was not what they agreed to.
+    private func performApplyPending(_ asked: UUID?) async -> String? {
+        guard connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
+        defer { self.pending = nil }
+        guard let pending, pending.id == asked else { return nil }   // a newer answer is in, or the next refresh asks again
         let result = Self.result(of: model.apply(.applySchoolSync(previous: pending.previous, current: pending.snapshot,
                                                                   confirmed: true, today: model.today)))
         if result == .applied, !(await model.flushForSync()) { return CalendarLinkProblem.refused.l10nKey }
@@ -218,12 +222,14 @@ final class CalendarLinkSync {
             persist(current)
             return problem.l10nKey
         case .unchanged(let etag, let lastModified):
+            pending = nil   // the school is back at what was applied: the open question is out of date
             current.succeeded(at: now, etag: etag, lastModified: lastModified, snapshot: nil)
         case .failed(let problem):
             current.failed(problem, at: now)
             persist(current)
             return problem.l10nKey
         case .content(let snapshot, let previous, let etag, let lastModified):
+            pending = nil   // a newer answer: an unanswered question must never be applied over it
             let result = Self.result(of: model.apply(.applySchoolSync(previous: previous, current: snapshot, today: model.today)))
             if result == .applied {
                 guard await model.flushForSync() else { return CalendarLinkProblem.refused.l10nKey }   // the next refresh repeats it
