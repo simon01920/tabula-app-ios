@@ -40,8 +40,9 @@ Use a Tabula build you got from the developer (TestFlight or a local install). I
 - [ ] C3 Tasks and Exams tabs: do the homework and tests have the right due dates? yes/no.
 - [ ] C4 Next day: open Tabula. Settings › School Connection › EduPage shows "Last Updated" today? yes/no. Any problem row?
 - [ ] C5 After how many days did Tabula say "You were signed out of EduPage. Sign in again."? ___ days (or "not yet after a week").
-- [ ] C6 Turn **Stay Signed In** on (Sign In again from the EduPage screen). When EduPage signs you out the next time, did Tabula sign
-      in again by itself? yes/no. (With a second factor it cannot and should ask you instead.)
+- [ ] C6 Settings › School Connection › EduPage › turn **Stay Signed In** on (it asks you to sign in once more). When EduPage signs you
+      out the next time, did Tabula sign in again by itself? yes/no. (With a second factor it cannot and should ask you instead.)
+      Then turn it **off** there: does the next sign-out ask you to sign in again (the saved password is gone)? yes/no.
 
 ## D. Parent account (only parents)
 - [ ] D1 With a parent account Tabula gets only the timetable for now (grades and homework are switched off on purpose: it cannot
@@ -53,5 +54,9 @@ Use a Tabula build you got from the developer (TestFlight or a local install). I
       timetable still there? yes/no.
 - [ ] E2 Remove Connection… › Delete Data from EduPage: is the EduPage timetable gone and your own homework still there? yes/no.
 - [ ] E3 Delete Tabula and install it again: School Connection shows "Connect EduPage" (you are signed out)? yes/no.
+
+Note: grades, homework and tests imported from EduPage become ordinary Tabula data on your phone, so they are part of iCloud sync
+(when it is on) and of Tabula's automatic backups, like the grades you enter yourself. Remove the connection with "Delete Data from
+EduPage" to take them out again.
 
 Send back only this list with ticks, numbers and yes/no. Thank you!

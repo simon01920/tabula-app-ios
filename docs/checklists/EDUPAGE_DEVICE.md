@@ -5,7 +5,8 @@ Use a school that publishes its timetable (see the research file `edupage.md`); 
 Every screen below also exists as a network-free DEBUG route on the made-up school `demo-school` (`-TabulaSeed secondary
 -TabulaScreen <route>`): `edupage.school`, `.not-found`, `.offline`, `.private`, `.nothing`, `.classes`, `.groups`, `.week`,
 `.preview`, `.sign-in`, `.wrong-password`, `.captcha`, `.second-factor`, `.accounts`, `.parts`, `.preview-signed-in`, `.connected`,
-`.connected-public`, `.problem-session`, `.problem-groups`, `.problem-private`, `.problem-paused`. In a seed run the real sheet
+`.connected-public`, `.problem-session`, `.problem-groups`, `.problem-private`, `.problem-paused`, `.problem-parts`,
+`.signed-in-private`. The routes only run with `-TabulaSeed` (they never write live data). In a seed run the real sheet
 (Settings › School Connection › Connect EduPage) also talks only to `demo-school`, whatever is typed.
 
 ## Connect a published timetable (no sign-in)
@@ -40,6 +41,14 @@ Every screen below also exists as a network-free DEBUG route on the made-up scho
 16. Delete the EduPage timetable in Timetables, refresh: "The timetable of this school connection was deleted…".
 17. (Only if it happens) the school changes its groups: "The groups of your class have changed…" and Choose Groups opens the
     groups page again.
+
+24. With a connection, Import Timetable › EduPage: "Already Connected to EduPage" with Open Settings (no second connection).
+25. Signed in, the grades page answers "signed out" (wait for a real expiry, or sign out on the EduPage website): the timetable is
+    still updated; the problem row says grades, homework and tests are not; Sign In is offered; automatic updates go on.
+26. Settings › EduPage › Stay Signed In off: the next expiry asks for the password again (the saved one is gone).
+27. Change Class while signed in: each grade appears once (the old class's copies go, a grade you changed stays).
+28. Back on the sign-in page: the password field is empty when you return. A new school name after Back starts at the class list.
+29. Lock the phone and wait for a background refresh: nothing changes and no problem row appears; unlocked and opened, it refreshes.
 
 ## Leave
 18. Remove Connection… › Keep Lessons: lessons stay, the section offers Connect EduPage again. In flight mode too.

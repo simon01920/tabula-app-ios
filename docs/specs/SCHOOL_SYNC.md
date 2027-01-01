@@ -188,6 +188,34 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
    lessons from the school: the timetable design has no place for them yet (no redesign in this step).
 7. Everything behind the sign-in carries a "Beta" badge (SS-2). The sign-in and second-factor pages are covered in the app switcher (S21).
 
+## 5a. Security requirements for EduPage (research `privacy/SECURITY_REQUIREMENTS.md`, state 2027-01-01)
+| # | State | How (code; test) |
+|---|---|---|
+| S1 | met | `EduPageURLSessionWire`: system certificate checks, no trust code, no pinning; validate bans ATS/cleartext exceptions and trust or web-view script code |
+| S2 | met | `EduPageSchool.owns` before every request and every redirect target (`EduPageClient`); `redirectsGoOnlyToTheSchoolsOwnHost` |
+| S3 | met, limit | the system follows no redirect; the client follows only to the school's own host, as GET without body, at most twice (RISKS #135) |
+| S4 | met | only `EduPageRequest` builders reach the wire; validate: only `EduPageURLSessionWire` and the DEBUG fixture implement `EduPageWire` |
+| S5 | met | one operation at a time (`EduPageSync.exclusively`, the connect sheet too), 250 ms between requests, 15 s / 30 s, 8 MB; one automatic sign-in per ended session, none after a refusal; `deadSessionSignsInAtMostOnce`, `wrongPasswordSendsOneRequestAndForgetsIt` |
+| S6 | met | `URLSessionConfiguration.tabula`; cookies per `EduPageClient`, in memory; `cookiesStayWithTheirClientAndGoOnlyToTheSchool` |
+| S7 | n/a | no web view for EduPage |
+| S8 | n/a | USOS |
+| S9 | met (device check open) | Keychain `WhenUnlockedThisDeviceOnly`, not synchronised, no access group (`EduPageStore`) |
+| S10 | met | name and password only with "Stay signed in" (off by default; Settings can turn it off, which deletes them); without it the password goes right after the sign-in; `passwordGoesAfterUse`, `keptLogin` |
+| S11 | met | no connection file at launch → every Keychain item of the service goes (`FileAtLaunch`) |
+| S12 | met | `EduPageSecret`; `EduPageWireRequest` prints without query and body; canary tests |
+| S13 | met (device check open) | fixed keys tested; complete protection, excluded from backup |
+| S14 | n/a | calendar links |
+| S15 | met | only `SchoolSnapshot`; `students`/`studentids` never decoded; parent accounts timetable only (SS-3) |
+| S16 | met | nothing in the EduPage code logs; error texts carry no data |
+| S17 | met | no dependency added |
+| S18 | met | no connection data in database, backups, exports; IDs only derived. Imported grades are ordinary data: in iCloud sync and backups like the user's own |
+| S19 | n/a | Android |
+| S20 | n/a | iCloud |
+| S21 | met (device check open) | secure field with `.password`; sign-in and second-factor pages covered when the scene is not active |
+| S22 | met | Sign Out and Remove delete the secrets at once, offline too, and cancel a running operation |
+| S23 | met | Keep or Delete; Delete clears grade and homework texts (planner) and removes the snapshot; the backup before Replace stays (CALENDAR_LINKS §7) |
+| S24, S25 | n/a | Tabula API |
+
 ## 7. Tests
 Fixtures from public answers are cut down and **anonymised** (no real teacher names, person IDs or school names; the repo is public); signed-in ones are written by hand from the shapes in §4.
 Core: school input, every decoder on damaged, missing, wrong-type and hostile data, groups, weeks, spans, changes, planner (property: applying a snapshot twice
