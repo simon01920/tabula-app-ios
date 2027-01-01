@@ -43,6 +43,35 @@ public struct SchoolSnapshot: Codable, Hashable, Sendable {
 }
 
 extension SchoolSnapshot {
+    /// **Store this as the next `previous`, never the bare answer.** This answer with what it did not read taken from `previous`
+    /// (same source and scope): a `nil` part is `previous`'s, and items of a read part dated on days it did not read (outside its
+    /// `range` or `dates`) stay, together with the subjects those items use. So the planner still knows them: one the user
+    /// deleted stays deleted and one the school withdrew is removed at the next read that covers it. The timetable is kept whole
+    /// when not read; a read one is taken as it is (its window holds every lesson the planner may still change: the past is frozen).
+    public func keepingUnread(from previous: SchoolSnapshot?) -> SchoolSnapshot {
+        guard let previous, previous.source == source, previous.scope == scope else { return self }
+        func keeping<Item>(_ new: SchoolPart<Item>?, _ old: SchoolPart<Item>?, _ id: (Item) -> String, _ date: (Item) -> LocalDate?) -> SchoolPart<Item>? {
+            guard var new else { return old }
+            let ids = Set(new.items.map(id))
+            new.items += (old?.items ?? []).filter { item in
+                guard !ids.contains(id(item)), let day = date(item) else { return false }
+                return !(new.range?.contains(day) ?? true) || !(new.dates?.contains(day) ?? true)
+            }
+            return new
+        }
+        var result = self
+        result.timetable = timetable ?? previous.timetable
+        result.changes = keeping(changes, previous.changes, \.externalID, \.date)
+        result.grades = keeping(grades, previous.grades, \.externalID, \.date)
+        result.tasks = keeping(tasks, previous.tasks, \.externalID, \.due)
+        result.exams = keeping(exams, previous.exams, \.externalID, \.date)
+        let used = Set((result.timetable?.lessons.map(\.subjectID) ?? []) + (result.changes?.items.compactMap(\.subjectID) ?? [])
+            + (result.grades?.items.map(\.subjectID) ?? []) + (result.tasks?.items.compactMap(\.subjectID) ?? [])
+            + (result.exams?.items.compactMap(\.subjectID) ?? []))
+        result.addSubjects(previous.subjects.filter { used.contains($0.externalID) })
+        return result
+    }
+
     /// Adds subjects not in the list yet (by `externalID`), e.g. those of grades read after the timetable.
     public mutating func addSubjects(_ more: [SchoolSubject]) {
         var known = Set(subjects.map(\.externalID))
