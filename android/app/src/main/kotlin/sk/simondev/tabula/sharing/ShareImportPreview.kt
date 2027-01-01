@@ -82,14 +82,7 @@ fun ShareImportPreview(
     }
 
     NavigationPage(title, leading = leading, bottomBar = {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
-            val wide = Modifier.fillMaxWidth().heightIn(min = 50.dp)
-            Button({ importShared(null) }, wide, ButtonStyle.BorderedProminent, enabled = canAdd && !model.isReadOnly && !isImporting) { Text(l10n("share.preview.add")) }
-            if (target != null) Button({ confirmingReplace = true }, wide, ButtonStyle.Bordered, enabled = !model.isReadOnly && !isImporting, destructive = true) {
-                Text(renderer.format("share.preview.replace", target.name), align = TextAlign.Center)
-            }
-            if (!canAdd && target != null) Text(renderer.format("share.preview.freeLimit", target.name), font = Font.footnote, color = Color.secondary, align = TextAlign.Center)
-        }
+        AddOrReplaceBar(target, canAdd, isReady = !model.isReadOnly && !isImporting, { importShared(null) }) { confirmingReplace = true }
     }) {
         Form {
             if (keepUpToDate != null) CalendarLinkKeepSection(false, keepUpToDate)
@@ -137,3 +130,16 @@ fun ShareImportPreview(
         l10n("share.import.error.title"), problemKey != null, { problemKey = null }, problemKey?.let { l10n(it) }, listOf(AlertAction(l10n("editor.warnings.ok"))),
     )
 }
+
+/** "Add as New Timetable", "Replace “…”" and why the free limit leaves only the second ([canAdd] false): the bottom bar of every import preview. */
+@Composable
+fun AddOrReplaceBar(target: Timetable?, canAdd: Boolean, isReady: Boolean, add: () -> Unit, replace: () -> Unit) =
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
+        val renderer = appModel.renderer
+        val wide = Modifier.fillMaxWidth().heightIn(min = 50.dp)
+        Button(add, wide, ButtonStyle.BorderedProminent, enabled = isReady && canAdd) { Text(l10n("share.preview.add")) }
+        if (target != null) Button(replace, wide, ButtonStyle.Bordered, enabled = isReady, destructive = true) {
+            Text(renderer.format("share.preview.replace", target.name), align = TextAlign.Center)
+        }
+        if (!canAdd && target != null) Text(renderer.format("share.preview.freeLimit", target.name), font = Font.footnote, color = Color.secondary, align = TextAlign.Center)
+    }

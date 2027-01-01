@@ -39,6 +39,7 @@ import sk.simondev.tabula.logic.schoolsync.CalendarLinkGuide
 import sk.simondev.tabula.logic.schoolsync.schoolSyncReplaceImpact
 import sk.simondev.tabula.logic.theme.AppSymbol
 import sk.simondev.tabula.settings.startSafely
+import sk.simondev.tabula.sharing.AddOrReplaceBar
 import java.util.Locale
 
 // Screens of calendar links that refresh by themselves (docs/specs/CALENDAR_LINKS.md §2, §3, §5, §7): the Keep Up to Date switch, the connection preview,
@@ -104,14 +105,7 @@ fun CalendarLinkConnectView(link: CalendarImport.Link, name: String, leading: (@
     }
 
     NavigationPage(l10n("import.approve.title"), leading = leading, bottomBar = {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
-            val wide = Modifier.fillMaxWidth().heightIn(min = 50.dp)
-            val isReady = snapshot != null && !model.isReadOnly && !isConnecting
-            Button({ connect(null) }, wide, ButtonStyle.BorderedProminent, enabled = isReady && canAdd) { Text(l10n("share.preview.add")) }
-            if (target != null) Button({ confirmingReplace = true }, wide, ButtonStyle.Bordered, enabled = isReady, destructive = true) {
-                Text(renderer.format("share.preview.replace", target.name), align = TextAlign.Center)
-            }
-        }
+        AddOrReplaceBar(target, canAdd, isReady = snapshot != null && !model.isReadOnly && !isConnecting, { connect(null) }) { confirmingReplace = true }
     }) {
         Form {
             CalendarLinkKeepSection(true, onKeepUpToDate)
@@ -243,18 +237,19 @@ fun SettingsSchoolConnectionView() {
     var confirmingRemove by remember { mutableStateOf(false) }
     var problemKey by remember { mutableStateOf<String?>(null) }
     fun remove(deleteLessons: Boolean) { scope.launch { problemKey = sync.remove(deleteLessons) } }
+    suspend fun refresh() { problemKey = sync.refresh(manual = true) }
 
     NavigationPage(l10n("settings.schoolConnection.title"), TitleMode.Large) {
         val current = connection
         val form = @Composable {
             Form {
                 Section(l10n("import.calendar.link"), l10n(if (current == null) "calendarLink.settings.empty.footer" else "calendarLink.settings.footer")) {
-                    if (current != null) ConnectionRows(current, { replacingLink = true }) { confirmingRemove = true }
+                    if (current != null) ConnectionRows(current, { scope.launch { refresh() } }, { replacingLink = true }) { confirmingRemove = true }
                     else ButtonRow(l10n("calendarLink.settings.add"), { adding = true }, icon = "link.badge.plus", enabled = !model.isReadOnly && model.database != null)
                 }
             }
         }
-        if (current == null) form() else Refreshable({ sync.refresh(manual = true) }, form)
+        if (current == null) form() else Refreshable(::refresh, form)
     }
     Sheet(adding, { adding = false }) { PhotoImportView(enteringLink = true, keepsUpToDate = true) }
     Sheet(replacingLink, { replacingLink = false }) { CalendarLinkReplaceSheet() }
@@ -274,11 +269,9 @@ fun SettingsSchoolConnectionView() {
 }
 
 @Composable
-private fun ConnectionRows(connection: CalendarLinkConnection, onReplaceLink: () -> Unit, onRemove: () -> Unit) {
+private fun ConnectionRows(connection: CalendarLinkConnection, onRefresh: () -> Unit, onReplaceLink: () -> Unit, onRemove: () -> Unit) {
     val model = appModel
-    val sync = LocalServices.current.calendarLinks
-    val scope = rememberCoroutineScope()
-    val isRefreshing by sync.isRefreshing.collectAsStateWithLifecycle()
+    val isRefreshing by LocalServices.current.calendarLinks.isRefreshing.collectAsStateWithLifecycle()
     LabeledContent(l10n("calendarLink.connect.from"), connection.host)
     connection.group?.let { LabeledContent(l10n("calendarLink.connect.group"), it) }
     connection.lastSuccess?.let { last ->
@@ -288,7 +281,7 @@ private fun ConnectionRows(connection: CalendarLinkConnection, onReplaceLink: ()
     connection.problem?.let { Label(l10n(it.l10nKey), AppSymbol.warning, iconColor = Color.correction) }
     if (connection.failures >= CalendarLinkPolicy.maxFailures) Label(l10n("calendarLink.settings.paused"), AppSymbol.info)
     val canRefresh = !isRefreshing && !model.isReadOnly
-    TapRow({ scope.launch { sync.refresh(manual = true) } }, enabled = canRefresh) {
+    TapRow(onRefresh, enabled = canRefresh) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
             Label(l10n("calendarLink.settings.refresh"), "arrow.clockwise", Modifier.weight(1f), color = if (canRefresh) Color.ink else Color.tertiary)
             if (isRefreshing) ProgressView()

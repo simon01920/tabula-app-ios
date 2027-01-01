@@ -307,6 +307,10 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
   - Operations run to their end when the screen that started them closes. Only the request is cut by Remove.
   - The question about a much smaller answer is the app's own alert above every sheet, so nothing has to wait for a sheet to close. A later answer that
     is fine, or the next question, takes the place of an unanswered one.
+  - Apply Anyway applies only the answer that waited at the tap; one replaced meanwhile by a newer answer is dropped without an error.
+  - Errors of Refresh Now and of pulling down are shown in an alert.
+  - Known limit: a 304 ("not changed") keeps the lessons as they were read before. After an app update that reads calendars better, or another app
+    language, the new reading comes with the next change of the calendar, or at once with Replace Link and the same link.
   - The background part is in the reminders' worker, after the reminders. Android decides when it runs.
   - "No Results" of the search is our own text (`system.noResults`); iOS brings its own.
 - Screenshot routes (debug builds): `settings.school-connection`, `calendar-link.guide`, `import.calendar-link`, `calendar-link.keep`, `calendar-link.connect`,
