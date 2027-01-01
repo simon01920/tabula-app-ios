@@ -366,6 +366,21 @@ class EduPageSyncTests {
         phone.lessons + phone.pastLessons shouldBe 1
     }
 
+    /** Connected again after Remove, with Keep or Delete: everything is there, once. The same after signing out with Delete and in again. */
+    @Test fun connectingAgainBringsEverythingOnce() {
+        for (deletes in listOf(false, true, true)) Phone().run {
+            connect(signsIn = false) shouldBe null
+            expect(lessons == 29 && grades == 1 && homework == 1, "$deletes $lessons $grades $homework")
+            refresh() shouldBe null
+            hours(24)
+            signOut(deleteData = true)
+            expect(grades == 0 && homework == 0)
+            connect(signsIn = false) shouldBe null
+            expect(lessons == 29 && grades == 1 && homework == 1, "after signing out: $lessons $grades $homework")
+            remove(deleteLessons = deletes) shouldBe null
+        }
+    }
+
     /** A switch moved while a refresh runs is not undone by it. */
     @Test fun aSwitchDuringARefreshStays() = runBlocking<Unit> {
         val phone = Phone()

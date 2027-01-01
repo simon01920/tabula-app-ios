@@ -103,7 +103,7 @@ class EduPageSync(
             val before = connectionFlow.value
             val scope = EduPageBase.scope(result.school, result.selection.className)
             val isSame = before?.scope == scope
-            val previous = if (isSame) before.previous else null
+            val previous = previousForConnecting(if (isSame) before.previous else null, result.snapshot, host.database)
             // The automatic copy comes first; no copy → nothing is replaced (same rule as the share import).
             if (replacing != null && !host.backUp(backupLabel)) return@run "settings.backup.error.copyFailed"
             if (!sheet.isActive) return@run null

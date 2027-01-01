@@ -314,6 +314,8 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
   - Known limit: a 304 ("not changed") keeps the lessons as they were read before. After an app update that reads calendars better, or another app
     language, the new reading comes with the next change of the calendar, or at once with Replace Link and the same link.
   - Delete Lessons takes every lesson of the link, past ones and those an older answer brought too (`deleteSchoolData`). iOS only ends them yesterday.
+  - The same link or class connected again after Delete brings everything back (`previousForConnecting`). On iOS the timetable stays empty then, because the
+    planner takes the deleted lessons for the user's wish.
   - The background part is in the reminders' worker, after the reminders. Android decides when it runs.
   - "No Results" of the search is our own text (`system.noResults`); iOS brings its own.
 - Screenshot routes (debug builds): `settings.school-connection`, `calendar-link.guide`, `import.calendar-link`, `calendar-link.keep`, `calendar-link.connect`,

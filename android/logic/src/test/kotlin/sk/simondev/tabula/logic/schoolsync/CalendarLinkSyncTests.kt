@@ -368,6 +368,10 @@ class CalendarLinkSyncTests {
         expect(phone.lessons.isEmpty() && files().isEmpty() && !directory.exists())
         disk.lessons.count { !it.isDeleted } shouldBe SampleScenarios.secondary().database.lessons.count { !it.isDeleted }   // the user's own stay
         phone.remove(deleteLessons = true) shouldBe null   // already gone
+        // The same link again after Delete: the lessons are back, not an empty timetable.
+        phone.hours(-24 * 15)
+        phone.connect(algebra, physics) shouldBe null
+        phone.lessons shouldBe listOf("Algebra", "Fyzika")
     }
 
     // Store

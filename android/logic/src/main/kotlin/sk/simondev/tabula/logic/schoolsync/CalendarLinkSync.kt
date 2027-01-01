@@ -116,7 +116,8 @@ class CalendarLinkSync(
         if (!saved) return@run abandon("calendarLink.error.keychain")
         // The automatic copy comes first; no copy → nothing is replaced (same rule as the share import).
         if (replacing != null && !host.backUp(backupLabel)) return@run abandon("settings.backup.error.copyFailed")
-        val applied = host.apply(DatabaseMutation.applySchoolSync(previous, snapshot, replacing, confirmed = true, today = host.today))
+        val known = previousForConnecting(previous, snapshot, host.database)
+        val applied = host.apply(DatabaseMutation.applySchoolSync(known, snapshot, replacing, confirmed = true, today = host.today))
         if (applied != CalendarLinkApply.applied) return@run abandon("share.preview.error.apply")
         if (!host.flush() || !save(made)) return@run abandon("calendarLink.error.save")   // the lessons arrived once; they will not be updated
         connectionFlow.value = made
