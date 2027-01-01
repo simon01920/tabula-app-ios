@@ -1,5 +1,5 @@
 TABULA-BACKUP
-{"createdAt":1791879600000,"databaseByteCount":34948,"entityCounts":{"absence":7,"bellSchedule":0,"calendarBreak":1,"exam":3,"grade":6,"lesson":12,"reminderRule":4,"scheduleOverride":1,"settings":1,"subject":6,"task":5,"term":1,"timetable":1},"format":"tabula.backup","formatVersion":1,"schemaVersion":1,"sha256":"7208f4c080325ef7abe94e5116afa53b52c233af6dcb34e87f4b1a359f2c205a"}
+{"createdAt":1791879600000,"databaseByteCount":35173,"entityCounts":{"absence":7,"bellSchedule":0,"calendarBreak":1,"exam":3,"grade":6,"lesson":12,"reminderRule":4,"scheduleOverride":1,"settings":1,"subject":6,"task":5,"term":1,"timetable":1},"format":"tabula.backup","formatVersion":1,"schemaVersion":1,"sha256":"f9736c42de03e69b5f06be91764ea4169391987e0ede78dabeb0f1f369950627"}
 {
   "absences" : [
     {
@@ -885,6 +885,7 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.red"
       },
+      "creditsHundredths" : 600,
       "defaultBuilding" : "Корпус 3",
       "defaultTeacher" : "проф. Захарченко",
       "id" : "7AB00E10-0000-4000-8000-000000000007",
@@ -910,6 +911,7 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.yellow"
       },
+      "creditsHundredths" : 500,
       "defaultBuilding" : "Корпус 3",
       "defaultTeacher" : "доц. Левченко",
       "id" : "7AB00E10-0000-4000-8000-000000000008",
@@ -935,6 +937,8 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.teal"
       },
+      "creditsEarned" : true,
+      "creditsHundredths" : 600,
       "defaultBuilding" : "Корпус 3",
       "defaultTeacher" : "доц. Кузьменко",
       "id" : "7AB00E10-0000-4000-8000-000000000009",
@@ -960,6 +964,7 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.blue"
       },
+      "creditsHundredths" : 500,
       "defaultBuilding" : "Корпус 3",
       "defaultTeacher" : "проф. Остапенко",
       "id" : "7AB00E10-0000-4000-8000-00000000000A",
@@ -1010,6 +1015,8 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.brown"
       },
+      "creditsEarned" : true,
+      "creditsHundredths" : 300,
       "defaultBuilding" : "Корпус 3",
       "defaultTeacher" : "Поліщук В. А.",
       "id" : "7AB00E10-0000-4000-8000-00000000000C",

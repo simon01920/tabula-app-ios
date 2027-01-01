@@ -11,6 +11,7 @@ import sk.simondev.tabula.core.edupage.*
 import sk.simondev.tabula.core.imports.ICSImportError
 import sk.simondev.tabula.core.mais.*
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.*
 import sk.simondev.tabula.core.schoolsync.*
 import sk.simondev.tabula.core.support.*
 import sk.simondev.tabula.core.sync.*
@@ -78,6 +79,7 @@ class SchoolGoldenTests {
         }
         for ((name, from, to) in listOf(
             Triple("Own timetable", "\"code:KX/NEW\":0", "\"code:KX/NEW\":-1"), Triple("Own timetable", "Algebra (KX/ALG)", "Algebra (KX/ALG2)"), Triple("MAIS credits", "A (1.0)", "B (1.5)"),
+            Triple("Own credits", "\\\"hundredths\\\":350", "\\\"hundredths\\\":351"), Triple("Own credits", "\"credits\":3", "\"credits\":1"),
         )) expect(outcome(name, from, to) != outcome(name), "$from → $to")
     }
 
@@ -218,7 +220,9 @@ class SchoolGoldenTests {
                     val grades = answer("grades")?.let { AiS2.decodeGrades(it, sheet) }
                     val exams = answer("exams")?.let { AiS2.decodeExams(it, today) }
                     put("weekTerm", timetable?.weekTerm ?: "-")
-                    apply(AISSnapshot.make(person, "AiS2", timetable, grades = grades, exams = exams), phone, today)
+                    val read = AISSnapshot.make(person, "AiS2", timetable, grades = grades, exams = exams)
+                    put("carried", AISSnapshot.carryingCredits(read.snapshot, phone.previous))
+                    apply(read, phone, today)
                 }
                 "uis" -> {
                     val person = UIS.person(text("home")!!, AISUniversity.named("stuba")!!, text("stored"))
@@ -318,6 +322,9 @@ class SchoolGoldenTests {
                 "deleteGrade" -> listOf(nth(database.grades)?.let { DatabaseMutation.delete(it.id) })
                 "moveGrade" -> listOf(
                     nth(database.grades)?.let { grade -> nth(database.subjects.filter { it.timetableID == grade.timetableID })?.let { DatabaseMutation.upsert(grade.copy(subjectID = it.id)) } },
+                )
+                "typeCredits" -> listOf(
+                    nth(database.subjects)?.withCredits(listOf(null, SubjectCredits(600), SubjectCredits(600, true), SubjectCredits(450))[step["credits"].int()!!])?.let { DatabaseMutation.upsert(it) },
                 )
                 "editGrade" -> listOf(nth(database.grades)?.let { DatabaseMutation.upsert(it.copy(valueHundredths = 333)) })
                 "noteTask" -> listOf(nth(database.tasks)?.let { DatabaseMutation.upsert(it.copy(notes = "moja poznámka")) })
@@ -429,6 +436,14 @@ class SchoolGoldenTests {
             val data = database.encoded()
             put("sha", TabulaSHA256.hexDigest(data))
             put("errors", database.validate().count { it.severity == ValidationIssue.Severity.error })
+            // Totals and the credit-weighted average of each timetable with credits: earned, all, average (-1 = none), subjects left out.
+            val credits = database.timetables.mapNotNull { timetable ->
+                CreditSummary.totals(timetable.id, database)?.let { totals ->
+                    val average = CreditSummary.weightedAverage(database.grades.filter { !it.isDeleted && it.timetableID == timetable.id }, database.subjects)
+                    listOf(totals.earnedHundredths, totals.totalHundredths, average.averageHundredths ?: -1, average.leftOut)
+                }
+            }
+            if (credits.isNotEmpty()) put("credits", credits)
             out["database"] = TabulaJSON.parse(data)
         }
 

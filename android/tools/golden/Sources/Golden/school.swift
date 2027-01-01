@@ -226,7 +226,10 @@ private struct Runner {
             let grades = try answer("grades").map { try AiS2.decodeGrades($0, sheet: sheet) }
             let exams = try answer("exams").map { try AiS2.decodeExams($0, today: today) }
             out["weekTerm"] = timetable?.weekTerm ?? "-"
-            return try apply(.make(person: person, name: "AiS2", timetable: timetable, grades: grades, exams: exams), phone: id, today: today, step: step, out: out)
+            let read = AISSnapshot.make(person: person, name: "AiS2", timetable: timetable, grades: grades, exams: exams)
+            // What the app plans with: the credits of earlier years.
+            out["carried"] = try tree(AISConnection.carryingCredits(read.snapshot, from: phones[id]!.previous))
+            return try apply(read, phone: id, today: today, step: step, out: out)
         case "uis":
             let person = try UIS.person(inPage: step["home"] as! String, at: AISUniversity.named("stuba")!, stored: step["stored"] as? String)
             let timetable = try UIS.decodeTimetable(answer("timetable")!, weeks: weeks())
@@ -342,6 +345,12 @@ private struct Runner {
         case "deleteGrade": if let item = nth(database.grades) { mutations = [.delete(item.id)] }
         case "moveGrade":
             if var item = nth(database.grades), let subject = nth(database.subjects.filter { $0.timetableID == item.timetableID }) { item.subjectID = subject.id; mutations = [.upsert(item)] }
+        // The student types other credits, the same again, or none.
+        case "typeCredits":
+            if var item = nth(database.subjects) {
+                item.credits = [nil, SubjectCredits(hundredths: 600), SubjectCredits(hundredths: 600, earned: true), SubjectCredits(hundredths: 450)][(step["credits"] as! Int)]
+                mutations = [.upsert(item)]
+            }
         case "editGrade": if var item = nth(database.grades) { item.valueHundredths = 333; mutations = [.upsert(item)] }
         case "noteTask": if var item = nth(database.tasks) { item.notes = "moja poznámka"; mutations = [.upsert(item)] }
         case "noteExam": if var item = nth(database.exams) { item.topics = ["moja téma"]; mutations = [.upsert(item)] }
@@ -360,6 +369,14 @@ private struct Runner {
         let data = try database.encoded()
         out["sha"] = sha(data)
         out["errors"] = database.validate().filter { $0.severity == .error }.count
+        // Totals and the credit-weighted average of each timetable with credits: earned, all, average (-1 = none), subjects left out.
+        let credits = database.timetables.compactMap { timetable in
+            CreditSummary.totals(of: timetable.id, in: database).map { totals in
+                let average = CreditSummary.weightedAverage(of: database.grades.filter { !$0.isDeleted && $0.timetableID == timetable.id }, subjects: database.subjects)
+                return [totals.earnedHundredths, totals.totalHundredths, average.averageHundredths ?? -1, average.leftOut]
+            }
+        }
+        if !credits.isEmpty { out["credits"] = credits }
         if isFull { out["database"] = try JSONSerialization.jsonObject(with: data) }
     }
 
@@ -627,7 +644,7 @@ private struct Maker {
             } else {
                 input["studies"] = #"[{"id":101,"zapisneListy":[{"id":1,"akRok":"2025/2026"},{"id":2,"akRok":"2026/27"}]}]"#
                 input["timetable"] = Self.json(chance(2) ? shuffled(lessons) as Any : ["data": shuffled(lessons)])
-                input["grades"] = Self.json(["znamky": codes.prefix(int(0...4)).map { ["predmetSkratka": $0, "kredit": pick([0, 5, 2.5, "3,5"] as [Any]), "hodnotenieKod": pick(["A", "fx", "E"]), "hodnotenieDatum": "20.01.2027"] }])
+                input["grades"] = Self.json(["znamky": (codes.prefix(int(0...4)) + (chance(3) ? [codes[0]] : [])).map { ["predmetSkratka": $0, "kredit": pick([0, 5, 2.5, "3,5"] as [Any]), "hodnotenieKod": pick(["A", "fx", "E", "Z", "", NSNull()] as [Any]), "hodnotenieDatum": "20.01.2027"] }])
                 input["exams"] = Self.json(codes.prefix(int(0...4)).enumerated().map { ["id": $0.offset, "predmetSkratka": $0.element, "datumEn": "2027-01-1\($0.offset)", "cas": "8:00", "datumPrihlasenia": chance(3) ? NSNull() as Any : "x"] })
             }
             if step == 2 { try runner.run(["op": "merge", "phone": "B", "from": "A"]) }
@@ -663,13 +680,18 @@ private struct Maker {
 
     mutating func ownEdits(_ runner: inout Runner, phone: String) throws {
         for _ in 0..<int(0...2) {
-            let edit = pick(["renameSubject", "deleteSubject", "deleteGrade", "moveGrade", "moveGrade", "editGrade", "noteTask", "noteExam", "deleteExam", "save", "restore", "deleteTimetable", "tombstone"])
+            let edit = pick(["renameSubject", "deleteSubject", "deleteGrade", "moveGrade", "moveGrade", "editGrade", "noteTask", "noteExam", "deleteExam", "save", "restore", "deleteTimetable", "tombstone", "typeCredits", "typeCredits", "typeCredits"])
             if ["deleteTimetable", "tombstone", "restore"].contains(edit), !chance(3) { continue }
-            try runner.run(["op": "ownEdit", "phone": phone, "edit": edit, "at": int(0...9), "id": chance(2) ? firstTT : secondTT])
+            try runner.run(["op": "ownEdit", "phone": phone, "edit": edit, "at": int(0...9), "id": chance(2) ? firstTT : secondTT, "credits": int(0...3)])
         }
         if chance(6) {
             try runner.run(["op": "own", "phone": phone, "timetables": [], "subjects": [[subjectID(int(20...29)), chance(4) ? secondTT : firstTT, pick(Self.ownNames), chance(2) ? pick(Self.codes) : ""]]])
         }
+    }
+
+    /// The credits of a subject: mostly the same number, sometimes another, none, or one out of range.
+    mutating func credits(_ code: Int) -> SubjectCredits? {
+        chance(4) ? nil : SubjectCredits(hundredths: chance(6) ? pick([0, 250, 6000, 6001, -1]) : 300 + 50 * code, earned: chance(2))
     }
 
     /// Random answers (grades, homework, exams) into the own timetables of two phones that merge, with edits, deletions and removals.
@@ -690,8 +712,8 @@ private struct Maker {
                 SchoolExam(externalID: "e\(code)", subjectID: chance(5) ? nil : "code:" + Self.codes[code], title: "Skúška", kind: .final, date: start.adding(days: int(0...9)))
             }
             let used = Set(grades.map(\.subjectID) + tasks.compactMap(\.subjectID) + exams.compactMap(\.subjectID))
-            let subjects = shuffled(Self.codes.indices.filter { used.contains("code:" + Self.codes[$0]) || chance(6) })
-                .map { SchoolSubject(externalID: "code:" + Self.codes[$0], name: Self.codeNames[$0] + (chance(6) ? " 2" : ""), shortName: chance(6) ? "X" : nil) }
+            let subjects = shuffled(Self.codes.indices.filter { used.contains("code:" + Self.codes[$0]) || chance(3) })
+                .map { SchoolSubject(externalID: "code:" + Self.codes[$0], name: Self.codeNames[$0] + (chance(6) ? " 2" : ""), shortName: chance(6) ? "X" : nil, credits: credits($0)) }
             let days = LocalDateRange(start: start.adding(days: -3), end: start)
             let ahead = LocalDateRange(start: start, end: start.adding(days: 60))
             let snapshot = SchoolSnapshot(source: "mais", scope: studentScope, name: "MAIS", subjects: subjects, grades: chance(6) ? nil : SchoolPart(items: grades, range: chance(3) ? nil : days),
@@ -903,6 +925,42 @@ private func ownTimetable() throws -> Runner {
     return runner
 }
 
+/// Credits into the own timetable: filled, a corrected match, two school subjects on one, earned, a typed value, a second phone, removed, connected again.
+private func ownCredits() throws -> Runner {
+    var runner = Runner(isFull: true)
+    try runner.run(["op": "own", "timetables": [[firstTT, "Môj rozvrh"]],
+                    "subjects": [[subjectID(1), firstTT, "Algebra (KX/ALG)", ""], [subjectID(2), firstTT, "Dejiny", "KX/DEJ"], [subjectID(3), firstTT, "Šport", ""]]])
+    func into(_ phone: String, _ credits: [(String, Int, Bool)]?, _ more: Object = [:]) throws {
+        var step: Object = ["op": "into", "phone": phone, "today": "2027-01-10", "into": firstTT]
+        if let credits {
+            let day = LocalDate("2027-01-05")!
+            let value = SchoolSnapshot(
+                source: "mais", scope: studentScope, name: "MAIS",
+                subjects: credits.map { SchoolSubject(externalID: "code:" + $0.0, name: $0.0, credits: $0.1 < 0 ? nil : SubjectCredits(hundredths: $0.1, earned: $0.2)) },
+                grades: SchoolPart(items: [SchoolGrade(externalID: "g1", subjectID: "code:KX/ALG", title: "B", valueHundredths: 150, weightHundredths: 600, date: day),
+                                           SchoolGrade(externalID: "g2", subjectID: "code:KX/DEJ", title: "A", valueHundredths: 100, weightHundredths: 300, date: day)], range: nil),
+                exams: SchoolPart(items: []))
+            step["snapshot"] = String(decoding: try TabulaJSON.makeEncoder().encode(value), as: UTF8.self)
+        }
+        try runner.run(step.merging(more) { $1 })
+    }
+    let first = [("KX/ALG", 600, false), ("KX/DEJ", 350, false), ("KX/ONL", 200, true), ("KX/NIC", -1, false)]
+    try into("A", first)
+    try runner.run(["op": "merge", "phone": "B", "from": "A"])
+    try into("A", first, ["choices": ["code:KX/ALG": 2], "corrected": true])   // moves to Šport (or the made one: by ID)
+    try into("A", first, ["choices": ["code:KX/DEJ": 2], "corrected": true])   // both on one: they add up
+    try into("A", [("KX/ALG", 600, true), ("KX/DEJ", 350, true), ("KX/ONL", 200, true)])
+    try into("A", [("KX/ALG", -1, false), ("KX/DEJ", -1, false), ("KX/ONL", -1, false)])   // not read: nothing changes
+    try runner.run(["op": "ownEdit", "edit": "typeCredits", "at": 2, "credits": 3])
+    try into("A", [("KX/ALG", 500, true), ("KX/DEJ", 350, true), ("KX/ONL", 200, true)])
+    try into("B", first)   // a second phone without a last answer
+    try runner.run(["op": "merge", "phone": "B", "from": "A"])
+    try into("B", first)
+    try into("B", nil)
+    try into("B", first, ["connect": true, "forget": true])
+    return runner
+}
+
 func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     var scenarios: [Object] = []
     func add(_ name: String, _ runner: Runner) { scenarios.append(["name": name, "steps": runner.steps]) }
@@ -947,6 +1005,7 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     try exams.run(["op": "calendar", "today": "2027-02-16", "link": link, "ics": Maker.calendar([])])
     add("Calendar that ends with exams", exams)
     add("Own timetable", try ownTimetable())
+    add("Own credits", try ownCredits())
     var scopes = Runner(isFull: false)
     for link in links { try scopes.run(["op": "scope", "link": link]) }
     add("Scopes of links", scopes)

@@ -1,5 +1,5 @@
 TABULA-BACKUP
-{"createdAt":1791879600000,"databaseByteCount":34402,"entityCounts":{"absence":7,"bellSchedule":0,"calendarBreak":1,"exam":3,"grade":6,"lesson":12,"reminderRule":4,"scheduleOverride":1,"settings":1,"subject":6,"task":5,"term":1,"timetable":1},"format":"tabula.backup","formatVersion":1,"schemaVersion":1,"sha256":"8200175c9f9d5db71aa6c334daafcbebd3c0263c946f1c95174a6688ba34731d"}
+{"createdAt":1791879600000,"databaseByteCount":34627,"entityCounts":{"absence":7,"bellSchedule":0,"calendarBreak":1,"exam":3,"grade":6,"lesson":12,"reminderRule":4,"scheduleOverride":1,"settings":1,"subject":6,"task":5,"term":1,"timetable":1},"format":"tabula.backup","formatVersion":1,"schemaVersion":1,"sha256":"6ab001eaca52c4ec97ead3725f32324e3b681d07f2b9c87eddb1866caae44a78"}
 {
   "absences" : [
     {
@@ -885,6 +885,7 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.red"
       },
+      "creditsHundredths" : 600,
       "defaultBuilding" : "FIIT",
       "defaultTeacher" : "doc. RNDr. Kováč, PhD.",
       "id" : "7AB00E10-0000-4000-8000-000000000007",
@@ -910,6 +911,7 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.yellow"
       },
+      "creditsHundredths" : 500,
       "defaultBuilding" : "FIIT",
       "defaultTeacher" : "Mgr. Pekárová, PhD.",
       "id" : "7AB00E10-0000-4000-8000-000000000008",
@@ -935,6 +937,8 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.teal"
       },
+      "creditsEarned" : true,
+      "creditsHundredths" : 600,
       "defaultBuilding" : "FIIT",
       "defaultTeacher" : "Ing. Tomko, PhD.",
       "id" : "7AB00E10-0000-4000-8000-000000000009",
@@ -960,6 +964,7 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.blue"
       },
+      "creditsHundredths" : 500,
       "defaultBuilding" : "FIIT",
       "defaultTeacher" : "doc. Ing. Lacko, PhD.",
       "id" : "7AB00E10-0000-4000-8000-00000000000A",
@@ -1010,6 +1015,8 @@ TABULA-BACKUP
         "kind" : "key",
         "value" : "palette.classic.color.brown"
       },
+      "creditsEarned" : true,
+      "creditsHundredths" : 300,
       "defaultBuilding" : "FIIT",
       "defaultTeacher" : "Mgr. Rybárová",
       "id" : "7AB00E10-0000-4000-8000-00000000000C",

@@ -117,7 +117,10 @@ private fun Averages(grades: GradesModel, choose: (GradePeriod) -> Unit, openSub
 @Composable
 private fun CreditsLine(text: String, isEarned: Boolean) = Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
     Text(text, font = Font.footnote, color = Color.secondary)
-    if (isEarned) Label(l10n("grades.credits.earnedMark"), "checkmark.seal", font = Font.footnote, color = Color.secondary, iconColor = Color.secondary)
+    if (isEarned) Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon("checkmark.seal", font = Font.footnote, color = Color.secondary)
+        Text(l10n("grades.credits.earnedMark"), font = Font.footnote, color = Color.secondary)
+    }
 }
 
 @Composable
