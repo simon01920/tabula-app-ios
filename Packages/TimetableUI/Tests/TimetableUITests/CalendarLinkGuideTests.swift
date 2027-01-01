@@ -5,14 +5,35 @@ import Testing
 /// CALENDAR_LINKS §5: the "Find your university" list.
 @Suite("Calendar link guide")
 struct CalendarLinkGuideTests {
+    private func found(_ query: String) -> [String] {
+        CalendarLinkGuide.Country.allCases.flatMap { CalendarLinkGuide.universities(in: $0, matching: query) }.map { "\($0.name)|\($0.detail)" }
+    }
+
     @Test func searchIgnoresCaseAndAccentsAndNeedsEveryWord() {
-        #expect(CalendarLinkGuide.search("").count == CalendarLinkGuide.all.count)
-        #expect(CalendarLinkGuide.search("palackeho").map(\.id) == ["stag"])
-        #expect(CalendarLinkGuide.search("uniwersytet warszawski").map(\.id) == ["usos"])
-        #expect(CalendarLinkGuide.search("ELTE").map(\.id) == ["neptun"])
-        #expect(CalendarLinkGuide.search("komenskeho fmfi").map(\.id) == ["candle"])
-        #expect(CalendarLinkGuide.search("karlova").map(\.id) == ["sis"])
-        #expect(CalendarLinkGuide.search("warszawski brno").isEmpty)
+        #expect(found("palackeho") == ["Univerzita Palackého v Olomouci|UPOL · IS/STAG"])
+        #expect(found("uniwersytet warszawski") == ["Uniwersytet Warszawski|UW · USOS"])
+        #expect(found("ELTE") == ["Eötvös Loránd Tudományegyetem|ELTE · Neptun"])
+        #expect(found("komenskeho fmfi") == ["Univerzita Komenského v Bratislave, FMFI|UK · Candle"])
+        #expect(found("karlova") == ["Univerzita Karlova|UK · SIS"])
+        #expect(found("ambis") == ["AMBIS|IS MU"])
+        #expect(found("warszawski brno").isEmpty)
+    }
+
+    @Test func aCountryListsEachOfItsUniversitiesOnceByName() {
+        #expect(found("").count == CalendarLinkGuide.all.reduce(0) { $0 + $1.universities.count })
+        #expect(Set(found("")).count == found("").count)
+        for country in CalendarLinkGuide.Country.allCases {
+            let list = CalendarLinkGuide.universities(in: country)
+            #expect(!list.isEmpty && list.allSatisfy { $0.guide.country == country } && Set(list.map(\.id)).count == list.count)
+        }
+        #expect(CalendarLinkGuide.universities(in: .hu).map(\.name).first == "Budapesti Corvinus Egyetem")
+    }
+
+    @Test func theCountryIsSuggestedFromRegionThenLanguage() {
+        #expect(CalendarLinkGuide.Country.suggested(region: "CZ", language: "sk") == .cz)
+        #expect(CalendarLinkGuide.Country.suggested(region: "AT", language: "hu") == .hu)
+        #expect(CalendarLinkGuide.Country.suggested(region: "US", language: "en") == .sk)
+        #expect(CalendarLinkGuide.Country.suggested(region: nil, language: nil) == .sk)
     }
 
     @Test func everyGuideIsComplete() {

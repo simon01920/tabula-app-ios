@@ -78,7 +78,8 @@ file, so **every feed is treated as a window**, the safe choice:
   not brought back (`timetableDeleted` → Settings says so).
 
 ## 5. Find your university
-A short searchable list (system, the universities named in the research, menu path in that system's words, a help page only where the research
+The user picks the country (suggested from the device's region, else the app's language), then sees its universities by full name; a search
+looks in every country (owner's wish, 2027-01-01). The guide behind a university (its system, the universities named in the research, menu path in that system's words, a help page only where the research
 found one). Only what the research files document; nothing guessed. Other countries: "in the works".
 | Country | System | Path (research file) | Help page |
 |---|---|---|---|

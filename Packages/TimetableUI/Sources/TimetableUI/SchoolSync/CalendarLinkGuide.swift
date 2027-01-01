@@ -5,7 +5,16 @@ import Foundation
 
 public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
     /// Region codes; the screen names them with `Locale.localizedString(forRegionCode:)`.
-    public enum Country: String, CaseIterable, Sendable { case sk = "SK", cz = "CZ", pl = "PL", hu = "HU" }
+    public enum Country: String, CaseIterable, Sendable {
+        case sk = "SK", cz = "CZ", pl = "PL", hu = "HU"
+
+        /// The country shown first: the device's region, else the country of the app's language, else Slovakia.
+        public static func suggested(region: String?, language: String?) -> Country {
+            region.flatMap { Country(rawValue: $0.uppercased()) }
+                ?? ["sk": .sk, "cs": .cz, "pl": .pl, "hu": .hu][language?.lowercased() ?? ""]
+                ?? .sk
+        }
+    }
 
     public let id: String
     public let country: Country
@@ -20,20 +29,38 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
     public var stepKeys: [String] { (1...stepCount).map { "calendarLink.guide.\(id).step\($0)" } }
     public var noteKey: String? { hasNote ? "calendarLink.guide.\(id).note" : nil }
 
-    /// Every word of `query` is in the system's name or a university's name (case and accents ignored).
-    public func matches(_ query: String) -> Bool {
-        let words = Self.fold(query).split(separator: " ")
-        let text = Self.fold(([system] + universities).joined(separator: " "))
-        return words.allSatisfy { text.contains($0) }
+    /// One row of the list: a university and the guide of its system.
+    public struct University: Hashable, Sendable, Identifiable {
+        /// Without the abbreviation ("Uniwersytet Warszawski"); a name known only by its abbreviation stays as it is.
+        public let name: String
+        public let abbreviation: String?
+        public let guide: CalendarLinkGuide
+
+        public var id: String { guide.id + "|" + name }
+        /// "UW · USOS"
+        public var detail: String { [abbreviation, guide.system].compactMap(\.self).joined(separator: " · ") }
     }
 
     static func fold(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
     }
 
-    /// The guides that match `query` (all of them for an empty query), in country order.
-    public static func search(_ query: String) -> [CalendarLinkGuide] {
-        query.trimmingCharacters(in: .whitespaces).isEmpty ? all : all.filter { $0.matches(query) }
+    /// The universities of `country` by name; with a `query` those with every word of it in their name, abbreviation or system
+    /// (case and accents ignored).
+    public static func universities(in country: Country, matching query: String = "") -> [University] {
+        let words = fold(query).split(separator: " ")
+        let locale = Locale(identifier: country == .cz ? "cs" : country.rawValue.lowercased())
+        return all.filter { $0.country == country }.flatMap { guide in
+            guide.universities.map { entry in
+                let parts = entry.components(separatedBy: " – ")
+                return University(name: parts.last ?? entry, abbreviation: parts.count > 1 ? parts.first : nil, guide: guide)
+            }
+        }
+        .filter { university in
+            let text = fold(university.name + " " + university.detail)
+            return words.allSatisfy { text.contains($0) }
+        }
+        .sorted { $0.name.compare($1.name, options: .caseInsensitive, locale: locale) == .orderedAscending }
     }
 
     public static var allL10nKeys: [String] { all.flatMap { $0.stepKeys + ($0.noteKey.map { [$0] } ?? []) } }
