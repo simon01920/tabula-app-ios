@@ -156,7 +156,9 @@ struct SchoolSyncPlannerTests {
         #expect(Self.subject(db, third, "s0")?.color == ColorValue(hex: "#123456"))
     }
 
-    @Test func aLessonTheUserDeletedComesBackOnlyWhenTheSchoolChangesIt() throws {
+    /// The user's deletion stays, also when the school changes the lesson; only a lesson the school removed and brings back
+    /// (new at the school for this device) comes back.
+    @Test func aLessonTheUserDeletedStaysDeletedUntilTheSchoolRemovesAndReturnsIt() throws {
         var clock = TestClock()
         let first = Self.snapshot(Self.base)
         var db = try Self.sync(nil, first, into: Self.empty, clock: &clock)
@@ -167,8 +169,38 @@ struct SchoolSyncPlannerTests {
         var second = first
         second.timetable!.lessons[2].room = "R7"
         db = try Self.sync(first, second, into: db, clock: &clock)
+        #expect(Self.lesson(db, second, "c3")?.isDeleted == true)
+        // The school removes it, then brings it back: this device saw both answers, so it is new at the school.
+        let removed = Self.snapshot(Self.base.filter { $0.externalID != "c3" })
+        db = try Self.sync(second, removed, into: db, clock: &clock)
+        db = try Self.sync(removed, second, into: db, clock: &clock)
         #expect(Self.lesson(db, second, "c3")?.isDeleted == false)
         #expect(Self.lesson(db, second, "c3")?.room == "R7")
+    }
+
+    /// The school removes a lesson and returns it; device A sees both answers, B (refreshing less often) only the return. After
+    /// merging through `SyncMerge` the lesson is back on both.
+    @Test func aRemovedAndReturnedLessonComesBackWithTwoDevices() throws {
+        var clockA = TestClock(node: 1), clockB = TestClock(node: 2)
+        let first = Self.snapshot(Self.base), removed = Self.snapshot(Self.base.filter { $0.externalID != "c3" })
+        var a = try Self.sync(nil, first, into: Self.empty, clock: &clockA)
+        var b = try SyncMerge.merge(local: Self.empty, remote: a)
+        b = try Self.sync(nil, first, into: b, clock: &clockB)
+        a = try Self.sync(first, removed, into: a, clock: &clockA)
+        b = try SyncMerge.merge(local: b, remote: a)
+        clockB.receive(a.latestTimestamp)
+        // In both orders: B refreshes (old `previous`, the lesson tombstoned by A) before or after A sees the return.
+        for bFirst in [true, false] {
+            var a2 = a, b2 = b, clockA2 = clockA, clockB2 = clockB
+            if bFirst { b2 = try Self.sync(first, first, into: b2, clock: &clockB2) }
+            a2 = try Self.sync(removed, first, into: a2, clock: &clockA2)
+            b2 = try SyncMerge.merge(local: b2, remote: a2)
+            clockB2.receive(a2.latestTimestamp)
+            if !bFirst { b2 = try Self.sync(first, first, into: b2, clock: &clockB2) }
+            a2 = try SyncMerge.merge(local: a2, remote: b2)
+            #expect(Self.lesson(a2, first, "c3")?.isDeleted == false, "B first \(bFirst)")
+            #expect(Self.lesson(b2, first, "c3")?.isDeleted == false, "B first \(bFirst)")
+        }
     }
 
     @Test func removedLessonsGoButWhatTheUserMadeStays() throws {

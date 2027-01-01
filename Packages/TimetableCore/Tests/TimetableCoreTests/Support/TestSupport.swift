@@ -33,6 +33,11 @@ struct TestClock: TimestampClock {
         last = HLCTimestamp(physicalMillis: physical, logical: logical, node: node)
         return last
     }
+
+    /// Like `HybridLogicalClock.receive` after a merge: later ticks sort after `remote`.
+    mutating func receive(_ remote: HLCTimestamp) {
+        if remote > last { last = HLCTimestamp(physicalMillis: remote.physicalMillis, logical: remote.logical, node: node) }
+    }
 }
 
 /// Literal helpers and fixtures.

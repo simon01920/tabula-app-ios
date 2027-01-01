@@ -29,9 +29,16 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   device and every refresh. No schema change.
 - `SchoolSyncPlanner.plan(previous:current:database:timetableID:)` is a three-way merge. `previous` is the last snapshot applied on this device.
   - A field is written only when it changed at the school (previous ≠ current) or the entity is new. A colour, name, note or reminder the
-    user changed stays.
+    user changed stays. A value that changed at the school is written also over an older edit of the user (a student needs the new room
+    or time). Known limit (decided 2027-01-01): each device keeps its own `previous`, so when device A applied a school change, the user
+    edited that field afterwards, and device B refreshes later with an older `previous`, B writes the school value over the edit once;
+    afterwards B's `previous` is current and the edit stays when made again. Better than a device stuck on an old room for good.
   - An entity is deleted only when it was in `previous`, is gone from `current`, and its part of the snapshot was read. Entities the user made
-    are never touched. An entity the user deleted does not come back unless it changed at the school.
+    are never touched. **The user's deletion always stays:** a tombstoned item that is in this device's `previous` was deleted by the user
+    (or by another device) and never comes back because it changed at the school. Only an item that is not in `previous` and is in the
+    answer is new at the school and comes back (a lesson with "|again" where the past requires it): a lesson the school removed and
+    returned comes back on the device that saw both answers, and through sync on the others. To get a deleted school lesson back the
+    user undoes the deletion; otherwise adds it by hand, or deletes the timetable and connects again.
   - A feed of a window (`SchoolTimetable.range`, e.g. "today + 14 days", one term) never deletes lessons outside it; a lesson that left it
     and started earlier is shortened to the days before the window, and a lesson cut by the window start keeps its earlier start.
     `range == nil` = the answer is the whole timetable.
@@ -54,7 +61,9 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     their text cleared.
   - `SchoolPart.dates` = the days inside `range` that were really read; a day without items keeps its earlier changes (holidays).
   - A subject that left the school is deleted only when nothing uses it after the plan (lessons, grades, tasks, exams, changes, absences).
-  - A change the user made wins over the school's on that lesson and day while it exists; once removed, the school's comes in.
+  - A change the user made wins over the school's on that lesson and day while it exists (the school's is removed, also when another
+    device wrote it); once removed, the school's comes in again (a school change tombstoned while the own one lived comes back; one
+    the user deleted before or after stays deleted).
   - First sync (`previous == nil`) on a database that already has the entities (another device did it) updates nothing but missing ones.
     Known limit: when that device's answer is newer than the stored data, stored fields are not updated until the school changes them
     again (they cannot be told apart from the user's edits without a previous answer).
@@ -63,10 +72,14 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   for grades from 3 (small lists change a lot by themselves); a timetable without any lessons is `noLessons`. The user must confirm.
 - **A second phone or a reinstall** (no saved snapshot, the timetable is already there through sync): EduPage keys come from content,
   so they match by themselves. Calendar feeds pass `database:` to `ICSSchoolCalendar.snapshot`, which recognises the stored lessons by
-  hashing their candidate external IDs (slot, "ab", start date, "#n", "|again"), so nothing is shown twice. A lesson whose room, building
-  or time the user edited is not recognised; the feed's run is then added beside it. For this to work the scope must be the same on the
-  other phone: **the calendar-link feature must derive its scope from the link itself** (e.g. SHA-256 of the normalised address), not
-  from a random value kept in the device-local connection file.
+  hashing their candidate external IDs (slot, "ab", first date = the start or up to 8 turns before or after it, "#n", "|again"; only
+  stored lessons in a slot of the file), so nothing is shown twice. The planner then gets `ICSSchoolCalendarResult.plannerPrevious`
+  (the recognised lessons with the stored days and cycle) as `previous`, so the first sync of that phone is a refresh: runs the file now
+  splits differently (the connect built them over the past too, the phone from today on) end yesterday or go instead of staying beside
+  the new ones. EduPage passes its own last snapshot (`nil` on a new phone; its content keys match by themselves).
+  A lesson whose room, building or time the user edited is not recognised; the feed's run is then added beside it. For this to work
+  the scope must be the same on the other phone: **the calendar-link feature must derive its scope from the link itself** (e.g. SHA-256
+  of the normalised address), not from a random value kept in the device-local connection file.
 - Known behaviour, documented only: a lesson moved within its own day shows that day only at its new place; a subject the school renames
   becomes a new subject (the old one goes when nothing uses it); grades in a subject the user deleted stay deleted with it; two phones
   that apply the same removal on different days end the lesson at the later of the two dates.
@@ -78,9 +91,13 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
 - Week cycles: `SchoolWeekCycle` counts on from a reference week, or follows the printed ISO week number (`isoWeekParityOffset`, policy
   strict: W53/2026 and W01/2027 are the same week). EduPage takes the week number when connecting across the year boundary shows it.
   On every refresh with the dated view it checks the week again; a school that turns out to be off keeps its cycle (past weeks never
-  move) and gets `Selection.weekShift`: the lessons are placed in the shifted weeks from today on (the old ones end yesterday).
-- EduPage groups are stored per division (key = the division's sorted group names, "#2" for a second division with the same names);
-  when a chosen group or its division is gone, the read fails with `groupsChanged` and the flow asks for the groups again.
+  move) and gets `Selection.weekShift` (school week w = cycle week w − shift, checked over the real calendar with a three-week
+  cycle across W53/2026): the lessons are placed in the shifted weeks from today on (the old ones end yesterday).
+- EduPage groups are stored per division (key = the division's sorted group names; when another division of the class has the same
+  names, plus "#" and the sorted subject names of its lessons, so the order in the answer never decides; divisions equal in both get
+  "#2" by order: never asked again for good, but a school that swaps two such twins swaps the user's choice there, a known limit).
+  Keys stored before 2027-01-01 for such divisions ("…#2") are not found again: the flow asks once. When a chosen group or its
+  division is gone, the read fails with `groupsChanged` and the flow asks for the groups again.
 - Applying is one `DatabaseMutation` (one undo, validated). A backup is written before the first sync into an existing timetable.
 
 ## 3. EduPage without sign-in (V: three public schools, one of them a university faculty)

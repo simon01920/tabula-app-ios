@@ -2,10 +2,13 @@
 // TimetableUI's (`EduPageRefresh`, `EduPageConnection`); this class reads the Keychain and the file, runs one operation at a time,
 // applies with `applySchoolSync` and writes the state back. Never logs a secret, a school or a class.
 // Order of writes: the database reaches the disk before the connection file names the new snapshot as `previous`.
+// One operation at a time, as calendar links: connect, refresh, Apply Anyway, Sign Out and Remove run through `exclusively`,
+// which waits for the running one (bounded by the request timeouts) or, for Sign Out and Remove, cancels it; a tap is never dropped.
 import Foundation
 import Observation
 import TimetableCore
 import TimetableUI
+import UIKit
 
 @MainActor
 @Observable
@@ -30,12 +33,15 @@ final class EduPageSync {
     private(set) var connection: EduPageConnection?
     private(set) var isRefreshing = false
     private(set) var pending: Pending?
+    /// Set while the connect sheet is up: a much smaller answer is asked once it is gone.
+    var holdsQuestion = false
 
     /// The bytes go through this (the app's URLSession; seed runs: the debug fixtures).
     @ObservationIgnored let wire: any EduPageWire
     @ObservationIgnored private let model: AppModel
     @ObservationIgnored private let store: EduPageStore
     @ObservationIgnored private var isLoaded = false
+    @ObservationIgnored private var operation: Task<String?, Never>?
 
     /// The automatic copy written before "Replace": the user's own timetable from before, so it is never deleted here.
     static let backupLabel = "edupage"
@@ -67,10 +73,12 @@ final class EduPageSync {
 
     /// Add as New / Replace from the preview. Returns the catalog key of what went wrong, or `nil`.
     func connect(_ result: Connected, replacing: Timetable.ID?) async -> String? {
+        await exclusively { await self.performConnect(result, replacing: replacing) }
+    }
+
+    private func performConnect(_ result: Connected, replacing: Timetable.ID?) async -> String? {
         load()
-        guard !isRefreshing, model.database != nil else { return "share.preview.error.apply" }
-        isRefreshing = true
-        defer { isRefreshing = false }
+        guard model.database != nil else { return "share.preview.error.apply" }
         let scope = EduPageBase.scope(school: result.school, className: result.selection.className)
         let previous = connection?.scope == scope ? connection?.previous : nil
         if replacing != nil {
@@ -120,14 +128,17 @@ final class EduPageSync {
     /// of a problem, or `nil`.
     @discardableResult
     func refresh(manual: Bool) async -> String? {
+        if !manual, operation != nil { return nil }   // an automatic refresh never queues behind another operation
+        return await exclusively { await self.performRefresh(manual: manual) }
+    }
+
+    private func performRefresh(manual: Bool) async -> String? {
         load()
-        guard let start = connection, !isRefreshing, model.database != nil, !model.isReadOnly,
+        guard let start = connection, model.database != nil, !model.isReadOnly,
               manual || start.isDue(now: model.now) else { return nil }
         let session = start.account == nil ? nil : store.secret(.session)
         // Locked device in the background: the session cannot be read. Skipped, not a failure.
         if start.account != nil, session == nil, !manual { return nil }
-        isRefreshing = true
-        defer { isRefreshing = false }
         let outcome: Result<EduPageRefresh.Result, EduPageConnection.Problem>
         do {
             outcome = .success(try await EduPageRefresh.run(start, wire: wire, session: session,
@@ -140,6 +151,8 @@ final class EduPageSync {
         guard var current = connection, current.scope == start.scope else { return nil }   // removed or changed meanwhile
         switch outcome {
         case .failure(let problem):
+            // The app was not in front (iOS suspends it mid-request): not a failure, as for calendar links.
+            if problem == .unreachable, UIApplication.shared.applicationState != .active { return nil }
             if problem == .passwordRefused { store.delete(.password) }   // S5: no second try with it
             current.failed(problem, at: model.now)
         case .success(let result):
@@ -165,22 +178,27 @@ final class EduPageSync {
         return current.problem?.l10nKey
     }
 
-    /// The question about a much smaller answer: the user applies it anyway.
-    func applyPending() async {
-        guard let pending, !isRefreshing, connection != nil else { return }
+    /// The question about a much smaller answer: the user applies it anyway (after a running operation ends). Returns the
+    /// catalog key of what went wrong, or `nil`.
+    @discardableResult
+    func applyPending() async -> String? {
+        await exclusively { await self.performApplyPending() }
+    }
+
+    private func performApplyPending() async -> String? {
+        guard let pending, connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
         self.pending = nil
-        isRefreshing = true
-        defer { isRefreshing = false }
         let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: connection?.previous, current: pending.snapshot,
                                                                               confirmed: true, today: model.today)))
-        if result == .applied, !(await model.flushForSync()) { return }
-        guard var current = connection else { return }
+        if result == .applied, !(await model.flushForSync()) { return EduPageConnection.Problem.refused.l10nKey }
+        guard var current = connection else { return "share.preview.error.apply" }
         switch result {
         case .applied: current.succeeded(at: model.now, snapshot: pending.snapshot, selection: pending.selection)
         case .timetableDeleted: current.failed(.timetableDeleted, at: model.now)
         case .suspicious, .refused: current.failed(.refused, at: model.now)
         }
         persist(current)
+        return current.problem?.l10nKey
     }
 
     func dismissPending() { pending = nil }
@@ -202,9 +220,14 @@ final class EduPageSync {
     /// Sign Out, offline and at once (S22): session, name and password go first. `deleteData`: the grades, homework and tests
     /// from EduPage go too (their texts are cleared, SCHOOL_SYNC §5); the timetable stays connected without sign-in.
     func signOut(deleteData: Bool) async -> String? {
+        store.delete()   // at once, also while another operation still runs
+        return await exclusively(cancelling: true) { await self.performSignOut(deleteData: deleteData) }
+    }
+
+    private func performSignOut(deleteData: Bool) async -> String? {
         load()
         store.delete()
-        guard var current = connection, !isRefreshing else { return nil }
+        guard var current = connection else { return nil }
         if deleteData, let previous = current.previous {
             let emptied = EduPageConnection.withoutSignedInParts(previous)
             let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: previous, current: emptied, confirmed: true,
@@ -222,8 +245,12 @@ final class EduPageSync {
     /// came from EduPage (what the user made stays, and so does the backup made before "Replace"). A refused change shows its error
     /// and forgets nothing.
     func remove(deleteLessons: Bool) async -> String? {
+        await exclusively(cancelling: true) { await self.performRemove(deleteLessons: deleteLessons) }
+    }
+
+    private func performRemove(deleteLessons: Bool) async -> String? {
         load()
-        guard let current = connection, !isRefreshing else { return nil }
+        guard let current = connection else { return nil }
         if deleteLessons, let previous = current.previous {
             let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: previous, current: EduPageConnection.emptied(previous),
                                                                                   confirmed: true, today: model.today)))
@@ -236,6 +263,23 @@ final class EduPageSync {
         connection = nil
         pending = nil
         return nil
+    }
+
+    /// Runs `body` alone: first waits for the running operation, or cancels it when `cancelling` (the same as
+    /// `CalendarLinkSync.exclusively`; copied, because each keeps its own `isRefreshing`).
+    private func exclusively(cancelling: Bool = false, _ body: @escaping @MainActor () async -> String?) async -> String? {
+        while let running = operation {
+            if cancelling { running.cancel() }
+            _ = await running.value
+            if operation == running { operation = nil }
+        }
+        let task = Task { @MainActor in await body() }
+        operation = task
+        isRefreshing = true
+        let result = await task.value
+        if operation == task { operation = nil }
+        isRefreshing = operation != nil
+        return result
     }
 
     private func persist(_ updated: EduPageConnection) {

@@ -74,6 +74,11 @@ public struct ICSSchoolCalendarResult: Hashable, Sendable {
     public var notices: [ICSImportNotice]
     /// Events of other groups than the chosen one.
     public var otherGroups: Int
+    /// **Pass this as `SchoolSyncPlanner.plan(previous:)`** (calendar links and MAIS; EduPage has no such result and passes its
+    /// own last snapshot): the `previous` given to `snapshot`, or, on a phone without one, `snapshot` with the lessons recognised
+    /// in `database` in place of the file's. The planner then treats the first sync of a second phone as a refresh: stored runs
+    /// the file now splits differently end yesterday or go, instead of staying beside the new ones. `nil` = nothing known.
+    public var plannerPrevious: SchoolSnapshot?
 
     /// No lesson and no exam: apply nothing and keep the previous snapshot.
     public var isEmpty: Bool { snapshot.timetable == nil && snapshot.exams == nil }
@@ -125,7 +130,10 @@ public struct ICSSchoolCalendar: Sendable {
     /// user's notes on it). Pass it on every refresh.
     ///
     /// `database`: without a saved `previous` (a second phone, a reinstall) the lessons the timetable already has are recognised by
-    /// their derived IDs and used in its place, so they are not shown twice.
+    /// their derived IDs and used in its place, so they are not shown twice. **Pass it whenever `previous` is `nil`**, the first
+    /// connect included (this phone cannot know whether another one connected the feed already): left out, every lesson another
+    /// phone made is added a second time beside it (pinned by `aSecondPhoneRecognisesLessonsWhoseStartMovedLater`). Then plan with
+    /// the result's `plannerPrevious`, not `previous`.
     public func snapshot(source: String, scope: String, name: String, group: String?, timeZone: TimeZone, today: LocalDate,
                          window: LocalDateRange? = nil, previous: SchoolSnapshot? = nil,
                          database: TabulaDatabase? = nil) throws(ICSImportError) -> ICSSchoolCalendarResult {
@@ -165,8 +173,14 @@ public struct ICSSchoolCalendar: Sendable {
                                            otherGroups: otherGroups)
         }
 
-        let known = previous?.timetable?.lessons
-            ?? database.map { Self.recovered(from: $0, source: source, scope: scope, subjects: keys.map(Self.subjectID)) } ?? []
+        let known = previous?.timetable?.lessons ?? database.map { database in
+            let slots = Set(expansion.occurrences.compactMap { occurrence -> String? in
+                let info = keys[Int(occurrence.subject)!]
+                return info.exam != nil ? nil : Self.slotKey(Self.subjectID(info), info.lessonType, occurrence.date.weekday, occurrence.start,
+                                                             occurrence.end, info.room, info.building)
+            })
+            return Self.recovered(from: database, source: source, scope: scope, subjects: keys.map(Self.subjectID), slots: slots)
+        } ?? []
         let refreshing = previous != nil || !known.isEmpty
         var slots: [Slot: [LocalDate]] = [:]
         var exams: [String: SchoolExam] = [:]
@@ -201,7 +215,15 @@ public struct ICSSchoolCalendar: Sendable {
                                                                        weekCycle: lessons.cycle, lessons: lessons.lessons, range: window),
             // No exam in the file: not read (an empty part would ask the user about a "suspicious" answer every time).
             exams: exams.isEmpty ? nil : SchoolPart(items: exams.values.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }, range: window))
-        return ICSSchoolCalendarResult(snapshot: snapshot, notices: expansion.notices, otherGroups: otherGroups)
+        // What the stored timetable already has: its lessons, days and cycle (so a cycle found now is written).
+        var recognised = snapshot
+        recognised.timetable?.lessons = known
+        let storedID = SchoolSyncPlanner.timetableID(source: source, scope: scope)
+        if let stored = database?.timetables.first(where: { $0.id == storedID }) { recognised.timetable?.days = stored.enabledDays }
+        recognised.timetable?.weekCycle = database.flatMap { Self.cycleAnchor($0, source: source, scope: scope) }
+            .map { SchoolWeekCycle(length: 2, labels: nil, anchorDate: $0, anchorWeek: 1) }
+        return ICSSchoolCalendarResult(snapshot: snapshot, notices: expansion.notices, otherGroups: otherGroups,
+                                       plannerPrevious: previous ?? (known.isEmpty ? nil : recognised))
     }
 
     // MARK: Lessons
@@ -214,9 +236,13 @@ public struct ICSSchoolCalendar: Sendable {
     }
 
     /// The lessons of this feed's timetable in `database`, with the external IDs they were made from: each candidate (slot, "ab",
-    /// first date = the lesson's start, "#2"…, "|again" generations) is hashed and compared with the lesson's ID. A lesson the user
-    /// changed in room, building or time is not found (it stays; the feed's run is then added next to it).
-    static func recovered(from database: TabulaDatabase, source: String, scope: String, subjects: [String]) -> [SchoolLesson] {
+    /// first date, "#2"…, "|again" generations) is hashed and compared with the lesson's ID. The first date is the lesson's start
+    /// or up to 8 turns (7 or 14 days) before or after it: a run keeps its ID when the file drops its first weeks or adds weeks
+    /// before them. Only lessons in one of
+    /// `slots` (the file's) are tried. A lesson the user changed in room, building or time is not found (it stays; the feed's run
+    /// is then added next to it), nor one whose start moved more than 8 turns.
+    static func recovered(from database: TabulaDatabase, source: String, scope: String, subjects: [String],
+                          slots: Set<String>) -> [SchoolLesson] {
         let timetableID = SchoolSyncPlanner.timetableID(source: source, scope: scope)
         let subjectByID = Dictionary(Set(subjects).map { (SchoolSyncPlanner.id("subject", $0, source: source, scope: scope) as Subject.ID, $0) },
                                      uniquingKeysWith: { first, _ in first })
@@ -224,9 +250,11 @@ public struct ICSSchoolCalendar: Sendable {
         for lesson in database.lessons where !lesson.isDeleted && lesson.timetableID == timetableID {
             guard let subject = subjectByID[lesson.subjectID], case let .time(start, end) = lesson.slot, case .range(let range) = lesson.validity,
                   case .weekday(let weekday) = lesson.occurrence.day else { continue }
-            let base = slotKey(subject, lesson.lessonType, weekday, start, end, lesson.room, lesson.building) + "|"
-                + (lesson.occurrence.cycleWeeks == nil ? "" : "ab") + range.start.isoString
-            let found = ([""] + (2...6).map { "#\($0)" }).lazy.map { base + $0 }.first { external in
+            let slot = slotKey(subject, lesson.lessonType, weekday, start, end, lesson.room, lesson.building)
+            guard slots.contains(slot) else { continue }
+            let step = lesson.occurrence.cycleWeeks == nil ? 7 : 14
+            let bases = ([0] + (1...8).flatMap { [$0, -$0] }).map { slot + "|" + (step == 7 ? "" : "ab") + range.start.adding(days: -step * $0).isoString }
+            let found = bases.lazy.flatMap { base in ([""] + (2...6).map { "#\($0)" }).map { base + $0 } }.first { external in
                 ["", "|again", "|again|again"].contains { SchoolSyncPlanner.id("lesson", external + $0, source: source, scope: scope) == lesson.id }
             }
             guard let external = found else { continue }

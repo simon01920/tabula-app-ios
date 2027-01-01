@@ -166,7 +166,8 @@ struct CalendarLinkConnectView: View {
         guard !isConnecting, let snapshot else { return }
         isConnecting = true
         Task {
-            if let key = await sync.connect(link: link.url, snapshot: snapshot, group: group, replacing: replacing) {
+            if let key = await sync.connect(link: link.url, snapshot: snapshot, previous: result?.plannerPrevious, group: group,
+                                            replacing: replacing) {
                 problemKey = key
                 isConnecting = false
             } else {
@@ -444,6 +445,9 @@ struct CalendarLinkReplaceSheet: View {
         } message: {
             if let problemKey { Text(LocalizedStringKey(problemKey)) }
         }
+        // A much smaller answer found here is asked once the sheet is gone (else it would close with it).
+        .onAppear { sync.holdsQuestion = true }
+        .onDisappear { sync.holdsQuestion = false }
     }
 }
 
@@ -453,9 +457,12 @@ struct CalendarLinkReplaceSheet: View {
 @MainActor
 protocol PendingSchoolAnswer: AnyObject, Sendable {
     var hasPending: Bool { get }
+    /// A sheet that is about to close is up: the question waits until it is gone.
+    var holdsQuestion: Bool { get }
     /// The question's title (the message is the shared `schoolSync.error.suspiciousAnswer`).
     var pendingTitleKey: String { get }
-    func applyPending() async
+    /// Returns the catalog key of what went wrong, or `nil`.
+    func applyPending() async -> String?
     func dismissPending()
 }
 
@@ -471,10 +478,17 @@ struct CalendarLinkPendingQuestion: ViewModifier {
         content
             .onChange(of: sync.hasPending, initial: true) { _, waiting in if waiting { ask() } }
             .onChange(of: phase) { _, phase in if phase == .active { ask() } }
+            .onChange(of: sync.holdsQuestion) { _, held in if !held { ask() } }
     }
 
     private func ask() {
-        guard sync.hasPending, phase == .active, let top = Self.topViewController(), !(top is UIAlertController) else { return }
+        guard sync.hasPending, !sync.holdsQuestion, phase == .active, let top = Self.topViewController(),
+              !(top is UIAlertController) else { return }
+        // A screen still opening or closing cannot present: ask when its transition is over.
+        if let transition = top.transitionCoordinator {
+            transition.animate(alongsideTransition: nil) { _ in MainActor.assumeIsolated { ask() } }
+            return
+        }
         let alert = UIAlertController(title: model.renderer.string(forKey: sync.pendingTitleKey),
                                       message: model.renderer.string(forKey: SchoolSyncError.suspiciousAnswer.l10nKey),
                                       preferredStyle: .alert)
@@ -482,8 +496,19 @@ struct CalendarLinkPendingQuestion: ViewModifier {
             MainActor.assumeIsolated { sync.dismissPending() }   // UIKit calls handlers on the main thread
         })
         alert.addAction(UIAlertAction(title: model.renderer.string(forKey: "calendarLink.suspicious.apply"), style: .destructive) { _ in
-            Task { @MainActor in await sync.applyPending() }
+            Task { @MainActor in
+                if let key = await sync.applyPending() { tell(key) }   // never silent
+            }
         })
+        top.present(alert, animated: true)
+    }
+
+    /// A plain message about what happened to Apply Anyway.
+    private func tell(_ key: String) {
+        guard let top = Self.topViewController(), !(top is UIAlertController) else { return }
+        let alert = UIAlertController(title: model.renderer.string(forKey: "share.import.error.title"),
+                                      message: model.renderer.string(forKey: key), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: model.renderer.string(forKey: "editor.warnings.ok"), style: .default))
         top.present(alert, animated: true)
     }
 

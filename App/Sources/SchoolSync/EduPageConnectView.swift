@@ -108,6 +108,7 @@ final class EduPageConnectModel {
 
     private func advance(from page: EduPageFlow.Step?) {
         let reached = steps.flow.step
+        if reached == .preview, page != .preview { preview = nil }   // groups or sign-in changed: read the preview again
         let kept = page.flatMap { page in path.firstIndex(of: page).map { Array(path.prefix(through: $0)) } } ?? []
         path = reached == (page ?? root) ? kept : kept + [reached]
     }
@@ -182,6 +183,18 @@ private struct EduPageConnectStack: View {
             if let key = model.problemKey { Text(LocalizedStringKey(key)) }
         }
         .onDisappear { model.cancel() }
+        // A much smaller answer of a refresh meanwhile is asked once this sheet is gone (else it would close with it).
+        .modifier(HoldsQuestion())
+    }
+}
+
+private struct HoldsQuestion: ViewModifier {
+    @Environment(EduPageSync.self) private var sync
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { sync.holdsQuestion = true }
+            .onDisappear { sync.holdsQuestion = false }
     }
 }
 
@@ -722,7 +735,9 @@ private struct EduPageSecondFactorPage: View {
         .task(id: factor) {
             // Waits for the confirmation in the EduPage app while this page is open (every 3 s, at most 5 minutes).
             guard !factor.deviceNames.isEmpty, !model.emailCodeSent else { return }
-            await model.run(from: page) { try await $0.waitForConfirmation() }.value
+            let polling = model.run(from: page) { try await $0.waitForConfirmation() }
+            // Leaving the page (Back) stops the polling.
+            await withTaskCancellationHandler { await polling.value } onCancel: { polling.cancel() }
         }
     }
 }

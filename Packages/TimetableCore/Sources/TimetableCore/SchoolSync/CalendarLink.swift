@@ -173,13 +173,12 @@ public enum CalendarLinkPolicy {
         }
     }
 
-    /// What a transport error means; `nil` = cancelled (background time ran out, the user left): not a failure, nothing changes.
-    public static func problem(for error: URLError) -> CalendarLinkProblem? {
-        switch error.code {
-        case .cancelled: nil
-        case .dataLengthExceedsMaximum: .tooLarge
-        default: .download
-        }
+    /// What a transport error means; `nil` = not a failure, nothing changes: cancelled (background time ran out, Remove), or the
+    /// app was not in front (iOS suspends it during a request, which arrives as "connection lost" or a timeout).
+    public static func problem(for error: URLError, appActive: Bool) -> CalendarLinkProblem? {
+        if error.code == .dataLengthExceedsMaximum { return .tooLarge }
+        guard error.code != .cancelled, appActive else { return nil }
+        return .download
     }
 
     /// Remove Connection may forget the link and the file only after Delete Lessons did its work (or there is no timetable left).

@@ -34,16 +34,22 @@ calendar link import). Security: research `privacy/SECURITY_REQUIREMENTS.md` S1,
 - **Back-off:** after a failure the next automatic try waits 1 h, after the second 3 h; after three failures in a row automatic refresh stops
   and Settings says why. A manual refresh always runs and a success resets the count. Without failures the last try also counts for the
   6 hours, so "Not Now" to a much smaller answer is asked again after 6 hours, not at every opening.
-- Cancelled requests (background time ran out, the app left) are not failures and change nothing.
+- Transport errors that are not the link's fault are not failures and change nothing: a cancelled request (background time ran out,
+  Remove), and any transport error while the app is not in front (iOS suspends the app mid-request, which arrives as "connection lost"
+  or a timeout). HTTP answers (404, 500, …) always count.
+- **One operation at a time:** connect, refresh, Apply Anyway, Replace Link and Remove run one after another. A user's action waits for
+  the running one (bounded by the 15 s / 30 s timeouts) and then runs; Remove cancels a running request instead of waiting. An automatic
+  refresh never waits: it is skipped while something else runs. None of them ends without a result: Apply Anyway, Replace Link and Remove
+  show the problem when they cannot do their work.
 - **Order of writes:** the database is written to disk first, then the connection file names the new snapshot as `previous`; a crash in
   between repeats the refresh instead of planning against a snapshot the database never saw. A refresh re-reads the connection after its
-  request (Replace Link, Remove or Apply Anyway may have changed it); Apply Anyway waits while a refresh runs.
+  request.
 - **Replace Link** loads and reads the new link first; the old one is replaced only when that worked, otherwise its real error is shown.
 - **401, 403, 404, 410** → "The link no longer works": the data stays, automatic refresh stops, Settings offers Replace Link and Remove.
 - Locked device in the background: the Keychain item and the protected file cannot be read; the refresh is skipped, not counted. In
   practice most background runs are skipped (RISKS #128).
-- The question about a much smaller answer is a UIKit alert on the topmost screen (also above a sheet); while it cannot be shown it waits
-  and is asked at the next activation.
+- The question about a much smaller answer is a UIKit alert on the topmost screen (also above a sheet); a screen in transition is
+  waited for; the Replace Link sheet holds the question until it has closed; otherwise it waits for the next activation.
 
 ## 4. What a refresh may change (the window)
 The feed is read with `ICSSchoolCalendar` (group of the connection, `ICSEventInfo.standard`) in the **time zone saved in the connection
@@ -58,7 +64,7 @@ file, so **every feed is treated as a window**, the safe choice:
   feed ends yesterday, and a week dropped from the past changes nothing. The window's start (never before today) also keeps past exams and
   the days before a feed that starts later.
 - `ICSSchoolCalendar.snapshot(…, previous:, database:)`: the connection's last snapshot on every refresh, so a lesson keeps its ID; the
-  database only when there is no saved snapshot (reinstall, second phone), so lessons already there are recognised, not doubled.
+  database only when there is no saved snapshot (reinstall, second phone), so lessons already there are recognised, not doubled; the planner gets the result's `plannerPrevious`.
 - After the last date in the file nothing is deleted either (a feed that ends early, holidays at the end).
 - Inside the window the planner's normal three-way merge runs: what the university removed goes, what the user changed stays.
 - A feed without exams leaves the exams part `nil` (not read), so it never deletes exams or trips the suspicious check; the same for
@@ -109,7 +115,7 @@ MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own co
 Settings › School Connection › Remove Connection asks: **Keep Lessons** (they stay as normal lessons, no longer updated) or **Delete Lessons**
 (`applySchoolSync` with an empty answer, confirmed: everything that came from the link goes, past included; what the user made stays).
 The Keychain item and the file with its snapshot go only after Delete Lessons was applied (or the timetable no longer exists); a refused
-change shows the apply error and forgets nothing. Works offline and at once. The dialog says the link keeps working at the university and
+change shows the apply error and forgets nothing. Works offline and at once (a running request is cancelled first). The dialog says the link keeps working at the university and
 can be turned off there where the university allows it.
 - **Backups (decision for S23):** the `calendar-link` copy written before Replace is the user's own timetable from before and is always kept.
   Other automatic copies made after connecting (pre-restore, pre-migration, pre-import) hold the database, never the link or the snapshot,

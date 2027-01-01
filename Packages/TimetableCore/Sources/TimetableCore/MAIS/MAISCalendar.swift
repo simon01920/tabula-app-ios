@@ -47,7 +47,8 @@ public enum MAISCalendar {
     /// The snapshot of the groups in `choice.fileGroups`: one or more per level of `groups(_:choice:)` (`groupNeeded` otherwise),
     /// each still in the file (`choiceGone` otherwise). An event without groups of a level is for everybody of that level.
     /// `connection`: the app's stable key of the connection (`MAISChoice.scope`). `previous` and `database` as in
-    /// `ICSSchoolCalendar.snapshot`: pass the last snapshot on every refresh, the database when there is none.
+    /// `ICSSchoolCalendar.snapshot`: pass the last snapshot on every refresh, the database when there is none, and give the
+    /// planner the result's `plannerPrevious` as `previous`.
     public static func snapshot(_ calendar: ICSSchoolCalendar, university: MAISUniversity, choice: MAISChoice, connection: String,
                                 name: String, today: LocalDate, previous: SchoolSnapshot? = nil,
                                 database: TabulaDatabase? = nil) throws(MAISError) -> ICSSchoolCalendarResult {

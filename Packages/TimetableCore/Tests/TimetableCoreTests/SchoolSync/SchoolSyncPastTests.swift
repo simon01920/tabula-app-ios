@@ -136,6 +136,21 @@ struct SchoolSyncPastTests {
                     let twice = Dictionary(grouping: days, by: { $0 }).filter { $0.value.count > 1 }.keys.sorted()
                     budget.record("round \(round) step \(step) moving \(moving): a past lesson twice \(today) \(twice)")
                 }
+                // A second phone (no snapshot, this database) passes the result's `plannerPrevious`: it shows exactly what this one
+                // shows, keeps the past with its notes, and nothing twice, right after the connect too.
+                let result = try C.read(Self.feed(feed)).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: nil, timeZone: C.zone,
+                                                                  today: today, window: window, database: db)
+                var clockOther = TestClock(node: 3)
+                clockOther.receive(db.latestTimestamp)
+                let other = try SchoolSyncPlannerTests.apply(SchoolSyncPlanner.plan(previous: result.plannerPrevious, current: result.snapshot,
+                                                                                    database: db, timetableID: Self.id, confirmed: true, today: today),
+                                                             to: db, clock: &clockOther)
+                let everything = start.adding(days: 80)
+                func plain(_ lines: [String]) -> [String] { lines.map { $0.split(separator: " ").prefix(3).joined(separator: " ") } }
+                if try Self.past(other, from: start, before: today) != after
+                    || plain(try Self.past(other, from: start, before: everything)) != plain(try Self.past(db, from: start, before: everything)) {
+                    budget.record("round \(round) step \(step) mode \(mode) today \(today): a second phone shows something else")
+                }
                 // The user writes a note on every lesson.
                 for index in db.lessons.indices where !db.lessons[index].isDeleted && db.lessons[index].notes == nil {
                     db.lessons[index].notes = "note \(index)"
@@ -186,6 +201,51 @@ struct SchoolSyncPastTests {
             }
         }
         #expect(budget.count == 0)
+    }
+
+    /// A future lesson whose first week the file drops keeps its ID (first date 11 January) while it now starts 18 January; an
+    /// every-second-week one likewise (12 → 26 January). A second phone without a snapshot still recognises both, and only when
+    /// it passes `database:`; stored lessons of other slots are not even hashed (2000 of them stay fast).
+    @Test func aSecondPhoneRecognisesLessonsWhoseStartMovedLater() throws {
+        let today = Fixture.date("2027-01-04")
+        func file(dropFirst: Bool) -> Data {
+            let weekly = Self.weeks("2027-01-11", 6), alternate = (0..<4).map { Fixture.date("2027-01-12").adding(days: 14 * $0) }
+            return Self.feed([("Algebra", Array(weekly.dropFirst(dropFirst ? 1 : 0)), "080000", "093000"),
+                              ("Physics", Array(alternate.dropFirst(dropFirst ? 1 : 0)), "100000", "113000")])
+        }
+        var clock = TestClock(node: 1)
+        let first = try Self.snapshot(file(dropFirst: false), today: today, window: nil, previous: nil)
+        var a = try Self.sync(nil, first, into: SchoolSyncPlannerTests.empty, today: today, clock: &clock)
+        let second = try Self.snapshot(file(dropFirst: true), today: today, window: nil, previous: first)
+        #expect(second.timetable?.lessons.map(\.externalID) == first.timetable?.lessons.map(\.externalID))
+        a = try Self.sync(first, second, into: a, today: today, clock: &clock)
+        func phoneB(_ database: TabulaDatabase?) throws -> SchoolSnapshot {
+            try C.read(file(dropFirst: true)).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: nil, timeZone: C.zone,
+                                                       today: today, previous: nil, database: database).snapshot
+        }
+        let b = try phoneB(a)
+        #expect(b.timetable?.lessons.map(\.externalID) == second.timetable?.lessons.map(\.externalID))
+        #expect(try SchoolSyncPlanner.plan(previous: nil, current: b, database: a, timetableID: Self.id, confirmed: true, today: today).lessons.isEmpty)
+        let result = try C.read(file(dropFirst: true)).snapshot(source: "calendar", scope: "feed-1", name: "Feed", group: nil, timeZone: C.zone,
+                                                                today: today, database: a)
+        #expect(result.plannerPrevious?.timetable?.lessons.map(\.externalID).sorted() == second.timetable?.lessons.map(\.externalID).sorted())
+        #expect(try SchoolSyncPlanner.plan(previous: result.plannerPrevious, current: result.snapshot, database: a, timetableID: Self.id,
+                                           today: today).isEmpty)
+        // Forgetting `database:` makes new lessons beside the stored ones (shown twice).
+        #expect(try SchoolSyncPlanner.plan(previous: nil, current: phoneB(nil), database: a, timetableID: Self.id, confirmed: true,
+                                           today: today).lessons.count == 2)
+        // 2000 stored lessons in slots the file does not have.
+        var big = a
+        let lesson = try #require(a.lessons.first)
+        for index in 0..<2000 {
+            var copy = lesson
+            copy.id = Lesson.ID(UUID())
+            copy.room = "Room \(index)"
+            big.lessons.append(copy)
+        }
+        let start = Date()
+        #expect(try phoneB(big).timetable?.lessons.map(\.externalID) == second.timetable?.lessons.map(\.externalID))
+        #expect(Date().timeIntervalSince(start) < 0.5)
     }
 
     /// A connects on 11 January with a 14-day window, B (a second phone, no saved snapshot) on 25 January; both refresh every
