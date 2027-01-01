@@ -103,7 +103,7 @@ fun MAISConnectionView(chosen: MAISUniversity? = null) {
 internal fun UniversityRow(university: MAISUniversity, label: String? = null) = Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
     if (label != null) Text(label, font = Font.footnote, color = Color.secondary)
     Text(university.name)
-    Text(l10n(CalendarLinkGuide.offerKey(university)), font = Font.subheadline, color = Color.secondary)
+    Text(l10n(CalendarLinkGuide.offerKey(university)), font = Font.subheadline, color = Color.pencil)
 }
 
 @Composable

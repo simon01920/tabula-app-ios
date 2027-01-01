@@ -249,7 +249,7 @@ private fun SignInPage(model: MAISStudentModel, bar: SheetBar, onFinish: () -> U
                 Icon("lock.fill", font = Font.subheadline, color = Color.secondary)
                 Text(WebAddress.host(model.address ?: model.university.signInPage.orEmpty()).orEmpty(), Modifier.weight(1f, fill = false), Font.subheadline)
             }
-            Text(l10n("mais.signIn.footer"), Modifier.padding(horizontal = 16.dp, vertical = 6.dp), Font.footnote, Color.secondary)
+            Text(l10n("mais.signIn.footer"), Modifier.padding(horizontal = 16.dp, vertical = 6.dp), Font.footnote, Color.pencil)
             Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
                 if (isSeedRun) MadeUpSignIn(model, onFinish)
                 else if (model.hasFailed) Button(l10n("share.sheet.retry"), model::signInAgain, style = ButtonStyle.Bordered)
