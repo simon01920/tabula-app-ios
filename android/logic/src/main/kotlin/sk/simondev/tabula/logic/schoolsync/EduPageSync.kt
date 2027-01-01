@@ -249,7 +249,7 @@ class EduPageSync(
         val previous = current.previous
         if (deleteData && previous != null) {
             val emptied = EduPageConnection.withoutSignedInParts(previous)
-            if (!deleted(previous, emptied, host.today)) return@run "share.preview.error.apply"
+            if (!deletes(DatabaseMutation.applySchoolSync(previous, emptied, confirmed = true, today = host.today))) return@run "share.preview.error.apply"
             current = connectionFlow.value!!.copy(previous = emptied)
         }
         pendingFlow.value = null
@@ -266,18 +266,17 @@ class EduPageSync(
         load()
         withContext(io) { store.deleteSecrets() }
         val previous = (connectionFlow.value ?: return@run null).previous
-        // Without today: the lessons of the past go too, where a refresh would only end them.
-        if (deleteLessons && previous != null && !deleted(previous, EduPageConnection.emptied(previous), today = null)) return@run "share.preview.error.apply"
+        if (deleteLessons && previous != null && !deletes(DatabaseMutation.deleteSchoolData(previous, EduPageConnection.emptied(previous))))
+            return@run "share.preview.error.apply"
         connectionFlow.value = null
         pendingFlow.value = null
         saving.withLock { withContext(io) { store.forget() } }
         null
     }
 
-    /** Applies [emptied] over [previous]; false when the database refused it. */
-    private suspend fun deleted(previous: SchoolSnapshot, emptied: SchoolSnapshot, today: LocalDate?): Boolean {
-        val applied = host.apply(DatabaseMutation.applySchoolSync(previous, emptied, confirmed = true, today = today))
-        if (!CalendarLinkPolicy.mayForget(applied)) return false
+    /** False when the database refused it. */
+    private suspend fun deletes(mutation: DatabaseMutation): Boolean {
+        if (!CalendarLinkPolicy.mayForget(host.apply(mutation))) return false
         host.flush()
         return true
     }

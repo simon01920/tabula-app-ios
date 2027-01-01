@@ -89,6 +89,23 @@ fun DatabaseMutation.Companion.applySchoolSync(
     }
 }
 
+/**
+ * Delete Lessons / Delete Data of a connection: [emptied] ("nothing there") synced over [previous], and every other lesson the school ever brought into
+ * the timetable: one it changed or dropped on the way was only ended, and [previous] no longer knows it. Without a day, because a refresh never
+ * removes the past. What the user made stays; a school's lesson is known by its derived ID (UUID version 8, the app's own are random).
+ * Known limit: a subject only such older lessons used stays.
+ */
+fun DatabaseMutation.Companion.deleteSchoolData(previous: SchoolSnapshot, emptied: SchoolSnapshot): DatabaseMutation {
+    val sync = applySchoolSync(previous, emptied, confirmed = true)
+    val timetable = SchoolSyncPlanner.timetableID(previous.source, previous.scope)
+    return DatabaseMutation(sync.label) { start, clock, now ->
+        sync.step(start, clock, now).let { synced ->
+            synced.lessons.filter { !it.isDeleted && it.timetableID == timetable && it.id.uuid.version() == 8 }
+                .fold(synced) { database, lesson -> TimetableManagement.deleteLessonMutation(lesson.id, database).step(database, clock, now) }
+        }
+    }
+}
+
 data class SchoolSyncReplaceImpact(val grades: Int, val absences: Int)
 
 /**

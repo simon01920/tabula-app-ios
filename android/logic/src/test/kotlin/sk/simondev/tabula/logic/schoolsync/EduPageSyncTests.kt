@@ -349,6 +349,23 @@ class EduPageSyncTests {
         phone.sync.applyPending() shouldBe "share.preview.error.apply"
     }
 
+    /** Lessons the school changed on the way ended in the past and are no longer in the last answer: Delete takes them too, and no lesson of the user's. */
+    @Test fun deleteAlsoTakesWhatOlderAnswersBrought() {
+        val phone = Phone()
+        phone.connect()
+        phone.shrinks()
+        phone.refresh()
+        runBlocking { phone.sync.applyPending() }
+        phone.hours(24 * 14)
+        phone.special = { null }
+        phone.refresh() shouldBe null   // all of them again
+        val brought = phone.database!!.lessons.first { !it.isDeleted && it.timetableID == phone.connection.timetableID }
+        phone.apply(DatabaseMutation.upsert(brought.copy(id = EntityID(java.util.UUID.randomUUID()))))
+        expect(phone.pastLessons > 20)
+        phone.remove(deleteLessons = true) shouldBe null
+        phone.lessons + phone.pastLessons shouldBe 1
+    }
+
     /** A switch moved while a refresh runs is not undone by it. */
     @Test fun aSwitchDuringARefreshStays() = runBlocking<Unit> {
         val phone = Phone()

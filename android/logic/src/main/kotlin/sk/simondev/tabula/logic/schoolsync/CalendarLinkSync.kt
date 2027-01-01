@@ -203,8 +203,7 @@ class CalendarLinkSync(
         val current = connectionFlow.value ?: return@run null   // already gone: nothing left to do
         val previous = current.previous
         if (deleteLessons && previous != null) {
-            // Without today: the lessons of the past go too, where a refresh would only end them.
-            val result = host.apply(DatabaseMutation.applySchoolSync(previous, CalendarLinkFeed.emptied(previous), confirmed = true))
+            val result = host.apply(DatabaseMutation.deleteSchoolData(previous, CalendarLinkFeed.emptied(previous)))
             if (!CalendarLinkPolicy.mayForget(result)) return@run "share.preview.error.apply"
             host.flush()
         }
