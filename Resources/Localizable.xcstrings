@@ -53720,85 +53720,85 @@
       }
     },
     "edupage.parts.footer" : {
-      "comment" : "EduPage: footer of What to Get after signing in. Say 'device', not 'iPhone'.",
+      "comment" : "EduPage: footer of What to Get after signing in. Say who does not pass the data on: Tabula sends it nowhere. Say 'device', not 'iPhone'.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic jiného se nečte. Známky, domácí úkoly a písemky jdou přímo ze školy do tohoto zařízení; do aplikace Tabula se nic neodesílá."
+            "value" : "Nic jiného se nenačítá. Známky, domácí úkoly a testy přicházejí přímo ze školy do tohoto zařízení a Tabula je nikam neposílá."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonst wird nichts gelesen. Noten, Hausaufgaben und Tests kommen direkt von deiner Schule auf dieses Gerät; an Tabula wird nichts gesendet."
+            "value" : "Sonst wird nichts gelesen. Noten, Hausaufgaben und Tests kommen direkt von deiner Schule auf dieses Gerät, und Tabula sendet sie nirgendwohin."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing else is read. Grades, homework and tests come straight from your school to this device; nothing is sent to Tabula."
+            "value" : "Nothing else is read. Grades, homework and tests come straight from your school to this device, and Tabula sends them nowhere."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rien d’autre n’est lu. Les notes, devoirs et contrôles vont directement de votre école à cet appareil ; rien n’est envoyé à Tabula."
+            "value" : "Rien d’autre n’est lu. Les notes, les devoirs et les contrôles arrivent directement de votre école sur cet appareil, et Tabula ne les envoie nulle part."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semmi mást nem olvasunk be. A jegyek, a házi feladatok és a dolgozatok közvetlenül az iskolából érkeznek erre az eszközre; a Tabulához semmi sem kerül elküldésre."
+            "value" : "Más adat nem kerül beolvasásra. A jegyek, a házi feladatok és a dolgozatok közvetlenül az iskolától érkeznek erre az eszközre, és a Tabula sehová sem küldi tovább őket."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "それ以外は読み取りません。成績、宿題、テストは学校から直接このデバイスに届き、Tabulaには何も送信されません。"
+            "value" : "ほかのデータは読み込みません。成績、宿題、テストは学校からこのデバイスに直接届き、Tabula がどこかへ送ることはありません。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic więcej nie jest odczytywane. Oceny, prace domowe i sprawdziany trafiają prosto ze szkoły na to urządzenie; do aplikacji Tabula nic nie jest wysyłane."
+            "value" : "Nic więcej nie jest pobierane. Oceny, zadania domowe i sprawdziany trafiają prosto ze szkoły na to urządzenie, a Tabula nigdzie ich nie wysyła."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nu se citește nimic altceva. Notele, temele și testele vin direct de la școală pe acest dispozitiv; nu se trimite nimic către Tabula."
+            "value" : "Nu se citește nimic altceva. Notele, temele și testele vin direct de la școală pe acest dispozitiv, iar Tabula nu le trimite nicăieri."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nič iné sa nečíta. Známky, domáce úlohy a písomky idú priamo zo školy do tohto zariadenia; do aplikácie Tabula sa nič neodosiela."
+            "value" : "Nič iné sa nenačítava. Známky, domáce úlohy a testy prichádzajú priamo zo školy do tohto zariadenia a Tabula ich nikam neposiela."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ништа друго се не чита. Оцене, домаћи задаци и тестови стижу директно из школе на овај уређај; ништа се не шаље апликацији Tabula."
+            "value" : "Ништа друго се не учитава. Оцене, домаћи задаци и контролни стижу директно из школе на овај уређај, а Tabula их никуда не шаље."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ništa drugo se ne čita. Ocene, domaći zadaci i testovi stižu direktno iz škole na ovaj uređaj; ništa se ne šalje aplikaciji Tabula."
+            "value" : "Ništa drugo se ne učitava. Ocene, domaći zadaci i kontrolni stižu direktno iz škole na ovaj uređaj, a Tabula ih nikuda ne šalje."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Більше нічого не зчитується. Оцінки, домашні завдання та контрольні надходять напряму зі школи на цей пристрій; до Tabula нічого не надсилається."
+            "value" : "Більше нічого не зчитується. Оцінки, домашні завдання й контрольні надходять просто зі школи на цей пристрій, і Tabula нікуди їх не надсилає."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "不会读取其他内容。成绩、作业和测验直接从学校传到此设备，不会向 Tabula 发送任何内容。"
+            "value" : "不会读取其他内容。成绩、作业和测验直接从学校发送到此设备，Tabula 不会将它们发送到任何地方。"
           }
         }
       }
