@@ -425,7 +425,7 @@ public enum SchoolSyncPlanner {
                 guard match.targets[item.externalID] == subjectID else { continue }
                 guard let stored = byID[subjectID] else {
                     plan.unmatchedSubjects.append(item)
-                    let color = colors[(next + count.added) % colors.count]
+                    let color = colors[LocalDate.floorMod(next, colors.count)]   // `next` already counts the added ones; a negative sortIndex is fine
                     plan.subjects.append(Subject(id: subjectID, meta: .created(at: .zero), timetableID: timetableID, name: item.name,
                                                  shortName: item.shortName, color: color.value, colorName: .key(color.nameKey), sortIndex: next))
                     next += 1

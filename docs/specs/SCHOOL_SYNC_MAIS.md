@@ -115,7 +115,7 @@ Each university says in one line what it offers (timetable without sign-in / gra
 |---|---|---|
 | Step logic, transport rules, file, refresh | `TimetableUI/SchoolSync/MAISClient.swift`, `MAISConnecting.swift`, `MAISConnection.swift` | `MAISClient` (host, cookies in memory, 250 ms pacing, no redirect followed), `MAISSignInPolicy` (web view, pure), `MAISTimetableConnecting`, `MAISStudentConnecting`, `MAISConnection` (file), `MAISRefresh`, `MAISProblem`. Linux-tested (`MAISAppTests`) |
 | Made-up university | `TimetableUI/SchoolSync/MAISFixtureWire.swift` (DEBUG) | portal pickers, iCal export, signed-in pages of "Univerzita Vzorová v Demove" |
-| Bytes, Keychain, screens | `App/Sources/SchoolSync/MAIS*.swift` | the EduPage wire (bytes only), `MAISStore`, `MAISSync`, `MAISSignInWebView`, `MAISConnectionView`, `MAISSheets`, `MAISRoutes` |
+| Bytes, Keychain, screens | `App/Sources/SchoolSync/MAIS*.swift` | the EduPage wire (bytes only), `MAISStore` (= `SchoolConnectionStore`), `MAISSync`, `SchoolSignInWebView`, `MAISConnectionView`, `MAISSheets`, `MAISRoutes` |
 
 - **A, timetable:** university → the portal's pickers as it asks them → portal groups → groups in the file (one or more per level)
   → preview → Add as New / Replace (backup first, label `mais`). After Back, a choice on an earlier page starts a new session with
@@ -162,7 +162,7 @@ Each university says in one line what it offers (timetable without sign-in / gra
 | S4 | met | only the core flows build requests (`MAISStudentAccess.check` before each signed-in one); validate: the only wires are the EduPage wire and the two DEBUG fixtures |
 | S5 | met | one operation at a time, 250 ms pacing, the core's caps (12 / 40 requests); an ended session is never retried by itself |
 | S6 | met | cookies per `MAISClient`, in memory; the web view's store is non-persistent and emptied when it goes |
-| S7 | met (device check open) | `MAISSignInWebView` + `MAISSignInPolicy` (`theWebViewStaysOnTheStudentHostAndTakesOnlyItsCookie`); the visible host line; no `evaluateJavaScript`/`WKScriptMessageHandler` (validate) |
+| S7 | met (device check open) | `SchoolSignInWebView` + `MAISSignInPolicy` (`theWebViewStaysOnTheStudentHostAndTakesOnlyItsCookie`); the visible host line; no `evaluateJavaScript`/`WKScriptMessageHandler` (validate) |
 | S8 | n/a | USOS |
 | S9 | by code, device check open | `MAISStore`: `WhenUnlockedThisDeviceOnly`, not synchronised, no access group |
 | S10 | met | no password exists; the session is stored only with Stay Signed In (off by default), else memory |

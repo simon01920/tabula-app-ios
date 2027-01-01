@@ -406,6 +406,13 @@ final class MAISSync {
         return await exclusively { await self.performStudentRefresh(manual: true) }   // the grades part only
     }
 
+    /// After a restart `elsewhere` is empty: found again from the last answer when the page opens with that problem.
+    func locateElsewhere() {
+        guard elsewhere == nil, let part = connection.student, [.connectedElsewhere, .timetableDeleted].contains(part.status.problem),
+              let previous = part.previous, let database = model.database else { return }
+        elsewhere = SchoolSyncPlanner.connectedTimetable(previous: previous, current: previous, database: database)
+    }
+
     // MARK: Leaving
 
     /// Sign Out, offline and at once (S22): the session goes first. `deleteData`: the grades and exam dates from MAIS go too

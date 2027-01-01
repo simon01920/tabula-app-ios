@@ -24,7 +24,7 @@ struct AISSnapshotTests {
                                             #"[{"predmetSkratka":"1-MAT-110","kredit":6,"hodnotenieKod":"B","hodnotenieDatum":"20.01.2027"}]"#), sheet: AiS2DecoderTests.sheet),
                                         exams: try AiS2.decodeExams(AiS2DecoderTests.answer(
                                             #"[{"id":1,"predmetSkratka":"1-MAT-110","datumEn":"2027-01-20","datumPrihlasenia":"x"}]"#), today: AiS2DecoderTests.today)).snapshot
-        #expect(snapshot.source == "ais2" && snapshot.scope == "ais2.upjs.sk|person:101")
+        #expect(snapshot.source == "ais2" && snapshot.scope == AISUniversity.named("upjs")!.scope(person: "101"))
         // The grade's code-only subject joins the timetable's named one.
         #expect(snapshot.subjects.map(\.externalID) == ["1-SEM-01", "1-MAT-110"])
         #expect(snapshot.subjects[1].name == "Matematická analýza")

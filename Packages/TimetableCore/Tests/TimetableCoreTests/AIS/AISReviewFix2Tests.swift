@@ -110,10 +110,10 @@ struct AISReviewFix2Tests {
         var printed = "", dumped = ""
         print(result, to: &printed)
         dump(result, to: &dumped)
-        for text in [printed, dumped, String(describing: result), String(reflecting: result), "\([result])"] {
+        for text in [printed, dumped, String(describing: result), String(reflecting: result), "\([result])", result.snapshot.scope] {
             #expect(!text.contains("CANARY"), "\(text)")
         }
-        #expect(result.snapshot.scope.contains("CANARY42"))
+        #expect(result.snapshot.scope == Self.upjs.scope(person: "CANARY42"))   // a hash, not the person
     }
 
     @Test func lowWithoutATermTheOddEvenLessonsAreTheTerm() throws {

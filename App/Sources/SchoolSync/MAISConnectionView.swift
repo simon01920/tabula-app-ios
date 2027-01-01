@@ -110,6 +110,7 @@ struct MAISConnectionView: View {
         } message: {
             if let problemKey { Text(verbatim: model.renderer.string(forKey: problemKey)) }
         }
+        .onAppear { sync.locateElsewhere() }
         .closesForDeepLink { sheet = nil }
     }
 

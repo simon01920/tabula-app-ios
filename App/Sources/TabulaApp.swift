@@ -44,6 +44,7 @@ struct TabulaRootApp: App {
         let calendarLinks = services.calendarLinks
         let edupage = services.edupage
         let mais = services.mais
+        let ais = services.ais
         WindowGroup {
             AppRootView(launchRoute: launchRoute)
                 .environment(services.model)
@@ -54,9 +55,11 @@ struct TabulaRootApp: App {
                 .environment(services.calendarLinks)
                 .environment(services.edupage)
                 .environment(services.mais)
+                .environment(services.ais)
                 .modifier(CalendarLinkPendingQuestion(sync: services.calendarLinks, model: services.model))
                 .modifier(CalendarLinkPendingQuestion(sync: services.edupage, model: services.model))
                 .modifier(CalendarLinkPendingQuestion(sync: services.mais, model: services.model))
+                .modifier(CalendarLinkPendingQuestion(sync: services.ais, model: services.model))
                 #if TABULA_CLOUDKIT
                 .environment(services.cloudSync)
                 .modifier(FirstSyncAlert(cloudSync: services.cloudSync))
@@ -68,6 +71,7 @@ struct TabulaRootApp: App {
                     await services.calendarLinks.refresh(manual: false)
                     await services.edupage.refresh(manual: false)   // the same rules (SCHOOL_SYNC §5)
                     await services.mais.refresh(manual: false)
+                    await services.ais.refresh(manual: false)
                 }
                 #if DEBUG
                 .task { ScreenshotOrientation.apply() }   // `-TabulaOrientation` (CI screenshots only)
@@ -106,6 +110,7 @@ struct TabulaRootApp: App {
                     await services.calendarLinks.refresh(manual: false)
                     await services.edupage.refresh(manual: false)
                     await services.mais.refresh(manual: false)
+                    await services.ais.refresh(manual: false)
                 }
             } else {
                 if phase == .background {
@@ -127,6 +132,7 @@ struct TabulaRootApp: App {
             await calendarLinks.backgroundRefresh()   // only when due; skipped while locked (Keychain item unreadable)
             await edupage.backgroundRefresh()         // the same; a locked device cannot read the connection file
             await mais.backgroundRefresh()
+            await ais.backgroundRefresh()
         }
     }
 }

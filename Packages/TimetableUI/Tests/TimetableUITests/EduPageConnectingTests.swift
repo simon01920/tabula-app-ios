@@ -894,7 +894,7 @@ struct EduPagePortFindingsTests {
         try store.apply(.applySchoolSync(previous: previous, current: answer, confirmed: true, today: today))
         #expect(endsYesterday(lesson(store, noted)))
         let current = store.liveLessons.filter { !endsYesterday($0) }
-        #expect(Set(current.compactMap(\.room)) == ["a", "b"], "\(store.liveLessons.map { ($0.room, $0.validity) })")
+        #expect(current.compactMap(\.room).sorted() == ["a", "b"], "\(store.liveLessons.map { ($0.room, $0.validity) })")
     }
 
     /// A second device attaching to a connected timetable, and Keep then connecting again, never bring back a lesson the user
