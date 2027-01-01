@@ -14,6 +14,7 @@ import sk.simondev.tabula.core.sync.DiskFileSystem
 import sk.simondev.tabula.core.sync.HybridLogicalClock
 import sk.simondev.tabula.core.sync.RepositoryFileSystem
 import sk.simondev.tabula.core.sync.latestTimestamp
+import sk.simondev.tabula.logic.editors.TimetableManagement
 import sk.simondev.tabula.logic.network.HttpsFetch
 import sk.simondev.tabula.logic.samples.*
 import sk.simondev.tabula.logic.state.DatabaseMutation
@@ -56,7 +57,8 @@ class CalendarLinkSyncTests {
         fun serves(vararg events: String, etag: String? = null) { answer = { HttpsFetch.Answer(200, calendar(*events), etag, null) } }
         fun connect(vararg events: String, replacing: EntityID<Timetable>? = null, link: String = this@CalendarLinkSyncTests.link) = runBlocking {
             val result = CalendarLinkFeed.snapshot(
-                CalendarLinkFeed.read(calendar(*events), languages), CalendarLinkConnection.scope(link)!!, "Feed", null, timeZone, today, database = database,
+                CalendarLinkFeed.read(calendar(*events), languages), CalendarLinkConnection.scope(link)!!, "Feed", null, timeZone, today,
+                database = database!!.forReader(CalendarLinkConnection.scope(link)!!),
             )
             sync.connect(link, result.snapshot, result.plannerPrevious, null, replacing)
         }
@@ -364,6 +366,10 @@ class CalendarLinkSyncTests {
         phone.remove(deleteLessons = true) shouldBe "share.preview.error.apply"
         expect(phone.sync.connection.value != null && phone.store.secret("link") == link)
         phone.isReadOnly = false
+        phone.flushes = false   // not on the disk: the link stays
+        phone.remove(deleteLessons = true) shouldBe "share.error.failed"
+        expect(phone.sync.connection.value != null && phone.store.secret("link") == link)
+        phone.flushes = true
         phone.remove(deleteLessons = true) shouldBe null
         expect(phone.lessons.isEmpty() && files().isEmpty() && !directory.exists())
         disk.lessons.count { !it.isDeleted } shouldBe SampleScenarios.secondary().database.lessons.count { !it.isDeleted }   // the user's own stay
@@ -372,6 +378,31 @@ class CalendarLinkSyncTests {
         phone.hours(-24 * 15)
         phone.connect(algebra, physics) shouldBe null
         phone.lessons shouldBe listOf("Algebra", "Fyzika")
+    }
+
+    /** With the real reader: a lesson deleted by hand stays deleted after Keep or on a second phone; after Delete everything is back, beside a kept note. */
+    @Test fun connectingTheSameLinkAgain() {
+        val phone = Phone()
+        phone.connect(algebra, physics, chemistry)
+        val id = phone.sync.connection.value!!.timetableID
+        fun lesson(name: String) = phone.database!!.let { db -> db.lessons.first { lesson -> !lesson.isDeleted && lesson.timetableID == id && db.subjects.first { it.id == lesson.subjectID }.name == name } }
+        phone.apply(TimetableManagement.deleteLessonMutation(lesson("Fyzika").id, phone.database!!))
+        phone.hours(24 * 15)
+        phone.remove(deleteLessons = false)
+        phone.connect(algebra, physics, chemistry) shouldBe null
+        phone.lessons shouldBe listOf("Algebra", "Chémia")
+        phone.serves(algebra, physics, chemistry)
+        phone.refresh() shouldBe null
+        phone.lessons shouldBe listOf("Algebra", "Chémia")
+
+        phone.apply(DatabaseMutation.upsert(lesson("Algebra").copy(notes = "mine")))
+        phone.remove(deleteLessons = true) shouldBe null
+        phone.lessons shouldBe listOf("Algebra")   // ended, for its note
+        phone.connect(algebra, physics, chemistry) shouldBe null
+        phone.lessons shouldBe listOf("Algebra", "Algebra", "Chémia", "Fyzika")
+        phone.database!!.lessons.count { !it.isDeleted && it.timetableID == id && phone.today.adding(days = 7) in (it.validity as LessonValidity.Range).range } shouldBe 3
+        phone.refresh() shouldBe null
+        phone.lessons shouldBe listOf("Algebra", "Algebra", "Chémia", "Fyzika")
     }
 
     // Store

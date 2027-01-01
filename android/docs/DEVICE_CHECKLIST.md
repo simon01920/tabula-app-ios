@@ -74,7 +74,8 @@ Use a calendar of your own (e.g. a shared calendar's secret iCal address), never
 Sign in only with your own account, never a classmate's. Every state also exists without a network in a debug build (`edupage.*`, PORTING.md).
 - [ ] J1 Settings › School Connection › Connect EduPage: the keyboard is open, no capitals or corrections. Type your school's EduPage name, then its website: both lead to
   the classes. A website shows the school right under the field, the keyboard closes; Continue opens it.
-- [ ] J2 A name that does not exist: "No EduPage school has this name". Flight mode: "could not reach the school".
+- [ ] J2 A name that does not exist: "No EduPage school has this name". Flight mode: "could not reach the school". On a Wi-Fi without internet the answer may take longer
+  than half a minute; Cancel works at once.
 - [ ] J3 A published school needs no sign-in: class, groups (each split names its subjects), preview with lessons and changes, Add as New.
 - [ ] J4 Compare a week with EduPage itself: lessons, rooms, A/B weeks, today's substitutions.
 - [ ] J5 Replace "…": the alert names the grades and absences that go; Settings › Backup has the copy. Cancel right after Add: no connection, or a complete one.
@@ -88,7 +89,8 @@ Sign in only with your own account, never a classmate's. Every state also exists
 - [ ] J11 Change a room yourself, add a note and an absence; Refresh Now and pull down: they stay. A lesson the school cancels shows it.
 - [ ] J12 Leave the app closed overnight, open it: "Last Updated" is new. Flight mode, Refresh Now three times: the error, then "paused".
 - [ ] J13 Sign Out in flight mode, Keep and Delete: the timetable stays connected; Delete takes grades and homework. Your own homework stays.
-- [ ] J14 Remove Connection in flight mode: Keep, and after connecting again Delete: no lesson of EduPage is left, in past weeks either.
+- [ ] J14 Remove Connection in flight mode: Keep, and after connecting again Delete: no lesson of EduPage is left, in past weeks either. Only a lesson you put a note on
+  stays in the past weeks. Connect again: all lessons are back. With Keep, a lesson you deleted yourself stays deleted.
 - [ ] J15 Import › EduPage with a connection: "Already Connected", Open Settings.
 - [ ] J16 Restart the phone, update the app: still signed in. New phone: the timetable is there, the connection is not; connecting again doubles nothing.
 - [ ] J17 TalkBack: the found school is announced, each switch, group and the Beta mark are read. Largest text and dark mode on every page; the disabled Continue is readable.

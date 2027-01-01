@@ -339,7 +339,7 @@ object TimetableManagement {
     private fun lessonIDs(of: EntityID<Subject>, database: TabulaDatabase): Set<EntityID<Lesson>> =
         database.lessons.filter { !it.isDeleted && it.subjectID == of }.map { it.id }.toSet()
 
-    private fun refersToLesson(change: OverrideChange, lessonIDs: Set<EntityID<Lesson>>): Boolean = when (change) {
+    internal fun refersToLesson(change: OverrideChange, lessonIDs: Set<EntityID<Lesson>>): Boolean = when (change) {
         is OverrideChange.CancelLesson -> change.lessonID in lessonIDs
         is OverrideChange.ModifyLesson -> change.lessonID in lessonIDs
         else -> false
@@ -352,7 +352,7 @@ object TimetableManagement {
     }
 
     /** Deletes lessons, the changes that refer to them and clears task links to them. */
-    private fun lessonRemovalSteps(
+    internal fun lessonRemovalSteps(
         lessonIDs: Set<EntityID<Lesson>>, database: TabulaDatabase, clearingSubject: EntityID<Subject>? = null,
     ): List<DatabaseMutation> =
         database.lessons.filter { !it.isDeleted && it.id in lessonIDs }.map { DatabaseMutation.delete(it.id) } +

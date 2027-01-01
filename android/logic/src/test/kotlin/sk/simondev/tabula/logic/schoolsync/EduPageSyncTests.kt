@@ -293,6 +293,62 @@ class EduPageSyncTests {
         }
     }
 
+    /** The password signs in, then the school stops answering: every wake-up goes on with the session of that one sign-in. */
+    @ParameterizedTest @ValueSource(strings = ["503", "429", "timeout", "strange"])
+    fun anAnswerLostAfterTheSignInDoesNotSignInAgain(failure: String) {
+        Phone().connect(signsIn = true)
+        var logins = 0
+        var isDown = true
+        for (round in 1..5) Phone().run {
+            isAppActive = false
+            hours(7L * round)
+            special = {
+                when {
+                    it.route == "/login/mauth" -> answer(users("CANARY-session-2", school = EduPageFixtureWire.school))
+                    it.cookie == "PHPSESSID=CANARY-session-1" -> status(302, "/login/")
+                    !isDown -> null
+                    failure == "timeout" -> throw IOException("timeout")
+                    failure == "strange" -> answer("{")
+                    else -> status(failure.toInt())
+                }
+            }
+            if (round == 5) isDown = false
+            refresh(manual = round == 5)
+            logins += wire.logins
+            expect(store.secret("session") == "CANARY-session-2" && store.secret("password") == "CANARY-password" && !connection.autoSignInBlocked)
+            if (round == 1) expect(connection.lastAttempt == now && connection.failures == 1)   // also in the background
+        }
+        logins shouldBe 1
+        Phone().run { refresh(); expect(connection.problem == null && grades == 1 && wire.logins == 0) }
+    }
+
+    /** The sign-in itself gets no answer: the password may have arrived, so it is not sent again either (S5). */
+    @ParameterizedTest @ValueSource(strings = ["login", "everything"])
+    fun anUnansweredSignInIsNotRepeated(down: String) {
+        Phone().connect(signsIn = true)
+        var logins = 0
+        for (round in 1..4) Phone().run {
+            isAppActive = false
+            hours(7L * round)
+            special = {
+                if (it.cookie == "PHPSESSID=CANARY-session-1") status(302, "/login/")
+                else if (down == "everything" || it.route == "/login/mauth") throw IOException("timeout") else null
+            }
+            refresh(manual = false)
+            logins += wire.logins
+            expect(connection.autoSignInBlocked && connection.lastAttempt == (if (down == "login") now else connection.lastAttempt))
+        }
+        logins shouldBe 1
+    }
+
+    /** A new session that cannot be written down would bring a sign-in every time. */
+    @Test fun aSessionThatCannotBeKeptStopsTheAutomaticSignIn() {
+        Phone().connect(signsIn = true)
+        var logins = 0
+        for (round in 1..3) Phone(kit.Files(failAt = "session.secret")).run { hours(7L * round); sessionEnds(); refresh(manual = false); logins += wire.logins }
+        logins shouldBe 1
+    }
+
     /** Restored on a new phone, or the system lost the key: the published timetable goes on, and signing in again works. */
     @Test fun aLostKeyIsAnEndedSession() {
         Phone().connect(signsIn = true)
@@ -410,6 +466,29 @@ class EduPageSyncTests {
         expect(!phone.connection.staySignedIn && kit.files() == listOf("connection.json", "session.secret") && phone.grades == 1)
     }
 
+    /** The stored session cannot be read now, or is gone: a change of class or groups does not sign out and keeps the saved sign-in. */
+    @Test fun changingTheClassWithoutTheSessionDoesNotSignOut() {
+        Phone().connect(signsIn = true)
+        val troubled = object : SecretKeys by kit.keys { override fun key(): SecretKey = throw InvalidKeyException() }
+        Phone(keys = troubled).run {
+            refresh(manual = false)
+            expect(runBlocking { runCatching { sync.session() } }.exceptionOrNull() is IOException)   // the screen says so and opens nothing
+        }
+        Phone().run {
+            refresh(manual = false)
+            File(kit.directory, "session.secret").writeBytes(ByteArray(40))
+            expect(runBlocking { sync.session() } == null)
+            connect(classID = "c2", resumed = connection) shouldBe null
+            expect(connection.account != null && connection.staySignedIn && connection.selection.className == "1.B" && store.secret("password") == "CANARY-password")
+            refresh() shouldBe null   // the one automatic sign-in
+            expect(wire.logins == 1 && store.secret("session") == "CANARY-session-1")
+            // Another school is another account.
+            val other = runBlocking { sheet() }.let { EduPageSync.Connected(sk.simondev.tabula.core.edupage.EduPageSchool.of("school-b"), it.selection, null, it.parts, it.snapshot.copy(scope = "school-b|class:1.A"), null, false, null) }
+            runBlocking { sync.connect(other, null) } shouldBe null
+            expect(connection.account == null && kit.files() == listOf("connection.json"))
+        }
+    }
+
     // One at a time
 
     @Test fun theSheetsStepsTakeTurnsAndStopWithTheirCaller() = runBlocking<Unit> {
@@ -477,6 +556,19 @@ class EduPageSyncTests {
         phone.isReadOnly = false
         phone.remove(deleteLessons = true) shouldBe null
         expect(phone.lessons + phone.pastLessons == 0 && kit.files().isEmpty())
+    }
+
+    /** Delete did not reach the disk: the connection stays, so that it can be tried again. */
+    @Test fun aDeleteThatIsNotSavedKeepsTheConnection() {
+        val phone = Phone()
+        phone.connect(signsIn = false)
+        phone.flushes = false
+        phone.signOut(deleteData = true) shouldBe "share.error.failed"
+        phone.remove(deleteLessons = true) shouldBe "share.error.failed"
+        expect(phone.sync.connection.value != null && "connection.json" in kit.files())
+        phone.flushes = true
+        phone.remove(deleteLessons = true) shouldBe null
+        expect(phone.lessons + phone.pastLessons + phone.grades == 0 && kit.files().isEmpty())
     }
 
     @Test fun aDeletedTimetableIsNotBroughtBack() {

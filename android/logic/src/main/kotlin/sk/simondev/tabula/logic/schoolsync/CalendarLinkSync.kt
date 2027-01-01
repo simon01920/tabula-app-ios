@@ -116,7 +116,7 @@ class CalendarLinkSync(
         if (!saved) return@run abandon("calendarLink.error.keychain")
         // The automatic copy comes first; no copy → nothing is replaced (same rule as the share import).
         if (replacing != null && !host.backUp(backupLabel)) return@run abandon("settings.backup.error.copyFailed")
-        val known = previousForConnecting(previous, snapshot, host.database)
+        val known = previousForConnecting(previous, snapshot, host.database, host.today)
         val applied = host.apply(DatabaseMutation.applySchoolSync(known, snapshot, replacing, confirmed = true, today = host.today))
         if (applied != CalendarLinkApply.applied) return@run abandon("share.preview.error.apply")
         if (!host.flush() || !save(made)) return@run abandon("calendarLink.error.save")   // the lessons arrived once; they will not be updated
@@ -204,9 +204,9 @@ class CalendarLinkSync(
         val current = connectionFlow.value ?: return@run null   // already gone: nothing left to do
         val previous = current.previous
         if (deleteLessons && previous != null) {
-            val result = host.apply(DatabaseMutation.deleteSchoolData(previous, CalendarLinkFeed.emptied(previous)))
+            val result = host.apply(DatabaseMutation.deleteSchoolData(previous, host.today))
             if (!CalendarLinkPolicy.mayForget(result)) return@run "share.preview.error.apply"
-            host.flush()
+            if (!host.flush()) return@run "share.error.failed"   // not on the disk: the link stays, to try again
         }
         withContext(io) { store.forget() }
         connectionFlow.value = null
@@ -274,7 +274,7 @@ class CalendarLinkSync(
         val zone = connection.timeZone(fallback = host.timeZone)
         val today = host.today
         val languages = host.languages
-        val database = if (connection.previous == null) host.database else null
+        val database = if (connection.previous == null) host.database?.forReader(connection.scope) else null
         return operations.request { withContext(work) { read(link, connection, zone, today, languages, database) } } ?: Outcome.Transport(TransportError.cancelled)
     }
 

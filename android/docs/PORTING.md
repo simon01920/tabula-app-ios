@@ -300,6 +300,10 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
   `TabulaConnection.use` (time limit, cancelling) and for the screens `ConnectionStateRows`, `AddOrReplaceBar`, `ReplaceTimetableAlert`,
   `MuchSmallerAnswerAlert`. Tests: `SchoolPhoneKit` (kills between writes, full disk). `HttpsFetch.get` follows redirects to other hosts: never for a
   request with a password or cookie.
+- Delete Lessons / Delete Data, for every connector (`deleteSchoolData`; decided for both apps 2027-01-01): what the school brought goes, past weeks and
+  older answers too. A lesson with the user's notes, bring list or own day change ends yesterday. Connected again (`previousForConnecting`), everything
+  comes back, unless a lesson of the school that is untouched or still running is left: then the user deleted single lessons, and they stay deleted.
+  A calendar's reader gets `database.forReader(scope)`, so that it recognises those too.
 - Storage: `no_backup/calendar-link/connection.json` and `link.secret` (AES-256-GCM, key `tabula.calendar-link` in the Android Keystore, deleted with the
   connection). No connection file at the start → the secrets go. Order of writes: link, database, connection file.
 - Differences from iOS:
@@ -313,9 +317,6 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
   - Errors of Refresh Now and of pulling down are shown in an alert.
   - Known limit: a 304 ("not changed") keeps the lessons as they were read before. After an app update that reads calendars better, or another app
     language, the new reading comes with the next change of the calendar, or at once with Replace Link and the same link.
-  - Delete Lessons takes every lesson of the link, past ones and those an older answer brought too (`deleteSchoolData`). iOS only ends them yesterday.
-  - The same link or class connected again after Delete brings everything back (`previousForConnecting`). On iOS the timetable stays empty then, because the
-    planner takes the deleted lessons for the user's wish.
   - The background part is in the reminders' worker, after the reminders. Android decides when it runs.
   - "No Results" of the search is our own text (`system.noResults`); iOS brings its own.
 - Screenshot routes (debug builds): `settings.school-connection`, `calendar-link.guide`, `import.calendar-link`, `calendar-link.keep`, `calendar-link.connect`,
@@ -326,6 +327,10 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
   system. `EduPageSiteLookup`, `EduPageConnecting`, `EduPageConnection` / `EduPageRefresh` as in Swift; `EduPageSync` is the app's class, here in `:logic`.
 - Storage: `no_backup/edupage/connection.json`, `session.secret`, and with "Stay signed in" `name.secret`, `password.secret` (one key, `tabula.edupage`).
   Order of writes: database, secrets, connection file. No connection file at the start → the secrets go.
+- The automatic sign-in happens once per ended session, whatever follows: its session is kept also when the next page does not answer, and a sign-in
+  without an answer is not repeated. Both are noted in the background too.
+- Known limit: Android cannot cut a name lookup. Without a working DNS server the search for a school's website, and every request, can take some seconds
+  longer than the 30 s.
 - `EduPageFixtureWire` is the made-up `demo-school`. Seed runs of debug builds talk only to it; release builds do not contain it.
 - Differences from iOS:
   - A name that does not resolve is "cannot reach the school", never "no such school": Android says the same when it is offline, and EduPage answers 404 for
@@ -335,11 +340,11 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
   - Signing in again without "Stay signed in" deletes an older saved password, and an add that failed can be repeated without losing the switch. The
     stop of the automatic sign-in survives Change Class.
   - A wait asked by EduPage before the e-mail code does not stop the waiting for the app's confirmation; a failed request does not show the code field.
-  - Signing out clears an open question about a much smaller answer. Delete Data also takes the lessons of the past (see above).
+  - Signing out clears an open question about a much smaller answer.
   - A locked phone, a lost key and a damaged file: as for calendar links. A lost key is an ended session: the published timetable goes on.
   - The sign-in and second-factor pages have `FLAG_SECURE` (not in seed runs, which are made for screenshots).
   - After Remove the page closes. The free limit is explained under "Add as New", as in the other imports.
-- The disabled prominent button has an outline and a grey label in the whole app, not iOS's white on near-white.
+- The disabled prominent button is light grey with a dark grey label (`Color.onFill`) in the whole app, not the system's white on near-white.
 - Screenshot routes: the iOS ids (`edupage.school` … `edupage.problem-parts`), plus `edupage.sign-in-stay`, `.second-factor-code`, `.settings`, `.question`.
 
 ## Grades and revision

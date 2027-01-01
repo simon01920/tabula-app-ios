@@ -85,9 +85,8 @@ class EduPageSync(
 
     // Connect
 
-    /** The session for a change on the connection; null when signed out, or when it cannot be read. */
-    suspend fun session(): EduPageSecret? =
-        if (connectionFlow.value?.account == null) null else withContext(io) { try { secret(sessionSecret) } catch (_: IOException) { null } }
+    /** The session for a change on the connection; null when signed out or when it is gone. Throws [IOException] when it cannot be read now. */
+    suspend fun session(): EduPageSecret? = if (connectionFlow.value?.account == null) null else withContext(io) { secret(sessionSecret) }
 
     /** The connect sheet's requests: one operation with refreshes and the rest, never two at once. They stop with their caller; null when Remove cut them. */
     suspend fun <T : Any> steps(body: suspend () -> T): T? = operations.steps { withContext(work) { body() } }
@@ -103,7 +102,9 @@ class EduPageSync(
             val before = connectionFlow.value
             val scope = EduPageBase.scope(result.school, result.selection.className)
             val isSame = before?.scope == scope
-            val previous = previousForConnecting(if (isSame) before.previous else null, result.snapshot, host.database)
+            val previous = if (isSame) before.previous else previousForConnecting(null, result.snapshot, host.database, host.today)
+            // A change of class or groups never signs out, also when the sheet had to work without the stored session.
+            val account = result.account ?: before?.account?.takeIf { before.school == result.school && !result.hasSignedIn }
             // The automatic copy comes first; no copy → nothing is replaced (same rule as the share import).
             if (replacing != null && !host.backUp(backupLabel)) return@run "settings.backup.error.copyFailed"
             if (!sheet.isActive) return@run null
@@ -113,9 +114,9 @@ class EduPageSync(
             else DatabaseMutation.applySchoolSync(previous, result.snapshot, retiring, replacing, confirmed = true, today = host.today)
             if (host.apply(mutation) != CalendarLinkApply.applied) return@run "share.preview.error.apply"
             if (!host.flush()) return@run "edupage.error.save"
-            val stays = withContext(io) { keepSecrets(result, before?.staySignedIn ?: false) } ?: return@run "edupage.error.keychain"
+            val stays = withContext(io) { keepSecrets(result, account, before?.staySignedIn ?: false) } ?: return@run "edupage.error.keychain"
             connectionFlow.value = EduPageConnection(
-                result.school, result.selection, result.account, result.parts, stays, result.snapshot.keepingUnread(previous), host.now,
+                result.school, result.selection, account, result.parts, stays, result.snapshot.keepingUnread(previous), host.now,
                 autoSignInBlocked = !result.hasSignedIn && before?.autoSignInBlocked == true,
             )
             pendingFlow.value = null
@@ -128,8 +129,8 @@ class EduPageSync(
      * What stays of the sign-in (S10): without an account nothing; name and password only when the user signed in with "Stay signed in". Change Class and
      * the groups question leave the saved ones alone. Returns whether they are kept, null when the session could not be.
      */
-    private fun keepSecrets(result: Connected, wasStaying: Boolean): Boolean? {
-        if (result.account == null) {
+    private fun keepSecrets(result: Connected, account: EduPageAccount?, wasStaying: Boolean): Boolean? {
+        if (account == null) {
             store.deleteSecrets()
             return false
         }
@@ -162,16 +163,14 @@ class EduPageSync(
             val outcome = operations.request { withContext(work) { read(start, session, login, today) } } ?: return@run null   // cut: signed out or removed
             when (outcome) {
                 is Outcome.Failed -> {
-                    if (outcome.problem == Problem.passwordRefused) withContext(io) { store.deleteSecret(passwordSecret) }   // S5: no second try with it
-                    // Not in front: the system may have cut the request, which is no failure.
-                    if (outcome.problem == Problem.unreachable && !host.isAppActive) null else failed(outcome.problem)
+                    val error = outcome.error
+                    val stops = afterSignIn(error.newSession, error.passwordRefused) || error.stopAutoSignIn
+                    // Not in front: the system may have cut the request, which is no failure. With a sign-in on the way it is noted all the same (S5).
+                    if (error.problem == Problem.unreachable && !host.isAppActive && !stops && error.newSession == null) null else failed(error.problem, stops)
                 }
                 is Outcome.Arrived -> {
                     val result = outcome.result
-                    withContext(io) {
-                        if (result.newSession != null) store.saveSecret(result.newSession.value, sessionSecret)
-                        if (result.passwordRefused) store.deleteSecret(passwordSecret)
-                    }
+                    if (afterSignIn(result.newSession, result.passwordRefused)) persist(connectionFlow.value!!.copy(autoSignInBlocked = true))
                     val applied = host.apply(DatabaseMutation.applySchoolSync(start.previous, result.snapshot, today = today))
                     if (applied == CalendarLinkApply.applied && !host.flush()) return@run Problem.refused.l10nKey   // the next refresh repeats it
                     record(result, applied)
@@ -182,16 +181,22 @@ class EduPageSync(
 
     private sealed interface Outcome {
         class Arrived(val result: EduPageRefresh.Result) : Outcome
-        class Failed(val problem: Problem) : Outcome
+        class Failed(val error: EduPageRefresh.Failed) : Outcome
+    }
+
+    /** What the automatic sign-in left: the new session into the store, a refused password out of it. True when no further one may follow by itself. */
+    private suspend fun afterSignIn(newSession: EduPageSecret?, isRefused: Boolean): Boolean = withContext(io) {
+        if (isRefused) store.deleteSecret(passwordSecret)
+        isRefused || newSession != null && !store.saveSecret(newSession.value, sessionSecret)   // not kept: the next refresh would sign in again
     }
 
     private suspend fun read(connection: EduPageConnection, session: EduPageSecret?, login: EduPageLogin?, today: LocalDate): Outcome = try {
         Outcome.Arrived(EduPageRefresh.run(connection, wire, session, login, today, pause))
     } catch (error: EduPageRefresh.Failed) {
-        Outcome.Failed(error.problem)
+        Outcome.Failed(error)
     } catch (error: RuntimeException) {   // what a strange answer may trip: a refresh at every start must never crash the app
         if (error is CancellationException) throw error
-        Outcome.Failed(Problem.unreadable)
+        Outcome.Failed(EduPageRefresh.Failed(Problem.unreadable))
     }
 
     /** The outcome goes on the connection as it is now: the user may have changed a switch meanwhile. */
@@ -202,8 +207,8 @@ class EduPageSync(
         return recorded.problem?.l10nKey
     }
 
-    private suspend fun failed(problem: Problem): String {
-        persist(connectionFlow.value!!.failed(problem, host.now))
+    private suspend fun failed(problem: Problem, stopsAutoSignIn: Boolean = false): String {
+        persist(connectionFlow.value!!.failed(problem, host.now, stopsAutoSignIn))
         return problem.l10nKey
     }
 
@@ -249,7 +254,7 @@ class EduPageSync(
         val previous = current.previous
         if (deleteData && previous != null) {
             val emptied = EduPageConnection.withoutSignedInParts(previous)
-            if (!deletes(DatabaseMutation.applySchoolSync(previous, emptied, confirmed = true, today = host.today))) return@run "share.preview.error.apply"
+            delete(DatabaseMutation.applySchoolSync(previous, emptied, confirmed = true, today = host.today))?.let { return@run it }
             current = connectionFlow.value!!.copy(previous = emptied)
         }
         pendingFlow.value = null
@@ -266,20 +271,16 @@ class EduPageSync(
         load()
         withContext(io) { store.deleteSecrets() }
         val previous = (connectionFlow.value ?: return@run null).previous
-        if (deleteLessons && previous != null && !deletes(DatabaseMutation.deleteSchoolData(previous, EduPageConnection.emptied(previous))))
-            return@run "share.preview.error.apply"
+        if (deleteLessons && previous != null) delete(DatabaseMutation.deleteSchoolData(previous, host.today))?.let { return@run it }
         connectionFlow.value = null
         pendingFlow.value = null
         saving.withLock { withContext(io) { store.forget() } }
         null
     }
 
-    /** False when the database refused it. */
-    private suspend fun deletes(mutation: DatabaseMutation): Boolean {
-        if (!CalendarLinkPolicy.mayForget(host.apply(mutation))) return false
-        host.flush()
-        return true
-    }
+    /** Refused, or not on the disk: the connection stays and the user can try again. */
+    private suspend fun delete(mutation: DatabaseMutation): String? =
+        if (!CalendarLinkPolicy.mayForget(host.apply(mutation))) "share.preview.error.apply" else if (!host.flush()) "share.error.failed" else null
 
     // Store
 

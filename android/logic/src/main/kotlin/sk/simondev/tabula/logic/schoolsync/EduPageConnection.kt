@@ -101,10 +101,10 @@ data class EduPageConnection(
         previous = snapshot.keepingUnread(previous),   // a part not read this time keeps what the planner knew
     )
 
-    /** A refresh that did not arrive. Problems that need the user are not failures to retry. */
-    fun failed(problem: Problem, at: Instant): EduPageConnection = copy(
+    /** A refresh that did not arrive. Problems that need the user are not failures to retry. [stopsAutoSignIn]: the password went in vain (S5). */
+    fun failed(problem: Problem, at: Instant, stopsAutoSignIn: Boolean = false): EduPageConnection = copy(
         lastAttempt = at, problem = problem, failures = if (problem.pausesRefresh) failures else failures + 1,
-        autoSignInBlocked = autoSignInBlocked || problem == Problem.passwordRefused,
+        autoSignInBlocked = autoSignInBlocked || stopsAutoSignIn || problem == Problem.passwordRefused,
     )
 
     /** [asksUser]: ask about a much smaller answer (nothing changed yet). */
@@ -187,13 +187,19 @@ object EduPageRefresh {
         /** EduPage refused the saved password on the way: the app deletes it and signs in by itself no more (S5). */
         val passwordRefused: Boolean = false,
         /**
-         * The automatic sign-in brought no working session (a second factor, an unknown account, a fresh session dead on a page): no further automatic
-         * sign-in until the user signs in, else the password would go every 6 hours (S5).
+         * The automatic sign-in brought no working session (a second factor, an unknown account, no answer, a fresh session dead on a page): no further
+         * automatic sign-in until the user signs in, else the password would go every 6 hours (S5).
          */
         val stopAutoSignIn: Boolean = false,
     )
 
-    class Failed(val problem: Problem) : Exception(problem.name, null, false, false)
+    /**
+     * Nothing to apply. The other fields say what became of the automatic sign-in on the way, as in [Result]: a school that answers nothing after it must
+     * not get the password at every wake-up.
+     */
+    class Failed(
+        val problem: Problem, val newSession: EduPageSecret? = null, val passwordRefused: Boolean = false, val stopAutoSignIn: Boolean = false,
+    ) : Exception(problem.name, null, false, false)
 
     /**
      * Reads the connection again. [session]: the stored one (null with an account = it is gone, read as an ended session). [savedLogin]: with "Stay
@@ -214,25 +220,25 @@ object EduPageRefresh {
         var isRefused = false
         val account = connection.account
         val signsIn = savedLogin != null && account != null && connection.staySignedIn && !connection.autoSignInBlocked
+        var fresh: EduPageSecret? = null
         if (signsIn) try {
-            val fresh = signInAgain(account, savedLogin, wire, pause)
+            fresh = signInAgain(account, savedLogin, wire, pause)
             val result = read(connection, wire, fresh, today, pause, privateWithSession = Problem.accountNoTimetable)
             return Result(result.snapshot, result.selection, newSession = fresh)
         } catch (error: Failed) {
-            when (error.problem) {
-                // a second factor, the account is gone, or the fresh session is dead too: on to the published timetable
-                Problem.sessionExpired -> {}
-                Problem.passwordRefused -> isRefused = true
-                else -> throw error
-            }
+            // The sign-in worked, only the reading did not: the next refresh goes on with this session.
+            if (fresh != null && error.problem != Problem.sessionExpired) throw Failed(error.problem, newSession = fresh)
+            // Refused, a second factor, the account is gone, the fresh session is dead too, or no answer (the password may have arrived): on to the
+            // published timetable, and no further sign-in without the user.
+            isRefused = error.problem == Problem.passwordRefused
         }
         // The published timetable without the session; grades, homework and tests are not read, so they stay as they are.
         try {
             val result = read(connection.copy(parts = connection.parts - EduPageConnecting.signedInParts), wire, null, today, pause)
             return Result(result.snapshot, result.selection, partsProblem = Problem.signInForParts, passwordRefused = isRefused, stopAutoSignIn = signsIn)
         } catch (error: Failed) {
-            if (error.problem != Problem.schoolPrivate) throw error
-            throw Failed(if (isRefused) Problem.passwordRefused else Problem.sessionExpired)
+            val problem = if (error.problem != Problem.schoolPrivate) error.problem else if (isRefused) Problem.passwordRefused else Problem.sessionExpired
+            throw Failed(problem, passwordRefused = isRefused, stopAutoSignIn = signsIn)
         }
     }
 

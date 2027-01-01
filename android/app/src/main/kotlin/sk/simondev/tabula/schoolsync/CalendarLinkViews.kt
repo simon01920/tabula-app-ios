@@ -36,6 +36,7 @@ import sk.simondev.tabula.imports.CalendarLinkView
 import sk.simondev.tabula.imports.PhotoImportView
 import sk.simondev.tabula.logic.editors.TimetableManagement
 import sk.simondev.tabula.logic.schoolsync.CalendarLinkGuide
+import sk.simondev.tabula.logic.schoolsync.forReader
 import sk.simondev.tabula.logic.schoolsync.schoolSyncReplaceImpact
 import sk.simondev.tabula.logic.theme.AppSymbol
 import sk.simondev.tabula.settings.startSafely
@@ -81,12 +82,13 @@ fun CalendarLinkConnectView(link: CalendarImport.Link, name: String, leading: (@
         isRead = false
         result = null
         val chosen = group; val zone = model.calendarContext.timeZone; val today = model.today
+        // The link's hash: the same link on a reinstall or a second phone finds its timetable.
+        val linkScope = CalendarLinkConnection.scope(link.url).orEmpty()
         // No saved snapshot yet: the database lets a reinstall recognise the lessons it already has.
-        val database = model.database
+        val database = model.database?.forReader(linkScope)
         result = withContext(Dispatchers.Default) {
             runCatching {
-                // The link's hash: the same link on a reinstall or a second phone finds its timetable.
-                CalendarLinkFeed.snapshot(link.calendar, CalendarLinkConnection.scope(link.url).orEmpty(), name, chosen, zone, today, database = database)
+                CalendarLinkFeed.snapshot(link.calendar, linkScope, name, chosen, zone, today, database = database)
             }.getOrNull()
         }
         isRead = true

@@ -1,9 +1,11 @@
 package sk.simondev.tabula.logic.schoolsync
 
 import sk.simondev.tabula.core.calendar.LocalDate
+import sk.simondev.tabula.core.calendar.LocalDateRange
 import sk.simondev.tabula.core.imports.ImportText
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schoolsync.*
+import sk.simondev.tabula.core.support.JSONEncodable
 import sk.simondev.tabula.core.support.trimBlank
 import sk.simondev.tabula.logic.editors.TimetableManagement
 import sk.simondev.tabula.logic.state.DatabaseMutation
@@ -90,34 +92,79 @@ fun DatabaseMutation.Companion.applySchoolSync(
 }
 
 /**
- * Delete Lessons / Delete Data of a connection: [emptied] ("nothing there") synced over [previous], and every other lesson the school ever brought into
- * the timetable: one it changed or dropped on the way was only ended, and [previous] no longer knows it. Without a day, because a refresh never
- * removes the past. What the user made stays.
- * Known limit: a subject only such older lessons used stays.
+ * Delete Lessons / Delete Data of a connection ([previous]: its last answer): everything the school ever brought goes, past weeks and what older answers
+ * brought too; the user's own homework, lessons, absences and touched grades stay. A lesson with something of the user's on it follows the rule for a
+ * lesson the school removes: it ends yesterday, so its past with the notes stays, and nothing of it stays in the coming weeks.
+ * Known limit: a subject only an older answer named stays.
  */
-fun DatabaseMutation.Companion.deleteSchoolData(previous: SchoolSnapshot, emptied: SchoolSnapshot): DatabaseMutation {
-    val sync = applySchoolSync(previous, emptied, confirmed = true)
+fun DatabaseMutation.Companion.deleteSchoolData(previous: SchoolSnapshot, today: LocalDate): DatabaseMutation {
+    // Lessons and changes are handled here: the planner knows only those of the last answer.
+    val rest = applySchoolSync(previous, EduPageConnection.emptied(previous).copy(timetable = null, changes = null), confirmed = true)
     val timetable = SchoolSyncPlanner.timetableID(previous.source, previous.scope)
-    return DatabaseMutation(sync.label) { start, clock, now ->
-        sync.step(start, clock, now).let { synced ->
-            schoolLessons(timetable, synced).fold(synced) { database, lesson -> TimetableManagement.deleteLessonMutation(lesson.id, database).step(database, clock, now) }
+    return DatabaseMutation(rest.label) { start, clock, now ->
+        var database = start
+        fun run(steps: List<DatabaseMutation>) { for (step in steps) database = step.step(database, clock, now) }
+        val lessons = schoolLessons(timetable, start)
+        val kept = lessons.filter { isTouched(it, start) && it.days.start < today }
+        val keptIDs = kept.mapTo(HashSet()) { it.id }
+        run(TimetableManagement.lessonRemovalSteps(lessons.mapTo(HashSet()) { it.id } - keptIDs, start))
+        run(kept.filter { it.days.end >= today }.map { upsert(it.copy(validity = LessonValidity.Range(LocalDateRange(it.days.start, today.adding(days = -1))))) })
+        // Of the changes stay the user's own, and the school's where they are part of a past that stays.
+        val gone = database.overrides.filter { item ->
+            val isKeptLessons = TimetableManagement.refersToLesson(item.change, keptIDs)
+            val isPast = item.date < today
+            !item.isDeleted && item.timetableID == timetable &&
+                if (item.id.isFromSchool) !(isPast && (isKeptLessons || kept.isNotEmpty() && item.change is OverrideChange.CancelDay)) else isKeptLessons && !isPast
         }
+        run(gone.map { delete(it.id) })
+        rest.step(database, clock, now)
     }
 }
 
-/** The lessons a school brought into [timetable], known by their derived IDs (UUID version 8); the user's own are random. */
+/** A school's entities have derived IDs (UUID version 8); what the user makes in the timetable has random ones. */
+private val EntityID<*>.isFromSchool: Boolean get() = uuid.version() == 8
+
 private fun schoolLessons(timetable: EntityID<Timetable>, database: TabulaDatabase): List<Lesson> =
-    database.lessons.filter { !it.isDeleted && it.timetableID == timetable && it.id.uuid.version() == 8 }
+    database.lessons.filter { !it.isDeleted && it.timetableID == timetable && it.id.isFromSchool }
+
+/** Notes, a bring list, or an own change of one day. */
+private fun isTouched(lesson: Lesson, database: TabulaDatabase): Boolean = !lesson.notes.isNullOrBlank() || lesson.bringList.isNotEmpty() ||
+    database.overrides.any { !it.isDeleted && !it.id.isFromSchool && TimetableManagement.refersToLesson(it.change, setOf(lesson.id)) }
+
+private val Lesson.days: LocalDateRange get() = (validity as? LessonValidity.Range)?.range ?: LocalDateRange(LocalDate.earliest, LocalDate.latest)
 
 /**
- * The `previous` for connecting [current]: [known], when this phone or the reader recognised something. Else, when the timetable is still there but
- * everything of the school in it was deleted (Delete Data, then connected again), an empty answer: the planner then brings all of it back as new.
- * With null it would take the deleted lessons for the user's wish and leave the timetable empty.
+ * The planner's `previous` for connecting [current]. [known]: what the reader of a calendar recognised in the database, else null.
+ *
+ * - The timetable is there, but no lesson of the school is left in it besides touched ones that ended (Delete, then connected again): an answer without
+ *   lessons, so that all of them come back as new. What the user changed and kept (a grade with another weight) is taken as known and not written over.
+ * - Else another phone keeps it connected, or the user removed the connection with Keep: [known] as it is, and a lesson deleted by hand stays deleted.
  */
-fun previousForConnecting(known: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase?): SchoolSnapshot? {
-    val id = SchoolSyncPlanner.timetableID(current.source, current.scope)
-    if (known != null || database == null || database.timetables.none { it.id == id && !it.isDeleted } || schoolLessons(id, database).isNotEmpty()) return known
-    return EduPageConnection.emptied(current)
+fun previousForConnecting(known: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase?, today: LocalDate): SchoolSnapshot? {
+    fun id(kind: String, externalID: String) = SchoolSyncPlanner.id<Any>(kind, externalID, current.source, current.scope).uuid
+    val timetable = SchoolSyncPlanner.timetableID(current.source, current.scope)
+    if (database == null || database.timetables.none { it.id == timetable && !it.isDeleted }) return known
+    if (schoolLessons(timetable, database).all { isTouched(it, database) && it.days.end < today }) {
+        val live = listOf(database.subjects, database.overrides, database.grades, database.tasks, database.exams)
+            .flatMapTo(HashSet()) { entities -> entities.filter { !it.isDeleted }.map { it.id.uuid } }
+        fun <Item : JSONEncodable> kept(part: SchoolPart<Item>?, kind: String, externalID: (Item) -> String) =
+            part?.copy(items = part.items.filter { id(kind, externalID(it)) in live })
+        return current.copy(
+            subjects = current.subjects.filter { id("subject", it.externalID) in live }, timetable = null, changes = kept(current.changes, "change") { it.externalID },
+            grades = kept(current.grades, "grade") { it.externalID }, tasks = kept(current.tasks, "task") { it.externalID },
+            exams = kept(current.exams, "exam") { it.externalID },
+        )
+    }
+    return known
+}
+
+/**
+ * The database for a calendar's reader (`CalendarLinkFeed.snapshot`) on a phone that does not know the link yet: lessons deleted from the timetable of
+ * [scope] count as there. The reader then recognises them and the planner leaves them deleted; otherwise one the user deleted would come back as new.
+ */
+fun TabulaDatabase.forReader(scope: String): TabulaDatabase {
+    val timetable = SchoolSyncPlanner.timetableID(CalendarLinkConnection.source, scope)
+    return copy(lessons = lessons.map { if (it.isDeleted && it.timetableID == timetable) it.copy(meta = it.meta.copy(isDeleted = false)) else it })
 }
 
 data class SchoolSyncReplaceImpact(val grades: Int, val absences: Int)
