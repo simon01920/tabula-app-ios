@@ -208,7 +208,8 @@ private struct EduPagePage: View {
         content
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+                // First page: Cancel leading; pushed pages: Back leading, Cancel trailing (Apple's sheets with navigation).
+                ToolbarItem(placement: step == model.root ? .cancellationAction : .topBarTrailing) {
                     Button { model.cancel(); onFinish(.cancelled) } label: { Text("editor.common.cancel") }
                 }
             }
@@ -256,14 +257,6 @@ private struct EduPageSchoolPage: View {
                         .onSubmit(next)
                     Text("edupage.school.suffix").foregroundStyle(.secondary).accessibilityHidden(true)
                 }
-                Button(action: next) {
-                    LabeledContent {
-                        if model.isWorking { ProgressView() }
-                    } label: {
-                        Text("edupage.continue")
-                    }
-                }
-                .disabled(model.isWorking || model.steps.flow.schoolInput.trimmingCharacters(in: .whitespaces).isEmpty)
             } header: {
                 Text("edupage.school.header")
             } footer: {
@@ -282,6 +275,8 @@ private struct EduPageSchoolPage: View {
             }
         }
         .navigationTitle(Text("edupage.name"))
+        .mainAction("edupage.continue", isWorking: model.isWorking,
+                    isEnabled: !model.steps.flow.schoolInput.trimmingCharacters(in: .whitespaces).isEmpty, action: next)
         .onAppear { if model.steps.flow.schoolInput.isEmpty { focused = true } }
     }
 
@@ -386,22 +381,14 @@ private struct EduPageGroupsPage: View {
                     }
                 }
             }
-            Section {
-                Button {
-                    model.run(from: page) { [today = model.today] in try await $0.confirmGroups(today: today) }
-                } label: {
-                    LabeledContent {
-                        if model.isWorking { ProgressView() }
-                    } label: {
-                        Text("edupage.continue")
-                    }
-                }
-                .disabled(model.isWorking)
-            } footer: {
+            Section { } footer: {
                 Text("edupage.groups.footer")
             }
         }
         .navigationTitle(Text(verbatim: model.steps.flow.selection?.className ?? ""))
+        .mainAction("edupage.continue", isWorking: model.isWorking) {
+            model.run(from: page) { [today = model.today] in try await $0.confirmGroups(today: today) }
+        }
     }
 }
 
@@ -424,13 +411,11 @@ private struct EduPageWeekPage: View {
             } footer: {
                 Text("edupage.week.footer")
             }
-            Section {
-                Button { model.change(from: page) { [today = model.today, week] in $0.chooseWeek(week, containing: today) } } label: {
-                    Text("edupage.continue")
-                }
-            }
         }
         .navigationTitle(Text("edupage.week.title"))
+        .mainAction("edupage.continue", isWorking: false) {
+            model.change(from: page) { [today = model.today, week] in $0.chooseWeek(week, containing: today) }
+        }
     }
 }
 
@@ -638,16 +623,7 @@ private struct EduPageSignInPage: View {
             } footer: {
                 Text(model.staySignedIn ? "edupage.signIn.stay.footer" : "edupage.signIn.footer")
             }
-            Section {
-                Button(action: signIn) {
-                    LabeledContent {
-                        if model.isWorking { ProgressView() }
-                    } label: {
-                        Text("edupage.signIn.button")
-                    }
-                }
-                .disabled(model.isWorking || model.name.isEmpty || model.password.isEmpty)
-            } footer: {
+            Section { } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("edupage.signIn.beta.footer")
                     Text("edupage.notAffiliated")
@@ -655,6 +631,8 @@ private struct EduPageSignInPage: View {
             }
         }
         .navigationTitle(Text("edupage.signIn.title"))
+        .mainAction("edupage.signIn.button", isWorking: model.isWorking, isEnabled: !model.name.isEmpty && !model.password.isEmpty,
+                    action: signIn)
         .onAppear { field = model.steps.flow.school == nil ? .school : .name }
     }
 
@@ -765,24 +743,49 @@ private struct EduPagePartsPage: View {
             } footer: {
                 Text(model.steps.isParent ? "edupage.parts.parent.footer" : "edupage.parts.footer")
             }
-            Section {
-                Button {
-                    model.run(from: page) { [today = model.today] in try await $0.confirmParts(today: today) }
-                } label: {
-                    LabeledContent {
-                        if model.isWorking { ProgressView() }
-                    } label: {
-                        Text("edupage.continue")
-                    }
-                }
-                .disabled(model.isWorking)
-            }
         }
         .navigationTitle(Text("edupage.parts.title"))
+        .mainAction("edupage.continue", isWorking: model.isWorking) {
+            model.run(from: page) { [today = model.today] in try await $0.confirmParts(today: today) }
+        }
     }
 }
 
 // MARK: - Shared pieces
+
+/// The one main action of a page: the prominent button in the bottom bar (above the keyboard when it is open), as on the preview;
+/// the system greys it out when disabled, and a spinner shows inside while the step runs.
+private struct MainAction: ViewModifier {
+    let title: LocalizedStringKey
+    let isWorking: Bool
+    let isEnabled: Bool
+    let action: () -> Void
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom) {
+            Button(action: action) {
+                HStack(spacing: 8) {
+                    if isWorking { ProgressView().tint(Color.onInk) }
+                    Text(title)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .onInkLabel()
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(!isEnabled || isWorking)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(.bar)
+        }
+    }
+}
+
+extension View {
+    fileprivate func mainAction(_ title: LocalizedStringKey, isWorking: Bool, isEnabled: Bool = true,
+                                action: @escaping () -> Void) -> some View {
+        modifier(MainAction(title: title, isWorking: isWorking, isEnabled: isEnabled, action: action))
+    }
+}
 
 /// Timetable (always), Changes, Grades, Homework, Tests and exams; the signed-in ones only with an account (parents: not yet).
 struct EduPagePartToggles: View {
