@@ -26,7 +26,7 @@ class AISSnapshotTests {
             grades = AiS2.decodeGrades(answer("""[{"predmetSkratka":"1-MAT-110","kredit":6,"hodnotenieKod":"B","hodnotenieDatum":"20.01.2027"}]"""), sheet),
             exams = AiS2.decodeExams(answer("""[{"id":1,"predmetSkratka":"1-MAT-110","datumEn":"2027-01-20","datumPrihlasenia":"x"}]"""), date("2026-12-01")),
         ).snapshot
-        snapshot.source to snapshot.scope shouldBe ("ais2" to "ais2.upjs.sk|person:101")
+        snapshot.source to snapshot.scope shouldBe ("ais2" to upjs.scope(person = "101"))
         // The grade's code-only subject joins the timetable's named one.
         snapshot.subjects.map { it.externalID } shouldBe listOf("1-SEM-01", "1-MAT-110")
         snapshot.subjects[1].name shouldBe "Matematická analýza"

@@ -92,8 +92,8 @@ class AISReviewFix2Tests {
 
     @Test fun lowTheSnapshotResultPrintsNoPerson() {
         val result = AISSnapshot.make(person("CANARY42"), "U")
-        listOf(result, listOf(result), result.snapshot).map { it.toString() }.filter { "CANARY" in it } shouldBe emptyList()
-        expect("CANARY42" in result.snapshot.scope)
+        listOf(result, listOf(result), result.snapshot, result.snapshot.scope).map { it.toString() }.filter { "CANARY" in it } shouldBe emptyList()
+        result.snapshot.scope shouldBe person("CANARY42").university.scope(person = "CANARY42") // a hash, not the person
     }
 
     @Test fun lowWithoutATermTheOddEvenLessonsAreTheTerm() {

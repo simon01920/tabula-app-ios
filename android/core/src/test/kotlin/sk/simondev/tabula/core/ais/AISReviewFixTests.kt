@@ -90,7 +90,7 @@ class AISReviewFixTests {
         failsWith(AISError.WrongPerson) { UIS.person(page, stuba, stored = "44444") }
         AISError.WrongPerson.l10nKey shouldBe "ais.error.wrongPerson"
         // The snapshot's scope comes from the checked person only.
-        AISSnapshot.make(UIS.person(page, stuba, stored = null), "S").snapshot.scope shouldBe "is.stuba.sk|person:55555"
+        AISSnapshot.make(UIS.person(page, stuba, stored = null), "S").snapshot.scope shouldBe stuba.scope(person = "55555")
     }
 
     // M4 the odd week is asked again for a new term; calendar weeks across a 53-week year

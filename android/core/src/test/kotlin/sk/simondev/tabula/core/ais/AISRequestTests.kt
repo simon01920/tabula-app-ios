@@ -38,7 +38,9 @@ class AISRequestTests {
         AISUniversity.named("uniba")?.signInHosts shouldBe listOf("idp.uniba.sk")
         all.filter { !it.isConfirmed }.map { it.id } shouldBe listOf("tnuni", "ku", "vsmu")
         AISProduct.entries.map { it.sessionCookie } shouldBe listOf("JSESSIONID", "UISAuth")
-        upjs.scope(person = "123") shouldBe "ais2.upjs.sk|person:123"
+        // 8 bytes of SHA-256 of "tabula.ais.person.v1|ais2.upjs.sk|123", computed elsewhere: both apps must derive the same IDs.
+        upjs.scope(person = "123") shouldBe "ais2.upjs.sk|person:0a9035964d78397d"
+        expect(upjs.scope(person = "124") != upjs.scope(person = "123"))
     }
 
     @Test fun ais2ReadsCarryTheCookieTheTokenAndSlovakLanguage() {

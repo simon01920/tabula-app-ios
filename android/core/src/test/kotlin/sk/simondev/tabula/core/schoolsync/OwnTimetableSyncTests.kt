@@ -8,45 +8,46 @@ import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schoolsync.T.edit
 import sk.simondev.tabula.core.theme.ColorValue
+import sk.simondev.tabula.core.theme.PalettePack
 
 /**
  * SCHOOL_SYNC §2 "Into your own timetable": grades and exams of a university that publishes no timetable go into the timetable the student made
  * (typed or from a photo), onto the student's subjects. All names and codes are invented.
  */
 class OwnTimetableSyncTests {
-    private val own = EntityID.parse<Timetable>("00000000-0000-0000-0000-0000000000A1")!!
-    private val scope = "truni|c1|student"
+    internal val own = EntityID.parse<Timetable>("00000000-0000-0000-0000-0000000000A1")!!
+    internal val scope = "truni|c1|student"
     private val today = date("2027-01-10")
 
     private fun subject(n: Int, name: String, short: String? = null) = Subject(
         EntityID.parse("00000000-0000-0000-0000-" + "$n".padStart(12, '0'))!!, Fixture.meta(), own, name, short, ColorValue.of("#3366CC")!!, defaultTeacher = "Moja poznámka",
     )
 
-    private val algebra = subject(1, "Algebra 1", "ALG")
-    private val chemistry = subject(2, "Chémia (KX/CHE)")
-    private val history1 = subject(3, "Dejiny")
+    internal val algebra = subject(1, "Algebra 1", "ALG")
+    internal val chemistry = subject(2, "Chémia (KX/CHE)")
+    internal val history1 = subject(3, "Dejiny")
     private val history2 = subject(4, "dejiny ")
-    private val sport = subject(5, "Šport", "KZ/TV1")
+    internal val sport = subject(5, "Šport", "KZ/TV1")
 
     private fun timetable(id: EntityID<Timetable>, name: String, minutes: Int = 45) = Timetable(id, Fixture.meta(), name, timeStructure = TimeStructure.FreeForm(minutes))
-    private val database = T.empty.copy(timetables = listOf(timetable(own, "Môj rozvrh", 90)), subjects = listOf(algebra, chemistry, history1, history2, sport))
+    internal val database = T.empty.copy(timetables = listOf(timetable(own, "Môj rozvrh", 90)), subjects = listOf(algebra, chemistry, history1, history2, sport))
 
-    private fun grade(code: String, n: Int, value: Int = 150, day: String = "2027-01-08") =
+    internal fun grade(code: String, n: Int, value: Int = 150, day: String = "2027-01-08") =
         SchoolGrade("code:$code|term:5001|final#$n", "code:$code", "B", value, 500, date(day))
 
     private val defaults = mapOf("KX/ALG1" to "Algebra 1", "KX/CHE" to "Chemistry", "KY/DEJ" to "Dejiny", "KX/NEW" to "Nový predmet", "KZ/TV1" to "Telesná výchova")
 
-    private fun snapshot(grades: List<SchoolGrade>, exams: List<SchoolExam> = emptyList(), names: Map<String, String> = defaults) = SchoolSnapshot(
+    internal fun snapshot(grades: List<SchoolGrade>, exams: List<SchoolExam> = emptyList(), names: Map<String, String> = defaults) = SchoolSnapshot(
         "mais", scope, "MAIS", (grades.map { it.subjectID } + exams.mapNotNull { it.subjectID }).distinct().sorted().map { SchoolSubject(it, names[it.drop(5)] ?: it) },
         grades = SchoolPart(grades, if (grades.isEmpty()) null else LocalDateRange(grades.minOf { it.date }, grades.maxOf { it.date })),
         exams = SchoolPart(exams, LocalDateRange(today, date("2029-01-09"))),
     )
 
-    private val first = snapshot(
+    internal val first = snapshot(
         listOf(grade("KX/ALG1", 1), grade("KX/CHE", 1), grade("KY/DEJ", 1), grade("KX/NEW", 1), grade("KZ/TV1", 1)),
         listOf(SchoolExam("e1", "code:KX/ALG1", "Algebra 1", ExamKind.final, date("2027-01-20"))),
     )
-    private val removal = SchoolSnapshot("mais", scope, "MAIS", grades = SchoolPart(emptyList()), exams = SchoolPart(emptyList()))
+    internal val removal = SchoolSnapshot("mais", scope, "MAIS", grades = SchoolPart(emptyList()), exams = SchoolPart(emptyList()))
 
     private fun plan(
         previous: SchoolSnapshot?, current: SchoolSnapshot, db: TabulaDatabase, matches: Map<String, EntityID<Subject>> = emptyMap(),
@@ -56,13 +57,13 @@ class OwnTimetableSyncTests {
     private fun applied(plan: SchoolSyncPlan, db: TabulaDatabase): TabulaDatabase = T.apply(plan, db, TestClock()).also { T.errors(it) shouldBe emptyList() }
 
     /** Plans and applies like the app; returns the database and the plan. */
-    private fun sync(
+    internal fun sync(
         previous: SchoolSnapshot?, current: SchoolSnapshot, db: TabulaDatabase, matches: Map<String, EntityID<Subject>> = emptyMap(), corrected: Set<String> = emptySet(),
     ): Pair<TabulaDatabase, SchoolSyncPlan> = plan(previous, current, db, matches, corrected).let { applied(it, db) to it }
 
-    private fun <E> id(kind: String, external: String): EntityID<E> = SchoolSyncPlanner.id(kind, external, "mais", scope)
+    internal fun <E> id(kind: String, external: String): EntityID<E> = SchoolSyncPlanner.id(kind, external, "mais", scope)
     private fun gradeID(code: String, n: Int = 1): EntityID<Grade> = id("grade", "code:$code|term:5001|final#$n")
-    private fun subjectOf(code: String, db: TabulaDatabase): Subject? =
+    internal fun subjectOf(code: String, db: TabulaDatabase): Subject? =
         db.grades.firstOrNull { !it.isDeleted && it.id == gradeID(code) }?.let { grade -> db.subjects.firstOrNull { it.id == grade.subjectID } }
 
     private fun Subject.deleted() = copy(meta = meta.copy(isDeleted = true))
@@ -367,5 +368,15 @@ class OwnTimetableSyncTests {
                 }
             }
         }
+    }
+
+    /** New subjects of their own take the palette in order (not every second colour), also after a subject with a negative sortIndex. */
+    @Test fun newSubjectsTakeThePaletteInOrder() {
+        val db = database.copy(subjects = database.subjects.map { it.copy(sortIndex = -5) })
+        val made = plan(null, snapshot(listOf(grade("KX/NEW", 1), grade("KQ/ONE", 1), grade("KQ/TWO", 1))), db).subjects.sortedBy { it.sortIndex }
+        val palette = PalettePack.classic.colors.map { it.value }
+        made.map { it.sortIndex } shouldBe listOf(-4, -3, -2)
+        made.map { it.color } shouldBe listOf(-4, -3, -2).map { palette[Math.floorMod(it, palette.size)] }
+        made.map { it.color }.toSet().size shouldBe 3
     }
 }

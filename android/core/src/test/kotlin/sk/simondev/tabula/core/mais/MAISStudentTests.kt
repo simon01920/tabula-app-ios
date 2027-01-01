@@ -15,8 +15,8 @@ import sk.simondev.tabula.core.support.Data
 class MAISStudentTests {
     private val university = MAISUniversity.all.first { it.id == "truni" }
     private val base = "https://student.truni.sk/student/"
-    private val owner = "Jana Vzorová"
-    private val today = date("2027-01-10")
+    internal val owner = "Jana Vzorová"
+    internal val today = date("2027-01-10")
 
     // Pages
 
@@ -32,7 +32,7 @@ class MAISStudentTests {
 
     private val home = layout("<h1>Vitajte v MAIS</h1>")
 
-    private fun row(subject: String, credits: String, ch: String, id: Int?, icon: String = "zap"): String {
+    internal fun row(subject: String, credits: String, ch: String, id: Int?, icon: String = "zap"): String {
         val button = if (id == null) "" else """<input type="button" class="button" value="Hodnotenie" onclick="ukazHodnotenie($id); return false;">"""
         return """
             <tr><td><table><tr><td><img src="/student/img/icon-pr_stud_$icon.gif" title="x"></td><td>$subject</td></tr></table></td>
@@ -43,7 +43,7 @@ class MAISStudentTests {
 
     private val twoTerms = listOf("5001" to "ZS", "5002" to "LS")
 
-    private fun grades(term: String, rows: List<String>, options: List<Pair<String, String>> = twoTerms): String {
+    internal fun grades(term: String, rows: List<String>, options: List<Pair<String, String>> = twoTerms): String {
         val list = options.joinToString("") { (value, label) -> "<option value=\"$value\"${if (value == term) " selected=\"selected\"" else ""}>$label</option>" }
         return layout(
             """
@@ -62,7 +62,7 @@ class MAISStudentTests {
         )
     }
 
-    private val winter = grades(
+    internal val winter = grades(
         "5001",
         listOf(
             row("(KX) Algebra 1 (KX/ALG1/21)", "6", "B (1.5)", 9001, icon = "abs"), row("(KX) Fyzika 1 (KX/FYZ1/21)", "5", "FX (4)", 9002),
@@ -121,15 +121,15 @@ class MAISStudentTests {
     )
 
     private val homeKey = "GET home.mais?site_preference=normal&lang=sk"
-    private val gradesKey = "GET mojePredmetyStudia.mais"
+    internal val gradesKey = "GET mojePredmetyStudia.mais"
     private val detailKey = "POST hodnoteniePredmetuStudia.mais id="
     private val calendarKey = "POST tlacKalendar.mais "
 
     private fun answer(status: Int, url: String, body: String = "", location: String? = null) = MAISResponse(status, url, location, Data(body.toByteArray()))
-    private fun ok(path: String, body: String) = answer(200, base + path, body)
+    internal fun ok(path: String, body: String) = answer(200, base + path, body)
 
     /** A server that answers like MAIS, and the requests it got ("GET path?query" / "POST path a=1"). */
-    private inner class Server(vararg changes: Pair<String, MAISResponse>) {
+    internal inner class Server(vararg changes: Pair<String, MAISResponse>) {
         val pages = mapOf(
             homeKey to ok("home.mais", home), "GET mojeStudium.mais?smi=101" to answer(302, base + "mojeStudium.mais?smi=101", location = "/student/mojePredmetyStudia.mais"),
             gradesKey to ok("mojePredmetyStudia.mais", winter), "POST mojePredmetyStudia.mais oarksId=5002" to ok("mojePredmetyStudia.mais", summer),
@@ -146,7 +146,7 @@ class MAISStudentTests {
 
     private fun flow(previous: SchoolSnapshot? = null, owner: String = this.owner) = MAISStudentFlow(university, owner, previous, today)
 
-    private fun run(server: Server, previous: SchoolSnapshot? = null, owner: String = this.owner): MAISStudentResult {
+    internal fun run(server: Server, previous: SchoolSnapshot? = null, owner: String = this.owner): MAISStudentResult {
         val flow = flow(previous, owner)
         var request = flow.start()
         repeat(60) {
@@ -464,7 +464,7 @@ class MAISStudentTests {
 
     /** 30,000 rows with as many known grades are read in linear time. The limit only catches a hang, with room for a busy machine. */
     @Test fun manyRowsAreReadInLinearTime() {
-        val rows = List(30_000) { MAISGradeRow("5001", SchoolSubject("code:K/$it", "P$it"), 300, "B", 150, isWithoutLetter = false, detailID = null) }
+        val rows = List(30_000) { MAISGradeRow("5001", SchoolSubject("code:K/$it", "P$it"), 300, "B", 150, isWithoutLetter = false, isCompleted = false, detailID = null) }
         val previous = rows.map { SchoolGrade(it.finalID, it.subject.externalID, "B", 150, date = today) }
         assertTimeout(Duration.ofSeconds(150), Executable {
             val result = MAISStudentReader.result(rows, emptyMap(), emptySet(), previous, today)
