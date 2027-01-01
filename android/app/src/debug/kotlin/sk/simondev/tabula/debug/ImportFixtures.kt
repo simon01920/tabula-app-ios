@@ -16,6 +16,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
 import sk.simondev.tabula.core.imports.*
 import sk.simondev.tabula.core.model.GridLayoutStyle
+import sk.simondev.tabula.core.schoolsync.CalendarLinkProblem
 import sk.simondev.tabula.core.support.TabulaJSON
 import sk.simondev.tabula.design.ButtonRow
 import sk.simondev.tabula.design.Section
@@ -80,6 +81,9 @@ object ImportFixtures {
 }
 
 private fun route(id: String, view: @Composable (Context) -> Unit) = AppRoute(id, RoutePlacement.Sheet(AppTab.timetable)) { view(LocalContext.current) }
+/** A state of Settings › School Connection. */
+private fun connection(state: String, view: @Composable (Context) -> Unit) =
+    AppRoute("settings.school-connection-$state", RoutePlacement.TabRoot(AppTab.settings)) { view(LocalContext.current) }
 
 val debugRoutes: List<AppRoute> = listOf(
     AppRoute("export.preview", RoutePlacement.Sheet(AppTab.timetable)) { ExportPreviewRoute() },
@@ -95,6 +99,14 @@ val debugRoutes: List<AppRoute> = listOf(
     AppRoute("timetable.grid-long-names", RoutePlacement.TabRoot(AppTab.timetable)) { LongNamesRoute(GridLayoutStyle.daysAsRows) },
     AppRoute("timetable.grid-periods-long-names", RoutePlacement.TabRoot(AppTab.timetable)) { LongNamesRoute(GridLayoutStyle.periodsAsRows) },
     route("import.calendar-preview") { context -> CalendarPreviewRoute(context) },
+    route("calendar-link.keep") { context -> CalendarPreviewRoute(context, fixtureLink) },
+    route("calendar-link.connect") { context -> CalendarPreviewRoute(context, fixtureLink, keepsUpToDate = true) },
+    connection("connected") { context -> SchoolConnectionRoute(context) },
+    connection("link-gone") { context -> SchoolConnectionRoute(context) { it.failed(CalendarLinkProblem.linkGone, it.lastSuccess!!) } },
+    connection("paused") { context ->
+        SchoolConnectionRoute(context) { start -> (1..3).fold(start) { now, _ -> now.failed(CalendarLinkProblem.download, now.lastSuccess!!) } }
+    },
+    connection("question") { context -> SchoolConnectionRoute(context, asks = true) },
     route("holidays.lookup") { context -> HolidayLookupRoute(context) },
     // The iOS capture screen's "Use Sample Picture": the real pipeline on the fixture picture.
     route("import.sample") { context ->

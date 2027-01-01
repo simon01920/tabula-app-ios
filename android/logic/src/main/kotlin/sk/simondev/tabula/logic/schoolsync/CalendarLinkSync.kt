@@ -91,6 +91,13 @@ class CalendarLinkSync(
         isLoaded = true
     }
 
+    /** Debug builds' screenshot routes: a state without a request. */
+    fun show(connection: CalendarLinkConnection, pending: PendingAnswer? = null) {
+        isLoaded = true
+        connectionFlow.value = connection
+        pendingFlow.value = pending
+    }
+
     // Connect
 
     /**

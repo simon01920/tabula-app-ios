@@ -111,7 +111,7 @@ fun CalendarLinkView(isLoading: Boolean, open: (String) -> Unit, leading: (@Comp
             Form {
                 Section(l10n("import.calendar.link.field"), l10n("import.calendar.link.footer")) {
                     TextField(
-                        text, { text = it }, l10n("import.calendar.link.field"), Modifier.fillMaxWidth(),
+                        text, { text = it }, l10n("import.calendar.link.field"), Modifier.fillMaxWidth(), prompt = "https://",   // the same in every language
                         keyboard = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, KeyboardType.Uri, ImeAction.Go), onSubmit = ::submit,
                     )
                     Button(l10n("share.import.link.paste"), { context.clipboardText()?.let { text = it } }, icon = "doc.on.clipboard", style = ButtonStyle.BorderedProminent)
