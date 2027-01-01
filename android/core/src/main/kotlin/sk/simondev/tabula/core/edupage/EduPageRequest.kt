@@ -92,11 +92,9 @@ data class EduPageSchool private constructor(val subdomain: String) : JSONEncoda
             return EduPageSchool(text)
         }
 
-        override fun fromJSON(json: JSONValue): EduPageSchool = try {
-            of(json.need("subdomain", Decode.string))
-        } catch (error: EduPageError) {
-            throw DecodingError("Invalid EduPageSchool")
-        }
+        fun ofOrNull(input: String): EduPageSchool? = try { of(input) } catch (_: EduPageError) { null }
+
+        override fun fromJSON(json: JSONValue): EduPageSchool = ofOrNull(json.need("subdomain", Decode.string)) ?: throw DecodingError("Invalid EduPageSchool")
     }
 }
 

@@ -82,20 +82,23 @@ class EduPageConnecting(
     suspend fun openSchool(today: LocalDate) {
         thrown = null
         if (lookUpWebsite()) return
-        // Another school than before (Back, a new name): nothing of the old one stays (class, groups, account, session).
-        val typed = schoolOrNull(flow.schoolInput)
-        if (flow.school != null && typed != null && typed != flow.school) {
-            flow = EduPageFlow().withSchoolInput(flow.schoolInput)
-            account = null
-            login = null
-            client = null
-        }
+        forgetAnotherSchool()
         val next = flow.submitSchool()
         flow = next.flow
         val school = flow.school
         if (next.requests.isEmpty() || school == null) return
         if (client?.school != school) client = EduPageClient(school, wire, pause = pause)
         readTimetable(today)
+    }
+
+    /** Another school than before (Back, a new name): nothing of the old one stays (class, groups, account, session). */
+    private fun forgetAnotherSchool() {
+        val typed = EduPageSchool.ofOrNull(flow.schoolInput) ?: return
+        if (client == null || client?.school == typed) return
+        flow = EduPageFlow().withSchoolInput(flow.schoolInput)
+        account = null
+        login = null
+        client = null
     }
 
     /** The address changed, or the user picked a found name on the sign-in page. */
@@ -110,13 +113,11 @@ class EduPageConnecting(
     /** The field holds a school's own website, not an EduPage name: look the name up ([found]) instead of connecting. True when it did. */
     private suspend fun lookUpWebsite(): Boolean {
         found = null
-        if (schoolOrNull(flow.schoolInput) != null) return false
+        if (EduPageSchool.ofOrNull(flow.schoolInput) != null) return false
         val site = EduPageSiteLookup.site(flow.schoolInput) ?: return false
         attempt { found = EduPageSiteLookup.find(site, wire) }
         return true
     }
-
-    private fun schoolOrNull(input: String): EduPageSchool? = try { EduPageSchool.of(input) } catch (_: EduPageError) { null }
 
     /** Reads the school's list and timetable with the client as it is (signed in or not). */
     suspend fun readTimetable(today: LocalDate) {
@@ -184,7 +185,8 @@ class EduPageConnecting(
         thrown = null
         // A website in the school field: first the user confirms the EduPage name; the password goes nowhere before that.
         if (flow.school == null && lookUpWebsite()) return
-        val next = flow.signIn(name, password)
+        forgetAnotherSchool()
+        val next = flow.startSignIn().signIn(name, password)
         flow = next.flow
         val request = next.requests.firstOrNull() ?: return
         val client = EduPageClient(flow.school ?: return, wire, pause = pause)

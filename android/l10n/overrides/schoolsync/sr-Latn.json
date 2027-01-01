@@ -4,5 +4,6 @@
   "calendarLink.guide.sis.note": "Ovaj sistem može da odbija zahteve koji ne dolaze iz veb pregledača. Ako Tabula ne može da učita link, otvorite ga u pregledaču, sačuvajte fajl i uvezite ga preko Fajl kalendara (.ics).",
   "calendarLink.guide.ismu.note": "Ovaj sistem može da odbija zahteve koji ne dolaze iz veb pregledača. Ako Tabula ne može da učita link, otvorite ga u pregledaču, sačuvajte fajl i uvezite ga preko Fajl kalendara (.ics).",
   "import.calendar.link.footer": "Potražite na sajtu škole iCal, ICS ili link za pretplatu. Jednokratan uvoz ne čuva link; uz Ažuriraj automatski ostaje na ovom uređaju.",
-  "settings.about.privacy.online": "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete ili automatski ažurirate; sačuvani link ostaje na ovom uređaju, nikada u rezervnim kopijama."
+  "settings.about.privacy.online": "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete ili automatski ažurirate; sačuvani link ostaje na ovom uređaju, nikada u rezervnim kopijama.",
+  "edupage.signIn.stay.footer": "Tabula čuva vaše ime i lozinku samo na ovom uređaju, šifrovane, da bi vas ponovo prijavila kada vas EduPage odjavi. Nikada se ne šalju nikuda drugde."
 }

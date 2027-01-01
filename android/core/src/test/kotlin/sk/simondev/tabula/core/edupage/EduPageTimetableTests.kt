@@ -120,6 +120,7 @@ class EduPageTimetableTests {
         )) EduPageSchool.of(input).subdomain shouldBe "school-a"
         for (input in listOf(
             "", "www", "portal.edupage.org", "login", "help", "school a", "school.example.com", "a.b.edupage.org", "school_a", "škola", "a".repeat(64),
+            "static", "cloud-3", "login7.edupage.org", "STATIC2", "demo", "edupage", // EduPage's own services
             "https://evil.org/school-a.edupage.org", "school-a.edupage.org.evil.org", "ѕchool-a", // Cyrillic look-alike
         )) failsWith(EduPageError.InvalidSchool) { EduPageSchool.of(input) }
         school.host shouldBe "school-a.edupage.org"

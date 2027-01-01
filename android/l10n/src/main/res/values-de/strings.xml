@@ -721,7 +721,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"Name oder E-Mail"</string>
     <string name="edupage_signIn_password" formatted="false">"Passwort"</string>
     <string name="edupage_signIn_stay" formatted="false">"Angemeldet bleiben"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula speichert deinen Namen und dein Passwort nur im Schlüsselbund dieses Geräts, um dich erneut anzumelden, wenn EduPage dich abmeldet. Sie werden nie anderswohin gesendet."</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula speichert deinen Namen und dein Passwort nur verschlüsselt auf diesem Gerät, um dich erneut anzumelden, wenn EduPage dich abmeldet. Sie werden nie anderswohin gesendet."</string>
     <string name="edupage_signIn_title" formatted="false">"Bei EduPage anmelden"</string>
     <string name="edupage_signOut_button" formatted="false">"Abmelden"</string>
     <string name="edupage_signOut_delete" formatted="false">"Noten und Hausaufgaben löschen"</string>

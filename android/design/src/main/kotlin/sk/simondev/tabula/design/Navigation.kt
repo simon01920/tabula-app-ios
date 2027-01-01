@@ -316,7 +316,7 @@ fun NavigationPage(
                 trailing = { trailing?.invoke() },
             ) }
             if (bottomBar != null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { bottomHeight = it.height }) {
-                Column(Modifier.fillMaxWidth().barMaterial(Color.bar).padding(start = outer.start, end = outer.end)) { CompositionLocalProvider(LocalOnBottomBar provides true, content = bottomBar); Box(Modifier.height(outer.bottom)) }
+                Column(Modifier.fillMaxWidth().barMaterial(Color.bar).padding(start = outer.start, end = outer.end)) { bottomBar(); Box(Modifier.height(outer.bottom)) }
             }
         }
     }

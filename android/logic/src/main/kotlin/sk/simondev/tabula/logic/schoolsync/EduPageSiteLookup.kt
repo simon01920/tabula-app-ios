@@ -69,11 +69,9 @@ object EduPageSiteLookup {
         return labels.size >= 2 && host.length <= 253 && labels.all(label::matches) && domain.length >= 2 && domain.all { it in 'a'..'z' } && domain !in localDomains
     }
 
-    private fun school(name: String): EduPageSchool? = try { EduPageSchool.of(name) } catch (_: EduPageError) { null }
-
     /** The EduPage names to try from the host alone, closest to the top-level domain first, at most two. */
     internal fun guesses(site: Site): List<EduPageSchool> =
-        site.bare.split('.').dropLast(1).reversed().filter { it !in genericLabels }.mapNotNull(::school).take(2)
+        site.bare.split('.').dropLast(1).reversed().filter { it !in genericLabels }.mapNotNull(EduPageSchool::ofOrNull).take(2)
 
     /**
      * Every `<name>.edupage.org` in a page, in order, without service names and repeats; at most 10, from the first 200 hits. One linear pass over the
@@ -97,7 +95,7 @@ object EduPageSiteLookup {
             val isHit = byte == '.' && index + suffix.length <= size && suffix.indices.all { at(index + it) == suffix[it] }
             if (isHit) {
                 hits += 1
-                if (index - start in 1..63) String(page, start, index - start, Charsets.US_ASCII).lowercase(Locale.ROOT).takeIf(label::matches)?.let(::school)?.let(found::add)
+                if (index - start in 1..63) String(page, start, index - start, Charsets.US_ASCII).lowercase(Locale.ROOT).takeIf(label::matches)?.let(EduPageSchool::ofOrNull)?.let(found::add)
             }
             index += if (isHit) suffix.length else 1
             start = index

@@ -4,5 +4,6 @@
   "calendarLink.guide.sis.note": "Acest sistem poate refuza cererile care nu vin dintr-un browser web. Dacă Tabula nu poate încărca linkul, deschide-l în browser, salvează fișierul și importă-l cu Fișier de calendar (.ics).",
   "calendarLink.guide.ismu.note": "Acest sistem poate refuza cererile care nu vin dintr-un browser web. Dacă Tabula nu poate încărca linkul, deschide-l în browser, salvează fișierul și importă-l cu Fișier de calendar (.ics).",
   "import.calendar.link.footer": "Caută pe site-ul școlii un link iCal, ICS sau de abonare. Un import unic nu păstrează linkul; cu Ține la zi, rămâne pe acest dispozitiv.",
-  "settings.about.privacy.online": "Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci sau îl ții la zi; un link păstrat rămâne pe acest dispozitiv, niciodată în copii de rezervă."
+  "settings.about.privacy.online": "Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci sau îl ții la zi; un link păstrat rămâne pe acest dispozitiv, niciodată în copii de rezervă.",
+  "edupage.signIn.stay.footer": "Tabula păstrează numele și parola doar pe acest dispozitiv, criptate, ca să te autentifice din nou când EduPage te deconectează. Nu sunt trimise niciodată în altă parte."
 }

@@ -773,7 +773,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"Nazwa użytkownika lub e-mail"</string>
     <string name="edupage_signIn_password" formatted="false">"Hasło"</string>
     <string name="edupage_signIn_stay" formatted="false">"Zachowaj logowanie"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula przechowuje Twoją nazwę użytkownika i hasło wyłącznie w pęku kluczy na tym urządzeniu, aby zalogować Cię ponownie, gdy EduPage Cię wyloguje. Nigdy nie są wysyłane nigdzie indziej."</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula przechowuje Twoją nazwę użytkownika i hasło wyłącznie na tym urządzeniu, w postaci zaszyfrowanej, aby zalogować Cię ponownie, gdy EduPage Cię wyloguje. Nigdy nie są wysyłane nigdzie indziej."</string>
     <string name="edupage_signIn_title" formatted="false">"Logowanie do EduPage"</string>
     <string name="edupage_signOut_button" formatted="false">"Wyloguj się"</string>
     <string name="edupage_signOut_delete" formatted="false">"Usuń oceny i prace domowe"</string>

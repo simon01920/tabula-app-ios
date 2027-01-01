@@ -22,6 +22,8 @@ import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.environment.appNavigation
 import sk.simondev.tabula.routing.AppTab
 import sk.simondev.tabula.schoolsync.CalendarLinkConnectView
+import sk.simondev.tabula.schoolsync.EduPageConnectView
+import sk.simondev.tabula.schoolsync.EduPageFinish
 import sk.simondev.tabula.sharing.CameraDeniedAlert
 import sk.simondev.tabula.sharing.ShareImportPreview
 
@@ -45,6 +47,10 @@ fun PhotoImportView(
     /** "Keep Up to Date" of a calendar link (CALENDAR_LINKS §2). */
     var keepUpToDate by remember { mutableStateOf(keepsUpToDate) }
     val links = LocalServices.current.calendarLinks
+    val edupage = LocalServices.current.edupage
+    var connectingEduPage by remember { mutableStateOf(false) }
+    /** One EduPage connection per phone: with one, EduPage here leads to Settings instead of replacing it. */
+    var hasEduPage by remember { mutableStateOf(false) }
     DisposableEffect(flow) { onDispose(flow::close) }
 
     val defaultName = l10n("import.review.defaultName")
@@ -96,6 +102,8 @@ fun PhotoImportView(
                         { chooseFile.launch(arrayOf("image/*", "application/pdf")) },
                         // Many apps and drives name no type for an .ics file, so every file can be chosen; the reader says when it is none.
                         { chooseCalendar.launch(arrayOf("text/calendar", "*/*")) }, { isEnteringLink = true },
+                        // Only with a database (not in onboarding): the sync writes into one.
+                        if (model.database == null) null else ({ if (edupage.connection.value == null) connectingEduPage = true else hasEduPage = true }),
                     ) { extra(::start) }
                 }
                 if (flow.isOpeningFile && !isEnteringLink) Box(Modifier.fillMaxSize(), Alignment.Center) { ProgressView(size = ControlSize.Large) }
@@ -118,13 +126,30 @@ fun PhotoImportView(
     }
     val problem = flow.problemKey
     Alert(l10n("import.error.title"), problem != null, { flow.problemKey = null }, problem?.let { l10n(it) }, listOf(AlertAction(l10n("editor.warnings.ok"))))
+    Sheet(connectingEduPage, { connectingEduPage = false }) {
+        EduPageConnectView { result ->
+            connectingEduPage = false
+            if (result == EduPageFinish.connected) finish(true)   // "Photo instead" comes back to these choices
+        }
+    }
+    Alert(
+        l10n("edupage.import.connected.title"), hasEduPage, { hasEduPage = false }, l10n("edupage.import.connected.message"),
+        listOf(
+            AlertAction(l10n("edupage.import.connected.open")) {
+                navigation.selectedTab = AppTab.settings
+                dismiss()
+            },
+            AlertAction(l10n("editor.common.cancel"), AlertAction.Role.Cancel),
+        ),
+    )
     CameraDeniedAlert(cameraDenied, { cameraDenied = false }, l10n("import.camera.denied"))
 }
 
 /** The first screen: what the import does and the sources. */
 @Composable
 private fun ImportCaptureChoices(
-    takePhoto: (() -> Unit)?, choosePhoto: () -> Unit, chooseFile: () -> Unit, chooseCalendar: () -> Unit, enterLink: () -> Unit, extra: @Composable () -> Unit,
+    takePhoto: (() -> Unit)?, choosePhoto: () -> Unit, chooseFile: () -> Unit, chooseCalendar: () -> Unit, enterLink: () -> Unit,
+    connectEduPage: (() -> Unit)?, extra: @Composable () -> Unit,
 ) = Form {
     // At accessibility sizes the sources come first: the intro alone would fill the screen.
     if (!AdaptiveLayout.isStacked) Intro()
@@ -137,6 +162,9 @@ private fun ImportCaptureChoices(
         if (takePhoto != null) ButtonRow(l10n("import.capture.camera"), takePhoto, icon = "camera.fill")
         ButtonRow(l10n("import.capture.photo"), choosePhoto, icon = "photo.on.rectangle")
         ButtonRow(l10n("import.capture.file"), chooseFile, icon = "folder")
+    }
+    if (connectEduPage != null) Section(l10n("import.school.header"), l10n("import.school.footer")) {
+        ButtonRow(l10n("edupage.name"), connectEduPage, icon = "graduationcap")
     }
     Section(l10n("import.calendar.header"), l10n("import.calendar.footer")) {
         ButtonRow(l10n("import.calendar.file"), chooseCalendar, icon = "calendar")

@@ -4,5 +4,6 @@
   "calendarLink.guide.sis.note": "此系统可能会拒绝并非来自网页浏览器的请求。如果 Tabula 无法加载链接，请在浏览器中打开它，存储文件，然后通过“日历文件（.ics）”导入。",
   "calendarLink.guide.ismu.note": "此系统可能会拒绝并非来自网页浏览器的请求。如果 Tabula 无法加载链接，请在浏览器中打开它，存储文件，然后通过“日历文件（.ics）”导入。",
   "import.calendar.link.footer": "在学校网站上查找 iCal、ICS 或订阅链接。一次性导入不会保存链接；开启“保持最新”后，链接会保存在此设备上。",
-  "settings.about.privacy.online": "查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入它或保持其最新时打开；保存的链接只留在此设备上，绝不会出现在备份中。"
+  "settings.about.privacy.online": "查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入它或保持其最新时打开；保存的链接只留在此设备上，绝不会出现在备份中。",
+  "edupage.signIn.stay.footer": "Tabula 只会将你的用户名和密码加密保存在此设备上，以便在 EduPage 将你登出时重新登录。它们绝不会被发送到其他任何地方。"
 }

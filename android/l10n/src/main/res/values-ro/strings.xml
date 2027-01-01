@@ -747,7 +747,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"Nume sau e-mail"</string>
     <string name="edupage_signIn_password" formatted="false">"Parolă"</string>
     <string name="edupage_signIn_stay" formatted="false">"Păstrează autentificarea"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula păstrează numele și parola doar în brelocul de chei al acestui dispozitiv, ca să te autentifice din nou când EduPage te deconectează. Nu sunt trimise niciodată în altă parte."</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula păstrează numele și parola doar pe acest dispozitiv, criptate, ca să te autentifice din nou când EduPage te deconectează. Nu sunt trimise niciodată în altă parte."</string>
     <string name="edupage_signIn_title" formatted="false">"Autentificare în EduPage"</string>
     <string name="edupage_signOut_button" formatted="false">"Deconectează-te"</string>
     <string name="edupage_signOut_delete" formatted="false">"Șterge notele și temele"</string>

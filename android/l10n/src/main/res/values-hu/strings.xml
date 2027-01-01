@@ -721,7 +721,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"Név vagy e-mail"</string>
     <string name="edupage_signIn_password" formatted="false">"Jelszó"</string>
     <string name="edupage_signIn_stay" formatted="false">"Bejelentkezve maradás"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"A Tabula a neved és a jelszavad csak ennek az eszköznek a kulcskarikáján tárolja, hogy újra bejelentkeztessen, ha az EduPage kijelentkeztet. Máshová soha nem kerülnek elküldésre."</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"A Tabula a neved és a jelszavad csak ezen az eszközön, titkosítva tárolja, hogy újra bejelentkeztessen, ha az EduPage kijelentkeztet. Máshová soha nem kerülnek elküldésre."</string>
     <string name="edupage_signIn_title" formatted="false">"Bejelentkezés az EduPage-be"</string>
     <string name="edupage_signOut_button" formatted="false">"Kijelentkezés"</string>
     <string name="edupage_signOut_delete" formatted="false">"Jegyek és házi feladatok törlése"</string>

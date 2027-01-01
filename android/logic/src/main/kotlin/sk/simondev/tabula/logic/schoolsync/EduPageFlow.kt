@@ -84,7 +84,8 @@ data class EduPageFlow private constructor(
 
     override fun toString(): String = "EduPageFlow($step, ${school?.subdomain})"
 
-    fun withSchoolInput(text: String): EduPageFlow = copy(schoolInput = text)
+    /** Another school than the one opened: that one no longer counts (a sign-in must not go there). */
+    fun withSchoolInput(text: String): EduPageFlow = copy(schoolInput = text, school = school?.takeIf { it == EduPageSchool.ofOrNull(text) })
     fun withClassSearch(text: String): EduPageFlow = copy(classSearch = text)
     fun withParts(parts: Set<Part>): EduPageFlow = copy(parts = parts)
 

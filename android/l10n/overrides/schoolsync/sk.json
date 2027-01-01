@@ -4,5 +4,6 @@
   "calendarLink.guide.sis.note": "Tento systém môže odmietať požiadavky, ktoré neprichádzajú z webového prehliadača. Ak Tabula odkaz nenačíta, otvorte ho v prehliadači, uložte súbor a importujte ho cez Súbor kalendára (.ics).",
   "calendarLink.guide.ismu.note": "Tento systém môže odmietať požiadavky, ktoré neprichádzajú z webového prehliadača. Ak Tabula odkaz nenačíta, otvorte ho v prehliadači, uložte súbor a importujte ho cez Súbor kalendára (.ics).",
   "import.calendar.link.footer": "Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Jednorazový import odkaz neuchováva; s voľbou Udržiavať aktuálne zostane v tomto zariadení.",
-  "settings.about.privacy.online": "Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte alebo udržiavate aktuálny; uchovaný odkaz zostáva v tomto zariadení, nikdy v zálohách."
+  "settings.about.privacy.online": "Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte alebo udržiavate aktuálny; uchovaný odkaz zostáva v tomto zariadení, nikdy v zálohách.",
+  "edupage.signIn.stay.footer": "Tabula uchováva vaše meno a heslo iba v tomto zariadení, zašifrované, aby vás znova prihlásila, keď vás EduPage odhlási. Nikdy sa nikam inam neposielajú."
 }

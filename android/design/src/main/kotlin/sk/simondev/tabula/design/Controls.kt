@@ -9,6 +9,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -82,22 +83,21 @@ fun Button(
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val color = if (destructive) Color.red else tint.takeOrElse { Color.ink }
-    // On the bottom bar a disabled button almost melts into the bar.
-    val melts = LocalOnBottomBar.current
-    val dark = LocalTraits.current.isDark
+    // Not iOS's white on near-white: an outline and a label everybody can read (4.5:1 on every background).
+    val isOutlined = style == ButtonStyle.BorderedProminent && !enabled
     val content = when (style) {
         ButtonStyle.Plain -> LocalContentColor.current
-        ButtonStyle.BorderedProminent -> if (!enabled) (if (melts && !dark) Color(0xFFE6E6E8) else Color.pencil) else if (destructive) Color.White else Color.onInk
+        ButtonStyle.BorderedProminent -> if (!enabled) Color.pencil else if (destructive) Color.White else Color.onInk
         else -> if (enabled) color else Color.tertiary
     }
     val fill = when (style) {
         ButtonStyle.Bordered -> if (enabled) color.copy(alpha = .15f) else Color.fill
-        ButtonStyle.BorderedProminent -> if (enabled) color else if (melts) (if (dark) Color.Black else Color(0xFFFCFCFE)) else Color.fill
+        ButtonStyle.BorderedProminent -> if (enabled) color else Color.Transparent
         else -> Color.Transparent
     }
     val framed = style == ButtonStyle.Bordered || style == ButtonStyle.BorderedProminent
     val large = size == ControlSize.Large
-    val inner = if (framed) Modifier.clip(CapsuleShape).background(fill).padding(horizontal = if (large) 20.dp else 12.dp, vertical = if (large) 14.dp else 7.dp) else Modifier
+    val inner = if (framed) Modifier.clip(CapsuleShape).background(fill).then(if (isOutlined) Modifier.border(1.dp, Color.pencil.copy(alpha = .45f), CapsuleShape) else Modifier).padding(horizontal = if (large) 20.dp else 12.dp, vertical = if (large) 14.dp else 7.dp) else Modifier
     Box(
         modifier.clickable(source, null, enabled, role = Role.Button, onClick = onClick).alpha(if (pressed) (if (framed) .75f else .35f) else if (!enabled && style == ButtonStyle.Plain) .4f else 1f).then(inner),
         Alignment.Center, propagateMinConstraints = framed,

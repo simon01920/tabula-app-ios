@@ -721,7 +721,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"Name or e-mail"</string>
     <string name="edupage_signIn_password" formatted="false">"Password"</string>
     <string name="edupage_signIn_stay" formatted="false">"Stay Signed In"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula keeps your name and password in the keychain of this device only, to sign in again when EduPage signs you out. They are never sent anywhere else."</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula keeps your name and password encrypted on this device only, to sign in again when EduPage signs you out. They are never sent anywhere else."</string>
     <string name="edupage_signIn_title" formatted="false">"Sign In to EduPage"</string>
     <string name="edupage_signOut_button" formatted="false">"Sign Out"</string>
     <string name="edupage_signOut_delete" formatted="false">"Delete Grades and Homework"</string>

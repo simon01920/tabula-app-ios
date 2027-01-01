@@ -773,7 +773,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"Ім’я або e-mail"</string>
     <string name="edupage_signIn_password" formatted="false">"Пароль"</string>
     <string name="edupage_signIn_stay" formatted="false">"Залишатися в системі"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula зберігає ваше ім’я та пароль лише у в’язці ключів цього пристрою, щоб знову виконати вхід, коли EduPage завершить ваш сеанс. Їх ніколи не надсилають нікуди більше."</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula зберігає ваше ім’я та пароль лише на цьому пристрої в зашифрованому вигляді, щоб знову виконати вхід, коли EduPage завершить ваш сеанс. Їх ніколи не надсилають нікуди більше."</string>
     <string name="edupage_signIn_title" formatted="false">"Вхід в EduPage"</string>
     <string name="edupage_signOut_button" formatted="false">"Вийти"</string>
     <string name="edupage_signOut_delete" formatted="false">"Видалити оцінки та домашні завдання"</string>

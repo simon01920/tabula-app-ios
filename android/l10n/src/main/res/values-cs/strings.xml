@@ -773,7 +773,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"Jméno nebo e-mail"</string>
     <string name="edupage_signIn_password" formatted="false">"Heslo"</string>
     <string name="edupage_signIn_stay" formatted="false">"Zapamatovat přihlášení"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula uchovává vaše jméno a heslo jen v klíčence tohoto zařízení, aby vás znovu přihlásila, když vás EduPage odhlásí. Nikdy se nikam jinam neodesílají."</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula uchovává vaše jméno a heslo jen v tomto zařízení, zašifrované, aby vás znovu přihlásila, když vás EduPage odhlásí. Nikdy se nikam jinam neodesílají."</string>
     <string name="edupage_signIn_title" formatted="false">"Přihlášení do EduPage"</string>
     <string name="edupage_signOut_button" formatted="false">"Odhlásit se"</string>
     <string name="edupage_signOut_delete" formatted="false">"Smazat známky a domácí úkoly"</string>

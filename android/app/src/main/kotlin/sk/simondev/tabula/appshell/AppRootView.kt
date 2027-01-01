@@ -82,7 +82,11 @@ fun AppRootView(launchRoute: LaunchRoute) {
         LocalServices.current.cloudSync?.let { FirstSyncAlert(it) }
         LocalServices.current.calendarLinks.let { links ->
             val pending by links.pending.collectAsStateWithLifecycle()
-            MuchSmallerAnswerAlert(pending != null, links::dismissPending) { links.applyPending() }
+            MuchSmallerAnswerAlert(l10n("calendarLink.suspicious.title"), pending != null, links::dismissPending) { links.applyPending() }
+        }
+        LocalServices.current.edupage.let { edupage ->
+            val pending by edupage.pending.collectAsStateWithLifecycle()
+            MuchSmallerAnswerAlert(l10n("edupage.suspicious.title"), pending != null, edupage::dismissPending) { edupage.applyPending() }
         }
     }
 }

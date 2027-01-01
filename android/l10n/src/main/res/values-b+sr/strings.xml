@@ -747,7 +747,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"Име или имејл"</string>
     <string name="edupage_signIn_password" formatted="false">"Лозинка"</string>
     <string name="edupage_signIn_stay" formatted="false">"Задржи пријаву"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula чува ваше име и лозинку само у привеску кључева овог уређаја, да би вас поново пријавила када вас EduPage одјави. Никада се не шаљу никуда другде."</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula чува ваше име и лозинку само на овом уређају, шифроване, да би вас поново пријавила када вас EduPage одјави. Никада се не шаљу никуда другде."</string>
     <string name="edupage_signIn_title" formatted="false">"Пријава на EduPage"</string>
     <string name="edupage_signOut_button" formatted="false">"Одјави се"</string>
     <string name="edupage_signOut_delete" formatted="false">"Обриши оцене и домаће задатке"</string>

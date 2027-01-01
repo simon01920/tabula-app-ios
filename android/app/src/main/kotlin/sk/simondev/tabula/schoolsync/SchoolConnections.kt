@@ -8,12 +8,19 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.withContext
+import sk.simondev.tabula.BuildConfig
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.model.TabulaDatabase
 import sk.simondev.tabula.core.schoolsync.CalendarLinkApply
 import sk.simondev.tabula.core.schoolsync.CalendarLinkConnection
+import sk.simondev.tabula.core.support.JSONDecodable
+import sk.simondev.tabula.core.support.JSONEncodable
 import sk.simondev.tabula.core.sync.BackupArchive
 import sk.simondev.tabula.logic.schoolsync.CalendarLinkSync
+import sk.simondev.tabula.logic.schoolsync.EduPageConnection
+import sk.simondev.tabula.logic.schoolsync.EduPageFixtureWire
+import sk.simondev.tabula.logic.schoolsync.EduPageHttpsWire
+import sk.simondev.tabula.logic.schoolsync.EduPageSync
 import sk.simondev.tabula.logic.schoolsync.MemoryKeys
 import sk.simondev.tabula.logic.schoolsync.SchoolConnectionStore
 import sk.simondev.tabula.logic.schoolsync.SchoolSyncHost
@@ -74,13 +81,21 @@ private class ModelHost(private val model: AppModel, private val isActive: () ->
     }
 }
 
-/** The calendar link connection of this phone. Seed runs keep theirs in their throwaway folder, with a key that is gone with the process. */
-fun calendarLinkSync(context: Context, model: AppModel, isAppActive: () -> Boolean): CalendarLinkSync {
+/** Where the connection [name] of this phone lives. Seed runs keep theirs in their throwaway folder, with a key that is gone with the process. */
+private fun <C : JSONEncodable> store(context: Context, model: AppModel, name: String, decoder: JSONDecodable<C>): SchoolConnectionStore<C> {
     val isSeed = model.environment.seed != null
-    val name = "calendar-link"
-    val store = SchoolConnectionStore(
-        File(if (isSeed) model.environment.storeDirectory else context.noBackupFilesDir, name), CalendarLinkConnection,
-        if (isSeed) MemoryKeys() else KeystoreKeys("tabula.$name"),
+    return SchoolConnectionStore(
+        File(if (isSeed) model.environment.storeDirectory else context.noBackupFilesDir, name), decoder, if (isSeed) MemoryKeys() else KeystoreKeys("tabula.$name"),
     )
-    return CalendarLinkSync(ModelHost(model, isAppActive), store, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
 }
+
+private fun scope() = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+fun calendarLinkSync(context: Context, model: AppModel, isAppActive: () -> Boolean) =
+    CalendarLinkSync(ModelHost(model, isAppActive), store(context, model, "calendar-link", CalendarLinkConnection), scope())
+
+/** Seed runs (debug builds only) talk to the made-up school, never to a real one. */
+fun eduPageSync(context: Context, model: AppModel, isAppActive: () -> Boolean) = EduPageSync(
+    ModelHost(model, isAppActive), store(context, model, "edupage", EduPageConnection), scope(),
+    if (BuildConfig.DEBUG && model.environment.seed != null) EduPageFixtureWire() else EduPageHttpsWire(),
+)

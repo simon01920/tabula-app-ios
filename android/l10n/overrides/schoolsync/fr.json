@@ -4,5 +4,6 @@
   "calendarLink.guide.sis.note": "Ce système peut refuser les demandes qui ne viennent pas d’un navigateur web. Si Tabula ne peut pas charger le lien, ouvrez-le dans votre navigateur, enregistrez le fichier et importez-le avec Fichier de calendrier (.ics).",
   "calendarLink.guide.ismu.note": "Ce système peut refuser les demandes qui ne viennent pas d’un navigateur web. Si Tabula ne peut pas charger le lien, ouvrez-le dans votre navigateur, enregistrez le fichier et importez-le avec Fichier de calendrier (.ics).",
   "import.calendar.link.footer": "Cherchez un lien iCal, ICS ou d’abonnement sur le site de votre école. Un import unique ne garde pas le lien ; avec Tenir à jour, il reste sur cet appareil.",
-  "settings.about.privacy.online": "Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez ou le tenez à jour ; un lien gardé reste sur cet appareil, jamais dans les sauvegardes."
+  "settings.about.privacy.online": "Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez ou le tenez à jour ; un lien gardé reste sur cet appareil, jamais dans les sauvegardes.",
+  "edupage.signIn.stay.footer": "Tabula conserve votre nom et votre mot de passe uniquement sur cet appareil, chiffrés, pour vous reconnecter quand EduPage vous déconnecte. Ils ne sont jamais envoyés ailleurs."
 }

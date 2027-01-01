@@ -13,6 +13,7 @@ import sk.simondev.tabula.reminders.ReminderCoordinator
 import sk.simondev.tabula.reminders.ReplanReason
 import sk.simondev.tabula.routing.AppNavigation
 import sk.simondev.tabula.schoolsync.calendarLinkSync
+import sk.simondev.tabula.schoolsync.eduPageSync
 import sk.simondev.tabula.state.AppModel
 import sk.simondev.tabula.sync.CloudSyncController
 import sk.simondev.tabula.widgets.LiveActivityController
@@ -32,6 +33,7 @@ class AppServices(context: Context, val environment: AppEnvironment) {
     /** Null in builds without Google Drive sync and in seed runs. */
     val cloudSync = CloudSyncController.install(context, model)
     val calendarLinks = calendarLinkSync(context, model) { liveActivities.isAppActive }
+    val edupage = eduPageSync(context, model) { liveActivities.isAppActive }
     val intents = AppIntentHost(model, reminders, widgets, liveActivities)
 
     init {
@@ -48,11 +50,17 @@ class AppServices(context: Context, val environment: AppEnvironment) {
         widgets.flushAndWait()
     }
 
-    /** The reminders' background wake-up: first they, then a school connection that is due, and what it changed (CALENDAR_LINKS §3). */
+    /** The app opened, or background work: each school connection that is due (CALENDAR_LINKS §3, SCHOOL_SYNC §5). */
+    suspend fun refreshSchools() {
+        calendarLinks.refresh(manual = false)
+        edupage.refresh(manual = false)
+    }
+
+    /** The reminders' background wake-up: first they, then the school connections, and what those changed. */
     suspend fun backgroundRefresh() {
         refreshAll(ReplanReason.backgroundRefresh)
         val before = model.database
-        calendarLinks.refresh(manual = false)
+        refreshSchools()
         // A second wake-up after the one just asked for would stay in the queue, so this one replaces it; that also cancels the running worker.
         if (model.database !== before) withContext(NonCancellable) { refreshAll(ReplanReason.dataChange) }
     }

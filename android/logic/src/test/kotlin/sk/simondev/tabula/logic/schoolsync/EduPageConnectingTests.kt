@@ -488,6 +488,19 @@ class EduPageReviewTests {
         expect(!steps.isSignedIn && steps.session?.value == "CANARY-visitor" && steps.login == null)
     }
 
+    /** Back from a school that was opened, another one typed, and straight to Sign In: the password goes only to the one typed last. */
+    @Test fun signInGoesToTheSchoolTypedLast() = runTest {
+        val wire = FakeWire.published { if (it.route == "/login/mauth") answer(users("s", school = "school-b")) else null }
+        val steps = connecting(wire)
+        steps.openSchool(monday)
+        steps.chooseFirstGroups()
+        steps.flow = steps.flow.withSchoolInput("school-b")
+        expect(steps.flow.school == null)
+        steps.signIn("pupil", password)
+        wire.requests.filter { it.method == "POST" && "login" in it.route }.map { it.host } shouldBe listOf("school-b.edupage.org")
+        expect(steps.flow.step == Step.ChooseParts && steps.flow.selection == null)
+    }
+
     /** A login answer for another school than the one typed is confirmed by the user before anything goes there. */
     @Test fun anotherSchoolIsConfirmedFirst() = runTest {
         val wire = FakeWire { answer(users("s", school = "school-z", factor = true)) }

@@ -695,7 +695,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"名前またはメールアドレス"</string>
     <string name="edupage_signIn_password" formatted="false">"パスワード"</string>
     <string name="edupage_signIn_stay" formatted="false">"サインインしたままにする"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabulaは、EduPageからサインアウトされたときに再度サインインするため、名前とパスワードをこのデバイスのキーチェーンにのみ保存します。ほかには一切送信されません。"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabulaは、EduPageからサインアウトされたときに再度サインインするため、名前とパスワードを暗号化してこのデバイスにのみ保存します。ほかには一切送信されません。"</string>
     <string name="edupage_signIn_title" formatted="false">"EduPageにサインイン"</string>
     <string name="edupage_signOut_button" formatted="false">"サインアウト"</string>
     <string name="edupage_signOut_delete" formatted="false">"成績と宿題を削除"</string>

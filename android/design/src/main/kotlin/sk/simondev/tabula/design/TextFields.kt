@@ -20,17 +20,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.logic.editors.ValidationSeverity
@@ -38,7 +42,8 @@ import sk.simondev.tabula.logic.theme.AppSymbol
 
 /**
  * SwiftUI `TextField`. [prompt] is the grey hint, [label] the TalkBack name. [wraps] = `axis: .vertical`; with
- * [keepsLineBreaks] false a typed line break becomes a space. Keyboard types: [KeyboardOptions].
+ * [keepsLineBreaks] false a typed line break becomes a space. Keyboard types: [KeyboardOptions]. [isSecure] = `SecureField`, [autofill] =
+ * `.textContentType`: what the password manager may offer here.
  */
 @Composable
 fun TextField(
@@ -46,7 +51,7 @@ fun TextField(
     font: TextStyle = LocalFont.current, align: TextAlign = TextAlign.Start, wraps: Boolean = false, keepsLineBreaks: Boolean = false,
     minLines: Int = 1, enabled: Boolean = LocalEnabled.current, focus: FocusRequester? = null,
     keyboard: KeyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = if (keepsLineBreaks) ImeAction.Default else ImeAction.Done),
-    onSubmit: (() -> Unit)? = null,
+    onSubmit: (() -> Unit)? = null, isSecure: Boolean = false, autofill: ContentType? = null,
 ) {
     // The field keeps its own cursor; a change from outside puts it at the end.
     var value by remember { mutableStateOf(TextFieldValue(text, TextRange(text.length))) }
@@ -60,10 +65,10 @@ fun TextField(
             value = clean
             if (changed) onChange(clean.text)
         },
-        modifier.then(if (focus != null) Modifier.focusRequester(focus) else Modifier).semantics { contentDescription = label },
+        modifier.then(if (focus != null) Modifier.focusRequester(focus) else Modifier).semantics { contentDescription = label; if (autofill != null) contentType = autofill },
         enabled = enabled, textStyle = font.copy(color = color, textAlign = align), keyboardOptions = keyboard,
         keyboardActions = KeyboardActions(onAny = { if (onSubmit != null) onSubmit() else defaultKeyboardAction(keyboard.imeAction) }),
-        singleLine = !wraps, minLines = minLines, cursorBrush = SolidColor(Color.ink),
+        singleLine = !wraps, minLines = minLines, visualTransformation = if (isSecure) PasswordVisualTransformation() else VisualTransformation.None, cursorBrush = SolidColor(Color.ink),
         decorationBox = { field ->
             Box(contentAlignment = if (align == TextAlign.End) Alignment.TopEnd else Alignment.TopStart) {
                 if (value.text.isEmpty() && prompt.isNotEmpty()) Text(prompt, font = font, color = Color.tertiary, align = align, maxLines = if (wraps) Int.MAX_VALUE else 1)

@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         services.liveActivities.isAppActive = true
         services.model.sceneDidBecomeActive()
-        lifecycleScope.launch { services.calendarLinks.refresh(manual = false) }   // only when due
+        lifecycleScope.launch { services.refreshSchools() }
     }
 
     override fun onPause() {

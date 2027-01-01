@@ -695,7 +695,7 @@
     <string name="edupage_signIn_name_prompt" formatted="false">"用户名或邮箱"</string>
     <string name="edupage_signIn_password" formatted="false">"密码"</string>
     <string name="edupage_signIn_stay" formatted="false">"保持登录"</string>
-    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula 只会将你的用户名和密码保存在此设备的钥匙串中，以便在 EduPage 将你登出时重新登录。它们绝不会被发送到其他任何地方。"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula 只会将你的用户名和密码加密保存在此设备上，以便在 EduPage 将你登出时重新登录。它们绝不会被发送到其他任何地方。"</string>
     <string name="edupage_signIn_title" formatted="false">"登录 EduPage"</string>
     <string name="edupage_signOut_button" formatted="false">"退出登录"</string>
     <string name="edupage_signOut_delete" formatted="false">"删除成绩和作业"</string>

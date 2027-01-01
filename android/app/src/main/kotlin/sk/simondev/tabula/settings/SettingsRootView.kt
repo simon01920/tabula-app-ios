@@ -171,8 +171,9 @@ private fun GeneralSection() {
             l10n(GridLayoutStrings.nameKey(model.settings.effectiveGridLayout)),
         ) { SettingsGridLayoutView() }
         SettingsLink(l10n("settings.import.title"), "doc.viewfinder.fill", Color.cyan) { SettingsImportView() }
-        val connection by LocalServices.current.calendarLinks.connection.collectAsStateWithLifecycle()
-        SettingsLink(l10n("settings.schoolConnection.title"), "link", Color.blue, connection?.host) { SettingsSchoolConnectionView() }
+        val link by LocalServices.current.calendarLinks.connection.collectAsStateWithLifecycle()
+        val edupage by LocalServices.current.edupage.connection.collectAsStateWithLifecycle()
+        SettingsLink(l10n("settings.schoolConnection.title"), "link", Color.blue, edupage?.school?.host ?: link?.host) { SettingsSchoolConnectionView() }
         // Per-app language exists from Android 13.
         if (Build.VERSION.SDK_INT >= 33) {
             val hint = l10n("settings.language.footer")
