@@ -178,8 +178,13 @@ fun CalendarLinkGuideView() {
                     ) { name(it) }
                 }
             }
-            rows(direct, { "mais|" + it.university.id }, header = directHeader) { connector ->
-                NavigationLink({ MAISConnectionView(connector.university) }) { UniversityRow(connector.university) }
+            rows(direct, { it.id }, header = directHeader) { connector ->
+                NavigationLink({
+                    when (connector) {
+                        is CalendarLinkGuide.Connector.OfMAIS -> MAISConnectionView(connector.university)
+                        is CalendarLinkGuide.Connector.OfAIS -> AISConnectionView(connector.university)
+                    }
+                }) { UniversityRow(connector.name, connector.offerKey) }
             }
             for ((group, universities) in found) rows(universities, { it.id }, header = if (isSearching) name(group) else null) { university ->
                 NavigationLink({ CalendarLinkGuideDetail(university.guide) }) {
@@ -239,6 +244,8 @@ fun SettingsSchoolConnectionView() {
     var problemKey by remember { mutableStateOf<String?>(null) }
     val edupage by LocalServices.current.edupage.connection.collectAsStateWithLifecycle()
     val mais by LocalServices.current.mais.connection.collectAsStateWithLifecycle()
+    val aisSync = LocalServices.current.ais
+    val ais by aisSync.connection.collectAsStateWithLifecycle()
     var connectingEduPage by remember { mutableStateOf(false) }
     var importingPhoto by remember { mutableStateOf(false) }
     fun remove(deleteLessons: Boolean) { scope.launch { problemKey = sync.remove(deleteLessons) } }
@@ -258,6 +265,9 @@ fun SettingsSchoolConnectionView() {
                 }
                 Section(l10n("mais.name"), if (mais.isEmpty) l10n("mais.settings.empty.footer") else null) {
                     NavigationLink({ MAISConnectionView() }) { Label(mais.university?.name ?: l10n("mais.settings.connect"), "building.columns") }
+                }
+                Section(l10n("ais.name"), if (ais == null) l10n("ais.settings.empty.footer") else null) {
+                    NavigationLink({ AISConnectionView() }) { Label(ais?.let { aisSync.known(it.universityID) }?.name ?: l10n("ais.settings.connect"), "building.columns") }
                 }
                 Section(l10n("import.calendar.link"), l10n(if (current == null) "calendarLink.settings.empty.footer" else "calendarLink.settings.footer")) {
                     if (current != null) ConnectionRows(current, { scope.launch { refresh() } }, { replacingLink = true }) { confirmingRemove = true }

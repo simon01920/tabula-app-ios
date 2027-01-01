@@ -61,7 +61,7 @@ abstract class PrivacyCheck : DefaultTask() {
         for (file in sources) if (!file.invariantSeparatorsPath.endsWith("/logic/src/main/kotlin/sk/simondev/tabula/logic/network/TabulaConnection.kt")) {
             val code = tokens.replace(file.readText()) { token -> if (token.value.startsWith("/")) token.value.filter { it == '\n' } else token.value }
             code.lines().forEachIndexed { index, line ->
-                val isSignInPage = file.name == "MAISSignInWebView.kt"
+                val isSignInPage = file.name == "SchoolSignInWebView.kt"
                 if (reachesIn.containsMatchIn(line)) problems += "${file.name}:${index + 1} reaches into a web page or weakens it: ${line.trim()}"
                 if (forbidden.containsMatchIn(if (isSignInPage) webPages.replace(line, "") else line)) problems += "${file.name}:${index + 1} goes round TabulaConnection or reads a device ID: ${line.trim()}"
             }

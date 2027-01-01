@@ -352,7 +352,7 @@ covers the own timetable, credits (corrected matches, typed values, totals and a
 - Screenshot routes: the iOS ids (`edupage.school` … `edupage.problem-parts`), plus `edupage.sign-in-stay`, `.second-factor-code`, `.settings`, `.question`.
 
 ### MAIS (`logic.schoolsync.MAIS*`, `app/…/schoolsync/MAIS*`)
-**The sign-in page (S7).** One file, `MAISSignInWebView.kt`, may use a WebView and the cookie store; `privacyCheck` refuses them anywhere else, and everywhere
+**The sign-in page (S7), shared with AIS.** One file, `SchoolSignInWebView.kt`, may use a WebView and the cookie store; `privacyCheck` refuses them anywhere else, and everywhere
 what would reach into a page or ignore a certificate (`addJavascriptInterface`, `evaluateJavascript`, `javascript:`, `proceed(`, …).
 - Opens: only https on exactly the student host (`MAISSignInPolicy.allows`, no port, no user). Every request is asked about before it goes
   (`shouldInterceptRequest`, pictures and scripts too; the login page seen loads everything from its own host), every page change again
@@ -389,6 +389,23 @@ the connection and says `school.delete.error.save` (EduPage and calendar links t
 - The sign-in page offers Try Again in its place after a failed load; iOS reloads by itself.
 - Screenshot routes: the iOS ids, plus `mais.page-empty`, `.no-timetable`, `.sign-in-changed`, `.connected-timetable`, `.settings`, `.question`, `.problem-person`.
 
+### AIS: AiS2 and UIS (`logic.schoolsync.AIS*`, `app/…/schoolsync/AIS*`)
+SCHOOL_SYNC_AIS §6 is the description; here is what is Android's own. The shell is MAIS's: `AISSync` follows `MAISSync` with one sign-in for both parts,
+`SignInFrame`, `SignInSite`, `SubjectsSettings`, `MAISSubjectRows` and the store are shared.
+- **Sign-in page.** `SignInSite.of(university, shouldCheck)`: the university's host and the sign-in hosts the core lists. `AISSignInGate` decides which finished page
+  is checked; WebView may report one page as finished twice, so a finish without a start does not count. Everything a page loads from a host that is not listed is
+  blocked, pictures and scripts too (iOS blocks only pages). If a university's page needs such a host, it must be listed in the core; volunteers' tests will show it.
+- **Cookie.** The store tells no `Domain`. The session cookie is asked for with the address the reads use; one that a made-up neighbour (`tabula-check.<parent>`)
+  would get too belongs to a parent domain and is refused. `Domain` = the host itself is accepted, as on iOS.
+- **Storage.** `noBackupFilesDir/ais`: `connection.json` (iOS keys) and, only with Stay Signed In, `session.secret` (key `tabula.ais`). `AISAuth` is never stored. Order
+  of writes as MAIS: database, session, file. Only universities of the app's own list are opened, whatever the file says.
+- **Delete** empties the grades part first, then `deleteSchoolData`: the other way round the lessons' subjects stay, because grades still use them.
+- **After signing in**, a much smaller answer only asks its question; the old "sign-in ended" goes (MAIS too).
+- **Differences from iOS:** Sign In Again closes its sheet when the right student is signed in and only the answer is the problem (the page shows it with its way
+  out); every switch off: no request at all; "Replace" warns about recorded absences and grades; a connection whose grades step failed closes the sheet after the
+  message; an ended session also offers Sign In beside another problem. `mais.stay.footer` names no system, because both connections show it.
+- Screenshot routes: the iOS ids, plus `ais.page-unconfirmed`, `.sign-in-stopped`, `.settings`, `.signed-out`.
+
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
   sits on the bottom bar's material, as on the share import page; on iOS it floats over the list.
@@ -398,5 +415,3 @@ the connection and says `school.delete.error.save` (EduPage and calendar links t
   Android build from before keeps both fields as unknown keys and merges them by their clocks (tested with names nobody knows).
 - The seal next to "Earned" is Lucide's `badge-check`, not Apple's shape.
 - TalkBack reads the card and the credits row of a subject as one sentence each; the row's hint is the name of its tap action.
-- The AiS2 part is core only: no AIS screens here yet. Their texts are in the generated strings because both apps share the catalog; the ones naming the
-  iPhone or its keychain need Android wording (`l10n/overrides`) when the screens come.

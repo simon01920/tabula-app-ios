@@ -91,9 +91,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Egyes órák csak páratlan vagy páros heteken vannak. Válaszd ki, melyik hét páratlan."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Egy másik hallgatóként vagy egy másik képzésbe vagy bejelentkezve, mint ami ehhez a kapcsolathoz tartozik. Semmi sem lett importálva. Jelentkezz be a megfelelő fiókkal, vagy kapcsold az új képzést új órarendként."</string>
     <string name="ais_how_beta" formatted="false">"Béta: a Tabula aszerint készült, ahogy ezek a rendszerek ismereteink szerint válaszolnak. Ha egy választ nem tud elolvasni, semmit sem változtat, és csak mezőneveket tartalmazó jelentést kínál."</string>
-    <string name="ais_how_kept" formatted="false">"Csak ezen az iPhone-on tárolva: az egyetem, a hallgatói azonosítód, a választásaid és az utolsó válasz."</string>
+    <string name="ais_how_kept" formatted="false">"Csak ezen az eszközön tárolva: az egyetem, a hallgatói azonosítód, a választásaid és az utolsó válasz."</string>
     <string name="ais_how_readOnly" formatted="false">"A Tabula csak olvas: sosem jelentkeztet vizsgára vagy le róla, és semmit sem küld. Percenként legfeljebb 40-szer kérdezi az egyetemet, és legfeljebb 15 percenként olvassa az órarendet."</string>
-    <string name="ais_how_signIn" formatted="false">"Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a Bejelentkezve maradás beállítással ennek az iPhone-nak a kulcskarikáján."</string>
+    <string name="ais_how_signIn" formatted="false">"Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a „Bejelentkezve maradás” beállítással titkosítva ezen az eszközön."</string>
     <string name="ais_into_this" formatted="false">"Ez az órarend"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Új képzés csatlakoztatása"</string>
@@ -1358,7 +1358,7 @@
     <string name="mais_signOut_keep" formatted="false">"Jegyek és vizsgaidőpontok megtartása"</string>
     <string name="mais_signOut_message" formatted="false">"A Tabula elfelejti a bejelentkezést ezen az eszközön. A MAIS-ból származó jegyek és vizsgaidőpontok megmaradhatnak frissítés nélkül, vagy törölhetők. A tantárgyaid megmaradnak."</string>
     <string name="mais_signOut_title" formatted="false">"Kijelentkezel a MAIS-ból?"</string>
-    <string name="mais_stay_footer" formatted="false">"A Tabula a bejelentkezést titkosítva, csak ezen az eszközön őrzi. Ha a MAIS lezárja, újra be kell jelentkezned."</string>
+    <string name="mais_stay_footer" formatted="false">"A Tabula a bejelentkezést titkosítva, csak ezen az eszközön őrzi. Ha lejár, újra be kell jelentkezned."</string>
     <string name="mais_stay_off_footer" formatted="false">"Kikapcsolva: a Tabula bezárása után újra be kell jelentkezned."</string>
     <string name="mais_step_faculty" formatted="false">"Kar"</string>
     <string name="mais_step_groups" formatted="false">"Csoportok"</string>

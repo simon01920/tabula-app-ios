@@ -91,9 +91,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Certains cours n’ont lieu que les semaines impaires ou paires. Choisis quelle semaine est impaire."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Tu es connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connecte-toi avec le bon compte ou ajoute le nouveau cursus comme nouvel emploi du temps."</string>
     <string name="ais_how_beta" formatted="false">"Bêta : Tabula a été conçu d’après la façon connue dont ces systèmes répondent. S’il ne peut pas lire une réponse, il ne change rien et propose un signalement avec seulement les noms des champs."</string>
-    <string name="ais_how_kept" formatted="false">"Gardé seulement sur cet iPhone : l’université, ton numéro d’étudiant, tes choix et la dernière réponse."</string>
+    <string name="ais_how_kept" formatted="false">"Gardé seulement sur cet appareil : l’université, ton numéro d’étudiant, tes choix et la dernière réponse."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula ne fait que lire : il ne t’inscrit ni ne te désinscrit jamais d’un examen et n’envoie rien. Il interroge ton université au plus 40 fois par minute et lit l’emploi du temps au plus toutes les 15 minutes."</string>
-    <string name="ais_how_signIn" formatted="false">"Tu te connectes sur la page de ton université ; Tabula ne voit jamais ton mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou dans le trousseau de cet iPhone avec Rester connecté."</string>
+    <string name="ais_how_signIn" formatted="false">"Tu te connectes sur la page de ton université ; Tabula ne voit jamais ton mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou chiffrée sur cet appareil avec « Rester connecté »."</string>
     <string name="ais_into_this" formatted="false">"Cet emploi du temps"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Connecter le nouveau cursus"</string>
@@ -1358,7 +1358,7 @@
     <string name="mais_signOut_keep" formatted="false">"Garder notes et dates d’examen"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula oublie la connexion sur cet appareil. Les notes et dates d’examen de MAIS peuvent rester, sans mise à jour, ou être supprimées. Vos matières restent."</string>
     <string name="mais_signOut_title" formatted="false">"Se déconnecter de MAIS ?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula garde la connexion chiffrée uniquement sur cet appareil. Quand MAIS y met fin, vous vous reconnectez."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula garde la connexion chiffrée uniquement sur cet appareil. Quand elle prend fin, vous vous reconnectez."</string>
     <string name="mais_stay_off_footer" formatted="false">"Désactivé : vous vous reconnectez après la fermeture de Tabula."</string>
     <string name="mais_step_faculty" formatted="false">"Faculté"</string>
     <string name="mais_step_groups" formatted="false">"Groupes"</string>

@@ -92,6 +92,10 @@ fun AppRootView(launchRoute: LaunchRoute) {
             val pending by mais.pending.collectAsStateWithLifecycle()
             MuchSmallerAnswerAlert(l10n("mais.suspicious.title"), pending != null, mais::dismissPending) { mais.applyPending() }
         }
+        LocalServices.current.ais.let { ais ->
+            val pending by ais.pending.collectAsStateWithLifecycle()
+            MuchSmallerAnswerAlert(l10n("ais.suspicious.title"), pending != null, ais::dismissPending) { ais.applyPending() }
+        }
     }
 }
 

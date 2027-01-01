@@ -6,5 +6,7 @@
   "import.calendar.link.footer": "Potražite na sajtu škole iCal, ICS ili link za pretplatu. Jednokratan uvoz ne čuva link; uz Ažuriraj automatski ostaje na ovom uređaju.",
   "settings.about.privacy.online": "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete ili automatski ažurirate; sačuvani link ostaje na ovom uređaju, nikada u rezervnim kopijama.",
   "edupage.signIn.stay.footer": "Tabula čuva vaše ime i lozinku samo na ovom uređaju, šifrovane, da bi vas ponovo prijavila kada vas EduPage odjavi. Nikada se ne šalju nikuda drugde.",
-  "mais.stay.footer": "Tabula čuva prijavu šifrovanu samo na ovom uređaju. Kada je MAIS okonča, prijavljujete se ponovo."
+  "mais.stay.footer": "Tabula čuva prijavu šifrovanu samo na ovom uređaju. Kada istekne, prijavljujete se ponovo.",
+  "ais.how.signIn": "Prijavljuješ se na stranici svog univerziteta; Tabula nikad ne vidi tvoju lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom „Zadrži prijavu“ šifrovana na ovom uređaju.",
+  "ais.how.kept": "Čuva se samo na ovom uređaju: univerzitet, tvoj broj indeksa, tvoji izbori i poslednji odgovor."
 }

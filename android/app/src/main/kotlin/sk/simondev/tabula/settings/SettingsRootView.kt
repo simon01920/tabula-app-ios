@@ -174,7 +174,9 @@ private fun GeneralSection() {
         val link by LocalServices.current.calendarLinks.connection.collectAsStateWithLifecycle()
         val edupage by LocalServices.current.edupage.connection.collectAsStateWithLifecycle()
         val mais by LocalServices.current.mais.connection.collectAsStateWithLifecycle()
-        SettingsLink(l10n("settings.schoolConnection.title"), "link", Color.blue, edupage?.school?.host ?: link?.host ?: mais.university?.name) { SettingsSchoolConnectionView() }
+        val aisSync = LocalServices.current.ais
+        val ais by aisSync.connection.collectAsStateWithLifecycle()
+        SettingsLink(l10n("settings.schoolConnection.title"), "link", Color.blue, edupage?.school?.host ?: link?.host ?: mais.university?.name ?: ais?.let { aisSync.known(it.universityID) }?.name) { SettingsSchoolConnectionView() }
         // Per-app language exists from Android 13.
         if (Build.VERSION.SDK_INT >= 33) {
             val hint = l10n("settings.language.footer")

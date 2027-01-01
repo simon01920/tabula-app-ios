@@ -91,9 +91,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Some lessons take place only in odd or even weeks. Choose which week is odd."</string>
     <string name="ais_error_wrongPerson" formatted="false">"You are signed in as another student or to another study than this connection. Nothing was imported. Sign in with the right account, or connect the new study as a new timetable."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula was built from how these systems are known to answer. When it cannot read an answer, it changes nothing and offers a report with field names only."</string>
-    <string name="ais_how_kept" formatted="false">"Kept only on this iPhone: the university, your student number, your choices and the last answer."</string>
+    <string name="ais_how_kept" formatted="false">"Kept only on this device: the university, your student number, your choices and the last answer."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula only reads: it never signs you up for an exam or off one and sends nothing. It asks your university at most 40 times a minute and reads the timetable at most every 15 minutes."</string>
-    <string name="ais_how_signIn" formatted="false">"You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or in the keychain of this iPhone with Stay Signed In."</string>
+    <string name="ais_how_signIn" formatted="false">"You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or encrypted on this device with “Stay Signed In”."</string>
     <string name="ais_into_this" formatted="false">"This Timetable"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Connect the New Study"</string>
@@ -1358,7 +1358,7 @@
     <string name="mais_signOut_keep" formatted="false">"Keep Grades and Exam Dates"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula forgets the sign-in on this device. Grades and exam dates from MAIS can stay, no longer updated, or be deleted. Your subjects stay."</string>
     <string name="mais_signOut_title" formatted="false">"Sign out of MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula keeps the sign-in encrypted on this device only. When MAIS ends it, you sign in again."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula keeps the sign-in encrypted on this device only. When it ends, you sign in again."</string>
     <string name="mais_stay_off_footer" formatted="false">"Off: you sign in again after Tabula is closed."</string>
     <string name="mais_step_faculty" formatted="false">"Faculty"</string>
     <string name="mais_step_groups" formatted="false">"Groups"</string>

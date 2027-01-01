@@ -101,9 +101,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Některé hodiny jsou jen v lichých nebo sudých týdnech. Vyber, který týden je lichý."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem nebo připoj nové studium jako nový rozvrh."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula vznikla podle toho, jak tyto systémy podle dostupných informací odpovídají. Když odpověď nedokáže přečíst, nic nezmění a nabídne hlášení jen s názvy polí."</string>
-    <string name="ais_how_kept" formatted="false">"Jen v tomto iPhonu se uchovává: univerzita, vaše studentské číslo, vaše volby a poslední odpověď."</string>
+    <string name="ais_how_kept" formatted="false">"Jen v tomto zařízení se uchovává: univerzita, vaše studentské číslo, vaše volby a poslední odpověď."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula jen čte: nikdy vás nepřihlásí na zkoušku ani neodhlásí a nic neodesílá. Univerzity se ptá nejvýš 40krát za minutu a rozvrh čte nejvýš jednou za 15 minut."</string>
-    <string name="ais_how_signIn" formatted="false">"Přihlašujete se na vlastní stránce univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen za běhu aplikace, nebo se zapnutým Zůstat přihlášen v klíčence tohoto iPhonu."</string>
+    <string name="ais_how_signIn" formatted="false">"Přihlašujete se na vlastní stránce univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen za běhu aplikace, nebo se zapnutou volbou „Zapamatovat přihlášení“ zašifrované v tomto zařízení."</string>
     <string name="ais_into_this" formatted="false">"Tento rozvrh"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Připojit nové studium"</string>
@@ -1462,7 +1462,7 @@
     <string name="mais_signOut_keep" formatted="false">"Ponechat známky a termíny zkoušek"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula zapomene přihlášení v tomto zařízení. Známky a termíny zkoušek z MAIS mohou zůstat, bez aktualizací, nebo se smažou. Vaše předměty zůstanou."</string>
     <string name="mais_signOut_title" formatted="false">"Odhlásit se z MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula uchovává přihlášení zašifrované jen v tomto zařízení. Když ho MAIS ukončí, přihlásíte se znovu."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula uchovává přihlášení zašifrované jen v tomto zařízení. Když skončí, přihlásíte se znovu."</string>
     <string name="mais_stay_off_footer" formatted="false">"Vypnuto: po zavření Tabuly se přihlásíte znovu."</string>
     <string name="mais_step_faculty" formatted="false">"Fakulta"</string>
     <string name="mais_step_groups" formatted="false">"Skupiny"</string>

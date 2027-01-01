@@ -126,7 +126,7 @@ private fun LinkSections(link: ShareLink, code: ShortCode?, name: String) {
     }
 }
 
-private fun Context.shareText(text: String, subject: String) {
+internal fun Context.shareText(text: String, subject: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_SUBJECT, subject)
     startActivity(Intent.createChooser(send, null))
 }

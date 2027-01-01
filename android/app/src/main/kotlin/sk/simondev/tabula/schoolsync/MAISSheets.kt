@@ -39,7 +39,7 @@ import sk.simondev.tabula.sharing.ReplaceTimetableAlert
 // go → preview → Add. One page per step; Back goes to an earlier page and works from there.
 
 /** First page: Cancel at the left; pushed pages: Back there, Cancel at the right. */
-private class SheetBar(isRoot: Boolean, isEnabled: Boolean, cancel: () -> Unit) {
+internal class SheetBar(isRoot: Boolean, isEnabled: Boolean, cancel: () -> Unit) {
     private val button: @Composable () -> Unit = { ToolbarButton(null, l10n("editor.common.cancel"), cancel, enabled = isEnabled) }
     val leading = button.takeIf { isRoot }
     val trailing = button.takeIf { !isRoot }
@@ -192,7 +192,7 @@ private fun TimetablePreviewPage(model: MAISTimetableModel, bar: SheetBar, onFin
 }
 
 @Composable
-private fun CountRow(key: String, count: Int?, symbol: AppSymbol) { if (count != null && count > 0) Label(appModel.renderer.format(key, count), symbol) }
+internal fun CountRow(key: String, count: Int?, symbol: AppSymbol) { if (count != null && count > 0) Label(appModel.renderer.format(key, count), symbol) }
 
 @Composable
 private fun NoticeSection(texts: List<LocalizedText>) {
@@ -237,41 +237,42 @@ fun MAISStudentSheet(university: MAISUniversity, again: Boolean, wire: EduPageWi
 
 /** The university's sign-in page with its address always visible. Seed runs show a made-up page instead (no network). */
 @Composable
-private fun SignInPage(model: MAISStudentModel, bar: SheetBar, onFinish: () -> Unit) {
-    val isSeedRun = BuildConfig.DEBUG && appModel.environment.seed != null
-    NavigationPage(l10n("mais.signIn.title"), leading = bar.leading) {
-        val safe = LocalSafeArea.current
-        Column(Modifier.fillMaxSize().padding(start = safe.start, top = safe.top, end = safe.end, bottom = safe.bottom)) {
-            Row(
-                Modifier.fillMaxWidth().background(Color.bar).padding(horizontal = 16.dp, vertical = 8.dp).semantics(mergeDescendants = true) {},
-                Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
-            ) {
-                Icon("lock.fill", font = Font.subheadline, color = Color.secondary)
-                Text(WebAddress.host(model.address ?: model.university.signInPage.orEmpty()).orEmpty(), Modifier.weight(1f, fill = false), Font.subheadline)
-            }
-            Text(l10n("mais.signIn.footer"), Modifier.padding(horizontal = 16.dp, vertical = 6.dp), Font.footnote, Color.pencil)
-            Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
-                if (isSeedRun) MadeUpSignIn(model, onFinish)
-                else if (model.hasFailed) Button(l10n("share.sheet.retry"), model::signInAgain, style = ButtonStyle.Bordered)
-                // Gone once the session is proved, with everything it left (S7).
-                else if (model.steps.owner == null) key(model.webView) {
-                    UniversitySignInPage(
-                        model.university, SignInPageEvents({ model.address = it }, model::refused, { model.offer(it, onFinish) }, model::pageFailed, model::signInAgain),
-                    )
-                }
-                if (model.isWorking) Box(Modifier.fillMaxSize().background(Surface.page.copy(alpha = .6f)), Alignment.Center) { ProgressView(size = ControlSize.Large) }
-            }
+private fun SignInPage(model: MAISStudentModel, bar: SheetBar, onFinish: () -> Unit) = SignInFrame(bar, model.address ?: model.university.signInPage.orEmpty(), model.isWorking) {
+    if (BuildConfig.DEBUG && appModel.environment.seed != null) MadeUpSignIn(model, onFinish)
+    else if (model.hasFailed) Button(l10n("share.sheet.retry"), model::signInAgain, style = ButtonStyle.Bordered)
+    // Gone once the session is proved, with everything it left (S7).
+    else if (model.steps.owner == null) key(model.webView) {
+        UniversitySignInPage(
+            SignInSite.of(model.university), SignInPageEvents({ model.address = it }, model::refused, { model.offer(it, onFinish) }, model::pageFailed, model::signInAgain),
+        )
+    }
+}
+
+/** The frame of every sign-in page: our address line, what Tabula does not see, the page, a spinner over it while the session is checked. */
+@Composable
+internal fun SignInFrame(bar: SheetBar, address: String, isWorking: Boolean, page: @Composable () -> Unit) = NavigationPage(l10n("mais.signIn.title"), leading = bar.leading) {
+    val safe = LocalSafeArea.current
+    Column(Modifier.fillMaxSize().padding(start = safe.start, top = safe.top, end = safe.end, bottom = safe.bottom)) {
+        Row(
+            Modifier.fillMaxWidth().background(Color.bar).padding(horizontal = 16.dp, vertical = 8.dp).semantics(mergeDescendants = true) {},
+            Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
+        ) {
+            Icon("lock.fill", font = Font.subheadline, color = Color.secondary)
+            Text(WebAddress.host(address).orEmpty(), Modifier.weight(1f, fill = false), Font.subheadline)
+        }
+        Text(l10n("mais.signIn.footer"), Modifier.padding(horizontal = 16.dp, vertical = 6.dp), Font.footnote, Color.pencil)
+        Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
+            CompositionLocalProvider(LocalSafeArea provides SafeArea(0.dp, 0.dp, 0.dp, 0.dp), content = page)
+            if (isWorking) Box(Modifier.fillMaxSize().background(Surface.page.copy(alpha = .6f)), Alignment.Center) { ProgressView(size = ControlSize.Large) }
         }
     }
 }
 
 /** Debug builds' seed runs: the real frame around a made-up page, no web view, no network. */
 @Composable
-private fun MadeUpSignIn(model: MAISStudentModel, onFinish: () -> Unit) = CompositionLocalProvider(LocalSafeArea provides SafeArea(0.dp, 0.dp, 0.dp, 0.dp)) {
-    Form {
-        Section { LabeledContent(l10n("edupage.signIn.name"), MAISFixtureWire.owner) }
-        Section { ButtonRow(l10n("edupage.signIn.button"), { model.offer(listOf(MAISFixtureWire.cookie), onFinish) }, enabled = !model.isWorking) }
-    }
+private fun MadeUpSignIn(model: MAISStudentModel, onFinish: () -> Unit) = Form {
+    Section { LabeledContent(l10n("edupage.signIn.name"), MAISFixtureWire.owner) }
+    Section { ButtonRow(l10n("edupage.signIn.button"), { model.offer(listOf(MAISFixtureWire.cookie), onFinish) }, enabled = !model.isWorking) }
 }
 
 /** "Is this you?": the name MAIS shows, before anything is read. */

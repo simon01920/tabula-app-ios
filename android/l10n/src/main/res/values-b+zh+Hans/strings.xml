@@ -86,9 +86,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"部分课程只在单周或双周上。请选择哪一周是单周。"</string>
     <string name="ais_error_wrongPerson" formatted="false">"你登录的是另一名学生或另一个学业，与此连接不符。未导入任何内容。请用正确的账户登录，或将新学业作为新课表连接。"</string>
     <string name="ais_how_beta" formatted="false">"测试版：Tabula 依据这些系统已知的回复方式构建。无法读取回复时，它不做任何更改，并提供只含字段名称的报告。"</string>
-    <string name="ais_how_kept" formatted="false">"仅保存在此 iPhone 上：大学、你的学号、你的选择和最后一次回复。"</string>
+    <string name="ais_how_kept" formatted="false">"仅保存在此设备上：大学、你的学号、你的选择和最后一次回复。"</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula 只读取：从不为你报名或退选考试，也不发送任何内容。每分钟最多询问大学 40 次，课表最多每 15 分钟读取一次。"</string>
-    <string name="ais_how_signIn" formatted="false">"你在大学自己的页面上登录；Tabula 永远看不到你的密码。登录状态只在 Tabula 运行时保留，或在打开“保持登录”时保存在此 iPhone 的钥匙串中。"</string>
+    <string name="ais_how_signIn" formatted="false">"你在大学自己的页面上登录；Tabula 永远看不到你的密码。登录状态只在 Tabula 运行时保留，或在打开“保持登录”时加密保存在此设备上。"</string>
     <string name="ais_into_this" formatted="false">"此课表"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"连接新的专业"</string>
@@ -1306,7 +1306,7 @@
     <string name="mais_signOut_keep" formatted="false">"保留成绩和考试安排"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula 会忘记此设备上的登录状态。来自 MAIS 的成绩和考试安排可以保留（不再更新），也可以删除。你的科目会保留。"</string>
     <string name="mais_signOut_title" formatted="false">"退出 MAIS 登录？"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula 只在此设备上加密保存登录状态。MAIS 结束登录后，你需要重新登录。"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula 只在此设备上加密保存登录状态。登录结束后，你需要重新登录。"</string>
     <string name="mais_stay_off_footer" formatted="false">"关闭：关闭 Tabula 后需要重新登录。"</string>
     <string name="mais_step_faculty" formatted="false">"学院"</string>
     <string name="mais_step_groups" formatted="false">"小组"</string>

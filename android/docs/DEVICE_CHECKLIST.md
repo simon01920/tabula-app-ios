@@ -108,6 +108,19 @@ same on Android, and in addition:
 - [ ] K7 Sign Out with Delete, then sign in again: all grades are back. A grade you changed yourself stays as you changed it.
 - [ ] K8 TalkBack: the address line, each subject with its choice, the problem and then its way out are read in this order.
 
+## L. School connection: AIS (AiS2, UIS)
+Never tried with a real university. Sign in only with your own account. Steps, and what a volunteer sends back (nothing personal): `docs/checklists/AIS_DEVICE.md`
+(iPhone); the same on Android, and in addition:
+- [ ] L1 Sign-in page: the address line shows your university, or its listed sign-in host; the page looks complete (a missing picture or a button that does nothing:
+  note the university). Another host: one message, and nothing opens.
+- [ ] L2 A wrong password: the university says so, Tabula asks nothing. Signed in: "Is this you?" with the last three digits.
+- [ ] L3 Cancel during the spinner, close Tabula from recent apps on the sign-in page: the next time the page asks for the name again.
+- [ ] L4 A message that the answer cannot be read: open the Report, read all of it, share it. It has only the university and field names.
+- [ ] L5 Lessons, rooms, odd and even weeks, grades, exam dates and credits are as in AIS. Refresh twice within 15 minutes: no error, the timetable waits.
+- [ ] L6 Stay Signed In on: restart the phone, still signed in. Off: after closing Tabula one clear message and Sign In.
+- [ ] L7 Sign Out with Delete: lessons, grades, exam dates and the subjects that came with them are gone; your own stay. Sign in again: everything is back.
+- [ ] L8 TalkBack: the problem is read first, then its button; each study, subject and switch has a name. Largest text and dark mode on every page.
+
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
 - [ ] E2 Change a lesson on the phone with the watch app closed: the complication and the tile follow.

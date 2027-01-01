@@ -21,6 +21,11 @@ import sk.simondev.tabula.logic.schoolsync.EduPageConnection
 import sk.simondev.tabula.logic.schoolsync.EduPageFixtureWire
 import sk.simondev.tabula.logic.schoolsync.EduPageHttpsWire
 import sk.simondev.tabula.logic.schoolsync.EduPageSync
+import sk.simondev.tabula.core.ais.AISUniversity
+import sk.simondev.tabula.logic.schoolsync.AISClient
+import sk.simondev.tabula.logic.schoolsync.AISConnection
+import sk.simondev.tabula.logic.schoolsync.AISFixtureWire
+import sk.simondev.tabula.logic.schoolsync.AISSync
 import sk.simondev.tabula.logic.schoolsync.MAISConnection
 import sk.simondev.tabula.logic.schoolsync.MAISFixtureWire
 import sk.simondev.tabula.logic.schoolsync.MAISSync
@@ -96,6 +101,16 @@ private fun scope() = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediat
 
 fun calendarLinkSync(context: Context, model: AppModel, isAppActive: () -> Boolean) =
     CalendarLinkSync(ModelHost(model, isAppActive), store(context, model, "calendar-link", CalendarLinkConnection), scope())
+
+/** Seed runs (debug builds only) talk to the made-up universities, never to a real one. Nothing else can open one, whatever a connection file says (S2). */
+fun aisSync(context: Context, model: AppModel, isAppActive: () -> Boolean): AISSync {
+    val isSeed = BuildConfig.DEBUG && model.environment.seed != null
+    val wire = if (isSeed) AISFixtureWire(model.today) else EduPageHttpsWire()
+    return AISSync(
+        ModelHost(model, isAppActive), store(context, model, "ais", AISConnection), scope(),
+        { id -> (if (isSeed) listOf(AISFixtureWire.ais2, AISFixtureWire.uis).firstOrNull { it.id == id } else null) ?: AISUniversity.named(id) },
+    ) { AISClient(it, wire) }
+}
 
 /** Seed runs (debug builds only) talk to the made-up university, never to a real one. */
 fun maisSync(context: Context, model: AppModel, isAppActive: () -> Boolean) = MAISSync(

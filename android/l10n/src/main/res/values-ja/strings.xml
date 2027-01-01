@@ -86,9 +86,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"奇数週または偶数週だけの授業があります。どの週が奇数週か選んでください。"</string>
     <string name="ais_error_wrongPerson" formatted="false">"この接続とは別の学生、または別の課程でサインインしています。何も取り込んでいません。正しいアカウントでサインインするか、新しい課程を新しい時間割として接続してください。"</string>
     <string name="ais_how_beta" formatted="false">"ベータ版：Tabulaはこれらのシステムの既知の応答に基づいて作られています。回答を読めない場合は何も変更せず、項目名だけの報告を提案します。"</string>
-    <string name="ais_how_kept" formatted="false">"このiPhoneにのみ保存：大学、学籍番号、選択内容、最後の回答。"</string>
+    <string name="ais_how_kept" formatted="false">"このデバイスにのみ保存：大学、学籍番号、選択内容、最後の回答。"</string>
     <string name="ais_how_readOnly" formatted="false">"Tabulaは読み取るだけです。試験の登録や取り消しは一切せず、何も送信しません。大学への問い合わせは1分に最大40回、時間割の読み込みは最短15分ごとです。"</string>
-    <string name="ais_how_signIn" formatted="false">"大学のページでサインインします。Tabulaがパスワードを見ることはありません。サインインはTabulaの実行中だけ、または「サインインしたまま」がオンのときはこのiPhoneのキーチェーンに保持されます。"</string>
+    <string name="ais_how_signIn" formatted="false">"大学のページでサインインします。Tabulaがパスワードを見ることはありません。サインインはTabulaの実行中だけ、または「サインインしたままにする」がオンのときはこのデバイスに暗号化して保持されます。"</string>
     <string name="ais_into_this" formatted="false">"この時間割"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"新しい課程を接続"</string>
@@ -1306,7 +1306,7 @@
     <string name="mais_signOut_keep" formatted="false">"成績と試験日程を残す"</string>
     <string name="mais_signOut_message" formatted="false">"Tabulaはこのデバイスのサインイン情報を削除します。MAISの成績と試験日程は、更新されない状態で残すか、削除できます。科目は残ります。"</string>
     <string name="mais_signOut_title" formatted="false">"MAISからサインアウトしますか？"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabulaはサインイン情報を暗号化してこのデバイスにのみ保持します。MAIS側で終了した場合は、もう一度サインインしてください。"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabulaはサインイン情報を暗号化してこのデバイスにのみ保持します。終了した場合は、もう一度サインインしてください。"</string>
     <string name="mais_stay_off_footer" formatted="false">"オフ：Tabulaを閉じたあとは、もう一度サインインします。"</string>
     <string name="mais_step_faculty" formatted="false">"学部"</string>
     <string name="mais_step_groups" formatted="false">"グループ"</string>

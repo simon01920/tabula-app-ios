@@ -32,8 +32,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import sk.simondev.tabula.core.ais.AISUniversity
 import sk.simondev.tabula.core.mais.MAISUniversity
 import sk.simondev.tabula.environment.LocalServices
+import sk.simondev.tabula.logic.schoolsync.AISSignInPolicy
 import sk.simondev.tabula.logic.schoolsync.MAISSignInPolicy
 import sk.simondev.tabula.logic.schoolsync.MAISSignInPolicy.Navigation
 
@@ -106,7 +108,7 @@ class SignInPageEvents(
     val onAddress: (String?) -> Unit,
     /** A page on another host was not opened: a tapped link, or the sign-in itself. [isGone]: the page is empty now and has to start anew. */
     val onRefused: (Navigation, isGone: Boolean) -> Unit,
-    /** A student page is there: what the cookie store has for it. */
+    /** A page that may be signed in is there: what the cookie store has for it. */
     val onCookies: (List<MAISSignInPolicy.Cookie>) -> Unit,
     /** The page could not be loaded: offline, no certificate to trust, no WebView. */
     val onFailed: () -> Unit,
@@ -114,9 +116,34 @@ class SignInPageEvents(
     val onCrashed: () -> Unit,
 )
 
-/** The sign-in page of [university]; gone with everything it left as soon as it leaves the composition. */
+/** One university's sign-in page for the web view: the rules are its policy's ([MAISSignInPolicy], [AISSignInPolicy]). */
+class SignInSite(
+    /** The sign-in page; null when the policy does not allow it. */
+    val page: String?,
+    val navigation: (url: String?, isMainFrame: Boolean, isLinkTap: Boolean) -> Navigation,
+    /** A page finished: the session cookies to check, or null when it is not worth a check. */
+    val cookies: (url: String?, store: (address: String) -> String?) -> List<MAISSignInPolicy.Cookie>?,
+) {
+    fun allows(url: String?): Boolean = navigation(url, true, false) == Navigation.allow
+
+    companion object {
+        /** MAIS: the student host only. */
+        fun of(university: MAISUniversity) = SignInSite(
+            university.signInPage.takeIf { MAISSignInPolicy.allows(it, university) }, { url, main, tap -> MAISSignInPolicy.navigation(url, main, tap, university) },
+            { url, store -> if (MAISSignInPolicy.mayBeSignedIn(url, university)) MAISSignInPolicy.cookies(university, store) else null },
+        )
+
+        /** AIS: the university's host and the sign-in hosts the core lists for it. [shouldCheck]: the sheet's `AISSignInGate`. */
+        fun of(university: AISUniversity, shouldCheck: (String?) -> Boolean) = SignInSite(
+            university.signInURL.takeIf { AISSignInPolicy.allows(it, university) }, { url, main, tap -> AISSignInPolicy.navigation(url, main, tap, university) },
+            { url, store -> if (shouldCheck(url)) AISSignInPolicy.cookies(university, store) else null },
+        )
+    }
+}
+
+/** The sign-in page of [site]; gone with everything it left as soon as it leaves the composition. */
 @Composable
-fun UniversitySignInPage(university: MAISUniversity, events: SignInPageEvents) {
+fun UniversitySignInPage(site: SignInSite, events: SignInPageEvents) {
     val data = LocalServices.current.signInPage
     val current by rememberUpdatedState(events)
     var isReady by remember { mutableStateOf(false) }
@@ -126,14 +153,14 @@ fun UniversitySignInPage(university: MAISUniversity, events: SignInPageEvents) {
     if (isReady) AndroidView(
         factory = { context ->
             hasPage = true
-            webView(context, university) { current }
+            webView(context, site) { current }
         },
         Modifier.fillMaxSize(), onRelease = data::close,
     )
 }
 
-@SuppressLint("SetJavaScriptEnabled")   // MAIS needs its own scripts; none of ours runs, and there is no bridge to the app
-private fun webView(context: Context, university: MAISUniversity, events: () -> SignInPageEvents) = WebView(context).apply {
+@SuppressLint("SetJavaScriptEnabled")   // the universities' pages need their own scripts; none of ours runs, and there is no bridge to the app
+private fun webView(context: Context, site: SignInSite, events: () -> SignInPageEvents) = WebView(context).apply {
     settings.apply {
         javaScriptEnabled = true
         allowFileAccess = false
@@ -149,18 +176,19 @@ private fun webView(context: Context, university: MAISUniversity, events: () -> 
         displayZoomControls = false
     }
     // No WebChromeClient and no DownloadListener: no dialogs, file chooser, camera or location, and no downloads.
-    webViewClient = Client(university, events)
-    val page = university.signInPage
-    if (MAISSignInPolicy.allows(page, university)) loadUrl(page!!) else post { events().onFailed() }
+    webViewClient = Client(site, events)
+    if (site.page != null) loadUrl(site.page) else post { events().onFailed() }
 }
 
-private class Client(private val university: MAISUniversity, private val events: () -> SignInPageEvents) : WebViewClient() {
+private class Client(private val site: SignInSite, private val events: () -> SignInPageEvents) : WebViewClient() {
     /** The address the page was last refused, so that one refusal is told once. */
     private var refused: String? = null
+    /** A page is loading. WebView may call one page finished twice; it is checked once. */
+    private var isLoading = false
 
     /** Links, scripts that move on, and redirects; not the sending of a form. */
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-        val decision = MAISSignInPolicy.navigation(request.url.toString(), request.isForMainFrame, request.hasGesture() && !request.isRedirect, university)
+        val decision = site.navigation(request.url.toString(), request.isForMainFrame, request.hasGesture() && !request.isRedirect)
         if (decision == Navigation.linkElsewhere || decision == Navigation.signInElsewhere) events().onRefused(decision, false)
         return decision != Navigation.allow
     }
@@ -168,13 +196,14 @@ private class Client(private val university: MAISUniversity, private val events:
     /** Every request before it goes (a form that is sent, pictures, scripts), on another thread: nothing leaves for another host. */
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
         val url = request.url.toString()
-        if (MAISSignInPolicy.allows(url, university) || request.url.scheme in listOf("data", "blob")) return null
+        if (site.allows(url) || request.url.scheme in listOf("data", "blob")) return null
         if (request.isForMainFrame) view.post { lostPage(url) }
         return WebResourceResponse("text/plain", "utf-8", 403, "Refused", emptyMap(), ByteArrayInputStream(ByteArray(0)))
     }
 
     override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
-        if (MAISSignInPolicy.allows(url, university)) events().onAddress(url)
+        isLoading = true
+        if (site.allows(url)) events().onAddress(url)
         else if (url != "about:blank") {   // should not happen: whatever brought it here, it ends here
             view.stopLoading()
             lostPage(url)
@@ -188,8 +217,9 @@ private class Client(private val university: MAISUniversity, private val events:
     }
 
     override fun onPageFinished(view: WebView, url: String?) {
-        if (!MAISSignInPolicy.mayBeSignedIn(url, university)) return
-        events().onCookies(MAISSignInPolicy.cookies(university) { CookieManager.getInstance().getCookie(it) })
+        if (!isLoading) return
+        isLoading = false
+        site.cookies(url) { CookieManager.getInstance().getCookie(it) }?.let { events().onCookies(it) }
     }
 
     override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {

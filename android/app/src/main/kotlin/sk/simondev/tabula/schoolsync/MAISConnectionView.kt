@@ -13,8 +13,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import sk.simondev.tabula.appshell.ClosesForDeepLink
 import sk.simondev.tabula.core.mais.MAISUniversity
+import sk.simondev.tabula.core.model.EntityID
 import sk.simondev.tabula.core.model.Subject
+import sk.simondev.tabula.core.model.Timetable
 import sk.simondev.tabula.core.schoolsync.CalendarLinkPolicy
+import sk.simondev.tabula.core.schoolsync.SchoolSnapshot
 import sk.simondev.tabula.core.schoolsync.SchoolSubject
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.environment.LocalServices
@@ -47,6 +50,7 @@ fun MAISConnectionView(chosen: MAISUniversity? = null) {
     var problemKey by remember { mutableStateOf<String?>(null) }
     fun run(operation: suspend () -> String?) { scope.launch { problemKey = operation() } }
 
+    LaunchedEffect(connection.student?.status?.problem) { sync.locateElsewhere() }
     val connected = listOfNotNull(connection.timetable?.university, connection.student?.university)
     val university = picked ?: connected.firstOrNull()
     // The university picker is shown while one part is free; then the name is not repeated in the sections.
@@ -57,7 +61,7 @@ fun MAISConnectionView(chosen: MAISUniversity? = null) {
             Form {
                 if (showsPicker) Section {
                     NavigationLink({ UniversityPage(connected, university) { picked = it } }) {
-                        if (university == null) LabeledContent(l10n("mais.university"), l10n("mais.university.choose")) else UniversityRow(university, l10n("mais.university"))
+                        if (university == null) LabeledContent(l10n("mais.university"), l10n("mais.university.choose")) else UniversityRow(university.name, CalendarLinkGuide.offerKey(university), l10n("mais.university"))
                     }
                 }
                 if (university != null) {
@@ -65,7 +69,7 @@ fun MAISConnectionView(chosen: MAISUniversity? = null) {
                     StudentSection(connection.student, university, !showsPicker && connection.student?.university != connection.timetable?.university, { sheet = it }, ::run) { confirmingSignOut = true }
                 }
                 if (!connection.isEmpty) Section { RefreshRow(isRefreshing) { run { sync.refresh(manual = true) } } }
-                HowItWorks()
+                HowItWorks("mais.how.signIn", "mais.how.readOnly", "mais.how.kept", "mais.notAffiliated")
             }
         }
         if (connection.isEmpty) form() else Refreshable({ problemKey = sync.refresh(manual = true) }, form)
@@ -100,10 +104,10 @@ fun MAISConnectionView(chosen: MAISUniversity? = null) {
 
 /** The name and, in one short line, what the university offers. */
 @Composable
-internal fun UniversityRow(university: MAISUniversity, label: String? = null) = Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+internal fun UniversityRow(name: String, offerKey: String, label: String? = null) = Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
     if (label != null) Text(label, font = Font.footnote, color = Color.secondary)
-    Text(university.name)
-    Text(l10n(CalendarLinkGuide.offerKey(university)), font = Font.subheadline, color = Color.pencil)
+    Text(name)
+    Text(l10n(offerKey), font = Font.subheadline, color = Color.pencil)
 }
 
 @Composable
@@ -118,7 +122,7 @@ private fun UniversityPage(connected: List<MAISUniversity>, chosen: MAISUniversi
     NavigationPage(l10n("mais.university")) {
         GroupedList {
             rows(all, { it.id }) { university ->
-                CheckRow(university.id == chosen?.id, { choose(university); dismiss() }) { UniversityRow(university) }
+                CheckRow(university.id == chosen?.id, { choose(university); dismiss() }) { UniversityRow(university.name, CalendarLinkGuide.offerKey(university)) }
             }
         }
     }
@@ -169,7 +173,7 @@ private fun StudentSection(
             timetable(part.into)?.let { LabeledContent(l10n("mais.student.into"), it.name) }
             for (item in MAISConnection.Part.entries) Toggle(l10n(item.l10nKey), item in part.parts, { scope.launch { sync.setPart(item, it) } })
             Toggle(l10n("edupage.signIn.stay"), part.staySignedIn, { run { sync.setStaySignedIn(it) } })
-            if (part.previous?.subjects.orEmpty().isNotEmpty()) NavigationLink({ SubjectsSettings() }) { Label(l10n("mais.subjects.title"), "list.bullet") }
+            if (part.previous?.subjects.orEmpty().isNotEmpty()) NavigationLink({ MAISSubjectsSettings() }) { Label(l10n("mais.subjects.title"), "list.bullet") }
             LastUpdated(part.status.lastSuccess)
             for (notice in notices) Label(model.renderer.string(notice), AppSymbol.info)
             ButtonRow(l10n("edupage.signOut.button"), onSignOut, icon = "person.fill.xmark", destructive = true)
@@ -187,42 +191,54 @@ private fun ProblemRows(status: MAISConnection.Status) {
 
 /** The details nobody has to read: where the sign-in happens, read only, what is kept, not affiliated. */
 @Composable
-private fun HowItWorks() {
+internal fun HowItWorks(vararg keys: String) {
     var isOpen by remember { mutableStateOf(false) }
     Section {
         DisclosureGroup(isOpen, { isOpen = it }, { Label(l10n("edupage.school.howItWorks"), AppSymbol.info) }) {
-            for (key in listOf("mais.how.signIn", "mais.how.readOnly", "mais.how.kept", "mais.notAffiliated")) Text(l10n(key), font = Font.footnote, color = Color.pencil)
+            for (key in keys) Text(l10n(key), font = Font.footnote, color = Color.pencil)
         }
     }
 }
 
 // Subjects
 
-/** Settings › MAIS › Subjects: every school subject and where its grades go, changeable. */
+/** Settings › MAIS › Subjects. */
 @Composable
-private fun SubjectsSettings() {
-    val model = appModel
+private fun MAISSubjectsSettings() {
     val sync = LocalServices.current.mais
-    val dismiss = LocalDismiss.current
-    val scope = rememberCoroutineScope()
-    val isRefreshing by sync.isRefreshing.collectAsStateWithLifecycle()
-    var problemKey by remember { mutableStateOf<String?>(null) }
     // As it was when the page opened: a refresh meanwhile changes nothing under the student's finger.
     val part = remember { sync.connection.value.student }
-    val school = remember { (part?.previous?.subjects.orEmpty() + part?.unmatched.orEmpty()).distinctBy { it.externalID } }
-    val own = if (part == null) emptyList() else MAISSubjectChoice.ownSubjects(model.database, part.into, school, part.scope)
+    val isRefreshing by sync.isRefreshing.collectAsStateWithLifecycle()
+    SubjectsSettings(
+        l10n("mais.name"), part?.into, part?.previous, part?.unmatched.orEmpty(), part?.matches.orEmpty(), part?.skipped.orEmpty(), isRefreshing, sync::setSubjects,
+    )
+}
+
+/** Every school subject of [previous] (the last answer) and where its grades go, changeable: MAIS and AIS. The arguments stay as they were when the page opened. */
+@Composable
+internal fun SubjectsSettings(
+    system: String, into: EntityID<Timetable>?, previous: SchoolSnapshot?, unmatched: List<SchoolSubject>, matches: Map<String, EntityID<Subject>>, skipped: Set<String>,
+    isRefreshing: Boolean, save: suspend (matches: Map<String, EntityID<Subject>>, skipped: Set<String>) -> String?,
+) {
+    if (into == null || previous == null) return
+    val model = appModel
+    val dismiss = LocalDismiss.current
+    val scope = rememberCoroutineScope()
+    var problemKey by remember { mutableStateOf<String?>(null) }
+    val school = remember { (previous.subjects + unmatched).distinctBy { it.externalID } }
+    val own = MAISSubjectChoice.ownSubjects(model.database, into, school, previous.scope, previous.source)
     var choices by remember {
-        mutableStateOf(if (part == null) emptyMap() else MAISSubjectChoice.initial(part.matches, part.skipped, part.scope).mapValues { MAISSubjectChoice.shown(it.value, own) })
+        mutableStateOf(MAISSubjectChoice.initial(matches, skipped, previous.scope, previous.source).mapValues { MAISSubjectChoice.shown(it.value, own) })
     }
     NavigationPage(l10n("mais.subjects.title"), bottomBar = {
-        MainAction(l10n("editor.common.save"), isRefreshing, part != null && !model.isReadOnly) {
+        MainAction(l10n("editor.common.save"), isRefreshing, !model.isReadOnly) {
             scope.launch {
-                problemKey = sync.setSubjects(MAISSubjectChoice.matches(choices, part!!.scope), MAISSubjectChoice.skipped(choices))
+                problemKey = save(MAISSubjectChoice.matches(choices, previous.scope, previous.source), MAISSubjectChoice.skipped(choices))
                 if (problemKey == null) dismiss()
             }
         }
-    }) { Form { MAISSubjectRows(school, part?.unmatched.orEmpty().mapTo(HashSet()) { it.externalID }, own, choices) { choices = it } } }
-    ConnectionProblemAlert(problemKey, l10n("mais.name")) { problemKey = null }
+    }) { Form { MAISSubjectRows(school, unmatched.mapTo(HashSet()) { it.externalID }, own, choices) { choices = it } } }
+    ConnectionProblemAlert(problemKey, system) { problemKey = null }
 }
 
 /** Found in your timetable / not found: each school subject once, with a menu to pick one of the student's subjects, Add as New or Skip. */

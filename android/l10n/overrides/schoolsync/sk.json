@@ -6,5 +6,7 @@
   "import.calendar.link.footer": "Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Jednorazový import odkaz neuchováva; s voľbou Udržiavať aktuálne zostane v tomto zariadení.",
   "settings.about.privacy.online": "Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte alebo udržiavate aktuálny; uchovaný odkaz zostáva v tomto zariadení, nikdy v zálohách.",
   "edupage.signIn.stay.footer": "Tabula uchováva vaše meno a heslo iba v tomto zariadení, zašifrované, aby vás znova prihlásila, keď vás EduPage odhlási. Nikdy sa nikam inam neposielajú.",
-  "mais.stay.footer": "Tabula uchováva prihlásenie zašifrované len v tomto zariadení. Keď ho MAIS ukončí, prihlásite sa znova."
+  "mais.stay.footer": "Tabula uchováva prihlásenie zašifrované len v tomto zariadení. Keď skončí, prihlásite sa znova.",
+  "ais.how.signIn": "Prihlasujete sa na vlastnej stránke univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová iba počas behu aplikácie, alebo so zapnutou voľbou „Zapamätať prihlásenie“ zašifrované v tomto zariadení.",
+  "ais.how.kept": "Uchováva sa iba v tomto zariadení: univerzita, vaše študentské číslo, vaše voľby a posledná odpoveď."
 }

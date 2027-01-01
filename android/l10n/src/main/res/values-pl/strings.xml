@@ -101,9 +101,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Niektóre zajęcia odbywają się tylko w tygodnie nieparzyste lub parzyste. Wybierz, który tydzień jest nieparzysty."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Zalogowano Cię jako innego studenta lub do innych studiów niż w tym połączeniu. Nic nie zostało zaimportowane. Zaloguj się właściwym kontem albo połącz nowe studia jako nowy plan."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula powstała na podstawie znanego sposobu odpowiadania tych systemów. Gdy nie umie odczytać odpowiedzi, niczego nie zmienia i proponuje zgłoszenie tylko z nazwami pól."</string>
-    <string name="ais_how_kept" formatted="false">"Przechowywane tylko na tym iPhonie: uczelnia, Twój numer studenta, Twoje wybory i ostatnia odpowiedź."</string>
+    <string name="ais_how_kept" formatted="false">"Przechowywane tylko na tym urządzeniu: uczelnia, Twój numer studenta, Twoje wybory i ostatnia odpowiedź."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula tylko czyta: nigdy nie zapisuje Cię na egzamin ani nie wypisuje i niczego nie wysyła. Pyta uczelnię najwyżej 40 razy na minutę i czyta plan najwyżej co 15 minut."</string>
-    <string name="ais_how_signIn" formatted="false">"Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją Pozostań zalogowany, w pęku kluczy tego iPhone’a."</string>
+    <string name="ais_how_signIn" formatted="false">"Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją „Zachowaj logowanie”, zaszyfrowane na tym urządzeniu."</string>
     <string name="ais_into_this" formatted="false">"Ten plan"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Połącz nowy kierunek"</string>
@@ -1462,7 +1462,7 @@
     <string name="mais_signOut_keep" formatted="false">"Zachowaj oceny i terminy egzaminów"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula zapomni logowanie na tym urządzeniu. Oceny i terminy egzaminów z MAIS mogą zostać, bez aktualizacji, albo zostać usunięte. Twoje przedmioty zostają."</string>
     <string name="mais_signOut_title" formatted="false">"Wylogować z MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula przechowuje logowanie zaszyfrowane tylko na tym urządzeniu. Gdy MAIS je zakończy, zalogujesz się ponownie."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula przechowuje logowanie zaszyfrowane tylko na tym urządzeniu. Gdy się zakończy, zalogujesz się ponownie."</string>
     <string name="mais_stay_off_footer" formatted="false">"Wyłączone: po zamknięciu Tabuli zalogujesz się ponownie."</string>
     <string name="mais_step_faculty" formatted="false">"Wydział"</string>
     <string name="mais_step_groups" formatted="false">"Grupy"</string>

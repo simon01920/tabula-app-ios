@@ -96,9 +96,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Neki časovi se održavaju samo neparnim ili parnim nedeljama. Izaberi koja nedelja je neparna."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Prijavljen si kao drugi student ili na druge studije nego što ima ova veza. Ništa nije uvezeno. Prijavi se pravim nalogom ili poveži nove studije kao novi raspored."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula je napravljena prema poznatom načinu na koji ovi sistemi odgovaraju. Kad ne može da pročita odgovor, ništa ne menja i nudi prijavu samo sa nazivima polja."</string>
-    <string name="ais_how_kept" formatted="false">"Čuva se samo na ovom iPhone-u: univerzitet, tvoj broj indeksa, tvoji izbori i poslednji odgovor."</string>
+    <string name="ais_how_kept" formatted="false">"Čuva se samo na ovom uređaju: univerzitet, tvoj broj indeksa, tvoji izbori i poslednji odgovor."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula samo čita: nikad te ne prijavljuje na ispit niti odjavljuje i ništa ne šalje. Pita univerzitet najviše 40 puta u minuti i čita raspored najviše na 15 minuta."</string>
-    <string name="ais_how_signIn" formatted="false">"Prijavljuješ se na stranici svog univerziteta; Tabula nikad ne vidi tvoju lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom Ostani prijavljen u privesku ključeva ovog iPhone-a."</string>
+    <string name="ais_how_signIn" formatted="false">"Prijavljuješ se na stranici svog univerziteta; Tabula nikad ne vidi tvoju lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom „Zadrži prijavu“ šifrovana na ovom uređaju."</string>
     <string name="ais_into_this" formatted="false">"Ovaj raspored"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Poveži nove studije"</string>
@@ -1410,7 +1410,7 @@
     <string name="mais_signOut_keep" formatted="false">"Zadrži ocene i rokove za ispite"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula zaboravlja prijavu na ovom uređaju. Ocene i rokovi za ispite iz MAIS-a mogu ostati, bez ažuriranja, ili biti obrisani. Vaši predmeti ostaju."</string>
     <string name="mais_signOut_title" formatted="false">"Odjaviti se iz MAIS-a?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula čuva prijavu šifrovanu samo na ovom uređaju. Kada je MAIS okonča, prijavljujete se ponovo."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula čuva prijavu šifrovanu samo na ovom uređaju. Kada istekne, prijavljujete se ponovo."</string>
     <string name="mais_stay_off_footer" formatted="false">"Isključeno: nakon zatvaranja Tabula prijavljujete se ponovo."</string>
     <string name="mais_step_faculty" formatted="false">"Fakultet"</string>
     <string name="mais_step_groups" formatted="false">"Grupe"</string>

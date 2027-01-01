@@ -101,9 +101,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Деякі заняття бувають лише в непарні або парні тижні. Вибери, який тиждень непарний."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Ти увійшов як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійди з правильним обліковим записом або підключи нове навчання як новий розклад."</string>
     <string name="ais_how_beta" formatted="false">"Бета: Tabula створено за відомим способом, у який ці системи відповідають. Якщо відповідь не вдається прочитати, нічого не змінюється, а Tabula пропонує повідомлення лише з назвами полів."</string>
-    <string name="ais_how_kept" formatted="false">"Зберігається лише на цьому iPhone: університет, твій номер студента, твої вибори й остання відповідь."</string>
+    <string name="ais_how_kept" formatted="false">"Зберігається лише на цьому пристрої: університет, твій номер студента, твої вибори й остання відповідь."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula лише читає: ніколи не записує на іспит і не виписує та нічого не надсилає. Вона звертається до університету щонайбільше 40 разів на хвилину й читає розклад щонайбільше раз на 15 хвилин."</string>
-    <string name="ais_how_signIn" formatted="false">"Ти входиш на сторінці свого університету; Tabula ніколи не бачить твого пароля. Вхід зберігається лише поки працює Tabula або, з опцією «Залишатися в системі», у зв’язці ключів цього iPhone."</string>
+    <string name="ais_how_signIn" formatted="false">"Ти входиш на сторінці свого університету; Tabula ніколи не бачить твого пароля. Вхід зберігається лише поки працює Tabula або, з опцією «Залишатися в системі», зашифрованим на цьому пристрої."</string>
     <string name="ais_into_this" formatted="false">"Цей розклад"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Під’єднати нове навчання"</string>
@@ -1462,7 +1462,7 @@
     <string name="mais_signOut_keep" formatted="false">"Залишити оцінки й терміни іспитів"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula забуде вхід на цьому пристрої. Оцінки й терміни іспитів з MAIS можуть залишитися, без оновлень, або бути видалені. Ваші предмети залишаються."</string>
     <string name="mais_signOut_title" formatted="false">"Вийти з MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula зберігає вхід зашифрованим лише на цьому пристрої. Коли MAIS його завершить, ви входите знову."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula зберігає вхід зашифрованим лише на цьому пристрої. Коли він завершиться, ви входите знову."</string>
     <string name="mais_stay_off_footer" formatted="false">"Вимкнено: після закриття Tabula ви входите знову."</string>
     <string name="mais_step_faculty" formatted="false">"Факультет"</string>
     <string name="mais_step_groups" formatted="false">"Групи"</string>

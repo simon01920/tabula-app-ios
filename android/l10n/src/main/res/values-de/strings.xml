@@ -91,9 +91,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Einige Lehrveranstaltungen finden nur in ungeraden oder geraden Wochen statt. Wähle, welche Woche ungerade ist."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Du bist als andere Person oder in einem anderen Studium angemeldet als bei dieser Verbindung. Es wurde nichts importiert. Melde dich mit dem richtigen Konto an oder verbinde das neue Studium als neuen Stundenplan."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula wurde danach gebaut, wie diese Systeme bekanntermaßen antworten. Kann es eine Antwort nicht lesen, ändert es nichts und bietet eine Meldung nur mit Feldnamen an."</string>
-    <string name="ais_how_kept" formatted="false">"Nur auf diesem iPhone gespeichert: die Universität, deine Matrikelnummer, deine Auswahl und die letzte Antwort."</string>
+    <string name="ais_how_kept" formatted="false">"Nur auf diesem Gerät gespeichert: die Universität, deine Matrikelnummer, deine Auswahl und die letzte Antwort."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula liest nur: Es meldet dich nie zu einer Prüfung an oder ab und sendet nichts. Es fragt deine Universität höchstens 40-mal pro Minute und liest den Stundenplan höchstens alle 15 Minuten."</string>
-    <string name="ais_how_signIn" formatted="false">"Du meldest dich auf der Seite deiner Universität an; Tabula sieht dein Passwort nie. Die Anmeldung bleibt nur, solange Tabula läuft, oder mit „Angemeldet bleiben“ im Schlüsselbund dieses iPhones."</string>
+    <string name="ais_how_signIn" formatted="false">"Du meldest dich auf der Seite deiner Universität an; Tabula sieht dein Passwort nie. Die Anmeldung bleibt nur, solange Tabula läuft, oder mit „Angemeldet bleiben“ verschlüsselt auf diesem Gerät."</string>
     <string name="ais_into_this" formatted="false">"Dieser Stundenplan"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Neues Studium verbinden"</string>
@@ -1358,7 +1358,7 @@
     <string name="mais_signOut_keep" formatted="false">"Noten und Prüfungstermine behalten"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula vergisst die Anmeldung auf diesem Gerät. Noten und Prüfungstermine aus MAIS können bleiben, ohne Aktualisierung, oder gelöscht werden. Deine Fächer bleiben."</string>
     <string name="mais_signOut_title" formatted="false">"Von MAIS abmelden?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula behält die Anmeldung verschlüsselt nur auf diesem Gerät. Beendet MAIS sie, meldest du dich erneut an."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula behält die Anmeldung verschlüsselt nur auf diesem Gerät. Wenn sie endet, meldest du dich erneut an."</string>
     <string name="mais_stay_off_footer" formatted="false">"Aus: Nach dem Schließen von Tabula meldest du dich erneut an."</string>
     <string name="mais_step_faculty" formatted="false">"Fakultät"</string>
     <string name="mais_step_groups" formatted="false">"Gruppen"</string>
