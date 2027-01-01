@@ -9,6 +9,10 @@ public enum SchoolSyncError: String, Error, Hashable, Sendable, CaseIterable {
     case noLessons
     /// The user deleted the timetable of this connection; nothing is brought back.
     case timetableDeleted
+    /// The answer has a timetable or changes of its own: it cannot go into the user's own timetable (only grades, tasks, exams).
+    case ownTimetable
+    /// Grades, exams or subjects of this connection are in another timetable: move them first (no references across timetables).
+    case connectedElsewhere
 
     public var l10nKey: String { "schoolSync.error." + rawValue }
 }
@@ -39,6 +43,12 @@ public struct SchoolSyncPlan: Hashable, Sendable {
     public var deletedTasks: [TaskItem.ID] = []
     public var deletedExams: [Exam.ID] = []
     public var counts: [SchoolSyncKind: SchoolSyncCount] = [:]
+    /// Into the user's own timetable: school subject (external ID) → the user's subject it goes to. Keep it with the connection
+    /// and pass it as `matches` next time, with the student's own choices added.
+    public var subjectMatches: [String: Subject.ID] = [:]
+    /// Into the user's own timetable: school subjects no subject of the user was found for; each got a subject of its own
+    /// (`SchoolSyncPlanner.id("subject", externalID, …)`). The app lets the student choose one of theirs (into `matches`).
+    public var unmatchedSubjects: [SchoolSubject] = []
 
     /// `true` when applying it would change nothing.
     public var isEmpty: Bool {
@@ -89,6 +99,81 @@ public enum SchoolSyncPlanner {
         return run.plan
     }
 
+    /// Grades, tasks and exams of a school that publishes no timetable, **into the user's own timetable** `own` (typed or from a
+    /// photo). Only an answer without timetable and changes (`ownTimetable` otherwise): the timetable, its days, cycle, time
+    /// structure and bells are never written. Each school subject goes to a subject of the user (`SchoolSubjectMatch`), whose
+    /// name, colour, teacher and the rest stay the user's, and which the sync never deletes; an unmatched one gets a subject of
+    /// its own, deleted again when nothing uses it. `matches`: the last plan's `subjectMatches` plus the student's choices.
+    /// `corrected`: the school subjects (external IDs) the student picked a subject for just now; only in that run do their items
+    /// move away from another subject of the student. Throws `connectedElsewhere` when this connection's items are in another
+    /// live timetable (`connectedTimetable` names it), except for a removal (an answer with no subjects, grades, tasks and exams),
+    /// which deletes them wherever they are.
+    public static func plan(previous: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase, into own: Timetable.ID,
+                            matches: [String: Subject.ID] = [:], corrected: Set<String> = [], confirmed: Bool = false,
+                            today: LocalDate? = nil) throws(SchoolSyncError) -> SchoolSyncPlan {
+        guard current.timetable == nil, current.changes == nil else { throw .ownTimetable }
+        guard database.timetables.contains(where: { $0.id == own && !$0.isDeleted }) else { throw .timetableDeleted }
+        let previous = previous.flatMap { $0.source == current.source && $0.scope == current.scope ? $0 : nil }
+        if !confirmed { try check(previous: previous, current: current) }
+        // Rows left in a deleted timetable (the student deleted the one the connection went into) are not there: the plan makes
+        // them again in `own` under the same IDs, which takes them over.
+        var database = database
+        let dead = Set(database.timetables.filter(\.isDeleted).map(\.id))
+        if !dead.isEmpty {
+            database.subjects.removeAll { dead.contains($0.timetableID) }
+            database.grades.removeAll { dead.contains($0.timetableID) }
+            database.tasks.removeAll { $0.timetableID.map(dead.contains) ?? false }
+            database.exams.removeAll { $0.timetableID.map(dead.contains) ?? false }
+        }
+        let match = SchoolSubjectMatch(previous: previous, current: current, database: database, timetableID: own, matches: matches,
+                                       corrected: corrected)
+        let removal = current.subjects.isEmpty && (current.grades?.items.isEmpty ?? true) && (current.tasks?.items.isEmpty ?? true)
+            && (current.exams?.items.isEmpty ?? true)
+        // shortcut: until a "move to another timetable" step exists, a connection stays in the timetable its items are in.
+        guard removal || !match.isElsewhere else { throw .connectedElsewhere }
+        var run = Run(previous: previous, current: current, database: database, timetableID: own, today: today,
+                      mode: previous != nil ? .refresh : .attach, match: match)
+        run.isRemoval = removal
+        run.ownSubjects()
+        run.grades()
+        run.tasks()
+        run.exams()
+        run.unusedSubjects()
+        run.plan.subjectMatches = match.targets.filter { !match.derived.contains($0.value) || matches[$0.key] == $0.value }
+        return run.plan
+    }
+
+    /// The live timetable holding this connection's live subjects, grades, tasks and exams (the most of them, then the smallest
+    /// ID); `nil` when no live timetable holds any. After `connectedElsewhere`, or when the stored target is deleted, the app
+    /// offers to keep syncing there.
+    public static func connectedTimetable(previous: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase) -> Timetable.ID? {
+        let snapshots = [current] + (previous.map { [$0] } ?? [])
+        func ids<E>(_ kind: String, _ externals: [String]) -> Set<EntityID<E>> {
+            Set(externals.map { id(kind, $0, source: current.source, scope: current.scope) })
+        }
+        let grades: Set<Grade.ID> = ids("grade", snapshots.flatMap { $0.grades?.items.map(\.externalID) ?? [] })
+        let tasks: Set<TaskItem.ID> = ids("task", snapshots.flatMap { $0.tasks?.items.map(\.externalID) ?? [] })
+        let exams: Set<Exam.ID> = ids("exam", snapshots.flatMap { $0.exams?.items.map(\.externalID) ?? [] })
+        var named: [String] = []
+        for snapshot in snapshots {
+            named += snapshot.subjects.map(\.externalID)
+            named += snapshot.grades?.items.map(\.subjectID) ?? []
+            named += snapshot.tasks?.items.compactMap(\.subjectID) ?? []
+            named += snapshot.exams?.items.compactMap(\.subjectID) ?? []
+        }
+        let subjects: Set<Subject.ID> = ids("subject", named)
+        let live = Set(database.timetables.filter { !$0.isDeleted }.map(\.id))
+        var counts: [Timetable.ID: Int] = [:]
+        func count(_ timetable: Timetable.ID?) {
+            if let timetable, live.contains(timetable) { counts[timetable, default: 0] += 1 }
+        }
+        for item in database.subjects where !item.isDeleted && subjects.contains(item.id) { count(item.timetableID) }
+        for item in database.grades where !item.isDeleted && grades.contains(item.id) { count(item.timetableID) }
+        for item in database.tasks where !item.isDeleted && tasks.contains(item.id) { count(item.timetableID) }
+        for item in database.exams where !item.isDeleted && exams.contains(item.id) { count(item.timetableID) }
+        return counts.max { ($0.value, $1.key) < ($1.value, $0.key) }?.key
+    }
+
     /// Throws when a part that was read lost much of what it had: fewer than half are left, or more than half are gone (a
     /// renumbering, an empty page, a broken answer). Only items inside the range that was read count.
     static func check(previous: SchoolSnapshot?, current: SchoolSnapshot) throws(SchoolSyncError) {
@@ -129,7 +214,23 @@ public enum SchoolSyncPlanner {
         let timetableID: Timetable.ID
         let today: LocalDate?
         let mode: Mode
+        /// Into the user's own timetable: where each school subject goes.
+        var match: SchoolSubjectMatch?
+        /// Into the own timetable, an answer with nothing in it: the subjects the sync made go from every live timetable.
+        var isRemoval = false
         var plan = SchoolSyncPlan()
+
+        /// The subject entity of a school subject.
+        func subjectEntity(_ external: String) -> Subject.ID { match?.targets[external] ?? id("subject", external) }
+
+        /// Into the own timetable: an item still on a subject the sync made, or on the one the student corrected away from, moves
+        /// to the one it goes to now. Items the student moved one by one stay.
+        func moves(_ stored: Subject.ID?, to external: String?) -> Bool {
+            guard let match, let stored, let external else { return false }
+            let target = subjectEntity(external)
+            // Never onto a subject the student deleted (the item would point at a tombstone).
+            return (match.derived.contains(stored) || match.movesFrom[external] == stored) && stored != target && liveSubjects.contains(target)
+        }
 
         func id<E>(_ kind: String, _ externalID: String) -> EntityID<E> {
             SchoolSyncPlanner.id(kind, externalID, source: current.source, scope: current.scope)
@@ -143,7 +244,7 @@ public enum SchoolSyncPlanner {
             idKind: String, previous: SchoolPart<Item>?, current: SchoolPart<Item>?,
             externalID: (Item) -> String, date: (Item) -> LocalDate?, stored: [E], make: (Item, Int) -> E?,
             update: (Item?, Item, inout E) -> Void, keep: (E, Item) -> Bool = { _, _ in false },
-            resolve: (String, Bool) -> E.ID? = { _, _ in nil }
+            resolve: (String, Bool) -> E.ID? = { _, _ in nil }, adopt: (inout E, Item) -> Bool = { _, _ in false }
         ) -> (upserts: [E], deletes: [E.ID], count: SchoolSyncCount) {
             guard let current else { return ([], [], SchoolSyncCount()) }
             let byID = Dictionary(stored.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -156,9 +257,14 @@ public enum SchoolSyncPlanner {
                     if let made = make(item, index) { upserts.append(made); count.added += 1 }
                     continue
                 }
-                if mode == .attach { continue }
-                let before = old[externalID(item)]
                 var edited = existing
+                // A live item left without a timetable (its timetable was deleted) joins this one, in every mode.
+                let adopted = !existing.isDeleted && adopt(&edited, item)
+                if mode == .attach {
+                    if adopted { upserts.append(edited); count.changed += 1 }
+                    continue
+                }
+                let before = old[externalID(item)]
                 update(before, item, &edited)
                 if existing.isDeleted {
                     // In this device's last answer and deleted since: the user (or another device) deleted it, and that stays.
@@ -275,6 +381,52 @@ public enum SchoolSyncPlanner {
         }
 
         var pendingSubjectDeletes: [Subject.ID] = []
+
+        /// Into the own timetable: a subject of its own for each school subject used now that goes to none of the user's; those
+        /// the sync made earlier and that go elsewhere now, or are used no more, are deleted when nothing uses them. The user's
+        /// subjects are never written or deleted.
+        mutating func ownSubjects() {
+            guard let match else { return }
+            let used = Set((current.grades?.items.map(\.subjectID) ?? []) + (current.tasks?.items.compactMap(\.subjectID) ?? [])
+                + (current.exams?.items.compactMap(\.subjectID) ?? []))
+            let byID = Dictionary(database.subjects.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            let old = Dictionary((previous?.subjects ?? []).map { ($0.externalID, $0) }, uniquingKeysWith: { first, _ in first })
+            let colors = PalettePack.classic.colors
+            var count = SchoolSyncCount()
+            var next = (database.subjects.filter { $0.timetableID == timetableID && !$0.isDeleted }.compactMap(\.sortIndex).max() ?? -1) + 1
+            var seen = Set<String>()
+            for item in current.subjects where used.contains(item.externalID) && seen.insert(item.externalID).inserted {
+                let subjectID: Subject.ID = id("subject", item.externalID)
+                guard match.targets[item.externalID] == subjectID else { continue }
+                guard let stored = byID[subjectID] else {
+                    plan.unmatchedSubjects.append(item)
+                    let color = colors[(next + count.added) % colors.count]
+                    plan.subjects.append(Subject(id: subjectID, meta: .created(at: .zero), timetableID: timetableID, name: item.name,
+                                                 shortName: item.shortName, color: color.value, colorName: .key(color.nameKey), sortIndex: next))
+                    next += 1
+                    count.added += 1
+                    continue
+                }
+                // Deleted by the user: stays deleted, with its grades, and is not asked about again.
+                guard !stored.isDeleted else { continue }
+                plan.unmatchedSubjects.append(item)
+                guard mode != .attach else { continue }
+                var edited = stored
+                if let before = old[item.externalID], before.name != item.name { edited.name = item.name }
+                if let before = old[item.externalID], before.shortName != item.shortName { edited.shortName = item.shortName }
+                if edited != stored {
+                    plan.subjects.append(edited)
+                    count.changed += 1
+                }
+            }
+            let kept = Set(plan.unmatchedSubjects.map { id("subject", $0.externalID) as Subject.ID })
+            pendingSubjectDeletes = match.derived.subtracting(kept).filter { id in
+                // In any live timetable (the rows of deleted ones are not in `database` here): unused, it goes (`unusedSubjects`).
+                byID[id].map { !$0.isDeleted } ?? false
+            }.sorted()
+            count.removed = pendingSubjectDeletes.count
+            plan.counts[.subjects] = count
+        }
 
         /// A period slot or a time slot: exactly one form, else `nil`.
         func slot(_ periodID: String?, span: Int?, start: LocalTime?, end: LocalTime?) -> LessonSlot? {
@@ -579,19 +731,25 @@ public enum SchoolSyncPlanner {
             let live = liveSubjects
             let result = merge(idKind: "grade", previous: previous?.grades, current: current.grades, externalID: \.externalID,
                                date: \.date, stored: database.grades, make: { item, _ in makeGrade(item, live) }, update: { old, new, grade in
-                if old?.subjectID != new.subjectID { grade.subjectID = id("subject", new.subjectID) }
+                if old?.subjectID != new.subjectID || moves(grade.subjectID, to: new.subjectID) { grade.subjectID = subjectEntity(new.subjectID) }
                 if old?.title != new.title { grade.title = new.title }
                 if old?.valueHundredths != new.valueHundredths { grade.valueHundredths = new.valueHundredths }
                 if old?.weightHundredths != new.weightHundredths { grade.weightHundredths = new.weightHundredths }
                 if old?.date != new.date { grade.date = new.date }
-            }, keep: { stored, item in touched(stored, as: makeGrade(item, live)) })
+            }, keep: { stored, item in
+                // In a removal the grade may sit in another timetable: where it sits is no edit of the student, its other fields are.
+                guard isRemoval else { return touched(stored, as: makeGrade(item, live)) }
+                return touched(stored, as: Grade(id: stored.id, meta: stored.meta, timetableID: stored.timetableID, subjectID: stored.subjectID,
+                                                 title: item.title, valueHundredths: item.valueHundredths,
+                                                 weightHundredths: item.weightHundredths, date: item.date))
+            })
             plan.counts[.grades] = result.count
             plan.grades = result.upserts.filter { live.contains($0.subjectID) }
             plan.deletedGrades = result.deletes
         }
 
         func makeGrade(_ item: SchoolGrade, _ live: Set<Subject.ID>) -> Grade? {
-            let subjectID: Subject.ID = id("subject", item.subjectID)
+            let subjectID = subjectEntity(item.subjectID)
             guard live.contains(subjectID) else { return nil }
             return Grade(id: id("grade", item.externalID), meta: .created(at: .zero), timetableID: timetableID, subjectID: subjectID,
                          title: item.title, valueHundredths: item.valueHundredths, weightHundredths: item.weightHundredths, date: item.date)
@@ -616,7 +774,7 @@ public enum SchoolSyncPlanner {
         }
 
         func subject(_ external: String?, _ live: Set<Subject.ID>) -> Subject.ID? {
-            external.map { id("subject", $0) as Subject.ID }.flatMap { live.contains($0) ? $0 : nil }
+            external.map(subjectEntity).flatMap { live.contains($0) ? $0 : nil }
         }
 
         mutating func tasks() {
@@ -625,10 +783,21 @@ public enum SchoolSyncPlanner {
                                date: \.due, stored: database.tasks, make: { item, _ in makeTask(item, live) }, update: { old, new, task in
                 if old?.title != new.title { task.title = new.title }
                 if old?.kind != new.kind { task.kind = new.kind }
-                if old.map({ $0.subjectID != new.subjectID }) ?? true { task.subjectID = subject(new.subjectID, live) }
+                if old.map({ $0.subjectID != new.subjectID }) ?? true || moves(task.subjectID, to: new.subjectID) {
+                    task.subjectID = subject(new.subjectID, live)
+                }
                 if old.map({ $0.due != new.due }) ?? true { task.due = new.due.map { .date($0) } }
                 if old.map({ $0.notes != new.notes }) ?? true { task.notes = new.notes }
-            }, keep: { stored, item in touched(stored, as: makeTask(item, live)) })
+            }, keep: { stored, item in
+                var made = makeTask(item, live)
+                if isRemoval { (made.timetableID, made.subjectID) = (stored.timetableID, stored.subjectID) }
+                return touched(stored, as: made)
+            }, adopt: { task, item in
+                guard match != nil, task.timetableID == nil else { return false }
+                task.timetableID = timetableID
+                task.subjectID = subject(item.subjectID, live)
+                return true
+            })
             plan.counts[.tasks] = result.count
             plan.tasks = result.upserts
             plan.deletedTasks = result.deletes
@@ -640,10 +809,21 @@ public enum SchoolSyncPlanner {
                                date: \.date, stored: database.exams, make: { item, _ in makeExam(item, live) }, update: { old, new, exam in
                 if old?.title != new.title { exam.title = new.title }
                 if old?.kind != new.kind { exam.kind = new.kind }
-                if old.map({ $0.subjectID != new.subjectID }) ?? true { exam.subjectID = subject(new.subjectID, live) }
+                if old.map({ $0.subjectID != new.subjectID }) ?? true || moves(exam.subjectID, to: new.subjectID) {
+                    exam.subjectID = subject(new.subjectID, live)
+                }
                 if old?.date != new.date { exam.date = new.date }
                 if old.map({ $0.notes != new.notes }) ?? true { exam.notes = new.notes }
-            }, keep: { stored, item in touched(stored, as: makeExam(item, live)) })
+            }, keep: { stored, item in
+                var made = makeExam(item, live)
+                if isRemoval { (made.timetableID, made.subjectID) = (stored.timetableID, stored.subjectID) }
+                return touched(stored, as: made)
+            }, adopt: { exam, item in
+                guard match != nil, exam.timetableID == nil else { return false }
+                exam.timetableID = timetableID
+                exam.subjectID = subject(item.subjectID, live)
+                return true
+            })
             plan.counts[.exams] = result.count
             plan.exams = result.upserts
             plan.deletedExams = result.deletes

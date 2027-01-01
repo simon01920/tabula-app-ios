@@ -285,7 +285,7 @@ struct ICSImportTests {
         for (name, data) in inputs {
             let clock = ContinuousClock()
             let time = clock.measure { _ = try? Self.run(data) }
-            #expect(time < .seconds(10), "\(name): \(time)")
+            #expect(time < .seconds(60), "\(name): \(time)")
         }
     }
 

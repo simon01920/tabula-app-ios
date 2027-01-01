@@ -130,3 +130,16 @@ struct AISReviewFix2Tests {
         }
     }
 }
+
+/// Review follow-up 2027-01-01: numbers given as text are read as `SchoolNumber` reads them (the Kotlin twin), not by
+/// `Double(_:)`, which takes "0x10", "nan" and "inf".
+@Suite("AIS numbers as text")
+struct AISNumberTextTests {
+    @Test func hexadecimalAndNonNumbersAreNoNumbers() throws {
+        var report = AISReport()
+        let item = try #require(AISObject(.object(["a": .string("0x10"), "b": .string("1,5"), "c": .string("nan"), "d": .string("inf")]),
+                                          path: "item", known: ["a", "b", "c", "d"], report: &report))
+        #expect(item.number("a", report: &report) == nil && item.number("c", report: &report) == nil && item.number("d", report: &report) == nil)
+        #expect(item.number("b", report: &report) == 1.5)
+    }
+}
