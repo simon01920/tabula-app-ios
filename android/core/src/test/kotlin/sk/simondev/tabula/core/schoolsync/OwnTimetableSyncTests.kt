@@ -6,6 +6,8 @@ import sk.simondev.tabula.core.Fixture.date
 import sk.simondev.tabula.core.calendar.LocalDateRange
 import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.SubjectCredits
+import sk.simondev.tabula.core.schedule.credits
 import sk.simondev.tabula.core.schoolsync.T.edit
 import sk.simondev.tabula.core.theme.ColorValue
 import sk.simondev.tabula.core.theme.PalettePack
@@ -154,6 +156,30 @@ class OwnTimetableSyncTests {
     @Test fun suspiciousAnswersAskFirst() {
         val (db, _) = sync(null, first, database)
         failsWith(SchoolSyncError.SuspiciousAnswer) { plan(first, snapshot(listOf(grade("KX/ALG1", 1))), db, confirmed = false) }
+    }
+
+    /**
+     * SCHOOL_SYNC §2 credits: a subject made only for its credits stays while the school lists it, and a blank cell changes nothing; after Skip deleted it,
+     * only an explicit "Add as New" brings it back.
+     */
+    @Test fun aCreditsOnlySubjectSurvivesABlankCellAndComesBackOnAddAsNew() {
+        val external = "code:KX/ONL"
+        val credits = SubjectCredits(300)
+        val listed = first.copy(subjects = first.subjects + SchoolSubject(external, "Len kredity", credits = credits))
+        val made: EntityID<Subject> = id("subject", external)
+        fun stored(db: TabulaDatabase) = db.subjects.first { it.id == made }
+        val (db, _) = sync(null, listed, database)
+        stored(db).credits shouldBe credits
+        // (a) The cell is blank once: nothing changes, also at the next refresh.
+        val blank = listed.copy(subjects = first.subjects + SchoolSubject(external, "Len kredity"))
+        val (kept, _) = sync(listed, blank, db)
+        for (after in listOf(kept, sync(blank, blank, kept).first)) expect(!stored(after).isDeleted && stored(after).credits == credits)
+        // (b) Skip (left out of the answer) deletes it; listed again without a pick it stays deleted.
+        val (gone, _) = sync(listed, first, db)
+        expect(stored(gone).isDeleted && stored(sync(first, listed, gone).first).isDeleted)
+        // "Add as New": the derived ID picked just now brings it back with its credits.
+        val (back, _) = sync(first, listed, gone, mapOf(external to made), setOf(external))
+        expect(!stored(back).isDeleted && stored(back).credits == credits)
     }
 
     // Review 2027-01-02

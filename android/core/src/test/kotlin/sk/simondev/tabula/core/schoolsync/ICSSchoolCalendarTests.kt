@@ -152,6 +152,15 @@ class ICSSchoolCalendarTests {
             listOf(ExamKind.test, ExamKind.final, ExamKind.final, ExamKind.final, null)
     }
 
+    /** Two exams of one subject at the same time that differ only in kind share an ID: the first in the file wins, every run. */
+    @Test fun sameTimeExamsOfTwoKindsResolveInFileOrder() {
+        fun event(category: String) = C.event("Fyzika", "20270121T090000", "20270121T110000", extra = listOf("CATEGORIES:$category"))
+        val lessons = (1..6).map { C.event("Predmet $it", "2027011${it}T080000", "2027011${it}T090000") }
+        fun kinds(events: List<String>) = snapshot(C.calendar(*events.toTypedArray())).exams?.items?.map { it.kind }
+        kinds(lessons + event("Exam") + event("Test")) shouldBe listOf(ExamKind.final)
+        kinds(listOf(event("Test")) + lessons + event("Exam")) shouldBe listOf(ExamKind.test)
+    }
+
     @Test fun aFileWithOnlyExamsLeavesTheLessonsAlone() {
         val lessons = snapshot(C.calendar(C.event("Algebra", "20270111T080000", "20270111T090000", rule = "FREQ=WEEKLY;COUNT=4")))
         val database = apply(lessons, null, T.empty).first

@@ -151,7 +151,8 @@ class ICSSchoolCalendar internal constructor(
         val isRefreshing = previous != null || known.isNotEmpty()
         val slots = HashMap<Slot, MutableList<LocalDate>>()
         val exams = HashMap<String, SchoolExam>()
-        for (occurrence in expansion.occurrences) {
+        // In file order (the key index), so two exams sharing an ID keep the first one's kind every run.
+        for (occurrence in expansion.occurrences.sortedWith(compareBy({ it.subject.toInt() }, { it.date }, { it.start }, { it.end }))) {
             val key = occurrence.subject.toInt()
             val info = keys[key]
             if (info.exam != null) {
@@ -159,7 +160,7 @@ class ICSSchoolCalendar internal constructor(
                     subjectID(info), occurrence.date.isoString, occurrence.start.isoString, occurrence.end.isoString, info.examTitle.orEmpty(),
                 ).joinToString("|")
                 val notes = listOfNotNull("${occurrence.start.isoString}–${occurrence.end.isoString}", info.room, info.building)
-                exams[id] = SchoolExam(id, subjectID(info), info.examTitle ?: info.subject, info.exam, occurrence.date, notes.joinToString(" · "))
+                exams.getOrPut(id) { SchoolExam(id, subjectID(info), info.examTitle ?: info.subject, info.exam, occurrence.date, notes.joinToString(" · ")) }
             } else if (!isRefreshing || occurrence.date >= today) {
                 // On a refresh the past is frozen (SCHOOL_SYNC §2): runs are built from today on, so a week dropped from the past can
                 // neither split a run nor turn a weekly lesson into an A/B one.

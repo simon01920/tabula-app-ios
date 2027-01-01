@@ -162,7 +162,8 @@ object SchoolSyncPlanner {
             if (external in corrected) match.movesFrom[external] ?: before?.targets?.get(external) ?: target
             else matches[external]?.takeIf { it in inOwn } ?: target
         }
-        return Run(last, current, living, into, today, if (last != null) Mode.refresh else Mode.attach, match, isRemoval, writtenTargets).run {
+        val addedAsNew = corrected.filterTo(HashSet()) { matches[it] != null && matches[it] == match.targets[it] } // ownSubjects checks it is the derived ID
+        return Run(last, current, living, into, today, if (last != null) Mode.refresh else Mode.attach, match, isRemoval, writtenTargets, addedAsNew).run {
             ownSubjects(match)
             grades()
             tasks()
@@ -257,6 +258,8 @@ object SchoolSyncPlanner {
         val isRemoval: Boolean = false,
         /** Into the own timetable: where each school subject went when the last answer was written (see [planInto]). */
         val writtenTargets: Map<String, EntityID<Subject>> = emptyMap(),
+        /** Into the own timetable: the school subjects the student picked "Add as New" for just now (their derived ID). */
+        val addedAsNew: Set<String> = emptySet(),
     ) {
         var plan = SchoolSyncPlan()
         private var pendingSubjectDeletes: List<EntityID<Subject>> = emptyList()
@@ -436,7 +439,7 @@ object SchoolSyncPlanner {
 
         /**
          * Into the own timetable: a subject of its own for each school subject used now that goes to none of the user's; those the sync made earlier
-         * and that go elsewhere now, or are used no more, are deleted when nothing uses them. The user's subjects are never written or deleted.
+         * and that go elsewhere now, or are used and listed no more, are deleted when nothing uses them. The user's subjects are never written or deleted.
          */
         fun ownSubjects(match: SchoolSubjectMatch) {
             val used = HashSet<String?>()
@@ -446,6 +449,8 @@ object SchoolSyncPlanner {
             // A subject with credits counts as used (enrolled, or completed without a letter): the credit total needs it.
             for (subject in current.subjects) if (subject.credits != null && subject.credits.hundredths in SubjectCredits.range) used += subject.externalID
             val byID = byID(database.subjects)
+            // One the sync made stays while the school lists it (a blank credits cell once does not delete it).
+            for (subject in current.subjects) if (byID[id<Subject>("subject", subject.externalID)]?.isDeleted == false) used += subject.externalID
             val old = HashMap<String, SchoolSubject>()
             for (subject in previous?.subjects.orEmpty()) old.putIfAbsent(subject.externalID, subject)
             val colors = PalettePack.classic.colors
@@ -470,14 +475,17 @@ object SchoolSyncPlanner {
                     added += 1
                     continue
                 }
-                // Deleted by the user: stays deleted, with its grades, and is not asked about again.
-                if (stored.isDeleted) continue
+                // Deleted (by the user, or by the sync after Skip): stays deleted, with its grades, and is not asked about again, unless the student
+                // picked "Add as New" for it just now.
+                val revives = stored.isDeleted && item.externalID in addedAsNew
+                if (stored.isDeleted && !revives) continue
                 unmatched += item
-                if (mode == Mode.attach) continue
-                val before = old[item.externalID] ?: continue
+                if (mode == Mode.attach && !revives) continue
+                val before = old[item.externalID]
                 val edited = stored.copy(
-                    name = if (before.name != item.name) item.name else stored.name,
-                    shortName = if (before.shortName != item.shortName) item.shortName else stored.shortName,
+                    meta = stored.meta.copy(isDeleted = false),
+                    name = if (before != null && before.name != item.name) item.name else stored.name,
+                    shortName = if (before != null && before.shortName != item.shortName) item.shortName else stored.shortName,
                 )
                 if (edited != stored) subjects += edited
             }
@@ -904,7 +912,8 @@ object SchoolSyncPlanner {
         fun subjectCredits() {
             val school = if (isRemoval) emptyMap() else credits(current, ::subjectEntity)
             val written = credits(previous, ::wrote)
-            // Old targets of school subjects still in this answer that no school subject goes to any more.
+            // Old targets of school subjects still in this answer that no school subject goes to any more. (A blank or unread credits cell of a listed
+            // subject changes nothing: one bad page must not shrink the total.)
             val left = current.subjects.mapTo(HashSet()) { wrote(it.externalID) } - current.subjects.mapTo(HashSet()) { subjectEntity(it.externalID) }
             val subjects = plan.subjects.toMutableList()
             var changed = 0
