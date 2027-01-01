@@ -367,6 +367,7 @@ what would reach into a page or ignore a certificate (`addJavascriptInterface`, 
   different values. What is taken is proved by one GET of `home.mais` with our own client, which follows no redirect and sends the cookie only to that host.
 - The whole sheet has `FLAG_SECURE` (not in seed runs).
 - Limits, seen on Android 12 with WebView 91 (release build, local https server with an invented MAIS):
+  - A WebSocket or WebRTC connection the university's own page opens does not pass the host check (WebView does not ask); only that page's scripts could do it.
   - A university's server that answers the sent sign-in form with a 307 (308 too, not tried) to another https host gets the form sent on there: WebView tells nobody about
     such a redirect before it goes. Its page is not shown, and the sheet says "signs in on another site". iOS is asked before (`decidePolicyFor`). A 302 (the usual one) and
     a form that points elsewhere are stopped before anything goes. By its documentation WebView asks as little about the redirect of a

@@ -54,7 +54,7 @@ abstract class PrivacyCheck : DefaultTask() {
         val reachesIn = Regex(
             "addJavascriptInterface|evaluateJavascript|[jJ]ava[sS]cript:|addWebMessageListener|postWebMessage|createWebMessageChannel|WebViewCompat|DocumentStart|" +
                 "\\bproceed\\(|onReceivedHttpAuthRequest|onReceivedClientCertRequest|setWebContentsDebuggingEnabled|WebChromeClient|DownloadListener|" +
-                "load(Data|DataWithBaseURL)\\(|saveWebArchive|allowFileAccess\\w*\\s*=\\s*true|allowContentAccess\\s*=\\s*true|ThirdPartyCookies",
+                "load(Data|DataWithBaseURL)\\(|saveWebArchive|allowFileAccess\\w*\\s*=\\s*true|allowContentAccess\\s*=\\s*true|setAllow(File|Content)Access\\w*\\(\\s*true|MIXED_CONTENT_ALWAYS_ALLOW|ThirdPartyCookies",
         )
         // Texts and characters are kept, so that "https://" does not start a comment; a comment becomes its line breaks.
         val tokens = Regex("\"\"\"[\\s\\S]*?\"\"\"|\"(\\\\.|[^\"\\\\\\n])*\"|'(\\\\.|[^'\\\\\\n])+'|//[^\\n]*|/\\*[\\s\\S]*?\\*/")
