@@ -743,7 +743,7 @@ private struct MAISSignInPage: View {
                     #endif
                 } else if model.steps.owner == nil {
                     // Gone once the session is proved: the web view and its store are thrown away (S7).
-                    MAISSignInWebView(university: model.steps.university, onAddress: { model.address = $0 },
+                    SchoolSignInWebView(university: model.steps.university, onAddress: { model.address = $0 },
                                       onRefused: { elsewhere in
                                           model.problemKey = elsewhere == .signInElsewhere ? MAISProblem.otherSignInSite.l10nKey
                                               : "mais.signIn.elsewhere"

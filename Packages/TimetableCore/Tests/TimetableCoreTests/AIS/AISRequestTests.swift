@@ -34,7 +34,8 @@ struct AISRequestTests {
         #expect(AISUniversity.named("uniba")?.signInHosts == ["idp.uniba.sk"])
         #expect(AISUniversity.all.filter { !$0.isConfirmed }.map(\.id) == ["tnuni", "ku", "vsmu"])
         #expect(AISProduct.ais2.sessionCookie == "JSESSIONID" && AISProduct.uis.sessionCookie == "UISAuth")
-        #expect(Self.upjs.scope(person: "123") == "ais2.upjs.sk|person:123")
+        #expect(Self.upjs.scope(person: "123").hasPrefix("ais2.upjs.sk|person:") && !Self.upjs.scope(person: "123").contains("123"))
+        #expect(Self.upjs.scope(person: "123").count == "ais2.upjs.sk|person:".count + 16 && Self.upjs.scope(person: "124") != Self.upjs.scope(person: "123"))
     }
 
     @Test func ais2ReadsCarryTheCookieTheTokenAndSlovakLanguage() throws {

@@ -104,7 +104,7 @@ struct AISReviewFixTests {
         #expect(AISError.wrongPerson.l10nKey == "ais.error.wrongPerson")
         // The snapshot's scope comes from the checked person only.
         let person = try UIS.person(inPage: page, at: Self.stuba, stored: nil)
-        #expect(AISSnapshot.make(person: person, name: "S").snapshot.scope == "is.stuba.sk|person:55555")
+        #expect(AISSnapshot.make(person: person, name: "S").snapshot.scope == AISUniversity.named("stuba")!.scope(person: "55555"))
     }
 
     // MARK: M4 the odd week is asked again for a new term; calendar weeks across a 53-week year

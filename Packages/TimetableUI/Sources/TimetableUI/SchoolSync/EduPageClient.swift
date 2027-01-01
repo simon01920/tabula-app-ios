@@ -23,19 +23,27 @@ public struct EduPageWireRequest: Sendable, CustomStringConvertible, CustomDebug
     public var customMirror: Mirror { Mirror(self, children: ["request": description]) }
 }
 
-/// What the wire got back. `cookies`: the `Set-Cookie` values for the requested host, by name.
-public struct EduPageAnswer: Sendable {
+/// What the wire got back. `cookies`: the `Set-Cookie` values for the requested host, by name. `headers`: the other response
+/// headers (AiS2 hands its token over in one); printing shows neither them nor the body.
+public struct EduPageAnswer: Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
     public var status: Int
     public var location: String?
     public var cookies: [String: EduPageSecret]
+    public var headers: [String: String]
     public var body: Data
 
-    public init(status: Int, location: String? = nil, cookies: [String: EduPageSecret] = [:], body: Data = Data()) {
+    public init(status: Int, location: String? = nil, cookies: [String: EduPageSecret] = [:], headers: [String: String] = [:],
+                body: Data = Data()) {
         self.status = status
         self.location = location
         self.cookies = cookies
+        self.headers = headers
         self.body = body
     }
+
+    public var description: String { "EduPageAnswer(\(status), \(body.count) bytes)" }
+    public var debugDescription: String { description }
+    public var customMirror: Mirror { Mirror(self, children: ["status": status, "bytes": body.count]) }
 }
 
 /// Sends bytes and nothing else. Throws `URLError` (`.dataLengthExceedsMaximum` for a body over `maxBytes`, `.cancelled`).

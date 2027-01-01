@@ -298,7 +298,7 @@ debug_screen = (ROOT / "App/Sources/Debug/DebugScreen.swift").read_text(encoding
 area_block = re.search(r"enum DebugArea[^{]*\{(.*?)\n\}", debug_screen, re.S)
 for rid in re.findall(r'case \w+ = "([^"]+)"', area_block.group(1) if area_block else ""):
     route_ids.append((rid, "App/Sources/Debug/DebugScreen.swift"))
-for name, enum in (("EduPageRoutes", "EduPageScenario"), ("MAISRoutes", "MAISScenario")):
+for name, enum in (("EduPageRoutes", "EduPageScenario"), ("MAISRoutes", "MAISScenario"), ("AISRoutes", "AISScenario")):
     scenario_routes = (ROOT / f"App/Sources/SchoolSync/{name}.swift").read_text(encoding="utf-8")
     scenario_block = re.search(r"enum " + enum + r"[^{]*\{(.*?)\n\}", scenario_routes, re.S)
     for rid in re.findall(r'case `?\w+`? = "([^"]+)"', scenario_block.group(1) if scenario_block else ""):
@@ -681,9 +681,10 @@ check(not hits, "S1/S7: no ATS or cleartext exception, no trust or web-view scri
 wires = sorted(p.relative_to(ROOT).as_posix() for p in sources("*.swift") if p.is_file()
                and re.search(r"(struct|class|actor)\s+\w+\s*:\s*[^{]*\bEduPageWire\b", p.read_text(errors="ignore"))
                and "/Tests/" not in p.as_posix())
-check(wires == ["App/Sources/SchoolSync/EduPageURLSessionWire.swift", "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/EduPageFixtureWire.swift",
+check(wires == ["App/Sources/SchoolSync/EduPageURLSessionWire.swift", "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/AISFixtureWire.swift",
+                "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/EduPageFixtureWire.swift",
                 "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/MAISFixtureWire.swift"],
-      "S4: EduPage and MAIS requests leave only through EduPageURLSessionWire (and the DEBUG fixtures)", f"S4: unexpected EduPageWire types: {wires}")
+      "S4: EduPage, MAIS and AIS requests leave only through EduPageURLSessionWire (and the DEBUG fixtures)", f"S4: unexpected EduPageWire types: {wires}")
 
 # --- workflow ---------------------------------------------------------------------------------------------
 wf = yaml.safe_load((ROOT / ".github/workflows/ios.yml").read_text())

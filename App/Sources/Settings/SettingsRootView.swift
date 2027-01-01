@@ -28,6 +28,7 @@ struct SettingsRootView: View {
     @Environment(EduPageSync.self) private var edupage
     @Environment(MAISSync.self) private var mais
     private var maisName: String? { (mais.connection.timetable?.university ?? mais.connection.student?.university)?.name }
+    @Environment(AISSync.self) private var ais
     @Environment(\.openURL) private var openURL
     @State private var addingTimetable = false
     @State private var importing = false
@@ -230,7 +231,7 @@ struct SettingsRootView: View {
             }
             NavigationLink { SettingsSchoolConnectionView() } label: {
                 LabeledContent {
-                    if let host = edupage.connection?.school.host ?? calendarLinks.connection?.host ?? maisName { Text(verbatim: host) }
+                    if let host = edupage.connection?.school.host ?? calendarLinks.connection?.host ?? maisName ?? ais.connection?.university?.name { Text(verbatim: host) }
                 } label: {
                     SettingsRowLabel("settings.schoolConnection.title", symbol: "link", color: .blue)
                 }

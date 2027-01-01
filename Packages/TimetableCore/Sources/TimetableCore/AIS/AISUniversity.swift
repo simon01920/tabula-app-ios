@@ -59,12 +59,22 @@ public struct AISUniversity: Hashable, Sendable, Identifiable {
         self.language = "sk"
     }
 
+    /// A university outside `all`: only the app's debug routes and tests use it, with invented names and `.example` hosts.
+    public init(id: String, name: String, product: AISProduct, host: String, signInHosts: [String] = [], isConfirmed: Bool = true) {
+        self.init(id, name, product, host, signInHosts: signInHosts, isConfirmed: isConfirmed)
+    }
+
     /// The page the sign-in web view opens.
     public var signInURL: URL { URL(string: "https://" + host + product.signInPath)! }
 
-    /// `SchoolSnapshot.scope` for one person: the host plus the AiS2 study ID or the UIS student number. Not the AiS2 enrolment
-    /// sheet, which is new every year and would make every ID new.
-    public func scope(person: String) -> String { host + "|person:" + person }
+    /// `SchoolSnapshot.scope` for one person: the host plus 8 bytes (hex) of SHA-256 of "tabula.ais.person.v1|<host>|<person>", the
+    /// person being the AiS2 study ID or the UIS student number. Never the number itself (the scope is in the connection file and
+    /// in every derived ID), and not the AiS2 enrolment sheet, which is new every year and would make every ID new. Android copies
+    /// this exactly, so both apps derive the same IDs.
+    public func scope(person: String) -> String {
+        let digest = TabulaSHA256.digest(Data(("tabula.ais.person.v1|" + host + "|" + person).utf8))
+        return host + "|person:" + digest.prefix(8).map { String(format: "%02x", $0) }.joined()
+    }
 
     /// Every known university (SCHOOL_SYNC_AIS.md §1, checked 2026-12-31 by opening each start page once).
     public static let all: [AISUniversity] = [

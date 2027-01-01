@@ -103,6 +103,7 @@ public enum DynamicL10nKeys {
         keys += EduPageConnection.Problem.allCases.map(\.l10nKey) + EduPageFlow.Part.allCases.map(\.l10nKey)
         keys += CalendarLinkGuide.allL10nKeys + CalendarLinkProblem.allCases.map(\.l10nKey) + ICSSchoolCalendar.allL10nKeys   // CALENDAR_LINKS
         keys += MAISL10n.allKeys + MAISProblem.allCases.map(\.l10nKey) + MAISConnection.Part.allCases.map(\.l10nKey)   // SCHOOL_SYNC_MAIS
+        keys += AISProblem.allCases.map(\.l10nKey) + AISPart.allCases.map(\.l10nKey) + ["ais.offer.ais2", "ais.offer.uis"]   // SCHOOL_SYNC_AIS
         return Array(Set(keys)).sorted()
     }
 

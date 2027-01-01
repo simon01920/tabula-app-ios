@@ -21,51 +21,7 @@ public struct MAISConnection: Codable, Hashable, Sendable {
     public var isEmpty: Bool { timetable == nil && student == nil }
 
     /// When a part refreshes by itself: as calendar links and EduPage (CALENDAR_LINKS §3, SCHOOL_SYNC §5).
-    public struct Status: Codable, Hashable, Sendable {
-        public var lastSuccess: Date?
-        public var lastAttempt: Date?
-        public var failures = 0
-        public var problem: MAISProblem?
-
-        public init(at date: Date) {
-            lastSuccess = date
-            lastAttempt = date
-        }
-
-        /// Automatic refresh has stopped; a manual refresh still runs.
-        public var isPaused: Bool { problem?.pausesRefresh == true || failures >= CalendarLinkPolicy.maxFailures }
-
-        /// After 6 hours, 1 h / 3 h after failures, never after three failures in a row or a problem only the user can fix.
-        public func isDue(now: Date) -> Bool {
-            guard !isPaused else { return false }
-            let tries = failures == 0 ? [lastSuccess, lastAttempt] : [lastSuccess]
-            if let last = tries.compactMap(\.self).max(), now >= last, now.timeIntervalSince(last) < CalendarLinkPolicy.refreshAfter {
-                return false
-            }
-            if failures > 0, let attempt = lastAttempt, now >= attempt,
-               now.timeIntervalSince(attempt) < CalendarLinkPolicy.retryAfter[min(failures, CalendarLinkPolicy.retryAfter.count) - 1] {
-                return false
-            }
-            return true
-        }
-
-        public mutating func succeeded(at date: Date) {
-            lastSuccess = date
-            lastAttempt = date
-            failures = 0
-            problem = nil
-        }
-
-        /// `false` = nothing recorded: "unreachable" while the app was not in front is iOS suspending it, not a failure.
-        @discardableResult
-        public mutating func failed(_ problem: MAISProblem, appActive: Bool = true, at date: Date) -> Bool {
-            if problem == .unreachable, !appActive { return false }
-            lastAttempt = date
-            self.problem = problem
-            if !problem.pausesRefresh { failures += 1 }
-            return true
-        }
-    }
+    public typealias Status = SchoolRefreshStatus<MAISProblem>
 
     /// A: the public timetable of one choice (faculty, term, programme, year, groups).
     public struct TimetablePart: Codable, Hashable, Sendable {
@@ -199,17 +155,18 @@ public enum MAISSubjectChoice: Hashable, Sendable {
     /// Its grades and exams are left out (`StudentPart.skipped`).
     case skip
 
-    static func made(_ external: String, scope: String) -> Subject.ID {
-        SchoolSyncPlanner.id("subject", external, source: MAISConnection.source, scope: scope)
+    /// `source`: the connection's (AIS uses this list too, with `ais2` or `uis`).
+    static func made(_ external: String, scope: String, source: String = MAISConnection.source) -> Subject.ID {
+        SchoolSyncPlanner.id("subject", external, source: source, scope: scope)
     }
 
     /// The page's start: the matches kept (or planned), the skipped subjects.
     /// `own`: the subjects the page offers; a match to one that is gone (deleted) is Add as New, so Save keeps what is shown.
     public static func initial(matches: [String: Subject.ID], skipped: Set<String>, scope: String,
-                               own: [Subject]? = nil) -> [String: MAISSubjectChoice] {
+                               source: String = MAISConnection.source, own: [Subject]? = nil) -> [String: MAISSubjectChoice] {
         let live = own.map { Set($0.map(\.id)) }
         var result = Dictionary(uniqueKeysWithValues: matches.map { external, subject in
-            (external, subject == made(external, scope: scope) || live?.contains(subject) == false ? MAISSubjectChoice.new : .mine(subject))
+            (external, subject == made(external, scope: scope, source: source) || live?.contains(subject) == false ? MAISSubjectChoice.new : .mine(subject))
         })
         for external in skipped { result[external] = .skip }
         return result
@@ -217,11 +174,12 @@ public enum MAISSubjectChoice: Hashable, Sendable {
 
     /// For the planner's `matches`: a subject of the student's, or the derived ID for "Add as New", so the planner never matches
     /// that one automatically again.
-    public static func matches(_ choices: [String: MAISSubjectChoice], scope: String) -> [String: Subject.ID] {
+    public static func matches(_ choices: [String: MAISSubjectChoice], scope: String,
+                               source: String = MAISConnection.source) -> [String: Subject.ID] {
         choices.reduce(into: [:]) { result, item in
             switch item.value {
             case .mine(let id): result[item.key] = id
-            case .new: result[item.key] = made(item.key, scope: scope)
+            case .new: result[item.key] = made(item.key, scope: scope, source: source)
             case .skip: break
             }
         }
@@ -232,8 +190,9 @@ public enum MAISSubjectChoice: Hashable, Sendable {
     }
 
     /// The student's live subjects of `timetable` to choose from, without the ones this sync made itself (derived IDs of `school`).
-    public static func ownSubjects(in database: TabulaDatabase?, timetable: Timetable.ID, school: [SchoolSubject], scope: String) -> [Subject] {
-        let made = Set(school.map { Self.made($0.externalID, scope: scope) })
+    public static func ownSubjects(in database: TabulaDatabase?, timetable: Timetable.ID, school: [SchoolSubject], scope: String,
+                                   source: String = MAISConnection.source) -> [Subject] {
+        let made = Set(school.map { Self.made($0.externalID, scope: scope, source: source) })
         return (database?.subjects ?? []).filter { $0.timetableID == timetable && !$0.isDeleted && !made.contains($0.id) }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
