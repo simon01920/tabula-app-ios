@@ -88,6 +88,7 @@ object ShareImport {
             Subject(
                 ids.next(), meta(), timetableID, shared.name, shared.shortName, shared.color, colorName, shared.symbol,
                 shared.defaultRoom, shared.defaultBuilding, shared.defaultTeacher, shared.notes, shared.sortIndex,
+                creditsHundredths = shared.creditsHundredths,
             )
         }
         val terms = payload.terms.map { Term(ids.next(), meta(), timetableID, it.name, it.range) }

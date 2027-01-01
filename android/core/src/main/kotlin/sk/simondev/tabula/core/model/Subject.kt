@@ -25,6 +25,10 @@ data class Subject(
     val sortIndex: Int? = null,
     /** Absence allowances per lesson type, keyed by `AbsenceSettings.key(type)`; read with [absenceAllowance]. */
     val absenceAllowances: Map<String, Int>? = null,
+    /** The course's credits × 100 (7.5 = 750), `SubjectCredits.range`; null = none. Read and written through `credits`, which leaves damaged values out. */
+    val creditsHundredths: Int? = null,
+    /** The credits are earned (true; null = not earned). Only meaningful with [creditsHundredths]; never in share payloads. */
+    val creditsEarned: Boolean? = null,
 ) : SyncEntity {
     override val entityType get() = EntityType.subject
     override fun withMeta(meta: EntityMeta) = copy(meta = meta)
@@ -33,6 +37,7 @@ data class Subject(
         "id" to id, "meta" to meta, "timetableID" to timetableID, "name" to name, "shortName" to shortName, "color" to color,
         "colorName" to colorName, "symbol" to symbol, "defaultRoom" to defaultRoom, "defaultBuilding" to defaultBuilding,
         "defaultTeacher" to defaultTeacher, "notes" to notes, "sortIndex" to sortIndex, "absenceAllowances" to absenceAllowances,
+        "creditsHundredths" to creditsHundredths, "creditsEarned" to creditsEarned,
     )
 
     companion object : SyncEntityType<Subject> {
@@ -52,6 +57,8 @@ data class Subject(
             notes = json.opt("notes", Decode.string),
             sortIndex = json.opt("sortIndex", Decode.int),
             absenceAllowances = json.opt("absenceAllowances", Decode.map(Decode.int)),
+            creditsHundredths = json.opt("creditsHundredths", Decode.int),
+            creditsEarned = json.opt("creditsEarned", Decode.bool),
         )
     }
 }

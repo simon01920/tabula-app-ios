@@ -2,6 +2,7 @@ package sk.simondev.tabula.core.schoolsync
 
 import sk.simondev.tabula.core.calendar.*
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.SubjectCredits
 import sk.simondev.tabula.core.support.*
 
 // What a school system said, in Tabula's terms (docs/specs/SCHOOL_SYNC.md §2). No school system is named here: EduPage, MAIS and AIS
@@ -53,7 +54,11 @@ data class SchoolSnapshot(
         result.grades?.items?.mapTo(used) { it.subjectID }
         result.tasks?.items?.mapTo(used) { it.subjectID }
         result.exams?.items?.mapTo(used) { it.subjectID }
-        return result.addingSubjects(previous.subjects.filter { it.externalID in used })
+        // Credits not read this time (a term not read, an unreadable cell) stay as the last answer had them.
+        val credits = HashMap<String, SubjectCredits>()
+        for (subject in previous.subjects) subject.credits?.let { credits.putIfAbsent(subject.externalID, it) }
+        val whole = result.addingSubjects(previous.subjects.filter { it.externalID in used })
+        return whole.copy(subjects = whole.subjects.map { if (it.credits == null) it.copy(credits = credits[it.externalID]) else it })
     }
 
     /** Adds subjects not in the list yet (by `externalID`), e.g. those of grades read after the timetable. */
@@ -107,12 +112,18 @@ data class SchoolPart<Item : JSONEncodable>(
     }
 }
 
-data class SchoolSubject(val externalID: String, val name: String, val shortName: String? = null) : JSONEncodable {
-    override fun toJSON() = jsonObject("externalID" to externalID, "name" to name, "shortName" to shortName)
+data class SchoolSubject(
+    val externalID: String, val name: String, val shortName: String? = null,
+    /** The course's credits and whether the student earned them; null = not read (changes nothing, SCHOOL_SYNC §2). */
+    val credits: SubjectCredits? = null,
+) : JSONEncodable {
+    override fun toJSON() = jsonObject("externalID" to externalID, "name" to name, "shortName" to shortName, "credits" to credits)
 
     companion object : JSONDecodable<SchoolSubject> {
-        override fun fromJSON(json: JSONValue) =
-            SchoolSubject(json.need("externalID", Decode.string), json.need("name", Decode.string), json.opt("shortName", Decode.string))
+        override fun fromJSON(json: JSONValue) = SchoolSubject(
+            json.need("externalID", Decode.string), json.need("name", Decode.string), json.opt("shortName", Decode.string),
+            json.opt("credits", SubjectCredits),
+        )
     }
 }
 

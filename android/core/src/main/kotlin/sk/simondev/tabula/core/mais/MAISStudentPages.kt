@@ -5,6 +5,7 @@ import sk.simondev.tabula.core.calendar.LocalDateRange
 import sk.simondev.tabula.core.imports.*
 import sk.simondev.tabula.core.model.ExamKind
 import sk.simondev.tabula.core.model.Grade
+import sk.simondev.tabula.core.schedule.SubjectCredits
 import sk.simondev.tabula.core.schoolsync.*
 import sk.simondev.tabula.core.support.*
 
@@ -24,6 +25,8 @@ internal class MAISGradeRow(
     val value: Int?,
     /** A result without a letter: passed ("Absolvoval úspešne" icon, CH empty) or a CH that is no letter. */
     val isWithoutLetter: Boolean,
+    /** Completed without a letter ("Absolvoval úspešne" icon, "Z"): the credits are earned. */
+    val isCompleted: Boolean,
     /** From `ukazHodnotenie(N)`. */
     val detailID: String?,
 ) {
@@ -97,6 +100,8 @@ object MAISStudentReader {
 
     private fun header(row: HTML.GridRow): List<String> = row.cells.map { cell -> ImportText.fold(cell.text).trim { it in ".:* " } }
 
+    private val completions = setOf("z", "zapocitane", "absolvoval", "absolvoval uspesne")
+
     private class GradeTable(val rows: List<HTML.GridRow>, val subject: Int, val credits: Int, val final: Int)
 
     /** "Moje predmety": the `basic_grid` with the headers Predmet, Kr. and CH. */
@@ -126,7 +131,8 @@ object MAISStudentReader {
             val isPassed = row.cells.any { cell -> cell.images.any { "icon-pr_stud_abs" in it.lowercase() } }
             MAISGradeRow(
                 term, subject, row.cells[table.credits].text.replace(',', '.').swiftDouble()?.let { roundedInt(it.coerceIn(0.0, 1000.0) * 100) },
-                if (value == null) null else letter(final), value, value == null && (final.isNotEmpty() || isPassed), row.onclicks.firstNotNullOfOrNull(::detailID),
+                if (value == null) null else letter(final), value, value == null && (final.isNotEmpty() || isPassed),
+                value == null && (isPassed || ImportText.fold(final) in completions), row.onclicks.firstNotNullOfOrNull(::detailID),
             )
         }
         return MAISGradesPage(term, recent(options.map { it.value to it.label }, besides = term), form, rows)
@@ -236,8 +242,16 @@ object MAISStudentReader {
             val count = ids.merge(grade.externalID, 1, Int::plus)!!
             grades += if (count > 1) grade.copy(externalID = "${grade.externalID}#$count") else grade
         }
+        val credits = HashMap<String, SubjectCredits>()
         var waiting = 0
         for ((index, row) in rows.withIndex()) {
+            if (row.credits != null && row.credits in SubjectCredits.range) {
+                // A letter A…E or a completion earns them, FX or no result does not. A subject repeated in a later term is one subject: earned once
+                // a row earned it (with that row's credits), else the first row's (the most recent term).
+                val isEarned = row.isCompleted || (row.value != null && row.letter != "FX")
+                val known = credits[row.subject.externalID]
+                if (known == null || (isEarned && !known.earned)) credits[row.subject.externalID] = SubjectCredits(row.credits, isEarned)
+            }
             if (row.value == null || row.letter == null) continue
             if (index in deferred) {
                 waiting += 1
@@ -267,7 +281,7 @@ object MAISStudentReader {
             }
         }
         return MAISStudentResult(
-            rows.map { it.subject }.distinctBy { it.externalID }, grades, withoutLetter = rows.count { it.isWithoutLetter }, waiting = waiting,
+            rows.map { it.subject }.distinctBy { it.externalID }.map { it.copy(credits = credits[it.externalID]) }, grades, withoutLetter = rows.count { it.isWithoutLetter }, waiting = waiting,
         )
     }
 

@@ -33,7 +33,7 @@ object EntityFieldCatalog {
             )
             EntityType.subject -> setOf(
                 "timetableID", "name", "shortName", "color", "colorName", "symbol", "defaultRoom", "defaultBuilding",
-                "defaultTeacher", "notes", "sortIndex", "absenceAllowances",
+                "defaultTeacher", "notes", "sortIndex", "absenceAllowances", "creditsHundredths", "creditsEarned",
             )
             EntityType.bellSchedule -> setOf("timetableID", "name", "periods")
             EntityType.lesson -> setOf(

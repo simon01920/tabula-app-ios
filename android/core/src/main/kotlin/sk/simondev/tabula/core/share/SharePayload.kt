@@ -65,6 +65,8 @@ data class ShareSubject(
     val defaultTeacher: String? = null,
     val notes: String? = null,
     val sortIndex: Int? = null,
+    /** Credits × 100 (`cr`, `SubjectCredits.range`); never whether they are earned. Optional key added within `v` = 1: older apps ignore it. */
+    val creditsHundredths: Int? = null,
 )
 
 data class ShareBellSchedule(val name: String, val periods: List<SharePeriod>)

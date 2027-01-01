@@ -1,6 +1,7 @@
 package sk.simondev.tabula.core.share
 
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.credits
 import sk.simondev.tabula.core.support.OpenVocabulary
 import sk.simondev.tabula.core.support.TextValue
 
@@ -100,7 +101,7 @@ object ShareExport {
                     sanitizer.vocabulary(source.defaultView) ?: TimetableViewKind.grid,
                     sanitizer.vocabulary(source.density) ?: Density.comfortable, source.palettePackID?.let { sanitizer.vocabulary(it) },
                 ),
-                subjects.map { sanitizer.subject(it).copy(sortIndex = subjectRanks[it.id]) }, sharedSchedules, sharedLessons,
+                subjects.map { sanitizer.subject(it).copy(sortIndex = subjectRanks[it.id], creditsHundredths = it.credits?.hundredths) }, sharedSchedules, sharedLessons,
                 terms.map { ShareTerm(sanitizer.name(it.name), it.range) },
                 breaks.map { ShareBreak(sanitizer.name(it.name), it.range, sanitizer.vocabulary(it.kind) ?: BreakKind.holiday) },
             )

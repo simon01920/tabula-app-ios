@@ -99,7 +99,9 @@ data class AISSnapshot private constructor(
             )
             val subjects = HashMap<String, SchoolSubject>()
             for (subject in reads.values.flatMap { it?.subjects.orEmpty() }) {
-                subjects.merge(subject.externalID, subject) { known, more -> if (known.shortName == null) known.copy(shortName = more.shortName) else known }
+                subjects.merge(subject.externalID, subject) { known, more ->
+                    known.copy(shortName = known.shortName ?: more.shortName, credits = known.credits ?: more.credits)
+                }
             }
             val university = person.university
             val snapshot = SchoolSnapshot(
@@ -112,6 +114,13 @@ data class AISSnapshot private constructor(
                 reads.values.flatMapTo(HashSet()) { it?.uncertainFields.orEmpty() }.sortedByScalars(),
             )
         }
+
+        /**
+         * AiS2 reads one year sheet: subjects of the last answer with credits that [current] does not name (earlier years) are carried, so the
+         * credit total never drops a passed course (RISKS #157), also when only exam dates were read. Swift: `AISConnection.carryingCredits`.
+         */
+        fun carryingCredits(current: SchoolSnapshot, previous: SchoolSnapshot?): SchoolSnapshot =
+            if (previous?.scope != current.scope) current else current.addingSubjects(previous.subjects.filter { it.credits != null })
     }
 }
 

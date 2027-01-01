@@ -78,11 +78,11 @@ object GradeAverage {
         return database.grades.filter { !it.isDeleted && (it.timetableID in timetables || it.subjectID in subjects) }.map { it.id }.sorted()
     }
 
-    private class Sums(val points: Long, val weight: Long) {
+    internal class Sums(val points: Long, val weight: Long) {
         val rounded: Int get() = ((2 * points + weight) / (2 * weight)).toInt()
     }
 
-    private fun sums(grades: List<Grade>): Sums? = grades.filter { it.isInRange }.ifEmpty { null }?.let { valid ->
+    internal fun sums(grades: List<Grade>): Sums? = grades.filter { it.isInRange }.ifEmpty { null }?.let { valid ->
         Sums(valid.sumOf { it.valueHundredths.toLong() * it.weightHundredths }, valid.sumOf { it.weightHundredths.toLong() })
     }
 }

@@ -3,6 +3,7 @@ package sk.simondev.tabula.core.share
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.calendar.LocalDateRange
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.SubjectCredits
 import sk.simondev.tabula.core.support.OpenVocabulary
 import sk.simondev.tabula.core.support.TextValue
 import sk.simondev.tabula.core.theme.PalettePack
@@ -133,6 +134,7 @@ internal class ShareValidator(private val payload: SharePayloadV1) {
         name(subject.defaultTeacher) { "$path.te" }
         notes(subject.notes) { "$path.no" }
         if (subject.sortIndex != null) require(subject.sortIndex in 0 until ShareLimits.maxSubjects) { "$path.o" }
+        if (subject.creditsHundredths != null) require(subject.creditsHundredths in SubjectCredits.range) { "$path.cr" }
     }
 
     private fun checkSchedule(schedule: ShareBellSchedule, path: String, index: Int) {

@@ -241,9 +241,13 @@ class MAISStudentFlow(university: MAISUniversity, private val owner: String, pre
                 // Terms not read this run (a picker of more than `maxTerms`) keep their grades, with their subjects.
                 val carried = previous.filter { grade -> MAISStudentReader.term(grade.externalID)?.let { it !in termsRead } == true }
                 val used = carried.mapTo(HashSet()) { it.subjectID }
+                // Credits of a term not read stay too (RISKS #157): while not every term of the picker was read, a subject of the last answer
+                // with credits that no row of this run names is carried; with all read, a missing one was really dropped and goes.
+                val named = rows.mapTo(HashSet()) { it.subject.externalID }
+                val credited = if (termsRead.containsAll(access.terms)) emptyList() else previousSubjects.filter { it.credits != null && it.externalID !in named }
                 MAISStudentState.Done(
                     result.copy(
-                        subjects = (result.subjects + previousSubjects.filter { it.externalID in used } + calendar.subjects).distinctBy { it.externalID },
+                        subjects = (result.subjects + previousSubjects.filter { it.externalID in used } + credited + calendar.subjects).distinctBy { it.externalID },
                         grades = result.grades + carried, exams = calendar.exams, examsRange = calendar.range, examsComplete = calendar.isComplete,
                         leftOut = result.leftOut + leftOut + calendar.leftOut,
                     ),

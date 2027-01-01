@@ -2,6 +2,9 @@ package sk.simondev.tabula.core.schoolsync
 
 import sk.simondev.tabula.core.calendar.*
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.SubjectCredits
+import sk.simondev.tabula.core.schedule.credits
+import sk.simondev.tabula.core.schedule.withCredits
 import sk.simondev.tabula.core.support.JSONEncodable
 import sk.simondev.tabula.core.support.TextValue
 import sk.simondev.tabula.core.schoolsync.SchoolSubjectMatch.Companion.mostThenSmallest
@@ -116,6 +119,7 @@ object SchoolSyncPlanner {
             tasks()
             exams()
             unusedSubjects()
+            subjectCredits()
             plan
         }
     }
@@ -150,12 +154,21 @@ object SchoolSyncPlanner {
             current.exams?.items.isNullOrEmpty()
         // shortcut: until a "move to another timetable" step exists, a connection stays in the timetable its items are in.
         if (!isRemoval && match.isElsewhere) throw SchoolSyncError.ConnectedElsewhere
-        return Run(last, current, living, into, today, if (last != null) Mode.refresh else Mode.attach, match, isRemoval).run {
+        // Where the last answer went: the kept match, for a school subject the student corrected just now where its items are, else what the rules
+        // give without the pick (the earlier pick of one without items is not known: RISKS #155).
+        val before = if (corrected.isEmpty()) null else SchoolSubjectMatch(last, current, living, into, matches - corrected, emptySet())
+        val inOwn = living.subjects.filter { it.timetableID == into }.mapTo(HashSet()) { it.id }
+        val writtenTargets = match.targets.mapValues { (external, target) ->
+            if (external in corrected) match.movesFrom[external] ?: before?.targets?.get(external) ?: target
+            else matches[external]?.takeIf { it in inOwn } ?: target
+        }
+        return Run(last, current, living, into, today, if (last != null) Mode.refresh else Mode.attach, match, isRemoval, writtenTargets).run {
             ownSubjects(match)
             grades()
             tasks()
             exams()
             unusedSubjects()
+            subjectCredits()
             plan.copy(subjectMatches = match.targets.filter { (external, subject) -> subject !in match.derived || matches[external] == subject })
         }
     }
@@ -215,6 +228,15 @@ object SchoolSyncPlanner {
         ) throw SchoolSyncError.SuspiciousAnswer
     }
 
+    /**
+     * SCHOOL_SYNC §2, the one exception to "the sync never writes the student's subjects": their credits are filled while empty and updated while
+     * they still hold what the sync wrote ([written], from the last answer); without a last answer with credits (a second phone, a reinstall) the
+     * same number counts as the sync's, so only "earned" follows the school. A value the student typed stays. null = no change.
+     */
+    internal fun credits(stored: SubjectCredits?, written: SubjectCredits?, school: SubjectCredits?): SubjectCredits? = school?.takeIf {
+        stored != school && (stored == null || stored == written || (written == null && stored.hundredths == school.hundredths))
+    }
+
     private enum class Mode { connect, attach, refresh }
 
     private class Merge<E : SyncEntity>(val upserts: List<E>, val deletes: List<EntityID<E>>, val count: SchoolSyncCount)
@@ -233,6 +255,8 @@ object SchoolSyncPlanner {
         val match: SchoolSubjectMatch? = null,
         /** Into the own timetable, an answer with nothing in it: the subjects the sync made go from every live timetable. */
         val isRemoval: Boolean = false,
+        /** Into the own timetable: where each school subject went when the last answer was written (see [planInto]). */
+        val writtenTargets: Map<String, EntityID<Subject>> = emptyMap(),
     ) {
         var plan = SchoolSyncPlan()
         private var pendingSubjectDeletes: List<EntityID<Subject>> = emptyList()
@@ -419,6 +443,8 @@ object SchoolSyncPlanner {
             current.grades?.items?.mapTo(used) { it.subjectID }
             current.tasks?.items?.mapTo(used) { it.subjectID }
             current.exams?.items?.mapTo(used) { it.subjectID }
+            // A subject with credits counts as used (enrolled, or completed without a letter): the credit total needs it.
+            for (subject in current.subjects) if (subject.credits != null && subject.credits.hundredths in SubjectCredits.range) used += subject.externalID
             val byID = byID(database.subjects)
             val old = HashMap<String, SchoolSubject>()
             for (subject in previous?.subjects.orEmpty()) old.putIfAbsent(subject.externalID, subject)
@@ -435,7 +461,7 @@ object SchoolSyncPlanner {
                 val stored = byID[subjectID]
                 if (stored == null) {
                     unmatched += item
-                    val color = colors[Math.floorMod(next + added, colors.size)]
+                    val color = colors[Math.floorMod(next, colors.size)] // `next` already counts the added ones
                     subjects += Subject(
                         id = subjectID, meta = created, timetableID = timetableID, name = item.name, shortName = item.shortName, color = color.value,
                         colorName = TextValue.Key(color.nameKey), sortIndex = next,
@@ -853,6 +879,55 @@ object SchoolSyncPlanner {
             )
             count(SchoolSyncKind.exams, result.count)
             plan = plan.copy(exams = result.upserts, deletedExams = result.deletes)
+        }
+
+        /**
+         * Credits per subject entity of [snapshot]: school subjects going to one subject add up (earned when all are); those without credits read
+         * are left out.
+         */
+        private fun credits(snapshot: SchoolSnapshot?, target: (String) -> EntityID<Subject>): Map<EntityID<Subject>, SubjectCredits> {
+            val sums = HashMap<EntityID<Subject>, SubjectCredits>()
+            for (item in snapshot?.subjects.orEmpty().distinctBy { it.externalID }) {
+                val credits = item.credits?.takeIf { it.hundredths in SubjectCredits.range } ?: continue
+                sums.merge(target(item.externalID), credits) { old, new -> SubjectCredits(old.hundredths + new.hundredths, old.earned && new.earned) }
+            }
+            return sums.filterValues { it.hundredths in SubjectCredits.range }
+        }
+
+        private fun wrote(external: String): EntityID<Subject> = writtenTargets[external] ?: subjectEntity(external)
+
+        /**
+         * The credits of the subjects the school subjects go to (`SchoolSyncPlanner.credits`), also on the student's own subjects. The last answer
+         * counts where it was written ([writtenTargets]), so a subject a school subject left (a corrected match) is cleared while it still holds
+         * what the sync wrote, like all of them on a removal.
+         */
+        fun subjectCredits() {
+            val school = if (isRemoval) emptyMap() else credits(current, ::subjectEntity)
+            val written = credits(previous, ::wrote)
+            // Old targets of school subjects still in this answer that no school subject goes to any more.
+            val left = current.subjects.mapTo(HashSet()) { wrote(it.externalID) } - current.subjects.mapTo(HashSet()) { subjectEntity(it.externalID) }
+            val subjects = plan.subjects.toMutableList()
+            var changed = 0
+            for (target in (school.keys + written.keys).sorted()) {
+                val planned = subjects.indexOfFirst { it.id == target }
+                val subject = if (planned >= 0) subjects[planned] else database.subjects.firstOrNull { it.id == target } ?: continue
+                if (subject.isDeleted || subject.timetableID != timetableID) continue
+                val next = if (isRemoval || target in left) {
+                    if (subject.credits == null || subject.credits != written[target]) continue else null
+                } else {
+                    credits(stored = subject.credits, written = written[target], school = school[target]) ?: continue
+                }
+                if (planned >= 0) {
+                    subjects[planned] = subject.withCredits(next)
+                } else {
+                    subjects += subject.withCredits(next)
+                    changed += 1
+                }
+            }
+            plan = plan.copy(subjects = subjects)
+            if (changed > 0) plan.counts[SchoolSyncKind.subjects].let { old ->
+                count(SchoolSyncKind.subjects, (old ?: SchoolSyncCount()).run { copy(changed = this.changed + changed) })
+            }
         }
 
         /**

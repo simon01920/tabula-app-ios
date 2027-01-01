@@ -1,5 +1,7 @@
 package sk.simondev.tabula.core.ais
 
+import sk.simondev.tabula.core.sync.TabulaSHA256
+
 // "AIS" is two unrelated products (docs/specs/SCHOOL_SYNC_AIS.md): AiS2 (made by UPJŠ Košice) and UIS (made by IS4U, Brno). The user
 // picks a university, never a product. Neither has a public API: everything about them lives in this folder, so it can be repaired or
 // removed alone. Facts come from open-source clients (named at each field) and from the public start pages; no signed-in answer has been
@@ -46,10 +48,11 @@ data class AISUniversity internal constructor(
     val signInURL: String get() = "https://" + host + product.signInPath
 
     /**
-     * `SchoolSnapshot.scope` for one person: the host plus the AiS2 study ID or the UIS student number. Not the AiS2 enrolment sheet,
-     * which is new every year and would make every ID new.
+     * `SchoolSnapshot.scope` for one person: the host plus 8 bytes (hex) of SHA-256 of "tabula.ais.person.v1|<host>|<person>", the person being
+     * the AiS2 study ID or the UIS student number. Never the number itself (the scope is in the connection file and in every derived ID), and not
+     * the AiS2 enrolment sheet, which is new every year and would make every ID new. Exactly as on iOS, so both apps derive the same IDs.
      */
-    fun scope(person: String): String = "$host|person:$person"
+    fun scope(person: String): String = "$host|person:" + TabulaSHA256.hexDigest("tabula.ais.person.v1|$host|$person".toByteArray()).take(16)
 
     companion object {
         /** Every known university (SCHOOL_SYNC_AIS.md §1, checked 2026-12-31 by opening each start page once). */

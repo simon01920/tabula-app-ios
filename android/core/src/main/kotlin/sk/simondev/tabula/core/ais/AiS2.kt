@@ -6,6 +6,7 @@ import sk.simondev.tabula.core.imports.ImportVocabulary
 import sk.simondev.tabula.core.imports.swiftInt
 import sk.simondev.tabula.core.model.ExamKind
 import sk.simondev.tabula.core.model.LessonType
+import sk.simondev.tabula.core.schedule.SubjectCredits
 import sk.simondev.tabula.core.schoolsync.*
 import sk.simondev.tabula.core.support.*
 
@@ -279,6 +280,8 @@ object AiS2 {
         "semester", "hodnotenieKod", "znamka", "grade", "hodnoteniePopis", "hodnotenieDatum", "popisSposobUkoncenia", "ukoncenie", "rozsah",
     )
 
+    private val completions = setOf("z", "zapocitane", "absolvoval")
+
     /**
      * `znamky/{sheet}` (C1 `normalizeSubjects`): `{znamky:[…]}` or a list of subjects with code, name, credits, semester and a letter (null
      * until graded). A letter becomes one grade ([AISLetterGrade]); a subject without credits cannot weigh it and is counted. The part covers
@@ -301,9 +304,22 @@ object AiS2 {
                 ?: return@mapNotNull refused("predmetNazov")
             subjects.putIfAbsent(subject.externalID, subject)
             val semester = item.text("kodSemesterSK", "kodSemester", "semester")
-            val (key, _) = item.first(listOf("hodnotenieKod", "znamka", "grade")) ?: return@mapNotNull null
-            val letter = item.text(key)?.let(AISLetterGrade::of) ?: return@mapNotNull refused(key)
-            val credits = item.number("kredit", "kredity", "credits")?.takeIf { it in 0.0..60.0 } ?: return@mapNotNull refused("kredit")
+            val credits = item.number("kredit", "kredity", "credits")?.takeIf { it in 0.0..60.0 }
+            val key = item.first(listOf("hodnotenieKod", "znamka", "grade"))?.first
+            val text = key?.let { item.text(it) }
+            val letter = text?.let(AISLetterGrade::of)
+            val isCompleted = letter == null && text != null && ImportText.fold(text) in completions
+            // Credits of every subject, also without a grade (STUDENT_TOOLS §7): earned by A…E or a completion, not by FX or nothing yet; a
+            // subject repeated in the same sheet is earned once a row earned it.
+            if (credits != null) {
+                val isEarned = isCompleted || (letter != null && letter != AISLetterGrade.fx)
+                subjects.computeIfPresent(subject.externalID) { _, known ->
+                    if (known.credits == null || (isEarned && !known.credits.earned)) known.copy(credits = SubjectCredits(roundedInt(credits * 100)!!, isEarned)) else known
+                }
+            }
+            if (key == null || isCompleted) return@mapNotNull null
+            if (letter == null) return@mapNotNull refused(key)
+            if (credits == null) return@mapNotNull refused("kredit")
             val date = item.text("hodnotenieDatum")?.let(AISDates::date) ?: return@mapNotNull refused("hodnotenieDatum")
             val weight = roundedInt(credits * 100)!!
             if (weight < 1) {

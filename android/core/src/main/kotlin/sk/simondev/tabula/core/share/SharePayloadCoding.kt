@@ -169,7 +169,7 @@ private fun ShareSubject.wire() = jsonObject(
     "n" to name, "sn" to shortName, "c" to color, "ck" to (colorName as? TextValue.Key)?.value,
     "cl" to (colorName as? TextValue.Literal)?.value, "se" to (symbol as? SubjectSymbol.Emoji)?.value,
     "si" to (symbol as? SubjectSymbol.SystemImage)?.value, "r" to defaultRoom, "bd" to defaultBuilding, "te" to defaultTeacher,
-    "no" to notes, "o" to sortIndex,
+    "no" to notes, "o" to sortIndex, "cr" to creditsHundredths,
 )
 
 private fun readSubject(c: WireReader): ShareSubject {
@@ -185,7 +185,7 @@ private fun readSubject(c: WireReader): ShareSubject {
     return ShareSubject(
         name, shortName, color, key?.let(TextValue::Key) ?: literal?.let(TextValue::Literal),
         emoji?.let(SubjectSymbol::Emoji) ?: image?.let(SubjectSymbol::SystemImage),
-        c.opt("r", text), c.opt("bd", text), c.opt("te", text), c.opt("no", text), c.opt("o", int),
+        c.opt("r", text), c.opt("bd", text), c.opt("te", text), c.opt("no", text), c.opt("o", int), c.opt("cr", int),
     )
 }
 

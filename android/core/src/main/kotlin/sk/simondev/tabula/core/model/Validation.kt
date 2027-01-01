@@ -1,6 +1,7 @@
 package sk.simondev.tabula.core.model
 
 import sk.simondev.tabula.core.calendar.*
+import sk.simondev.tabula.core.schedule.SubjectCredits
 import sk.simondev.tabula.core.support.*
 import java.util.UUID
 
@@ -260,7 +261,12 @@ private class Validator(private val db: TabulaDatabase) {
     }
 
     private fun checkAbsences() {
-        for (subject in db.subjects.live()) allowances(subject.absenceAllowances, owner(subject), "absenceAllowances")
+        for (subject in db.subjects.live()) {
+            allowances(subject.absenceAllowances, owner(subject), "absenceAllowances")
+            subject.creditsHundredths?.takeIf { it !in SubjectCredits.range }?.let {
+                add(error, Code.invalidValue, owner(subject), "creditsHundredths", value = it.toString())
+            }
+        }
         for (absence in db.absences.live()) {
             val me = owner(absence)
             // Records outlive their lesson and subject (tombstones stay, the snapshot groups them), so a deleted lesson or subject
