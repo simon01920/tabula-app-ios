@@ -120,6 +120,21 @@ struct EduPageSignInTests {
 
     /// B5, M5, LOW: a page without `studentid` for a set child is refused; weight 0 and grades without their event row are left
     /// out (a "3" could be a mark or points).
+    /// A weight no count can be ("1e300", a JSON 1e300, "-1e300") leaves the grade out, counted, never a crash; "nan" and "inf"
+    /// are no numbers, so the weight is the default one (as a missing one; the Kotlin twin reads them the same way).
+    @Test func hugeAndNonNumberWeightsAreLeftOut() throws {
+        let weights = [#""1e300""#, #""nan""#, #""inf""#, "1e300", #""-1e300""#]
+        let events = weights.enumerated().map { #""e\#($0.offset)":{"p_typ_udalosti":"1","p_vaha":\#($0.element)}"# }
+            + [#""ok":{"p_typ_udalosti":"1","p_vaha":"20"}"#, #""pts":{"p_typ_udalosti":"3","p_vaha_body":"1e-300"}"#]
+        let rows = (weights.indices.map { "e\($0)" } + ["ok", "pts"]).enumerated().map {
+            #"{"znamkaid":"\#($0.offset)","data":"2","datum":"2026-12-01","predmetid":"m","udalostid":"\#($0.element)"}"#
+        }
+        let page = Self.data(#"znamkyStudentViewer({"predmety":{"m":{"p_meno":"Maths"}},"vsetkyUdalosti":{"edupage":{\#(events.joined(separator: ","))}},"vsetkyZnamky":[\#(rows.joined(separator: ","))]})"#)
+        let result = try EduPageGrades.result(page: page)
+        #expect(result.grades.map { "\($0.externalID) \($0.weightHundredths)" } == ["1 100", "2 100", "5 100"])
+        #expect(result.leftOut == 4)
+    }
+
     @Test func refusedPagesAndLeftOutGrades() throws {
         let page = Self.data(#"znamkyStudentViewer({"predmety":{"m":{"p_meno":"Maths"}},"vsetkyUdalosti":{"edupage":{"e":{"p_typ_udalosti":"1","p_vaha":"0"},"f":{"p_typ_udalosti":"1"}}},"vsetkyZnamky":[{"znamkaid":"1","data":"2","datum":"2026-12-01","predmetid":"m","udalostid":"e"},{"znamkaid":"2","data":"3","datum":"2026-12-01","predmetid":"m"},{"znamkaid":"3","data":"1","datum":"2026-12-02","predmetid":"m","udalostid":"f"}]})"#)
         let result = try EduPageGrades.result(page: page)

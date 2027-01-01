@@ -24,7 +24,10 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   lessons, dated changes with the range they cover, grades, tasks, exams. A lesson (and a one-day change) is in a period (`periodID`,
   `span`) or at its own times (`start`, `end`), exactly one of the two; optional `validity` (date range), `lessonType`, `building`. No
   periods → a free-form timetable (no bell schedule), else a bell-schedule one. Every item has an `externalID`. `nil` for a part means "not asked or
-  not allowed" and changes nothing; an empty list means "there are none".
+  not allowed" and changes nothing (a `nil` timetable leaves the timetable entity, its days, cycle, time structure and bells as they are:
+  an exams-only or grades-only refresh never turns a 90-minute free-form default into 45 or a bell schedule into free form); an empty
+  list means "there are none". Numbers no count can be ("1e300", beyond 32 bits) leave their item out, counted; "nan", "inf" and
+  hexadecimal are no numbers (`SchoolNumber`, the same as the Kotlin twin).
 - **IDs are derived**: `DerivedUUID.make("tabula.school.v1|<source>|<scope>|<kind>|<externalID>")`. The same item gets the same ID on every
   device and every refresh. No schema change.
 - `SchoolSyncPlanner.plan(previous:current:database:timetableID:)` is a three-way merge. `previous` is the last snapshot applied on this device,

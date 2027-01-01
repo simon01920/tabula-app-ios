@@ -17,6 +17,9 @@ struct CalendarLinkGuideTests {
         #expect(found("karlova") == ["Univerzita Karlova|UK · SIS"])
         #expect(found("ambis") == ["AMBIS|IS MU"])
         #expect(found("warszawski brno").isEmpty)
+        // ł has no decomposition: it is folded by hand, in the list and in the query.
+        #expect(found("lodzki") == ["Uniwersytet Łódzki|UŁ · USOS"])
+        #expect(found("ŁÓDZKI") == found("lodzki") && found("wroclawski") == ["Uniwersytet Wrocławski|UWr · USOS"])
     }
 
     @Test func aCountryListsEachOfItsUniversitiesOnceByName() {

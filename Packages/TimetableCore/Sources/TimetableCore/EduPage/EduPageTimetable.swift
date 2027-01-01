@@ -244,12 +244,19 @@ public struct EduPageBase: Hashable, Sendable {
     public func divisionKeys(ofClass classID: String) -> [(division: Division, key: String)] {
         let all = divisions(ofClass: classID)
         let allNames = all.map { $0.groups.map(\.name).sorted().joined(separator: "|") }
+        let counts = Dictionary(allNames.map { ($0, 1) }, uniquingKeysWith: +)
+        // Subject names per group of the class, once (only needed when two divisions share their names).
+        var subjectsByGroup: [String: Set<String>] = [:]
+        if counts.values.contains(where: { $0 > 1 }) {
+            for lesson in lessons.values where lesson.classIDs.contains(classID) {
+                guard let name = subjectName(lesson.subjectID) else { continue }
+                for group in lesson.groupIDs { subjectsByGroup[group, default: []].insert(name) }
+            }
+        }
         var seen: [String: Int] = [:]
         return zip(all, allNames).map { division, names in
-            guard allNames.filter({ $0 == names }).count > 1 else { return (division, names) }
-            let ids = Set(division.groups.map(\.id))
-            let subjects = Set(lessons.values.filter { $0.classIDs.contains(classID) && !ids.isDisjoint(with: $0.groupIDs) }
-                .compactMap { subjectName($0.subjectID) }).sorted().joined(separator: ",")
+            guard counts[names, default: 0] > 1 else { return (division, names) }
+            let subjects = Set(division.groups.flatMap { subjectsByGroup[$0.id] ?? [] }).sorted().joined(separator: ",")
             let key = names + "#" + subjects
             seen[key, default: 0] += 1
             return (division, seen[key]! == 1 ? key : key + "#\(seen[key]!)")
@@ -415,13 +422,19 @@ public struct EduPageBase: Hashable, Sendable {
         var result: [SchoolLesson] = [], leftOut = LeftOut()
         let periodKeys = Set(periods.map(\.key))
         let weekCount = weeks.count
+        // What depends on the lesson only, once per lesson (many cards share one; a hostile lesson can be huge).
+        var perLesson: [String: (included: Bool, groupKey: String, teacher: String?)] = [:]
         for card in cards {
-            guard let lesson = lessons[card.lessonID], lesson.classIDs.contains(chosen.classID) else { continue }
-            let own = ownGroups(lesson.groupIDs, chosen)
-            guard own.isEmpty || own.contains(where: { isUsersGroup($0, chosen) }) else { continue }
-            let termMask = Array(lesson.terms)
-            // Like weeks: a position missing from a shorter mask is off.
-            if let term, terms.count > 1, !termMask.isEmpty, (termMask.indices.contains(term) ? termMask[term] : "0") != "1" { continue }
+            guard let lesson = lessons[card.lessonID] else { continue }
+            let info = perLesson[lesson.id] ?? {
+                let own = ownGroups(lesson.groupIDs, chosen)
+                // Like weeks: a position missing from a shorter mask is off.
+                let inTerm = term.map { terms.count <= 1 || lesson.terms.isEmpty || $0 >= 0 && lesson.terms.dropFirst($0).first == "1" } ?? true
+                return (lesson.classIDs.contains(chosen.classID) && (own.isEmpty || own.contains { isUsersGroup($0, chosen) }) && inTerm,
+                        own.filter { !$0.entireClass }.map(\.name).sorted().joined(separator: ","), teacherText(lesson.teacherIDs))
+            }()
+            perLesson[lesson.id] = info
+            guard info.included else { continue }
             let days = Array(card.days).enumerated().filter { $0.element == "1" }.compactMap { Weekday(rawValue: $0.offset + 1) }
             guard periodKeys.contains(card.period), !days.isEmpty, let subject = subjectName(lesson.subjectID) else {
                 leftOut.unplaced += 1
@@ -430,20 +443,20 @@ public struct EduPageBase: Hashable, Sendable {
             var cycleWeeks: Set<Int>?
             let mask = Array(card.weeks)
             if weekCount > 1, !mask.isEmpty {
-                let on = Set((0..<weekCount).filter { $0 < mask.count && mask[$0] == "1" }.map { $0 + 1 })
+                let on = Set(mask.indices.filter { $0 < weekCount && mask[$0] == "1" }.map { $0 + 1 })
                 if on.isEmpty { leftOut.unplaced += 1; continue }
                 if on.count < weekCount {
                     guard let length = cycleLength else { leftOut.unsupportedWeeks += 1; continue }
                     cycleWeeks = Set(on.map { LocalDate.floorMod($0 - 1 - shift, length) + 1 })
                 }
             }
-            let groupKey = own.filter { !$0.entireClass }.map(\.name).sorted().joined(separator: ",")
+            let groupKey = info.groupKey
             for day in days {
                 let weeksKey = cycleWeeks.map { $0.sorted().map(String.init).joined(separator: ",") } ?? "*"
                 result.append(SchoolLesson(externalID: "\(subject)|\(groupKey)|\(day.rawValue)|\(card.period)|\(weeksKey)",
                                            subjectID: subject, weekday: day, cycleWeeks: cycleWeeks, periodID: card.period,
                                            span: span(lesson.span, from: card.period), room: roomText(card.classroomIDs),
-                                           teacher: teacherText(lesson.teacherIDs), groups: groupKey))
+                                           teacher: info.teacher, groups: groupKey))
             }
         }
         // Identical keys (two lessons of one subject and group in one period) get a counter, in a stable order.

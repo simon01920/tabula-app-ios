@@ -41,8 +41,10 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
         public var detail: String { [abbreviation, guide.system].compactMap(\.self).joined(separator: " · ") }
     }
 
+    /// Case and accents ignored; letters without a decomposition ("Łódzki") folded by hand, as the import does.
     static func fold(_ text: String) -> String {
-        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        let manual: [Character: Character] = ["ł": "l", "đ": "d", "ı": "i", "ø": "o"]
+        return String(text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).map { manual[$0] ?? $0 })
     }
 
     /// The universities of `country` by name; with a `query` those with every word of it in their name, abbreviation or system

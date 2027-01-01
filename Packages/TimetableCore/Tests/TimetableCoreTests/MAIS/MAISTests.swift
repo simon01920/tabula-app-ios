@@ -434,6 +434,20 @@ struct MAISTests {
         #expect(MAISStudentReader.gradeValue("Fx") == 400 && MAISStudentReader.gradeValue("F") == nil && MAISStudentReader.gradeValue("1") == nil)
     }
 
+    /// Credits beyond any count ("1e300") are cut to 1000 (the weight to its maximum), never a crash; "nan", "inf" and "-inf" are
+    /// no numbers, so the weight is the default one, as for empty credits (the Kotlin twin reads them the same way).
+    @Test func hugeAndNonNumberCreditsNeverCrash() throws {
+        let rows = ["1e300", "nan", "inf", "-inf", ""].enumerated().map {
+            "<tr><td>KX/P\($0.offset)</td><td>Predmet \($0.offset)</td><td>\($0.element)</td><td>A</td><td>20.01.2027</td></tr>"
+        }
+        let page = Data(("<div>Prihlásený: <b>Jana Vzorová</b></div><table><tr><th>Kód predmetu</th><th>Názov predmetu</th><th>Kredity</th>"
+            + "<th>Hodnotenie</th><th>Dátum hodnotenia</th></tr>" + rows.joined() + "</table>").utf8)
+        let result = try MAISStudentReader.grades(fromPage: page, owner: "Jana Vzorová")
+        #expect(result.grades.map { "\($0.subjectID) \($0.weightHundredths)" }
+                == ["code:KX/P0 10000", "code:KX/P1 100", "code:KX/P2 100", "code:KX/P3 100", "code:KX/P4 100"])
+        #expect(result.leftOut == 0)
+    }
+
     @Test func examDatesAreReadByHeaderNames() throws {
         let page = Data("""
             <h2>Termíny: Jana Vzorová</h2><table><tr><th>Predmet</th><th>Typ termínu</th><th>Dátum a čas</th><th>Miestnosť</th><th>Akcia</th></tr>

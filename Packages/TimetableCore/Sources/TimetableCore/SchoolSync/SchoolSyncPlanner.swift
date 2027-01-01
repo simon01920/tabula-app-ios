@@ -203,10 +203,12 @@ public enum SchoolSyncPlanner {
                 if mode != .attach {
                     var edited = stored
                     let old = previous.map { ($0.timetable?.days, $0.timetable?.weekCycle, Self.structure($0.timetable, bell: bellID)) }
-                    let new = (current.timetable?.days, current.timetable?.weekCycle, structure)
-                    if let days = new.0, old?.0 != days { edited.enabledDays = days }
-                    if old.map({ $0.1 != new.1 }) ?? true, current.timetable != nil { edited.rotation = rotation(new.1) }
-                    if old.map({ $0.2 != new.2 }) ?? true { edited.timeStructure = structure }
+                    // No timetable read (exams or grades only): days, cycle and time structure stay as they are.
+                    if let timetable = current.timetable {
+                        if old?.0 != timetable.days { edited.enabledDays = timetable.days }
+                        if old.map({ $0.1 != timetable.weekCycle }) ?? true { edited.rotation = rotation(timetable.weekCycle) }
+                        if old.map({ $0.2 != structure }) ?? true { edited.timeStructure = structure }
+                    }
                     if mode == .connect { edited.meta.isDeleted = false }
                     if edited != stored { plan.timetables.append(edited) }
                 }
