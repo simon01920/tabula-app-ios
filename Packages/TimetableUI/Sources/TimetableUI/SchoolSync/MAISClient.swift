@@ -6,7 +6,7 @@ import Foundation
 import TimetableCore
 
 /// Why a MAIS step or refresh did not arrive: the core's `MAISError`s, plus what only the app sees.
-public enum MAISProblem: String, Codable, Hashable, Sendable, CaseIterable, Error {
+public enum MAISProblem: String, Codable, Hashable, Sendable, CaseIterable, Error, SchoolRefreshProblem {
     case noTimetable, emptyAnswer, pageChanged, nothingOffered, choiceGone, groupNeeded, emptyTimetable, notACalendar, damaged,
          tooLarge, unavailable, notAllowed, sessionExpired, maintenance, notYourData, notSupportedYet
     /// Offline, a timeout, a dead connection.

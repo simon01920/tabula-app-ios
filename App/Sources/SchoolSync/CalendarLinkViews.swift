@@ -279,6 +279,7 @@ struct CalendarLinkGuideView: View {
     @ViewBuilder private func connection(_ connector: CalendarLinkGuide.Connector) -> some View {
         switch connector.system {
         case .mais: MAISConnectionView(chosen: MAISUniversity.all.first { $0.id == connector.universityID })
+        case .ais: AISConnectionView(chosen: AISUniversity.named(connector.universityID))
         }
     }
 
@@ -335,6 +336,7 @@ struct SettingsSchoolConnectionView: View {
     @Environment(CalendarLinkSync.self) private var sync
     @Environment(EduPageSync.self) private var edupage
     @Environment(MAISSync.self) private var mais
+    @Environment(AISSync.self) private var ais
     @State private var adding = false
     @State private var connectingEduPage = false
     @State private var importingPhoto = false
@@ -378,6 +380,19 @@ struct SettingsSchoolConnectionView: View {
                 Text("mais.name")
             } footer: {
                 if mais.connection.isEmpty { Text("mais.settings.empty.footer") }
+            }
+            Section {
+                NavigationLink { AISConnectionView() } label: {
+                    if let name = ais.connection?.university?.name {
+                        Label { Text(verbatim: name) } icon: { Image(systemName: "building.columns.fill") }
+                    } else {
+                        Label { Text("ais.settings.connect") } icon: { Image(systemName: "building.columns.fill") }
+                    }
+                }
+            } header: {
+                Text("ais.name")
+            } footer: {
+                if ais.connection == nil { Text("ais.settings.empty.footer") }
             }
             Section {
                 if let connection = sync.connection {

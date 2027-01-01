@@ -1,36 +1,48 @@
-// Where the MAIS connection lives (SCHOOL_SYNC_MAIS, SECURITY_REQUIREMENTS S9–S13): the session only with "Stay signed in" in the
-// Keychain (`WhenUnlockedThisDeviceOnly`, not synchronised, no access group); MAIS has no stored password. Everything else
-// (`MAISConnection`) in a JSON file in Application Support, complete file protection, excluded from backup. Seed runs keep both in
-// memory. Same pattern as EduPageStore (same Security APIs, checked there).
+// Where the MAIS and AIS connections live (SCHOOL_SYNC_MAIS, SCHOOL_SYNC_AIS, SECURITY_REQUIREMENTS S9–S13): the session only with
+// "Stay signed in" in the Keychain (`WhenUnlockedThisDeviceOnly`, not synchronised, no access group, one service per system);
+// neither has a stored password. Everything else (the connection) in a JSON file in Application Support, complete file
+// protection, excluded from backup. Seed runs keep both in memory. Same pattern as EduPageStore (same Security APIs, checked there).
 import Foundation
 import Security
 import TimetableCore
 import TimetableUI
 
-final class MAISStore: @unchecked Sendable {
-    // @unchecked: `memory` is only touched on the main actor (MAISSync); the live store has no mutable state.
-    static let service = "tabula.mais"
-    private static let account = "session"
+typealias MAISStore = SchoolConnectionStore<MAISConnection>
+typealias AISStore = SchoolConnectionStore<AISConnection>
+
+extension SchoolConnectionStore where Connection == MAISConnection {
+    static var live: MAISStore { MAISStore(service: "tabula.mais", folder: "MAIS") }
+    static var inMemory: MAISStore { MAISStore(service: "tabula.mais", directory: nil) }
+}
+
+extension SchoolConnectionStore where Connection == AISConnection {
+    static var live: AISStore { AISStore(service: "tabula.ais", folder: "AIS") }
+    static var inMemory: AISStore { AISStore(service: "tabula.ais", directory: nil) }
+}
+
+final class SchoolConnectionStore<Connection: Codable & Sendable>: @unchecked Sendable {
+    // @unchecked: `memory` is only touched on the main actor (MAISSync, AISSync); the live store has no mutable state.
+    let service: String
+    private static var account: String { "session" }
 
     private let directory: URL?
-    private var memory: (connection: MAISConnection?, session: String?) = (nil, nil)
+    private var memory: (connection: Connection?, session: String?) = (nil, nil)
 
-    init(directory: URL?) {
+    init(service: String, directory: URL?) {
+        self.service = service
         self.directory = directory
     }
 
-    static var live: MAISStore {
+    convenience init(service: String, folder: String) {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return MAISStore(directory: support.appendingPathComponent("MAIS", isDirectory: true))
+        self.init(service: service, directory: support.appendingPathComponent(folder, isDirectory: true))
     }
-
-    static var inMemory: MAISStore { MAISStore(directory: nil) }
 
     private var fileURL: URL? { directory?.appendingPathComponent("connection.json") }
 
     enum Loaded {
         case none
-        case connection(MAISConnection)
+        case connection(Connection)
         /// Locked device or a damaged file: change nothing.
         case unreadable
     }
@@ -38,13 +50,13 @@ final class MAISStore: @unchecked Sendable {
     func load() -> Loaded {
         guard let fileURL else { return memory.connection.map(Loaded.connection) ?? .none }
         guard FileManager.default.fileExists(atPath: fileURL.path) else { return .none }
-        guard let data = try? Data(contentsOf: fileURL), let connection = try? JSONDecoder().decode(MAISConnection.self, from: data) else {
+        guard let data = try? Data(contentsOf: fileURL), let connection = try? JSONDecoder().decode(Connection.self, from: data) else {
             return .unreadable
         }
         return .connection(connection)
     }
 
-    func save(_ connection: MAISConnection) throws {
+    func save(_ connection: Connection) throws {
         guard let directory, let fileURL else {
             memory.connection = connection
             return
@@ -69,7 +81,7 @@ final class MAISStore: @unchecked Sendable {
     // MARK: Keychain
 
     private var query: [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: Self.service,
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
          kSecAttrAccount as String: Self.account, kSecAttrSynchronizable as String: false]
     }
 

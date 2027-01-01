@@ -118,10 +118,28 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     candidates are no match.
   - The student's subject keeps its name, colour, teacher and everything else; the sync never changes or deletes it, not when its
     last school grade leaves and not when the connection is removed with its data.
+  - **The one exception: credits** (STUDENT_TOOLS §7, owner request 2027-01-01). `SchoolSubject.credits` (`nil` = not read, changes
+    nothing; `keepingUnread` keeps the last answer's when a term or cell was not read) goes onto the subject it matches, the
+    student's too: filled while the subject has none, updated while it still holds what the sync wrote (the credits in this device's
+    `previous`); a value the student typed is never changed. Without credits in `previous` (a second phone, a reinstall, the first
+    run after the update) the same number counts as the sync's, so only "earned" follows the school; another number stays.
+    School subjects that go to one subject add up (earned when all are). The last answer counts where it was written (the kept match;
+    for a match the student corrected just now, where its items are), so a corrected match moves the credits: the new subject gets
+    them, the old one is cleared while it still holds what the sync wrote (two phones with different maps settle the same way). Subjects the sync makes get them at once. Into the own
+    timetable a school subject with credits counts as used: without a match it gets a subject of its own also without grades
+    or exams (enrolled, or completed without a letter), listed like any unmatched one ("Add as New"; "Skip" leaves it out), kept
+    while the answer has it, deleted with Sign Out with Delete when nothing of the student's uses it, and made again on
+    connecting again. A subject without credits, grades, homework or exams is still not made. MAIS carries the credited subjects of terms
+    it did not read (RISKS #157); with every term read, a missing one goes. Sign Out with
+    Delete clears them only while they still are what `previous` says; connecting again (also after Delete) fills them again.
+    Only the two fields are written (the upsert stamps only those), never name, colour or anything else. The same rule runs
+    for a connection with its own timetable (`plan(…, timetableID:)`), which EduPage never feeds credits into.
   - Without a match the subject is added (derived ID) and listed in `plan.unmatchedSubjects`, so the app can ask "Which of your
     subjects is this?". The answer goes into the same map; at the next refresh the grades move there and the added subject goes when
     nothing uses it. A subject the student deleted stays deleted, with its grades, and is not asked about again (it is not in
     `unmatchedSubjects`); nothing is ever moved onto a deleted subject.
+  - Connecting again after Sign Out with Delete brings the grades, exams and made subjects back (`TabulaDatabase.forConnecting`): when no
+    item is left as the school has it, the deleted rows count as not there. Else (Keep, another phone) what was deleted by hand stays deleted.
   - The app keeps a pick in `corrected` until a plan with it was really applied: a failed run must not undo it silently.
   - A removal deletes a school grade also when the student moved it to another subject (where an item sits is no edit); a changed value,
     notes or own text keep it.

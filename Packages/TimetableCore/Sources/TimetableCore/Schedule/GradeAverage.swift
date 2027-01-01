@@ -86,7 +86,7 @@ public enum GradeAverage {
         }.map(\.id).sorted()
     }
 
-    private static func sums(_ grades: [Grade]) -> (points: Int, weight: Int)? {
+    static func sums(_ grades: [Grade]) -> (points: Int, weight: Int)? {
         let valid = grades.filter(\.isInRange)
         guard !valid.isEmpty else { return nil }
         return (valid.reduce(0) { $0 + $1.valueHundredths * $1.weightHundredths }, valid.reduce(0) { $0 + $1.weightHundredths })

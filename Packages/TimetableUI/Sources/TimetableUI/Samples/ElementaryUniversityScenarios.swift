@@ -118,14 +118,19 @@ extension SampleScenarios {
             Seed(short: "PS", name: "Pravdepodobnosť a štatistika", emoji: "📊", teacher: "RNDr. Ďurišová, PhD."),
             Seed(short: "AP", name: "Akademické písanie", emoji: "✍️", teacher: "Mgr. Rybárová"),
         ]
+        let credits: [String: SubjectCredits] = ["MA": .init(hundredths: 600), "LA": .init(hundredths: 500),
+                                                 "PROG": .init(hundredths: 600, earned: true), "DBS": .init(hundredths: 500),
+                                                 "AP": .init(hundredths: 300, earned: true)]
         let palette = PalettePack.classic
         var subjects: [String: Subject] = [:]
         for (index, seed) in seeds.enumerated() {
             let colour = palette.colors[(index * 2) % palette.colors.count]
-            let subject = Subject(
+            var subject = Subject(
                 id: ids.next(), meta: .created(at: clock.tick(now: onboardingInstant)), timetableID: timetable.id,
                 name: seed.name, shortName: seed.short, color: colour.value, colorName: .key(colour.nameKey),
                 symbol: .emoji(seed.emoji), defaultBuilding: "FIIT", defaultTeacher: seed.teacher)
+            // Credits (STUDENT_TOOLS §7): two courses already earned; "PS" has none, so the credit-weighted average says it leaves one out.
+            subject.credits = credits[seed.short]
             subjects[seed.short] = subject
             db.subjects.append(subject)
         }

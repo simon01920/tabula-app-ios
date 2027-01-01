@@ -86,6 +86,7 @@ public struct AISSnapshot: Hashable, Sendable, CustomStringConvertible, CustomDe
         for subject in all {
             if var known = subjects[subject.externalID] {
                 if known.shortName == nil { known.shortName = subject.shortName }
+                if known.credits == nil { known.credits = subject.credits }
                 subjects[subject.externalID] = known
             } else {
                 subjects[subject.externalID] = subject

@@ -96,6 +96,7 @@ public enum SchoolSyncPlanner {
         run.tasks()
         run.exams()
         run.unusedSubjects()
+        run.subjectCredits()
         return run.plan
     }
 
@@ -134,11 +135,21 @@ public enum SchoolSyncPlanner {
         var run = Run(previous: previous, current: current, database: database, timetableID: own, today: today,
                       mode: previous != nil ? .refresh : .attach, match: match)
         run.isRemoval = removal
+        // Where the last answer went: the kept match, for a school subject the student corrected just now where its items are,
+        // else what the rules give without the pick (the earlier pick of one without items is not known: RISKS #155).
+        let before = corrected.isEmpty ? nil : SchoolSubjectMatch(previous: previous, current: current, database: database, timetableID: own,
+                                                                  matches: matches.filter { !corrected.contains($0.key) })
+        let inOwn = Set(database.subjects.filter { $0.timetableID == own }.map(\.id))
+        for (external, target) in match.targets {
+            run.writtenTargets[external] = corrected.contains(external) ? match.movesFrom[external] ?? before?.targets[external] ?? target
+                : matches[external].flatMap { inOwn.contains($0) ? $0 : nil } ?? target
+        }
         run.ownSubjects()
         run.grades()
         run.tasks()
         run.exams()
         run.unusedSubjects()
+        run.subjectCredits()
         run.plan.subjectMatches = match.targets.filter { !match.derived.contains($0.value) || matches[$0.key] == $0.value }
         return run.plan
     }
@@ -205,6 +216,16 @@ public enum SchoolSyncPlanner {
             || part(previous?.exams, current.exams, \.externalID, \.date, least: 5) { throw .suspiciousAnswer }
     }
 
+    /// SCHOOL_SYNC §2, the one exception to "the sync never writes the student's subjects": their credits are filled while empty
+    /// and updated while they still hold what the sync wrote (`written`, from the last answer); without a last answer with credits
+    /// (a second phone, a reinstall) the same number counts as the sync's, so only "earned" follows the school. A value the student
+    /// typed stays. `nil` = no change.
+    static func credits(stored: SubjectCredits?, written: SubjectCredits?, school: SubjectCredits?) -> SubjectCredits?? {
+        guard let school, stored != school else { return nil }
+        guard stored == nil || stored == written || (written == nil && stored?.hundredths == school.hundredths) else { return nil }
+        return .some(school)
+    }
+
     private enum Mode { case connect, attach, refresh }
 
     private struct Run {
@@ -218,6 +239,8 @@ public enum SchoolSyncPlanner {
         var match: SchoolSubjectMatch?
         /// Into the own timetable, an answer with nothing in it: the subjects the sync made go from every live timetable.
         var isRemoval = false
+        /// Into the own timetable: where each school subject went when the last answer was written (see `plan(…, into:)`).
+        var writtenTargets: [String: Subject.ID] = [:]
         var plan = SchoolSyncPlan()
 
         /// The subject entity of a school subject.
@@ -387,8 +410,10 @@ public enum SchoolSyncPlanner {
         /// subjects are never written or deleted.
         mutating func ownSubjects() {
             guard let match else { return }
+            // A subject with credits counts as used (enrolled, or completed without a letter): the credit total needs it.
             let used = Set((current.grades?.items.map(\.subjectID) ?? []) + (current.tasks?.items.compactMap(\.subjectID) ?? [])
-                + (current.exams?.items.compactMap(\.subjectID) ?? []))
+                + (current.exams?.items.compactMap(\.subjectID) ?? [])
+                + current.subjects.filter { $0.credits.map { SubjectCredits.range.contains($0.hundredths) } ?? false }.map(\.externalID))
             let byID = Dictionary(database.subjects.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             let old = Dictionary((previous?.subjects ?? []).map { ($0.externalID, $0) }, uniquingKeysWith: { first, _ in first })
             let colors = PalettePack.classic.colors
@@ -400,7 +425,7 @@ public enum SchoolSyncPlanner {
                 guard match.targets[item.externalID] == subjectID else { continue }
                 guard let stored = byID[subjectID] else {
                     plan.unmatchedSubjects.append(item)
-                    let color = colors[(next + count.added) % colors.count]
+                    let color = colors[LocalDate.floorMod(next, colors.count)]   // `next` already counts the added ones; a negative sortIndex is fine
                     plan.subjects.append(Subject(id: subjectID, meta: .created(at: .zero), timetableID: timetableID, name: item.name,
                                                  shortName: item.shortName, color: color.value, colorName: .key(color.nameKey), sortIndex: next))
                     next += 1
@@ -827,6 +852,46 @@ public enum SchoolSyncPlanner {
             plan.counts[.exams] = result.count
             plan.exams = result.upserts
             plan.deletedExams = result.deletes
+        }
+
+        /// Credits per subject entity of `snapshot`: school subjects going to one subject add up (earned when all are); those
+        /// without credits read are left out.
+        func credits(of snapshot: SchoolSnapshot?, at target: (String) -> Subject.ID) -> [Subject.ID: SubjectCredits] {
+            var sums: [Subject.ID: SubjectCredits] = [:], seen = Set<String>()
+            for item in snapshot?.subjects ?? [] where seen.insert(item.externalID).inserted {
+                guard let credits = item.credits, SubjectCredits.range.contains(credits.hundredths) else { continue }
+                let target = target(item.externalID), old = sums[target]
+                sums[target] = SubjectCredits(hundredths: (old?.hundredths ?? 0) + credits.hundredths,
+                                              earned: (old?.earned ?? true) && credits.earned)
+            }
+            return sums.filter { SubjectCredits.range.contains($0.value.hundredths) }
+        }
+
+        /// The credits of the subjects the school subjects go to (`SchoolSyncPlanner.credits(stored:written:school:)`), also
+        /// on the student's own subjects. The last answer counts where it was written (`writtenTargets`), so a subject a school
+        /// subject left (a corrected match) is cleared while it still holds what the sync wrote, like all of them on a removal.
+        func wrote(_ external: String) -> Subject.ID { writtenTargets[external] ?? subjectEntity(external) }
+
+        mutating func subjectCredits() {
+            let school = isRemoval ? [:] : credits(of: current, at: subjectEntity)
+            let written = credits(of: previous, at: wrote)
+            // Old targets of school subjects still in this answer that no school subject goes to any more.
+            let left = Set(current.subjects.map { wrote($0.externalID) }).subtracting(current.subjects.map { subjectEntity($0.externalID) })
+            for target in Set(school.keys).union(written.keys).sorted() {
+                let planned = plan.subjects.firstIndex { $0.id == target }
+                guard var subject = planned.map({ plan.subjects[$0] }) ?? database.subjects.first(where: { $0.id == target }),
+                      !subject.isDeleted, subject.timetableID == timetableID else { continue }
+                let next = isRemoval || left.contains(target) ? (subject.credits != nil && subject.credits == written[target] ? .some(nil) : nil)
+                    : SchoolSyncPlanner.credits(stored: subject.credits, written: written[target], school: school[target])
+                guard let next else { continue }
+                subject.credits = next
+                if let planned {
+                    plan.subjects[planned] = subject
+                } else {
+                    plan.subjects.append(subject)
+                    plan.counts[.subjects, default: SchoolSyncCount()].changed += 1
+                }
+            }
         }
 
         /// Deletes subjects that left the school only when nothing live uses them after the plan (planned entities replace the

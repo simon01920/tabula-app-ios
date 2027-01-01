@@ -37,6 +37,12 @@ public struct Subject: SyncEntity {
     /// `nil`/missing key = use the type default (ABSENCES.md). Added 2026-11-27, optional; read with
     /// `absenceAllowance(for:)`.
     public var absenceAllowances: [String: Int]? = nil
+    /// The course's credits × 100 (7.5 = 750), `SubjectCredits.range`; `nil` = none (STUDENT_TOOLS §7). Added 2027-01-01,
+    /// optional; read and written through `credits`, which leaves damaged values out.
+    public var creditsHundredths: Int? = nil
+    /// The credits are earned (`true`; `nil` = not earned). Only meaningful with `creditsHundredths`. Added 2027-01-01,
+    /// optional; never in share payloads.
+    public var creditsEarned: Bool? = nil
 
     /// Creates a subject.
     public init(id: ID, meta: EntityMeta, timetableID: Timetable.ID, name: String, shortName: String? = nil,

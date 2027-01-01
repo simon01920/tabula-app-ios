@@ -248,6 +248,9 @@ struct MAISAppTests {
                                                confirmed: true, today: today), to: database)
         #expect(apart.grades.filter { !$0.isDeleted && $0.subjectID == algebra }.isEmpty)
         #expect(MAISSubjectChoice.initial(matches: chosen, skipped: [], scope: part.scope)["code:KM/ALG1/24"] == .new)
+        // The matched subject was deleted: the page shows Add as New, and Save stores exactly that.
+        let gone = MAISSubjectChoice.initial(matches: ["code:KM/ALG1/24": algebra], skipped: [], scope: part.scope, own: [])
+        #expect(gone["code:KM/ALG1/24"] == .new && MAISSubjectChoice.matches(gone, scope: part.scope)["code:KM/ALG1/24"] != algebra)
         #expect(MAISSubjectChoice.ownSubjects(in: apart, timetable: own, school: read.snapshot.subjects, scope: part.scope).map(\.id) == [algebra])
 
         // A part switched off is not read: nothing of it changes.
@@ -341,6 +344,39 @@ struct MAISAppTests {
                                                  confirmed: true, today: today), to: both)
         #expect(Set(removed.grades.filter { !$0.isDeleted }.map(\.id)) == firstGrades)
         #expect(removed.subjects.first { $0.id == algebra }?.isDeleted == false)
+    }
+
+    /// Sign Out with Delete, then signing in again: the grades, exam dates and made subjects come back. With Keep (or another
+    /// phone still connected) a grade deleted by hand stays deleted, and a grade the student changed is not written over.
+    @Test func connectingAgainAfterDeleteBringsTheGradesBack() async throws {
+        let read = try await MAISRefresh.student(university: demo, owner: MAISFixtureWire.owner, previous: nil, wire: wire(),
+                                                 session: EduPageSecret(MAISFixtureWire.session), today: today, pause: .zero).snapshot
+        let (database, own, _) = ownDatabase()
+        func live(_ db: TabulaDatabase) -> [Int] {
+            [db.grades.filter { !$0.isDeleted && $0.timetableID == own }.count, db.exams.filter { !$0.isDeleted && $0.timetableID == own }.count,
+             db.subjects.filter { !$0.isDeleted && $0.timetableID == own }.count]
+        }
+        func connect(_ db: TabulaDatabase) throws -> TabulaDatabase {
+            try apply(.applySchoolSync(previous: nil, current: read, into: own, connecting: true, confirmed: true, today: today), to: db)
+        }
+        let connected = try connect(database)
+        #expect(live(connected)[0] == read.grades?.items.count && live(connected)[1] > 0)
+        let deleted = try apply(.applySchoolSync(previous: read, current: MAISConnection.StudentPart.emptied(read), into: own,
+                                                 confirmed: true, today: today), to: connected)
+        #expect(live(deleted) == live(database))
+        #expect(try live(connect(deleted)) == live(connected))
+
+        // The student changed one grade: Delete leaves it, and connecting again does not write over it.
+        var changed = try #require(connected.grades.first { !$0.isDeleted && $0.timetableID == own })
+        changed.valueHundredths += 50
+        let kept = try apply(.applySchoolSync(previous: read, current: MAISConnection.StudentPart.emptied(read), into: own, confirmed: true,
+                                              today: today), to: apply(.upsert(changed), to: connected))
+        let again = try connect(kept)
+        #expect(live(again) == live(connected) && again.grades.first { $0.id == changed.id }?.valueHundredths == changed.valueHundredths)
+
+        // Keep: a grade deleted by hand stays deleted.
+        let byHand = try apply(.delete(changed.id), to: connected)
+        #expect(try live(connect(byHand)) == live(byHand))
     }
 
     @Test func aPickStaysUntilARunWithItWasApplied() async throws {

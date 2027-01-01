@@ -36,7 +36,7 @@ struct EduPageURLSessionWire: EduPageWire {
         let cookies = HTTPCookie.cookies(withResponseHeaderFields: fields, for: request.url)
         return EduPageAnswer(status: http.statusCode, location: http.value(forHTTPHeaderField: "Location"),
                              cookies: Dictionary(cookies.map { ($0.name, EduPageSecret($0.value)) }, uniquingKeysWith: { _, last in last }),
-                             body: body)
+                             headers: fields.filter { $0.key.caseInsensitiveCompare("Set-Cookie") != .orderedSame }, body: body)
     }
 }
 

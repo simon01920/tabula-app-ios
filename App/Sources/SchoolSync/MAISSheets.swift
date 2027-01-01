@@ -596,7 +596,7 @@ final class MAISStudentModel {
                                                      session: model.steps.session, today: model.today, pause: model.pause)
             guard !Task.isCancelled else { return }
             let current = MAISConnection.StudentPart.filtered(read.snapshot, parts: Set(MAISConnection.Part.allCases), skipped: [])
-            let plan = try? SchoolSyncPlanner.plan(previous: nil, current: current, database: database, into: into, confirmed: true,
+            let plan = try? SchoolSyncPlanner.plan(previous: nil, current: current, database: database.forConnecting(current), into: into, confirmed: true,
                                                    today: model.today)
             model.read = read
             model.unmatched = Set(plan?.unmatchedSubjects.map(\.externalID) ?? [])
@@ -743,7 +743,7 @@ private struct MAISSignInPage: View {
                     #endif
                 } else if model.steps.owner == nil {
                     // Gone once the session is proved: the web view and its store are thrown away (S7).
-                    MAISSignInWebView(university: model.steps.university, onAddress: { model.address = $0 },
+                    SchoolSignInWebView(university: model.steps.university, onAddress: { model.address = $0 },
                                       onRefused: { elsewhere in
                                           model.problemKey = elsewhere == .signInElsewhere ? MAISProblem.otherSignInSite.l10nKey
                                               : "mais.signIn.elsewhere"

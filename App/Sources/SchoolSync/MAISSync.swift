@@ -156,7 +156,7 @@ final class MAISSync {
         guard !Task.isCancelled else { return nil }   // Cancel before applying: nothing is stored or applied
         guard model.database != nil else { return MAISProblem.refused.l10nKey }
         let (raw, plan) = applyIntoOwn(previous: nil, current: result.snapshot, into: result.into, matches: result.matches,
-                                       corrected: result.corrected, confirmed: true)
+                                       corrected: result.corrected, connecting: true, confirmed: true)
         guard CalendarLinkSync.result(of: raw) == .applied else { return Self.problem(raw).l10nKey }
         guard await model.flushForSync() else { return "mais.error.save" }
         // The session only now (L4): the owner was confirmed and the data is in. A refusing Keychain keeps it in memory.
@@ -406,6 +406,13 @@ final class MAISSync {
         return await exclusively { await self.performStudentRefresh(manual: true) }   // the grades part only
     }
 
+    /// After a restart `elsewhere` is empty: found again from the last answer when the page opens with that problem.
+    func locateElsewhere() {
+        guard elsewhere == nil, let part = connection.student, [.connectedElsewhere, .timetableDeleted].contains(part.status.problem),
+              let previous = part.previous, let database = model.database else { return }
+        elsewhere = SchoolSyncPlanner.connectedTimetable(previous: previous, current: previous, database: database)
+    }
+
     // MARK: Leaving
 
     /// Sign Out, offline and at once (S22): the session goes first. `deleteData`: the grades and exam dates from MAIS go too
@@ -457,13 +464,13 @@ final class MAISSync {
     /// connection keeps; they may differ from `matches`) and the change, with the same arguments. `corrected`: the school subjects
     /// whose match the student changed by hand, only in the run right after that change.
     private func applyIntoOwn(previous: SchoolSnapshot?, current: SchoolSnapshot, into: Timetable.ID, matches: [String: Subject.ID],
-                              corrected: Set<String> = [], confirmed: Bool) -> (raw: ApplyResult, plan: SchoolSyncPlan?) {
+                              corrected: Set<String> = [], connecting: Bool = false, confirmed: Bool) -> (raw: ApplyResult, plan: SchoolSyncPlan?) {
         let plan = model.database.flatMap {
-            try? SchoolSyncPlanner.plan(previous: previous, current: current, database: $0, into: into, matches: matches,
+            try? SchoolSyncPlanner.plan(previous: previous, current: current, database: connecting ? $0.forConnecting(current) : $0, into: into, matches: matches,
                                         corrected: corrected, confirmed: true, today: model.today)
         }
         let raw = model.apply(.applySchoolSync(previous: previous, current: current, into: into, matches: matches, corrected: corrected,
-                                               confirmed: confirmed, today: model.today))
+                                               connecting: connecting, confirmed: confirmed, today: model.today))
         if Self.problem(raw) != .refused, let database = model.database {
             // connectedElsewhere or a deleted timetable: where the items already are, for "Keep Syncing There".
             elsewhere = SchoolSyncPlanner.connectedTimetable(previous: previous, current: current, database: database)

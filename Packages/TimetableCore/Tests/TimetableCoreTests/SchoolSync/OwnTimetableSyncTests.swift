@@ -412,4 +412,21 @@ struct OwnTimetableSyncTests {
             }
         }
     }
+
+    /// New subjects of their own take the palette in order (not every second colour), also after a subject with a negative sortIndex.
+    @Test func newSubjectsTakeThePaletteInOrder() throws {
+        var db = Self.database
+        db.subjects = db.subjects.map { subject in
+            var subject = subject
+            subject.sortIndex = -5
+            return subject
+        }
+        let current = Self.snapshot([Self.grade("KX/NEW", 1), Self.grade("KQ/ONE", 1), Self.grade("KQ/TWO", 1)])
+        let (_, plan) = try Self.sync(nil, current, into: db)
+        let made = plan.subjects.sorted { ($0.sortIndex ?? 0) < ($1.sortIndex ?? 0) }
+        let palette = PalettePack.classic.colors.map(\.value)
+        #expect(made.map(\.sortIndex) == [-4, -3, -2])
+        #expect(made.map(\.color) == [-4, -3, -2].map { palette[LocalDate.floorMod($0, palette.count)] })
+        #expect(Set(made.map(\.color)).count == 3)
+    }
 }

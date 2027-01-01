@@ -256,6 +256,12 @@ public struct MAISStudentFlow: Sendable, CustomStringConvertible, CustomReflecta
             result.grades += carried
             let used = Set(carried.map(\.subjectID))
             result.addSubjects(previousSubjects.filter { used.contains($0.externalID) })
+            // Credits of a term not read stay too (RISKS #157): while not every term of the picker was read, a subject of the last answer
+            // with credits that no row of this run names is carried; with all read, a missing one was really dropped and goes.
+            if !access.terms.isSubset(of: termsRead) {
+                let named = Set(rows.map(\.subject.externalID))
+                result.addSubjects(previousSubjects.filter { $0.credits != nil && !named.contains($0.externalID) })
+            }
             result.addSubjects(calendar.subjects)
             return .done(result)
         case .done:

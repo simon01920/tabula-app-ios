@@ -30,6 +30,8 @@ final class AppServices {
     let edupage: EduPageSync
     /// The MAIS connection (SCHOOL_SYNC_MAIS.md); seed runs keep it in memory and talk to the made-up fixture university.
     let mais: MAISSync
+    /// The AIS connection (SCHOOL_SYNC_AIS.md); seed runs keep it in memory and talk to the made-up fixture universities.
+    let ais: AISSync
     #if TABULA_CLOUDKIT
     /// iCloud sync (Phase 6 S1); `nil` for seed runs. Only in paid builds (TABULA_CLOUDKIT, RISKS #34).
     let cloudSync: CloudSyncController?
@@ -52,14 +54,17 @@ final class AppServices {
             #if DEBUG
             edupage = EduPageSync(model: model, store: .inMemory, wire: EduPageFixtureWire())
             mais = MAISSync(model: model, store: .inMemory, wire: MAISFixtureWire(today: model.today), pause: .zero)
+            ais = AISSync(model: model, store: .inMemory, wire: AISFixtureWire(today: model.today, delay: .zero))
             #else
             mais = MAISSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
+            ais = AISSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
             edupage = EduPageSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
             #endif
         } else {
             calendarLinks = CalendarLinkSync(model: model, store: .live)
             edupage = EduPageSync(model: model, store: .live, wire: EduPageURLSessionWire())
             mais = MAISSync(model: model, store: .live, wire: EduPageURLSessionWire())   // the same bytes-only wire (S3)
+            ais = AISSync(model: model, store: .live, wire: EduPageURLSessionWire())
         }
         self.reminders = reminders
         notificationDelegate = NotificationResponseDelegate { action, delivered in

@@ -69,6 +69,12 @@ extension SchoolSnapshot {
             + (result.grades?.items.map(\.subjectID) ?? []) + (result.tasks?.items.compactMap(\.subjectID) ?? [])
             + (result.exams?.items.compactMap(\.subjectID) ?? []))
         result.addSubjects(previous.subjects.filter { used.contains($0.externalID) })
+        // Credits not read this time (a term not read, an unreadable cell) stay as the last answer had them.
+        let credits = Dictionary(previous.subjects.compactMap { subject in subject.credits.map { (subject.externalID, $0) } },
+                                 uniquingKeysWith: { first, _ in first })
+        for index in result.subjects.indices where result.subjects[index].credits == nil {
+            result.subjects[index].credits = credits[result.subjects[index].externalID]
+        }
         return result
     }
 
@@ -98,11 +104,14 @@ public struct SchoolSubject: Codable, Hashable, Sendable {
     public var externalID: String
     public var name: String
     public var shortName: String?
+    /// The course's credits and whether the student earned them; `nil` = not read (changes nothing, SCHOOL_SYNC §2).
+    public var credits: SubjectCredits?
 
-    public init(externalID: String, name: String, shortName: String? = nil) {
+    public init(externalID: String, name: String, shortName: String? = nil, credits: SubjectCredits? = nil) {
         self.externalID = externalID
         self.name = name
         self.shortName = shortName
+        self.credits = credits
     }
 }
 
