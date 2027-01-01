@@ -91,12 +91,61 @@
     <string name="absences_summary_missed" formatted="false">"Vymeškané hodiny"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Vlastný limit pre tento predmet"</string>
     <string name="absences_summary_remove" formatted="false">"Odstrániť"</string>
+    <string name="ais_confirm_footer" formatted="false">"Zobrazujú sa iba posledné číslice."</string>
+    <string name="ais_confirm_question" formatted="false">"Vaše študentské číslo"</string>
+    <string name="ais_confirm_studies" formatted="false">"Vyberte štúdium"</string>
     <string name="ais_error_notAllowed" formatted="false">"Tabula číta z tvojej univerzity len pevný zoznam stránok. Táto požiadavka v ňom nie je, preto sa nič neodoslalo."</string>
     <string name="ais_error_sessionExpired" formatted="false">"Tvoje prihlásenie do univerzitného systému skončilo. Prihlás sa znova."</string>
     <string name="ais_error_unavailable" formatted="false">"Systém tvojej univerzity práve neodpovedá. Skús to neskôr."</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"Systém tvojej univerzity odpovedal spôsobom, ktorý Tabula ešte nepozná. Nič sa nezmenilo."</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"Niektoré hodiny sú len v nepárnych alebo párnych týždňoch. Vyber, ktorý týždeň je nepárny."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Toto prihlásenie patrí inej osobe alebo inému štúdiu, než má toto prepojenie. Nič sa neimportovalo. Prihlás sa správnym účtom alebo pripoj nové štúdium ako nový rozvrh."</string>
+    <string name="ais_how_beta" formatted="false">"Beta: Tabula vznikla podľa toho, ako tieto systémy podľa dostupných informácií odpovedajú. Keď odpoveď nevie prečítať, nič nezmení a ponúkne hlásenie iba s názvami polí."</string>
+    <string name="ais_how_kept" formatted="false">"Uchováva sa iba v tomto iPhone: univerzita, vaše študentské číslo, vaše voľby a posledná odpoveď."</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabula iba číta: nikdy vás neprihlási na skúšku ani neodhlási a nič neodosiela. Univerzity sa pýta najviac 40-krát za minútu a rozvrh číta najviac raz za 15 minút."</string>
+    <string name="ais_how_signIn" formatted="false">"Prihlasujete sa na vlastnej stránke univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová iba počas behu aplikácie, alebo so zapnutým Zostať prihlásený v kľúčenke tohto iPhonu."</string>
+    <string name="ais_into_this" formatted="false">"Tento rozvrh"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"Pripojiť nové štúdium"</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula nie je spojená s vašou univerzitou ani s autormi systémov AiS2 a UIS."</string>
+    <string name="ais_offer_ais2" formatted="false">"Rozvrh, známky a termíny skúšok"</string>
+    <string name="ais_offer_uis" formatted="false">"Rozvrh"</string>
+    <string name="ais_part_timetable" formatted="false">"Rozvrh"</string>
+    <string name="ais_parts_title" formatted="false">"Čo synchronizovať"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="few">"%1$d známky bez kreditov vynechané"</item>
+        <item quantity="many">"%1$d známky bez kreditov vynechanej"</item>
+        <item quantity="one">"%1$d známka bez kreditov vynechaná"</item>
+        <item quantity="other">"%1$d známok bez kreditov vynechaných"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"Niektoré hodiny nemusia byť vaše: odpoveď obsahovala polia, ktoré Tabula ešte nepozná. Po pridaní ich skontrolujte."</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"Vaša univerzita posiela prihlásenie na inú stránku, ktorú Tabula zatiaľ neotvára. Nič sa tam neodoslalo."</string>
+    <string name="ais_problem_tooLarge" formatted="false">"Odpoveď univerzity bola príliš veľká. Nič sa nezmenilo."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"Rozvrh sa načítal pred pár minútami. Skúste to znova o 15 minút."</string>
+    <string name="ais_report_button" formatted="false">"Nahlásiť (bez osobných údajov)"</string>
+    <string name="ais_report_message" formatted="false">"Toto je celý obsah hlásenia: univerzita a názvy polí, ktoré Tabula nevedela prečítať. Žiadne mená, čísla, známky ani heslá. Nič sa neodošle, kým ho nezdieľate."</string>
+    <string name="ais_report_share" formatted="false">"Zdieľať"</string>
+    <string name="ais_report_title" formatted="false">"Hlásenie"</string>
+    <string name="ais_settings_connect" formatted="false">"Pripojiť univerzitu"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Váš rozvrh a na niektorých univerzitách aj známky a termíny skúšok, keď sa prihlásite na stránke svojej univerzity."</string>
+    <string name="ais_signIn_again" formatted="false">"Prihlásiť sa znova"</string>
+    <string name="ais_signIn_button" formatted="false">"Prihlásiť sa"</string>
+    <string name="ais_signIn_needed" formatted="false">"Prihláste sa, aby sa váš rozvrh naďalej aktualizoval."</string>
+    <string name="ais_signOut_delete" formatted="false">"Odhlásiť a vymazať hodiny, známky a termíny skúšok"</string>
+    <string name="ais_signOut_keep" formatted="false">"Odhlásiť a všetko ponechať"</string>
+    <string name="ais_signOut_message" formatted="false">"Ponechajte, čo už je vo vašich rozvrhoch, alebo vymažte, čo prišlo z univerzity. Vaše vlastné predmety a poznámky zostanú."</string>
+    <string name="ais_signOut_title" formatted="false">"Odhlásiť sa z univerzity?"</string>
+    <string name="ais_suspicious_title" formatted="false">"Použiť nové údaje z univerzity?"</string>
+    <string name="ais_title" formatted="false">"Vaša univerzita"</string>
+    <string name="ais_uis_later" formatted="false">"Iba čítanie. Známky a termíny skúšok na tejto univerzite zatiaľ nie sú k dispozícii."</string>
+    <string name="ais_unconfirmed" formatted="false">"Adresa tejto univerzity pri kontrole neodpovedala. Prihlásenie ešte nemusí fungovať."</string>
+    <string name="ais_weeks_answer" formatted="false">"Vybrať nepárny týždeň"</string>
+    <string name="ais_weeks_calendar" formatted="false">"Nepárne čísla kalendárnych týždňov"</string>
+    <string name="ais_weeks_footer" formatted="false">"Nie ste si istí? Pozrite si rozvrh svojej univerzity. V novom semestri sa Tabula spýta znova."</string>
+    <string name="ais_weeks_next" formatted="false">"Budúci týždeň je nepárny"</string>
+    <string name="ais_weeks_question" formatted="false">"Niektoré hodiny sú iba v nepárnych alebo iba v párnych týždňoch. Ktorý týždeň je nepárny?"</string>
+    <string name="ais_weeks_this" formatted="false">"Tento týždeň je nepárny"</string>
+    <string name="ais_weeks_title" formatted="false">"Nepárne a párne týždne"</string>
     <string name="alarm_button_done" formatted="false">"Hotovo"</string>
     <string name="alarm_button_snooze" formatted="false">"Odložiť"</string>
     <string name="alarm_button_stop" formatted="false">"Zastaviť"</string>
@@ -533,6 +582,9 @@
     <string name="editor_subject_color_custom" formatted="false">"Vlastná farba"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"Hodiny v tejto farbe dostanú tenký obrys, aby boli lepšie vidieť."</string>
     <string name="editor_subject_contrast_low" formatted="false">"Text na tejto farbe je zle čitateľný. Vyberte inú farbu."</string>
+    <string name="editor_subject_credits" formatted="false">"Kredity"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"Kredity získané"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"Pre predmety na vysokej škole. Inak nechajte prázdne."</string>
     <string name="editor_subject_defaults" formatted="false">"Predvolené pre nové hodiny"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"Nové hodiny tohto predmetu začnú s týmito hodnotami."</string>
     <string name="editor_subject_delete" formatted="false">"Odstrániť predmet"</string>
@@ -540,6 +592,7 @@
     <string name="editor_subject_delete_title" formatted="false">"Odstrániť tento predmet?"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"Ikona"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"Kredity musia byť číslo od 0 do 60."</string>
     <string name="editor_subject_issue_noName" formatted="false">"Zadajte názov."</string>
     <string name="editor_subject_name_prompt" formatted="false">"Názov predmetu"</string>
     <string name="editor_subject_palette" formatted="false">"Paleta"</string>
@@ -988,6 +1041,19 @@
         <item quantity="one">"%1$d známka"</item>
         <item quantity="other">"%1$d známok"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="few">"%1$d kredity"</item>
+        <item quantity="many">"%1$d kreditu"</item>
+        <item quantity="one">"%1$d kredit"</item>
+        <item quantity="other">"%1$d kreditov"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"Priemer vážený kreditmi"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s kreditu"</string>
+    <string name="grades_credits_earned" formatted="false">"Získané kredity"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"Získané"</string>
+    <string name="grades_credits_editHint" formatted="false">"Otvorí predmet na úpravu kreditov."</string>
+    <string name="grades_credits_leftOut" formatted="false">"Predmety bez kreditov sa nezapočítavajú."</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%1$s z %2$s"</string>
     <string name="grades_editor_date" formatted="false">"Dátum"</string>
     <string name="grades_editor_delete" formatted="false">"Odstrániť známku"</string>
     <string name="grades_editor_delete_title" formatted="false">"Odstrániť túto známku?"</string>
@@ -1009,6 +1075,7 @@
     <string name="grades_empty_title" formatted="false">"Zatiaľ žiadne známky"</string>
     <string name="grades_overall" formatted="false">"Celkový priemer"</string>
     <string name="grades_overall_footer" formatted="false">"Každý predmet má rovnakú váhu."</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"V celkovom priemere má každý predmet rovnakú váhu."</string>
     <string name="grades_period" formatted="false">"Obdobie"</string>
     <string name="grades_period_all" formatted="false">"Všetko"</string>
     <string name="grades_period_schoolYear" formatted="false">"Školský rok"</string>

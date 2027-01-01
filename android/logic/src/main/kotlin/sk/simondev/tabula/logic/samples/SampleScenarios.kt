@@ -8,6 +8,8 @@ import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.presets.OnboardingAnswers
 import sk.simondev.tabula.core.presets.OnboardingBuilder
+import sk.simondev.tabula.core.schedule.SubjectCredits
+import sk.simondev.tabula.core.schedule.withCredits
 import sk.simondev.tabula.core.support.SequentialIDGenerator
 import sk.simondev.tabula.core.support.TextValue
 import sk.simondev.tabula.core.study.StudySession
@@ -95,6 +97,7 @@ object SampleScenarios {
 /** One subject of a scenario. */
 data class SubjectSeed(
     val short: String, val name: String, val emoji: String, val teacher: String, val room: String? = null, val building: String? = null,
+    val credits: SubjectCredits? = null,
 )
 
 /** Collects a scenario's entities; every `new…` call draws its ID first and its timestamp second, like the Swift code. */
@@ -125,7 +128,7 @@ internal class ScenarioBuilder(namespace: Long, node: ULong, answers: Onboarding
             id = ids.next(), meta = onboardingMeta(), timetableID = timetable.id, name = seed.name, shortName = seed.short,
             color = colour.value, colorName = TextValue.Key(colour.nameKey), symbol = SubjectSymbol.Emoji(seed.emoji),
             defaultRoom = seed.room, defaultBuilding = seed.building, defaultTeacher = seed.teacher,
-        )
+        ).withCredits(seed.credits)
     }
 
     fun lesson(

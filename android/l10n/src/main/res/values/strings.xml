@@ -81,12 +81,59 @@
     <string name="absences_summary_missed" formatted="false">"Missed lessons"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Own allowance for this course"</string>
     <string name="absences_summary_remove" formatted="false">"Remove"</string>
+    <string name="ais_confirm_footer" formatted="false">"Only the last digits are shown."</string>
+    <string name="ais_confirm_question" formatted="false">"Your student number"</string>
+    <string name="ais_confirm_studies" formatted="false">"Choose your study"</string>
     <string name="ais_error_notAllowed" formatted="false">"Tabula reads only a fixed list of pages from your university. This request is not on it, so nothing was sent."</string>
     <string name="ais_error_sessionExpired" formatted="false">"Your university sign-in has ended. Sign in again."</string>
     <string name="ais_error_unavailable" formatted="false">"Your university's system is not answering right now. Try again later."</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"Your university's system answered in a way Tabula does not know yet. Nothing was changed."</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"Some lessons take place only in odd or even weeks. Choose which week is odd."</string>
     <string name="ais_error_wrongPerson" formatted="false">"You are signed in as another student or to another study than this connection. Nothing was imported. Sign in with the right account, or connect the new study as a new timetable."</string>
+    <string name="ais_how_beta" formatted="false">"Beta: Tabula was built from how these systems are known to answer. When it cannot read an answer, it changes nothing and offers a report with field names only."</string>
+    <string name="ais_how_kept" formatted="false">"Kept only on this iPhone: the university, your student number, your choices and the last answer."</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabula only reads: it never signs you up for an exam or off one and sends nothing. It asks your university at most 40 times a minute and reads the timetable at most every 15 minutes."</string>
+    <string name="ais_how_signIn" formatted="false">"You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or in the keychain of this iPhone with Stay Signed In."</string>
+    <string name="ais_into_this" formatted="false">"This Timetable"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"Connect the New Study"</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula is not affiliated with your university or with the makers of AiS2 and UIS."</string>
+    <string name="ais_offer_ais2" formatted="false">"Timetable, grades and exam dates"</string>
+    <string name="ais_offer_uis" formatted="false">"Timetable"</string>
+    <string name="ais_part_timetable" formatted="false">"Timetable"</string>
+    <string name="ais_parts_title" formatted="false">"What to Sync"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="one">"%1$d grade without credits left out"</item>
+        <item quantity="other">"%1$d grades without credits left out"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"Some lessons may not be yours: the answer had fields Tabula does not know yet. Check them after adding."</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"Your university sends the sign-in to another website, which Tabula does not open yet. Nothing was sent there."</string>
+    <string name="ais_problem_tooLarge" formatted="false">"Your university’s answer was too large. Nothing was changed."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"The timetable was read a few minutes ago. Try again in 15 minutes."</string>
+    <string name="ais_report_button" formatted="false">"Report (No Personal Data)"</string>
+    <string name="ais_report_message" formatted="false">"This is everything the report contains: the university and the names of the fields Tabula could not read. No names, numbers, grades or passwords. Nothing is sent unless you share it."</string>
+    <string name="ais_report_share" formatted="false">"Share"</string>
+    <string name="ais_report_title" formatted="false">"Report"</string>
+    <string name="ais_settings_connect" formatted="false">"Connect Your University"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Your timetable, and at some universities grades and exam dates, after you sign in on your university’s page."</string>
+    <string name="ais_signIn_again" formatted="false">"Sign In Again"</string>
+    <string name="ais_signIn_button" formatted="false">"Sign In"</string>
+    <string name="ais_signIn_needed" formatted="false">"Sign in to keep your timetable up to date."</string>
+    <string name="ais_signOut_delete" formatted="false">"Sign Out and Delete Lessons, Grades and Exam Dates"</string>
+    <string name="ais_signOut_keep" formatted="false">"Sign Out and Keep Everything"</string>
+    <string name="ais_signOut_message" formatted="false">"Keep what is already in your timetables, or delete what came from your university. Your own subjects and notes stay."</string>
+    <string name="ais_signOut_title" formatted="false">"Sign Out of Your University?"</string>
+    <string name="ais_suspicious_title" formatted="false">"Apply the new data from your university?"</string>
+    <string name="ais_title" formatted="false">"Your University"</string>
+    <string name="ais_uis_later" formatted="false">"Read only. Grades and exam dates are not available at this university yet."</string>
+    <string name="ais_unconfirmed" formatted="false">"This university’s address did not answer when it was checked. Signing in may not work yet."</string>
+    <string name="ais_weeks_answer" formatted="false">"Choose the Odd Week"</string>
+    <string name="ais_weeks_calendar" formatted="false">"Odd Calendar Week Numbers"</string>
+    <string name="ais_weeks_footer" formatted="false">"Not sure? Check your university’s timetable. Tabula asks again in a new term."</string>
+    <string name="ais_weeks_next" formatted="false">"Next Week Is Odd"</string>
+    <string name="ais_weeks_question" formatted="false">"Some lessons take place only in odd or only in even weeks. Which week is odd?"</string>
+    <string name="ais_weeks_this" formatted="false">"This Week Is Odd"</string>
+    <string name="ais_weeks_title" formatted="false">"Odd and Even Weeks"</string>
     <string name="alarm_button_done" formatted="false">"Done"</string>
     <string name="alarm_button_snooze" formatted="false">"Snooze"</string>
     <string name="alarm_button_stop" formatted="false">"Stop"</string>
@@ -489,6 +536,9 @@
     <string name="editor_subject_color_custom" formatted="false">"Custom color"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"Lessons in this color get a thin outline so they stand out."</string>
     <string name="editor_subject_contrast_low" formatted="false">"The text on this color is hard to read. Choose a different color."</string>
+    <string name="editor_subject_credits" formatted="false">"Credits"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"Credits earned"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"For university courses. Leave empty otherwise."</string>
     <string name="editor_subject_defaults" formatted="false">"Defaults for new lessons"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"New lessons of this subject start with these values."</string>
     <string name="editor_subject_delete" formatted="false">"Delete Subject"</string>
@@ -496,6 +546,7 @@
     <string name="editor_subject_delete_title" formatted="false">"Delete this subject?"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"Icon"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"Credits must be a number from 0 to 60."</string>
     <string name="editor_subject_issue_noName" formatted="false">"Enter a name."</string>
     <string name="editor_subject_name_prompt" formatted="false">"Subject name"</string>
     <string name="editor_subject_palette" formatted="false">"Palette"</string>
@@ -920,6 +971,17 @@
         <item quantity="one">"%1$d grade"</item>
         <item quantity="other">"%1$d grades"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="one">"%1$d credit"</item>
+        <item quantity="other">"%1$d credits"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"Credit-weighted average"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s credits"</string>
+    <string name="grades_credits_earned" formatted="false">"Credits earned"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"Earned"</string>
+    <string name="grades_credits_editHint" formatted="false">"Opens the subject to change its credits."</string>
+    <string name="grades_credits_leftOut" formatted="false">"Subjects without credits are left out."</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%1$s of %2$s"</string>
     <string name="grades_editor_date" formatted="false">"Date"</string>
     <string name="grades_editor_delete" formatted="false">"Delete Grade"</string>
     <string name="grades_editor_delete_title" formatted="false">"Delete this grade?"</string>
@@ -941,6 +1003,7 @@
     <string name="grades_empty_title" formatted="false">"No Grades Yet"</string>
     <string name="grades_overall" formatted="false">"Overall Average"</string>
     <string name="grades_overall_footer" formatted="false">"Every subject counts the same."</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"In the overall average every subject counts the same."</string>
     <string name="grades_period" formatted="false">"Period"</string>
     <string name="grades_period_all" formatted="false">"All"</string>
     <string name="grades_period_schoolYear" formatted="false">"School Year"</string>

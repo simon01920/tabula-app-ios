@@ -76,12 +76,58 @@
     <string name="absences_summary_missed" formatted="false">"缺课记录"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"此课程单独设置上限"</string>
     <string name="absences_summary_remove" formatted="false">"移除"</string>
+    <string name="ais_confirm_footer" formatted="false">"仅显示最后几位数字。"</string>
+    <string name="ais_confirm_question" formatted="false">"你的学号"</string>
+    <string name="ais_confirm_studies" formatted="false">"选择你的专业"</string>
     <string name="ais_error_notAllowed" formatted="false">"Tabula 只读取你学校系统中固定列表里的页面。此请求不在列表中，因此没有发送任何内容。"</string>
     <string name="ais_error_sessionExpired" formatted="false">"你在学校系统的登录已失效。请重新登录。"</string>
     <string name="ais_error_unavailable" formatted="false">"你学校的系统暂时没有响应。请稍后再试。"</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"你学校的系统返回了 Tabula 尚不认识的内容。未作任何更改。"</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"部分课程只在单周或双周上。请选择哪一周是单周。"</string>
     <string name="ais_error_wrongPerson" formatted="false">"你登录的是另一名学生或另一个学业，与此连接不符。未导入任何内容。请用正确的账户登录，或将新学业作为新课表连接。"</string>
+    <string name="ais_how_beta" formatted="false">"测试版：Tabula 依据这些系统已知的回复方式构建。无法读取回复时，它不做任何更改，并提供只含字段名称的报告。"</string>
+    <string name="ais_how_kept" formatted="false">"仅保存在此 iPhone 上：大学、你的学号、你的选择和最后一次回复。"</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabula 只读取：从不为你报名或退选考试，也不发送任何内容。每分钟最多询问大学 40 次，课表最多每 15 分钟读取一次。"</string>
+    <string name="ais_how_signIn" formatted="false">"你在大学自己的页面上登录；Tabula 永远看不到你的密码。登录状态只在 Tabula 运行时保留，或在打开“保持登录”时保存在此 iPhone 的钥匙串中。"</string>
+    <string name="ais_into_this" formatted="false">"此课表"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"连接新的专业"</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula 与你的大学以及 AiS2 和 UIS 的开发者无关。"</string>
+    <string name="ais_offer_ais2" formatted="false">"课表、成绩和考试日期"</string>
+    <string name="ais_offer_uis" formatted="false">"课表"</string>
+    <string name="ais_part_timetable" formatted="false">"课表"</string>
+    <string name="ais_parts_title" formatted="false">"同步内容"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="other">"已略过 %1$d 个无学分的成绩"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"部分课程可能不是你的：回复中含有 Tabula 尚不认识的字段。添加后请检查。"</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"你的大学把登录转到了另一个网站，Tabula 暂不打开该网站。未向其发送任何内容。"</string>
+    <string name="ais_problem_tooLarge" formatted="false">"大学的回复太大，未做任何更改。"</string>
+    <string name="ais_problem_tooSoon" formatted="false">"课表几分钟前刚读取过，请 15 分钟后再试。"</string>
+    <string name="ais_report_button" formatted="false">"报告（不含个人数据）"</string>
+    <string name="ais_report_message" formatted="false">"报告只包含以下内容：大学名称和 Tabula 无法读取的字段名称。不含姓名、编号、成绩或密码。除非你分享，否则不会发送任何内容。"</string>
+    <string name="ais_report_share" formatted="false">"分享"</string>
+    <string name="ais_report_title" formatted="false">"报告"</string>
+    <string name="ais_settings_connect" formatted="false">"连接你的大学"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"在大学页面登录后，可同步你的课表，部分大学还可同步成绩和考试日期。"</string>
+    <string name="ais_signIn_again" formatted="false">"重新登录"</string>
+    <string name="ais_signIn_button" formatted="false">"登录"</string>
+    <string name="ais_signIn_needed" formatted="false">"登录以保持课表更新。"</string>
+    <string name="ais_signOut_delete" formatted="false">"退出并删除课程、成绩和考试日期"</string>
+    <string name="ais_signOut_keep" formatted="false">"退出并全部保留"</string>
+    <string name="ais_signOut_message" formatted="false">"保留课表中已有的内容，或删除来自大学的内容。你自己的科目和笔记会保留。"</string>
+    <string name="ais_signOut_title" formatted="false">"要退出大学登录吗？"</string>
+    <string name="ais_suspicious_title" formatted="false">"要应用大学的新数据吗？"</string>
+    <string name="ais_title" formatted="false">"你的大学"</string>
+    <string name="ais_uis_later" formatted="false">"只读。该大学暂不提供成绩和考试日期。"</string>
+    <string name="ais_unconfirmed" formatted="false">"检查时该大学的地址没有响应，登录可能暂时无法使用。"</string>
+    <string name="ais_weeks_answer" formatted="false">"选择单周"</string>
+    <string name="ais_weeks_calendar" formatted="false">"日历周数为奇数"</string>
+    <string name="ais_weeks_footer" formatted="false">"不确定？请查看大学的课表。新学期 Tabula 会再次询问。"</string>
+    <string name="ais_weeks_next" formatted="false">"下周是单周"</string>
+    <string name="ais_weeks_question" formatted="false">"有些课只在单周或只在双周上。哪一周是单周？"</string>
+    <string name="ais_weeks_this" formatted="false">"本周是单周"</string>
+    <string name="ais_weeks_title" formatted="false">"单周和双周"</string>
     <string name="alarm_button_done" formatted="false">"完成"</string>
     <string name="alarm_button_snooze" formatted="false">"稍后提醒"</string>
     <string name="alarm_button_stop" formatted="false">"停止"</string>
@@ -467,6 +513,9 @@
     <string name="editor_subject_color_custom" formatted="false">"自定颜色"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"此颜色的课程会带有细轮廓，以便更醒目。"</string>
     <string name="editor_subject_contrast_low" formatted="false">"此颜色上的文字不易阅读。请选择其他颜色。"</string>
+    <string name="editor_subject_credits" formatted="false">"学分"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"已获得学分"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"用于大学课程。否则请留空。"</string>
     <string name="editor_subject_defaults" formatted="false">"新课程的默认值"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"此科目的新课程将以这些值开始。"</string>
     <string name="editor_subject_delete" formatted="false">"删除科目"</string>
@@ -474,6 +523,7 @@
     <string name="editor_subject_delete_title" formatted="false">"删除这个科目？"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"图标"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"学分必须是 0 到 60 之间的数字。"</string>
     <string name="editor_subject_issue_noName" formatted="false">"请输入名称。"</string>
     <string name="editor_subject_name_prompt" formatted="false">"科目名称"</string>
     <string name="editor_subject_palette" formatted="false">"调色板"</string>
@@ -886,6 +936,16 @@
     <plurals name="grades_count">
         <item quantity="other">"%1$d 个成绩"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="other">"%1$d 学分"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"学分加权平均"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s 学分"</string>
+    <string name="grades_credits_earned" formatted="false">"已获学分"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"已获得"</string>
+    <string name="grades_credits_editHint" formatted="false">"打开科目以更改学分。"</string>
+    <string name="grades_credits_leftOut" formatted="false">"没有学分的科目不计入。"</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%1$s / %2$s"</string>
     <string name="grades_editor_date" formatted="false">"日期"</string>
     <string name="grades_editor_delete" formatted="false">"删除成绩"</string>
     <string name="grades_editor_delete_title" formatted="false">"要删除这个成绩吗？"</string>
@@ -907,6 +967,7 @@
     <string name="grades_empty_title" formatted="false">"还没有成绩"</string>
     <string name="grades_overall" formatted="false">"总平均分"</string>
     <string name="grades_overall_footer" formatted="false">"每个科目权重相同。"</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"在总平均中，每个科目的权重相同。"</string>
     <string name="grades_period" formatted="false">"时间范围"</string>
     <string name="grades_period_all" formatted="false">"全部"</string>
     <string name="grades_period_schoolYear" formatted="false">"本学年"</string>

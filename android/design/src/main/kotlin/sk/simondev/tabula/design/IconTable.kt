@@ -52,6 +52,7 @@ internal val iconTable: Map<String, Int> = mapOf(
     "checkmark" to R.drawable.ic_checkmark,
     "checkmark.circle" to R.drawable.ic_checkmark_circle,
     "checkmark.circle.fill" to R.drawable.ic_checkmark_circle_fill,
+    "checkmark.seal" to R.drawable.ic_checkmark_seal,
     "chevron.backward" to R.drawable.ic_chevron_backward,
     "chevron.down" to R.drawable.ic_chevron_down,
     "chevron.forward" to R.drawable.ic_chevron_forward,

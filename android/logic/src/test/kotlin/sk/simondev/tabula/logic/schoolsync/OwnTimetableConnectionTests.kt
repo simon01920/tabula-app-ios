@@ -5,6 +5,8 @@ import sk.simondev.tabula.core.*
 import sk.simondev.tabula.core.Fixture.date
 import sk.simondev.tabula.core.calendar.LocalDateRange
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.SubjectCredits
+import sk.simondev.tabula.core.schedule.credits
 import sk.simondev.tabula.core.schoolsync.*
 import sk.simondev.tabula.core.sync.BackupRestore
 import sk.simondev.tabula.core.theme.ColorValue
@@ -159,5 +161,17 @@ class OwnTimetableConnectionTests {
         failsWith(SchoolSyncError.TimetableDeleted) { plan(a, inB) }
         connected(inB) shouldBe b
         plan(b, inB).isEmpty shouldBe true
+    }
+
+    /** Sign Out with Delete removes a subject the sync made only for its credits; connecting again brings it back, with them (Swift: `CreditsConnectionTests`). */
+    @Test fun creditsOnlySubjectComesBackOnConnectingAgain() {
+        val current = snapshot.copy(subjects = snapshot.subjects + SchoolSubject("code:KX/ONL", "Len kredity", credits = SubjectCredits(300)))
+        fun TabulaDatabase.made() = subjects.first { it.id == id<Subject>("subject", "code:KX/ONL") }
+        val connected = sync(null, a, database, current)
+        connected.made().credits shouldBe SubjectCredits(300)
+        val deleted = sync(current, a, connected, removal)
+        deleted.made().isDeleted shouldBe true
+        val again = apply(DatabaseMutation.applySchoolSyncInto(a, null, current, isConnecting = true, confirmed = true, today = today), deleted).made()
+        again.isDeleted to again.credits shouldBe (false to SubjectCredits(300))
     }
 }

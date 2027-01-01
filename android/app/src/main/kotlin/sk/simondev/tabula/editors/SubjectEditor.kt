@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,6 +31,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.core.entitlements.ProFeature
 import sk.simondev.tabula.core.model.*
@@ -54,7 +57,7 @@ fun SubjectEditorView(subjectID: EntityID<Subject>?, timetableID: EntityID<Timet
     val newID = remember { SystemIDGenerator().next<Subject>() }
     val database = model.database
     val draft = database?.let {
-        if (subjectID != null) it.subjects.firstOrNull { s -> s.id == subjectID && !s.isDeleted }?.let(SubjectDraft::of)
+        if (subjectID != null) it.subjects.firstOrNull { s -> s.id == subjectID && !s.isDeleted }?.let { s -> SubjectDraft.of(s, model.formatter) }
         else model.timetable(timetableID)?.let { timetable ->
             val used = it.subjects.filter { s -> !s.isDeleted && s.timetableID == timetable.id }.map(Subject::color)
             SubjectDraft.new(newID, timetable, timetable.palettePackID ?: model.settings.palettePackID, used)
@@ -109,6 +112,14 @@ private fun SubjectFormContent(draft: SubjectDraft, edit: ((SubjectDraft) -> Sub
         LabeledTextField(l10n("editor.field.building"), draft.defaultBuilding, { text -> edit { it.copy(defaultBuilding = text) } })
         LabeledTextField(l10n("editor.field.teacher"), draft.defaultTeacher, { text -> edit { it.copy(defaultTeacher = text) } })
         LabeledTextField(l10n("editor.field.notes"), draft.notes, { text -> edit { it.copy(notes = text) } }, keepsLineBreaks = true)
+    }
+    // STUDENT_TOOLS §7: university courses; empty for everyone else.
+    Section(footer = l10n(if (SubjectDraft.Issue.badCredits in draft.issues) SubjectDraft.Issue.badCredits.l10nKey else "editor.subject.credits.footer")) {
+        LabeledTextField(
+            l10n("editor.subject.credits"), draft.creditsText, { text -> edit { it.copy(creditsText = text) } },
+            keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+        )
+        if (draft.hasCredits) Toggle(l10n("editor.subject.credits.earned"), draft.creditsEarned, { on -> edit { it.copy(creditsEarned = on) } }, TallRow)
     }
     if (!draft.isNew) {
         Section(footerContent = if (deleteFailed) ({ Text(l10n("editor.error.failed"), color = Color.red) }) else null) {

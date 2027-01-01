@@ -235,10 +235,12 @@ fun TapRow(
     role: Role? = Role.Button,
     insets: PaddingValues = RowInsets,
     onLongClick: (() -> Unit)? = null,
+    /** What a tap does, read by TalkBack. */
+    hint: String? = null,
     content: @Composable () -> Unit,
 ) {
     val source = remember { MutableInteractionSource() }
-    val click = if (onLongClick == null) Modifier.clickable(source, PressHighlight as Indication, enabled, role = role, onClick = onClick)
+    val click = if (onLongClick == null) Modifier.clickable(source, PressHighlight as Indication, enabled, hint, role, onClick)
         else Modifier.longClickable(source, enabled, role, onClick, onLongClick)
     Box(
         modifier.listRowInsets().fillMaxWidth().then(click).heightIn(min = 52.dp).padding(insets),

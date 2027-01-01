@@ -86,12 +86,60 @@
     <string name="absences_summary_missed" formatted="false">"Propušteni časovi"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Sopstvena granica za ovaj predmet"</string>
     <string name="absences_summary_remove" formatted="false">"Ukloni"</string>
+    <string name="ais_confirm_footer" formatted="false">"Prikazane su samo poslednje cifre."</string>
+    <string name="ais_confirm_question" formatted="false">"Tvoj broj indeksa"</string>
+    <string name="ais_confirm_studies" formatted="false">"Izaberi studije"</string>
     <string name="ais_error_notAllowed" formatted="false">"Tabula čita sa tvog univerziteta samo utvrđen spisak stranica. Ovaj zahtev nije na njemu, pa ništa nije poslato."</string>
     <string name="ais_error_sessionExpired" formatted="false">"Tvoja prijava na univerzitetski sistem je istekla. Prijavi se ponovo."</string>
     <string name="ais_error_unavailable" formatted="false">"Sistem tvog univerziteta trenutno ne odgovara. Pokušaj ponovo kasnije."</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"Sistem tvog univerziteta je odgovorio na način koji Tabula još ne poznaje. Ništa nije promenjeno."</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"Neki časovi se održavaju samo neparnim ili parnim nedeljama. Izaberi koja nedelja je neparna."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Prijavljen si kao drugi student ili na druge studije nego što ima ova veza. Ništa nije uvezeno. Prijavi se pravim nalogom ili poveži nove studije kao novi raspored."</string>
+    <string name="ais_how_beta" formatted="false">"Beta: Tabula je napravljena prema poznatom načinu na koji ovi sistemi odgovaraju. Kad ne može da pročita odgovor, ništa ne menja i nudi prijavu samo sa nazivima polja."</string>
+    <string name="ais_how_kept" formatted="false">"Čuva se samo na ovom iPhone-u: univerzitet, tvoj broj indeksa, tvoji izbori i poslednji odgovor."</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabula samo čita: nikad te ne prijavljuje na ispit niti odjavljuje i ništa ne šalje. Pita univerzitet najviše 40 puta u minuti i čita raspored najviše na 15 minuta."</string>
+    <string name="ais_how_signIn" formatted="false">"Prijavljuješ se na stranici svog univerziteta; Tabula nikad ne vidi tvoju lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom Ostani prijavljen u privesku ključeva ovog iPhone-a."</string>
+    <string name="ais_into_this" formatted="false">"Ovaj raspored"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"Poveži nove studije"</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula nije povezana sa tvojim univerzitetom ni sa autorima sistema AiS2 i UIS."</string>
+    <string name="ais_offer_ais2" formatted="false">"Raspored, ocene i termini ispita"</string>
+    <string name="ais_offer_uis" formatted="false">"Raspored"</string>
+    <string name="ais_part_timetable" formatted="false">"Raspored"</string>
+    <string name="ais_parts_title" formatted="false">"Šta se sinhronizuje"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="few">"Izostavljene %1$d ocene bez kredita"</item>
+        <item quantity="one">"Izostavljena %1$d ocena bez kredita"</item>
+        <item quantity="other">"Izostavljeno %1$d ocena bez kredita"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"Neki časovi možda nisu tvoji: odgovor je sadržao polja koja Tabula još ne poznaje. Proveri ih posle dodavanja."</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"Tvoj univerzitet šalje prijavu na drugi sajt, koji Tabula još ne otvara. Ništa nije poslato tamo."</string>
+    <string name="ais_problem_tooLarge" formatted="false">"Odgovor univerziteta je bio prevelik. Ništa nije promenjeno."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"Raspored je učitan pre nekoliko minuta. Pokušaj ponovo za 15 minuta."</string>
+    <string name="ais_report_button" formatted="false">"Prijavi (bez ličnih podataka)"</string>
+    <string name="ais_report_message" formatted="false">"Ovo je ceo sadržaj prijave: univerzitet i nazivi polja koja Tabula nije mogla da pročita. Bez imena, brojeva, ocena i lozinki. Ništa se ne šalje dok je ne podeliš."</string>
+    <string name="ais_report_share" formatted="false">"Podeli"</string>
+    <string name="ais_report_title" formatted="false">"Prijava"</string>
+    <string name="ais_settings_connect" formatted="false">"Poveži svoj univerzitet"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Tvoj raspored, a na nekim univerzitetima i ocene i termini ispita, kada se prijaviš na stranici svog univerziteta."</string>
+    <string name="ais_signIn_again" formatted="false">"Prijavi se ponovo"</string>
+    <string name="ais_signIn_button" formatted="false">"Prijavi se"</string>
+    <string name="ais_signIn_needed" formatted="false">"Prijavi se da bi raspored ostao ažuran."</string>
+    <string name="ais_signOut_delete" formatted="false">"Odjavi se i obriši časove, ocene i termine ispita"</string>
+    <string name="ais_signOut_keep" formatted="false">"Odjavi se i zadrži sve"</string>
+    <string name="ais_signOut_message" formatted="false">"Zadrži ono što je već u tvojim rasporedima ili obriši ono što je stiglo sa univerziteta. Tvoji predmeti i beleške ostaju."</string>
+    <string name="ais_signOut_title" formatted="false">"Odjaviti se sa univerziteta?"</string>
+    <string name="ais_suspicious_title" formatted="false">"Primeniti nove podatke sa univerziteta?"</string>
+    <string name="ais_title" formatted="false">"Tvoj univerzitet"</string>
+    <string name="ais_uis_later" formatted="false">"Samo čitanje. Ocene i termini ispita još nisu dostupni na ovom univerzitetu."</string>
+    <string name="ais_unconfirmed" formatted="false">"Adresa ovog univerziteta nije odgovorila pri proveri. Prijava možda još ne radi."</string>
+    <string name="ais_weeks_answer" formatted="false">"Izaberi neparnu nedelju"</string>
+    <string name="ais_weeks_calendar" formatted="false">"Neparni brojevi nedelja u kalendaru"</string>
+    <string name="ais_weeks_footer" formatted="false">"Nisi siguran? Pogledaj raspored univerziteta. U novom semestru Tabula će ponovo pitati."</string>
+    <string name="ais_weeks_next" formatted="false">"Sledeća nedelja je neparna"</string>
+    <string name="ais_weeks_question" formatted="false">"Neki časovi su samo u neparnim ili samo u parnim nedeljama. Koja nedelja je neparna?"</string>
+    <string name="ais_weeks_this" formatted="false">"Ova nedelja je neparna"</string>
+    <string name="ais_weeks_title" formatted="false">"Neparne i parne nedelje"</string>
     <string name="alarm_button_done" formatted="false">"Gotovo"</string>
     <string name="alarm_button_snooze" formatted="false">"Odloži"</string>
     <string name="alarm_button_stop" formatted="false">"Zaustavi"</string>
@@ -511,6 +559,9 @@
     <string name="editor_subject_color_custom" formatted="false">"Posebna boja"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"Časovi u ovoj boji dobijaju tanak okvir da bi se isticali."</string>
     <string name="editor_subject_contrast_low" formatted="false">"Tekst na ovoj boji teško se čita. Izaberite drugu boju."</string>
+    <string name="editor_subject_credits" formatted="false">"ESPB bodovi"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"ESPB bodovi osvojeni"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"Za fakultetske predmete. Inače ostavite prazno."</string>
     <string name="editor_subject_defaults" formatted="false">"Podrazumevano za nove časove"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"Novi časovi ovog predmeta počinju sa ovim vrednostima."</string>
     <string name="editor_subject_delete" formatted="false">"Obriši predmet"</string>
@@ -518,6 +569,7 @@
     <string name="editor_subject_delete_title" formatted="false">"Obrisati ovaj predmet?"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"Ikona"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"ESPB bodovi moraju biti broj od 0 do 60."</string>
     <string name="editor_subject_issue_noName" formatted="false">"Unesite naziv."</string>
     <string name="editor_subject_name_prompt" formatted="false">"Naziv predmeta"</string>
     <string name="editor_subject_palette" formatted="false">"Paleta"</string>
@@ -954,6 +1006,18 @@
         <item quantity="one">"%1$d ocena"</item>
         <item quantity="other">"%1$d ocena"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="few">"%1$d ESPB"</item>
+        <item quantity="one">"%1$d ESPB"</item>
+        <item quantity="other">"%1$d ESPB"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"Prosek ponderisan ESPB bodovima"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s ESPB"</string>
+    <string name="grades_credits_earned" formatted="false">"Osvojeni ESPB bodovi"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"Osvojeno"</string>
+    <string name="grades_credits_editHint" formatted="false">"Otvara predmet radi izmene ESPB bodova."</string>
+    <string name="grades_credits_leftOut" formatted="false">"Predmeti bez ESPB bodova se ne računaju."</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%1$s od %2$s"</string>
     <string name="grades_editor_date" formatted="false">"Datum"</string>
     <string name="grades_editor_delete" formatted="false">"Obriši ocenu"</string>
     <string name="grades_editor_delete_title" formatted="false">"Obrisati ovu ocenu?"</string>
@@ -975,6 +1039,7 @@
     <string name="grades_empty_title" formatted="false">"Još nema ocena"</string>
     <string name="grades_overall" formatted="false">"Ukupni prosek"</string>
     <string name="grades_overall_footer" formatted="false">"Svaki predmet se računa jednako."</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"U ukupnom proseku svaki predmet ima istu težinu."</string>
     <string name="grades_period" formatted="false">"Period"</string>
     <string name="grades_period_all" formatted="false">"Sve"</string>
     <string name="grades_period_schoolYear" formatted="false">"Školska godina"</string>

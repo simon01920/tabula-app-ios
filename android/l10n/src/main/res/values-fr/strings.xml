@@ -81,12 +81,59 @@
     <string name="absences_summary_missed" formatted="false">"Cours manqués"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Limite propre à ce cours"</string>
     <string name="absences_summary_remove" formatted="false">"Retirer"</string>
+    <string name="ais_confirm_footer" formatted="false">"Seuls les derniers chiffres sont affichés."</string>
+    <string name="ais_confirm_question" formatted="false">"Ton numéro d’étudiant"</string>
+    <string name="ais_confirm_studies" formatted="false">"Choisis ton cursus"</string>
     <string name="ais_error_notAllowed" formatted="false">"Tabula ne lit qu’une liste fixe de pages de ton université. Cette requête n’y figure pas, donc rien n’a été envoyé."</string>
     <string name="ais_error_sessionExpired" formatted="false">"Ta connexion au système de l’université a expiré. Reconnecte-toi."</string>
     <string name="ais_error_unavailable" formatted="false">"Le système de ton université ne répond pas pour le moment. Réessaie plus tard."</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"Le système de ton université a répondu d’une manière que Tabula ne connaît pas encore. Rien n’a été modifié."</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"Certains cours n’ont lieu que les semaines impaires ou paires. Choisis quelle semaine est impaire."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Tu es connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connecte-toi avec le bon compte ou ajoute le nouveau cursus comme nouvel emploi du temps."</string>
+    <string name="ais_how_beta" formatted="false">"Bêta : Tabula a été conçu d’après la façon connue dont ces systèmes répondent. S’il ne peut pas lire une réponse, il ne change rien et propose un signalement avec seulement les noms des champs."</string>
+    <string name="ais_how_kept" formatted="false">"Gardé seulement sur cet iPhone : l’université, ton numéro d’étudiant, tes choix et la dernière réponse."</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabula ne fait que lire : il ne t’inscrit ni ne te désinscrit jamais d’un examen et n’envoie rien. Il interroge ton université au plus 40 fois par minute et lit l’emploi du temps au plus toutes les 15 minutes."</string>
+    <string name="ais_how_signIn" formatted="false">"Tu te connectes sur la page de ton université ; Tabula ne voit jamais ton mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou dans le trousseau de cet iPhone avec Rester connecté."</string>
+    <string name="ais_into_this" formatted="false">"Cet emploi du temps"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"Connecter le nouveau cursus"</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula n’est affilié ni à ton université ni aux créateurs d’AiS2 et d’UIS."</string>
+    <string name="ais_offer_ais2" formatted="false">"Emploi du temps, notes et dates d’examen"</string>
+    <string name="ais_offer_uis" formatted="false">"Emploi du temps"</string>
+    <string name="ais_part_timetable" formatted="false">"Emploi du temps"</string>
+    <string name="ais_parts_title" formatted="false">"Quoi synchroniser"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="one">"%1$d note sans crédits ignorée"</item>
+        <item quantity="other">"%1$d notes sans crédits ignorées"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"Certains cours ne sont peut-être pas les tiens : la réponse contenait des champs que Tabula ne connaît pas encore. Vérifie-les après l’ajout."</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"Ton université envoie la connexion vers un autre site, que Tabula n’ouvre pas encore. Rien n’y a été envoyé."</string>
+    <string name="ais_problem_tooLarge" formatted="false">"La réponse de l’université était trop volumineuse. Rien n’a été modifié."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"L’emploi du temps a été lu il y a quelques minutes. Réessaie dans 15 minutes."</string>
+    <string name="ais_report_button" formatted="false">"Signaler (sans données personnelles)"</string>
+    <string name="ais_report_message" formatted="false">"Voici tout le contenu du signalement : l’université et les noms des champs que Tabula n’a pas pu lire. Aucun nom, numéro, note ni mot de passe. Rien n’est envoyé tant que tu ne le partages pas."</string>
+    <string name="ais_report_share" formatted="false">"Partager"</string>
+    <string name="ais_report_title" formatted="false">"Signalement"</string>
+    <string name="ais_settings_connect" formatted="false">"Connecter ton université"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Ton emploi du temps et, dans certaines universités, les notes et dates d’examen, après connexion sur la page de ton université."</string>
+    <string name="ais_signIn_again" formatted="false">"Se reconnecter"</string>
+    <string name="ais_signIn_button" formatted="false">"Se connecter"</string>
+    <string name="ais_signIn_needed" formatted="false">"Connecte-toi pour garder ton emploi du temps à jour."</string>
+    <string name="ais_signOut_delete" formatted="false">"Se déconnecter et supprimer cours, notes et dates d’examen"</string>
+    <string name="ais_signOut_keep" formatted="false">"Se déconnecter et tout garder"</string>
+    <string name="ais_signOut_message" formatted="false">"Garde ce qui est déjà dans tes emplois du temps, ou supprime ce qui vient de l’université. Tes propres matières et notes restent."</string>
+    <string name="ais_signOut_title" formatted="false">"Se déconnecter de l’université ?"</string>
+    <string name="ais_suspicious_title" formatted="false">"Appliquer les nouvelles données de l’université ?"</string>
+    <string name="ais_title" formatted="false">"Ton université"</string>
+    <string name="ais_uis_later" formatted="false">"Lecture seule. Les notes et dates d’examen ne sont pas encore disponibles dans cette université."</string>
+    <string name="ais_unconfirmed" formatted="false">"L’adresse de cette université n’a pas répondu lors de la vérification. La connexion peut ne pas encore fonctionner."</string>
+    <string name="ais_weeks_answer" formatted="false">"Choisir la semaine impaire"</string>
+    <string name="ais_weeks_calendar" formatted="false">"Numéros de semaine impairs"</string>
+    <string name="ais_weeks_footer" formatted="false">"Pas sûr ? Regarde l’emploi du temps de ton université. Tabula redemande au nouveau semestre."</string>
+    <string name="ais_weeks_next" formatted="false">"La semaine prochaine est impaire"</string>
+    <string name="ais_weeks_question" formatted="false">"Certains cours ont lieu seulement les semaines impaires ou seulement les semaines paires. Quelle semaine est impaire ?"</string>
+    <string name="ais_weeks_this" formatted="false">"Cette semaine est impaire"</string>
+    <string name="ais_weeks_title" formatted="false">"Semaines impaires et paires"</string>
     <string name="alarm_button_done" formatted="false">"Terminé"</string>
     <string name="alarm_button_snooze" formatted="false">"Répéter"</string>
     <string name="alarm_button_stop" formatted="false">"Arrêter"</string>
@@ -489,6 +536,9 @@
     <string name="editor_subject_color_custom" formatted="false">"Couleur personnalisée"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"Les cours de cette couleur reçoivent un fin contour pour bien ressortir."</string>
     <string name="editor_subject_contrast_low" formatted="false">"Le texte sur cette couleur est difficile à lire. Choisissez une autre couleur."</string>
+    <string name="editor_subject_credits" formatted="false">"Crédits"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"Crédits obtenus"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"Pour les cours universitaires. Sinon, laissez vide."</string>
     <string name="editor_subject_defaults" formatted="false">"Valeurs par défaut des nouveaux cours"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"Les nouveaux cours de cette matière démarrent avec ces valeurs."</string>
     <string name="editor_subject_delete" formatted="false">"Supprimer la matière"</string>
@@ -496,6 +546,7 @@
     <string name="editor_subject_delete_title" formatted="false">"Supprimer cette matière ?"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"Icône"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"Les crédits doivent être un nombre de 0 à 60."</string>
     <string name="editor_subject_issue_noName" formatted="false">"Saisissez un nom."</string>
     <string name="editor_subject_name_prompt" formatted="false">"Nom de la matière"</string>
     <string name="editor_subject_palette" formatted="false">"Palette"</string>
@@ -920,6 +971,17 @@
         <item quantity="one">"%1$d note"</item>
         <item quantity="other">"%1$d notes"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="one">"%1$d crédit"</item>
+        <item quantity="other">"%1$d crédits"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"Moyenne pondérée par les crédits"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s crédits"</string>
+    <string name="grades_credits_earned" formatted="false">"Crédits obtenus"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"Obtenus"</string>
+    <string name="grades_credits_editHint" formatted="false">"Ouvre la matière pour modifier ses crédits."</string>
+    <string name="grades_credits_leftOut" formatted="false">"Les matières sans crédits ne sont pas comptées."</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%1$s sur %2$s"</string>
     <string name="grades_editor_date" formatted="false">"Date"</string>
     <string name="grades_editor_delete" formatted="false">"Supprimer la note"</string>
     <string name="grades_editor_delete_title" formatted="false">"Supprimer cette note ?"</string>
@@ -941,6 +1003,7 @@
     <string name="grades_empty_title" formatted="false">"Aucune note"</string>
     <string name="grades_overall" formatted="false">"Moyenne générale"</string>
     <string name="grades_overall_footer" formatted="false">"Chaque matière compte autant."</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"Dans la moyenne générale, chaque matière compte autant."</string>
     <string name="grades_period" formatted="false">"Période"</string>
     <string name="grades_period_all" formatted="false">"Tout"</string>
     <string name="grades_period_schoolYear" formatted="false">"Année scolaire"</string>

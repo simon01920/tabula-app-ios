@@ -126,3 +126,11 @@ same on Android, and in addition:
 - [ ] G7 Mark an exam done before its day: its open sessions stay. Mark it done on or after the day: they go.
 - [ ] G8 Change a planned exam's subject or move it earlier: the sessions follow; those on or after the new day go.
 - [ ] G6 TalkBack on the Grades page and the revision rows: each row is one sentence; tick and delete work from its actions.
+- [ ] C1 Credits, normal (university timetable): "Credit-weighted average" under the average, card "Credits earned 9 of 25" with its bar, rows with "6 credits" and, when
+      earned, a seal with the word. Secondary timetable: nothing about credits anywhere.
+- [ ] C2 Subject editor, Credits (after the defaults): "7,5" and "7.5" both save; "Credits earned" appears only with a number; "61" shows the error and Save is off;
+      emptying the field removes the credits. The credits row on a subject's grade page opens this editor.
+- [ ] C3 Delete every grade: the Grades page still shows the card. 200 % text, dark mode, German and Japanese: nothing is cut.
+- [ ] C4 TalkBack: the card is one sentence ("Credits earned, 9 of 25"), a row ends with "6 credits, Earned", the credits row says what a tap does.
+- [ ] C5 MAIS (real account): the university's credits are on your own subjects, earned after A to E or a completion. Change one by hand, refresh: it stays. Choose another
+      subject for a school subject: its credits move along. Sign Out with Delete clears only what MAIS wrote.

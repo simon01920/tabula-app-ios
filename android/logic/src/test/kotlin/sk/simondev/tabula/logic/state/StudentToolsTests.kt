@@ -369,3 +369,45 @@ class ReminderTargetTests {
         TabulaJSON.decode(PlannedNotification, json) shouldBe old
     }
 }
+
+/** Credits on the grade pages. */
+class CreditsUITests {
+    private val university = SampleScenarios.university()
+    private fun subject(short: String) = university.subjects.first { it.shortName == short }
+
+    @Test fun cardAverageAndRows() {
+        val id = university.timetables[0].id
+        val model = GradesModel.make(university, id, today, renderer(), GradePeriod.all)
+        // 6 + 5 + 6 + 5 + 3 credits, PROG and AP earned; PS has grades but no credits.
+        model.credits shouldBe GradesModel.Credits("9 of 25", 9.0 / 25.0)
+        // (6 × 78 + 5 × 91.5 + 6 × 92.67 + 5 × 84) / 22 = 86.43; the normal average is unchanged.
+        model.creditAverageText to model.creditAverageLeavesOut shouldBe ("86.43" to true)
+        val plain = GradesModel.make(database, database.timetables[0].id, today, renderer())
+        expect(plain.credits == null && plain.creditAverageText == null && !plain.creditAverageLeavesOut && plain.rows.all { it.creditsText == null })
+        val prog = model.rows.first { it.subject.shortName == "PROG" }
+        expect(prog.creditsText == "6 credits" && prog.creditsEarned && prog.accessibilityLabel.endsWith("6 credits, Earned"))
+        val ma = model.rows.first { it.subject.shortName == "MA" }
+        expect(ma.creditsText == "6 credits" && !ma.creditsEarned)
+        val page = SubjectGradesModel.make(university, subject("PROG"), GradePeriod.all, today, renderer(tag("de-DE")))
+        page.creditsText to page.creditsEarned shouldBe ("6 credits" to true) // English catalog; the number format is German
+        // Only credits, no grades: the card still shows.
+        expect(GradesModel.make(university.copy(grades = emptyList()), id, today, renderer()).showsList)
+    }
+
+    @Test fun decimalCreditsAndTheEditorRow() {
+        val math = subject("MA").withCredits(SubjectCredits(750))
+        fun text(locale: Locale) = SubjectGradesModel.make(university, math, GradePeriod.all, today, renderer(locale)).creditsText
+        listOf("en-GB", "de-DE").map { text(tag(it)) } shouldBe listOf("7.5 credits", "7,5 credits")
+        val draft = SubjectDraft.of(math, renderer(tag("de-DE")).formatter)
+        expect(draft.creditsText == "7,5" && draft.hasCredits && !draft.creditsEarned && draft.issues.isEmpty())
+        draft.copy(creditsEarned = true).makeSubject()?.credits shouldBe SubjectCredits(750, true)
+        draft.copy(creditsText = "7.5").makeSubject()?.credits shouldBe SubjectCredits(750) // comma and point
+        draft.copy(creditsText = "61").let { it.issues to it.canSave } shouldBe (listOf(SubjectDraft.Issue.badCredits) to false)
+        draft.copy(creditsText = " ", creditsEarned = true).let { empty ->
+            expect(empty.issues.isEmpty())
+            empty.makeSubject()!!.let { it.creditsHundredths to it.creditsEarned } shouldBe (null to null)
+        }
+        SubjectDraft.of(subject("PS")).creditsText shouldBe ""
+        SubjectDraft.of(math).makeSubject()?.credits shouldBe SubjectCredits(750) // without a formatter nothing is lost
+    }
+}

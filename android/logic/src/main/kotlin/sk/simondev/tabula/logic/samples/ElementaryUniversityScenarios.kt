@@ -7,6 +7,7 @@ import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.calendar.Weekday.*
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.presets.OnboardingAnswers
+import sk.simondev.tabula.core.schedule.SubjectCredits
 import sk.simondev.tabula.core.schedule.WeekParity
 import sk.simondev.tabula.core.support.next
 import sk.simondev.tabula.logic.samples.SampleScenarios.d
@@ -73,14 +74,15 @@ fun SampleScenarios.university(): TabulaDatabase {
     val b = ScenarioBuilder(
         0x7AB0_0E10, 0x0E10uL, answers, bootstrapContext.date(d(2026, 9, 18), t(20)), bootstrapContext.date(d(2026, 10, 12), t(21)),
     )
+    // Credits (STUDENT_TOOLS §7): two courses already earned; "PS" has none, so the credit-weighted average says it leaves one out.
     b.addSubjects(
         listOf(
-            SubjectSeed("MA", "Matematická analýza", "📈", "doc. RNDr. Kováč, PhD.", building = "FIIT"),
-            SubjectSeed("LA", "Lineárna algebra", "🧮", "Mgr. Pekárová, PhD.", building = "FIIT"),
-            SubjectSeed("PROG", "Procedurálne programovanie", "💻", "Ing. Tomko, PhD.", building = "FIIT"),
-            SubjectSeed("DBS", "Databázové systémy", "🗄️", "doc. Ing. Lacko, PhD.", building = "FIIT"),
+            SubjectSeed("MA", "Matematická analýza", "📈", "doc. RNDr. Kováč, PhD.", building = "FIIT", credits = SubjectCredits(600)),
+            SubjectSeed("LA", "Lineárna algebra", "🧮", "Mgr. Pekárová, PhD.", building = "FIIT", credits = SubjectCredits(500)),
+            SubjectSeed("PROG", "Procedurálne programovanie", "💻", "Ing. Tomko, PhD.", building = "FIIT", credits = SubjectCredits(600, earned = true)),
+            SubjectSeed("DBS", "Databázové systémy", "🗄️", "doc. Ing. Lacko, PhD.", building = "FIIT", credits = SubjectCredits(500)),
             SubjectSeed("PS", "Pravdepodobnosť a štatistika", "📊", "RNDr. Ďurišová, PhD.", building = "FIIT"),
-            SubjectSeed("AP", "Akademické písanie", "✍️", "Mgr. Rybárová", building = "FIIT"),
+            SubjectSeed("AP", "Akademické písanie", "✍️", "Mgr. Rybárová", building = "FIIT", credits = SubjectCredits(300, earned = true)),
         ),
         colourStep = 2,
     )

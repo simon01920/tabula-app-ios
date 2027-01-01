@@ -76,12 +76,58 @@
     <string name="absences_summary_missed" formatted="false">"欠席した授業"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"この科目だけの上限"</string>
     <string name="absences_summary_remove" formatted="false">"削除"</string>
+    <string name="ais_confirm_footer" formatted="false">"末尾の数字のみ表示されます。"</string>
+    <string name="ais_confirm_question" formatted="false">"学籍番号"</string>
+    <string name="ais_confirm_studies" formatted="false">"課程を選択"</string>
     <string name="ais_error_notAllowed" formatted="false">"Tabula は大学から決められたページだけを読み込みます。このリクエストはその一覧にないため、何も送信していません。"</string>
     <string name="ais_error_sessionExpired" formatted="false">"大学システムへのサインインが切れました。もう一度サインインしてください。"</string>
     <string name="ais_error_unavailable" formatted="false">"大学のシステムが現在応答していません。あとでもう一度お試しください。"</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"大学のシステムから Tabula がまだ知らない形式の応答がありました。何も変更していません。"</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"奇数週または偶数週だけの授業があります。どの週が奇数週か選んでください。"</string>
     <string name="ais_error_wrongPerson" formatted="false">"この接続とは別の学生、または別の課程でサインインしています。何も取り込んでいません。正しいアカウントでサインインするか、新しい課程を新しい時間割として接続してください。"</string>
+    <string name="ais_how_beta" formatted="false">"ベータ版：Tabulaはこれらのシステムの既知の応答に基づいて作られています。回答を読めない場合は何も変更せず、項目名だけの報告を提案します。"</string>
+    <string name="ais_how_kept" formatted="false">"このiPhoneにのみ保存：大学、学籍番号、選択内容、最後の回答。"</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabulaは読み取るだけです。試験の登録や取り消しは一切せず、何も送信しません。大学への問い合わせは1分に最大40回、時間割の読み込みは最短15分ごとです。"</string>
+    <string name="ais_how_signIn" formatted="false">"大学のページでサインインします。Tabulaがパスワードを見ることはありません。サインインはTabulaの実行中だけ、または「サインインしたまま」がオンのときはこのiPhoneのキーチェーンに保持されます。"</string>
+    <string name="ais_into_this" formatted="false">"この時間割"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"新しい課程を接続"</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabulaはあなたの大学、AiS2およびUISの開発元とは関係ありません。"</string>
+    <string name="ais_offer_ais2" formatted="false">"時間割、成績、試験日"</string>
+    <string name="ais_offer_uis" formatted="false">"時間割"</string>
+    <string name="ais_part_timetable" formatted="false">"時間割"</string>
+    <string name="ais_parts_title" formatted="false">"同期する項目"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="other">"単位のない成績%1$d件を除外"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"一部の授業はあなたのものではない可能性があります。Tabulaがまだ知らない項目が回答に含まれていました。追加後に確認してください。"</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"大学がサインインを別のサイトに送っていますが、Tabulaはまだそれを開きません。そこには何も送信されていません。"</string>
+    <string name="ais_problem_tooLarge" formatted="false">"大学の回答が大きすぎました。何も変更されていません。"</string>
+    <string name="ais_problem_tooSoon" formatted="false">"時間割は数分前に読み込まれました。15分後にもう一度お試しください。"</string>
+    <string name="ais_report_button" formatted="false">"報告（個人データなし）"</string>
+    <string name="ais_report_message" formatted="false">"報告に含まれるのはこれだけです：大学名と、Tabulaが読めなかった項目の名前。名前、番号、成績、パスワードは含まれません。共有するまで何も送信されません。"</string>
+    <string name="ais_report_share" formatted="false">"共有"</string>
+    <string name="ais_report_title" formatted="false">"報告"</string>
+    <string name="ais_settings_connect" formatted="false">"大学を接続"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"大学のページでサインインすると、時間割と、一部の大学では成績と試験日も取り込めます。"</string>
+    <string name="ais_signIn_again" formatted="false">"もう一度サインイン"</string>
+    <string name="ais_signIn_button" formatted="false">"サインイン"</string>
+    <string name="ais_signIn_needed" formatted="false">"時間割を最新に保つにはサインインしてください。"</string>
+    <string name="ais_signOut_delete" formatted="false">"サインアウトして授業、成績、試験日を削除"</string>
+    <string name="ais_signOut_keep" formatted="false">"サインアウトしてすべて残す"</string>
+    <string name="ais_signOut_message" formatted="false">"時間割にあるものを残すか、大学から取り込んだものを削除できます。自分の科目とメモは残ります。"</string>
+    <string name="ais_signOut_title" formatted="false">"大学からサインアウトしますか？"</string>
+    <string name="ais_suspicious_title" formatted="false">"大学の新しいデータを適用しますか？"</string>
+    <string name="ais_title" formatted="false">"あなたの大学"</string>
+    <string name="ais_uis_later" formatted="false">"読み取りのみ。この大学では成績と試験日はまだ利用できません。"</string>
+    <string name="ais_unconfirmed" formatted="false">"確認時にこの大学のアドレスから応答がありませんでした。サインインはまだできない可能性があります。"</string>
+    <string name="ais_weeks_answer" formatted="false">"奇数週を選択"</string>
+    <string name="ais_weeks_calendar" formatted="false">"暦の週番号が奇数"</string>
+    <string name="ais_weeks_footer" formatted="false">"わからない場合は大学の時間割を確認してください。新学期にもう一度尋ねます。"</string>
+    <string name="ais_weeks_next" formatted="false">"来週が奇数週"</string>
+    <string name="ais_weeks_question" formatted="false">"奇数週だけ、または偶数週だけの授業があります。どの週が奇数週ですか？"</string>
+    <string name="ais_weeks_this" formatted="false">"今週が奇数週"</string>
+    <string name="ais_weeks_title" formatted="false">"奇数週と偶数週"</string>
     <string name="alarm_button_done" formatted="false">"完了"</string>
     <string name="alarm_button_snooze" formatted="false">"スヌーズ"</string>
     <string name="alarm_button_stop" formatted="false">"停止"</string>
@@ -467,6 +513,9 @@
     <string name="editor_subject_color_custom" formatted="false">"カスタムカラー"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"この色の授業は、見分けやすいように細い枠線が付きます。"</string>
     <string name="editor_subject_contrast_low" formatted="false">"この色の上の文字は読みにくくなります。別の色を選んでください。"</string>
+    <string name="editor_subject_credits" formatted="false">"単位"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"単位取得済み"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"大学の科目用です。それ以外は空欄のままにしてください。"</string>
     <string name="editor_subject_defaults" formatted="false">"新しい授業の初期値"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"この科目の新しい授業は、これらの値で始まります。"</string>
     <string name="editor_subject_delete" formatted="false">"科目を削除"</string>
@@ -474,6 +523,7 @@
     <string name="editor_subject_delete_title" formatted="false">"この科目を削除しますか？"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"アイコン"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"単位は0〜60の数字で入力してください。"</string>
     <string name="editor_subject_issue_noName" formatted="false">"名前を入力してください。"</string>
     <string name="editor_subject_name_prompt" formatted="false">"科目名"</string>
     <string name="editor_subject_palette" formatted="false">"パレット"</string>
@@ -886,6 +936,16 @@
     <plurals name="grades_count">
         <item quantity="other">"成績%1$d件"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="other">"%1$d単位"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"単位加重平均"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s単位"</string>
+    <string name="grades_credits_earned" formatted="false">"取得単位"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"取得済み"</string>
+    <string name="grades_credits_editHint" formatted="false">"科目を開いて単位を変更します。"</string>
+    <string name="grades_credits_leftOut" formatted="false">"単位のない科目は含まれません。"</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%2$s中%1$s"</string>
     <string name="grades_editor_date" formatted="false">"日付"</string>
     <string name="grades_editor_delete" formatted="false">"成績を削除"</string>
     <string name="grades_editor_delete_title" formatted="false">"この成績を削除しますか？"</string>
@@ -907,6 +967,7 @@
     <string name="grades_empty_title" formatted="false">"成績はまだありません"</string>
     <string name="grades_overall" formatted="false">"全体の平均"</string>
     <string name="grades_overall_footer" formatted="false">"どの科目も同じ重みで計算します。"</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"全体の平均では、すべての科目が同じ重みです。"</string>
     <string name="grades_period" formatted="false">"期間"</string>
     <string name="grades_period_all" formatted="false">"すべて"</string>
     <string name="grades_period_schoolYear" formatted="false">"年度"</string>

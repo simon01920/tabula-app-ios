@@ -16,6 +16,7 @@ import sk.simondev.tabula.appshell.LocalLayoutWidth
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schedule.GradePeriod
 import sk.simondev.tabula.design.*
+import sk.simondev.tabula.editors.SubjectEditorView
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.grades.GradeEditorTarget
 import sk.simondev.tabula.grades.GradeEditorView
@@ -52,6 +53,8 @@ sealed interface ExamsSheet {
     data class Exam(val target: ExamEditorTarget) : ExamsSheet
     data class Grade(val target: GradeEditorTarget) : ExamsSheet
     data class Plan(val id: EntityID<sk.simondev.tabula.core.model.Exam>) : ExamsSheet
+    /** The subject editor (credits on the grade subject page). */
+    data class Subject(val id: EntityID<sk.simondev.tabula.core.model.Subject>) : ExamsSheet
 }
 
 @Composable
@@ -59,6 +62,7 @@ fun ExamsSheetView(sheet: ExamsSheet) = when (sheet) {
     is ExamsSheet.Exam -> ExamEditorView(sheet.target)
     is ExamsSheet.Grade -> GradeEditorView(sheet.target)
     is ExamsSheet.Plan -> StudyPlanSheet(sheet.id)
+    is ExamsSheet.Subject -> SubjectEditorView(sheet.id)
 }
 
 /** [initialPath]: pages to open on appearing (screenshot routes). */

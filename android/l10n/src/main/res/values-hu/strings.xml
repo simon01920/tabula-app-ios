@@ -81,12 +81,59 @@
     <string name="absences_summary_missed" formatted="false">"Kihagyott órák"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Saját keret ehhez a tárgyhoz"</string>
     <string name="absences_summary_remove" formatted="false">"Eltávolítás"</string>
+    <string name="ais_confirm_footer" formatted="false">"Csak az utolsó számjegyek látszanak."</string>
+    <string name="ais_confirm_question" formatted="false">"A hallgatói azonosítód"</string>
+    <string name="ais_confirm_studies" formatted="false">"Válaszd ki a képzésed"</string>
     <string name="ais_error_notAllowed" formatted="false">"A Tabula csak egy rögzített oldallistát olvas az egyetemed rendszeréből. Ez a kérés nincs rajta, ezért semmi sem lett elküldve."</string>
     <string name="ais_error_sessionExpired" formatted="false">"Az egyetemi bejelentkezésed lejárt. Jelentkezz be újra."</string>
     <string name="ais_error_unavailable" formatted="false">"Az egyetemed rendszere most nem válaszol. Próbáld újra később."</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"Az egyetemed rendszere olyan választ adott, amelyet a Tabula még nem ismer. Semmi sem változott."</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"Egyes órák csak páratlan vagy páros heteken vannak. Válaszd ki, melyik hét páratlan."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Egy másik hallgatóként vagy egy másik képzésbe vagy bejelentkezve, mint ami ehhez a kapcsolathoz tartozik. Semmi sem lett importálva. Jelentkezz be a megfelelő fiókkal, vagy kapcsold az új képzést új órarendként."</string>
+    <string name="ais_how_beta" formatted="false">"Béta: a Tabula aszerint készült, ahogy ezek a rendszerek ismereteink szerint válaszolnak. Ha egy választ nem tud elolvasni, semmit sem változtat, és csak mezőneveket tartalmazó jelentést kínál."</string>
+    <string name="ais_how_kept" formatted="false">"Csak ezen az iPhone-on tárolva: az egyetem, a hallgatói azonosítód, a választásaid és az utolsó válasz."</string>
+    <string name="ais_how_readOnly" formatted="false">"A Tabula csak olvas: sosem jelentkeztet vizsgára vagy le róla, és semmit sem küld. Percenként legfeljebb 40-szer kérdezi az egyetemet, és legfeljebb 15 percenként olvassa az órarendet."</string>
+    <string name="ais_how_signIn" formatted="false">"Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a Bejelentkezve maradás beállítással ennek az iPhone-nak a kulcskarikáján."</string>
+    <string name="ais_into_this" formatted="false">"Ez az órarend"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"Új képzés csatlakoztatása"</string>
+    <string name="ais_notAffiliated" formatted="false">"A Tabula nem kapcsolódik az egyetemedhez, sem az AiS2 és az UIS készítőihez."</string>
+    <string name="ais_offer_ais2" formatted="false">"Órarend, jegyek és vizsgaidőpontok"</string>
+    <string name="ais_offer_uis" formatted="false">"Órarend"</string>
+    <string name="ais_part_timetable" formatted="false">"Órarend"</string>
+    <string name="ais_parts_title" formatted="false">"Mit szinkronizáljon"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="one">"%1$d kredit nélküli jegy kihagyva"</item>
+        <item quantity="other">"%1$d kredit nélküli jegy kihagyva"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"Lehet, hogy néhány óra nem a tiéd: a válaszban a Tabula által még nem ismert mezők voltak. Hozzáadás után ellenőrizd őket."</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"Az egyetemed egy másik webhelyre küldi a bejelentkezést, amelyet a Tabula még nem nyit meg. Oda semmi sem ment el."</string>
+    <string name="ais_problem_tooLarge" formatted="false">"Az egyetem válasza túl nagy volt. Semmi sem változott."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"Az órarendet pár perce olvasta be. Próbáld újra 15 perc múlva."</string>
+    <string name="ais_report_button" formatted="false">"Jelentés (személyes adatok nélkül)"</string>
+    <string name="ais_report_message" formatted="false">"A jelentés csak ennyit tartalmaz: az egyetemet és azoknak a mezőknek a nevét, amelyeket a Tabula nem tudott elolvasni. Nincs benne név, szám, jegy vagy jelszó. Semmi sem megy el, amíg meg nem osztod."</string>
+    <string name="ais_report_share" formatted="false">"Megosztás"</string>
+    <string name="ais_report_title" formatted="false">"Jelentés"</string>
+    <string name="ais_settings_connect" formatted="false">"Egyetem csatlakoztatása"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Az órarended, és egyes egyetemeken a jegyek és vizsgaidőpontok is, miután bejelentkeztél az egyetemed oldalán."</string>
+    <string name="ais_signIn_again" formatted="false">"Bejelentkezés újra"</string>
+    <string name="ais_signIn_button" formatted="false">"Bejelentkezés"</string>
+    <string name="ais_signIn_needed" formatted="false">"Jelentkezz be, hogy az órarended naprakész maradjon."</string>
+    <string name="ais_signOut_delete" formatted="false">"Kijelentkezés, órák, jegyek és vizsgaidőpontok törlése"</string>
+    <string name="ais_signOut_keep" formatted="false">"Kijelentkezés, minden marad"</string>
+    <string name="ais_signOut_message" formatted="false">"Megtarthatod, ami már az órarendjeidben van, vagy törölheted, ami az egyetemről jött. A saját tantárgyaid és jegyzeteid maradnak."</string>
+    <string name="ais_signOut_title" formatted="false">"Kijelentkezel az egyetemről?"</string>
+    <string name="ais_suspicious_title" formatted="false">"Alkalmazod az egyetem új adatait?"</string>
+    <string name="ais_title" formatted="false">"Az egyetemed"</string>
+    <string name="ais_uis_later" formatted="false">"Csak olvasás. Jegyek és vizsgaidőpontok ezen az egyetemen még nem érhetők el."</string>
+    <string name="ais_unconfirmed" formatted="false">"Az egyetem címe nem válaszolt az ellenőrzéskor. Lehet, hogy a bejelentkezés még nem működik."</string>
+    <string name="ais_weeks_answer" formatted="false">"Páratlan hét kiválasztása"</string>
+    <string name="ais_weeks_calendar" formatted="false">"Páratlan naptári hetek"</string>
+    <string name="ais_weeks_footer" formatted="false">"Nem vagy biztos benne? Nézd meg az egyetem órarendjét. Új félévben a Tabula újra megkérdezi."</string>
+    <string name="ais_weeks_next" formatted="false">"A jövő hét páratlan"</string>
+    <string name="ais_weeks_question" formatted="false">"Egyes órák csak páratlan vagy csak páros heteken vannak. Melyik hét páratlan?"</string>
+    <string name="ais_weeks_this" formatted="false">"Ez a hét páratlan"</string>
+    <string name="ais_weeks_title" formatted="false">"Páratlan és páros hetek"</string>
     <string name="alarm_button_done" formatted="false">"Kész"</string>
     <string name="alarm_button_snooze" formatted="false">"Szundi"</string>
     <string name="alarm_button_stop" formatted="false">"Leállítás"</string>
@@ -489,6 +536,9 @@
     <string name="editor_subject_color_custom" formatted="false">"Egyéni szín"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"Az ilyen színű órák vékony keretet kapnak, hogy jól látszódjanak."</string>
     <string name="editor_subject_contrast_low" formatted="false">"A szöveg ezen a színen nehezen olvasható. Válassz másik színt."</string>
+    <string name="editor_subject_credits" formatted="false">"Kredit"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"Kredit megszerezve"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"Egyetemi tárgyakhoz. Egyébként hagyja üresen."</string>
     <string name="editor_subject_defaults" formatted="false">"Alapértékek új órákhoz"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"A tantárgy új órái ezekkel az értékekkel indulnak."</string>
     <string name="editor_subject_delete" formatted="false">"Tantárgy törlése"</string>
@@ -496,6 +546,7 @@
     <string name="editor_subject_delete_title" formatted="false">"Törlöd ezt a tantárgyat?"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"Ikon"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"A kredit 0 és 60 közötti szám lehet."</string>
     <string name="editor_subject_issue_noName" formatted="false">"Adj meg egy nevet."</string>
     <string name="editor_subject_name_prompt" formatted="false">"Tantárgy neve"</string>
     <string name="editor_subject_palette" formatted="false">"Paletta"</string>
@@ -920,6 +971,17 @@
         <item quantity="one">"%1$d jegy"</item>
         <item quantity="other">"%1$d jegy"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="one">"%1$d kredit"</item>
+        <item quantity="other">"%1$d kredit"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"Kreditekkel súlyozott átlag"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s kredit"</string>
+    <string name="grades_credits_earned" formatted="false">"Megszerzett kreditek"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"Megszerezve"</string>
+    <string name="grades_credits_editHint" formatted="false">"Megnyitja a tárgyat a kreditek módosításához."</string>
+    <string name="grades_credits_leftOut" formatted="false">"A kredit nélküli tárgyak nem számítanak bele."</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%1$s / %2$s"</string>
     <string name="grades_editor_date" formatted="false">"Dátum"</string>
     <string name="grades_editor_delete" formatted="false">"Jegy törlése"</string>
     <string name="grades_editor_delete_title" formatted="false">"Törlöd ezt a jegyet?"</string>
@@ -941,6 +1003,7 @@
     <string name="grades_empty_title" formatted="false">"Még nincsenek jegyek"</string>
     <string name="grades_overall" formatted="false">"Összesített átlag"</string>
     <string name="grades_overall_footer" formatted="false">"Minden tantárgy egyformán számít."</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"Az összesített átlagban minden tárgy egyformán számít."</string>
     <string name="grades_period" formatted="false">"Időszak"</string>
     <string name="grades_period_all" formatted="false">"Összes"</string>
     <string name="grades_period_schoolYear" formatted="false">"Tanév"</string>

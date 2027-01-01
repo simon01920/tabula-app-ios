@@ -1,6 +1,7 @@
 package sk.simondev.tabula.grades
 
 import androidx.compose.runtime.Composable
+import sk.simondev.tabula.editors.SubjectEditorView
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.exams.ExamsPage
 import sk.simondev.tabula.exams.ExamsRootView
@@ -19,6 +20,7 @@ object GradesRoutes : RouteProvider {
         AppRoute("grades", RoutePlacement.TabRoot(AppTab.exams)) { ExamsRootView(initialPath = listOf(ExamsPage.Grades)) },
         AppRoute("grades.subject", RoutePlacement.TabRoot(AppTab.exams)) { GradeSubjectRouteView() },
         AppRoute("grades.editor", RoutePlacement.Sheet(AppTab.exams)) { GradeEditorRouteView() },
+        AppRoute("grades.subject-editor", RoutePlacement.Sheet(AppTab.exams)) { SubjectEditorView(sample(appModel)?.first?.subject) },
     )
 }
 

@@ -17,6 +17,7 @@ object L10nTable {
         "absences.line.count" to 0,
         "absences.line.missed" to 0,
         "absences.line.used" to 1,
+        "ais.preview.leftOut" to 0,
         "conflict.overlap" to 0,
         "editor.bell.breakLine" to 0,
         "editor.bell.schedule.inUse" to 0,
@@ -46,6 +47,7 @@ object L10nTable {
         "exams.when.daysAgo" to 0,
         "exams.when.inDays" to 0,
         "grades.count" to 0,
+        "grades.credits" to 0,
         "holidays.add" to 0,
         "import.calendar.notice.allDay" to 0,
         "import.calendar.notice.overMidnight" to 0,
@@ -192,12 +194,56 @@ object L10nTable {
         m["absences.summary.missed"] = R.string.absences_summary_missed
         m["absences.summary.ownAllowance"] = R.string.absences_summary_ownAllowance
         m["absences.summary.remove"] = R.string.absences_summary_remove
+        m["ais.confirm.footer"] = R.string.ais_confirm_footer
+        m["ais.confirm.question"] = R.string.ais_confirm_question
+        m["ais.confirm.studies"] = R.string.ais_confirm_studies
         m["ais.error.notAllowed"] = R.string.ais_error_notAllowed
         m["ais.error.sessionExpired"] = R.string.ais_error_sessionExpired
         m["ais.error.unavailable"] = R.string.ais_error_unavailable
         m["ais.error.unexpectedAnswer"] = R.string.ais_error_unexpectedAnswer
         m["ais.error.weekParityNeeded"] = R.string.ais_error_weekParityNeeded
         m["ais.error.wrongPerson"] = R.string.ais_error_wrongPerson
+        m["ais.how.beta"] = R.string.ais_how_beta
+        m["ais.how.kept"] = R.string.ais_how_kept
+        m["ais.how.readOnly"] = R.string.ais_how_readOnly
+        m["ais.how.signIn"] = R.string.ais_how_signIn
+        m["ais.into.this"] = R.string.ais_into_this
+        m["ais.name"] = R.string.ais_name
+        m["ais.newStudy"] = R.string.ais_newStudy
+        m["ais.notAffiliated"] = R.string.ais_notAffiliated
+        m["ais.offer.ais2"] = R.string.ais_offer_ais2
+        m["ais.offer.uis"] = R.string.ais_offer_uis
+        m["ais.part.timetable"] = R.string.ais_part_timetable
+        m["ais.parts.title"] = R.string.ais_parts_title
+        m["ais.preview.leftOut"] = R.plurals.ais_preview_leftOut
+        m["ais.preview.uncertain"] = R.string.ais_preview_uncertain
+        m["ais.problem.otherSignInSite"] = R.string.ais_problem_otherSignInSite
+        m["ais.problem.tooLarge"] = R.string.ais_problem_tooLarge
+        m["ais.problem.tooSoon"] = R.string.ais_problem_tooSoon
+        m["ais.report.button"] = R.string.ais_report_button
+        m["ais.report.message"] = R.string.ais_report_message
+        m["ais.report.share"] = R.string.ais_report_share
+        m["ais.report.title"] = R.string.ais_report_title
+        m["ais.settings.connect"] = R.string.ais_settings_connect
+        m["ais.settings.empty.footer"] = R.string.ais_settings_empty_footer
+        m["ais.signIn.again"] = R.string.ais_signIn_again
+        m["ais.signIn.button"] = R.string.ais_signIn_button
+        m["ais.signIn.needed"] = R.string.ais_signIn_needed
+        m["ais.signOut.delete"] = R.string.ais_signOut_delete
+        m["ais.signOut.keep"] = R.string.ais_signOut_keep
+        m["ais.signOut.message"] = R.string.ais_signOut_message
+        m["ais.signOut.title"] = R.string.ais_signOut_title
+        m["ais.suspicious.title"] = R.string.ais_suspicious_title
+        m["ais.title"] = R.string.ais_title
+        m["ais.uis.later"] = R.string.ais_uis_later
+        m["ais.unconfirmed"] = R.string.ais_unconfirmed
+        m["ais.weeks.answer"] = R.string.ais_weeks_answer
+        m["ais.weeks.calendar"] = R.string.ais_weeks_calendar
+        m["ais.weeks.footer"] = R.string.ais_weeks_footer
+        m["ais.weeks.next"] = R.string.ais_weeks_next
+        m["ais.weeks.question"] = R.string.ais_weeks_question
+        m["ais.weeks.this"] = R.string.ais_weeks_this
+        m["ais.weeks.title"] = R.string.ais_weeks_title
         m["alarm.button.done"] = R.string.alarm_button_done
         m["alarm.button.snooze"] = R.string.alarm_button_snooze
         m["alarm.button.stop"] = R.string.alarm_button_stop
@@ -485,6 +531,8 @@ object L10nTable {
         m["editor.lesson.delete.note"] = R.string.editor_lesson_delete_note
         m["editor.lesson.delete.title"] = R.string.editor_lesson_delete_title
         m["editor.lesson.issue.emptyRange"] = R.string.editor_lesson_issue_emptyRange
+    }
+    private fun part1(m: MutableMap<String, Int>) {
         m["editor.lesson.issue.noCycleWeeks"] = R.string.editor_lesson_issue_noCycleWeeks
         m["editor.lesson.issue.noSubject"] = R.string.editor_lesson_issue_noSubject
         m["editor.lesson.issue.noTerms"] = R.string.editor_lesson_issue_noTerms
@@ -529,8 +577,6 @@ object L10nTable {
         m["editor.rotation.referenceWeek"] = R.string.editor_rotation_referenceWeek
         m["editor.rotation.today.day"] = R.string.editor_rotation_today_day
         m["editor.rotation.today.week"] = R.string.editor_rotation_today_week
-    }
-    private fun part1(m: MutableMap<String, Int>) {
         m["editor.rotation.week.footer"] = R.string.editor_rotation_week_footer
         m["editor.rotation.week.header"] = R.string.editor_rotation_week_header
         m["editor.rotation.week.label"] = R.string.editor_rotation_week_label
@@ -551,6 +597,9 @@ object L10nTable {
         m["editor.subject.color.custom"] = R.string.editor_subject_color_custom
         m["editor.subject.contrast.blends"] = R.string.editor_subject_contrast_blends
         m["editor.subject.contrast.low"] = R.string.editor_subject_contrast_low
+        m["editor.subject.credits"] = R.string.editor_subject_credits
+        m["editor.subject.credits.earned"] = R.string.editor_subject_credits_earned
+        m["editor.subject.credits.footer"] = R.string.editor_subject_credits_footer
         m["editor.subject.defaults"] = R.string.editor_subject_defaults
         m["editor.subject.defaults.footer"] = R.string.editor_subject_defaults_footer
         m["editor.subject.delete"] = R.string.editor_subject_delete
@@ -558,6 +607,7 @@ object L10nTable {
         m["editor.subject.delete.title"] = R.string.editor_subject_delete_title
         m["editor.subject.emojiName"] = R.string.editor_subject_emojiName
         m["editor.subject.icon"] = R.string.editor_subject_icon
+        m["editor.subject.issue.badCredits"] = R.string.editor_subject_issue_badCredits
         m["editor.subject.issue.noName"] = R.string.editor_subject_issue_noName
         m["editor.subject.name.prompt"] = R.string.editor_subject_name_prompt
         m["editor.subject.palette"] = R.string.editor_subject_palette
@@ -883,6 +933,8 @@ object L10nTable {
         m["exams.revision.latestEnd"] = R.string.exams_revision_latestEnd
         m["exams.revision.length"] = R.string.exams_revision_length
         m["exams.revision.minutes"] = R.plurals.exams_revision_minutes
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["exams.revision.noTime"] = R.string.exams_revision_noTime
         m["exams.revision.plan"] = R.string.exams_revision_plan
         m["exams.revision.preview"] = R.string.exams_revision_preview
@@ -931,8 +983,6 @@ object L10nTable {
         m["export.range.from"] = R.string.export_range_from
         m["export.range.header"] = R.string.export_range_header
         m["export.range.span"] = R.string.export_range_span
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["export.range.term"] = R.string.export_range_term
         m["export.range.term.footer"] = R.string.export_range_term_footer
         m["export.range.thisWeek"] = R.string.export_range_thisWeek
@@ -948,6 +998,14 @@ object L10nTable {
         m["grades.add"] = R.string.grades_add
         m["grades.average"] = R.string.grades_average
         m["grades.count"] = R.plurals.grades_count
+        m["grades.credits"] = R.plurals.grades_credits
+        m["grades.credits.average"] = R.string.grades_credits_average
+        m["grades.credits.decimal"] = R.string.grades_credits_decimal
+        m["grades.credits.earned"] = R.string.grades_credits_earned
+        m["grades.credits.earnedMark"] = R.string.grades_credits_earnedMark
+        m["grades.credits.editHint"] = R.string.grades_credits_editHint
+        m["grades.credits.leftOut"] = R.string.grades_credits_leftOut
+        m["grades.credits.ofTotal"] = R.string.grades_credits_ofTotal
         m["grades.editor.date"] = R.string.grades_editor_date
         m["grades.editor.delete"] = R.string.grades_editor_delete
         m["grades.editor.delete.title"] = R.string.grades_editor_delete_title
@@ -969,6 +1027,7 @@ object L10nTable {
         m["grades.empty.title"] = R.string.grades_empty_title
         m["grades.overall"] = R.string.grades_overall
         m["grades.overall.footer"] = R.string.grades_overall_footer
+        m["grades.overall.footer.withCredits"] = R.string.grades_overall_footer_withCredits
         m["grades.period"] = R.string.grades_period
         m["grades.period.all"] = R.string.grades_period_all
         m["grades.period.schoolYear"] = R.string.grades_period_schoolYear
@@ -1276,6 +1335,8 @@ object L10nTable {
         m["mais.signOut.message"] = R.string.mais_signOut_message
         m["mais.signOut.title"] = R.string.mais_signOut_title
         m["mais.stay.footer"] = R.string.mais_stay_footer
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["mais.stay.off.footer"] = R.string.mais_stay_off_footer
         m["mais.step.faculty"] = R.string.mais_step_faculty
         m["mais.step.groups"] = R.string.mais_step_groups
@@ -1333,8 +1394,6 @@ object L10nTable {
         m["onboarding.reminders.target.lesson"] = R.string.onboarding_reminders_target_lesson
         m["onboarding.reminders.target.packTonight"] = R.string.onboarding_reminders_target_packTonight
         m["onboarding.reminders.target.todo"] = R.string.onboarding_reminders_target_todo
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["onboarding.rotation.cycleLength"] = R.string.onboarding_rotation_cycleLength
         m["onboarding.rotation.cycleLength.value"] = R.plurals.onboarding_rotation_cycleLength_value
         m["onboarding.schoolType.subtitle"] = R.string.onboarding_schoolType_subtitle
@@ -1678,6 +1737,8 @@ object L10nTable {
         m["settings.backup.error.notBackup"] = R.string.settings_backup_error_notBackup
         m["settings.backup.error.title"] = R.string.settings_backup_error_title
         m["settings.backup.error.unreadable"] = R.string.settings_backup_error_unreadable
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["settings.backup.export"] = R.string.settings_backup_export
         m["settings.backup.export.failedRetry"] = R.string.settings_backup_export_failedRetry
         m["settings.backup.export.retry"] = R.string.settings_backup_export_retry
@@ -1735,8 +1796,6 @@ object L10nTable {
         m["settings.icloud.status.itemsTooLarge"] = R.string.settings_icloud_status_itemsTooLarge
         m["settings.icloud.status.newerAppVersion"] = R.string.settings_icloud_status_newerAppVersion
         m["settings.icloud.status.noAccount"] = R.string.settings_icloud_status_noAccount
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["settings.icloud.status.notSyncedYet"] = R.string.settings_icloud_status_notSyncedYet
         m["settings.icloud.status.off"] = R.string.settings_icloud_status_off
         m["settings.icloud.status.quotaExceeded"] = R.string.settings_icloud_status_quotaExceeded
@@ -2080,6 +2139,8 @@ object L10nTable {
         m["tasks.sort.priority"] = R.string.tasks_sort_priority
         m["tasks.sort.title"] = R.string.tasks_sort_title
         m["tasks.split.placeholder"] = R.string.tasks_split_placeholder
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.subject.none"] = R.string.tasks_subject_none
         m["tasks.title"] = R.string.tasks_title
         m["tasks.toast.completed"] = R.string.tasks_toast_completed
@@ -2137,8 +2198,6 @@ object L10nTable {
         m["timetable.legend.title"] = R.string.timetable_legend_title
         m["timetable.list.break"] = R.string.timetable_list_break
         m["timetable.list.free"] = R.string.timetable_list_free
-    }
-    private fun part5(m: MutableMap<String, Int>) {
         m["timetable.list.lunch"] = R.string.timetable_list_lunch
         m["timetable.list.todayTag"] = R.string.timetable_list_todayTag
         m["timetable.options"] = R.string.timetable_options

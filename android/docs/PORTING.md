@@ -76,6 +76,7 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `StudyPlanDraft(exam:…)`, `draft.options.minutes = 60` | `StudyPlanDraft.of(…)`, `draft.copy(options = draft.options.copy(minutes = 60))` |
 | `ReminderOverride.studySession(minutes:)`, `draft.remindsAtSessionStart = on` | `studySessionReminder(minutes)`, `draft.withReminderAtSessionStart(on)` |
 | `GradeDraft(grade:…)`, `GradeDraft(newOn:…)`, `setSubject(_:)` | `GradeDraft.of(…)`, `GradeDraft.new(…)`, `withSubject(…)`; the package is `logic.grades` |
+| `subject.credits` (get, set), `SubjectDraft(subject:formatter:)`, `AISConnection.carryingCredits` | `subject.credits` and `subject.withCredits(…)` (`core.schedule`, import them), `SubjectDraft.of(subject, formatter)`, `AISSnapshot.carryingCredits` (no AIS connection in the app yet) |
 | `db.validate()`, `task.nextOccurrence(…)`, `rule.nextDate(after:)`, `settings.absenceSettings`, `color.preferredTextColor` | extension functions/properties with the same names: import them |
 | repository (`actor`, `async`) | `@Synchronized` blocking functions on `java.io.File`; call them on `Dispatchers.IO` |
 | `HybridLogicalClock` (`inout`) | mutable class, one thread only; `HybridLogicalClock.withRandomNode()`, `clock.copy()`; persist with `TabulaJSON.encode(clock)` |
@@ -284,7 +285,7 @@ Differences:
 ## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`; `logic.schoolsync`)
 Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte for byte, because backups move between the two.
 `android/golden/school.json` (`run.sh school`) holds snapshots, plans and databases of the Swift engine; `SchoolGoldenTests` runs the same steps. It
-covers the own timetable and the signed-in MAIS pages too, with random rounds (`run.sh school <n> <seed> <file>`).
+covers the own timetable, credits (corrected matches, typed values, totals and averages) and the signed-in MAIS pages too, with random rounds (`run.sh school <n> <seed> <file>`).
 - Names from a school keep the file's form of an accent (`cleanAsWritten`), unlike the calendar import above: the IDs are made from these bytes.
   Swift still sees "ň" and "n" + "ˇ" as one text. Here a calendar lesson whose spelling changes between two reads stays the same lesson, but its
   text is written again; two spellings of one name inside one answer are two names.
@@ -391,3 +392,11 @@ the connection and says `school.delete.error.save` (EduPage and calendar links t
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
   sits on the bottom bar's material, as on the share import page; on iOS it floats over the list.
+
+## Credits (STUDENT_TOOLS §7)
+- Fields, totals, average, share key `cr` and the rules of the school sync are iOS's, step by step (`core.schedule.Credits`, `SchoolSyncPlanner.subjectCredits`). An
+  Android build from before keeps both fields as unknown keys and merges them by their clocks (tested with names nobody knows).
+- The seal next to "Earned" is Lucide's `badge-check`, not Apple's shape.
+- TalkBack reads the card and the credits row of a subject as one sentence each; the row's hint is the name of its tap action.
+- The AiS2 part is core only: no AIS screens here yet. Their texts are in the generated strings because both apps share the catalog; the ones naming the
+  iPhone or its keychain need Android wording (`l10n/overrides`) when the screens come.

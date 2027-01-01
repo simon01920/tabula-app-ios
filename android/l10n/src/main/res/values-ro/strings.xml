@@ -86,12 +86,60 @@
     <string name="absences_summary_missed" formatted="false">"Ore pierdute"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Limită proprie pentru această materie"</string>
     <string name="absences_summary_remove" formatted="false">"Elimină"</string>
+    <string name="ais_confirm_footer" formatted="false">"Sunt afișate doar ultimele cifre."</string>
+    <string name="ais_confirm_question" formatted="false">"Numărul tău de student"</string>
+    <string name="ais_confirm_studies" formatted="false">"Alege programul de studiu"</string>
     <string name="ais_error_notAllowed" formatted="false">"Tabula citește de la universitatea ta doar o listă fixă de pagini. Această cerere nu este pe ea, așa că nu s-a trimis nimic."</string>
     <string name="ais_error_sessionExpired" formatted="false">"Conectarea ta la sistemul universității a expirat. Conectează-te din nou."</string>
     <string name="ais_error_unavailable" formatted="false">"Sistemul universității tale nu răspunde acum. Încearcă din nou mai târziu."</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"Sistemul universității tale a răspuns într-un mod pe care Tabula nu îl cunoaște încă. Nu s-a schimbat nimic."</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"Unele ore au loc doar în săptămânile impare sau pare. Alege care săptămână este impară."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Ești conectat ca alt student sau la alt program de studii decât această conexiune. Nu s-a importat nimic. Conectează-te cu contul corect sau adaugă noul program ca orar nou."</string>
+    <string name="ais_how_beta" formatted="false">"Beta: Tabula a fost construită după modul cunoscut în care răspund aceste sisteme. Când nu poate citi un răspuns, nu schimbă nimic și oferă un raport doar cu numele câmpurilor."</string>
+    <string name="ais_how_kept" formatted="false">"Păstrat doar pe acest iPhone: universitatea, numărul tău de student, alegerile tale și ultimul răspuns."</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabula doar citește: nu te înscrie și nu te retrage niciodată de la un examen și nu trimite nimic. Întreabă universitatea de cel mult 40 de ori pe minut și citește orarul cel mult o dată la 15 minute."</string>
+    <string name="ais_how_signIn" formatted="false">"Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu Rămâi conectat, în portcheiul acestui iPhone."</string>
+    <string name="ais_into_this" formatted="false">"Acest orar"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"Conectează noul program"</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula nu este afiliată universității tale și nici creatorilor AiS2 și UIS."</string>
+    <string name="ais_offer_ais2" formatted="false">"Orar, note și date de examen"</string>
+    <string name="ais_offer_uis" formatted="false">"Orar"</string>
+    <string name="ais_part_timetable" formatted="false">"Orar"</string>
+    <string name="ais_parts_title" formatted="false">"Ce se sincronizează"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="few">"%1$d note fără credite omise"</item>
+        <item quantity="one">"%1$d notă fără credite omisă"</item>
+        <item quantity="other">"%1$d de note fără credite omise"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"Unele ore s-ar putea să nu fie ale tale: răspunsul conținea câmpuri pe care Tabula nu le cunoaște încă. Verifică-le după adăugare."</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"Universitatea trimite autentificarea pe alt site, pe care Tabula încă nu îl deschide. Nu s-a trimis nimic acolo."</string>
+    <string name="ais_problem_tooLarge" formatted="false">"Răspunsul universității a fost prea mare. Nu s-a schimbat nimic."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"Orarul a fost citit acum câteva minute. Încearcă din nou peste 15 minute."</string>
+    <string name="ais_report_button" formatted="false">"Raportează (fără date personale)"</string>
+    <string name="ais_report_message" formatted="false">"Acesta este tot conținutul raportului: universitatea și numele câmpurilor pe care Tabula nu le-a putut citi. Fără nume, numere, note sau parole. Nu se trimite nimic până nu îl partajezi."</string>
+    <string name="ais_report_share" formatted="false">"Partajează"</string>
+    <string name="ais_report_title" formatted="false">"Raport"</string>
+    <string name="ais_settings_connect" formatted="false">"Conectează universitatea"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Orarul tău și, la unele universități, notele și datele examenelor, după ce te conectezi pe pagina universității."</string>
+    <string name="ais_signIn_again" formatted="false">"Conectează-te din nou"</string>
+    <string name="ais_signIn_button" formatted="false">"Conectare"</string>
+    <string name="ais_signIn_needed" formatted="false">"Conectează-te ca orarul să rămână actualizat."</string>
+    <string name="ais_signOut_delete" formatted="false">"Deconectare și șterge orele, notele și datele examenelor"</string>
+    <string name="ais_signOut_keep" formatted="false">"Deconectare și păstrează tot"</string>
+    <string name="ais_signOut_message" formatted="false">"Păstrează ce este deja în orarele tale sau șterge ce a venit de la universitate. Materiile și notițele tale rămân."</string>
+    <string name="ais_signOut_title" formatted="false">"Te deconectezi de la universitate?"</string>
+    <string name="ais_suspicious_title" formatted="false">"Aplici datele noi de la universitate?"</string>
+    <string name="ais_title" formatted="false">"Universitatea ta"</string>
+    <string name="ais_uis_later" formatted="false">"Doar citire. Notele și datele examenelor nu sunt încă disponibile la această universitate."</string>
+    <string name="ais_unconfirmed" formatted="false">"Adresa acestei universități nu a răspuns la verificare. Este posibil ca autentificarea să nu funcționeze încă."</string>
+    <string name="ais_weeks_answer" formatted="false">"Alege săptămâna impară"</string>
+    <string name="ais_weeks_calendar" formatted="false">"Numere impare ale săptămânilor"</string>
+    <string name="ais_weeks_footer" formatted="false">"Nu ești sigur? Verifică orarul universității. Într-un semestru nou Tabula întreabă din nou."</string>
+    <string name="ais_weeks_next" formatted="false">"Săptămâna viitoare e impară"</string>
+    <string name="ais_weeks_question" formatted="false">"Unele ore au loc doar în săptămânile impare sau doar în cele pare. Care săptămână este impară?"</string>
+    <string name="ais_weeks_this" formatted="false">"Săptămâna aceasta e impară"</string>
+    <string name="ais_weeks_title" formatted="false">"Săptămâni impare și pare"</string>
     <string name="alarm_button_done" formatted="false">"Gata"</string>
     <string name="alarm_button_snooze" formatted="false">"Amână"</string>
     <string name="alarm_button_stop" formatted="false">"Oprește"</string>
@@ -511,6 +559,9 @@
     <string name="editor_subject_color_custom" formatted="false">"Culoare personalizată"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"Orele în această culoare primesc un contur subțire, ca să iasă în evidență."</string>
     <string name="editor_subject_contrast_low" formatted="false">"Textul pe această culoare se citește greu. Alege altă culoare."</string>
+    <string name="editor_subject_credits" formatted="false">"Credite"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"Credite obținute"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"Pentru cursurile universitare. Altfel lăsați gol."</string>
     <string name="editor_subject_defaults" formatted="false">"Valori implicite pentru ore noi"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"Orele noi ale acestei materii pornesc cu aceste valori."</string>
     <string name="editor_subject_delete" formatted="false">"Șterge materia"</string>
@@ -518,6 +569,7 @@
     <string name="editor_subject_delete_title" formatted="false">"Ștergi această materie?"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"Pictogramă"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"Creditele trebuie să fie un număr de la 0 la 60."</string>
     <string name="editor_subject_issue_noName" formatted="false">"Introdu un nume."</string>
     <string name="editor_subject_name_prompt" formatted="false">"Numele materiei"</string>
     <string name="editor_subject_palette" formatted="false">"Paletă"</string>
@@ -954,6 +1006,18 @@
         <item quantity="one">"%1$d notă"</item>
         <item quantity="other">"%1$d de note"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="few">"%1$d credite"</item>
+        <item quantity="one">"%1$d credit"</item>
+        <item quantity="other">"%1$d de credite"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"Medie ponderată cu credite"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s credite"</string>
+    <string name="grades_credits_earned" formatted="false">"Credite obținute"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"Obținute"</string>
+    <string name="grades_credits_editHint" formatted="false">"Deschide materia pentru a-i modifica creditele."</string>
+    <string name="grades_credits_leftOut" formatted="false">"Materiile fără credite nu sunt luate în calcul."</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%1$s din %2$s"</string>
     <string name="grades_editor_date" formatted="false">"Data"</string>
     <string name="grades_editor_delete" formatted="false">"Șterge nota"</string>
     <string name="grades_editor_delete_title" formatted="false">"Ștergi această notă?"</string>
@@ -975,6 +1039,7 @@
     <string name="grades_empty_title" formatted="false">"Nicio notă încă"</string>
     <string name="grades_overall" formatted="false">"Media generală"</string>
     <string name="grades_overall_footer" formatted="false">"Fiecare materie contează la fel."</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"În media generală, fiecare materie contează la fel."</string>
     <string name="grades_period" formatted="false">"Perioadă"</string>
     <string name="grades_period_all" formatted="false">"Toate"</string>
     <string name="grades_period_schoolYear" formatted="false">"An școlar"</string>

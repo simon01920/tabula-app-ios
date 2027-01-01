@@ -81,12 +81,59 @@
     <string name="absences_summary_missed" formatted="false">"Verpasste Stunden"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Eigene Grenze für dieses Fach"</string>
     <string name="absences_summary_remove" formatted="false">"Entfernen"</string>
+    <string name="ais_confirm_footer" formatted="false">"Nur die letzten Ziffern werden gezeigt."</string>
+    <string name="ais_confirm_question" formatted="false">"Deine Matrikelnummer"</string>
+    <string name="ais_confirm_studies" formatted="false">"Wähle dein Studium"</string>
     <string name="ais_error_notAllowed" formatted="false">"Tabula liest von deiner Hochschule nur eine feste Liste von Seiten. Diese Anfrage steht nicht darauf, daher wurde nichts gesendet."</string>
     <string name="ais_error_sessionExpired" formatted="false">"Deine Anmeldung beim Hochschulsystem ist abgelaufen. Melde dich erneut an."</string>
     <string name="ais_error_unavailable" formatted="false">"Das System deiner Hochschule antwortet gerade nicht. Versuche es später erneut."</string>
     <string name="ais_error_unexpectedAnswer" formatted="false">"Das System deiner Hochschule hat auf eine Weise geantwortet, die Tabula noch nicht kennt. Es wurde nichts geändert."</string>
     <string name="ais_error_weekParityNeeded" formatted="false">"Einige Lehrveranstaltungen finden nur in ungeraden oder geraden Wochen statt. Wähle, welche Woche ungerade ist."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Du bist als andere Person oder in einem anderen Studium angemeldet als bei dieser Verbindung. Es wurde nichts importiert. Melde dich mit dem richtigen Konto an oder verbinde das neue Studium als neuen Stundenplan."</string>
+    <string name="ais_how_beta" formatted="false">"Beta: Tabula wurde danach gebaut, wie diese Systeme bekanntermaßen antworten. Kann es eine Antwort nicht lesen, ändert es nichts und bietet eine Meldung nur mit Feldnamen an."</string>
+    <string name="ais_how_kept" formatted="false">"Nur auf diesem iPhone gespeichert: die Universität, deine Matrikelnummer, deine Auswahl und die letzte Antwort."</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabula liest nur: Es meldet dich nie zu einer Prüfung an oder ab und sendet nichts. Es fragt deine Universität höchstens 40-mal pro Minute und liest den Stundenplan höchstens alle 15 Minuten."</string>
+    <string name="ais_how_signIn" formatted="false">"Du meldest dich auf der Seite deiner Universität an; Tabula sieht dein Passwort nie. Die Anmeldung bleibt nur, solange Tabula läuft, oder mit „Angemeldet bleiben“ im Schlüsselbund dieses iPhones."</string>
+    <string name="ais_into_this" formatted="false">"Dieser Stundenplan"</string>
+    <string name="ais_name" formatted="false">"AIS"</string>
+    <string name="ais_newStudy" formatted="false">"Neues Studium verbinden"</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula ist nicht mit deiner Universität oder den Herstellern von AiS2 und UIS verbunden."</string>
+    <string name="ais_offer_ais2" formatted="false">"Stundenplan, Noten und Prüfungstermine"</string>
+    <string name="ais_offer_uis" formatted="false">"Stundenplan"</string>
+    <string name="ais_part_timetable" formatted="false">"Stundenplan"</string>
+    <string name="ais_parts_title" formatted="false">"Was synchronisiert wird"</string>
+    <plurals name="ais_preview_leftOut">
+        <item quantity="one">"%1$d Note ohne Credits ausgelassen"</item>
+        <item quantity="other">"%1$d Noten ohne Credits ausgelassen"</item>
+    </plurals>
+    <string name="ais_preview_uncertain" formatted="false">"Manche Stunden gehören vielleicht nicht dir: Die Antwort enthielt Felder, die Tabula noch nicht kennt. Prüfe sie nach dem Hinzufügen."</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"Deine Universität leitet die Anmeldung auf eine andere Website, die Tabula noch nicht öffnet. Dorthin wurde nichts gesendet."</string>
+    <string name="ais_problem_tooLarge" formatted="false">"Die Antwort der Universität war zu groß. Nichts wurde geändert."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"Der Stundenplan wurde vor ein paar Minuten gelesen. Versuche es in 15 Minuten erneut."</string>
+    <string name="ais_report_button" formatted="false">"Melden (ohne persönliche Daten)"</string>
+    <string name="ais_report_message" formatted="false">"Das ist alles, was die Meldung enthält: die Universität und die Namen der Felder, die Tabula nicht lesen konnte. Keine Namen, Nummern, Noten oder Passwörter. Nichts wird gesendet, solange du sie nicht teilst."</string>
+    <string name="ais_report_share" formatted="false">"Teilen"</string>
+    <string name="ais_report_title" formatted="false">"Meldung"</string>
+    <string name="ais_settings_connect" formatted="false">"Deine Universität verbinden"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Dein Stundenplan und an manchen Universitäten auch Noten und Prüfungstermine, nachdem du dich auf der Seite deiner Universität angemeldet hast."</string>
+    <string name="ais_signIn_again" formatted="false">"Erneut anmelden"</string>
+    <string name="ais_signIn_button" formatted="false">"Anmelden"</string>
+    <string name="ais_signIn_needed" formatted="false">"Melde dich an, damit dein Stundenplan aktuell bleibt."</string>
+    <string name="ais_signOut_delete" formatted="false">"Abmelden und Stunden, Noten und Prüfungstermine löschen"</string>
+    <string name="ais_signOut_keep" formatted="false">"Abmelden und alles behalten"</string>
+    <string name="ais_signOut_message" formatted="false">"Behalte, was schon in deinen Stundenplänen ist, oder lösche, was von der Universität kam. Deine eigenen Fächer und Notizen bleiben."</string>
+    <string name="ais_signOut_title" formatted="false">"Von der Universität abmelden?"</string>
+    <string name="ais_suspicious_title" formatted="false">"Neue Daten der Universität übernehmen?"</string>
+    <string name="ais_title" formatted="false">"Deine Universität"</string>
+    <string name="ais_uis_later" formatted="false">"Nur lesen. Noten und Prüfungstermine gibt es an dieser Universität noch nicht."</string>
+    <string name="ais_unconfirmed" formatted="false">"Die Adresse dieser Universität hat bei der Prüfung nicht geantwortet. Die Anmeldung funktioniert vielleicht noch nicht."</string>
+    <string name="ais_weeks_answer" formatted="false">"Ungerade Woche wählen"</string>
+    <string name="ais_weeks_calendar" formatted="false">"Ungerade Kalenderwochen"</string>
+    <string name="ais_weeks_footer" formatted="false">"Nicht sicher? Sieh im Stundenplan deiner Universität nach. Im neuen Semester fragt Tabula erneut."</string>
+    <string name="ais_weeks_next" formatted="false">"Nächste Woche ist ungerade"</string>
+    <string name="ais_weeks_question" formatted="false">"Manche Stunden finden nur in ungeraden oder nur in geraden Wochen statt. Welche Woche ist ungerade?"</string>
+    <string name="ais_weeks_this" formatted="false">"Diese Woche ist ungerade"</string>
+    <string name="ais_weeks_title" formatted="false">"Ungerade und gerade Wochen"</string>
     <string name="alarm_button_done" formatted="false">"Erledigt"</string>
     <string name="alarm_button_snooze" formatted="false">"Schlummern"</string>
     <string name="alarm_button_stop" formatted="false">"Stopp"</string>
@@ -489,6 +536,9 @@
     <string name="editor_subject_color_custom" formatted="false">"Eigene Farbe"</string>
     <string name="editor_subject_contrast_blends" formatted="false">"Stunden in dieser Farbe bekommen einen dünnen Rand, damit sie sich abheben."</string>
     <string name="editor_subject_contrast_low" formatted="false">"Der Text auf dieser Farbe ist schwer lesbar. Wähle eine andere Farbe."</string>
+    <string name="editor_subject_credits" formatted="false">"ECTS-Punkte"</string>
+    <string name="editor_subject_credits_earned" formatted="false">"ECTS-Punkte erreicht"</string>
+    <string name="editor_subject_credits_footer" formatted="false">"Für Studienfächer. Sonst leer lassen."</string>
     <string name="editor_subject_defaults" formatted="false">"Standardwerte für neue Stunden"</string>
     <string name="editor_subject_defaults_footer" formatted="false">"Neue Stunden dieses Fachs beginnen mit diesen Werten."</string>
     <string name="editor_subject_delete" formatted="false">"Fach löschen"</string>
@@ -496,6 +546,7 @@
     <string name="editor_subject_delete_title" formatted="false">"Dieses Fach löschen?"</string>
     <string name="editor_subject_emojiName" formatted="false">"%1$s %2$s"</string>
     <string name="editor_subject_icon" formatted="false">"Icon"</string>
+    <string name="editor_subject_issue_badCredits" formatted="false">"ECTS-Punkte müssen eine Zahl von 0 bis 60 sein."</string>
     <string name="editor_subject_issue_noName" formatted="false">"Gib einen Namen ein."</string>
     <string name="editor_subject_name_prompt" formatted="false">"Name des Fachs"</string>
     <string name="editor_subject_palette" formatted="false">"Palette"</string>
@@ -920,6 +971,17 @@
         <item quantity="one">"%1$d Note"</item>
         <item quantity="other">"%1$d Noten"</item>
     </plurals>
+    <plurals name="grades_credits">
+        <item quantity="one">"%1$d ECTS-Punkt"</item>
+        <item quantity="other">"%1$d ECTS-Punkte"</item>
+    </plurals>
+    <string name="grades_credits_average" formatted="false">"Nach ECTS gewichteter Schnitt"</string>
+    <string name="grades_credits_decimal" formatted="false">"%1$s ECTS-Punkte"</string>
+    <string name="grades_credits_earned" formatted="false">"Erreichte ECTS-Punkte"</string>
+    <string name="grades_credits_earnedMark" formatted="false">"Erreicht"</string>
+    <string name="grades_credits_editHint" formatted="false">"Öffnet das Fach, um die ECTS-Punkte zu ändern."</string>
+    <string name="grades_credits_leftOut" formatted="false">"Fächer ohne ECTS-Punkte werden nicht gezählt."</string>
+    <string name="grades_credits_ofTotal" formatted="false">"%1$s von %2$s"</string>
     <string name="grades_editor_date" formatted="false">"Datum"</string>
     <string name="grades_editor_delete" formatted="false">"Note löschen"</string>
     <string name="grades_editor_delete_title" formatted="false">"Diese Note löschen?"</string>
@@ -941,6 +1003,7 @@
     <string name="grades_empty_title" formatted="false">"Noch keine Noten"</string>
     <string name="grades_overall" formatted="false">"Gesamtschnitt"</string>
     <string name="grades_overall_footer" formatted="false">"Jedes Fach zählt gleich viel."</string>
+    <string name="grades_overall_footer_withCredits" formatted="false">"Im Gesamtschnitt zählt jedes Fach gleich."</string>
     <string name="grades_period" formatted="false">"Zeitraum"</string>
     <string name="grades_period_all" formatted="false">"Alle"</string>
     <string name="grades_period_schoolYear" formatted="false">"Schuljahr"</string>

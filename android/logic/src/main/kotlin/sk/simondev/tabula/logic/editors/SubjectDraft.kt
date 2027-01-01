@@ -1,9 +1,15 @@
 package sk.simondev.tabula.logic.editors
 
+import java.math.BigDecimal
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schedule.SubjectCredits
+import sk.simondev.tabula.core.schedule.credits
+import sk.simondev.tabula.core.schedule.withCredits
 import sk.simondev.tabula.core.support.TextValue
 import sk.simondev.tabula.core.theme.ColorValue
 import sk.simondev.tabula.core.theme.PalettePack
+import sk.simondev.tabula.logic.formatting.TimetableFormatter
+import sk.simondev.tabula.logic.grades.GradeDraft
 import sk.simondev.tabula.logic.theme.LessonTileStyle
 
 /** The subject editor's state. Change it with `copy`. */
@@ -20,6 +26,10 @@ data class SubjectDraft(
     val defaultBuilding: String,
     val defaultTeacher: String,
     val notes: String,
+    /** Credits as typed ("6", "7,5"); empty = none (STUDENT_TOOLS §7). */
+    val creditsText: String,
+    /** Only used while [creditsText] holds a number. */
+    val creditsEarned: Boolean,
     internal val base: Subject,
 ) {
     /** How the colour was chosen. */
@@ -35,7 +45,9 @@ data class SubjectDraft(
 
     /** A problem that blocks saving. */
     enum class Issue {
-        noName;
+        noName,
+        /** Credits that are no number from 0 to 60 (two decimals at most). */
+        badCredits;
 
         /** Catalog key of the explanation. */
         val l10nKey: String get() = "editor.subject.issue.$name"
@@ -74,7 +86,14 @@ data class SubjectDraft(
             SymbolKind.systemImage -> EditorText.trimmedOrNil(systemImage)?.let(SubjectSymbol::SystemImage)
         }
 
-    val issues: List<Issue> get() = if (EditorText.trimmedOrNil(name) == null) listOf(Issue.noName) else emptyList()
+    /** True once something is typed in the credits row (the "earned" switch shows then). */
+    val hasCredits: Boolean get() = EditorText.trimmedOrNil(creditsText) != null
+
+    /** The typed credits; null when empty or no valid number. */
+    val credits: SubjectCredits? get() = SubjectCredits.of(GradeDraft.hundredths(creditsText), creditsEarned)
+
+    val issues: List<Issue>
+        get() = listOfNotNull(Issue.noName.takeIf { EditorText.trimmedOrNil(name) == null }, Issue.badCredits.takeIf { hasCredits && credits == null })
     val canSave: Boolean get() = issues.isEmpty()
 
     /** The subject to store. */
@@ -90,7 +109,7 @@ data class SubjectDraft(
             },
             symbol = symbol, defaultRoom = EditorText.trimmedOrNil(defaultRoom), defaultBuilding = EditorText.trimmedOrNil(defaultBuilding),
             defaultTeacher = EditorText.trimmedOrNil(defaultTeacher), notes = EditorText.trimmedOrNil(notes),
-        )
+        ).withCredits(credits)
     }
 
     /** The summary the tile preview shows. */
@@ -109,8 +128,8 @@ data class SubjectDraft(
 
         fun isLowContrast(ratio: Double): Boolean = ratio < minimumContrast
 
-        /** Edits [subject]. */
-        fun of(subject: Subject): SubjectDraft {
+        /** Edits [subject]; [formatter] writes the credits in the user's number format. */
+        fun of(subject: Subject, formatter: TimetableFormatter? = null): SubjectDraft {
             val symbol = subject.symbol
             return SubjectDraft(
                 isNew = false, name = subject.name, shortName = subject.shortName.orEmpty(), colorChoice = choice(subject.color),
@@ -122,7 +141,11 @@ data class SubjectDraft(
                 emoji = (symbol as? SubjectSymbol.Emoji)?.value.orEmpty(),
                 systemImage = (symbol as? SubjectSymbol.SystemImage)?.value ?: symbolSuggestions[0],
                 defaultRoom = subject.defaultRoom.orEmpty(), defaultBuilding = subject.defaultBuilding.orEmpty(),
-                defaultTeacher = subject.defaultTeacher.orEmpty(), notes = subject.notes.orEmpty(), base = subject,
+                defaultTeacher = subject.defaultTeacher.orEmpty(), notes = subject.notes.orEmpty(),
+                creditsText = subject.credits?.let { credits ->
+                    formatter?.hundredths(credits.hundredths) ?: BigDecimal.valueOf(credits.hundredths.toLong(), 2).stripTrailingZeros().toPlainString()
+                }.orEmpty(),
+                creditsEarned = subject.credits?.earned == true, base = subject,
             )
         }
 
