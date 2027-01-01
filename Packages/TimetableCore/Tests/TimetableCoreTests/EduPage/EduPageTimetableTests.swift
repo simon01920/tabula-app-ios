@@ -379,6 +379,29 @@ struct EduPageTimetableTests {
         #expect(Date().timeIntervalSince(start) < 10)
     }
 
+    /// A hostile answer: 20 000 cards of one lesson with 20 000 group IDs and a 20 000-position term mask, 20 000 weeks, 5 000
+    /// divisions with the same names. Work is linear in the answer, not in cards × lesson size.
+    @Test func hostileAnswerIsLinear() throws {
+        let count = 20_000
+        let base = Self.base([
+            "periods": Self.periods,
+            "weeks": (0..<count).map { ["id": "w\($0)", "name": "W\($0)"] },
+            "terms": [["id": "0", "name": "T1"], ["id": "1", "name": "T2"]],
+            "classes": [["id": "7", "name": "2.B"]],
+            "groups": [["id": "a", "name": "A", "classid": "7"], ["id": "b", "name": "B", "classid": "7"]],
+            "divisions": (0..<5_000).map { ["id": "d\($0)", "classid": "7", "groupids": ["a", "b"]] },
+            "subjects": [["id": "m", "name": "Maths"]],
+            "teachers": [["id": "t", "short": "TT"]],
+            "lessons": [["id": "L", "subjectid": "m", "classids": ["7"], "groupids": (0..<count).map { "x\($0)" }, "teacherids": Array(repeating: "t", count: count),
+                         "terms": String(repeating: "1", count: count)]],
+            "cards": (0..<count).map { ["id": "k\($0)", "lessonid": "L", "period": "1", "days": "1", "weeks": "1"] },
+        ])
+        let start = Date()
+        let decoded = try EduPageBase(answer: base)
+        _ = try decoded.snapshot(school: Self.school, selection: .init(className: "2.B", term: 0), today: Self.today)
+        #expect(Date().timeIntervalSince(start) < 10) // 0.7 s here; the quadratic version took 150 s
+    }
+
     // MARK: Week A
 
     static func dated(_ items: [[String: Any]]) throws -> EduPageDated { try EduPageDated(answer: json(["r": ["ttitems": items]])) }
