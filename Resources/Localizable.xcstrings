@@ -51536,85 +51536,85 @@
       }
     },
     "edupage.error.invalidSchool" : {
-      "comment" : "EduPage connection error: the school field is not an EduPage school name or address. 'myschool' is an example name; keep it as it is.",
+      "comment" : "EduPage: the school field holds neither an EduPage name nor a web address. Made-up examples, localise like edupage.school.prompt.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zadejte název své školy v EduPage, například myschool z adresy myschool.edupage.org."
+            "value" : "Zadejte název školy v EduPage nebo její webovou adresu, například mojeskola, mojeskola.edupage.org nebo www.mojeskola.cz."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gib den EduPage-Namen deiner Schule ein, zum Beispiel myschool aus myschool.edupage.org."
+            "value" : "Gib den EduPage-Namen oder die Webadresse deiner Schule ein, zum Beispiel meineschule, meineschule.edupage.org oder www.meineschule.de."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter the EduPage name of your school, for example myschool from myschool.edupage.org."
+            "value" : "Enter your school's EduPage name or web address, for example myschool, myschool.edupage.org or www.myschool.sk."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saisissez le nom EduPage de votre école, par exemple myschool dans myschool.edupage.org."
+            "value" : "Saisissez le nom EduPage ou l’adresse web de votre école, par exemple monecole, monecole.edupage.org ou www.monecole.fr."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add meg az iskolád EduPage-nevét, például myschool a myschool.edupage.org címből."
+            "value" : "Add meg az iskolád EduPage-nevét vagy weboldalának címét, például iskolam, iskolam.edupage.org vagy www.iskolam.hu."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校のEduPage名を入力してください（例：myschool.edupage.orgのmyschool）。"
+            "value" : "学校のEduPage名またはウェブアドレスを入力してください（例：myschool、myschool.edupage.org、www.myschool.jp）。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wpisz nazwę swojej szkoły w EduPage, na przykład myschool z adresu myschool.edupage.org."
+            "value" : "Wpisz nazwę swojej szkoły w EduPage lub jej adres internetowy, na przykład mojaszkola, mojaszkola.edupage.org lub www.mojaszkola.pl."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Introdu numele școlii tale în EduPage, de exemplu myschool din myschool.edupage.org."
+            "value" : "Introdu numele școlii tale în EduPage sau adresa ei web, de exemplu scoalamea, scoalamea.edupage.org sau www.scoalamea.ro."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zadajte názov vašej školy v EduPage, napríklad myschool z adresy myschool.edupage.org."
+            "value" : "Zadajte názov školy v EduPage alebo jej webovú adresu, napríklad mojaskola, mojaskola.edupage.org alebo www.mojaskola.sk."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Унесите назив своје школе у EduPage, на пример myschool из адресе myschool.edupage.org."
+            "value" : "Унесите назив своје школе у EduPage или њену веб адресу, на пример mojaskola, mojaskola.edupage.org или www.mojaskola.rs."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unesite naziv svoje škole u EduPage, na primer myschool iz adrese myschool.edupage.org."
+            "value" : "Unesite naziv svoje škole u EduPage ili njenu veb adresu, na primer mojaskola, mojaskola.edupage.org ili www.mojaskola.rs."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Введіть назву свого закладу в EduPage, наприклад myschool з адреси myschool.edupage.org."
+            "value" : "Введіть назву свого закладу в EduPage або його вебадресу, наприклад myschool, myschool.edupage.org або www.myschool.ua."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "请输入你学校的 EduPage 名称，例如 myschool.edupage.org 中的 myschool。"
+            "value" : "请输入你学校的 EduPage 名称或网址，例如 myschool、myschool.edupage.org 或 www.myschool.cn。"
           }
         }
       }
@@ -53295,6 +53295,342 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "已连接 EduPage"
+          }
+        }
+      }
+    },
+    "edupage.lookup.found.footer" : {
+      "comment" : "EduPage school page: footer under the found EduPage address(es); nothing is sent to them before the tap.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zkontrolujte adresu a klepnutím pokračujte."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prüfe die Adresse und tippe darauf, um fortzufahren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the address and tap it to go on."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérifiez l’adresse et touchez-la pour continuer."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ellenőrizd a címet, és koppintással folytasd."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アドレスを確認し、タップして進んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprawdź adres i dotknij go, aby przejść dalej."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verifică adresa și atinge-o ca să continui."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skontrolujte adresu a klepnutím pokračujte."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Проверите адресу и додирните је да бисте наставили."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proverite adresu i dodirnite je da biste nastavili."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перевірте адресу й торкніться її, щоб продовжити."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请检查地址，然后点一下继续。"
+          }
+        }
+      }
+    },
+    "edupage.lookup.found.header" : {
+      "comment" : "EduPage school page: header above the EduPage address(es) found from the school's website.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše škola v EduPage"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Schule auf EduPage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your School on EduPage"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre école sur EduPage"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskolád az EduPage-en"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageの学校"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twoja szkoła w EduPage"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala ta în EduPage"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaša škola v EduPage"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваша школа на EduPage-у"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaša škola na EduPage-u"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваш заклад в EduPage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你在 EduPage 上的学校"
+          }
+        }
+      }
+    },
+    "edupage.lookup.none" : {
+      "comment" : "EduPage school page: no EduPage address was found from the typed website; the two ways out.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nenašla EduPage vaší školy podle tohoto webu. Zeptejte se ve škole na název v EduPage (část před .edupage.org), nebo importujte fotku rozvrhu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula konnte das EduPage deiner Schule über diese Website nicht finden. Frage deine Schule nach dem EduPage-Namen (der Teil vor .edupage.org) oder importiere ein Foto deines Stundenplans."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not find your school's EduPage from this website. Ask your school for its EduPage name (the part before .edupage.org), or import a photo of your timetable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a pas trouvé l’EduPage de votre école à partir de ce site. Demandez à votre école son nom EduPage (la partie avant .edupage.org) ou importez une photo de votre emploi du temps."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem találta meg az iskolád EduPage-ét erről a weboldalról. Kérdezd meg az iskolától az EduPage-nevet (a .edupage.org előtti részt), vagy importáld az órarended fotóját."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このウェブサイトから学校のEduPageを見つけられませんでした。学校にEduPage名（.edupage.orgの前の部分）を尋ねるか、時間割の写真を読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie znalazła EduPage Twojej szkoły na podstawie tej strony. Zapytaj w szkole o nazwę w EduPage (część przed .edupage.org) albo zaimportuj zdjęcie planu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu a găsit EduPage-ul școlii tale pe baza acestui site. Întreabă la școală numele din EduPage (partea dinaintea .edupage.org) sau importă o fotografie a orarului."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nenašla EduPage vašej školy podľa tejto webovej stránky. Opýtajte sa v škole na názov v EduPage (časť pred .edupage.org), alebo importujte fotku rozvrhu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није могла да пронађе EduPage ваше школе преко овог сајта. Питајте у школи за назив у EduPage-у (део пре .edupage.org) или увезите фотографију распореда."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije mogla da pronađe EduPage vaše škole preko ovog sajta. Pitajte u školi za naziv u EduPage-u (deo pre .edupage.org) ili uvezite fotografiju rasporeda."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не вдалося знайти EduPage вашого закладу за цим сайтом. Запитайте в закладі назву в EduPage (частина перед .edupage.org) або імпортуйте фото розкладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 无法通过此网站找到你学校的 EduPage。请向学校询问 EduPage 名称（.edupage.org 前面的部分），或导入课程表的照片。"
+          }
+        }
+      }
+    },
+    "edupage.lookup.none.header" : {
+      "comment" : "EduPage school page: header when the school's website does not lead to an EduPage address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage nebyla nalezena"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage nicht gefunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EduPage Not Found"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage introuvable"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az EduPage nem található"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPageが見つかりません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie znaleziono EduPage"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage nu a fost găsit"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage sa nenašla"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage није пронађен"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage nije pronađen"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EduPage не знайдено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未找到 EduPage"
           }
         }
       }
@@ -56534,253 +56870,169 @@
       }
     },
     "edupage.school.field" : {
-      "comment" : "EduPage: accessibility label of the school field.",
+      "comment" : "EduPage school page: section header and accessibility label of the school field. It accepts the EduPage name (myschool), the EduPage address (myschool.edupage.org) or the school's own website (www.myschool.sk).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola"
+            "value" : "Webová adresa školy nebo název v EduPage"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schule"
+            "value" : "Webadresse der Schule oder EduPage-Name"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "School"
+            "value" : "School's Web Address or EduPage Name"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "École"
+            "value" : "Adresse web de l’école ou nom EduPage"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Iskola"
+            "value" : "A iskola webcíme vagy EduPage-neve"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校"
+            "value" : "学校のウェブアドレスまたはEduPage名"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Szkoła"
+            "value" : "Adres internetowy szkoły lub nazwa w EduPage"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Școala"
+            "value" : "Adresa web a școlii sau numele în EduPage"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola"
+            "value" : "Webová adresa školy alebo názov v EduPage"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Школа"
+            "value" : "Веб адреса школе или назив у EduPage-у"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola"
+            "value" : "Veb adresa škole ili naziv u EduPage-u"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Заклад"
+            "value" : "Вебадреса закладу або назва в EduPage"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校"
+            "value" : "学校网址或 EduPage 名称"
           }
         }
       }
     },
     "edupage.school.footer" : {
-      "comment" : "EduPage school page: footer under the school field.",
+      "comment" : "EduPage school page footer. Made-up examples, localise like edupage.school.prompt.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zadejte název, kterým začíná adresa EduPage vaší školy, například mojeskola z mojeskola.edupage.org. Tabula komunikuje jen s touto adresou."
+            "value" : "Zadejte, co víte: název školy v EduPage, její adresu v EduPage nebo vlastní web, například mojeskola, mojeskola.edupage.org nebo www.mojeskola.cz."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gib den Namen ein, mit dem die EduPage-Adresse deiner Schule beginnt, zum Beispiel meineschule aus meineschule.edupage.org. Tabula kommuniziert nur mit dieser Adresse."
+            "value" : "Gib ein, was du weißt: den EduPage-Namen deiner Schule, ihre EduPage-Adresse oder ihre eigene Website, zum Beispiel meineschule, meineschule.edupage.org oder www.meineschule.de."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter the name your school's EduPage address starts with, for example myschool from myschool.edupage.org. Tabula talks only to that address."
+            "value" : "Type what you know: your school's EduPage name, its EduPage address or its own website, for example myschool, myschool.edupage.org or www.myschool.sk."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saisissez le nom par lequel commence l’adresse EduPage de votre école, par exemple monecole pour monecole.edupage.org. Tabula ne communique qu’avec cette adresse."
+            "value" : "Saisissez ce que vous savez : le nom EduPage de votre école, son adresse EduPage ou son propre site, par exemple monecole, monecole.edupage.org ou www.monecole.fr."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add meg azt a nevet, amivel az iskolád EduPage-címe kezdődik, például iskolam az iskolam.edupage.org címből. A Tabula csak ezzel a címmel kommunikál."
+            "value" : "Add meg, amit tudsz: az iskolád EduPage-nevét, EduPage-címét vagy saját weboldalát, például iskolam, iskolam.edupage.org vagy www.iskolam.hu."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校のEduPageアドレスの先頭部分を入力してください（例：myschool.edupage.orgならmyschool）。Tabulaはそのアドレスとだけ通信します。"
+            "value" : "わかるものを入力してください。学校のEduPage名、EduPageアドレス、または学校の公式サイトです（例：myschool、myschool.edupage.org、www.myschool.jp）。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wpisz nazwę, od której zaczyna się adres EduPage Twojej szkoły, na przykład mojaszkola z mojaszkola.edupage.org. Tabula łączy się tylko z tym adresem."
+            "value" : "Wpisz to, co wiesz: nazwę szkoły w EduPage, jej adres w EduPage albo jej własną stronę, na przykład mojaszkola, mojaszkola.edupage.org lub www.mojaszkola.pl."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Introdu numele cu care începe adresa EduPage a școlii tale, de exemplu scoalamea din scoalamea.edupage.org. Tabula comunică doar cu această adresă."
+            "value" : "Scrie ce știi: numele școlii în EduPage, adresa ei EduPage sau propriul site, de exemplu scoalamea, scoalamea.edupage.org sau www.scoalamea.ro."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zadajte názov, ktorým začína adresa EduPage vašej školy, napríklad mojaskola z mojaskola.edupage.org. Tabula komunikuje iba s touto adresou."
+            "value" : "Zadajte, čo viete: názov školy v EduPage, jej adresu v EduPage alebo vlastnú webovú stránku, napríklad mojaskola, mojaskola.edupage.org alebo www.mojaskola.sk."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Унесите назив којим почиње EduPage адреса ваше школе, на пример mojaskola из mojaskola.edupage.org. Tabula комуницира само са том адресом."
+            "value" : "Унесите оно што знате: назив школе у EduPage-у, њену EduPage адресу или њен сопствени сајт, на пример mojaskola, mojaskola.edupage.org или www.mojaskola.rs."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unesite naziv kojim počinje EduPage adresa vaše škole, na primer mojaskola iz mojaskola.edupage.org. Tabula komunicira samo sa tom adresom."
+            "value" : "Unesite ono što znate: naziv škole u EduPage-u, njenu EduPage adresu ili njen sopstveni sajt, na primer mojaskola, mojaskola.edupage.org ili www.mojaskola.rs."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Введіть назву, з якої починається адреса EduPage вашого закладу, наприклад myschool з myschool.edupage.org. Tabula звертається лише до цієї адреси."
+            "value" : "Введіть те, що знаєте: назву закладу в EduPage, його адресу в EduPage або його власний сайт, наприклад myschool, myschool.edupage.org або www.myschool.ua."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "请输入学校 EduPage 地址开头的名称，例如 myschool.edupage.org 中的 myschool。Tabula 只与该地址通信。"
-          }
-        }
-      }
-    },
-    "edupage.school.header" : {
-      "comment" : "EduPage school page: section header of the school field.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaše škola v EduPage"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine Schule auf EduPage"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your School on EduPage"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre école sur EduPage"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Az iskolád az EduPage-en"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "EduPageの学校"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Twoja szkoła w EduPage"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Școala ta în EduPage"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaša škola v EduPage"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ваша школа на EduPage-у"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vaša škola na EduPage-u"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ваш заклад в EduPage"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你在 EduPage 上的学校"
+            "value" : "请输入你知道的信息：学校的 EduPage 名称、EduPage 地址或学校自己的网站，例如 myschool、myschool.edupage.org 或 www.myschool.cn。"
           }
         }
       }
@@ -56869,86 +57121,170 @@
         }
       }
     },
-    "edupage.school.prompt" : {
-      "comment" : "EduPage school field placeholder: the part before .edupage.org. Keep lower case, no spaces.",
+    "edupage.school.privacy" : {
+      "comment" : "EduPage school page footer: what is sent where (the lookup from a school website is the one request to another host).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "mojeskola"
+            "value" : "Rozvrh, přihlášení a vše ostatní jdou jen do EduPage vaší školy. Web školy se otevře jednou, jen aby se našel název školy v EduPage."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "meineschule"
+            "value" : "Dein Stundenplan, die Anmeldung und alles andere gehen nur an das EduPage deiner Schule. Die Website der Schule wird einmal geöffnet, nur um den EduPage-Namen deiner Schule zu finden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "myschool"
+            "value" : "Your timetable, the sign-in and everything else go only to your school's EduPage. A school website is opened once, only to find your school's EduPage name."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "monecole"
+            "value" : "Votre emploi du temps, la connexion et tout le reste vont uniquement à l’EduPage de votre école. Le site de l’école est ouvert une seule fois, uniquement pour trouver le nom EduPage de votre école."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iskolam"
+            "value" : "Az órarended, a bejelentkezés és minden más csak az iskolád EduPage-ére kerül. Az iskola weboldalát egyszer nyitjuk meg, csak az iskola EduPage-nevének megkereséséhez."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "myschool"
+            "value" : "時間割、サインインなど、すべてのデータは学校のEduPageにのみ送信されます。学校のウェブサイトは、学校のEduPage名を見つけるためだけに一度開かれます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "mojaszkola"
+            "value" : "Plan, logowanie i wszystko inne trafiają tylko do EduPage Twojej szkoły. Strona szkoły jest otwierana jednorazowo, wyłącznie po to, aby znaleźć nazwę szkoły w EduPage."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "scoalamea"
+            "value" : "Orarul, autentificarea și tot restul ajung doar la EduPage-ul școlii tale. Site-ul școlii se deschide o singură dată, doar ca să se găsească numele școlii în EduPage."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "mojaskola"
+            "value" : "Rozvrh, prihlásenie a všetko ostatné idú iba do EduPage vašej školy. Webová stránka školy sa otvorí raz, len aby sa našiel názov školy v EduPage."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "mojaskola"
+            "value" : "Распоред, пријава и све остало иду само на EduPage ваше школе. Сајт школе се отвара једном, само да би се пронашао назив школе у EduPage-у."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "mojaskola"
+            "value" : "Raspored, prijava i sve ostalo idu samo na EduPage vaše škole. Sajt škole se otvara jednom, samo da bi se pronašao naziv škole u EduPage-u."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "myschool"
+            "value" : "Розклад, вхід і все інше надходять лише в EduPage вашого закладу. Сайт закладу відкривається один раз, лише щоб знайти назву закладу в EduPage."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "myschool"
+            "value" : "你的课程表、登录信息和其他所有内容只会发送到学校的 EduPage。学校网站只会打开一次，仅用于查找学校的 EduPage 名称。"
+          }
+        }
+      }
+    },
+    "edupage.school.prompt" : {
+      "comment" : "EduPage school field placeholder: two made-up examples (EduPage address or the school's own website). Localise the made-up name (lower case, no accents) and keep a country domain of the language (.sk, .cz, .pl …).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mojeskola.edupage.org nebo www.mojeskola.cz"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "meineschule.edupage.org oder www.meineschule.de"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "myschool.edupage.org or www.myschool.sk"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "monecole.edupage.org ou www.monecole.fr"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iskolam.edupage.org vagy www.iskolam.hu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "myschool.edupage.org または www.myschool.jp"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mojaszkola.edupage.org lub www.mojaszkola.pl"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "scoalamea.edupage.org sau www.scoalamea.ro"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mojaskola.edupage.org alebo www.mojaskola.sk"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mojaskola.edupage.org или www.mojaskola.rs"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mojaskola.edupage.org ili www.mojaskola.rs"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "myschool.edupage.org або www.myschool.ua"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "myschool.edupage.org 或 www.myschool.cn"
           }
         }
       }
@@ -57121,170 +57457,86 @@
         }
       }
     },
-    "edupage.school.suffix" : {
-      "comment" : "The fixed end of a school's EduPage address, shown after the school field. Do not translate.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".edupage.org"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : ".edupage.org"
-          }
-        }
-      }
-    },
     "edupage.school.where" : {
-      "comment" : "EduPage school page footer: where a pupil finds the school's EduPage address; a pasted full address is accepted.",
+      "comment" : "EduPage school page footer: schools whose EduPage runs under their own domain are supported; where to find the address.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Můžete vložit i celou adresu. Najdete ji v adresním řádku prohlížeče, když otevřete EduPage své školy, nebo na webu školy."
+            "value" : "Funguje to i tehdy, když má vaše škola vlastní web. Adresu najdete v adresním řádku prohlížeče, v aplikaci EduPage nebo na webu školy."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du kannst auch die ganze Adresse einfügen. Du findest sie in der Adressleiste des Browsers, wenn du das EduPage deiner Schule öffnest, oder auf der Website der Schule."
+            "value" : "Es funktioniert auch, wenn deine Schule eine eigene Website hat. Die Adresse findest du in der Adressleiste des Browsers, in der EduPage-App oder auf der Website der Schule."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can also paste the whole address. You find it in your browser's address bar when you open your school's EduPage, or on your school's website."
+            "value" : "It also works when your school has its own website. You find the address in your browser's address bar, in the EduPage app or on your school's website."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous pouvez aussi coller l’adresse complète. Vous la trouvez dans la barre d’adresse du navigateur lorsque vous ouvrez l’EduPage de votre école, ou sur le site de l’école."
+            "value" : "Cela fonctionne aussi quand votre école a son propre site. Vous trouvez l’adresse dans la barre d’adresse du navigateur, dans l’app EduPage ou sur le site de l’école."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A teljes címet is beillesztheted. Megtalálod a böngésző címsorában, amikor megnyitod az iskolád EduPage-oldalát, vagy az iskola honlapján."
+            "value" : "Akkor is működik, ha az iskolának saját weboldala van. A címet a böngésző címsorában, az EduPage alkalmazásban vagy az iskola honlapján találod."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "アドレス全体を貼り付けることもできます。学校の EduPage をブラウザで開いたときのアドレスバー、または学校のウェブサイトで確認できます。"
+            "value" : "学校が独自のウェブサイトを使っている場合も利用できます。アドレスは、ブラウザのアドレスバー、EduPageアプリ、または学校のウェブサイトで確認できます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Możesz też wkleić cały adres. Znajdziesz go w pasku adresu przeglądarki po otwarciu EduPage swojej szkoły albo na stronie szkoły."
+            "value" : "Działa to także wtedy, gdy Twoja szkoła ma własną stronę. Adres znajdziesz w pasku adresu przeglądarki, w aplikacji EduPage lub na stronie szkoły."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poți lipi și adresa completă. O găsești în bara de adrese a browserului când deschizi EduPage-ul școlii tale sau pe site-ul școlii."
+            "value" : "Funcționează și când școala ta are propriul site. Adresa o găsești în bara de adrese a browserului, în aplicația EduPage sau pe site-ul școlii."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Môžete vložiť aj celú adresu. Nájdete ju v paneli s adresou prehliadača, keď otvoríte EduPage svojej školy, alebo na webe školy."
+            "value" : "Funguje to aj vtedy, keď má vaša škola vlastnú webovú stránku. Adresu nájdete v paneli s adresou prehliadača, v aplikácii EduPage alebo na webe školy."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Можете да налепите и целу адресу. Налази се у траци за адресу прегледача када отворите EduPage своје школе, или на сајту школе."
+            "value" : "Ради и када ваша школа има сопствени сајт. Адресу налазите у траци за адресу прегледача, у апликацији EduPage или на сајту школе."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Možete da nalepite i celu adresu. Nalazi se u traci za adresu pregledača kada otvorite EduPage svoje škole, ili na sajtu škole."
+            "value" : "Radi i kada vaša škola ima sopstveni sajt. Adresu nalazite u traci za adresu pregledača, u aplikaciji EduPage ili na sajtu škole."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Можна також вставити повну адресу. Її видно в адресному рядку браузера, коли ви відкриваєте EduPage своєї школи, або на сайті школи."
+            "value" : "Це працює й тоді, коли у вашого закладу є власний сайт. Адресу можна побачити в адресному рядку браузера, у застосунку EduPage або на сайті закладу."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "也可以粘贴完整地址。在浏览器中打开你学校的 EduPage 时可在地址栏看到，或在学校网站上找到。"
+            "value" : "学校使用自己的网站时同样适用。你可以在浏览器地址栏、EduPage 应用或学校网站上找到该地址。"
           }
         }
       }

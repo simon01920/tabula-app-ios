@@ -173,7 +173,7 @@ struct EduPageConnectingTests {
     }
 
     @Test func invalidUnknownPrivateAndNothingPublished() async throws {
-        var invalid = connecting(try FakeWire.published(), school: "evil.example/#.edupage.org")
+        var invalid = connecting(try FakeWire.published(), school: "not a school!")
         try await invalid.openSchool(today: today)
         #expect(invalid.error == .invalidSchool)
         let missing = FakeWire { _ in EduPageAnswer(status: 302, location: "https://www.edupage.org/") }

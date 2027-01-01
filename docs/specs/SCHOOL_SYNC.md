@@ -106,8 +106,10 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
 
 ## 3. EduPage without sign-in (V: three public schools, one of them a university faculty)
 Host `https://<school>.edupage.org`. School input: "myschool", "myschool.edupage.org" or any address on that host → subdomain
-`[a-z0-9-]{1,63}`; anything else is refused before a request. Not `www`, `portal`, `help`, `login`.
-1. `GET /timetable/` → cookie `PHPSESSID`. A host that does not exist or redirects elsewhere → `schoolNotFound`.
+`[a-z0-9-]{1,63}`; a school's own website is looked up (§3a); anything else is refused before a request. Not EduPage's own names
+(`EduPageSchool.isServiceName`: `www`, `portal`, `help`, `login…`, `static…`, `cloud-…`, …).
+1. `GET /timetable/` → cookie `PHPSESSID`. An unknown name answers 404 (wildcard DNS), a redirect elsewhere → `schoolNotFound`;
+   a private school may redirect to `/login/` on its own host (followed; its list then says `asklogin`).
 2. `POST /timetable/server/ttviewer.js?__func=getTTViewerData`, JSON `{"__args":[null,<school year>],"__gsh":"00000000"}` →
    `r.regular.timetables[]` (`tt_num`, `year`, `text`, `datefrom`, `hidden`), `r.regular.default_num`, `r.current.allow`, `r.asklogin`.
    **Private** = `asklogin == true` and no timetables. **Nothing published** = no visible timetable and no `asklogin`.
@@ -125,6 +127,24 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
 - **Changes:** for today … +13 days, dated items of the class and chosen groups against the base lessons:
   same place in the day and another subject, teacher or room → `modifyLesson`; missing → `cancelLesson`; extra → `addLesson`. A day with no items at
   all is left alone (not published, or a holiday) unless an `event` item covers it. Overrides made by hand win on their lesson and day.
+
+## 3a. Schools with their own website (owner feedback 2027-01-01)
+Some schools run EduPage under their own domain: `https://<name>.edupage.org/` redirects to `https://www.<school>.sk/`, while
+`/timetable/`, the RPC calls and `/login/` on the EduPage name answer as usual (checked read-only 2027-01-01 at one such school:
+`/` → 302 to the school's site, `/timetable/` → 200, the list → 200 published, `/login/` → 200). Unknown names answer 404 (EduPage
+has wildcard DNS). **No request of ours uses `/`**, so such a school connects and refreshes like any other.
+- The field takes whatever the pupil knows: the EduPage name, the EduPage address, or the school's website with or without `www`
+  and path (no fixed ".edupage.org" beside it). A website is looked up (`EduPageSiteLookup`, TimetableUI):
+  1. the label before the top-level domain (generic `edu`, `gov`, `ac`, `co`, `com`, `org`, `net`, `sch`… skipped; at most two):
+     GET `https://<label>.edupage.org/` without following; a redirect to the typed host (www ignored) confirms it;
+  2. else one GET of the website's home page (at most 3 redirects, https, public hosts only), every `<name>.edupage.org` in it
+     (EduPage's service names skipped: `EduPageSchool.isServiceName`); each confirmed like 1, or taken when it is the only one.
+  One or several found: "Your School on EduPage" with the address(es); nothing goes there before the user's tap. None: ask the
+  school for its EduPage name, or import a photo.
+- **Safety (the one exception to S2/S4):** only on the user's tap; https; GET; no cookies, session or password; 15 s; 2 MB; at most 3
+  redirects; no IP address, localhost, `.local`/`.lan`/`.internal`, port or user; the page is only searched for the name, nothing is
+  kept. Session, password and every timetable request go only to `<name>.edupage.org`, as before. International (non-ASCII) host
+  names are not looked up (shortcut, RISKS #138): the pupil is asked for the EduPage name.
 
 ## 4. EduPage with sign-in (C)
 - `POST /login/mauth` (form: `m` name, `h` password, `edupage`, `fromEdupage`, `mobileLogin=1`, `ajheslo=1`, `hasujheslo=1`, `ajportal=1`, `ajportallogin=1`,
@@ -153,7 +173,8 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
 - A dead session: redirect to `/login/` or the body `notlogged`.
 
 ## 5. Privacy and safety
-- The phone talks only to `https://<school>.edupage.org`. Nothing goes to a server of ours. Redirects to another host are refused; one to
+- The phone talks only to `https://<school>.edupage.org`, except the one-time lookup from a school's own website (§3a). Nothing goes
+  to a server of ours. Redirects to another host are refused; one to
   the same host is followed as a GET without body, at most twice (`EduPageClient`). Cookies live per connection in memory; only the
   session goes to the Keychain. Live check 2027-01-01 (3 read-only requests to a public school): `/timetable/` answers 200 without a
   redirect and sets a host-only `PHPSESSID` (`secure; HttpOnly`); the list and a timetable (≈ 0.7 MB) answer 200 in the §3 shapes.
@@ -196,9 +217,9 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
 | # | State | How (code; test) |
 |---|---|---|
 | S1 | met | `EduPageURLSessionWire`: system certificate checks, no trust code, no pinning; validate bans ATS/cleartext exceptions and trust or web-view script code |
-| S2 | met | `EduPageSchool.owns` before every request and every redirect target (`EduPageClient`); `redirectsGoOnlyToTheSchoolsOwnHost` |
+| S2 | met, one exception | `EduPageSchool.owns` before every request and every redirect target (`EduPageClient`); `redirectsGoOnlyToTheSchoolsOwnHost`. Exception: the lookup from a school's own website (§3a) |
 | S3 | met, limit | the system follows no redirect; the client follows only to the school's own host, as GET without body, at most twice (RISKS #135) |
-| S4 | met | only `EduPageRequest` builders reach the wire; validate: only `EduPageURLSessionWire` and the DEBUG fixture implement `EduPageWire` |
+| S4 | met, one exception | only `EduPageRequest` builders reach the wire, except the lookup's plain GETs (§3a); validate: only `EduPageURLSessionWire` and the DEBUG fixture implement `EduPageWire` |
 | S5 | met | one operation at a time (`EduPageSync.exclusively`, the connect sheet too), 250 ms between requests, 15 s / 30 s, 8 MB; one automatic sign-in per ended session, none after a refusal; `deadSessionSignsInAtMostOnce`, `wrongPasswordSendsOneRequestAndForgetsIt` |
 | S6 | met | `URLSessionConfiguration.tabula`; cookies per `EduPageClient`, in memory; `cookiesStayWithTheirClientAndGoOnlyToTheSchool` |
 | S7 | n/a | no web view for EduPage |

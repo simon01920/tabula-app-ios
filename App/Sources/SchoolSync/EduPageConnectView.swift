@@ -232,7 +232,7 @@ private struct EduPagePage: View {
 
     @ViewBuilder private var content: some View {
         switch step {
-        case .school: EduPageSchoolPage(model: model, page: page)
+        case .school: EduPageSchoolPage(model: model, page: page, onFinish: onFinish)
         case .signInRequired: EduPageClosedPage(model: model, page: page, isPrivate: true, onFinish: onFinish)
         case .nothingPublished: EduPageClosedPage(model: model, page: page, isPrivate: false, onFinish: onFinish)
         case .chooseClass: EduPageClassPage(model: model, page: page)
@@ -252,6 +252,7 @@ private struct EduPagePage: View {
 private struct EduPageSchoolPage: View {
     @Bindable var model: EduPageConnectModel
     let page: EduPageFlow.Step?
+    let onFinish: (EduPageFinish) -> Void
     @FocusState private var focused: Bool
 
     // No country picker: every EduPage school, in Slovakia and in Czechia, is `<school>.edupage.org`, so the choice would change
@@ -259,27 +260,27 @@ private struct EduPageSchoolPage: View {
     var body: some View {
         Form {
             Section {
-                HStack(spacing: 2) {
-                    TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .keyboardType(.URL)
-                        .textContentType(.URL)
-                        .submitLabel(.continue)
-                        .focused($focused)
-                        .onSubmit(next)
-                    Text("edupage.school.suffix").foregroundStyle(.secondary).accessibilityHidden(true)
-                }
+                // No fixed ".edupage.org" beside the field: schools with their own website would read it as "not for you".
+                TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .keyboardType(.URL)
+                    .textContentType(.URL)
+                    .submitLabel(.continue)
+                    .focused($focused)
+                    .onSubmit(next)
             } header: {
-                Text("edupage.school.header")
+                Text("edupage.school.field")
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("edupage.school.footer")
                     Text("edupage.school.where")
+                    Text("edupage.school.privacy")
                     Text("edupage.school.otherCountries")
                     Text("edupage.notAffiliated")
                 }
             }
+            EduPageFoundSchools(model: model, page: page, onFinish: onFinish)
             Section {
                 Button { model.change(from: page) { $0.startSignIn() } } label: {
                     Label { Text("edupage.school.signIn") } icon: { Image(systemName: "person.badge.key") }
@@ -297,6 +298,49 @@ private struct EduPageSchoolPage: View {
     private func next() {
         focused = false
         model.run(from: page) { [today = model.today] in try await $0.openSchool(today: today) }
+    }
+}
+
+// MARK: - A school's own website
+
+/// What the lookup from a school's website found: one or several EduPage names to confirm with a tap, or none (ask the school,
+/// or a photo). Nothing goes to a found school before the tap.
+private struct EduPageFoundSchools: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+    let onFinish: ((EduPageFinish) -> Void)?
+
+    var body: some View {
+        if let found = model.steps.found {
+            Section {
+                if found.isEmpty {
+                    Text("edupage.lookup.none").fixedSize(horizontal: false, vertical: true)
+                    if let onFinish {
+                        Button { onFinish(.photoInstead) } label: {
+                            Label { Text("edupage.photoInstead") } icon: { Image(systemName: "doc.viewfinder") }
+                        }
+                    }
+                } else {
+                    ForEach(found, id: \.self) { school in
+                        Button {
+                            if model.steps.flow.step == .signIn {
+                                model.change(from: page) { $0.schoolInput = school.subdomain }   // then Sign In goes to that school
+                                model.steps.clearFound()
+                            } else {
+                                model.run(from: page) { [today = model.today] in try await $0.choose(school, today: today) }
+                            }
+                        } label: {
+                            Label { Text(verbatim: school.host) } icon: { Image(systemName: "graduationcap") }
+                        }
+                        .disabled(model.isWorking)
+                    }
+                }
+            } header: {
+                Text(found.isEmpty ? "edupage.lookup.none.header" : "edupage.lookup.found.header")
+            } footer: {
+                if !found.isEmpty { Text("edupage.lookup.found.footer") }
+            }
+        }
     }
 }
 
@@ -630,17 +674,17 @@ private struct EduPageSignInPage: View {
         Form {
             if model.steps.flow.school == nil {
                 Section {
-                    HStack(spacing: 2) {
-                        TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                            .keyboardType(.URL)
-                            .focused($field, equals: .school)
-                        Text("edupage.school.suffix").foregroundStyle(.secondary).accessibilityHidden(true)
-                    }
+                    TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .keyboardType(.URL)
+                        .focused($field, equals: .school)
                 } header: {
-                    Text("edupage.school.header")
+                    Text("edupage.school.field")
+                } footer: {
+                    Text("edupage.school.where")
                 }
+                EduPageFoundSchools(model: model, page: page, onFinish: nil)
             }
             Section {
                 TextField(text: $model.name, prompt: Text("edupage.signIn.name.prompt")) { Text("edupage.signIn.name") }

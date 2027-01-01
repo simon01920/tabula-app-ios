@@ -19,7 +19,17 @@ public struct EduPageFixtureWire: EduPageWire {
         case captcha
         case secondFactor
         case twoAccounts
+        /// The school has its own website (www.demo-school.example); EduPage's home page redirects there, the timetable is on
+        /// demo-school.edupage.org as usual.
+        case ownSite
+        /// A website (www.demo-group.example) that links two EduPage schools which both redirect to it: the user chooses.
+        case ownSiteTwo
+        /// A website without any EduPage link.
+        case ownSiteNone
     }
+
+    /// The made-up websites of those modes.
+    public static let ownSite = "www.demo-school.example", groupSite = "www.demo-group.example", plainSite = "www.demo-none.example"
 
     public var mode: Mode
     public var delay: Duration
@@ -35,12 +45,30 @@ public struct EduPageFixtureWire: EduPageWire {
         if mode == .offline { throw URLError(.notConnectedToInternet) }
         let parts = URLComponents(url: request.url, resolvingAgainstBaseURL: false)
         let path = (parts?.percentEncodedPath ?? "") + (parts?.percentEncodedQuery.map { "?" + $0 } ?? "")
+        let host = request.url.host?.lowercased() ?? ""
+        guard host.hasSuffix(".edupage.org") else {
+            // A school's own website: its home page, with or without links to EduPage.
+            let links = switch mode {
+            case .ownSiteTwo: #"<a href="https://demo-school.edupage.org/timetable/">A</a> <a href="//demo-college.edupage.org">B</a> <img src="https://cloud-1.edupage.org/x.png"> <a href="https://www.edupage.org">EduPage</a>"#
+            case .ownSiteNone: #"<p>Welcome</p>"#
+            default: #"<a href="https://demo-school.edupage.org/">EduPage</a>"#
+            }
+            return EduPageAnswer(status: 200, body: Data(("<html><body>" + links + "</body></html>").utf8))
+        }
+        let name = String(host.dropLast(".edupage.org".count))
         func ok(_ object: Any) -> EduPageAnswer {
             EduPageAnswer(status: 200, body: (try? JSONSerialization.data(withJSONObject: object)) ?? Data())
         }
         switch true {
+        case path == "/" || path.isEmpty:
+            // EduPage's home page: a school with its own website redirects there; nothing of ours depends on it.
+            switch mode {
+            case .ownSite where name == Self.school: return EduPageAnswer(status: 302, location: "https://" + Self.ownSite + "/")
+            case .ownSiteTwo where name == Self.school || name == "demo-college": return EduPageAnswer(status: 302, location: "https://" + Self.groupSite + "/")
+            default: return EduPageAnswer(status: 404)
+            }
         case path == "/timetable/":
-            if mode == .notFound { return EduPageAnswer(status: 302, location: "https://www.edupage.org/") }
+            if mode == .notFound { return EduPageAnswer(status: 404) }   // EduPage has wildcard DNS: an unknown name answers 404
             return EduPageAnswer(status: 200, cookies: ["PHPSESSID": EduPageSecret("fixture")], body: Data("<html></html>".utf8))
         case path.contains("getTTViewerData"):
             switch mode {

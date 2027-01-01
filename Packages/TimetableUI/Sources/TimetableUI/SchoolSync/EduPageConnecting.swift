@@ -17,6 +17,9 @@ public struct EduPageConnecting: Sendable {
     private let wire: any EduPageWire
     private let pause: Duration
     private var login: Login?
+    /// The school's own website was typed: the EduPage names found from it (`[]` = none). The page shows them; the user picks
+    /// one (`choose`), so nothing is sent to a school the user did not confirm.
+    public private(set) var found: [EduPageSchool]?
     /// "Stay signed in": the name and password stay (for `takeLogin()`) after the sign-in; otherwise they go as soon as the
     /// sign-in no longer needs them (after the login, or after the second factor's web login).
     public var keepsLogin = false
@@ -57,6 +60,7 @@ public struct EduPageConnecting: Sendable {
     /// signInRequired or nothingPublished, or `error` is set.
     public mutating func openSchool(today: LocalDate) async throws {
         thrown = nil
+        if try await lookUpWebsite() { return }
         // Another school than before (Back, a new name): nothing of the old one stays (class, groups, account, session).
         if let before = flow.school, let typed = try? EduPageSchool(input: flow.schoolInput), typed != before {
             var fresh = EduPageFlow()
@@ -70,6 +74,27 @@ public struct EduPageConnecting: Sendable {
         guard flow.submitSchool() != nil, let school = flow.school else { return }
         if client?.school != school { client = EduPageClient(school: school, wire: wire, pause: pause) }
         try await readTimetable(today: today)
+    }
+
+    /// The user picked a found name on the sign-in page (the field now holds it).
+    public mutating func clearFound() { found = nil }
+
+    /// A found (or typed) EduPage name confirmed by the user: on to its timetable.
+    public mutating func choose(_ school: EduPageSchool, today: LocalDate) async throws {
+        flow.schoolInput = school.subdomain
+        try await openSchool(today: today)
+    }
+
+    /// The field holds a school's own website, not an EduPage name: look the name up (`found`) instead of connecting. `true`
+    /// when it did.
+    mutating func lookUpWebsite() async throws -> Bool {
+        found = nil
+        guard (try? EduPageSchool(input: flow.schoolInput)) == nil, let site = EduPageSiteLookup.site(flow.schoolInput) else { return false }
+        var result: [EduPageSchool]?
+        let failure = try await Self.catching { result = try await EduPageSiteLookup.find(site, wire: wire) }
+        note(failure)
+        found = result
+        return true
     }
 
     /// Reads the school's list and timetable with the client as it is (signed in or not).
@@ -138,6 +163,8 @@ public struct EduPageConnecting: Sendable {
     /// Sign In: exactly one login request. A wrong name or password forgets the password at once.
     public mutating func signIn(name: String, password: EduPageSecret) async throws {
         thrown = nil
+        // A website in the school field: first the user confirms the EduPage name; the password goes nowhere before that.
+        if flow.school == nil, try await lookUpWebsite() { return }
         guard let request = flow.signIn(name: name, password: password), let school = flow.school else { return }
         let client = EduPageClient(school: school, wire: wire, pause: pause)
         self.client = client

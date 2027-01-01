@@ -14,8 +14,8 @@ Every screen below also exists as a network-free DEBUG route on the made-up scho
 2. Import Timetable (Timetable ⋯ › Import, or Settings › Import): a "School System" section with EduPage. In onboarding it is
    absent (no timetable to write into yet).
 3. School page: no country choice (every EduPage address is <school>.edupage.org); the footer says "For schools in Slovakia and
-   Czechia. Other countries are in the works."; the field with the fixed ending
-   ".edupage.org"; Continue is off while the field is empty; the keyboard has no autocorrect or capitals.
+   Czechia. Other countries are in the works."; the field takes the EduPage name, the EduPage address or the school's website (no fixed
+   ending); Continue is off while the field is empty; the keyboard has no autocorrect or capitals.
 4. Type "nonsense!": "Enter the EduPage name of your school…". Type a name that does not exist: "No EduPage school has this
    name…". Flight mode: "Tabula could not reach the school…".
 5. A published school: the class list with search ("b" finds the B classes; no match shows the system "No results").
@@ -49,6 +49,10 @@ Every screen below also exists as a network-free DEBUG route on the made-up scho
 27. Change Class while signed in: each grade appears once (the old class's copies go, a grade you changed stays).
 28. Back on the sign-in page: the password field is empty when you return. A new school name after Back starts at the class list.
 29. Lock the phone and wait for a background refresh: nothing changes and no problem row appears; unlocked and opened, it refreshes.
+
+30. A school with its own website: type "www.<school>.sk" (or paste it from the browser): "Your School on EduPage" shows
+    <name>.edupage.org; tap it: the class list. The same with the EduPage name and the EduPage address. A website without EduPage:
+    "EduPage Not Found" with the photo import. (Routes: `edupage.lookup-found`, `.lookup-choose`, `.lookup-none`.)
 
 ## Leave
 18. Remove Connection… › Keep Lessons: lessons stay, the section offers Connect EduPage again. In flight mode too.

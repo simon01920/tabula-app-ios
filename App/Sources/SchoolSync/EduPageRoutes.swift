@@ -10,7 +10,9 @@
 //   edupage.parts           what to get (Beta)               edupage.preview-signed-in  preview with grades and homework
 //   edupage.connected       Settings › School Connection › EduPage, signed in
 //   edupage.connected-public  the same, published timetable only
-//   edupage.problem-session / -groups / -private / -paused   the connected screen with that problem
+//   edupage.problem-session / -groups / -private / -paused / -parts   the connected screen with that problem
+//   edupage.signed-in-private  signed in, the school still private (own message)
+//   edupage.lookup-found / -choose / -none   a school's own website typed: one, two or no EduPage names found
 // Add entries here only; see Routing/RouteRegistry.swift.
 import SwiftUI
 import TimetableCore
@@ -57,6 +59,9 @@ enum EduPageScenario: String, CaseIterable {
     case problemPaused = "edupage.problem-paused"
     case problemParts = "edupage.problem-parts"
     case signedInPrivate = "edupage.signed-in-private"
+    case lookupFound = "edupage.lookup-found"
+    case lookupChoose = "edupage.lookup-choose"
+    case lookupNone = "edupage.lookup-none"
 
     var isConnected: Bool { rawValue.hasPrefix("edupage.connected") || rawValue.hasPrefix("edupage.problem") }
 
@@ -65,6 +70,9 @@ enum EduPageScenario: String, CaseIterable {
         case .notFound: .notFound
         case .offline: .offline
         case .private, .signedInPrivate: .privateSchool
+        case .lookupFound: .ownSite
+        case .lookupChoose: .ownSiteTwo
+        case .lookupNone: .ownSiteNone
         case .nothing: .nothingPublished
         case .week: .noDatedWeeks
         case .wrongPassword: .wrongPassword
@@ -122,6 +130,11 @@ private struct EduPageScenarioView: View {
             switch scenario {
             case .school: break
             case .notFound, .offline, .private, .nothing, .classes: await school()
+            case .lookupFound, .lookupChoose, .lookupNone:
+                // A school's own website typed: the EduPage name found from it (or not).
+                connect.steps.flow.schoolInput = scenario == .lookupFound ? EduPageFixtureWire.ownSite
+                    : scenario == .lookupChoose ? EduPageFixtureWire.groupSite : EduPageFixtureWire.plainSite
+                await connect.run(from: nil) { try await $0.openSchool(today: today) }.value
             case .signedInPrivate:
                 await school()
                 connect.change(from: .signInRequired) { $0.startSignIn() }

@@ -134,3 +134,7 @@ edupage.connected@secondary@cs
 settings.school-connection@secondary
 edupage.problem-parts@secondary
 edupage.signed-in-private@secondary
+edupage.lookup-found@secondary
+edupage.lookup-choose@secondary
+edupage.lookup-none@secondary
+edupage.lookup-found@secondary@sk
