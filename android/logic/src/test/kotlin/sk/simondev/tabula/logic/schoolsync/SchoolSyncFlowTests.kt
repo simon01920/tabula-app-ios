@@ -131,6 +131,33 @@ class SchoolSyncMutationTests {
     }
 }
 
+class SchoolSyncOwnTimetableMutationTests {
+    /**
+     * Grades and exams go into the student's own timetable, onto the subject of the same name; the timetable, its lessons and the student's subjects
+     * stay as they are; an answer with a timetable is refused.
+     */
+    @Test fun gradesGoIntoTheOwnTimetable() {
+        val database = SampleScenarios.secondary().database
+        val own = database.settings.activeTimetableID!!
+        val mine = database.subjects.first { it.timetableID == own && !it.isDeleted }
+        val current = SchoolSnapshot(
+            "mais", "truni|c1|student", "MAIS", listOf(SchoolSubject("code:X/1", mine.name.uppercase()), SchoolSubject("code:X/2", "Úplne nový predmet")),
+            grades = SchoolPart(listOf(SchoolGrade("g1", "code:X/1", "B", 150, 500, today), SchoolGrade("g2", "code:X/2", "A", 100, 300, today)), LocalDateRange(today, today)),
+        )
+        fun sync(snapshot: SchoolSnapshot) = apply(DatabaseMutation.applySchoolSyncInto(own, null, snapshot), database)
+        val after = sync(current)
+        val grade = after.grades.single { it.id == SchoolSyncPlanner.id<Grade>("grade", "g1", "mais", "truni|c1|student") }
+        (grade.subjectID to grade.timetableID) shouldBe (mine.id to own)
+        after.subjects.first { it.id == mine.id } shouldBe mine
+        after.timetables shouldBe database.timetables
+        after.lessons shouldBe database.lessons
+        after.subjects.count { !it.isDeleted } shouldBe database.subjects.count { !it.isDeleted } + 1
+        failsWith(MutationError.SchoolSync(SchoolSyncError.OwnTimetable)) {
+            sync(current.copy(timetable = SchoolTimetable(emptyList(), Weekday.workweek, lessons = emptyList())))
+        }
+    }
+}
+
 class EduPageFlowTests {
     private fun connected(school: String) = EduPageFlow().withSchoolInput(school).submitSchool().flow
 

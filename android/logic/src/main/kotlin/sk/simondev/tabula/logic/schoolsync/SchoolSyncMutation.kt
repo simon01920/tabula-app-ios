@@ -43,7 +43,40 @@ fun DatabaseMutation.Companion.applySchoolSync(
         val sortIndex = replaced?.sortIndex ?: TimetableManagement.appendIndex(database).let { append -> run(append.steps); append.sortIndex }
         timetables = timetables.map { if (it.id == id) it.copy(sortIndex = sortIndex) else it }
     }
-    run((timetables + plan.bellSchedules + plan.subjects + plan.lessons + plan.overrides + plan.grades + plan.tasks + plan.exams).map { upsert(it) })
+    run(listOf(applying(plan.copy(timetables = timetables))))
+    if (replaced != null) {
+        run(SchoolSyncReplace.moves(from = replaced.id, to = id, database))
+        run(listOfNotNull(TimetableManagement.deleteMutation(replaced.id, database)))
+    }
+    if (isNew || replaced != null) run(listOf(settings { it.copy(activeTimetableID = id) }))
+    database
+}
+
+/**
+ * Grades, homework and exams of a school that publishes no timetable, **into the user's own timetable** [into] (`SchoolSyncPlanner.planInto`): the
+ * timetable itself is never written, the user's subjects are never changed or deleted. Plan first with the same arguments to get `subjectMatches` (keep
+ * them with the connection) and `unmatchedSubjects` (let the student choose). [corrected]: the school subjects the student picked a subject for just now
+ * (only that run moves their items away from another subject of the student). An answer with a timetable throws `SchoolSync(OwnTimetable)`; items in
+ * another live timetable throw `ConnectedElsewhere` (ask `SchoolSyncPlanner.connectedTimetable` where), except for a removal.
+ * An own name (Swift: `applySchoolSync(…, into:)`), so that it is never mixed up with `replacing`, which deletes the student's timetable.
+ */
+fun DatabaseMutation.Companion.applySchoolSyncInto(
+    into: EntityID<Timetable>, previous: SchoolSnapshot?, current: SchoolSnapshot, matches: Map<String, EntityID<Subject>> = emptyMap(), corrected: Set<String> = emptySet(),
+    confirmed: Boolean = false, today: LocalDate? = null,
+) = DatabaseMutation("school sync (own timetable)") { database, clock, now ->
+    val plan = try {
+        SchoolSyncPlanner.planInto(into, previous, current, database, matches, corrected, confirmed, today)
+    } catch (error: SchoolSyncError) {
+        throw MutationError.SchoolSync(error)
+    }
+    applying(plan).step(database, clock, now)
+}
+
+/** Upserts, then deletes: lessons with their changes, and removed grades, homework and exams with their texts cleared. */
+private fun DatabaseMutation.Companion.applying(plan: SchoolSyncPlan) = DatabaseMutation("school sync") { start, clock, now ->
+    var database = start
+    fun run(steps: List<DatabaseMutation>) { for (step in steps) database = step.step(database, clock, now) }
+    run((plan.timetables + plan.bellSchedules + plan.subjects + plan.lessons + plan.overrides + plan.grades + plan.tasks + plan.exams).map { upsert(it) })
     run(plan.deletedOverrides.map { delete(it) })
     // Lessons go with the changes that refer to them, and tasks lose their link (the existing delete rules).
     for (lesson in plan.deletedLessons) run(listOf(TimetableManagement.deleteLessonMutation(lesson, database)))
@@ -57,11 +90,6 @@ fun DatabaseMutation.Companion.applySchoolSync(
         plan.deletedExams.mapNotNull { exams[it]?.copy(title = "", notes = null, topics = emptyList()) }
     run(cleared.map { upsert(it.withMeta(it.meta.copy(isDeleted = true))) })
     run(plan.deletedSubjects.map { delete(it) })
-    if (replaced != null) {
-        run(SchoolSyncReplace.moves(from = replaced.id, to = id, database))
-        run(listOfNotNull(TimetableManagement.deleteMutation(replaced.id, database)))
-    }
-    if (isNew || replaced != null) run(listOf(settings { it.copy(activeTimetableID = id) }))
     database
 }
 
