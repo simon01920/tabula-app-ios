@@ -228,3 +228,17 @@ public enum CalendarLinkFeed {
         return empty
     }
 }
+
+extension TabulaDatabase {
+    /// The database for a calendar's reader (`CalendarLinkFeed.snapshot`) on a phone that does not know the link yet (a second
+    /// phone, Keep and connecting again): lessons deleted from the timetable of `scope` count as there, so the reader recognises
+    /// them and the planner leaves them deleted; otherwise one the user deleted would come back as new.
+    public func forReader(source: String = CalendarLinkConnection.source, scope: String) -> TabulaDatabase {
+        let timetable = SchoolSyncPlanner.timetableID(source: source, scope: scope)
+        var copy = self
+        for index in copy.lessons.indices where copy.lessons[index].isDeleted && copy.lessons[index].timetableID == timetable {
+            copy.lessons[index].meta.isDeleted = false
+        }
+        return copy
+    }
+}

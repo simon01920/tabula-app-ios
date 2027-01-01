@@ -33,7 +33,8 @@ public share link), never a classmate's link. Screenshot routes without network:
 15. Remove Connection… › Keep Lessons: lessons stay, row says "Add Calendar Link".
 16. Again with a new connection › Delete Lessons: lessons, exams and subjects from the link go; a lesson or homework you added stays;
     the calendar-link backup made before Replace stays. Works in flight mode. Make Delete fail (read-only store): the error shows and
-    the connection stays.
+    the connection stays. Last weeks' lessons go too; one with your note or bring list stays only in the past weeks. Connect the
+    same link again: the lessons are back.
 17. Delete the app, install again: School Connection is empty (the Keychain item was removed at launch).
 
 ## Every screen (preview, connection preview, guide list, guide detail, School Connection, Remove dialog, alert)

@@ -44,7 +44,7 @@ struct EduPageSiteLookupTests {
 
     @Test func guessesFromTheHost() {
         func guesses(_ input: String) -> [String] { EduPageSiteLookup.guesses(EduPageSiteLookup.site(input)!) }
-        #expect(guesses("www.spos-nove.sk") == ["spos-nove"])
+        #expect(guesses("www.spos-demo.example") == ["spos-demo"])
         #expect(guesses("gymnazium.edu.sk") == ["gymnazium"])   // generic second levels are skipped
         #expect(guesses("zs.obec.sk") == ["obec", "zs"])          // at most two, closest to the top-level domain first
         #expect(guesses("www.edupage.example") == [])              // EduPage's own name is never a school

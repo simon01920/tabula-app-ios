@@ -63,19 +63,25 @@ public struct EduPageConnecting: Sendable {
     public mutating func openSchool(today: LocalDate) async throws {
         thrown = nil
         if try await lookUpWebsite() { return }
-        // Another school than before (Back, a new name): nothing of the old one stays (class, groups, account, session).
-        if let before = flow.school, let typed = try? EduPageSchool(input: flow.schoolInput), typed != before {
-            var fresh = EduPageFlow()
-            fresh.schoolInput = flow.schoolInput
-            flow = fresh
-            account = nil
-            login = nil
-            client = nil
-            resumeClass = nil
-        }
+        forgetAnotherSchool()
         guard flow.submitSchool() != nil, let school = flow.school else { return }
         if client?.school != school { client = EduPageClient(school: school, wire: wire, pause: pause) }
         try await readTimetable(today: today)
+    }
+
+    /// Another school than the one opened before (Back, a new name): nothing of the old one stays (class, groups, account,
+    /// session, password).
+    mutating func forgetAnotherSchool() {
+        guard let typed = try? EduPageSchool(input: flow.schoolInput), let before = client?.school, typed != before else { return }
+        let step = flow.step
+        var fresh = EduPageFlow()
+        fresh.schoolInput = flow.schoolInput
+        if step == .signIn { fresh.startSignIn() }
+        flow = fresh
+        account = nil
+        login = nil
+        client = nil
+        resumeClass = nil
     }
 
     /// The user picked a found name on the sign-in page (the field now holds it).
@@ -172,6 +178,7 @@ public struct EduPageConnecting: Sendable {
         thrown = nil
         // A website in the school field: first the user confirms the EduPage name; the password goes nowhere before that.
         if flow.school == nil, try await lookUpWebsite() { return }
+        forgetAnotherSchool()   // S2: the password goes only to the school the page shows (the one typed last)
         guard let request = flow.signIn(name: name, password: password), let school = flow.school else { return }
         let client = EduPageClient(school: school, wire: wire, pause: pause)
         self.client = client
@@ -233,6 +240,13 @@ public struct EduPageConnecting: Sendable {
         thrown = .secondFactorExpired
     }
 
+    /// The second factor can be confirmed in the EduPage app: the page waits for it (also after EduPage asked to wait before it
+    /// sends an e-mail code).
+    public var waitsForApp: Bool {
+        if case .secondFactor(let factor) = flow.step { return !factor.deviceNames.isEmpty }
+        return false
+    }
+
     /// "Send a Code by E-mail": `nil` = sent; else EduPage wants this many seconds of waiting first.
     public mutating func sendEmailCode() async throws -> Int? {
         thrown = nil
@@ -264,6 +278,14 @@ public struct EduPageConnecting: Sendable {
         if isParent { flow.parts.subtract([.grades, .homework, .exams]) }
         try await readTimetable(today: today)
     }
+
+    /// The user signed in in this sheet (Change Class and the groups question go on with the stored session instead).
+    /// (The login itself is no sign of it: without "Stay signed in" it is gone right after the sign-in.)
+    public var hasSignedIn: Bool { flow.account != nil }
+
+    /// The name and password of the sign-in that just finished, for Add (kept for a second try when Add fails; gone with
+    /// the sheet or `takeLogin()`).
+    public var loginForConnect: (name: String, password: EduPageSecret)? { login.map { ($0.name, $0.password) } }
 
     /// The name and password of the sign-in that just finished, once: the app keeps them in the Keychain only with "Stay
     /// signed in", else they are dropped here.

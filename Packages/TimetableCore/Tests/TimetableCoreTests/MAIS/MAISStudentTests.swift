@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import TimetableCore
 
-/// SCHOOL_SYNC_MAIS §2: the signed-in refresh on pages shaped like the ones seen at Trnava on 2027-01-01. Every name, code, ID and
+/// SCHOOL_SYNC_MAIS §2: the signed-in refresh on pages shaped like real ones seen on 2027-01-01. Every name, code, ID and
 /// number here is invented.
 @Suite("MAIS signed in")
 struct MAISStudentTests {
@@ -10,6 +10,13 @@ struct MAISStudentTests {
     static let base = "https://student.truni.sk/student/"
     static let owner = "Jana Vzorová"
     static let today = Fixture.date("2027-01-10")
+
+    /// Links with an empty address are on many real pages: no menu link, and no crash.
+    @Test func emptyLinksAreNoMenu() throws {
+        let links = #"<a href="">x</a><a href="?">y</a><a href="?smi=5">z</a><a>w</a>"#
+        #expect(try MAISStudentReader.menuValue(try #require(HTML.tokens(Data((links + #"<a href="/student/mojeStudium.mais?smi=12">m</a>"#).utf8))), page: .studies) == "12")
+        #expect(try MAISStudentReader.menuValue(try #require(HTML.tokens(Data(links.utf8))), page: .studies) == nil)
+    }
 
     // MARK: Pages
 

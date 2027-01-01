@@ -107,6 +107,47 @@ extension DatabaseMutation {
         for step in deletes { try step.step(&database, &clock, now) }
     }
 
+    /// Delete Lessons / Delete Data of a connection (EduPage, calendar links, MAIS; SCHOOL_SYNC §5; `previous`: its last
+    /// answer): everything the school ever brought goes, past weeks and what older answers brought too. A lesson with something of
+    /// the user's on it (a note, a bring list, the user's own change on a day) follows the rule for a lesson the school removes:
+    /// it ends yesterday, so its past with the notes (and the school's past changes on it) stays; nothing of it stays in the
+    /// coming weeks, the user's own future changes on it go too; not started yet, it goes. Homework, exams, absences, the user's
+    /// own lessons and touched grades stay. A school's item is known by its derived ID (`SchoolSyncPlanner.id`, UUID version 8;
+    /// the app's own are random). Known limit: a subject only an older answer named stays.
+    public static func deleteSchoolData(previous: SchoolSnapshot, today: LocalDate) -> DatabaseMutation {
+        // Lessons and changes are handled here (the planner knows only those of the last answer); the planner does the rest.
+        var emptied = EduPageConnection.emptied(previous)
+        emptied.timetable = nil
+        emptied.changes = nil
+        let rest = applySchoolSync(previous: previous, current: emptied, confirmed: true)
+        let timetable = SchoolSyncPlanner.timetableID(source: previous.source, scope: previous.scope)
+        return DatabaseMutation(label: rest.label) { database, clock, now in
+            let start = database
+            let lessons = SchoolSnapshot.schoolLessons(in: timetable, start)
+            let kept = lessons.filter { SchoolSnapshot.isTouched($0, in: start) && SchoolSnapshot.days($0).start < today }
+            let keptIDs = Set(kept.map(\.id))
+            for lesson in lessons where !keptIDs.contains(lesson.id) {
+                try TimetableManagement.deleteLessonMutation(lesson.id, in: database).step(&database, &clock, now)
+            }
+            for var lesson in kept where SchoolSnapshot.days(lesson).end >= today {
+                lesson.validity = .range(LocalDateRange(start: SchoolSnapshot.days(lesson).start, end: today.adding(days: -1)))
+                try DatabaseMutation.upsert(lesson).step(&database, &clock, now)
+            }
+            // Of the changes stay the user's own in the past of a kept lesson, and the school's where they are part of a past that stays.
+            let gone = database.overrides.filter { item in
+                guard !item.isDeleted, item.timetableID == timetable else { return false }
+                let onKept = SchoolSnapshot.refers(item.change, to: keptIDs), isPast = item.date < today
+                if SchoolSnapshot.isDerived(item.id.uuid) {
+                    if case .cancelDay = item.change { return !(isPast && !kept.isEmpty) }
+                    return !(isPast && onKept)
+                }
+                return onKept && !isPast
+            }
+            for item in gone { try DatabaseMutation.delete(item.id).step(&database, &clock, now) }
+            try rest.step(&database, &clock, now)
+        }
+    }
+
     /// Change Class (a new scope for the same pupil): first the old connection's grades, homework and tests go, as when the
     /// school removes them (untouched ones with their texts; ones the user touched stay), then `current` is synced, in one change
     /// (one undo), so the same marks are never imported twice under new IDs. An old timetable the user deleted is skipped.
@@ -182,5 +223,69 @@ enum SchoolSyncReplace {
             if edited != exam { steps.append(.upsert(edited)) }
         }
         return steps
+    }
+}
+
+extension SchoolSnapshot {
+    /// The lessons a school brought into `timetable`, known by their derived IDs (UUID version 8); the user's own are random.
+    static func schoolLessons(in timetable: Timetable.ID, _ database: TabulaDatabase) -> [Lesson] {
+        database.lessons.filter { !$0.isDeleted && $0.timetableID == timetable && isDerived($0.id.uuid) }
+    }
+
+    static func isDerived(_ id: UUID) -> Bool { id.uuid.6 >> 4 == 8 }
+
+    /// Something of the user's is on a school's lesson: a note, a bring list, or the user's own change on a day (a cancellation,
+    /// a move or another change; the school's changes have derived IDs).
+    static func isTouched(_ lesson: Lesson, in database: TabulaDatabase) -> Bool {
+        if !(lesson.notes ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !lesson.bringList.isEmpty { return true }
+        return database.overrides.contains { !$0.isDeleted && !isDerived($0.id.uuid) && refers($0.change, to: [lesson.id]) }
+    }
+
+    static func refers(_ change: OverrideChange, to lessons: Set<Lesson.ID>) -> Bool {
+        switch change {
+        case .cancelLesson(let id), .modifyLesson(let id, _): lessons.contains(id)
+        default: false
+        }
+    }
+
+    /// The days a lesson is valid (always and terms: every day).
+    static func days(_ lesson: Lesson) -> LocalDateRange {
+        if case .range(let range) = lesson.validity { return range }
+        return LocalDateRange(start: .earliest, end: .latest)
+    }
+
+    /// The planner's `previous` for connecting `current` without a `previous` of this phone (`known`: what a calendar's reader
+    /// recognised, else `nil`).
+    /// - The timetable is there, but no school lesson is left in it that is untouched or still running (Delete, then connected
+    ///   again; touched lessons Delete ended may remain): an answer without lessons, so that all of them come back as new. What
+    ///   the user changed and kept (a grade with another weight, a subject) counts as known and is not written over.
+    /// - Else another phone keeps it connected, or the user removed the connection with Keep: `known` as it is, so a lesson the
+    ///   user deleted by hand stays deleted.
+    public static func previousForConnecting(known: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase?,
+                                             today: LocalDate) -> SchoolSnapshot? {
+        let timetable = SchoolSyncPlanner.timetableID(source: current.source, scope: current.scope)
+        guard let database, database.timetables.contains(where: { $0.id == timetable && !$0.isDeleted }),
+              schoolLessons(in: timetable, database).allSatisfy({ isTouched($0, in: database) && days($0).end < today }) else { return known }
+        func uuid<E>(_ kind: String, _ externalID: String, _: E.Type) -> UUID {
+            (SchoolSyncPlanner.id(kind, externalID, source: current.source, scope: current.scope) as EntityID<E>).uuid
+        }
+        var live = Set<UUID>()
+        for item in database.subjects where !item.isDeleted { live.insert(item.id.uuid) }
+        for item in database.overrides where !item.isDeleted { live.insert(item.id.uuid) }
+        for item in database.grades where !item.isDeleted { live.insert(item.id.uuid) }
+        for item in database.tasks where !item.isDeleted { live.insert(item.id.uuid) }
+        for item in database.exams where !item.isDeleted { live.insert(item.id.uuid) }
+        var result = current
+        result.timetable = nil
+        result.subjects = current.subjects.filter { live.contains(uuid("subject", $0.externalID, Subject.self)) }
+        result.changes = current.changes.map { SchoolPart(items: $0.items.filter { live.contains(uuid("change", $0.externalID, ScheduleOverride.self)) },
+                                                          range: $0.range, dates: $0.dates) }
+        result.grades = current.grades.map { SchoolPart(items: $0.items.filter { live.contains(uuid("grade", $0.externalID, Grade.self)) },
+                                                        range: $0.range, dates: $0.dates) }
+        result.tasks = current.tasks.map { SchoolPart(items: $0.items.filter { live.contains(uuid("task", $0.externalID, TaskItem.self)) },
+                                                      range: $0.range, dates: $0.dates) }
+        result.exams = current.exams.map { SchoolPart(items: $0.items.filter { live.contains(uuid("exam", $0.externalID, Exam.self)) },
+                                                      range: $0.range, dates: $0.dates) }
+        return result
     }
 }

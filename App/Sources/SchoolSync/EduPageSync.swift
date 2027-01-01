@@ -27,6 +27,8 @@ final class EduPageSync {
         var snapshot: SchoolSnapshot
         var session: EduPageSecret?
         var login: (name: String, password: EduPageSecret)?
+        /// The user signed in in this sheet (`EduPageConnecting.hasSignedIn`).
+        var signedInNow: Bool
         var staySignedIn: Bool
     }
 
@@ -82,7 +84,9 @@ final class EduPageSync {
         guard !Task.isCancelled else { return nil }
         guard model.database != nil else { return "share.preview.error.apply" }
         let scope = EduPageBase.scope(school: result.school, className: result.selection.className)
-        let previous = connection?.scope == scope ? connection?.previous : nil
+        // After Delete the timetable is still there with nothing of the school in it: everything comes back (not "the user's wish").
+        let previous = connection?.scope == scope ? connection?.previous
+            : SchoolSnapshot.previousForConnecting(known: nil, current: result.snapshot, database: model.database, today: model.today)
         // Change Class: the old class's grades, homework and tests go in the same change (M2), else they come twice.
         let retiring = connection?.scope == scope ? nil : connection?.previous
         if replacing != nil {
@@ -99,32 +103,29 @@ final class EduPageSync {
             return "share.preview.error.apply"
         }
         guard await model.flushForSync() else { return "edupage.error.save" }
-        // A sign-in that just finished brings its name and password: kept only with "Stay signed in" (S10). Change Class and
-        // the groups question bring none and leave the saved ones alone.
-        var stay = connection?.staySignedIn ?? false
-        let kept = EduPageConnection.keptLogin(signedIn: result.account != nil, finishedSignIn: result.login != nil,
-                                               staySignedIn: result.staySignedIn)
-        if kept != .deleteAll, let session = result.session, !store.save(session, as: .session) { return "edupage.error.keychain" }
-        switch kept {
+        // A sign-in in this sheet brings its name and password: kept only with "Stay signed in" (S10); without it an older saved
+        // password goes. Change Class and the groups question bring none and leave the saved ones (and the stop of the automatic
+        // sign-in) alone. The decisions: `EduPageConnection.connected`.
+        let decided = EduPageConnection.connected(before: connection, school: result.school, selection: result.selection,
+                                                  account: result.account, parts: result.parts, snapshot: result.snapshot,
+                                                  previous: previous, signedInNow: result.signedInNow, hasLogin: result.login != nil,
+                                                  staySignedIn: result.staySignedIn, at: model.now)
+        var made = decided.connection
+        if decided.kept != .deleteAll, let session = result.session, !store.save(session, as: .session) { return "edupage.error.keychain" }
+        switch decided.kept {
         case .deleteAll:
             store.delete()
-            stay = false
         case .keepSession:
             break
         case .saveLogin:
-            if let login = result.login {
-                store.save(EduPageSecret(login.name), as: .name)
-                store.save(login.password, as: .password)
-            }
-            stay = true
+            if let login = result.login, store.save(EduPageSecret(login.name), as: .name), store.save(login.password, as: .password) { break }
+            store.delete(.name)
+            store.delete(.password)
+            made.staySignedIn = false
         case .deleteLogin:
             store.delete(.name)
             store.delete(.password)
-            stay = false
         }
-        var made = EduPageConnection(school: result.school, selection: result.selection, account: result.account, parts: result.parts,
-                                     staySignedIn: stay, previous: result.snapshot.keepingUnread(from: previous), at: model.now)
-        if let account = result.account { made.signedIn(account, staySignedIn: made.staySignedIn) }
         connection = made
         pending = nil
         isLoaded = true
@@ -152,12 +153,26 @@ final class EduPageSync {
         // Locked: the session cannot be read, which is not a missing one. Unlocked and still none (the item is gone): the
         // refresh takes the way of an ended session (the published timetable goes on, "sign in for grades").
         if start.account != nil, session == nil, !UIApplication.shared.isProtectedDataAvailable { return nil }
+        let savedLogin = start.staySignedIn ? store.savedLogin : nil
+        if EduPageRefresh.maySignIn(start, hasSavedLogin: savedLogin != nil) {
+            // S5: the attempt is on the disk before the password may go, so a process killed after the login waits 6 hours.
+            var marked = start
+            marked.lastAttempt = model.now
+            persist(marked)
+        }
         let outcome: Result<EduPageRefresh.Result, EduPageConnection.Problem>
         do {
-            outcome = .success(try await EduPageRefresh.run(start, wire: wire, session: session,
-                                                            savedLogin: start.staySignedIn ? store.savedLogin : nil, today: model.today))
+            outcome = .success(try await EduPageRefresh.run(start, wire: wire, session: session, savedLogin: savedLogin, today: model.today))
         } catch let problem as EduPageConnection.Problem {
             outcome = .failure(problem)
+        } catch let failed as EduPageRefresh.FailedAfterSignIn {
+            // S5: whatever followed the automatic sign-in is recorded, also in the background: a fresh session is kept, a
+            // refused password goes, and without a kept session no further sign-in comes by itself.
+            let stops = afterSignIn(newSession: failed.newSession, passwordRefused: failed.passwordRefused) || failed.stopAutoSignIn
+            guard var current = connection, current.scope == start.scope else { return nil }
+            current.recordFailedAfterSignIn(failed.problem, stopsAutoSignIn: stops, at: model.now)
+            persist(current)
+            return current.problem?.l10nKey
         } catch {
             return nil   // cancelled (background time ran out): not a failure, nothing changes
         }
@@ -170,8 +185,12 @@ final class EduPageSync {
             }
         case .success(let result):
             pending = nil   // a newer answer: an unanswered question must never be applied over it
-            if let fresh = result.newSession { store.save(fresh, as: .session) }
+            let sessionKept = !afterSignIn(newSession: result.newSession, passwordRefused: false)
             if result.passwordRefused { store.delete(.password) }
+            if result.passwordRefused || result.stopAutoSignIn || !sessionKept {
+                current.autoSignInBlocked = true   // recorded before the apply, which may still fail
+                persist(current)
+            }
             let applied = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: current.previous, current: result.snapshot,
                                                                                   today: model.today)))
             if applied == .applied {
@@ -179,10 +198,17 @@ final class EduPageSync {
                 guard let latest = connection, latest.scope == start.scope else { return nil }
                 current = latest
             }
-            if current.recordRefresh(result, applied: applied, at: model.now) { pending = Pending(result: result) }
+            if current.recordRefresh(result, applied: applied, sessionKept: sessionKept, at: model.now) { pending = Pending(result: result) }
         }
         persist(current)
         return current.problem?.l10nKey
+    }
+
+    /// What the automatic sign-in left: the new session into the Keychain, a refused password out of it. `true` when no further
+    /// one may follow by itself (refused, or the session could not be kept, so the next refresh would sign in again).
+    private func afterSignIn(newSession: EduPageSecret?, passwordRefused: Bool) -> Bool {
+        if passwordRefused { store.delete(.password) }
+        return passwordRefused || (newSession.map { !store.save($0, as: .session) } ?? false)
     }
 
     /// The question about a much smaller answer: the user applies it anyway (after a running operation ends). Returns the
@@ -196,8 +222,9 @@ final class EduPageSync {
     /// `asked`: the answer pending when the user tapped. One that came in since was not what they agreed to.
     private func performApplyPending(_ asked: UUID?) async -> String? {
         guard connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
-        defer { self.pending = nil }
-        guard let pending, pending.id == asked else { return nil }   // a newer answer is in, or the next refresh asks again
+        // A newer answer is in (its own question stays), or none waits any more: nothing to apply.
+        guard let pending, pending.id == asked else { return nil }
+        self.pending = nil
         let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: connection?.previous, current: pending.result.snapshot,
                                                                               confirmed: true, today: model.today)))
         if result == .applied, !(await model.flushForSync()) { return EduPageConnection.Problem.refused.l10nKey }
@@ -256,7 +283,8 @@ final class EduPageSync {
             let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: previous, current: emptied, confirmed: true,
                                                                                   today: model.today)))
             guard CalendarLinkPolicy.mayForget(after: result) else { return "share.preview.error.apply" }
-            await model.flush()
+            // Not on the disk (full storage): the connection stays, so Delete can be tried again.
+            guard await model.flushForSync() else { return "school.delete.error.save" }
             current.previous = emptied
         }
         current.signedOut()
@@ -276,10 +304,10 @@ final class EduPageSync {
         load()
         guard let current = connection else { return nil }
         if deleteLessons, let previous = current.previous {
-            let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: previous, current: EduPageConnection.emptied(previous),
-                                                                                  confirmed: true, today: model.today)))
+            let result = CalendarLinkSync.result(of: model.apply(.deleteSchoolData(previous: previous, today: model.today)))
             guard CalendarLinkPolicy.mayForget(after: result) else { return "share.preview.error.apply" }
-            await model.flush()
+            // Not on the disk (full storage): the connection stays, so Delete can be tried again.
+            guard await model.flushForSync() else { return "school.delete.error.save" }
         }
         guard connection?.scope == current.scope else { return nil }
         store.delete()

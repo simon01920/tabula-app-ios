@@ -189,7 +189,8 @@ private struct EduPageScenarioView: View {
         guard let preview = try? await steps.preview(today: model.today), let school = steps.flow.school,
               let selection = steps.flow.selection else { return }
         _ = await sync.connect(.init(school: school, selection: selection, account: steps.account, parts: steps.flow.parts,
-                                     snapshot: preview.snapshot, session: await steps.session, login: nil, staySignedIn: false),
+                                     snapshot: preview.snapshot, session: await steps.session, login: nil, signedInNow: steps.hasSignedIn,
+                                     staySignedIn: false),
                                replacing: nil)
         guard var connection = sync.connection else { return }
         switch scenario {

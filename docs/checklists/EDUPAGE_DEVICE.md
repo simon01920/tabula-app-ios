@@ -66,10 +66,21 @@ Every screen below also exists as a network-free DEBUG route on the made-up scho
 34. Preview › Add as New, then Cancel right away: no connection appears in Settings (if the change was already applied, it
     stays complete). A refresh running in Settings does not block swiping the sheet down.
 
+35. Back from an opened school, type another one, tap "My School Needs Sign-In": the sign-in page shows the school field with what you
+    typed (not the earlier school), and the sign-in goes there.
+36. Sign in again with "Stay signed in" off: Settings shows Stay Signed In off (an older saved password is gone). Add fails once (e.g.
+    storage full) and Add again: "Stay signed in" is still honoured.
+37. Second factor: tap "Send a Code by E-mail" while EduPage still asks to wait: the wait message appears and confirming in the EduPage
+    app still finishes the sign-in.
+38. Change Class with the phone just unlocked and the session gone: you stay signed in (Settings still shows the account).
+
 ## Leave
 18. Remove Connection… › Keep Lessons: lessons stay, the section offers Connect EduPage again. In flight mode too.
-19. Connect again › Remove › Delete Data from EduPage: lessons, changes and subjects from EduPage go; a lesson or homework you
-    added yourself stays; the backup made before Replace stays.
+19. Connect again › Remove › Delete Data from EduPage: lessons, changes and subjects from EduPage go, last weeks too; a lesson or
+    homework you added yourself stays; a school lesson with your note, bring list or own day change stays only in the past weeks
+    (ends yesterday); the backup made before Replace stays.
+19a. Connect the same class again: the lessons are back. With storage full, Delete shows "could not save the deletion" and the
+    connection stays.
 20. Delete the app, install again: School Connection is empty (Keychain items were removed at the first launch).
 
 ## Every screen (school, private, nothing, classes, groups, week, preview, sign-in, second factor, accounts, what to get,

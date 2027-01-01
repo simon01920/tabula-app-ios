@@ -6770,7 +6770,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem, nebo připoj nové studium jako nový rozvrh."
+            "value" : "Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem nebo připoj nové studium jako nový rozvrh."
           }
         },
         "de" : {
@@ -16514,7 +16514,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula odkaz zapomene, ale na vaší univerzitě bude fungovat dál; pokud to univerzita umožňuje, můžete ho tam vypnout. Hodiny z něj mohou zůstat jako běžné hodiny, nebo se mohou smazat. Co jste přidali sami, zůstane."
+            "value" : "Tabula odkaz zapomene, ale na vaší univerzitě bude fungovat dál; pokud to univerzita umožňuje, můžete ho tam vypnout. Hodiny z něj mohou zůstat jako běžné hodiny nebo se mohou smazat. Co jste přidali sami, zůstane."
           }
         },
         "de" : {
@@ -16562,7 +16562,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula odkaz zabudne, ale na vašej univerzite bude fungovať ďalej; ak to univerzita umožňuje, môžete ho tam vypnúť. Hodiny z neho môžu zostať ako bežné hodiny, alebo sa môžu vymazať. Čo ste pridali sami, zostane."
+            "value" : "Tabula odkaz zabudne, ale na vašej univerzite bude fungovať ďalej; ak to univerzita umožňuje, môžete ho tam vypnúť. Hodiny z neho môžu zostať ako bežné hodiny alebo sa môžu vymazať. Čo ste pridali sami, zostane."
           }
         },
         "sr" : {
@@ -52802,7 +52802,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "U každého rozdělení třídy vyberte svou skupinu, nebo Žádná. Hodiny pro celou třídu jsou vždy zahrnuty."
+            "value" : "U každého rozdělení třídy vyberte svou skupinu nebo Žádná. Hodiny pro celou třídu jsou vždy zahrnuty."
           }
         },
         "de" : {
@@ -52850,7 +52850,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pri každom rozdelení triedy vyberte svoju skupinu, alebo Žiadna. Hodiny pre celú triedu sú vždy zahrnuté."
+            "value" : "Pri každom rozdelení triedy vyberte svoju skupinu alebo Žiadna. Hodiny pre celú triedu sú vždy zahrnuté."
           }
         },
         "sr" : {
@@ -53642,7 +53642,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nenašla EduPage vaší školy podle tohoto webu. Zeptejte se ve škole na název v EduPage (část před .edupage.org), nebo importujte fotku rozvrhu."
+            "value" : "Tabula nenašla EduPage vaší školy podle tohoto webu. Zeptejte se ve škole na název v EduPage (část před .edupage.org) nebo importujte fotku rozvrhu."
           }
         },
         "de" : {
@@ -53690,7 +53690,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nenašla EduPage vašej školy podľa tejto webovej stránky. Opýtajte sa v škole na názov v EduPage (časť pred .edupage.org), alebo importujte fotku rozvrhu."
+            "value" : "Tabula nenašla EduPage vašej školy podľa tejto webovej stránky. Opýtajte sa v škole na názov v EduPage (časť pred .edupage.org) alebo importujte fotku rozvrhu."
           }
         },
         "sr" : {
@@ -56120,7 +56120,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše škola zobrazuje rozvrh jen přihlášeným uživatelům. Přihlaste se účtem EduPage, nebo importujte fotku rozvrhu."
+            "value" : "Vaše škola zobrazuje rozvrh jen přihlášeným uživatelům. Přihlaste se účtem EduPage nebo importujte fotku rozvrhu."
           }
         },
         "de" : {
@@ -56168,7 +56168,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaša škola zobrazuje rozvrh iba prihláseným používateľom. Prihláste sa účtom EduPage, alebo importujte fotku rozvrhu."
+            "value" : "Vaša škola zobrazuje rozvrh iba prihláseným používateľom. Prihláste sa účtom EduPage alebo importujte fotku rozvrhu."
           }
         },
         "sr" : {
@@ -56288,7 +56288,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu, nebo se zeptejte ve škole."
+            "value" : "Vaše škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu nebo se zeptejte ve škole."
           }
         },
         "de" : {
@@ -56336,7 +56336,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaša škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu, alebo sa opýtajte v škole."
+            "value" : "Vaša škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu alebo sa opýtajte v škole."
           }
         },
         "sr" : {
@@ -56372,7 +56372,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše škola už nezveřejňuje rozvrh v EduPage. Vaše hodiny zůstanou, jaké jsou. Odeberte propojení, nebo to zkuste později."
+            "value" : "Vaše škola už nezveřejňuje rozvrh v EduPage. Vaše hodiny zůstanou, jaké jsou. Odeberte propojení nebo to zkuste později."
           }
         },
         "de" : {
@@ -56420,7 +56420,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaša škola už nezverejňuje rozvrh v EduPage. Vaše hodiny zostanú, aké sú. Odstráňte prepojenie, alebo to skúste neskôr."
+            "value" : "Vaša škola už nezverejňuje rozvrh v EduPage. Vaše hodiny zostanú, aké sú. Odstráňte prepojenie alebo to skúste neskôr."
           }
         },
         "sr" : {
@@ -56624,7 +56624,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše škola už nezobrazuje rozvrh bez přihlášení. Přihlaste se do EduPage, nebo odeberte propojení."
+            "value" : "Vaše škola už nezobrazuje rozvrh bez přihlášení. Přihlaste se do EduPage nebo odeberte propojení."
           }
         },
         "de" : {
@@ -56672,7 +56672,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaša škola už nezobrazuje rozvrh bez prihlásenia. Prihláste sa do EduPage, alebo odstráňte prepojenie."
+            "value" : "Vaša škola už nezobrazuje rozvrh bez prihlásenia. Prihláste sa do EduPage alebo odstráňte prepojenie."
           }
         },
         "sr" : {
@@ -57128,7 +57128,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Název v EduPage, nebo web vaší školy; funguje obojí."
+            "value" : "Název v EduPage nebo web vaší školy; funguje obojí."
           }
         },
         "de" : {
@@ -59648,7 +59648,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zapomene přihlášení v tomto zařízení. Rozvrh zůstane propojený, pokud ho vaše škola zveřejňuje. Známky, domácí úkoly a písemky z EduPage mohou zůstat bez dalších aktualizací, nebo se mohou smazat."
+            "value" : "Tabula zapomene přihlášení v tomto zařízení. Rozvrh zůstane propojený, pokud ho vaše škola zveřejňuje. Známky, domácí úkoly a písemky z EduPage mohou zůstat bez dalších aktualizací nebo se mohou smazat."
           }
         },
         "de" : {
@@ -59696,7 +59696,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zabudne prihlásenie v tomto zariadení. Rozvrh zostane prepojený, ak ho vaša škola zverejňuje. Známky, domáce úlohy a písomky z EduPage môžu zostať bez ďalších aktualizácií, alebo sa môžu vymazať."
+            "value" : "Tabula zabudne prihlásenie v tomto zariadení. Rozvrh zostane prepojený, ak ho vaša škola zverejňuje. Známky, domáce úlohy a písomky z EduPage môžu zostať bez ďalších aktualizácií alebo sa môžu vymazať."
           }
         },
         "sr" : {
@@ -59984,7 +59984,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula čeká až pět minut a pak pokračuje sama."
+            "value" : "Tabula čeká nejvýše pět minut a po potvrzení pokračuje sama."
           }
         },
         "de" : {
@@ -60032,7 +60032,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula čaká až päť minút a potom pokračuje sama."
+            "value" : "Tabula čaká najviac päť minút a po potvrdení pokračuje sama."
           }
         },
         "sr" : {
@@ -99919,6 +99919,342 @@
         }
       }
     },
+    "mais.confirm.no" : {
+      "comment" : "MAIS confirm page: the name is wrong; forget this sign-in and show the sign-in page again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne, přihlásit znovu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nein, neu anmelden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, Sign In Again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non, me reconnecter"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nem, jelentkezz be újra"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "いいえ、サインインし直す"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie, zaloguj się ponownie"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu, autentifică-te din nou"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie, prihlásiť znova"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не, пријави се поново"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne, prijavi se ponovo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ні, увійти знову"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不是，重新登录"
+          }
+        }
+      }
+    },
+    "mais.confirm.question" : {
+      "comment" : "MAIS confirm page: header above the name shown by MAIS.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS zobrazuje toto jméno"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS zeigt diesen Namen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAIS shows this name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS affiche ce nom"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A MAIS ezt a nevet mutatja"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISに表示されている名前"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS pokazuje to imię i nazwisko"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS afișează acest nume"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS zobrazuje toto meno"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS приказује ово име"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS prikazuje ovo ime"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS показує це ім’я"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS 显示的姓名"
+          }
+        }
+      }
+    },
+    "mais.confirm.title" : {
+      "comment" : "MAIS: title of the page that asks the student to confirm the name MAIS shows after sign-in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jste to vy?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bist du das?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is This You?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "C’est vous ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Te vagy az?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ご本人ですか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Czy to Ty?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ești tu?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ste to vy?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Јесте ли то ви?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jeste li to vi?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Це ви?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这是你吗？"
+          }
+        }
+      }
+    },
+    "mais.confirm.yes" : {
+      "comment" : "MAIS confirm page: main button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ano, jsem to já"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ja, das bin ich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes, That’s Me"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oui, c’est moi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Igen, én vagyok"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "はい、私です"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tak, to ja"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da, sunt eu"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Áno, som to ja"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Да, то сам ја"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da, to sam ja"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Так, це я"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "是的，这是我"
+          }
+        }
+      }
+    },
     "mais.error.choiceGone" : {
       "comment" : "MAIS refresh error: the saved faculty, term, programme, year or group no longer exists.",
       "extractionState" : "manual",
@@ -100335,6 +100671,174 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "此课表包含多个组。请先选择你的组。"
+          }
+        }
+      }
+    },
+    "mais.error.keychain" : {
+      "comment" : "MAIS: the Keychain refused the sign-in after the grades were added; the sign-in is kept in memory only. Say 'device', not 'iPhone'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data se přidala, ale Tabula nedokázala uchovat přihlášení v tomto zařízení, proto se příště přihlásíte znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Daten wurden hinzugefügt, aber Tabula konnte die Anmeldung auf diesem Gerät nicht behalten. Beim nächsten Mal meldest du dich erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The data was added, but Tabula could not keep the sign-in on this device, so you will sign in again next time."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les données ont été ajoutées, mais Tabula n’a pas pu conserver la connexion sur cet appareil ; vous vous reconnecterez la prochaine fois."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az adatok bekerültek, de a Tabula nem tudta megőrizni a bejelentkezést ezen az eszközön, ezért legközelebb újra be kell jelentkezned."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "データは追加されましたが、このデバイスにサインインを保持できなかったため、次回もう一度サインインします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dane zostały dodane, ale Tabula nie mogła zachować logowania na tym urządzeniu, więc następnym razem zalogujesz się ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datele au fost adăugate, dar Tabula nu a putut păstra conectarea pe acest dispozitiv, așa că data viitoare te vei conecta din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Údaje sa pridali, ale Tabula nedokázala uchovať prihlásenie v tomto zariadení, preto sa nabudúce prihlásite znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Подаци су додати, али Tabula није могла да сачува пријаву на овом уређају, па ћете се следећи пут поново пријавити."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podaci su dodati, ali Tabula nije mogla da sačuva prijavu na ovom uređaju, pa ćete se sledeći put ponovo prijaviti."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дані додано, але Tabula не змогла зберегти вхід на цьому пристрої, тож наступного разу ви увійдете знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "数据已添加，但 Tabula 无法在此设备上保留登录，因此下次需要重新登录。"
+          }
+        }
+      }
+    },
+    "mais.error.keychainStay" : {
+      "comment" : "MAIS Settings: turning on Stay Signed In failed because the Keychain refused; the sign-in is kept in memory only. Say 'device', not 'iPhone'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nedokázala uchovat přihlášení v tomto zařízení, proto zapamatování přihlášení zůstává vypnuté."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula konnte die Anmeldung auf diesem Gerät nicht behalten, daher bleibt „Angemeldet bleiben“ aus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not keep the sign-in on this device, so Stay Signed In stays off."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a pas pu conserver la connexion sur cet appareil ; « Rester connecté » reste désactivé."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem tudta megőrizni a bejelentkezést ezen az eszközön, ezért a „Bejelentkezve maradás” kikapcsolva marad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このデバイスにサインインを保持できなかったため、「サインインしたままにする」はオフのままです。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie mogła zachować logowania na tym urządzeniu, więc „Zachowaj logowanie” pozostaje wyłączone."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu a putut păstra conectarea pe acest dispozitiv, așa că „Păstrează autentificarea” rămâne oprit."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nedokázala uchovať prihlásenie v tomto zariadení, preto zapamätanie prihlásenia zostáva vypnuté."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није могла да сачува пријаву на овом уређају, па „Задржи пријаву“ остаје искључено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije mogla da sačuva prijavu na ovom uređaju, pa „Zadrži prijavu“ ostaje isključeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не змогла зберегти вхід на цьому пристрої, тому «Залишатися в системі» лишається вимкненим."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 无法在此设备上保留登录，因此“保持登录”仍为关闭。"
           }
         }
       }
@@ -100760,85 +101264,85 @@
       }
     },
     "mais.error.notYourData" : {
-      "comment" : "MAIS error: a signed-in page does not show the connected student's name, or shows someone else's.",
+      "comment" : "MAIS error: a signed-in page does not show the connected student's name, or shows someone else's. The second sentence: a changed name (marriage, a title) needs a new connection.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na stránce není vidět, že je vaše, proto ji Tabula nečetla."
+            "value" : "Na stránce není vidět, že je vaše, proto ji Tabula nečetla. Pokud se vaše jméno v MAIS změnilo, odhlaste se s možností Smazat a připojte se znovu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Seite zeigt nicht, dass sie deine ist, daher hat Tabula sie nicht gelesen."
+            "value" : "Diese Seite zeigt nicht, dass sie deine ist, daher hat Tabula sie nicht gelesen. Wenn sich dein Name in MAIS geändert hat, melde dich mit Löschen ab und verbinde dich neu."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This page does not show that it is yours, so Tabula did not read it."
+            "value" : "This page does not show that it is yours, so Tabula did not read it. If your name changed in MAIS, sign out with Delete and connect again."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue."
+            "value" : "Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue. Si votre nom a changé dans MAIS, déconnectez-vous avec Supprimer et reconnectez-vous."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be."
+            "value" : "Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be. Ha a neved megváltozott a MAIS-ban, jelentkezz ki a Törlés lehetőséggel, és csatlakozz újra."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このページがあなたのものだと確認できないため、Tabula は読み取りませんでした。"
+            "value" : "このページがあなたのものだと確認できないため、Tabula は読み取りませんでした。MAIS で名前が変わった場合は、「削除」でサインアウトしてから接続し直してください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ta strona nie pokazuje, że należy do Ciebie, więc Tabula jej nie odczytała."
+            "value" : "Ta strona nie pokazuje, że należy do Ciebie, więc Tabula jej nie odczytała. Jeśli Twoje imię lub nazwisko w MAIS się zmieniło, wyloguj się z opcją Usuń i połącz ponownie."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pagina nu arată că este a ta, așa că Tabula nu a citit-o."
+            "value" : "Pagina nu arată că este a ta, așa că Tabula nu a citit-o. Dacă numele tău s-a schimbat în MAIS, deconectează-te cu Șterge și conectează-te din nou."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na stránke nie je vidieť, že je vaša, preto ju Tabula nečítala."
+            "value" : "Na stránke nie je vidieť, že je vaša, preto ju Tabula nečítala. Ak sa vaše meno v MAIS zmenilo, odhláste sa s možnosťou Zmazať a pripojte sa znova."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На страници се не види да је ваша, па је Tabula није прочитала."
+            "value" : "На страници се не види да је ваша, па је Tabula није прочитала. Ако вам се име у MAIS-у променило, одјавите се са опцијом Обриши и поново се повежите."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala."
+            "value" : "Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala. Ako vam se ime u MAIS-u promenilo, odjavite se sa opcijom Obriši i ponovo se povežite."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На сторінці не видно, що вона ваша, тому Tabula її не прочитала."
+            "value" : "На сторінці не видно, що вона ваша, тому Tabula її не прочитала. Якщо ваше ім’я в MAIS змінилося, вийдіть із варіантом «Видалити» й підключіться знову."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此页面未显示属于你，因此 Tabula 没有读取它。"
+            "value" : "此页面未显示属于你，因此 Tabula 没有读取它。如果你在 MAIS 中的姓名已更改，请选择“删除”退出登录，然后重新连接。"
           }
         }
       }
@@ -101007,6 +101511,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "该 MAIS 页面与 Tabula 已知的样子不同，可能已被更新修改。"
+          }
+        }
+      }
+    },
+    "mais.error.save" : {
+      "comment" : "MAIS: the connection file could not be written after applying.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data se přidala, ale Tabula nedokázala uložit propojení, proto se nebudou aktualizovat. Připojte se znovu v části Nastavení › Propojení se školou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Daten wurden hinzugefügt, aber Tabula konnte die Verbindung nicht speichern und aktualisiert sie deshalb nicht. Verbinde dich erneut in Einstellungen › Schulverbindung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The data was added, but Tabula could not save the connection, so it will not be updated. Connect again in Settings › School Connection."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les données ont été ajoutées, mais Tabula n’a pas pu enregistrer la connexion : elles ne seront donc pas mises à jour. Reconnectez-vous dans Réglages › Connexion à l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az adatok bekerültek, de a Tabula nem tudta elmenteni a kapcsolatot, ezért nem frissülnek. Csatlakozz újra itt: Beállítások › Iskolai kapcsolat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "データは追加されましたが、Tabulaが接続を保存できなかったため、更新されません。設定 › 学校との連携で、もう一度接続してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dane zostały dodane, ale Tabula nie mogła zapisać połączenia, więc nie będą aktualizowane. Połącz się ponownie w Ustawienia › Połączenie ze szkołą."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datele au fost adăugate, dar Tabula nu a putut salva conexiunea, așa că nu vor fi actualizate. Conectează-te din nou în Setări › Conexiune cu școala."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Údaje sa pridali, ale Tabula nedokázala uložiť prepojenie, preto sa nebudú aktualizovať. Pripojte sa znova v časti Nastavenia › Prepojenie so školou."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Подаци су додати, али Tabula није могла да сачува везу, па се неће ажурирати. Повежите се поново у Подешавања › Веза са школом."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podaci su dodati, ali Tabula nije mogla da sačuva vezu, pa se neće ažurirati. Povežite se ponovo u Podešavanja › Veza sa školom."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дані додано, але Tabula не вдалося зберегти підключення, тож вони не оновлюватимуться. Підключіться знову в Параметри › Підключення до закладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "数据已添加，但 Tabula 无法保存连接，因此不会更新。请在“设置 › 学校连接”中重新连接。"
           }
         }
       }
@@ -101259,6 +101847,762 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "大学服务器暂时不可用。请稍后再试。"
+          }
+        }
+      }
+    },
+    "mais.fileGroups.footer" : {
+      "comment" : "MAIS timetable: footer of the page with the groups found in the timetable.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V každém seznamu vyberte alespoň jednu skupinu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wähle in jeder Liste mindestens eine Gruppe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose at least one group in each list."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez au moins un groupe dans chaque liste."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minden listában válassz legalább egy csoportot."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "各リストで、グループを1つ以上選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybierz co najmniej jedną grupę na każdej liście."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alege cel puțin un grup în fiecare listă."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V každom zozname vyberte aspoň jednu skupinu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У свакој листи изаберите бар једну групу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U svakoj listi izaberite bar jednu grupu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У кожному списку виберіть принаймні одну групу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每个列表中至少选择一个分组。"
+          }
+        }
+      }
+    },
+    "mais.groups.footer" : {
+      "comment" : "MAIS timetable: footer under the university's group list; choosing none is allowed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žádná: rozvrh doporučeného studijního plánu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine: der Stundenplan des empfohlenen Studienplans."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None: the timetable of the recommended study plan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun : l’emploi du temps du cursus recommandé."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyik sem: az ajánlott tanterv órarendje."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "なし：推奨履修プランの時間割。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Brak wyboru: plan zalecanego toku studiów."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niciunul: orarul planului de studii recomandat."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žiadna: rozvrh odporúčaného študijného plánu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ниједна: распоред препорученог студијског плана."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nijedna: raspored preporučenog studijskog plana."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Жодної: розклад рекомендованого навчального плану."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不选：使用推荐培养方案的课程表。"
+          }
+        }
+      }
+    },
+    "mais.guide.header" : {
+      "comment" : "Find Your University: header of universities Tabula connects to itself (no calendar link needed).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Připojit přímo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Direkt verbinden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect Directly"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se connecter directement"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Közvetlen csatlakozás"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "直接接続"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Połącz bezpośrednio"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectare directă"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pripojiť priamo"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Повежи директно"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poveži direktno"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підключити напряму"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "直接连接"
+          }
+        }
+      }
+    },
+    "mais.how.kept" : {
+      "comment" : "MAIS How It Works: no sign-in for the timetable, nothing sent elsewhere.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokud vaše univerzita rozvrh zveřejňuje, přihlášení není potřeba. Tabula komunikuje jen s vaší univerzitou a nic nikam neposílá."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wo deine Universität ihren Stundenplan veröffentlicht, braucht er keine Anmeldung. Tabula spricht nur mit deiner Universität und sendet nichts anderswohin."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where your university publishes its timetable, it needs no sign-in. Tabula talks only to your university and sends nothing anywhere else."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quand votre université publie son emploi du temps, aucune connexion n’est nécessaire. Tabula ne parle qu’à votre université et n’envoie rien ailleurs."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahol az egyetemed közzéteszi az órarendet, ott nincs szükség bejelentkezésre. A Tabula csak az egyetemeddel kommunikál, máshová nem küld semmit."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学が時間割を公開している場合、サインインは不要です。Tabulaは大学とだけ通信し、ほかには何も送信しません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jeśli Twoja uczelnia publikuje plan zajęć, logowanie nie jest potrzebne. Tabula łączy się tylko z Twoją uczelnią i nigdzie indziej nic nie wysyła."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acolo unde universitatea ta publică orarul, nu e nevoie de autentificare. Tabula comunică doar cu universitatea ta și nu trimite nimic în altă parte."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ak vaša univerzita zverejňuje rozvrh, prihlásenie nie je potrebné. Tabula komunikuje len s vašou univerzitou a nič inam neposiela."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Тамо где ваш универзитет објављује распоред, пријава није потребна. Tabula комуницира само са вашим универзитетом и ништа не шаље другде."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tamo gde vaš univerzitet objavljuje raspored, prijava nije potrebna. Tabula komunicira samo sa vašim univerzitetom i ništa ne šalje drugde."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Там, де ваш університет публікує розклад, вхід не потрібен. Tabula спілкується лише з вашим університетом і нікуди більше нічого не надсилає."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "如果你的大学公开课程表，就无需登录。Tabula 只与你的大学通信，不会向其他地方发送任何内容。"
+          }
+        }
+      }
+    },
+    "mais.how.readOnly" : {
+      "comment" : "MAIS How It Works: read only.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula jen čte vaše předměty, známky a termíny zkoušek, které máte zapsané. V MAIS nic nemění."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula liest nur deine Fächer, Noten und die Prüfungstermine, für die du angemeldet bist. In MAIS ändert sie nichts."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula only reads your subjects, grades and the exam dates you are signed up for. It changes nothing in MAIS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula lit seulement vos matières, vos notes et les dates d’examen auxquelles vous êtes inscrit. Elle ne modifie rien dans MAIS."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula csak olvassa a tantárgyaidat, jegyeidet és a vizsgaidőpontjaidat, amelyekre jelentkeztél. A MAIS-ban semmit sem módosít."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabulaは、科目・成績・申し込み済みの試験日程を読み取るだけです。MAISには何も変更を加えません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula tylko odczytuje Twoje przedmioty, oceny i terminy egzaminów, na które jesteś zapisany(-a). Niczego nie zmienia w MAIS."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula doar citește materiile, notele și datele de examen la care ești înscris(ă). Nu modifică nimic în MAIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula len číta vaše predmety, známky a termíny skúšok, na ktoré ste sa prihlásili. V MAIS nič nemení."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula само чита ваше предмете, оцене и рокове за испите на које сте пријављени. У MAIS-у ништа не мења."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula samo čita vaše predmete, ocene i rokove za ispite na koje ste prijavljeni. U MAIS-u ništa ne menja."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula лише читає ваші предмети, оцінки та терміни іспитів, на які ви записані. У MAIS вона нічого не змінює."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 只读取你的科目、成绩和已报名的考试安排，不会更改 MAIS 中的任何内容。"
+          }
+        }
+      }
+    },
+    "mais.how.signIn" : {
+      "comment" : "MAIS How It Works: sign-in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlašujete se na stránce MAIS vaší univerzity. Tabula vaše heslo nevidí ani neukládá; v tomto zařízení uchovává jen přihlášení."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du meldest dich auf der MAIS-Seite deiner Universität an. Tabula sieht oder speichert dein Passwort nicht; auf diesem Gerät behält sie nur die Anmeldung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You sign in on your university’s own MAIS page. Tabula does not see or keep your password; it keeps only the sign-in, on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous vous connectez sur la page MAIS de votre université. Tabula ne voit ni ne conserve votre mot de passe ; elle garde seulement la connexion, sur cet appareil."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyetemed saját MAIS-oldalán jelentkezel be. A Tabula nem látja és nem tárolja a jelszavadat; ezen az eszközön csak a bejelentkezést őrzi meg."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "サインインは大学のMAISページで行います。Tabulaはパスワードを見ることも保存することもなく、このデバイスにはサインイン情報だけを保持します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Logujesz się na stronie MAIS swojej uczelni. Tabula nie widzi ani nie zapisuje Twojego hasła; na tym urządzeniu przechowuje tylko logowanie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Te autentifici pe pagina MAIS a universității tale. Tabula nu îți vede și nu păstrează parola; păstrează doar autentificarea, pe acest dispozitiv."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihlasujete sa na stránke MAIS vašej univerzity. Tabula vaše heslo nevidí ani neukladá; v tomto zariadení uchováva len prihlásenie."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријављујете се на MAIS страници свог универзитета. Tabula не види нити чува вашу лозинку; на овом уређају чува само пријаву."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijavljujete se na MAIS stranici svog univerziteta. Tabula ne vidi niti čuva vašu lozinku; na ovom uređaju čuva samo prijavu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ви входите на сторінці MAIS вашого університету. Tabula не бачить і не зберігає ваш пароль; на цьому пристрої вона зберігає лише вхід."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你在大学自己的 MAIS 页面登录。Tabula 不会看到或保存你的密码；只会在此设备上保留登录状态。"
+          }
+        }
+      }
+    },
+    "mais.keepSyncing" : {
+      "comment" : "MAIS: button after the grades of this connection were found in another timetable (or the chosen one was deleted): keep syncing into that timetable. %@ = the timetable's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokračovat v rozvrhu „%@“"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weiter in „%@“ synchronisieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Syncing in “%@”"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Continuer dans « %@ »"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szinkronizálás tovább itt: „%@”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「%@」で同期を続ける"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Synchronizuj dalej w „%@”"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Continuă sincronizarea în „%@”"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokračovať v rozvrhu „%@“"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Настави синхронизацију у „%@“"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nastavi sinhronizaciju u „%@“"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Синхронізувати далі в «%@»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "继续同步到“%@”"
+          }
+        }
+      }
+    },
+    "mais.name" : {
+      "comment" : "Name of the university information system MAIS (by ITernal). A product name: keep it as it is in every language.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAIS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS"
+          }
+        }
+      }
+    },
+    "mais.notAffiliated" : {
+      "comment" : "MAIS How It Works: Tabula is not affiliated with the maker of MAIS (ITernal).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nesouvisí s ITernal ani MAIS."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula steht in keiner Verbindung zu ITernal oder MAIS."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula is not connected with ITernal or MAIS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a aucun lien avec ITernal ni MAIS."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabulának nincs köze az ITernalhoz vagy a MAIS-hoz."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TabulaはITernalおよびMAISとは関係ありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie jest powiązana z ITernal ani MAIS."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu are legătură cu ITernal sau MAIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nesúvisí s ITernal ani MAIS."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није повезана са ITernal ни MAIS."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije povezana sa ITernal ni MAIS."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не пов’язана з ITernal чи MAIS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 与 ITernal 或 MAIS 无关。"
           }
         }
       }
@@ -102145,6 +103489,2694 @@
         }
       }
     },
+    "mais.offer.both" : {
+      "comment" : "MAIS: one short line under a university's name saying what Tabula can get there.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh bez přihlášení, známky a termíny zkoušek po přihlášení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stundenplan ohne Anmeldung, Noten und Prüfungstermine mit Anmeldung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timetable without sign-in, grades and exam dates with sign-in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Emploi du temps sans connexion, notes et dates d’examen avec connexion"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Órarend bejelentkezés nélkül, jegyek és vizsgaidőpontok bejelentkezéssel"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割はサインイン不要、成績と試験日程はサインインが必要"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan bez logowania, oceny i terminy egzaminów po zalogowaniu"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orar fără autentificare, note și date de examen cu autentificare"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh bez prihlásenia, známky a termíny skúšok po prihlásení"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред без пријаве, оцене и рокови за испите уз пријаву"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored bez prijave, ocene i rokovi za ispite uz prijavu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад без входу, оцінки й терміни іспитів після входу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课程表无需登录，成绩和考试安排需要登录"
+          }
+        }
+      }
+    },
+    "mais.offer.grades" : {
+      "comment" : "MAIS: one short line under a university's name: it publishes no timetable, grades and exam dates need sign-in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Známky a termíny zkoušek po přihlášení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noten und Prüfungstermine mit Anmeldung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grades and exam dates with sign-in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notes et dates d’examen avec connexion"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jegyek és vizsgaidőpontok bejelentkezéssel"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "成績と試験日程はサインインが必要"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oceny i terminy egzaminów po zalogowaniu"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Note și date de examen cu autentificare"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Známky a termíny skúšok po prihlásení"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оцене и рокови за испите уз пријаву"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ocene i rokovi za ispite uz prijavu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оцінки й терміни іспитів після входу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "成绩和考试安排需要登录"
+          }
+        }
+      }
+    },
+    "mais.offer.timetable" : {
+      "comment" : "MAIS: one short line under a university's name: only the public timetable is known there.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh bez přihlášení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stundenplan ohne Anmeldung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timetable without sign-in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Emploi du temps sans connexion"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Órarend bejelentkezés nélkül"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割はサインイン不要"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan bez logowania"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orar fără autentificare"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh bez prihlásenia"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред без пријаве"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored bez prijave"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад без входу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课程表无需登录"
+          }
+        }
+      }
+    },
+    "mais.part.exams" : {
+      "comment" : "MAIS: switch for syncing the exam dates the student is signed up for.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Termíny zkoušek"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prüfungstermine"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exam Dates"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dates d’examen"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vizsgaidőpontok"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "試験日程"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terminy egzaminów"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Date de examen"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Termíny skúšok"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Рокови за испите"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rokovi za ispite"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Терміни іспитів"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "考试安排"
+          }
+        }
+      }
+    },
+    "mais.part.grades" : {
+      "comment" : "MAIS: switch for syncing grades.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Známky"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grades"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notes"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jegyek"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "成績"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oceny"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Note"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Známky"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оцене"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ocene"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оцінки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "成绩"
+          }
+        }
+      }
+    },
+    "mais.preview.add" : {
+      "comment" : "MAIS preview: main button that adds the grades and exam dates.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přidat"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajouter"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hozzáadás"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "追加"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adaugă"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pridať"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додај"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додати"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "添加"
+          }
+        }
+      }
+    },
+    "mais.preview.exams" : {
+      "comment" : "MAIS preview: how many exam dates (exam slots the student is signed up for) will be added. Same words as the Exam Dates switch. Plural on the number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termíny zkoušek"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termínů zkoušek"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termín zkoušky"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termínů zkoušek"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Prüfungstermin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Prüfungstermine"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld exam date"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld exam dates"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld date d’examen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld dates d’examen"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld vizsgaidőpont"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld vizsgaidőpont"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "試験日 %lld 件"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld terminy egzaminów"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld terminów egzaminów"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termin egzaminu"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld terminu egzaminów"
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld date de examen"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld dată de examen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de date de examen"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termíny skúšok"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termínov skúšok"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termín skúšky"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termínov skúšok"
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld термина испита"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld термин испита"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld термина испита"
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termina ispita"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termin ispita"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld termina ispita"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld дати іспитів"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld дат іспитів"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld дата іспиту"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld дати іспитів"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 个考试日期"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mais.preview.newSubjects" : {
+      "comment" : "MAIS preview: how many subjects will be added to the student's timetable (plural on the number).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nové předměty"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nových předmětů"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nový předmět"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nových předmětů"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neues Fach"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld neue Fächer"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new subject"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new subjects"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouvelle matière"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nouvelles matières"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld új tantárgy"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld új tantárgy"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "新しい科目 %lld 件"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nowe przedmioty"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nowych przedmiotów"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nowy przedmiot"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nowego przedmiotu"
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld materii noi"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld materie nouă"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de materii noi"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nové predmety"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nových predmetov"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nový predmet"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nových predmetov"
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld нова предмета"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld нов предмет"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld нових предмета"
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nova predmeta"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nov predmet"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld novih predmeta"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld нові предмети"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld нових предметів"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld новий предмет"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld нового предмета"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 门新科目"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mais.problem.otherSignInSite" : {
+      "comment" : "MAIS: the sign-in page moved to a host Tabula does not allow (single sign-on elsewhere).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlášení této univerzity je na jiné stránce, kterou Tabula zatím neotevírá."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Universität meldet auf einer anderen Seite an, die Tabula noch nicht öffnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This university signs in on another site, which Tabula does not open yet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette université se connecte sur un autre site, que Tabula n’ouvre pas encore."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az egyetem másik oldalon jelentkeztet be, amelyet a Tabula még nem nyit meg."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この大学は別のサイトでサインインします。Tabulaではまだ開けません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta uczelnia loguje na innej stronie, której Tabula jeszcze nie otwiera."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această universitate se autentifică pe alt site, pe care Tabula nu îl deschide încă."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihlásenie tejto univerzity je na inej stránke, ktorú Tabula zatiaľ neotvára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај универзитет се пријављује на другом сајту, који Tabula још не отвара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj univerzitet se prijavljuje na drugom sajtu, koji Tabula još ne otvara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цей університет вхід виконує на іншому сайті, який Tabula ще не відкриває."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这所大学在另一个网站登录，Tabula 暂时无法打开。"
+          }
+        }
+      }
+    },
+    "mais.problem.refused" : {
+      "comment" : "MAIS refresh problem: the database refused the change.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data z MAIS se nepodařilo uložit. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Daten aus MAIS konnten nicht gespeichert werden. Es hat sich nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The data from MAIS could not be saved. Nothing changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les données de MAIS n’ont pas pu être enregistrées. Rien n’a changé."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A MAIS adatait nem sikerült elmenteni. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISのデータを保存できませんでした。何も変更されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się zapisać danych z MAIS. Nic się nie zmieniło."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datele din MAIS nu au putut fi salvate. Nimic nu s-a schimbat."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Údaje z MAIS sa nepodarilo uložiť. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Подаци из MAIS-а нису могли да се сачувају. Ништа се није променило."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podaci iz MAIS-a nisu mogli da se sačuvaju. Ništa se nije promenilo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Дані з MAIS не вдалося зберегти. Нічого не змінилося."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法保存来自 MAIS 的数据。未做任何更改。"
+          }
+        }
+      }
+    },
+    "mais.readOnly" : {
+      "comment" : "MAIS: one short honest line. Tabula only reads; it never registers for or cancels an exam date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jen pro čtení: Tabula vás nikdy nepřihlásí na zkoušku ani neodhlásí."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nur lesen: Tabula kann dich nie für eine Prüfung an- oder abmelden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read only: Tabula can never sign you up for an exam or off one."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lecture seule : Tabula ne vous inscrit ni ne vous désinscrit jamais d’un examen."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Csak olvasás: a Tabula soha nem jelentkeztet vizsgára, és nem is mond le egyről sem."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "読み取り専用：Tabulaが試験の申し込みや取り消しを行うことはありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tylko odczyt: Tabula nigdy nie zapisze Cię na egzamin ani się z niego nie wypisze."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doar citire: Tabula nu te poate înscrie niciodată la un examen și nici nu te poate retrage de la unul."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Len na čítanie: Tabula vás nikdy neprihlási na skúšku ani neodhlási."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Само за читање: Tabula вас никада не пријављује на испит нити га одјављује."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samo za čitanje: Tabula vas nikada ne prijavljuje na ispit niti ga odjavljuje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Лише читання: Tabula ніколи не запише вас на іспит і не скасує запис."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "只读：Tabula 永远不会替你报名或取消考试。"
+          }
+        }
+      }
+    },
+    "mais.remove.delete" : {
+      "comment" : "MAIS remove dialog: destructive choice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Smazat hodiny z MAIS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stunden aus MAIS löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Lessons from MAIS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer les cours de MAIS"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Órák törlése a MAIS-ból"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISの授業を削除"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuń zajęcia z MAIS"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Șterge orele din MAIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmazať hodiny z MAIS"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Обриши часове из MAIS-а"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obriši časove iz MAIS-a"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видалити заняття з MAIS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "删除来自 MAIS 的课程"
+          }
+        }
+      }
+    },
+    "mais.remove.message" : {
+      "comment" : "MAIS: message of the remove dialog.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hodiny z MAIS mohou zůstat jako vaše vlastní, bez aktualizací, nebo se smažou. Co jste přidali sami, zůstane."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Stunden aus MAIS können als deine eigenen bleiben, ohne Aktualisierung, oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The lessons from MAIS can stay as your own, no longer updated, or be deleted. What you added yourself stays."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les cours de MAIS peuvent rester comme les vôtres, sans mise à jour, ou être supprimés. Ce que vous avez ajouté vous-même reste."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A MAIS-ból származó órák megmaradhatnak saját óráidként frissítés nélkül, vagy törölhetők. Amit te adtál hozzá, megmarad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISの授業は、更新されない自分の授業として残すか、削除できます。自分で追加したものは残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zajęcia z MAIS mogą zostać jako Twoje własne, bez aktualizacji, albo zostać usunięte. To, co dodałeś(-aś) sam(a), zostaje."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orele din MAIS pot rămâne ca ale tale, fără actualizări, sau pot fi șterse. Ce ai adăugat tu rămâne."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hodiny z MAIS môžu zostať ako vaše vlastné, bez aktualizácií, alebo sa zmažú. Čo ste pridali sami, zostane."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Часови из MAIS-а могу остати као ваши, без ажурирања, или бити обрисани. Оно што сте сами додали остаје."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Časovi iz MAIS-a mogu ostati kao vaši, bez ažuriranja, ili biti obrisani. Ono što ste sami dodali ostaje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Заняття з MAIS можуть залишитися як ваші власні, без оновлень, або бути видалені. Те, що ви додали самі, залишається."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "来自 MAIS 的课程可以保留为你自己的课程（不再更新），也可以删除。你自己添加的内容会保留。"
+          }
+        }
+      }
+    },
+    "mais.remove.title" : {
+      "comment" : "MAIS: title of the dialog that removes the public timetable connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odebrat propojení rozvrhu?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stundenplan-Verbindung entfernen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the timetable connection?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retirer la connexion à l’emploi du temps ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eltávolítod az órarend-kapcsolatot?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割の連携を解除しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usunąć połączenie z planem?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimini conexiunea orarului?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstrániť prepojenie rozvrhu?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уклонити везу са распоредом?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukloniti vezu sa rasporedom?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вилучити підключення розкладу?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除课程表连接？"
+          }
+        }
+      }
+    },
+    "mais.replace.grades" : {
+      "comment" : "MAIS: extra line in the Replace question when the grades from MAIS are synced into the timetable that would be replaced.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do tohoto rozvrhu jdou vaše známky a termíny zkoušek z MAIS. Po nahrazení otevřete Nastavení › MAIS: pokračujte v novém rozvrhu, nebo se odhlaste a připojte se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Noten und Prüfungstermine aus MAIS kommen in diesen Stundenplan. Öffne nach dem Ersetzen Einstellungen › MAIS: weiter im neuen Stundenplan synchronisieren oder abmelden und neu verbinden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your grades and exam dates from MAIS go into this timetable. After replacing it, open Settings › MAIS: keep syncing into the new timetable, or sign out and connect again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos notes et dates d’examen de MAIS vont dans cet emploi du temps. Après le remplacement, ouvrez Réglages › MAIS : continuez dans le nouvel emploi du temps, ou déconnectez-vous et reconnectez-vous."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A MAIS-ból származó jegyeid és vizsgaidőpontjaid ebbe az órarendbe kerülnek. A csere után nyisd meg a Beállítások › MAIS oldalt: szinkronizálj tovább az új órarendbe, vagy jelentkezz ki és csatlakozz újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS の成績と試験日はこの時間割に入ります。置き換えた後は「設定」›「MAIS」で、新しい時間割に同期を続けるか、サインアウトして接続し直してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twoje oceny i terminy egzaminów z MAIS trafiają do tego planu. Po zastąpieniu otwórz Ustawienia › MAIS: synchronizuj dalej w nowym planie albo wyloguj się i połącz ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notele și datele examenelor din MAIS ajung în acest orar. După înlocuire, deschide Setări › MAIS: continuă sincronizarea în noul orar sau deconectează-te și conectează-te din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do tohto rozvrhu idú vaše známky a termíny skúšok z MAIS. Po nahradení otvorte Nastavenia › MAIS: pokračujte v novom rozvrhu alebo sa odhláste a pripojte sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваше оцене и термини испита из MAIS-а иду у овај распоред. После замене отворите Подешавања › MAIS: наставите синхронизацију у нови распоред или се одјавите и поново повежите."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše ocene i termini ispita iz MAIS-a idu u ovaj raspored. Posle zamene otvorite Podešavanja › MAIS: nastavite sinhronizaciju u novi raspored ili se odjavite i ponovo povežite."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваші оцінки й дати іспитів з MAIS надходять у цей розклад. Після заміни відкрийте Параметри › MAIS: синхронізуйте далі в новий розклад або вийдіть і підключіться знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "来自 MAIS 的成绩和考试日期会进入这个课表。替换后，请打开“设置”›“MAIS”：继续同步到新课表，或退出登录后重新连接。"
+          }
+        }
+      }
+    },
+    "mais.settings.connect" : {
+      "comment" : "Settings › School Connection: opens the MAIS page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Připojit MAIS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS verbinden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect MAIS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connecter MAIS"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS csatlakoztatása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISを接続"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Połącz MAIS"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectează MAIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pripojiť MAIS"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Повежи MAIS"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poveži MAIS"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підключити MAIS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "连接 MAIS"
+          }
+        }
+      }
+    },
+    "mais.settings.empty.footer" : {
+      "comment" : "Settings › School Connection: footer of the MAIS section when nothing is connected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pro univerzity na Slovensku, které používají MAIS."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Für Universitäten in der Slowakei, die MAIS nutzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For universities in Slovakia that use MAIS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pour les universités de Slovaquie qui utilisent MAIS."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A MAIS-t használó szlovákiai egyetemeknek."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISを使用するスロバキアの大学向けです。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dla uczelni na Słowacji, które używają MAIS."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pentru universitățile din Slovacia care folosesc MAIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pre univerzity na Slovensku, ktoré používajú MAIS."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "За универзитете у Словачкој који користе MAIS."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za univerzitete u Slovačkoj koji koriste MAIS."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для університетів Словаччини, які використовують MAIS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "适用于使用 MAIS 的斯洛伐克大学。"
+          }
+        }
+      }
+    },
+    "mais.signIn.button" : {
+      "comment" : "MAIS page: button that opens the university's own MAIS sign-in page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlásit se do MAIS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bei MAIS anmelden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign In to MAIS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se connecter à MAIS"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bejelentkezés a MAIS-ba"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISにサインイン"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zaloguj się do MAIS"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autentifică-te în MAIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihlásiť sa do MAIS"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријави се у MAIS"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijavi se u MAIS"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увійти в MAIS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登录 MAIS"
+          }
+        }
+      }
+    },
+    "mais.signIn.elsewhere" : {
+      "comment" : "MAIS sign-in: the student tapped a link to another site (footer, vendor) on the sign-in page; it is not opened. Short and neutral.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula zde otevírá jen stránky vaší univerzity."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula öffnet hier nur die Seiten deiner Hochschule."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula opens only your university’s pages here."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ici, Tabula n’ouvre que les pages de votre université."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula itt csak az egyetemed oldalait nyitja meg."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ここでは、Tabula は大学のページだけを開きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula otwiera tu tylko strony twojej uczelni."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aici, Tabula deschide doar paginile universității tale."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula tu otvára len stránky vašej univerzity."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula овде отвара само странице вашег универзитета."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ovde otvara samo stranice vašeg univerziteta."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula відкриває тут лише сторінки вашого університету."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 在这里只打开你所在大学的页面。"
+          }
+        }
+      }
+    },
+    "mais.signIn.footer" : {
+      "comment" : "MAIS sign-in: one short line above the university's sign-in page (shown in a web view).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toto je stránka vaší univerzity. Tabula vaše heslo nikdy nevidí."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das ist die eigene Seite deiner Universität. Tabula sieht dein Passwort nie."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is your university's own page. Tabula never sees your password."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "C’est la page de votre université. Tabula ne voit jamais votre mot de passe."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az egyetemed saját oldala. A Tabula soha nem látja a jelszavadat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学のページです。Tabulaがパスワードを見ることはありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To strona Twojej uczelni. Tabula nigdy nie widzi Twojego hasła."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aceasta este pagina universității tale. Tabula nu îți vede niciodată parola."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toto je stránka vašej univerzity. Tabula vaše heslo nikdy nevidí."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ово је страница вашег универзитета. Tabula никада не види вашу лозинку."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovo je stranica vašeg univerziteta. Tabula nikada ne vidi vašu lozinku."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Це власна сторінка вашого університету. Tabula ніколи не бачить ваш пароль."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这是你大学自己的页面。Tabula 永远看不到你的密码。"
+          }
+        }
+      }
+    },
+    "mais.signIn.title" : {
+      "comment" : "MAIS: title of the page with the university's own sign-in page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přihlášení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anmelden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign In"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connexion"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bejelentkezés"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "サインイン"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Logowanie"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autentificare"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prihlásenie"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пријава"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prijava"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вхід"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登录"
+          }
+        }
+      }
+    },
+    "mais.signOut.delete" : {
+      "comment" : "MAIS sign-out dialog: destructive choice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Smazat známky a termíny zkoušek"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noten und Prüfungstermine löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Grades and Exam Dates"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer notes et dates d’examen"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jegyek és vizsgaidőpontok törlése"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "成績と試験日程を削除"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuń oceny i terminy egzaminów"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Șterge notele și datele de examen"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zmazať známky a termíny skúšok"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Обриши оцене и рокове за испите"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obriši ocene i rokove za ispite"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видалити оцінки й терміни іспитів"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "删除成绩和考试安排"
+          }
+        }
+      }
+    },
+    "mais.signOut.keep" : {
+      "comment" : "MAIS sign-out dialog: keep the imported data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ponechat známky a termíny zkoušek"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noten und Prüfungstermine behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Grades and Exam Dates"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Garder notes et dates d’examen"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jegyek és vizsgaidőpontok megtartása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "成績と試験日程を残す"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zachowaj oceny i terminy egzaminów"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Păstrează notele și datele de examen"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ponechať známky a termíny skúšok"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Задржи оцене и рокове за испите"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zadrži ocene i rokove za ispite"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Залишити оцінки й терміни іспитів"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "保留成绩和考试安排"
+          }
+        }
+      }
+    },
+    "mais.signOut.message" : {
+      "comment" : "MAIS: message of the sign-out dialog.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula zapomene přihlášení v tomto zařízení. Známky a termíny zkoušek z MAIS mohou zůstat, bez aktualizací, nebo se smažou. Vaše předměty zůstanou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula vergisst die Anmeldung auf diesem Gerät. Noten und Prüfungstermine aus MAIS können bleiben, ohne Aktualisierung, oder gelöscht werden. Deine Fächer bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula forgets the sign-in on this device. Grades and exam dates from MAIS can stay, no longer updated, or be deleted. Your subjects stay."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula oublie la connexion sur cet appareil. Les notes et dates d’examen de MAIS peuvent rester, sans mise à jour, ou être supprimées. Vos matières restent."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula elfelejti a bejelentkezést ezen az eszközön. A MAIS-ból származó jegyek és vizsgaidőpontok megmaradhatnak frissítés nélkül, vagy törölhetők. A tantárgyaid megmaradnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabulaはこのデバイスのサインイン情報を削除します。MAISの成績と試験日程は、更新されない状態で残すか、削除できます。科目は残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula zapomni logowanie na tym urządzeniu. Oceny i terminy egzaminów z MAIS mogą zostać, bez aktualizacji, albo zostać usunięte. Twoje przedmioty zostają."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula uită autentificarea pe acest dispozitiv. Notele și datele de examen din MAIS pot rămâne, fără actualizări, sau pot fi șterse. Materiile tale rămân."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula zabudne prihlásenie v tomto zariadení. Známky a termíny skúšok z MAIS môžu zostať, bez aktualizácií, alebo sa zmažú. Vaše predmety zostanú."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula заборавља пријаву на овом уређају. Оцене и рокови за испите из MAIS-а могу остати, без ажурирања, или бити обрисани. Ваши предмети остају."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula zaboravlja prijavu na ovom uređaju. Ocene i rokovi za ispite iz MAIS-a mogu ostati, bez ažuriranja, ili biti obrisani. Vaši predmeti ostaju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula забуде вхід на цьому пристрої. Оцінки й терміни іспитів з MAIS можуть залишитися, без оновлень, або бути видалені. Ваші предмети залишаються."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 会忘记此设备上的登录状态。来自 MAIS 的成绩和考试安排可以保留（不再更新），也可以删除。你的科目会保留。"
+          }
+        }
+      }
+    },
+    "mais.signOut.title" : {
+      "comment" : "MAIS: title of the sign-out dialog.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odhlásit se z MAIS?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Von MAIS abmelden?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign out of MAIS?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se déconnecter de MAIS ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kijelentkezel a MAIS-ból?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISからサインアウトしますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wylogować z MAIS?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Te deconectezi din MAIS?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odhlásiť sa z MAIS?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Одјавити се из MAIS-а?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odjaviti se iz MAIS-a?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вийти з MAIS?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "退出 MAIS 登录？"
+          }
+        }
+      }
+    },
+    "mais.stay.footer" : {
+      "comment" : "MAIS: footer under Stay Signed In when it is on. MAIS has no stored password, only the sign-in session.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula uchovává přihlášení jen v klíčence tohoto zařízení. Když ho MAIS ukončí, přihlásíte se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula behält die Anmeldung nur im Schlüsselbund dieses Geräts. Beendet MAIS sie, meldest du dich erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula keeps the sign-in in the keychain of this device only. When MAIS ends it, you sign in again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula garde la connexion uniquement dans le trousseau de cet appareil. Quand MAIS y met fin, vous vous reconnectez."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula a bejelentkezést csak ennek az eszköznek a kulcstartójában őrzi. Ha a MAIS lezárja, újra be kell jelentkezned."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabulaはサインイン情報をこのデバイスのキーチェーンにのみ保持します。MAIS側で終了した場合は、もう一度サインインしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula przechowuje logowanie tylko w pęku kluczy tego urządzenia. Gdy MAIS je zakończy, zalogujesz się ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula păstrează autentificarea doar în breloc (Keychain) pe acest dispozitiv. Când MAIS o încheie, te autentifici din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula uchováva prihlásenie len v kľúčenke tohto zariadenia. Keď ho MAIS ukončí, prihlásite sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula чува пријаву само у привезку кључева овог уређаја. Када је MAIS оконча, пријављујете се поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čuva prijavu samo u privezku ključeva ovog uređaja. Kada je MAIS okonča, prijavljujete se ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula зберігає вхід лише в в’язці ключів цього пристрою. Коли MAIS його завершить, ви входите знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 只在此设备的钥匙串中保留登录状态。MAIS 结束登录后，你需要重新登录。"
+          }
+        }
+      }
+    },
+    "mais.stay.off.footer" : {
+      "comment" : "MAIS: footer under Stay Signed In when it is off (the sign-in is kept in memory only).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypnuto: po zavření Tabuly se přihlásíte znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aus: Nach dem Schließen von Tabula meldest du dich erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off: you sign in again after Tabula is closed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Désactivé : vous vous reconnectez après la fermeture de Tabula."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kikapcsolva: a Tabula bezárása után újra be kell jelentkezned."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "オフ：Tabulaを閉じたあとは、もう一度サインインします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wyłączone: po zamknięciu Tabuli zalogujesz się ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dezactivat: te autentifici din nou după ce Tabula este închisă."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vypnuté: po zavretí Tabuly sa prihlásite znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Искључено: након затварања Tabula пријављујете се поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isključeno: nakon zatvaranja Tabula prijavljujete se ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вимкнено: після закриття Tabula ви входите знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "关闭：关闭 Tabula 后需要重新登录。"
+          }
+        }
+      }
+    },
     "mais.step.faculty" : {
       "comment" : "MAIS timetable picker title: the faculty.",
       "extractionState" : "manual",
@@ -102561,6 +106593,1434 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "年级"
+          }
+        }
+      }
+    },
+    "mais.student.into" : {
+      "comment" : "MAIS: label of the timetable the grades and exam dates go into (the student's own timetable).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do rozvrhu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In Stundenplan"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Into Timetable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans l’emploi du temps"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Órarendbe"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "追加先の時間割"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do planu"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În orar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do rozvrhu"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У распоред"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U raspored"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У розклад"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "添加到课程表"
+          }
+        }
+      }
+    },
+    "mais.student.into.footer" : {
+      "comment" : "MAIS page footer: the target timetable is chosen once when connecting.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chcete-li použít jiný rozvrh, odhlaste se a připojte se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um einen anderen Stundenplan zu nutzen, melde dich ab und verbinde dich erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To use another timetable, sign out and connect again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pour utiliser un autre emploi du temps, déconnectez-vous puis reconnectez-vous."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Másik órarend használatához jelentkezz ki, és csatlakozz újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "別の時間割を使うには、サインアウトしてから接続し直してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aby użyć innego planu, wyloguj się i połącz ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pentru a folosi alt orar, deconectează-te și conectează-te din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ak chcete použiť iný rozvrh, odhláste sa a pripojte sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Да бисте користили други распоред, одјавите се и повежите поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da biste koristili drugi raspored, odjavite se i povežite ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Щоб використати інший розклад, вийдіть і підключіться знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "要使用其他课程表，请退出登录并重新连接。"
+          }
+        }
+      }
+    },
+    "mais.student.title" : {
+      "comment" : "MAIS page: section header of the part that needs sign-in (grades and the exam dates the student is signed up for).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Známky a termíny zkoušek"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noten und Prüfungstermine"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grades and Exam Dates"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notes et dates d’examen"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jegyek és vizsgaidőpontok"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "成績と試験日程"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oceny i terminy egzaminów"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Note și date de examen"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Známky a termíny skúšok"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оцене и рокови за испите"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ocene i rokovi za ispite"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оцінки й терміни іспитів"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "成绩和考试安排"
+          }
+        }
+      }
+    },
+    "mais.subjects.found" : {
+      "comment" : "MAIS subjects: section header of university subjects matched to one of the student's subjects automatically.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nalezeno ve vašem rozvrhu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In deinem Stundenplan gefunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found in Your Timetable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trouvées dans votre emploi du temps"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Megtalálva az órarendedben"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割で見つかった科目"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Znalezione w Twoim planie"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Găsite în orarul tău"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nájdené vo vašom rozvrhu"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пронађено у вашем распореду"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pronađeno u vašem rasporedu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Знайдено у вашому розкладі"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在你的课程表中找到"
+          }
+        }
+      }
+    },
+    "mais.subjects.found.footer" : {
+      "comment" : "MAIS subjects: footer under the automatic matches.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zkontrolujte každý; klepnutím ho změníte."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prüfe jedes; tippe darauf, um es zu ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check each one; tap it to change it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérifiez chacune ; touchez-la pour la modifier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ellenőrizd mindet; koppintással módosíthatod."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "それぞれ確認してください。タップすると変更できます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprawdź każdy; stuknij, aby zmienić."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verifică-le pe fiecare; atinge-l pentru a-l schimba."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skontrolujte každý; klepnutím ho zmeníte."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Проверите сваки; додирните га да бисте га променили."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proverite svaki; dodirnite ga da biste ga promenili."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Перевірте кожен; торкніться, щоб змінити."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请逐个检查；点按可更改。"
+          }
+        }
+      }
+    },
+    "mais.subjects.new" : {
+      "comment" : "MAIS subjects: menu choice: the university subject becomes a new subject in the student's timetable.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přidat jako nový"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Als neu hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add as New"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajouter comme nouvelle"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hozzáadás újként"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新規として追加"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj jako nowy"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adaugă ca nouă"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pridať ako nový"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додај као нови"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dodaj kao novi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Додати як новий"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "添加为新科目"
+          }
+        }
+      }
+    },
+    "mais.subjects.question" : {
+      "comment" : "MAIS subjects: section header of university subjects no subject of the student was found for.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Který z vašich předmětů to je?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Welches deiner Fächer ist das?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which of Your Subjects Is This?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laquelle de vos matières est-ce ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melyik a tantárgyaid közül?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "どの科目ですか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Który to z Twoich przedmiotów?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Care dintre materiile tale este aceasta?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ktorý je to z vašich predmetov?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Који је то од ваших предмета?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Koji je to od vaših predmeta?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Який це з ваших предметів?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这是你的哪一门科目？"
+          }
+        }
+      }
+    },
+    "mais.subjects.skip" : {
+      "comment" : "MAIS subjects: menu choice: the grades and exam dates of this university subject are not imported.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Přeskočit"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Überspringen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ignorer"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kihagyás"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スキップ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomiń"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sari peste"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preskočiť"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Прескочи"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preskoči"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пропустити"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "跳过"
+          }
+        }
+      }
+    },
+    "mais.subjects.title" : {
+      "comment" : "MAIS: title of the list that says which of the student's subjects each university subject goes to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Předměty"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fächer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subjects"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matières"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tantárgyak"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "科目"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Przedmioty"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Materii"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predmety"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Предмети"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predmeti"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Предмети"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "科目"
+          }
+        }
+      }
+    },
+    "mais.suspicious.title" : {
+      "comment" : "MAIS: title of the question when MAIS sent much less than last time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použít nová data z MAIS?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neue Daten aus MAIS übernehmen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply the new data from MAIS?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appliquer les nouvelles données de MAIS ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alkalmazod a MAIS új adatait?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAISの新しいデータを反映しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zastosować nowe dane z MAIS?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplici noile date din MAIS?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použiť nové údaje z MAIS?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Применити нове податке из MAIS-а?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Primeniti nove podatke iz MAIS-a?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосувати нові дані з MAIS?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "应用 MAIS 的新数据？"
+          }
+        }
+      }
+    },
+    "mais.target.footer" : {
+      "comment" : "MAIS target page: footer under the timetable picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybírá se jednou. Vaše předměty zůstanou, jak jsou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wird einmal gewählt. Deine Fächer bleiben, wie sie sind."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chosen once. Your subjects stay as they are."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisi une seule fois. Vos matières restent telles quelles."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyszer választod ki. A tantárgyaid változatlanok maradnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一度だけ選びます。科目はそのまま残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybierasz raz. Twoje przedmioty zostają bez zmian."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se alege o singură dată. Materiile tale rămân așa cum sunt."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vyberá sa raz. Vaše predmety zostanú, ako sú."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Бира се једном. Ваши предмети остају како јесу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bira se jednom. Vaši predmeti ostaju kako jesu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вибирається один раз. Ваші предмети залишаються як є."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "只需选择一次。你的科目保持不变。"
+          }
+        }
+      }
+    },
+    "mais.target.title" : {
+      "comment" : "MAIS: title of the page where the student picks the timetable and what to sync.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kam se to uloží"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wohin es geht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where It Goes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Où cela va"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hová kerül"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "保存先"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dokąd trafią dane"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unde ajung datele"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kam sa to uloží"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Где иде"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gde ide"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Куди це потрапить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "保存到哪里"
+          }
+        }
+      }
+    },
+    "mais.timetable.choice" : {
+      "comment" : "MAIS page: row label; the value lists the faculty, term, programme and groups the student chose.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybráno"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gewählt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chosen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kiválasztva"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "選択中"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybrano"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ales"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrané"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Изабрано"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izabrano"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вибрано"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已选择"
+          }
+        }
+      }
+    },
+    "mais.timetable.connect" : {
+      "comment" : "MAIS page: button that opens the faculty, term, programme and year pickers of the university's public timetable.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Připojit rozvrh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stundenplan verbinden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect Timetable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connecter l’emploi du temps"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Órarend csatlakoztatása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割を接続"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Połącz plan"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectează orarul"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pripojiť rozvrh"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Повежи распоред"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poveži raspored"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підключити розклад"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "连接课程表"
+          }
+        }
+      }
+    },
+    "mais.timetable.title" : {
+      "comment" : "MAIS page: section header of the public timetable (no sign-in).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stundenplan"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timetable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Emploi du temps"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Órarend"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课程表"
+          }
+        }
+      }
+    },
+    "mais.university" : {
+      "comment" : "MAIS page: label of the university picker and of the connected university's row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzita"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universität"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "University"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Université"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Egyetem"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uczelnia"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Universitate"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzita"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Универзитет"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Univerzitet"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Університет"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大学"
+          }
+        }
+      }
+    },
+    "mais.university.choose" : {
+      "comment" : "MAIS page: the university picker before a university is chosen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrat"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisir"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Válassz"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "選択"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybierz"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alege"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrať"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Изабери"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izaberi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вибрати"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选择"
           }
         }
       }
@@ -134569,6 +140029,90 @@
         }
       }
     },
+    "school.delete.error.save" : {
+      "comment" : "School connection (EduPage, calendar link): Delete worked in the app, but the device could not save it (full storage); the connection stays so the user can try again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla smazání uložit v tomto zařízení, proto propojení zůstává. Uvolněte trochu místa a zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula konnte das Löschen auf diesem Gerät nicht speichern, daher bleibt die Verbindung bestehen. Gib etwas Speicher frei und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not save the deletion on this device, so the connection stays. Free up some storage, then try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a pas pu enregistrer la suppression sur cet appareil, la connexion reste donc en place. Libérez de l’espace, puis réessayez."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem tudta menteni a törlést ezen az eszközön, ezért a kapcsolat megmarad. Szabadíts fel tárhelyet, majd próbáld újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この端末に削除を保存できなかったため、接続はそのまま残ります。空き容量を増やしてから、もう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie mogła zapisać usunięcia na tym urządzeniu, więc połączenie zostaje. Zwolnij trochę miejsca i spróbuj ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu a putut salva ștergerea pe acest dispozitiv, așa că legătura rămâne. Eliberează spațiu, apoi încearcă din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla uložiť vymazanie v tomto zariadení, preto prepojenie zostáva. Uvoľnite trochu miesta a skúste to znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није могла да сачува брисање на овом уређају, па веза остаје. Ослободите мало простора, па покушајте поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije mogla da sačuva brisanje na ovom uređaju, pa veza ostaje. Oslobodite malo prostora, pa pokušajte ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не вдалося зберегти видалення на цьому пристрої, тому підключення залишається. Звільніть трохи місця й спробуйте ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 无法在此设备上保存删除操作，因此连接仍然保留。请释放一些存储空间后重试。"
+          }
+        }
+      }
+    },
     "schoolSync.calendar.notice.otherGroups" : {
       "comment" : "Calendar sync notice: events of groups the user did not choose were not imported (plural on the count).",
       "extractionState" : "manual",
@@ -134870,7 +140414,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Známky a termíny z tohoto připojení jsou v jiném rozvrhu. Synchronizujte je dál tam, nebo připojení odstraňte i s daty a připojte ho znovu."
+            "value" : "Známky a termíny z tohoto propojení jsou v jiném rozvrhu. Synchronizujte je dál tam nebo propojení odstraňte i s daty a připojte ho znovu."
           }
         },
         "de" : {
@@ -134918,7 +140462,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Známky a termíny z tohto pripojenia sú v inom rozvrhu. Synchronizujte ich ďalej tam alebo pripojenie odstráňte aj s údajmi a pripojte ho znova."
+            "value" : "Známky a termíny z tohto prepojenia sú v inom rozvrhu. Synchronizujte ich ďalej tam alebo prepojenie odstráňte aj s údajmi a pripojte ho znova."
           }
         },
         "sr" : {

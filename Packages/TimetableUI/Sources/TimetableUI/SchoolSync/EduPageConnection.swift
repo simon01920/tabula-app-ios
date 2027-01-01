@@ -114,6 +114,18 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
         if problem == .passwordRefused { autoSignInBlocked = true }
     }
 
+    /// Nothing arrived after the automatic sign-in: recorded whether the app is in front or not (the app stores the fresh
+    /// session and deletes a refused password); cancelled, only the attempt counts. `stopsAutoSignIn`: no working session
+    /// came, the password was refused, or the fresh session could not be kept.
+    public mutating func recordFailedAfterSignIn(_ problem: Problem?, stopsAutoSignIn: Bool = false, at date: Date) {
+        if stopsAutoSignIn { autoSignInBlocked = true }
+        guard let problem else {
+            lastAttempt = date
+            return
+        }
+        failed(problem, at: date)
+    }
+
     // MARK: What the app does after a refresh (EduPageSync applies and writes; the decisions are here, tested)
 
     /// A refresh that did not arrive. `false` = nothing recorded: "unreachable" while the app was not in front is iOS suspending
@@ -125,9 +137,12 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
     }
 
     /// A refresh that arrived, applied with `applied`. `true` = ask about the much smaller answer (nothing changed yet).
-    public mutating func recordRefresh(_ result: EduPageRefresh.Result, applied: CalendarLinkApply, at date: Date) -> Bool {
+    /// `sessionKept == false`: the fresh session of the automatic sign-in could not be stored (Keychain), so the next refresh
+    /// would sign in again: stop after this one (S5).
+    public mutating func recordRefresh(_ result: EduPageRefresh.Result, applied: CalendarLinkApply, sessionKept: Bool = true,
+                                       at date: Date) -> Bool {
         // The sign-in failed whatever the database did with the answer (S5: the password is not sent again by itself).
-        if result.passwordRefused || result.stopAutoSignIn { autoSignInBlocked = true }
+        if result.passwordRefused || result.stopAutoSignIn || (result.newSession != nil && !sessionKept) { autoSignInBlocked = true }
         switch applied {
         case .applied:
             succeeded(at: date, snapshot: result.snapshot, selection: result.selection)
@@ -151,6 +166,28 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
         guard signedIn else { return .deleteAll }
         guard finishedSignIn else { return .keepSession }
         return staySignedIn ? .saveLogin : .deleteLogin
+    }
+
+    /// What a finished connect leaves: the connection, and what of the sign-in the Keychain keeps (S10). `signedInNow`: the
+    /// user signed in in this sheet; `hasLogin`: its name and password are at hand. Change Class and the groups question (no new
+    /// sign-in) keep the saved login and the stop of the automatic sign-in (S5: only the user's own sign-in lifts it).
+    public static func connected(before: EduPageConnection?, school: EduPageSchool, selection: EduPageBase.Selection, account: EduPageAccount?,
+                                 parts: Set<EduPageFlow.Part>, snapshot: SchoolSnapshot, previous: SchoolSnapshot?, signedInNow: Bool,
+                                 hasLogin: Bool, staySignedIn: Bool, at date: Date) -> (connection: EduPageConnection, kept: KeptLogin) {
+        // Change Class / Choose Groups without a readable session (locked Keychain, missing item): the sheet has no account, yet
+        // the user is still signed in at the same school; the refresh copes with the session later.
+        let account = account ?? (signedInNow ? nil : before?.account.flatMap { $0.school == school ? $0 : nil })
+        var kept = keptLogin(signedIn: account != nil, finishedSignIn: signedInNow, staySignedIn: staySignedIn)
+        if kept == .saveLogin, !hasLogin { kept = .deleteLogin }   // nothing to save: never an older password instead
+        let stay = kept == .keepSession ? before?.staySignedIn ?? false : kept == .saveLogin
+        var made = EduPageConnection(school: school, selection: selection, account: account, parts: parts, staySignedIn: stay,
+                                     previous: snapshot.keepingUnread(from: previous), at: date)
+        if signedInNow, let account {
+            made.signedIn(account, staySignedIn: stay)
+        } else {
+            made.autoSignInBlocked = account != nil && before?.autoSignInBlocked == true
+        }
+        return (made, kept)
     }
 
     /// The connection file at launch: without one, Keychain items left by an earlier installation go (S11); a file that
@@ -219,9 +256,28 @@ public enum EduPageRefresh {
         public var stopAutoSignIn = false
     }
 
+    /// Nothing to apply, after the one automatic sign-in was tried (S5): its outcome travels with the error and is recorded also
+    /// in the background, so a school that answers nothing afterwards never gets the password at every wake-up.
+    /// `newSession`: the sign-in worked, only the read did not (timeout, 5xx, 429): the app keeps it. `passwordRefused`: the
+    /// app deletes the password. `stopAutoSignIn`: no working session came (no answer, a refusal, a second factor …): no
+    /// further automatic sign-in until the user signs in. `problem == nil`: cancelled (background time ran out).
+    public struct FailedAfterSignIn: Error, Sendable {
+        public var problem: EduPageConnection.Problem?
+        public var newSession: EduPageSecret?
+        public var passwordRefused = false
+        public var stopAutoSignIn = false
+    }
+
+    /// The refresh may sign in with the saved password (the app writes `lastAttempt` to the file first: a process killed
+    /// between the login and storing its session costs one login per 6 hours, not one per wake-up).
+    public static func maySignIn(_ connection: EduPageConnection, hasSavedLogin: Bool) -> Bool {
+        hasSavedLogin && connection.staySignedIn && !connection.autoSignInBlocked && connection.account != nil
+    }
+
     /// Reads the connection again. `session`: the Keychain's (`nil` with an account = the item is gone, read as an ended
     /// session). `savedLogin`: with "Stay signed in", at most one new sign-in when the session ended (S5); never after it
-    /// failed before (`autoSignInBlocked`), and never with a second factor. Throws `EduPageConnection.Problem` or `CancellationError`.
+    /// failed before (`autoSignInBlocked`), and never with a second factor. Throws `EduPageConnection.Problem`, `FailedAfterSignIn`
+    /// (keep its session) or `CancellationError`.
     public static func run(_ connection: EduPageConnection, wire: any EduPageWire, session: EduPageSecret?,
                            savedLogin: (name: String, password: EduPageSecret)?, today: LocalDate,
                            pause: Duration = .milliseconds(250)) async throws -> Result {
@@ -234,18 +290,23 @@ public enum EduPageRefresh {
         }
         // The session ended, or its item is gone.
         var refused = false, tried = false
-        if let savedLogin, connection.staySignedIn, !connection.autoSignInBlocked, let account = connection.account {
+        if let savedLogin, maySignIn(connection, hasSavedLogin: true), let account = connection.account {
             tried = true
+            var fresh: EduPageSecret?
             do {
-                let fresh = try await signInAgain(account, login: savedLogin, wire: wire, pause: pause)
+                fresh = try await signInAgain(account, login: savedLogin, wire: wire, pause: pause)
                 var result = try await read(connection, wire: wire, session: fresh, today: today, pause: pause,
                                             privateWithSession: .accountNoTimetable)
                 result.newSession = fresh
                 return result
-            } catch EduPageConnection.Problem.sessionExpired {
-                // a second factor, the account is gone, or the fresh session is dead too: on to the published timetable
-            } catch EduPageConnection.Problem.passwordRefused {
-                refused = true
+            } catch let problem as EduPageConnection.Problem {
+                // The sign-in worked, only the reading did not: the next refresh goes on with this session.
+                if let fresh, problem != .sessionExpired { throw FailedAfterSignIn(problem: problem, newSession: fresh) }
+                // Refused, a second factor, the account is gone, the fresh session is dead too, or no answer (the password may
+                // have arrived): on to the published timetable, and no further sign-in without the user.
+                refused = problem == .passwordRefused
+            } catch is CancellationError {
+                throw FailedAfterSignIn(problem: nil, newSession: fresh, stopAutoSignIn: fresh == nil)
             }
         }
         // The published timetable without the session; grades, homework and tests are not read, so they stay as they are.
@@ -257,8 +318,12 @@ public enum EduPageRefresh {
             result.passwordRefused = refused
             result.stopAutoSignIn = tried
             return result
-        } catch EduPageConnection.Problem.schoolPrivate {
-            throw refused ? EduPageConnection.Problem.passwordRefused : EduPageConnection.Problem.sessionExpired
+        } catch let problem as EduPageConnection.Problem {
+            let problem = problem != .schoolPrivate ? problem : refused ? .passwordRefused : .sessionExpired
+            guard tried else { throw problem }
+            throw FailedAfterSignIn(problem: problem, passwordRefused: refused, stopAutoSignIn: true)
+        } catch is CancellationError where tried {
+            throw FailedAfterSignIn(problem: nil, passwordRefused: refused, stopAutoSignIn: true)
         }
     }
 

@@ -101,6 +101,22 @@ struct CalendarLinkTests {
     }
 
 
+    /// A second phone, or Keep and connecting the link again: a lesson the user deleted stays deleted (the reader counts the
+    /// deleted lessons as there, `TabulaDatabase.forReader`).
+    @Test func aSecondPhoneDoesNotBringBackADeletedLesson() throws {
+        let data = Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 6), Self.weekly("Fyzika", from: "20270112", count: 6)])
+        let first = try Self.snapshot(data, today: "2027-01-11")
+        var db = try Self.sync(nil, first.snapshot, into: SchoolSyncPlannerTests.empty, today: "2027-01-11")
+        let physics = try #require(db.subjects.first { $0.name == "Fyzika" })
+        let index = try #require(db.lessons.firstIndex { !$0.isDeleted && $0.subjectID == physics.id })
+        db.lessons[index].meta.isDeleted = true
+        let again = try Self.snapshot(data, today: "2027-01-18", database: db.forReader(scope: Self.scope))
+        db = try Self.sync(again.plannerPrevious, again.snapshot, into: db, today: "2027-01-18", confirmed: true)
+        let timetableID = SchoolSyncPlanner.timetableID(source: CalendarLinkConnection.source, scope: Self.scope)
+        #expect(!db.lessons.contains { !$0.isDeleted && $0.timetableID == timetableID && $0.subjectID == physics.id })
+        #expect(db.lessons.filter { !$0.isDeleted && $0.timetableID == timetableID }.count == 1)
+    }
+
     @Test func theWindowStartsAtTheFirstDateWhenTheFeedStartsLaterAndEndsAtItsLastDate() throws {
         let later = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270301", count: 2)]), today: "2027-01-11")
         #expect(later.snapshot.timetable?.range == LocalDateRange(start: Fixture.date("2027-03-01"), end: Fixture.date("2027-03-08")))

@@ -254,6 +254,34 @@ has wildcard DNS). **No request of ours uses `/`**, so such a school connects an
 - Sign Out with Keep: the grades, homework and tests that stay are the user's own from then on (the snapshot forgets them). Change
   Class retires only the parts the new connection reads; grades it does not read (not signed in, a parent account, a part off) stay.
 - Remove Connection: the secrets go at once, offline too; the data (with Delete) next; the file last, so a refused delete can be tried again.
+- **Delete (Remove or Sign Out with Delete; EduPage, calendar links, MAIS — `DatabaseMutation.deleteSchoolData`; decided
+  2027-01-01, it follows the app's text "What you added yourself stays"):**
+  - A school lesson nobody touched goes completely, its past weeks too, also lessons an older answer brought that `previous` no
+    longer knows (a school's item is known by its derived ID, `SchoolSyncPlanner.id`, UUID version 8; the app's own are random).
+  - A school lesson with something of the user's on it (a note, a bring list, the user's own change, move or cancellation on a day)
+    follows the §2 rule for a lesson the school removes: it ends yesterday, so its past with the notes stays and nothing stays in
+    the coming weeks; if it has not started yet, it goes. Its past (the school's past changes on it, the user's past changes)
+    stays as it was; **the user's own changes on a future day of a lesson that ends go with it** (decided 2027-01-01, both apps).
+    Homework, exams, absences, the user's own lessons and touched grades stay as specified.
+  - The database must reach the disk: if it cannot be saved (full storage), the connection stays and "could not save the
+    deletion" is shown, so Delete can be tried again.
+  - **Connecting again** to the same source after Delete brings the lessons back (from today), also when touched, ended lessons are
+    still there: **everything comes back only when no school lesson of this source is left that is untouched or still running**
+    (decided 2027-01-01, both apps; `SchoolSnapshot.previousForConnecting`). What the user changed and kept (a grade with another
+    weight, a subject) is taken as known and not written over. A second device attaching to a connected timetable, Remove with
+    Keep and then connecting again, and every refresh never bring back a single lesson the user deleted; for calendar links the
+    reader on a phone without the link counts the deleted lessons as there (`TabulaDatabase.forReader`).
+- S5, whatever follows the one automatic sign-in travels with the error (`EduPageRefresh.FailedAfterSignIn`: fresh session,
+  refused, stop) and is recorded also in the background: a fresh session is kept (a failed read after it costs no second login);
+  a sign-in without an answer, a refusal (the password is deleted), a second factor or a fresh session the Keychain refuses stop
+  the automatic sign-in until the user signs in by hand. `lastAttempt` is written to the file before the sign-in, so a process
+  killed between the login and storing its session costs one login per 6 hours, not one per wake-up.
+- Connect decisions (`EduPageConnection.connected`): a sign-in in the sheet without "Stay signed in" deletes an older saved name and
+  password; a failed Add keeps the login and the choice for the next try; Change Class and Choose Groups (no new sign-in) keep the
+  account, the saved login and the stop of the automatic sign-in, also when the session cannot be read (locked Keychain, missing item).
+- The sign-in always goes to exactly the school the page shows: typing another school forgets the one opened before.
+- Second factor: when EduPage asks to wait before it sends the e-mail code, the page keeps waiting for the confirmation in the EduPage app.
+- Apply Anyway applies only the answer it was asked about; a newer answer's own question stays (same on Android).
 
 ## 6. Screens (HIG, Dynamic Type, VoiceOver, 12 languages)
 1. Import Timetable gets a section "School system" with "EduPage" (every import entry; **not in onboarding**: the sync writes into an
