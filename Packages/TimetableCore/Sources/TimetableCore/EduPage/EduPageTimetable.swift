@@ -229,10 +229,6 @@ public struct EduPageBase: Hashable, Sendable {
         }
     }
 
-    /// The key of a division in a selection: its sorted group names; when another division of the class has the same names, plus
-    /// "#" and the sorted subject names of its lessons, so the key never depends on the order in the answer. Divisions equal in
-    /// both ("twins") get "#2", "#3" by order: a school that swaps twins swaps the user's choice there (documented limit; never asked
-    /// again for good).
     /// The subjects the groups of `division` are taught (names, sorted): tells a pupil which split of the class a choice is about
     /// ("English, German" rather than "Group 1 / Group 2").
     public func subjectNames(of division: Division) -> [String] {
@@ -241,6 +237,10 @@ public struct EduPageBase: Hashable, Sendable {
             .compactMap { subjectName($0.subjectID) }).sorted()
     }
 
+    /// The key of a division in a selection: its sorted group names; when another division of the class has the same names, plus
+    /// "#" and the sorted subject names of its lessons, so the key never depends on the order in the answer. Divisions equal in
+    /// both ("twins") get "#2", "#3" by order: a school that swaps twins swaps the user's choice there (documented limit; never asked
+    /// again for good).
     public func divisionKeys(ofClass classID: String) -> [(division: Division, key: String)] {
         let all = divisions(ofClass: classID)
         let allNames = all.map { $0.groups.map(\.name).sorted().joined(separator: "|") }

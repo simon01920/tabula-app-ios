@@ -140,12 +140,14 @@ has wildcard DNS). **No request of ours uses `/`**, so such a school connects an
   and path (no fixed ".edupage.org" beside it). A website is looked up (`EduPageSiteLookup`, TimetableUI):
   1. the label before the top-level domain (generic `edu`, `gov`, `ac`, `co`, `com`, `org`, `net`, `sch`… skipped; at most two):
      GET `https://<label>.edupage.org/` without following; a redirect to the typed host (www ignored) confirms it;
-  2. else one GET of the website's home page (at most 3 redirects, https, public hosts only), every `<name>.edupage.org` in it
-     (EduPage's service names skipped: `EduPageSchool.isServiceName`); each confirmed like 1, or taken when it is the only one.
+  2. else one GET of the website's home page (at most 3 redirects, https, only within the typed domain with or without `www`; a
+     redirect to `<name>.edupage.org` is not followed, it names the school), every `<name>.edupage.org` in it (EduPage's service
+     names skipped: `EduPageSchool.isServiceName`; one linear pass, at most 200 hits and 10 names); each confirmed like 1, or
+     taken when it is the only one, and then its row says "Found on the school's website; check that it is your school".
   One or several found: "Your School on EduPage" with the address(es); nothing goes there before the user's tap. None: ask the
   school for its EduPage name, or import a photo.
-- **Safety (the one exception to S2/S4):** only on the user's tap; https; GET; no cookies, session or password; 15 s; 2 MB; at most 3
-  redirects; no IP address, localhost, `.local`/`.lan`/`.internal`, port or user; the page is only searched for the name, nothing is
+- **Safety (the one exception to S2/S4):** only on the user's tap; https; GET; no cookies, session or password; 15 s a request and
+  30 s in all; 2 MB; at most 3 redirects, within the typed domain; no IP address, localhost, `.local`/`.lan`/`.internal`, port or user; the page is only searched for the name, nothing is
   kept. Session, password and every timetable request go only to `<name>.edupage.org`, as before. International (non-ASCII) host
   names are not looked up (shortcut, RISKS #138): the pupil is asked for the EduPage name.
 
@@ -196,7 +198,13 @@ has wildcard DNS). **No request of ours uses `/`**, so such a school connects an
   1 h / 3 h after failures; after three failures in a row, or a problem only the user can fix (signed out, groups changed, school went
   private, nothing published, timetable deleted), automatic refresh stops and Settings says why.
 - A dead session with "Stay signed in": at most one new sign-in with the saved name and password per ended session, never with a second
-  factor; a refused password is deleted and no further automatic sign-in happens until the user signs in (S5).
+  factor; a refused password is deleted and no further automatic sign-in happens until the user signs in (S5). The same stop after a
+  sign-in that brought no working session (a second factor, an unknown account, a fresh session dead on a page): the published
+  timetable goes on with "sign in for grades", the password is not sent again by itself. A session whose Keychain item is gone
+  (phone unlocked) is taken as an ended one.
+- Sign Out with Keep: the grades, homework and tests that stay are the user's own from then on (the snapshot forgets them). Change
+  Class retires only the parts the new connection reads; grades it does not read (not signed in, a parent account, a part off) stay.
+- Remove Connection: the secrets go at once, offline too; the data (with Delete) next; the file last, so a refused delete can be tried again.
 
 ## 6. Screens (HIG, Dynamic Type, VoiceOver, 12 languages)
 1. Import Timetable gets a section "School system" with "EduPage" (every import entry; **not in onboarding**: the sync writes into an
@@ -223,7 +231,7 @@ has wildcard DNS). **No request of ours uses `/`**, so such a school connects an
 | S2 | met, one exception | `EduPageSchool.owns` before every request and every redirect target (`EduPageClient`); `redirectsGoOnlyToTheSchoolsOwnHost`. Exception: the lookup from a school's own website (§3a) |
 | S3 | met, limit | the system follows no redirect; the client follows only to the school's own host, as GET without body, at most twice (RISKS #135) |
 | S4 | met, one exception | only `EduPageRequest` builders reach the wire, except the lookup's plain GETs (§3a); validate: only `EduPageURLSessionWire` and the DEBUG fixture implement `EduPageWire` |
-| S5 | met | one operation at a time (`EduPageSync.exclusively`, the connect sheet too), 250 ms between requests, 15 s / 30 s, 8 MB; one automatic sign-in per ended session, none after a refusal; `deadSessionSignsInAtMostOnce`, `wrongPasswordSendsOneRequestAndForgetsIt` |
+| S5 | met | one operation at a time (`EduPageSync.exclusively`, the connect sheet too), 250 ms between requests, 15 s / 30 s, 8 MB; one automatic sign-in per ended session, none after a refusal or a sign-in without a working session; `deadSessionSignsInAtMostOnce`, `failedAutoSignInIsNotRepeated`, `wrongPasswordSendsOneRequestAndForgetsIt` |
 | S6 | met | `URLSessionConfiguration.tabula`; cookies per `EduPageClient`, in memory; `cookiesStayWithTheirClientAndGoOnlyToTheSchool` |
 | S7 | n/a | no web view for EduPage |
 | S8 | n/a | USOS |
