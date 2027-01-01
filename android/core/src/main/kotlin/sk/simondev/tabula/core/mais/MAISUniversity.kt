@@ -133,6 +133,8 @@ sealed class MAISError(val rawValue: String) : Exception(rawValue, null, false, 
     data object NotAllowed : MAISError("notAllowed") { private fun readResolve(): Any = NotAllowed }
     /** The sign-in has ended; sign in again. */
     data object SessionExpired : MAISError("sessionExpired") { private fun readResolve(): Any = SessionExpired }
+    /** MAIS shows a maintenance page (or 503); try later. */
+    data object Maintenance : MAISError("maintenance") { private fun readResolve(): Any = Maintenance }
     /** The page does not show that it is the connected student's, or shows somebody else's: nothing is read from it. */
     data object NotYourData : MAISError("notYourData") { private fun readResolve(): Any = NotYourData }
     /** This page cannot be read yet. */
@@ -144,7 +146,7 @@ sealed class MAISError(val rawValue: String) : Exception(rawValue, null, false, 
         val allCases: List<MAISError>
             get() = listOf(
                 NoTimetable, EmptyAnswer, PageChanged, NothingOffered, ChoiceGone, GroupNeeded, EmptyTimetable, NotACalendar, Damaged, TooLarge,
-                Unavailable, NotAllowed, SessionExpired, NotYourData, NotSupportedYet,
+                Unavailable, NotAllowed, SessionExpired, Maintenance, NotYourData, NotSupportedYet,
             )
     }
 }
@@ -152,5 +154,6 @@ sealed class MAISError(val rawValue: String) : Exception(rawValue, null, false, 
 object MAISL10n {
     /** Every catalog key MAIS code can emit. */
     val allKeys: List<String>
-        get() = MAISError.allCases.map { it.l10nKey } + MAISStep.entries.map { it.l10nKey } + MAISStudentReader.leftOutKey + ICSSchoolCalendar.allL10nKeys
+        get() = MAISError.allCases.map { it.l10nKey } + MAISStep.entries.map { it.l10nKey } +
+            listOf(MAISStudentReader.leftOutKey, MAISStudentReader.withoutLetterKey, MAISStudentReader.waitingKey) + ICSSchoolCalendar.allL10nKeys
 }

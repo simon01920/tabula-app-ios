@@ -157,7 +157,12 @@ internal object HTML {
         val options: List<Option> = emptyList(),
     )
 
-    data class Form(val id: String?, val method: String, val controls: List<Control> = emptyList()) {
+    data class Form(
+        val id: String?, val method: String,
+        /** As written, without a ";jsessionid=…" part (never logged). */
+        val action: String = "",
+        val controls: List<Control> = emptyList(),
+    ) {
         fun select(name: String): Control? = controls.firstOrNull { it.type == "select" && it.name == name }
 
         /**
@@ -232,8 +237,7 @@ internal object HTML {
                     closeForm()
                     inSelect = false
                 } else if (form == null) {
-                    // The action is not kept: MAIS puts ";jsessionid=…" in it, and requests go to the fixed page anyway.
-                    form = Form(attributes["id"] ?: attributes["name"], (attributes["method"] ?: "get").lowercase())
+                    form = Form(attributes["id"] ?: attributes["name"], (attributes["method"] ?: "get").lowercase(), attributes["action"].orEmpty().substringBefore(';'))
                 }
                 "input" -> if (!isEnd && form != null) {
                     closeControl()
@@ -267,6 +271,125 @@ internal object HTML {
         }
         closeForm()
         return forms
+    }
+
+    // Elements
+
+    /**
+     * The text of the first element [match] finds (or of its first [inner] element, e.g. the `strong` in `#loggedIn`), collapsed; null when there
+     * is none or it is empty.
+     */
+    fun firstText(tokens: List<Token>, inner: String? = null, match: (Token.Tag) -> Boolean): String? {
+        var start = tokens.indexOfFirst { it is Token.Tag && !it.isEnd && match(it) }
+        if (start < 0) return null
+        var name = (tokens[start] as Token.Tag).name
+        if (inner != null) {
+            // The inner element must start before the outer one ends.
+            start = (start + 1 until tokens.size).firstOrNull { index ->
+                val tag = tokens[index] as? Token.Tag
+                tag != null && (tag.name == inner && !tag.isEnd || tag.name == name && tag.isEnd)
+            } ?: return null
+            if ((tokens[start] as Token.Tag).isEnd) return null
+            name = inner
+        }
+        val text = StringBuilder()
+        for (index in start + 1 until tokens.size) {
+            when (val token = tokens[index]) {
+                is Token.Text -> text.append(token.text)
+                is Token.Tag -> if (token.name == name && token.isEnd) break else text.append(' ')
+            }
+        }
+        return text.toString().collapsed().ifEmpty { null }
+    }
+
+    /** The `href` of every link. */
+    fun links(tokens: List<Token>): List<String> = tokens.mapNotNull { if (it is Token.Tag && it.name == "a" && !it.isEnd) it.attributes["href"] else null }
+
+    // Grids
+
+    class GridCell(
+        val text: String, val isHeader: Boolean,
+        /** `src` of the images in it, also in inner tables. */
+        val images: List<String> = emptyList(),
+        /** Its `colspan` (the columns after it are empty cells). */
+        val span: Int = 1,
+    )
+
+    class GridRow {
+        val cells = ArrayList<GridCell>()
+        /** Every `onclick` in the row. */
+        val onclicks = ArrayList<String>()
+        val isHeader: Boolean get() = cells.isNotEmpty() && cells.all { it.isHeader }
+    }
+
+    /**
+     * Every `<table>` with [className] among its classes, as rows. Unlike [tables], an inner table is part of the cell it is in (MAIS puts the icon
+     * and the subject's name in one), and a `colspan` cell fills that many columns. Null over [maxCells]: a grid read in part is not read at all.
+     */
+    fun grids(tokens: List<Token>, className: String): List<List<GridRow>>? {
+        val grids = ArrayList<List<GridRow>>()
+        var rows = ArrayList<GridRow>()
+        var depth = 0
+        var cells = 0
+        var span = 1
+        // The open cell; null = none.
+        var text: StringBuilder? = null
+        var isHeader = false
+        var images = ArrayList<String>()
+        fun closeCell() {
+            val done = text ?: return
+            text = null
+            cells += span
+            if (rows.isEmpty()) rows += GridRow()
+            rows.last().cells += GridCell(done.toString().collapsed(), isHeader, images, span)
+            repeat(span - 1) { rows.last().cells += GridCell("", isHeader) }
+        }
+        for (token in tokens) {
+            if (token is Token.Text) {
+                text?.append(token.text)
+                continue
+            }
+            val (name, attributes, isEnd) = token as Token.Tag
+            if (depth == 0) {
+                if (name == "table" && !isEnd && className in attributes["class"].orEmpty().split(' ')) {
+                    depth = 1
+                    rows = ArrayList()
+                }
+                continue
+            }
+            when {
+                name == "table" && !isEnd -> depth += 1
+                name == "table" -> {
+                    depth -= 1
+                    if (depth == 0) {
+                        closeCell()
+                        grids += rows
+                    }
+                }
+                depth == 1 && (name == "td" || name == "th" || name == "tr") -> {
+                    closeCell()
+                    if (isEnd) {
+                    } else if (name == "tr") {
+                        rows += GridRow()
+                    } else {
+                        text = StringBuilder()
+                        isHeader = name == "th"
+                        images = ArrayList()
+                        span = (attributes["colspan"]?.swiftInt() ?: 1).coerceIn(1, 50).toInt()
+                    }
+                }
+                name == "img" && !isEnd -> if (text != null) attributes["src"]?.let { images += it }
+                name == "br" || name == "td" || name == "th" || name == "tr" -> text?.append(' ')
+            }
+            val onclick = attributes["onclick"]
+            if (onclick != null && !isEnd) rows.lastOrNull()?.onclicks?.add(onclick)
+            if (cells > maxCells) return null
+        }
+        if (depth > 0) {
+            closeCell()
+            grids += rows
+        }
+        return if (cells <= maxCells) grids else null
     }
 
     // Tables

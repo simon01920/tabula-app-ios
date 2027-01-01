@@ -99,7 +99,7 @@ object MAISCalendar {
 
     internal fun isLeave(info: ICSEventInfo): Boolean = ImportText.fold(info.subject) == "riadna dovolenka"
 
-    private inline fun <T> mapped(body: () -> T): T = try {
+    internal inline fun <T> mapped(body: () -> T): T = try {
         body()
     } catch (error: ICSImportError) {
         throw when (error) {

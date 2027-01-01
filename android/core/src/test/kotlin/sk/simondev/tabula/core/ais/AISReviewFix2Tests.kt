@@ -11,6 +11,7 @@ import sk.simondev.tabula.core.calendar.Weekday
 import sk.simondev.tabula.core.schoolsync.SchoolSyncCount
 import sk.simondev.tabula.core.schoolsync.SchoolSyncKind
 import sk.simondev.tabula.core.schoolsync.SchoolTimetable
+import sk.simondev.tabula.core.support.JSONValue
 
 /** Second review round of feature/ais (2026-12-31), after the reviewer's probes. */
 class AISReviewFix2Tests {
@@ -104,5 +105,14 @@ class AISReviewFix2Tests {
         expect(term.startsWith("lessons:"))
         read("08:00", term) shouldBe term
         failsWith(AISError.WeekParityNeeded) { read("08:30", term) }
+    }
+}
+
+/** Numbers given as text: no hexadecimal, "nan" or "inf", as on iOS (`SchoolNumber`). */
+class AISNumberTextTests {
+    @Test fun hexadecimalAndNonNumbersAreNoNumbers() {
+        val texts = mapOf("a" to "0x10", "b" to "1,5", "c" to "nan", "d" to "inf")
+        val item = AISObject.of(JSONValue.Object(texts.mapValues { JSONValue.Text(it.value) }), "item", texts.keys, AISReport())!!
+        texts.keys.map { item.number(it) } shouldBe listOf(null, 1.5, null, null)
     }
 }

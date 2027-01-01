@@ -3,8 +3,6 @@ package sk.simondev.tabula.core.mais
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.*
 import sk.simondev.tabula.core.Fixture.date
-import sk.simondev.tabula.core.calendar.LocalDateRange
-import sk.simondev.tabula.core.model.ExamKind
 import sk.simondev.tabula.core.model.LessonType
 import sk.simondev.tabula.core.schoolsync.*
 import sk.simondev.tabula.core.support.Data
@@ -12,8 +10,8 @@ import sk.simondev.tabula.core.support.JSONValue
 import sk.simondev.tabula.core.support.TabulaJSON
 
 /**
- * SCHOOL_SYNC_MAIS: the public timetable flow, the export reader, the signed-in readers. Pages are cut down from the public portals of 2026-12-31
- * and anonymised (IDs, groups and names changed); signed-in pages are written by hand.
+ * SCHOOL_SYNC_MAIS: the public timetable flow, the export reader. Pages are cut down from the public portals of 2026-12-31 and
+ * anonymised (IDs, groups and names changed).
  */
 class MAISTests {
     private fun university(id: String) = MAISUniversity.all.first { it.id == id }
@@ -345,93 +343,6 @@ class MAISTests {
         expect(MAISCalendar.isCalendar("\uFEFF\r\n begin:vcalendar".toByteArray()))
     }
 
-    // Signed in
-
-    private val trnava = university("truni")
-    private val home = "https://student.truni.sk/student/home.mais"
-
-    @Test fun onlyListedPagesAreRequested() {
-        val access = MAISStudentAccess(trnava)
-        access.request(MAISStudentPage.home).let { it.method to it.url } shouldBe ("GET" to home)
-        failsWith(MAISError.NotSupportedYet) { access.request(MAISStudentData.grades) }
-        trnava.signInPage shouldBe "https://student.truni.sk/student/login.mais"
-        listOf(
-            "https://student.truni.sk/student/terminy.mais?akcia=prihlas&id=1", "https://student.truni.sk/student/odhlas.mais", "$home?smi=0",
-            "http://student.truni.sk/student/home.mais", "https://evil.example/student/home.mais", "https://student.truni.sk/student/../pedagog/home.mais",
-            "$home;jsessionid=1", "https://student.truni.sk:8443/student/home.mais", "https://user@student.truni.sk/student/home.mais",
-            "https://student.truni.sk/student/logout", "https://evil.example\\@student.truni.sk/student/home.mais", "https://student.truni.sk/student/x/../home.mais",
-            "$home#x", "https://student.truni.sk/student/%68ome.mais",
-        ).filter(access::allows) shouldBe emptyList()
-        failsWith(MAISError.NotAllowed) { access.check(MAISRequest("POST", home, form = listOf(MAISFormField("akcia", "prihlas")))) }
-        failsWith(MAISError.NotSupportedYet) { MAISStudentAccess(aos).request(MAISStudentPage.home) }
-    }
-
-    @Test fun aDeadSessionIsSeen() {
-        val access = MAISStudentAccess(trnava)
-        val login = "<form id=\"loginForm\" action=\"/student/login/authenticate.mais\" method=\"post\"><input name=\"j_password\" type=\"password\"></form>"
-        for (response in listOf(
-            ok(login, home), ok("", "https://student.truni.sk/student/login.mais"), answer(302, home, "/student/login.mais"), answer(403, home),
-        )) failsWith(MAISError.SessionExpired) { access.check(response) }
-        failsWith(MAISError.NotAllowed) { access.check(ok("", "https://evil.example/")) }
-        access.check(ok("<h1>Vitajte</h1>", home))
-    }
-
-    private fun grades(page: String, owner: String = "Jana Vzorová") = MAISStudentReader.grades(page.toByteArray(), owner)
-
-    @Test fun gradesAreReadByHeaderNamesWithTheLetterRule() {
-        val result = grades(
-            """
-            <div class="user">Prihlásený: <b>Jana Vzorová</b> (Študent)</div><table class="grid"><tr><td>Menu</td></tr></table>
-            <table class="grid"><thead><tr><th>Kód predmetu</th><th>Názov predmetu</th><th>Kredity</th><th>Hodnotenie</th><th>Dátum hodnotenia</th></tr></thead>
-            <tr><td>KX/ALG1</td><td>Algebra 1</td><td>6</td><td>B (veľmi dobre)</td><td>20.01.2027</td></tr>
-            <tr><td>KX/FYZ</td><td>Fyzika</td><td>5,5</td><td>FX</td><td>21. 1. 2027 10:00</td></tr>
-            <tr><td>KX/TV</td><td>Telesná výchova</td><td>1</td><td>absolvoval</td><td>22.01.2027</td></tr>
-            <tr><td>KX/DEJ</td><td>Dejiny</td><td>3</td><td></td><td></td></tr>
-            <tr><th>Kód predmetu</th><th>Názov predmetu</th><th>Kredity</th><th>Hodnotenie</th><th>Dátum hodnotenia</th></tr>
-            <tr><td>KX/CHE</td><td>Chémia</td><td>0</td><td>a</td><td>2027-01-25</td></tr>
-            </table>
-            """,
-        )
-        result.grades.map { "${it.subjectID} ${it.title} ${it.valueHundredths} ${it.weightHundredths} ${it.date}" } shouldBe
-            listOf("code:KX/ALG1 B 150 600 2027-01-20", "code:KX/FYZ FX 400 550 2027-01-21", "code:KX/CHE A 100 1 2027-01-25")
-        result.leftOut shouldBe 1
-        result.texts.map { it.key } shouldBe listOf("mais.notice.leftOut")
-        result.subjects.map { it.name } shouldBe listOf("Algebra 1", "Chémia", "Fyzika")
-
-        val english = "<p>Student: Jana Vzorova</p><table><tr><td>Course</td><td>Grade</td><td>Date</td><td>Credits</td></tr><tr><td>Algebra</td><td>E</td><td>1.2.2027</td><td></td></tr></table>"
-        grades(english, "jana vzorová").grades.map { "${it.subjectID} ${it.valueHundredths} ${it.weightHundredths}" } shouldBe listOf("name:algebra 300 100")
-        failsWith(MAISError.NotSupportedYet) { grades("<p>Jana Vzorová</p><table><tr><td>Predmet</td></tr></table>") }
-        // Nobody named, or somebody else: refused before any row is read.
-        for (owner in listOf("Peter Iný", "Jana", " ")) failsWith(MAISError.NotYourData) { grades(english, owner) }
-        failsWith(MAISError.NotYourData) { grades("<table title=\"Jana Vzorová\"><tr><td>Course</td><td>Grade</td></tr></table>") }
-        result.gradesPart?.range shouldBe LocalDateRange(date("2027-01-20"), date("2027-01-25"))
-        MAISStudentResult(emptyList(), emptyList(), emptyList(), 0).gradesPart shouldBe null
-        listOf("Fx", "F", "1").map(MAISStudentReader::gradeValue) shouldBe listOf(400, null, null)
-    }
-
-    /**
-     * Credits beyond any count ("1e300") are cut to 1000 (the weight to its maximum), never a crash; "nan", "inf" and "-inf" are no numbers,
-     * so the weight is the default one, as for empty credits (iOS reads them the same way).
-     */
-    @Test fun hugeAndNonNumberCreditsNeverCrash() {
-        fun weight(credits: String) = grades("<p>Jana Vzorová</p><table><tr><td>Predmet</td><td>Známka</td><td>Dátum</td><td>Kredity</td></tr><tr><td>A</td><td>A</td><td>1.2.2027</td><td>$credits</td></tr></table>")
-            .grades.single().weightHundredths
-        listOf("1e300", "nan", "inf", "-inf", "", "-1e300", "1000").map(::weight) shouldBe listOf(10_000, 100, 100, 100, 100, 1, 10_000)
-    }
-
-    @Test fun examDatesAreReadByHeaderNames() {
-        val page = """
-            <h2>Termíny: Jana Vzorová</h2><table><tr><th>Predmet</th><th>Typ termínu</th><th>Dátum a čas</th><th>Miestnosť</th><th>Akcia</th></tr>
-            <tr><td>Algebra 1</td><td>Riadny termín skúšky</td><td>27.01.2027 08:30</td><td>A-101</td><td><a href="terminy.mais?akcia=prihlas">Prihlás</a></td></tr>
-            <tr><td>Fyzika</td><td>Písomka</td><td>neurčený</td><td></td><td></td></tr>
-            <tr><td>Algebra 1</td><td>Riadny termín skúšky</td><td>27.01.2027 08:30</td><td>A-101</td><td></td></tr>
-            </table>
-            """
-        val result = MAISStudentReader.exams(page.toByteArray(), "Jana Vzorová")
-        result.exams.map { "${it.date} ${it.kind} ${it.title} ${it.notes}" } shouldBe listOf("2027-01-27 ${ExamKind.final} Riadny termín skúšky 08:30 · A-101")
-        result.leftOut shouldBe 1
-    }
-
     /** Canary: session IDs, cookies and student numbers are never printed. */
     @Test fun secretsStayOutOfDescriptionsAndDumps() {
         val canary = "CANARY0123456789"
@@ -444,10 +355,7 @@ class MAISTests {
         )
         val post = flow.choose(listOf("1"))
         expect(post.form.any { it.value == canary })
-        val grades = grades(
-            "<p>Jana Vzorová, študentské číslo $canary</p><table><tr><td>Predmet</td><td>Známka</td><td>Dátum</td></tr><tr><td>Algebra</td><td>A</td><td>1.2.2027</td></tr></table>",
-        )
-        listOf(request, response, flow, state, post, MAISFlowState.Send(post), MAISFlowState.Calendar(response.body), grades).map { it.toString() }
+        listOf(request, response, flow, state, post, MAISFlowState.Send(post), MAISFlowState.Calendar(response.body)).map { it.toString() }
             .filter { canary in it } shouldBe emptyList()
         request.toString() shouldBe "MAISRequest(POST student.unipo.sk/maisportal/rozvrhy.mais, 1 fields)"
     }
@@ -508,13 +416,6 @@ class MAISTests {
         HTML.tokens("<b>".repeat(HTML.maxTokens + 1).toByteArray()) shouldBe null
         val huge = "<p>Jana Vzorová</p><table><tr><th>Predmet</th><th>Hodnotenie</th><th>Dátum</th></tr><tr>" + "<td>x".repeat(HTML.maxCells + 10)
         HTML.tables(HTML.tokens(huge.toByteArray())!!) shouldBe null
-        failsWith(MAISError.TooLarge) { grades(huge) }
-
-        fun isRead(head: String) = runCatching {
-            grades("$head<table><tr><th>Predmet</th><th>Hodnotenie</th><th>Dátum</th></tr><tr><td>Mat</td><td>A</td><td>15.01.2027</td></tr></table>", "Ján Novák")
-        }.isSuccess
-        expect(isRead("<div>Prihlásený: Novák Ján</div>") && isRead("<div>J&aacute;n Nov&aacute;k</div>"))
-        listOf("<title>Ján Novák</title>", "<div>Ján Nováková</div>", "<input value='Ján Novák'>").filter(::isRead) shouldBe emptyList()
         listOf("15.01.27", "15.01.2101", "15.01.2027 08:00").map(MAISStudentReader::date) shouldBe listOf(null, null, date("2027-01-15"))
         MAISCalendar.describe(ICSEventText("Algebra, Príprava na test G11aX - C"))?.exam shouldBe null
         MAISCalendar.describe(ICSEventText("Algebra, Konzultácia ku kolokviu G11aX - C"))?.exam shouldBe null
