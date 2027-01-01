@@ -75,8 +75,10 @@ final class EduPageSync {
         await exclusively { await self.performConnect(result, replacing: replacing) }
     }
 
+    /// Cancel in the sheet counts until the change is applied; after that it is finished (the database and the file belong together).
     private func performConnect(_ result: Connected, replacing: Timetable.ID?) async -> String? {
         load()
+        guard !Task.isCancelled else { return nil }
         guard model.database != nil else { return "share.preview.error.apply" }
         let scope = EduPageBase.scope(school: result.school, className: result.selection.className)
         let previous = connection?.scope == scope ? connection?.previous : nil
@@ -146,13 +148,9 @@ final class EduPageSync {
         // Locked device: the file and the session cannot be read. An automatic refresh waits (M5).
         guard manual || UIApplication.shared.isProtectedDataAvailable else { return nil }
         let session = start.account == nil ? nil : store.secret(.session)
-        if start.account != nil, session == nil, UIApplication.shared.isProtectedDataAvailable {
-            // Unlocked and still no session (the item is gone): say so, never silence.
-            var current = start
-            current.failed(.sessionExpired, at: model.now)
-            persist(current)
-            return EduPageConnection.Problem.sessionExpired.l10nKey
-        }
+        // Locked: the session cannot be read, which is not a missing one. Unlocked and still none (the item is gone): the
+        // refresh takes the way of an ended session (the published timetable goes on, "sign in for grades").
+        if start.account != nil, session == nil, !UIApplication.shared.isProtectedDataAvailable { return nil }
         let outcome: Result<EduPageRefresh.Result, EduPageConnection.Problem>
         do {
             outcome = .success(try await EduPageRefresh.run(start, wire: wire, session: session,
@@ -261,11 +259,12 @@ final class EduPageSync {
         return nil
     }
 
-    /// Settings › Remove Connection (S22, S23): the secrets and the file go at once; `deleteLessons` first removes everything that
-    /// came from EduPage (what the user made stays, and so does the backup made before "Replace"). A refused change shows its error
-    /// and forgets nothing.
+    /// Settings › Remove Connection (S22, S23): the secrets go at once, offline too, also while another operation still runs;
+    /// `deleteLessons` then removes everything that came from EduPage (what the user made stays, and so does the backup made before
+    /// "Replace"), and the file goes last. A refused change shows its error and keeps the file, so Remove can be tried again.
     func remove(deleteLessons: Bool) async -> String? {
-        await exclusively(cancelling: true) { await self.performRemove(deleteLessons: deleteLessons) }
+        store.delete()   // at once, as Sign Out
+        return await exclusively(cancelling: true) { await self.performRemove(deleteLessons: deleteLessons) }
     }
 
     private func performRemove(deleteLessons: Bool) async -> String? {

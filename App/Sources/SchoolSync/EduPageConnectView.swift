@@ -37,6 +37,9 @@ final class EduPageConnectModel {
     var path: [EduPageFlow.Step] = []
     let root: EduPageFlow.Step
     private(set) var isWorking = false
+    /// Add or Replace is being applied (`EduPageSync.connect`): swipe-down waits; Cancel stops it before the change is applied.
+    var isConnecting = false
+    @ObservationIgnored var connectTask: Task<Void, Never>?
     var problemKey: String?
     var preview: EduPageConnecting.Preview?
     var name = ""
@@ -128,6 +131,9 @@ final class EduPageConnectModel {
     func cancel() {
         task?.cancel()
         task = nil
+        connectTask?.cancel()
+        connectTask = nil
+        isConnecting = false
         isWorking = false
         password = ""
     }
@@ -182,14 +188,13 @@ struct EduPageConnectView: View {
 private struct EduPageConnectStack: View {
     @Bindable var model: EduPageConnectModel
     let onFinish: (EduPageFinish) -> Void
-    @Environment(EduPageSync.self) private var sync
 
     var body: some View {
         NavigationStack(path: $model.path) {
             EduPagePage(step: model.root, model: model, onFinish: onFinish)
                 .navigationDestination(for: EduPageFlow.Step.self) { EduPagePage(step: $0, model: model, onFinish: onFinish) }
         }
-        .interactiveDismissDisabled(model.isWorking || sync.isRefreshing)   // no swipe-down while connecting (L7)
+        .interactiveDismissDisabled(model.isWorking || model.isConnecting)   // no swipe-down while this sheet connects (L7)
         .alert(Text("import.error.title"), isPresented: Binding(get: { model.problemKey != nil }, set: { if !$0 { model.problemKey = nil } })) {
             Button { } label: { Text("editor.warnings.ok") }
         } message: {
@@ -330,7 +335,18 @@ private struct EduPageFoundSchools: View {
                                 model.run(from: page) { [today = model.today] in try await $0.choose(school, today: today) }
                             }
                         } label: {
-                            Label { Text(verbatim: school.host) } icon: { Image(systemName: "graduationcap") }
+                            Label {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(verbatim: school.host)
+                                    // Only on the website, EduPage did not confirm it: the user checks it is their school.
+                                    if model.steps.foundUnconfirmed {
+                                        Text("edupage.lookup.found.unconfirmed")
+                                            .font(.footnote)
+                                            .foregroundStyle(.secondary)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                            } icon: { Image(systemName: "graduationcap") }
                         }
                         .disabled(model.isWorking)
                     }
@@ -499,7 +515,6 @@ private struct EduPagePreviewPage: View {
     @Environment(AppModel.self) private var app
     @Environment(EduPageSync.self) private var sync
     @State private var confirmingReplace = false
-    @State private var isConnecting = false
 
     private var snapshot: SchoolSnapshot? { model.preview?.snapshot }
     private var replaceTarget: Timetable? {
@@ -605,14 +620,14 @@ private struct EduPagePreviewPage: View {
                     .onInkLabel()
             }
             .buttonStyle(.borderedProminent)
-            .disabled(snapshot == nil || !canAdd || app.isReadOnly || isConnecting)
+            .disabled(snapshot == nil || !canAdd || app.isReadOnly || model.isConnecting)
             if let target = replaceTarget {
                 Button(role: .destructive) { confirmingReplace = true } label: {
                     Text(verbatim: app.renderer.format(key: "share.preview.replace", arguments: [.text(target.name)]))
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.bordered)
-                .disabled(snapshot == nil || app.isReadOnly || isConnecting)
+                .disabled(snapshot == nil || app.isReadOnly || model.isConnecting)
             }
         }
         .padding(.horizontal, 16)
@@ -625,18 +640,20 @@ private struct EduPagePreviewPage: View {
     }
 
     private func connect(replacing: Timetable.ID?) {
-        guard !isConnecting, let snapshot, let school = model.steps.flow.school, let selection = model.steps.flow.selection else { return }
-        isConnecting = true
-        Task {
+        guard !model.isConnecting, let snapshot, let school = model.steps.flow.school, let selection = model.steps.flow.selection else { return }
+        model.isConnecting = true
+        model.connectTask = Task {
             var steps = model.steps
             let login = steps.takeLogin()
             model.steps = steps
             let result = EduPageSync.Connected(school: school, selection: selection, account: steps.account, parts: steps.flow.parts,
                                                snapshot: snapshot, session: await steps.session, login: login,
                                                staySignedIn: model.staySignedIn)
-            if let key = await sync.connect(result, replacing: replacing) {
+            let key = await sync.connect(result, replacing: replacing)
+            guard !Task.isCancelled else { return }   // Cancel: the sheet is gone (or going)
+            if let key {
                 model.problemKey = key
-                isConnecting = false
+                model.isConnecting = false
             } else {
                 onFinish(.connected)
             }
