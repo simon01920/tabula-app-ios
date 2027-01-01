@@ -63,6 +63,32 @@ fun DatabaseMutation.Companion.applySchoolSync(
     database
 }
 
+/**
+ * Change Class (a new scope for the same pupil): first the old connection's grades, homework and tests go, as when the school removes them
+ * (untouched ones with their texts; ones the user touched stay), then [current] is synced, in one change (one undo), so the same marks are
+ * never imported twice under new IDs. An old timetable the user deleted is skipped. Only parts [current] reads are retired: the others
+ * (not signed in, a parent account, a part switched off) stay.
+ */
+fun DatabaseMutation.Companion.applySchoolSync(
+    previous: SchoolSnapshot?, current: SchoolSnapshot, retiring: SchoolSnapshot, replacing: EntityID<Timetable>? = null, confirmed: Boolean = false,
+    today: LocalDate? = null,
+): DatabaseMutation {
+    val emptied = EduPageConnection.withoutSignedInParts(retiring).let {
+        it.copy(grades = it.grades.takeIf { current.grades != null }, tasks = it.tasks.takeIf { current.tasks != null }, exams = it.exams.takeIf { current.exams != null })
+    }
+    val retire = applySchoolSync(retiring, emptied, confirmed = true, today = today)
+    val sync = applySchoolSync(previous, current, replacing, confirmed, today)
+    return DatabaseMutation(sync.label) { start, clock, now ->
+        val database = try {
+            retire.step(start, clock, now)
+        } catch (error: MutationError.SchoolSync) {
+            if (error.error != SchoolSyncError.TimetableDeleted) throw error
+            start   // nothing left to retire
+        }
+        sync.step(database, clock, now)
+    }
+}
+
 data class SchoolSyncReplaceImpact(val grades: Int, val absences: Int)
 
 /**

@@ -45,6 +45,21 @@ class ConnectionOperations(private val scope: CoroutineScope) {
         }.await()
     }
 
+    /**
+     * The requests of a screen that stores nothing (a connect sheet's steps), in turn with the operations. Unlike those they stop with their caller
+     * (Back, Cancel); null when a leaving operation cut them.
+     */
+    suspend fun <T : Any> steps(work: suspend () -> T): T? {
+        count += 1
+        busy.value = true
+        try {
+            return turn.withLock { request(work) }
+        } finally {
+            count -= 1
+            busy.value = count > 0
+        }
+    }
+
     /** The network part of the running operation; null when it was cut (what it still does is dropped). */
     suspend fun <T : Any> request(work: suspend () -> T): T? {
         if (leaving > 0) return null
@@ -55,6 +70,7 @@ class ConnectionOperations(private val scope: CoroutineScope) {
             return answer.await()
         } finally {
             cut = null
+            job.cancel()   // the caller of [steps] is gone
         }
     }
 }

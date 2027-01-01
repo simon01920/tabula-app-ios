@@ -1,8 +1,16 @@
 package sk.simondev.tabula.logic.network
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.time.Duration
 
 /** The only place that opens a network connection; the build's privacy check refuses any other. */
 object TabulaConnection {
@@ -21,4 +29,24 @@ object TabulaConnection {
             setRequestProperty("User-Agent", "Tabula") // the system's names the device
         }
     }
+
+    /**
+     * [exchange] on a new connection, off the caller's thread. [total] and a cancelled caller cut the connection, whatever it waits for. Besides the
+     * cancellation only an [IOException] comes out, and none of ours names the address.
+     */
+    suspend fun <T> use(url: String, seconds: Int, total: Duration, allowsThisDevice: Boolean = false, exchange: CoroutineScope.(HttpURLConnection) -> T): T =
+        withContext(Dispatchers.IO) {
+            val connection = open(url, seconds, allowsThisDevice = allowsThisDevice)
+            val isCut = AtomicBoolean()
+            val limit = launch(Dispatchers.Default) { try { delay(total) } finally { isCut.set(true); connection.disconnect() } }
+            try {
+                val answer = exchange(connection)
+                if (isCut.get()) throw IOException("timeout")   // a cut connection can look like the end of the answer
+                answer
+            } catch (error: RuntimeException) {   // Android throws some for strange servers; no message, it could name the address
+                throw if (error is CancellationException) error else IOException(error.javaClass.simpleName)
+            } finally {
+                limit.cancel()
+            }
+        }
 }

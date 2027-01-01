@@ -148,6 +148,15 @@ class EduPageBase private constructor(
         }
     }
 
+    /**
+     * The subjects the groups of [division] are taught (names, sorted): tells a pupil which split of the class a choice is about
+     * ("English, German" rather than "Group 1 / Group 2").
+     */
+    fun subjectNames(division: Division): List<String> {
+        val ids = division.groups.mapTo(HashSet()) { it.id }
+        return lessons.values.filter { division.classID in it.classIDs && it.groupIDs.any(ids::contains) }.mapNotNullTo(HashSet()) { subjectName(it.subjectID) }.sortedCanonically()
+    }
+
     data class KeyedDivision(val division: Division, val key: String)
 
     /**

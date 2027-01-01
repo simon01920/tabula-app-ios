@@ -1,6 +1,5 @@
 package sk.simondev.tabula.logic.schoolsync
 
-import java.io.File
 import java.util.UUID
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.*
@@ -23,7 +22,6 @@ import sk.simondev.tabula.logic.state.*
 // SCHOOL_SYNC §2–§4 above core: `DatabaseMutation.applySchoolSync` (validated, one mutation) and the EduPage flow state.
 
 private val today = date("2026-12-14")
-private fun fixture(name: String) = File(Golden.fixtures, "edupage/$name.json").readBytes()
 
 /** What the app does with a mutation; an unaccepted change fails the test. */
 internal fun apply(mutation: DatabaseMutation, to: TabulaDatabase): TabulaDatabase {

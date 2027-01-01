@@ -19,6 +19,8 @@ import sk.simondev.tabula.logic.reminders.ReminderKindList
 import sk.simondev.tabula.logic.reminders.ReminderRuleDefaults
 import sk.simondev.tabula.logic.reminders.ReminderUIKeys
 import sk.simondev.tabula.logic.schoolsync.CalendarLinkGuide
+import sk.simondev.tabula.logic.schoolsync.EduPageConnection
+import sk.simondev.tabula.logic.schoolsync.EduPageFlow
 import sk.simondev.tabula.logic.settings.ProfileChoices
 import sk.simondev.tabula.logic.settings.ReminderHealthTriage
 import sk.simondev.tabula.logic.settings.SettingsSummaries
@@ -92,6 +94,7 @@ object DynamicL10nKeys {
                 StoreBanner.ChangeRejected,
             ).flatMap { listOf(it.titleKey, it.messageKey) },
             EduPageError.allCases.map { it.l10nKey }, SchoolSyncError.allCases.map { it.l10nKey }, // SCHOOL_SYNC errors
+            EduPageConnection.Problem.entries.map { it.l10nKey }, EduPageFlow.Part.entries.map { it.l10nKey },
             CalendarLinkGuide.allL10nKeys, CalendarLinkProblem.entries.map { it.l10nKey }, ICSSchoolCalendar.allL10nKeys, // CALENDAR_LINKS
             listOf(StoreProblem.Unrecoverable, StoreProblem.NewerVersion(0), StoreProblem.Other("")).flatMap { listOf(it.titleKey, it.messageKey) },
         ).flatten().distinct().sorted()

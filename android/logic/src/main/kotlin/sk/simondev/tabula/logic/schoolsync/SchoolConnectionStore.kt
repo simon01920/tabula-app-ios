@@ -111,6 +111,8 @@ class SchoolConnectionStore<C : JSONEncodable>(
         }
     }
 
+    fun deleteSecret(name: String) { secretFile(name).delete() }
+
     /** Deletes every secret and the key that opens them; the connection stays. */
     fun deleteSecrets() {
         for (file in directory.listFiles().orEmpty()) if (file != connectionFile) file.delete()

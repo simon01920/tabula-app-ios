@@ -41,6 +41,13 @@ data class EduPageFlow private constructor(
 ) {
     constructor() : this(Step.School, "", null, null, null, null, "", null, emptyList(), null, setOf(Part.timetable, Part.changes), null)
 
+    /**
+     * A connection read again (refresh, Change Class, groups gone): school, the saved choice (null = choose the class again) and parts.
+     * After [receivedTimetable] the step is `ChooseGroups` or `Preview`; gone groups set `GroupsChanged`.
+     */
+    constructor(school: EduPageSchool, selection: EduPageBase.Selection?, parts: Set<Part>) :
+        this(Step.School, school.subdomain, school, null, null, null, "", selection, emptyList(), null, parts, null)
+
     sealed interface Step {
         data object School : Step
         /** "Your school shows its timetable only to signed-in users." Sign In / Import a Photo Instead. */
@@ -61,7 +68,10 @@ data class EduPageFlow private constructor(
         data object ChooseParts : Step
     }
 
-    enum class Part { timetable, changes, grades, homework, exams }
+    enum class Part {
+        timetable, changes, grades, homework, exams;
+        val l10nKey: String get() = "edupage.part.$name"
+    }
 
     /** The new state and the [requests] to send, in order; none = show the step. */
     data class Next(val flow: EduPageFlow, val requests: List<EduPageRequest> = emptyList())
@@ -135,6 +145,9 @@ data class EduPageFlow private constructor(
         return copy(selection = EduPageBase.Selection(chosen.name), step = base.stepAfterClass(id))
     }
 
+    /** The subjects a division's groups are taught, for the groups page's section titles. */
+    fun subjects(of: EduPageBase.Division): List<String> = base?.subjectNames(of).orEmpty()
+
     internal fun key(of: EduPageBase.Division): String? = classID?.let { id -> base?.divisionKeys(ofClass = id)?.firstOrNull { it.division == of }?.key }
 
     /** The group chosen in a division; null = "None". */
@@ -184,6 +197,10 @@ data class EduPageFlow private constructor(
         }
     }
 
+    /** Every refresh with the dated view: the week of the cycle checked again (`EduPageBase.refreshed`, SCHOOL_SYNC §2). */
+    fun refreshWeek(answers: List<ByteArray>, today: LocalDate): EduPageFlow =
+        if (base == null || selection == null) this else copy(selection = base.refreshed(selection, answers.mapNotNull(::datedOrNull), today))
+
     private fun datedOrNull(answer: ByteArray): EduPageDated? = try { EduPageDated.read(answer) } catch (_: EduPageError) { null }
 
     /** The user's answer: the week containing [containing] is cycle week [week] (1 = A). */
@@ -223,7 +240,9 @@ data class EduPageFlow private constructor(
     /** The login answer: one account → its second factor or the parts; several → the user picks. */
     fun receivedLogin(answer: ByteArray): EduPageFlow = reading({ EduPageSignIn.accounts(answer) }, { it }) { accounts ->
         val flow = copy(signedIn = accounts)
-        if (accounts.size == 1) flow.chooseAccount(accounts[0].account) else flow.copy(step = Step.ChooseAccount)
+        // One account at the school typed goes on by itself; another school is only used after the user picked it, so a second-factor
+        // sign-in never sends the password to a school the user did not choose.
+        if (accounts.size == 1 && accounts[0].account.school == school) flow.chooseAccount(accounts[0].account) else flow.copy(step = Step.ChooseAccount)
     }
 
     fun chooseAccount(account: EduPageAccount): EduPageFlow {

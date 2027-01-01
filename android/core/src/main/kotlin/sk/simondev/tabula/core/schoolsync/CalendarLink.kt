@@ -166,14 +166,16 @@ object CalendarLinkPolicy {
     const val maxFailures = 3
 
     /** An automatic refresh (app opened, background) is due. */
-    fun isDue(connection: CalendarLinkConnection, now: Instant): Boolean {
-        if (connection.isPaused) return false
+    fun isDue(connection: CalendarLinkConnection, now: Instant): Boolean =
+        !connection.isPaused && isDue(connection.lastSuccess, connection.lastAttempt, connection.failures, now)
+
+    /** The same for every connector (one that is not paused). */
+    fun isDue(lastSuccess: Instant?, lastAttempt: Instant?, failures: Int, now: Instant): Boolean {
         // Without failures the last try counts too: a much smaller answer the user put off is asked again after 6 hours.
-        val last = listOfNotNull(connection.lastSuccess, connection.lastAttempt.takeIf { connection.failures == 0 }).maxOrNull()
+        val last = listOfNotNull(lastSuccess, lastAttempt.takeIf { failures == 0 }).maxOrNull()
         if (last != null && now >= last && Duration.between(last, now) < refreshAfter) return false
-        val attempt = connection.lastAttempt
-        return !(connection.failures > 0 && attempt != null && now >= attempt &&
-            Duration.between(attempt, now) < retryAfter[minOf(connection.failures, retryAfter.size) - 1])
+        return !(failures > 0 && lastAttempt != null && now >= lastAttempt &&
+            Duration.between(lastAttempt, now) < retryAfter[minOf(failures, retryAfter.size) - 1])
     }
 
     enum class Answer { content, notModified, linkGone, failed }

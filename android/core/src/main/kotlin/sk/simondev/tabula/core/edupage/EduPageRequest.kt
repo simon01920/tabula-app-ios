@@ -36,6 +36,8 @@ sealed class EduPageError(val rawValue: String) : Exception(rawValue, null, fals
     data object SessionExpired : EduPageError("sessionExpired") { private fun readResolve(): Any = SessionExpired }
     /** The answer belongs to another pupil than the one asked for. */
     data object WrongChild : EduPageError("wrongChild") { private fun readResolve(): Any = WrongChild }
+    /** The school did not answer: offline, a timeout or a server error. Try again later. */
+    data object Unreachable : EduPageError("unreachable") { private fun readResolve(): Any = Unreachable }
 
     val l10nKey: String get() = "edupage.error.$rawValue"
 
@@ -43,7 +45,7 @@ sealed class EduPageError(val rawValue: String) : Exception(rawValue, null, fals
         val allCases: List<EduPageError>
             get() = listOf(
                 InvalidSchool, SchoolNotFound, Unreadable, TooLarge, ClassNotFound, GroupsChanged, WrongName, WrongPassword, Captcha,
-                SecondFactorExpired, SessionExpired, WrongChild,
+                SecondFactorExpired, SessionExpired, WrongChild, Unreachable,
             )
     }
 }
@@ -67,8 +69,17 @@ data class EduPageSchool private constructor(val subdomain: String) : JSONEncoda
     override fun toJSON() = jsonObject("subdomain" to subdomain)
 
     companion object : JSONDecodable<EduPageSchool> {
-        /** Names that are EduPage's own pages, not schools. */
-        internal val reserved = setOf("www", "portal", "help", "login", "login1")
+        /** Names that are EduPage's own pages or services, not schools. */
+        private val reserved = setOf(
+            "www", "portal", "help", "login", "login1", "static", "cdn", "img", "m", "api", "mail", "support", "blog", "forum", "edupage", "cloud", "demo", "test",
+        )
+
+        /**
+         * True for one of EduPage's own names (also `cloud-…`, `login…`, `static…`), which a school page may link to without being a school:
+         * the lookup from a school's own website skips them.
+         */
+        fun isServiceName(name: String): Boolean =
+            name.lowercase(Locale.ROOT).let { it in reserved || it.startsWith("cloud-") || it.startsWith("login") || it.startsWith("static") }
 
         /**
          * Reads what the user typed: "school", "school.edupage.org" or any address on that host. Anything else is refused before a request
@@ -77,7 +88,7 @@ data class EduPageSchool private constructor(val subdomain: String) : JSONEncoda
         fun of(input: String): EduPageSchool {
             val text = input.trimBlank().lowercase(Locale.ROOT).substringAfter("://").takeWhile { it !in "/?#" }.substringAfterLast('@')
                 .substringBefore(':').removeSuffix(".").removeSuffix(".edupage.org")
-            if (text.length !in 1..63 || !text.all { it in 'a'..'z' || it in '0'..'9' || it == '-' } || text in reserved) throw EduPageError.InvalidSchool
+            if (text.length !in 1..63 || !text.all { it in 'a'..'z' || it in '0'..'9' || it == '-' } || isServiceName(text)) throw EduPageError.InvalidSchool
             return EduPageSchool(text)
         }
 
