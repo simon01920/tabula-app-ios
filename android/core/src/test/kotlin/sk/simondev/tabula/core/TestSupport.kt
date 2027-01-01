@@ -58,6 +58,11 @@ class TestClock(private val node: ULong = 0xC0FFEEu) : TimestampClock {
         last = HLCTimestamp(physical, if (physical == last.physicalMillis) last.logical + 1u else 0u, node)
         return last
     }
+
+    /** Like `HybridLogicalClock.receive` after a merge: later ticks sort after [remote]. */
+    fun receive(remote: HLCTimestamp) { if (remote > last) last = HLCTimestamp(remote.physicalMillis, remote.logical, node) }
+
+    fun copy() = TestClock(node).also { it.last = last }
 }
 
 /** Collects a bounded number of property-test failures; call [verify] at the end (Swift `#expect(budget.count == 0)`). */
