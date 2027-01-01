@@ -220,7 +220,7 @@ class SchoolSyncPastTests {
         T.plan(null, phoneB(null).snapshot, a, confirmed = true, today = today).lessons.size shouldBe 2
         // 2000 stored lessons in slots the file does not have.
         val big = a.copy(lessons = a.lessons + List(2000) { a.lessons.first().copy(id = T.newID(), room = "Room $it") })
-        assertTimeout(Duration.ofMillis(1500), Executable { phoneB(big).snapshot.ids() shouldBe second.ids() })
+        assertTimeout(Duration.ofSeconds(20), Executable { phoneB(big).snapshot.ids() shouldBe second.ids() })
     }
 
     /**

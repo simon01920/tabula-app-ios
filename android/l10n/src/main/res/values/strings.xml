@@ -1225,6 +1225,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"The university's server sent an empty answer. Try again later."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"The timetable for this choice has no lessons."</string>
     <string name="mais_error_groupNeeded" formatted="false">"This timetable has several groups. Choose yours first."</string>
+    <string name="mais_error_maintenance" formatted="false">"MAIS is down for maintenance. Try again later."</string>
     <string name="mais_error_noTimetable" formatted="false">"This university does not publish its timetable in MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"The university sent a web page instead of a calendar."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula does not open this address."</string>
@@ -1238,6 +1239,14 @@
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d row could not be read and was left out."</item>
         <item quantity="other">"%1$d rows could not be read and were left out."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="one">"%1$d more grade will be read at the next refresh."</item>
+        <item quantity="other">"%1$d more grades will be read at the next refresh."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="one">"%1$d subject has a result without a letter grade (for example, passed), so it is not among your grades."</item>
+        <item quantity="other">"%1$d subjects have a result without a letter grade (for example, passed), so they are not among your grades."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Faculty"</string>
     <string name="mais_step_groups" formatted="false">"Groups"</string>
@@ -1640,7 +1649,9 @@
         <item quantity="one">"%1$d event for another group was left out."</item>
         <item quantity="other">"%1$d events for other groups were left out."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"The grades and exams of this connection are in another timetable. Keep syncing them there, or remove the connection with its data and connect it again."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"The timetable from the school has no lessons. Check that you chose the right class, or apply it anyway."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"This school sends a timetable of its own, so it cannot go into your timetable. Connect it as a new timetable."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"The school sent much less than last time, or most of it is new, so nothing was changed. Check the data at your school before you apply it anyway."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"The timetable of this school connection was deleted. Connect again to get it back."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula uses open-source fonts, symbols and libraries. Their license notices are listed below."</string>

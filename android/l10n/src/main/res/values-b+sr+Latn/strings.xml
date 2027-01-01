@@ -1270,6 +1270,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"Server univerziteta je poslao prazan odgovor. Pokušajte kasnije."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Raspored za ovaj izbor nema časova."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Ovaj raspored ima više grupa. Prvo izaberite svoju."</string>
+    <string name="mais_error_maintenance" formatted="false">"Na MAIS-u je trenutno u toku održavanje. Pokušajte kasnije."</string>
     <string name="mais_error_noTimetable" formatted="false">"Ovaj univerzitet ne objavljuje raspored u MAIS-u."</string>
     <string name="mais_error_notACalendar" formatted="false">"Univerzitet je poslao veb-stranicu umesto kalendara."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula ne otvara ovu adresu."</string>
@@ -1284,6 +1285,16 @@
         <item quantity="few">"%1$d reda nisu mogla da se pročitaju i izostavljena su."</item>
         <item quantity="one">"%1$d red nije mogao da se pročita i izostavljen je."</item>
         <item quantity="other">"%1$d redova nije moglo da se pročita i izostavljeno je."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="few">"Još %1$d ocene biće učitane pri sledećem osvežavanju."</item>
+        <item quantity="one">"Još %1$d ocena biće učitana pri sledećem osvežavanju."</item>
+        <item quantity="other">"Još %1$d ocena biće učitano pri sledećem osvežavanju."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="few">"%1$d predmeta imaju rezultat bez slovne ocene (na primer, samo položeni), pa nisu među ocenama."</item>
+        <item quantity="one">"%1$d predmet ima rezultat bez slovne ocene (na primer, samo položen), pa nije među ocenama."</item>
+        <item quantity="other">"%1$d predmeta ima rezultat bez slovne ocene (na primer, samo položeni), pa nisu među ocenama."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Fakultet"</string>
     <string name="mais_step_groups" formatted="false">"Grupe"</string>
@@ -1709,7 +1720,9 @@
         <item quantity="one">"Izostavljen je %1$d događaj druge grupe."</item>
         <item quantity="other">"Izostavljeno je %1$d događaja drugih grupa."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Ocene i ispiti ove veze nalaze se u drugom rasporedu. Nastavite da ih sinhronizujete tamo ili uklonite vezu zajedno sa podacima i povežite je ponovo."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Raspored iz škole nema nijedan čas. Proverite da li ste izabrali pravo odeljenje ili ga ipak primenite."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"Ova škola šalje i svoj raspored, pa ne može da ide u vaš raspored. Povežite je kao novi raspored."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Škola je poslala mnogo manje nego prošli put ili je većina podataka nova, pa ništa nije promenjeno. Proverite podatke u svojoj školi pre nego što ih ipak primenite."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Raspored ove veze sa školom je obrisan. Povežite se ponovo da biste ga vratili."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula koristi fontove, simbole i biblioteke otvorenog koda. Njihova obaveštenja o licencama navedena su ispod."</string>

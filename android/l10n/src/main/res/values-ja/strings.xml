@@ -1180,6 +1180,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"大学のサーバーから空の応答が返されました。あとでもう一度お試しください。"</string>
     <string name="mais_error_emptyTimetable" formatted="false">"この選択の時間割には授業がありません。"</string>
     <string name="mais_error_groupNeeded" formatted="false">"この時間割には複数のグループがあります。先に自分のグループを選んでください。"</string>
+    <string name="mais_error_maintenance" formatted="false">"MAIS は現在メンテナンス中です。あとでもう一度お試しください。"</string>
     <string name="mais_error_noTimetable" formatted="false">"この大学は MAIS で時間割を公開していません。"</string>
     <string name="mais_error_notACalendar" formatted="false">"大学からカレンダーではなく Web ページが送られました。"</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula はこのアドレスを開きません。"</string>
@@ -1192,6 +1193,12 @@
     <string name="mais_error_unavailable" formatted="false">"大学のサーバーは現在利用できません。あとでもう一度お試しください。"</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="other">"読み取れなかった %1$d 行を除外しました。"</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="other">"残りの成績 %1$d 件は次回の更新で読み込まれます。"</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="other">"%1$d 科目は文字評価のない結果（例：合格のみ）のため、成績には含まれていません。"</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"学部"</string>
     <string name="mais_step_groups" formatted="false">"グループ"</string>
@@ -1571,7 +1578,9 @@
     <plurals name="schoolSync_calendar_notice_otherGroups">
         <item quantity="other">"ほかのグループの予定 %1$d 件を除外しました。"</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"この接続の成績と試験は別の時間割にあります。そのまま同期を続けるか、データごと接続を削除してから接続し直してください。"</string>
     <string name="schoolSync_error_noLessons" formatted="false">"学校の時間割に授業がありません。正しいクラスを選んだか確認するか、このまま適用してください。"</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"この学校は独自の時間割も送るため、あなたの時間割には入れられません。新しい時間割として接続してください。"</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"学校から届いた内容が前回よりかなり少ないか、ほとんどが新しいため、何も変更していません。それでも適用する前に、学校のデータを確認してください。"</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"この学校連携の時間割は削除されました。元に戻すには、もう一度接続してください。"</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabulaはオープンソースのフォント、記号、ライブラリを使用しています。ライセンス表示は以下のとおりです。"</string>

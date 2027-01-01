@@ -4,6 +4,7 @@ import sk.simondev.tabula.core.calendar.*
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.support.JSONEncodable
 import sk.simondev.tabula.core.support.TextValue
+import sk.simondev.tabula.core.schoolsync.SchoolSubjectMatch.Companion.mostThenSmallest
 import sk.simondev.tabula.core.theme.PalettePack
 
 /** Why a school answer is not applied. */
@@ -14,12 +15,23 @@ sealed class SchoolSyncError(val rawValue: String) : Exception(rawValue, null, f
     data object NoLessons : SchoolSyncError("noLessons") { private fun readResolve(): Any = NoLessons }
     /** The user deleted the timetable of this connection; nothing is brought back. */
     data object TimetableDeleted : SchoolSyncError("timetableDeleted") { private fun readResolve(): Any = TimetableDeleted }
+    /** The answer has a timetable or changes of its own: it cannot go into the user's own timetable (only grades, tasks, exams). */
+    data object OwnTimetable : SchoolSyncError("ownTimetable") { private fun readResolve(): Any = OwnTimetable }
+    /** Grades, exams or subjects of this connection are in another timetable: move them first (no references across timetables). */
+    data object ConnectedElsewhere : SchoolSyncError("connectedElsewhere") { private fun readResolve(): Any = ConnectedElsewhere }
 
     val l10nKey: String get() = "schoolSync.error.$rawValue"
 
     companion object {
-        val allCases: List<SchoolSyncError> get() = listOf(SuspiciousAnswer, NoLessons, TimetableDeleted)
+        val allCases: List<SchoolSyncError> get() = listOf(SuspiciousAnswer, NoLessons, TimetableDeleted, OwnTimetable, ConnectedElsewhere)
     }
+}
+
+/** The later entity of two with the same ID never counts (Swift `uniquingKeysWith: first`). */
+internal fun <E : SyncEntity> byID(entities: List<E>): HashMap<EntityID<*>, E> {
+    val result = HashMap<EntityID<*>, E>(entities.size * 2)
+    for (entity in entities) result.putIfAbsent(entity.id, entity)
+    return result
 }
 
 /** What a sync changes, by kind, for the preview and the quiet notice. */
@@ -46,9 +58,19 @@ data class SchoolSyncPlan(
     val deletedTasks: List<EntityID<TaskItem>> = emptyList(),
     val deletedExams: List<EntityID<Exam>> = emptyList(),
     val counts: Map<SchoolSyncKind, SchoolSyncCount> = emptyMap(),
+    /**
+     * Into the user's own timetable: school subject (external ID) → the user's subject it goes to. Keep it with the connection and pass it as
+     * `matches` next time, with the student's own choices added.
+     */
+    val subjectMatches: Map<String, EntityID<Subject>> = emptyMap(),
+    /**
+     * Into the user's own timetable: school subjects no subject of the user was found for; each got a subject of its own
+     * (`SchoolSyncPlanner.id("subject", externalID, …)`). The app lets the student choose one of theirs (into `matches`).
+     */
+    val unmatchedSubjects: List<SchoolSubject> = emptyList(),
 ) {
     /** True when applying it would change nothing. */
-    val isEmpty: Boolean get() = copy(counts = emptyMap()) == SchoolSyncPlan()
+    val isEmpty: Boolean get() = copy(counts = emptyMap(), subjectMatches = emptyMap(), unmatchedSubjects = emptyList()) == SchoolSyncPlan()
 }
 
 /**
@@ -99,6 +121,69 @@ object SchoolSyncPlanner {
     }
 
     /**
+     * Grades, tasks and exams of a school that publishes no timetable, **into the user's own timetable** [into] (typed or from a photo). Only an
+     * answer without timetable and changes (`OwnTimetable` otherwise): the timetable, its days, cycle, time structure and bells are never written.
+     * Each school subject goes to a subject of the user ([SchoolSubjectMatch]), whose name, colour, teacher and the rest stay the user's, and which
+     * the sync never deletes; an unmatched one gets a subject of its own, deleted again when nothing uses it. [matches]: the last plan's
+     * `subjectMatches` plus the student's choices. [corrected]: the school subjects (external IDs) the student picked a subject for just now; only in
+     * that run do their items move away from another subject of the student. Throws `ConnectedElsewhere` when this connection's items are in another
+     * live timetable ([connectedTimetable] names it), except for a removal (an answer with no subjects, grades, tasks and exams), which deletes them
+     * wherever they are. An own name (Swift: `plan(…, into:)`): called without names, an overload would silently plan the connection's own timetable.
+     */
+    fun planInto(
+        into: EntityID<Timetable>, previous: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase,
+        matches: Map<String, EntityID<Subject>> = emptyMap(), corrected: Set<String> = emptySet(), confirmed: Boolean = false, today: LocalDate? = null,
+    ): SchoolSyncPlan {
+        if (current.timetable != null || current.changes != null) throw SchoolSyncError.OwnTimetable
+        if (database.timetables.none { it.id == into && !it.isDeleted }) throw SchoolSyncError.TimetableDeleted
+        val last = previous?.takeIf { it.source == current.source && it.scope == current.scope }
+        if (!confirmed) check(last, current)
+        // Rows left in a deleted timetable (the student deleted the one the connection went into) are not there: the plan makes them again in
+        // `into` under the same IDs, which takes them over.
+        val dead = database.timetables.filter { it.isDeleted }.mapTo(HashSet<EntityID<Timetable>?>()) { it.id }
+        val living = database.copy(
+            subjects = database.subjects.filter { it.timetableID !in dead }, grades = database.grades.filter { it.timetableID !in dead },
+            tasks = database.tasks.filter { it.timetableID !in dead }, exams = database.exams.filter { it.timetableID !in dead },
+        )
+        val match = SchoolSubjectMatch(last, current, living, into, matches, corrected)
+        val isRemoval = current.subjects.isEmpty() && current.grades?.items.isNullOrEmpty() && current.tasks?.items.isNullOrEmpty() &&
+            current.exams?.items.isNullOrEmpty()
+        // shortcut: until a "move to another timetable" step exists, a connection stays in the timetable its items are in.
+        if (!isRemoval && match.isElsewhere) throw SchoolSyncError.ConnectedElsewhere
+        return Run(last, current, living, into, today, if (last != null) Mode.refresh else Mode.attach, match, isRemoval).run {
+            ownSubjects(match)
+            grades()
+            tasks()
+            exams()
+            unusedSubjects()
+            plan.copy(subjectMatches = match.targets.filter { (external, subject) -> subject !in match.derived || matches[external] == subject })
+        }
+    }
+
+    /**
+     * The live timetable holding this connection's live subjects, grades, tasks and exams (the most of them, then the smallest ID); null when no
+     * live timetable holds any. After `ConnectedElsewhere`, or when the stored target is deleted, the app offers to keep syncing there.
+     */
+    fun connectedTimetable(previous: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase): EntityID<Timetable>? {
+        val snapshots = listOfNotNull(current, previous)
+        fun ids(kind: String, externals: List<String?>) = externals.filterNotNull().mapTo(HashSet<EntityID<*>>()) { id<Any>(kind, it, current.source, current.scope) }
+        val grades = snapshots.flatMap { it.grades?.items.orEmpty() }
+        val tasks = snapshots.flatMap { it.tasks?.items.orEmpty() }
+        val exams = snapshots.flatMap { it.exams?.items.orEmpty() }
+        val named = snapshots.flatMap { it.subjects }.map { it.externalID } + grades.map { it.subjectID } + tasks.map { it.subjectID } + exams.map { it.subjectID }
+        val live = database.timetables.filter { !it.isDeleted }.mapTo(HashSet()) { it.id }
+        val counts = HashMap<EntityID<Timetable>, Int>()
+        fun <E : SyncEntity> count(stored: List<E>, ids: Set<EntityID<*>>, timetable: (E) -> EntityID<Timetable>?) {
+            for (item in stored) if (!item.isDeleted && item.id in ids) timetable(item)?.takeIf { it in live }?.let { counts.merge(it, 1, Int::plus) }
+        }
+        count(database.subjects, ids("subject", named)) { it.timetableID }
+        count(database.grades, ids("grade", grades.map { it.externalID })) { it.timetableID }
+        count(database.tasks, ids("task", tasks.map { it.externalID })) { it.timetableID }
+        count(database.exams, ids("exam", exams.map { it.externalID })) { it.timetableID }
+        return counts.entries.mostThenSmallest()
+    }
+
+    /**
      * Throws when a part that was read lost much of what it had: fewer than half are left, or more than half are gone (a
      * renumbering, an empty page, a broken answer). Only items inside the range that was read count.
      */
@@ -138,24 +223,35 @@ object SchoolSyncPlanner {
 
     private val allDays = LocalDateRange(LocalDate.earliest, LocalDate.latest)
 
-    /** The later entity of two with the same ID never counts (Swift `uniquingKeysWith: first`). */
-    private fun <E : SyncEntity> byID(entities: List<E>): HashMap<EntityID<*>, E> {
-        val result = HashMap<EntityID<*>, E>(entities.size * 2)
-        for (entity in entities) result.putIfAbsent(entity.id, entity)
-        return result
-    }
-
     @Suppress("UNCHECKED_CAST")
     private fun <E : SyncEntity> E.withMetaOf(meta: EntityMeta): E = withMeta(meta) as E
 
     private class Run(
         val previous: SchoolSnapshot?, val current: SchoolSnapshot, val database: TabulaDatabase, val timetableID: EntityID<Timetable>,
         val today: LocalDate?, val mode: Mode,
+        /** Into the user's own timetable: where each school subject goes. */
+        val match: SchoolSubjectMatch? = null,
+        /** Into the own timetable, an answer with nothing in it: the subjects the sync made go from every live timetable. */
+        val isRemoval: Boolean = false,
     ) {
         var plan = SchoolSyncPlan()
         private var pendingSubjectDeletes: List<EntityID<Subject>> = emptyList()
 
         private fun <E> id(kind: String, externalID: String): EntityID<E> = id(kind, externalID, current.source, current.scope)
+
+        /** The subject entity of a school subject. */
+        private fun subjectEntity(external: String): EntityID<Subject> = match?.targets?.get(external) ?: id("subject", external)
+
+        /**
+         * Into the own timetable: an item still on a subject the sync made, or on the one the student corrected away from, moves to the one it goes to
+         * now. Items the student moved one by one stay. Never onto a subject the student deleted (the item would point at a tombstone).
+         */
+        private fun moves(stored: EntityID<Subject>?, external: String?, live: Set<EntityID<Subject>>): Boolean {
+            if (match == null || stored == null || external == null) return false
+            val target = subjectEntity(external)
+            return (stored in match.derived || match.movesFrom[external] == stored) && stored != target && target in live
+        }
+
         private val bellID: EntityID<BellSchedule> = id("bellSchedule", "main")
         private val created = EntityMeta.created(at = HLCTimestamp.zero)
 
@@ -169,6 +265,8 @@ object SchoolSyncPlanner {
             idKind: String, previous: SchoolPart<Item>?, current: SchoolPart<Item>?, externalID: (Item) -> String, date: (Item) -> LocalDate?,
             stored: List<E>, make: (Item, Int) -> E?, update: (Item?, Item, E) -> E, keep: (E, Item) -> Boolean = { _, _ -> false },
             resolve: (String, Boolean) -> EntityID<E> = { external, _ -> id(idKind, external) },
+            /** The item in this timetable when it is one left without a timetable, else null. */
+            adopt: (E, Item) -> E? = { _, _ -> null },
         ): Merge<E> where Item : JSONEncodable {
             if (current == null) return Merge(emptyList(), emptyList(), SchoolSyncCount())
             val byID = byID(stored)
@@ -188,8 +286,13 @@ object SchoolSyncPlanner {
                     make(item, index)?.let { upserts += it; added += 1 }
                     return@forEachIndexed
                 }
-                if (mode == Mode.attach) return@forEachIndexed
-                val edited = update(before, item, existing)
+                // A live item left without a timetable (its timetable was deleted) joins this one, in every mode.
+                val adopted = if (existing.isDeleted) null else adopt(existing, item)
+                if (mode == Mode.attach) {
+                    if (adopted != null) { upserts += adopted; changed += 1 }
+                    return@forEachIndexed
+                }
+                val edited = update(before, item, adopted ?: existing)
                 if (existing.isDeleted) {
                     // In this device's last answer and deleted since: the user (or another device) deleted it, and that stays.
                     // Only an item new at the school (not in `previous`) comes back.
@@ -305,6 +408,58 @@ object SchoolSyncPlanner {
             plan = plan.copy(subjects = result.upserts)
             // Subjects are deleted at the end, only when nothing uses them any more.
             pendingSubjectDeletes = result.deletes
+        }
+
+        /**
+         * Into the own timetable: a subject of its own for each school subject used now that goes to none of the user's; those the sync made earlier
+         * and that go elsewhere now, or are used no more, are deleted when nothing uses them. The user's subjects are never written or deleted.
+         */
+        fun ownSubjects(match: SchoolSubjectMatch) {
+            val used = HashSet<String?>()
+            current.grades?.items?.mapTo(used) { it.subjectID }
+            current.tasks?.items?.mapTo(used) { it.subjectID }
+            current.exams?.items?.mapTo(used) { it.subjectID }
+            val byID = byID(database.subjects)
+            val old = HashMap<String, SchoolSubject>()
+            for (subject in previous?.subjects.orEmpty()) old.putIfAbsent(subject.externalID, subject)
+            val colors = PalettePack.classic.colors
+            val subjects = ArrayList<Subject>()
+            val unmatched = ArrayList<SchoolSubject>()
+            var added = 0
+            var next = (database.subjects.filter { it.timetableID == timetableID && !it.isDeleted }.mapNotNull { it.sortIndex }.maxOrNull() ?: -1) + 1
+            val seen = HashSet<String>()
+            for (item in current.subjects) {
+                if (item.externalID !in used || !seen.add(item.externalID)) continue
+                val subjectID: EntityID<Subject> = id("subject", item.externalID)
+                if (match.targets[item.externalID] != subjectID) continue
+                val stored = byID[subjectID]
+                if (stored == null) {
+                    unmatched += item
+                    val color = colors[Math.floorMod(next + added, colors.size)]
+                    subjects += Subject(
+                        id = subjectID, meta = created, timetableID = timetableID, name = item.name, shortName = item.shortName, color = color.value,
+                        colorName = TextValue.Key(color.nameKey), sortIndex = next,
+                    )
+                    next += 1
+                    added += 1
+                    continue
+                }
+                // Deleted by the user: stays deleted, with its grades, and is not asked about again.
+                if (stored.isDeleted) continue
+                unmatched += item
+                if (mode == Mode.attach) continue
+                val before = old[item.externalID] ?: continue
+                val edited = stored.copy(
+                    name = if (before.name != item.name) item.name else stored.name,
+                    shortName = if (before.shortName != item.shortName) item.shortName else stored.shortName,
+                )
+                if (edited != stored) subjects += edited
+            }
+            val kept = unmatched.mapTo(HashSet()) { id<Subject>("subject", it.externalID) }
+            // In any live timetable (the rows of deleted ones are not in `database` here): unused, it goes (`unusedSubjects`).
+            pendingSubjectDeletes = match.derived.filter { it !in kept && byID[it]?.isDeleted == false }.sorted()
+            plan = plan.copy(subjects = subjects, unmatchedSubjects = unmatched)
+            count(SchoolSyncKind.subjects, SchoolSyncCount(added, subjects.size - added, pendingSubjectDeletes.size))
         }
 
         /** A period slot or a time slot: exactly one form, else null. */
@@ -602,14 +757,21 @@ object SchoolSyncPlanner {
                 make = { item, _ -> makeGrade(item, live) },
                 update = { old, new, grade ->
                     grade.copy(
-                        subjectID = if (old?.subjectID != new.subjectID) id("subject", new.subjectID) else grade.subjectID,
+                        subjectID = if (old?.subjectID != new.subjectID || moves(grade.subjectID, new.subjectID, live)) subjectEntity(new.subjectID) else grade.subjectID,
                         title = if (old?.title != new.title) new.title else grade.title,
                         valueHundredths = if (old?.valueHundredths != new.valueHundredths) new.valueHundredths else grade.valueHundredths,
                         weightHundredths = if (old?.weightHundredths != new.weightHundredths) new.weightHundredths else grade.weightHundredths,
                         date = if (old?.date != new.date) new.date else grade.date,
                     )
                 },
-                keep = { stored, item -> isTouched(stored, makeGrade(item, live)) },
+                // In a removal the grade may sit in another timetable: where it sits is no edit of the student, its other fields are.
+                keep = { stored, item ->
+                    isTouched(
+                        stored,
+                        if (!isRemoval) makeGrade(item, live)
+                        else Grade(stored.id, stored.meta, stored.timetableID, stored.subjectID, item.title, item.valueHundredths, item.weightHundredths, item.date),
+                    )
+                },
             )
             count(SchoolSyncKind.grades, result.count)
             plan = plan.copy(grades = result.upserts.filter { it.subjectID in live }, deletedGrades = result.deletes)
@@ -637,7 +799,7 @@ object SchoolSyncPlanner {
         private fun <E : SyncEntity> isTouched(stored: E, made: E?): Boolean = made == null || made.withMeta(stored.meta) != stored
 
         private fun subject(external: String?, live: Set<EntityID<Subject>>): EntityID<Subject>? =
-            external?.let { id<Subject>("subject", it) }?.takeIf { it in live }
+            external?.let(::subjectEntity)?.takeIf { it in live }
 
         fun tasks() {
             val live = liveSubjects()
@@ -648,12 +810,19 @@ object SchoolSyncPlanner {
                     task.copy(
                         title = if (old?.title != new.title) new.title else task.title,
                         kind = if (old?.kind != new.kind) new.kind else task.kind,
-                        subjectID = if (old == null || old.subjectID != new.subjectID) subject(new.subjectID, live) else task.subjectID,
+                        subjectID = if (old == null || old.subjectID != new.subjectID || moves(task.subjectID, new.subjectID, live)) subject(new.subjectID, live)
+                        else task.subjectID,
                         due = if (old == null || old.due != new.due) new.due?.let { TaskDue.Date(it) } else task.due,
                         notes = if (old == null || old.notes != new.notes) new.notes else task.notes,
                     )
                 },
-                keep = { stored, item -> isTouched(stored, makeTask(item, live)) },
+                keep = { stored, item ->
+                    val made = makeTask(item, live)
+                    isTouched(stored, if (isRemoval) made.copy(timetableID = stored.timetableID, subjectID = stored.subjectID) else made)
+                },
+                adopt = { task, item ->
+                    if (match == null || task.timetableID != null) null else task.copy(timetableID = timetableID, subjectID = subject(item.subjectID, live))
+                },
             )
             count(SchoolSyncKind.tasks, result.count)
             plan = plan.copy(tasks = result.upserts, deletedTasks = result.deletes)
@@ -668,12 +837,19 @@ object SchoolSyncPlanner {
                     exam.copy(
                         title = if (old?.title != new.title) new.title else exam.title,
                         kind = if (old?.kind != new.kind) new.kind else exam.kind,
-                        subjectID = if (old == null || old.subjectID != new.subjectID) subject(new.subjectID, live) else exam.subjectID,
+                        subjectID = if (old == null || old.subjectID != new.subjectID || moves(exam.subjectID, new.subjectID, live)) subject(new.subjectID, live)
+                        else exam.subjectID,
                         date = if (old?.date != new.date) new.date else exam.date,
                         notes = if (old == null || old.notes != new.notes) new.notes else exam.notes,
                     )
                 },
-                keep = { stored, item -> isTouched(stored, makeExam(item, live)) },
+                keep = { stored, item ->
+                    val made = makeExam(item, live)
+                    isTouched(stored, if (isRemoval) made.copy(timetableID = stored.timetableID, subjectID = stored.subjectID) else made)
+                },
+                adopt = { exam, item ->
+                    if (match == null || exam.timetableID != null) null else exam.copy(timetableID = timetableID, subjectID = subject(item.subjectID, live))
+                },
             )
             count(SchoolSyncKind.exams, result.count)
             plan = plan.copy(exams = result.upserts, deletedExams = result.deletes)

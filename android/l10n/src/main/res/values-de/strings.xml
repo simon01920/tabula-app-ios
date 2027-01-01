@@ -1225,6 +1225,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"Der Server der Hochschule hat eine leere Antwort gesendet. Versuche es später erneut."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Der Stundenplan für diese Auswahl hat keine Stunden."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Dieser Stundenplan hat mehrere Gruppen. Wähle zuerst deine."</string>
+    <string name="mais_error_maintenance" formatted="false">"MAIS wird gerade gewartet. Versuche es später erneut."</string>
     <string name="mais_error_noTimetable" formatted="false">"Diese Hochschule veröffentlicht ihren Stundenplan nicht in MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"Die Hochschule hat eine Webseite statt eines Kalenders gesendet."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula öffnet diese Adresse nicht."</string>
@@ -1238,6 +1239,14 @@
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d Zeile konnte nicht gelesen werden und wurde ausgelassen."</item>
         <item quantity="other">"%1$d Zeilen konnten nicht gelesen werden und wurden ausgelassen."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="one">"%1$d weitere Note wird bei der nächsten Aktualisierung gelesen."</item>
+        <item quantity="other">"%1$d weitere Noten werden bei der nächsten Aktualisierung gelesen."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="one">"%1$d Fach hat ein Ergebnis ohne Buchstabennote (zum Beispiel nur bestanden) und steht deshalb nicht bei deinen Noten."</item>
+        <item quantity="other">"%1$d Fächer haben ein Ergebnis ohne Buchstabennote (zum Beispiel nur bestanden) und stehen deshalb nicht bei deinen Noten."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Fakultät"</string>
     <string name="mais_step_groups" formatted="false">"Gruppen"</string>
@@ -1640,7 +1649,9 @@
         <item quantity="one">"%1$d Termin einer anderen Gruppe wurde ausgelassen."</item>
         <item quantity="other">"%1$d Termine anderer Gruppen wurden ausgelassen."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Die Noten und Prüfungen dieser Verbindung sind in einem anderen Stundenplan. Synchronisiere sie weiter dort oder entferne die Verbindung mit ihren Daten und verbinde sie neu."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Der Stundenplan der Schule enthält keine Stunden. Prüfe, ob du die richtige Klasse gewählt hast, oder übernimm ihn trotzdem."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"Diese Schule sendet auch einen eigenen Stundenplan und kann deshalb nicht in deinen Stundenplan. Verbinde sie als neuen Stundenplan."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Die Schule hat viel weniger als beim letzten Mal gesendet oder das meiste ist neu, daher wurde nichts geändert. Prüfe die Daten bei deiner Schule, bevor du sie trotzdem übernimmst."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Der Stundenplan dieser Schulverbindung wurde gelöscht. Verbinde dich erneut, um ihn zurückzubekommen."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula verwendet quelloffene Schriften, Symbole und Bibliotheken. Ihre Lizenzhinweise sind unten aufgeführt."</string>

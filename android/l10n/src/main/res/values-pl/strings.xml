@@ -1315,6 +1315,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"Serwer uczelni wysłał pustą odpowiedź. Spróbuj później."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Plan dla tego wyboru nie ma zajęć."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Ten plan ma kilka grup. Najpierw wybierz swoją."</string>
+    <string name="mais_error_maintenance" formatted="false">"W systemie MAIS trwają prace konserwacyjne. Spróbuj później."</string>
     <string name="mais_error_noTimetable" formatted="false">"Ta uczelnia nie publikuje planu zajęć w MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"Uczelnia wysłała stronę internetową zamiast kalendarza."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula nie otwiera tego adresu."</string>
@@ -1330,6 +1331,18 @@
         <item quantity="many">"Nie udało się odczytać %1$d wierszy; pominięto je."</item>
         <item quantity="one">"Nie udało się odczytać %1$d wiersza; pominięto go."</item>
         <item quantity="other">"Nie udało się odczytać %1$d wiersza; pominięto je."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="few">"Kolejne %1$d oceny zostaną wczytane przy następnym odświeżeniu."</item>
+        <item quantity="many">"Kolejnych %1$d ocen zostanie wczytanych przy następnym odświeżeniu."</item>
+        <item quantity="one">"Kolejna %1$d ocena zostanie wczytana przy następnym odświeżeniu."</item>
+        <item quantity="other">"Kolejne %1$d oceny zostanie wczytane przy następnym odświeżeniu."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="few">"%1$d przedmioty mają wynik bez oceny literowej (na przykład samo zaliczenie), więc nie ma ich wśród ocen."</item>
+        <item quantity="many">"%1$d przedmiotów ma wynik bez oceny literowej (na przykład samo zaliczenie), więc nie ma ich wśród ocen."</item>
+        <item quantity="one">"%1$d przedmiot ma wynik bez oceny literowej (na przykład samo zaliczenie), więc nie ma go wśród ocen."</item>
+        <item quantity="other">"%1$d przedmiotu ma wynik bez oceny literowej (na przykład samo zaliczenie), więc nie ma go wśród ocen."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Wydział"</string>
     <string name="mais_step_groups" formatted="false">"Grupy"</string>
@@ -1778,7 +1791,9 @@
         <item quantity="one">"Pominięto %1$d wydarzenie innej grupy."</item>
         <item quantity="other">"Pominięto %1$d wydarzenia innych grup."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Oceny i egzaminy z tego połączenia są w innym planie. Synchronizuj je dalej tam albo usuń połączenie razem z danymi i połącz ponownie."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Plan lekcji ze szkoły nie zawiera żadnych lekcji. Sprawdź, czy wybrano właściwą klasę, albo mimo to go zastosuj."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"Ta szkoła wysyła też własny plan, więc nie może trafić do Twojego planu. Połącz ją jako nowy plan."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Szkoła wysłała dużo mniej niż ostatnio albo większość danych jest nowa, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź dane w swojej szkole."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Plan lekcji tego połączenia ze szkołą został usunięty. Połącz się ponownie, aby go odzyskać."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula korzysta z czcionek, symboli i bibliotek o otwartym kodzie źródłowym. Informacje o ich licencjach znajdują się poniżej."</string>

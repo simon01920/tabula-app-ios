@@ -1270,6 +1270,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"Serverul universității a trimis un răspuns gol. Încearcă mai târziu."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Orarul pentru această alegere nu are ore."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Acest orar are mai multe grupe. Alege-o mai întâi pe a ta."</string>
+    <string name="mais_error_maintenance" formatted="false">"MAIS este în mentenanță acum. Încearcă mai târziu."</string>
     <string name="mais_error_noTimetable" formatted="false">"Această universitate nu își publică orarul în MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"Universitatea a trimis o pagină web în loc de calendar."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula nu deschide această adresă."</string>
@@ -1284,6 +1285,16 @@
         <item quantity="few">"%1$d rânduri nu au putut fi citite și au fost omise."</item>
         <item quantity="one">"%1$d rând nu a putut fi citit și a fost omis."</item>
         <item quantity="other">"%1$d de rânduri nu au putut fi citite și au fost omise."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="few">"Încă %1$d note vor fi citite la următoarea actualizare."</item>
+        <item quantity="one">"Încă %1$d notă va fi citită la următoarea actualizare."</item>
+        <item quantity="other">"Încă %1$d de note vor fi citite la următoarea actualizare."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="few">"%1$d materii au un rezultat fără notă cu literă (de exemplu, doar promovate), așa că nu apar printre note."</item>
+        <item quantity="one">"%1$d materie are un rezultat fără notă cu literă (de exemplu, doar promovată), așa că nu apare printre note."</item>
+        <item quantity="other">"%1$d de materii au un rezultat fără notă cu literă (de exemplu, doar promovate), așa că nu apar printre note."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Facultate"</string>
     <string name="mais_step_groups" formatted="false">"Grupe"</string>
@@ -1709,7 +1720,9 @@
         <item quantity="one">"%1$d eveniment al altei grupe a fost omis."</item>
         <item quantity="other">"%1$d de evenimente ale altor grupe au fost omise."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Notele și examenele acestei conexiuni sunt în alt orar. Continuă să le sincronizezi acolo sau elimină conexiunea împreună cu datele și conectează-te din nou."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Orarul de la școală nu are nicio oră. Verifică dacă ai ales clasa potrivită sau aplică-l totuși."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"Această școală trimite și un orar propriu, așa că nu poate intra în orarul tău. Conectează-o ca orar nou."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Școala a trimis mult mai puțin decât data trecută sau majoritatea datelor sunt noi, așa că nu s-a schimbat nimic. Verifică datele la școala ta înainte să le aplici totuși."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Orarul acestei conexiuni cu școala a fost șters. Conectează-te din nou ca să îl recuperezi."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula folosește fonturi, simboluri și biblioteci open-source. Notele lor de licență sunt afișate mai jos."</string>

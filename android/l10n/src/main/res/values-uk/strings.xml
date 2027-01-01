@@ -1315,6 +1315,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"Сервер університету надіслав порожню відповідь. Спробуйте пізніше."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"У розкладі для цього вибору немає занять."</string>
     <string name="mais_error_groupNeeded" formatted="false">"У цьому розкладі кілька груп. Спершу виберіть свою."</string>
+    <string name="mais_error_maintenance" formatted="false">"У MAIS зараз тривають технічні роботи. Спробуйте пізніше."</string>
     <string name="mais_error_noTimetable" formatted="false">"Цей університет не публікує розклад у MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"Університет надіслав вебсторінку замість календаря."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula не відкриває цю адресу."</string>
@@ -1330,6 +1331,18 @@
         <item quantity="many">"Не вдалося прочитати %1$d рядків, їх пропущено."</item>
         <item quantity="one">"Не вдалося прочитати %1$d рядок, його пропущено."</item>
         <item quantity="other">"Не вдалося прочитати %1$d рядка, їх пропущено."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="few">"Ще %1$d оцінки буде прочитано під час наступного оновлення."</item>
+        <item quantity="many">"Ще %1$d оцінок буде прочитано під час наступного оновлення."</item>
+        <item quantity="one">"Ще %1$d оцінку буде прочитано під час наступного оновлення."</item>
+        <item quantity="other">"Ще %1$d оцінки буде прочитано під час наступного оновлення."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="few">"%1$d предмети мають результат без літерної оцінки (наприклад, лише зараховано), тому їх немає серед оцінок."</item>
+        <item quantity="many">"%1$d предметів мають результат без літерної оцінки (наприклад, лише зараховано), тому їх немає серед оцінок."</item>
+        <item quantity="one">"%1$d предмет має результат без літерної оцінки (наприклад, лише зараховано), тому його немає серед оцінок."</item>
+        <item quantity="other">"%1$d предмета мають результат без літерної оцінки (наприклад, лише зараховано), тому їх немає серед оцінок."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Факультет"</string>
     <string name="mais_step_groups" formatted="false">"Групи"</string>
@@ -1778,7 +1791,9 @@
         <item quantity="one">"Пропущено %1$d подію іншої групи."</item>
         <item quantity="other">"Пропущено %1$d події інших груп."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Оцінки та іспити цього підключення вже в іншому розкладі. Синхронізуйте їх і далі там або видаліть підключення разом із даними й підключіть знову."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"У розкладі від закладу немає жодного уроку. Перевірте, чи вибрано правильний клас, або все одно застосуйте його."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"Цей заклад надсилає й власний розклад, тому його не можна додати до вашого розкладу. Підключіть його як новий розклад."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Заклад надіслав набагато менше, ніж минулого разу, або більшість даних нові, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте дані у своєму закладі."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Розклад цього підключення до закладу видалено. Підключіться знову, щоб повернути його."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula використовує шрифти, символи та бібліотеки з відкритим кодом. Їхні ліцензійні повідомлення наведено нижче."</string>

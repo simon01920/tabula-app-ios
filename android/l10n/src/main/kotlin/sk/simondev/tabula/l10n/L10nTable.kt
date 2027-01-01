@@ -58,6 +58,8 @@ object L10nTable {
         "import.review.count.subjects" to 0,
         "lesson.badge.tasks" to 0,
         "mais.notice.leftOut" to 0,
+        "mais.notice.waiting" to 0,
+        "mais.notice.withoutLetter" to 0,
         "onboarding.rotation.cycleLength.value" to 0,
         "probe.lessons %lld" to 0,
         "reminder.exam.inDays" to 0,
@@ -1216,6 +1218,7 @@ object L10nTable {
         m["mais.error.emptyAnswer"] = R.string.mais_error_emptyAnswer
         m["mais.error.emptyTimetable"] = R.string.mais_error_emptyTimetable
         m["mais.error.groupNeeded"] = R.string.mais_error_groupNeeded
+        m["mais.error.maintenance"] = R.string.mais_error_maintenance
         m["mais.error.noTimetable"] = R.string.mais_error_noTimetable
         m["mais.error.notACalendar"] = R.string.mais_error_notACalendar
         m["mais.error.notAllowed"] = R.string.mais_error_notAllowed
@@ -1227,6 +1230,8 @@ object L10nTable {
         m["mais.error.tooLarge"] = R.string.mais_error_tooLarge
         m["mais.error.unavailable"] = R.string.mais_error_unavailable
         m["mais.notice.leftOut"] = R.plurals.mais_notice_leftOut
+        m["mais.notice.waiting"] = R.plurals.mais_notice_waiting
+        m["mais.notice.withoutLetter"] = R.plurals.mais_notice_withoutLetter
         m["mais.step.faculty"] = R.string.mais_step_faculty
         m["mais.step.groups"] = R.string.mais_step_groups
         m["mais.step.programme"] = R.string.mais_step_programme
@@ -1326,11 +1331,11 @@ object L10nTable {
         m["onboarding.week.repeat.alternatingWeeks"] = R.string.onboarding_week_repeat_alternatingWeeks
         m["onboarding.week.repeat.alternatingWeeks.detail"] = R.string.onboarding_week_repeat_alternatingWeeks_detail
         m["onboarding.week.repeat.customCycle"] = R.string.onboarding_week_repeat_customCycle
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["onboarding.week.repeat.customCycle.detail"] = R.string.onboarding_week_repeat_customCycle_detail
         m["onboarding.week.repeat.none"] = R.string.onboarding_week_repeat_none
         m["onboarding.week.repeat.title"] = R.string.onboarding_week_repeat_title
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["onboarding.week.subtitle"] = R.string.onboarding_week_subtitle
         m["onboarding.week.title"] = R.string.onboarding_week_title
         m["onboarding.week.weekA"] = R.string.onboarding_week_weekA
@@ -1561,7 +1566,9 @@ object L10nTable {
         m["schedule.warning.supersededOverride"] = R.string.schedule_warning_supersededOverride
         m["schedule.warning.unknownOverride"] = R.string.schedule_warning_unknownOverride
         m["schoolSync.calendar.notice.otherGroups"] = R.plurals.schoolSync_calendar_notice_otherGroups
+        m["schoolSync.error.connectedElsewhere"] = R.string.schoolSync_error_connectedElsewhere
         m["schoolSync.error.noLessons"] = R.string.schoolSync_error_noLessons
+        m["schoolSync.error.ownTimetable"] = R.string.schoolSync_error_ownTimetable
         m["schoolSync.error.suspiciousAnswer"] = R.string.schoolSync_error_suspiciousAnswer
         m["schoolSync.error.timetableDeleted"] = R.string.schoolSync_error_timetableDeleted
         m["settings.about.acknowledgements.body2"] = R.string.settings_about_acknowledgements_body2
@@ -1726,13 +1733,13 @@ object L10nTable {
         m["settings.reminders.alarms.footer"] = R.string.settings_reminders_alarms_footer
         m["settings.reminders.alarms.toggle"] = R.string.settings_reminders_alarms_toggle
         m["settings.reminders.delivery.row"] = R.string.settings_reminders_delivery_row
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["settings.reminders.delivery.title"] = R.string.settings_reminders_delivery_title
         m["settings.reminders.kinds.title"] = R.string.settings_reminders_kinds_title
         m["settings.reminders.later"] = R.string.settings_reminders_later
         m["settings.reminders.quiet.footer"] = R.string.settings_reminders_quiet_footer
         m["settings.reminders.quiet.toggle"] = R.string.settings_reminders_quiet_toggle
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["settings.reminders.standard.detail"] = R.string.settings_reminders_standard_detail
         m["settings.reminders.standard.title"] = R.string.settings_reminders_standard_title
         m["settings.reminders.summary.on"] = R.plurals.settings_reminders_summary_on
@@ -2128,13 +2135,13 @@ object L10nTable {
         m["today.header.dayOver"] = R.string.today_header_dayOver
         m["today.header.first"] = R.string.today_header_first
         m["today.header.free"] = R.string.today_header_free
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["today.header.holiday"] = R.string.today_header_holiday
         m["today.header.next"] = R.string.today_header_next
         m["today.header.nextLesson"] = R.string.today_header_nextLesson
         m["today.header.nothingAhead"] = R.string.today_header_nothingAhead
         m["today.header.now"] = R.string.today_header_now
-    }
-    private fun part5(m: MutableMap<String, Int>) {
         m["today.header.startsIn"] = R.string.today_header_startsIn
         m["today.header.timeLeft"] = R.string.today_header_timeLeft
         m["today.header.tomorrow"] = R.string.today_header_tomorrow

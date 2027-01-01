@@ -1225,6 +1225,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"Az egyetem szervere üres választ küldött. Próbáld újra később."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Ehhez a választáshoz nincs óra az órarendben."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Ebben az órarendben több csoport van. Előbb válaszd ki a sajátodat."</string>
+    <string name="mais_error_maintenance" formatted="false">"A MAIS éppen karbantartás alatt áll. Próbáld újra később."</string>
     <string name="mais_error_noTimetable" formatted="false">"Ez az egyetem nem teszi közzé az órarendjét a MAIS-ban."</string>
     <string name="mais_error_notACalendar" formatted="false">"Az egyetem naptár helyett weboldalt küldött."</string>
     <string name="mais_error_notAllowed" formatted="false">"A Tabula nem nyitja meg ezt a címet."</string>
@@ -1237,7 +1238,15 @@
     <string name="mais_error_unavailable" formatted="false">"Az egyetem szervere most nem érhető el. Próbáld újra később."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d sort nem sikerült beolvasni, kimaradt."</item>
-        <item quantity="other">"%1$d sort nem sikerült beolvasni, kimaradtak."</item>
+        <item quantity="other">"%1$d sort nem sikerült beolvasni, kimaradt."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="one">"További %1$d jegy a következő frissítéskor töltődik be."</item>
+        <item quantity="other">"További %1$d jegy a következő frissítéskor töltődik be."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="one">"%1$d tárgy eredménye betűjegy nélküli (például csak teljesítve), ezért nincs a jegyek között."</item>
+        <item quantity="other">"%1$d tárgy eredménye betűjegy nélküli (például csak teljesítve), ezért nincs a jegyek között."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Kar"</string>
     <string name="mais_step_groups" formatted="false">"Csoportok"</string>
@@ -1640,7 +1649,9 @@
         <item quantity="one">"%1$d másik csoporthoz tartozó esemény kimaradt."</item>
         <item quantity="other">"%1$d másik csoporthoz tartozó esemény kimaradt."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Ennek a kapcsolatnak a jegyei és vizsgái egy másik órarendben vannak. Szinkronizáld őket továbbra is ott, vagy töröld a kapcsolatot az adatokkal együtt, és csatlakozz újra."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Az iskola órarendjében nincs egyetlen óra sem. Ellenőrizd, hogy a jó osztályt választottad-e, vagy alkalmazd mégis."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"Ez az iskola saját órarendet is küld, ezért nem kerülhet a te órarendedbe. Csatold új órarendként."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Az iskola sokkal kevesebbet küldött, mint legutóbb, vagy az adatok többsége új, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az adatokat az iskoládnál."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Ennek az iskolai kapcsolatnak az órarendje törölve lett. Csatlakozz újra, hogy visszakapd."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"A Tabula nyílt forráskódú betűtípusokat, szimbólumokat és programkönyvtárakat használ. A licencközleményeik alább találhatók."</string>

@@ -1315,6 +1315,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"Server univerzity poslal prázdnu odpoveď. Skúste to neskôr."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Rozvrh pre túto voľbu nemá žiadne hodiny."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Tento rozvrh má viac skupín. Najprv si vyberte svoju."</string>
+    <string name="mais_error_maintenance" formatted="false">"V systéme MAIS práve prebieha údržba. Skúste to neskôr."</string>
     <string name="mais_error_noTimetable" formatted="false">"Táto univerzita nezverejňuje rozvrh v MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"Univerzita poslala webovú stránku namiesto kalendára."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula túto adresu neotvára."</string>
@@ -1330,6 +1331,18 @@
         <item quantity="many">"%1$d riadka sa nedalo prečítať a bolo vynechaných."</item>
         <item quantity="one">"%1$d riadok sa nedal prečítať a bol vynechaný."</item>
         <item quantity="other">"%1$d riadkov sa nedalo prečítať a bolo vynechaných."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="few">"Ďalšie %1$d známky sa načítajú pri najbližšej aktualizácii."</item>
+        <item quantity="many">"Ďalšej %1$d známky sa načíta pri najbližšej aktualizácii."</item>
+        <item quantity="one">"Ďalšia %1$d známka sa načíta pri najbližšej aktualizácii."</item>
+        <item quantity="other">"Ďalších %1$d známok sa načíta pri najbližšej aktualizácii."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="few">"%1$d predmety majú výsledok bez známky (napríklad iba absolvovanie), preto nie sú medzi známkami."</item>
+        <item quantity="many">"%1$d predmetu má výsledok bez známky (napríklad iba absolvovanie), preto nie je medzi známkami."</item>
+        <item quantity="one">"%1$d predmet má výsledok bez známky (napríklad iba absolvovanie), preto nie je medzi známkami."</item>
+        <item quantity="other">"%1$d predmetov má výsledok bez známky (napríklad iba absolvovanie), preto nie je medzi známkami."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Fakulta"</string>
     <string name="mais_step_groups" formatted="false">"Skupiny"</string>
@@ -1778,7 +1791,9 @@
         <item quantity="one">"%1$d udalosť inej skupiny bola vynechaná."</item>
         <item quantity="other">"%1$d udalostí iných skupín bolo vynechaných."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Známky a termíny z tohto pripojenia sú v inom rozvrhu. Synchronizujte ich ďalej tam alebo pripojenie odstráňte aj s údajmi a pripojte ho znova."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Rozvrh zo školy nemá žiadne hodiny. Skontrolujte, či ste vybrali správnu triedu, alebo ho aj tak použite."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"Táto škola posiela aj vlastný rozvrh, preto sa nedá pridať do vášho rozvrhu. Pripojte ju ako nový rozvrh."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Škola poslala oveľa menej ako minule alebo je väčšina údajov nová, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje vo svojej škole."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Rozvrh tohto prepojenia so školou bol vymazaný. Ak ho chcete späť, pripojte sa znova."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula používa písma, symboly a knižnice s otvoreným zdrojovým kódom. Ich licenčné oznámenia sú uvedené nižšie."</string>

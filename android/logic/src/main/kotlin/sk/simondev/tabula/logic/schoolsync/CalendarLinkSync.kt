@@ -48,7 +48,7 @@ val MutationError.schoolSyncResult: CalendarLinkApply
     get() = when ((this as? MutationError.SchoolSync)?.error) {
         SchoolSyncError.SuspiciousAnswer, SchoolSyncError.NoLessons -> CalendarLinkApply.suspicious   // both: confirm to apply
         SchoolSyncError.TimetableDeleted -> CalendarLinkApply.timetableDeleted
-        null -> CalendarLinkApply.refused
+        SchoolSyncError.OwnTimetable, SchoolSyncError.ConnectedElsewhere, null -> CalendarLinkApply.refused
     }
 
 /** A much smaller answer, waiting for Apply Anyway (memory only; kept until the user answers). [previous]: the planner's. */

@@ -1225,6 +1225,7 @@
     <string name="mais_error_emptyAnswer" formatted="false">"Le serveur de l’université a envoyé une réponse vide. Réessayez plus tard."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"L’emploi du temps de ce choix ne contient aucun cours."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Cet emploi du temps comporte plusieurs groupes. Choisissez d’abord le vôtre."</string>
+    <string name="mais_error_maintenance" formatted="false">"MAIS est en maintenance. Réessayez plus tard."</string>
     <string name="mais_error_noTimetable" formatted="false">"Cette université ne publie pas son emploi du temps dans MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"L’université a envoyé une page web au lieu d’un calendrier."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula n’ouvre pas cette adresse."</string>
@@ -1238,6 +1239,14 @@
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d ligne n’a pas pu être lue et a été ignorée."</item>
         <item quantity="other">"%1$d lignes n’ont pas pu être lues et ont été ignorées."</item>
+    </plurals>
+    <plurals name="mais_notice_waiting">
+        <item quantity="one">"%1$d autre note sera lue à la prochaine actualisation."</item>
+        <item quantity="other">"%1$d autres notes seront lues à la prochaine actualisation."</item>
+    </plurals>
+    <plurals name="mais_notice_withoutLetter">
+        <item quantity="one">"%1$d matière a un résultat sans note en lettre (par exemple, seulement validée) : elle ne figure donc pas parmi vos notes."</item>
+        <item quantity="other">"%1$d matières ont un résultat sans note en lettre (par exemple, seulement validées) : elles ne figurent donc pas parmi vos notes."</item>
     </plurals>
     <string name="mais_step_faculty" formatted="false">"Faculté"</string>
     <string name="mais_step_groups" formatted="false">"Groupes"</string>
@@ -1640,7 +1649,9 @@
         <item quantity="one">"%1$d événement d’un autre groupe a été ignoré."</item>
         <item quantity="other">"%1$d événements d’autres groupes ont été ignorés."</item>
     </plurals>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Les notes et examens de cette connexion sont dans un autre emploi du temps. Continuez à les synchroniser là-bas, ou supprimez la connexion avec ses données et reconnectez-la."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"L’emploi du temps de l’école ne contient aucun cours. Vérifie que tu as choisi la bonne classe, ou applique-le quand même."</string>
+    <string name="schoolSync_error_ownTimetable" formatted="false">"Cet établissement envoie aussi son propre emploi du temps : il ne peut donc pas aller dans le vôtre. Connectez-le comme nouvel emploi du temps."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifie les données de ton école avant de les appliquer quand même."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"L’emploi du temps de cette connexion à l’école a été supprimé. Reconnecte-toi pour le récupérer."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula utilise des polices, des symboles et des bibliothèques open source. Leurs mentions de licence figurent ci-dessous."</string>
