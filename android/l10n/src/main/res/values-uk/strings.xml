@@ -91,6 +91,12 @@
     <string name="absences_summary_missed" formatted="false">"Пропущені заняття"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Власний ліміт для цього предмета"</string>
     <string name="absences_summary_remove" formatted="false">"Видалити"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula читає з твого університету лише фіксований список сторінок. Цього запиту в ньому немає, тому нічого не надіслано."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Твій вхід до університетської системи завершився. Увійди ще раз."</string>
+    <string name="ais_error_unavailable" formatted="false">"Система твого університету зараз не відповідає. Спробуй пізніше."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Система твого університету відповіла так, як Tabula ще не знає. Нічого не змінено."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Деякі заняття бувають лише в непарні або парні тижні. Вибери, який тиждень непарний."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Ти увійшов як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійди з правильним обліковим записом або підключи нове навчання як новий розклад."</string>
     <string name="alarm_button_done" formatted="false">"Готово"</string>
     <string name="alarm_button_snooze" formatted="false">"Відкласти"</string>
     <string name="alarm_button_stop" formatted="false">"Зупинити"</string>
@@ -159,6 +165,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Запис зупинено через переривання, наприклад дзвінок."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Запис зупинено після досягнення ліміту 10 хвилин."</string>
     <string name="attachments_voice_title" formatted="false">"Голосова нотатка"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"Усі групи"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"Зараз у календарі немає занять чи іспитів. Спробуйте пізніше."</string>
+    <string name="calendarLink_connect_footer" formatted="false">"Посилання зберігається лише на цьому пристрої, ніколи в резервних копіях чи на Google Диску."</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"Ваші інші пристрої отримують заняття через Google Диск, але не посилання."</string>
+    <string name="calendarLink_connect_from" formatted="false">"Джерело"</string>
+    <string name="calendarLink_connect_group" formatted="false">"Група"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"Календар називає групи. Виберіть свою, щоб пропустити заняття інших."</string>
+    <string name="calendarLink_error_keychain" formatted="false">"Tabula не вдалося зберегти посилання на цьому пристрої. Нічого не змінено."</string>
+    <string name="calendarLink_error_save" formatted="false">"Заняття додано, але Tabula не вдалося зберегти посилання, тому вони не оновлюватимуться."</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"Відкрийте candle.fmph.uniba.sk/kruzky і знайдіть свою навчальну групу."</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"Календар групи — це її адреса з «.ics» у кінці, наприклад candle.fmph.uniba.sk/kruzky/1BIN.ics."</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"Відкрийте timetable.fit.cvut.cz/new."</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"Торкніться значка календаря й скопіюйте посилання."</string>
+    <string name="calendarLink_guide_help" formatted="false">"Сторінка довідки"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"Ця система може відхиляти запити, що надходять не з браузера. Якщо Tabula не може завантажити посилання, відкрийте його у браузері, збережіть файл та імпортуйте його через «Файл календаря (.ics)»."</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"В інформаційній системі відкрийте «Kalendář»."</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"Відкрийте «Nastavení synchronizace» і скопіюйте адресу. Включено лише ті шари календаря, які у вас показано."</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"У старішому Neptun: «Oktatás» › «Órarend» › «Naptár Export»."</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"Увійдіть у Neptun і відкрийте «Naptár» (англійською «Calendar»)."</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"Відкрийте «Naptár kezelése» (англійською «Download calendar»)."</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"Торкніться «Feliratkozási link másolása» (англійською «Copy subscription link»)."</string>
+    <string name="calendarLink_guide_others" formatted="false">"Над іншими країнами працюємо."</string>
+    <string name="calendarLink_guide_paste" formatted="false">"Потім поверніться й вставте посилання сюди."</string>
+    <string name="calendarLink_guide_search" formatted="false">"Університет або система"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"Ця система може відхиляти запити, що надходять не з браузера. Якщо Tabula не може завантажити посилання, відкрийте його у браузері, збережіть файл та імпортуйте його через «Файл календаря (.ics)»."</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"Увійдіть у SIS і відкрийте «Rozvrh NG»."</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"У розділі «Můj rozvrh» відкрийте вкладку «Export» і ввімкніть експорт."</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"Скопіюйте посилання, що з’явиться."</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"Увійдіть на портал IS/STAG свого університету."</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"На титульній сторінці відкрийте застосунок «Rozcestník»."</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"Відкрийте посилання на свій календар і скопіюйте його. У ньому розклад і дати іспитів."</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"Крок %1$d: %2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"Знайдіть свій університет"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"Це посилання показує лише найближчі тижні; Tabula зберігає заняття, які вже минули. Ці кроки перевірено в PANS Chełm і Vistula; в інших університетах з USOS меню зазвичай таке саме."</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"Увійдіть у USOSweb і відкрийте «Mój USOSweb»."</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"Відкрийте «Plan zajęć» і торкніться «eksportuj»."</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"Скопіюйте посилання."</string>
+    <string name="calendarLink_keep_footer" formatted="false">"Tabula зберігає це посилання на цьому пристрої і перевіряє зміни. Ваші власні зміни, завдання й відвідування залишаться."</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"Оновлювати автоматично"</string>
+    <string name="calendarLink_problem_download" formatted="false">"Не вдалося завантажити календар."</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"Посилання більше не працює. Ваші заняття залишаються. Отримайте нове посилання в університеті й торкніться «Замінити посилання»."</string>
+    <string name="calendarLink_problem_refused" formatted="false">"Не вдалося зберегти новий календар у розкладі. Нічого не змінено."</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"Розклад цього посилання видалено. Видаліть підключення, а потім додайте посилання знову."</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"Календар більший за 5 МБ, тому його не завантажено."</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"Посилання не повернуло календар."</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Видалити заняття"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"Залишити заняття"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula забуде посилання, але в університеті воно й далі працюватиме; якщо університет дозволяє, його можна вимкнути там. Заняття з нього можуть залишитися звичайними заняттями або бути видалені. Те, що ви додали самі, залишиться."</string>
+    <string name="calendarLink_remove_title" formatted="false">"Видалити посилання на календар?"</string>
+    <string name="calendarLink_settings_add" formatted="false">"Додати посилання на календар"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"Додайте один раз посилання на календар свого університету, і Tabula оновлюватиме ваш розклад та іспити."</string>
+    <string name="calendarLink_settings_footer" formatted="false">"Tabula перевіряє посилання, коли ви відкриваєте застосунок, і час від часу у фоновому режимі. Ваші власні зміни, завдання й відвідування залишаться."</string>
+    <string name="calendarLink_settings_paused" formatted="false">"Автоматичні оновлення призупинено після трьох невдалих спроб. Торкніться «Оновити зараз», щоб спробувати знову."</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"Оновити зараз"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"Видалити підключення…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"Замінити посилання…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"Останнє оновлення"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s о %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"Усе одно застосувати"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"Не зараз"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"Застосувати новий календар?"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"Урок закінчується раніше, ніж починається."</string>
     <string name="conflict_missingSubject" formatted="false">"В уроку немає предмета."</string>
     <plurals name="conflict_overlap">
@@ -599,6 +666,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Збережено з попередженнями"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPage просить додаткову перевірку. Один раз увійдіть на сторінці EduPage свого закладу, а потім спробуйте знову."</string>
+    <string name="edupage_error_classNotFound" formatted="false">"Цього класу вже немає в розкладі закладу. Виберіть свій клас знову."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"Групи вашого класу в закладі змінилися. Виберіть свої групи знову."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Введіть назву свого закладу в EduPage, наприклад myschool з адреси myschool.edupage.org."</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"Жоден заклад в EduPage не має такої назви. Перевірте написання."</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"Вхід не підтверджено вчасно. Спробуйте знову."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"Ви вийшли з EduPage. Увійдіть знову."</string>
+    <string name="edupage_error_tooLarge" formatted="false">"Відповідь від EduPage завелика для імпорту."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage надіслала відповідь, яку Tabula не може прочитати. Спробуйте пізніше або імпортуйте фото розкладу."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage надіслала дані іншого учня, тому нічого не збережено. Спробуйте знову."</string>
+    <string name="edupage_error_wrongName" formatted="false">"EduPage не знає цього імені в цьому закладі."</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"Пароль неправильний."</string>
     <string name="entityType_absence" formatted="false">"Пропущене заняття"</string>
     <string name="entityType_bellSchedule" formatted="false">"Розклад дзвінків"</string>
     <string name="entityType_calendarBreak" formatted="false">"Канікули"</string>
@@ -1114,6 +1193,32 @@
     <string name="liveActivity_exam_finished" formatted="false">"Іспит завершено"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"Триває"</string>
     <string name="liveActivity_exam_today" formatted="false">"Сьогодні іспит"</string>
+    <string name="mais_error_choiceGone" formatted="false">"Збережений вибір більше не пропонується. Виберіть знову."</string>
+    <string name="mais_error_damaged" formatted="false">"Календар від університету пошкоджений."</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"Сервер університету надіслав порожню відповідь. Спробуйте пізніше."</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"У розкладі для цього вибору немає занять."</string>
+    <string name="mais_error_groupNeeded" formatted="false">"У цьому розкладі кілька груп. Спершу виберіть свою."</string>
+    <string name="mais_error_noTimetable" formatted="false">"Цей університет не публікує розклад у MAIS."</string>
+    <string name="mais_error_notACalendar" formatted="false">"Університет надіслав вебсторінку замість календаря."</string>
+    <string name="mais_error_notAllowed" formatted="false">"Tabula не відкриває цю адресу."</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"Tabula поки не вміє читати цю сторінку MAIS."</string>
+    <string name="mais_error_notYourData" formatted="false">"На сторінці не видно, що вона ваша, тому Tabula її не прочитала."</string>
+    <string name="mais_error_nothingOffered" formatted="false">"Тут поки нічого вибрати."</string>
+    <string name="mais_error_pageChanged" formatted="false">"Сторінка MAIS виглядає інакше, ніж її знає Tabula. Можливо, її змінило оновлення."</string>
+    <string name="mais_error_sessionExpired" formatted="false">"Вхід до MAIS завершився. Увійдіть знову."</string>
+    <string name="mais_error_tooLarge" formatted="false">"Відповідь університету завелика."</string>
+    <string name="mais_error_unavailable" formatted="false">"Сервер університету зараз недоступний. Спробуйте пізніше."</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="few">"Не вдалося прочитати %1$d рядки, їх пропущено."</item>
+        <item quantity="many">"Не вдалося прочитати %1$d рядків, їх пропущено."</item>
+        <item quantity="one">"Не вдалося прочитати %1$d рядок, його пропущено."</item>
+        <item quantity="other">"Не вдалося прочитати %1$d рядка, їх пропущено."</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"Факультет"</string>
+    <string name="mais_step_groups" formatted="false">"Групи"</string>
+    <string name="mais_step_programme" formatted="false">"Освітня програма"</string>
+    <string name="mais_step_term" formatted="false">"Семестр"</string>
+    <string name="mais_step_year" formatted="false">"Курс"</string>
     <string name="now_marker" formatted="false">"Зараз"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Не вести облік пропусків"</string>
     <string name="onboarding_absences_header" formatted="false">"Пропущені заняття"</string>
@@ -1550,6 +1655,15 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Урок виходить за межі останнього уроку дня й був скорочений."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Іншу зміну на цей день замінює ця."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ця зміна походить із новішої версії Tabula й ігнорується."</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="few">"Пропущено %1$d події інших груп."</item>
+        <item quantity="many">"Пропущено %1$d подій інших груп."</item>
+        <item quantity="one">"Пропущено %1$d подію іншої групи."</item>
+        <item quantity="other">"Пропущено %1$d події інших груп."</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"У розкладі від закладу немає жодного уроку. Перевірте, чи вибрано правильний клас, або все одно застосуйте його."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Заклад надіслав набагато менше, ніж минулого разу, або більшість даних нові, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте дані у своєму закладі."</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"Розклад цього підключення до закладу видалено. Підключіться знову, щоб повернути його."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula використовує шрифти, символи та бібліотеки з відкритим кодом. Їхні ліцензійні повідомлення наведено нижче."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula не містить сторонніх бібліотек."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"Дати канікул містять інформацію з [OpenHolidays](https://www.openholidaysapi.org), доступну за ліцензією [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Інші свята взято з [Nager.Date](https://date.nager.at) (ліцензія MIT)."</string>
@@ -1751,6 +1865,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"Доставляється негайно й може пробитися крізь режим «Не турбувати», якщо дозволити це для пріоритетних сповіщень Tabula в Налаштуваннях Android."</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"Пріоритетне"</string>
     <string name="settings_reminders_title" formatted="false">"Нагадування"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"Підключення до закладу"</string>
     <string name="settings_schooltype_title" formatted="false">"Тип школи"</string>
     <string name="settings_section_general" formatted="false">"Загальні"</string>
     <string name="settings_section_notifications" formatted="false">"Сповіщення"</string>

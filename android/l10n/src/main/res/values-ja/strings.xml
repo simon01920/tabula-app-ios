@@ -76,6 +76,12 @@
     <string name="absences_summary_missed" formatted="false">"欠席した授業"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"この科目だけの上限"</string>
     <string name="absences_summary_remove" formatted="false">"削除"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula は大学から決められたページだけを読み込みます。このリクエストはその一覧にないため、何も送信していません。"</string>
+    <string name="ais_error_sessionExpired" formatted="false">"大学システムへのサインインが切れました。もう一度サインインしてください。"</string>
+    <string name="ais_error_unavailable" formatted="false">"大学のシステムが現在応答していません。あとでもう一度お試しください。"</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"大学のシステムから Tabula がまだ知らない形式の応答がありました。何も変更していません。"</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"奇数週または偶数週だけの授業があります。どの週が奇数週か選んでください。"</string>
+    <string name="ais_error_wrongPerson" formatted="false">"この接続とは別の学生、または別の課程でサインインしています。何も取り込んでいません。正しいアカウントでサインインするか、新しい課程を新しい時間割として接続してください。"</string>
     <string name="alarm_button_done" formatted="false">"完了"</string>
     <string name="alarm_button_snooze" formatted="false">"スヌーズ"</string>
     <string name="alarm_button_stop" formatted="false">"停止"</string>
@@ -144,6 +150,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"電話などの割り込みにより録音を停止しました。"</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"10分の上限に達したため録音を停止しました。"</string>
     <string name="attachments_voice_title" formatted="false">"ボイスメモ"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"すべてのグループ"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"現在、このカレンダーには授業も試験もありません。後でもう一度お試しください。"</string>
+    <string name="calendarLink_connect_footer" formatted="false">"リンクはこのデバイスにのみ保存され、バックアップやGoogleドライブには保存されません。"</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"ほかのデバイスにはGoogleドライブで授業が届きますが、リンクは届きません。"</string>
+    <string name="calendarLink_connect_from" formatted="false">"取得元"</string>
+    <string name="calendarLink_connect_group" formatted="false">"グループ"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"このカレンダーにはグループがあります。自分のグループを選ぶと、ほかのグループの授業は除かれます。"</string>
+    <string name="calendarLink_error_keychain" formatted="false">"このデバイスにリンクを保存できませんでした。何も変更されていません。"</string>
+    <string name="calendarLink_error_save" formatted="false">"授業は追加されましたが、リンクを保存できなかったため、更新されません。"</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"candle.fmph.uniba.sk/kruzky を開き、自分の学習グループを探します。"</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"グループのカレンダーは、そのアドレスの末尾に「.ics」を付けたものです。例：candle.fmph.uniba.sk/kruzky/1BIN.ics"</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"timetable.fit.cvut.cz/new を開きます。"</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"カレンダーのアイコンをタップし、リンクをコピーします。"</string>
+    <string name="calendarLink_guide_help" formatted="false">"ヘルプページ"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"このシステムは、Webブラウザ以外からの要求を拒否することがあります。Tabulaでリンクを読み込めない場合は、ブラウザで開いてファイルを保存し、「カレンダーファイル（.ics）」で読み込んでください。"</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"情報システムで「Kalendář」を開きます。"</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"「Nastavení synchronizace」を開き、アドレスをコピーします。表示しているカレンダーレイヤーだけが含まれます。"</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"以前のNeptunでは：「Oktatás」›「Órarend」›「Naptár Export」"</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"Neptunにサインインし、「Naptár」（英語では「Calendar」）を開きます。"</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"「Naptár kezelése」（英語では「Download calendar」）を開きます。"</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"「Feliratkozási link másolása」（英語では「Copy subscription link」）をタップします。"</string>
+    <string name="calendarLink_guide_others" formatted="false">"ほかの国にも対応予定です。"</string>
+    <string name="calendarLink_guide_paste" formatted="false">"その後ここに戻り、リンクを貼り付けてください。"</string>
+    <string name="calendarLink_guide_search" formatted="false">"大学またはシステム"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"このシステムは、Webブラウザ以外からの要求を拒否することがあります。Tabulaでリンクを読み込めない場合は、ブラウザで開いてファイルを保存し、「カレンダーファイル（.ics）」で読み込んでください。"</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"SISにサインインし、「Rozvrh NG」を開きます。"</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"「Můj rozvrh」で「Export」タブを開き、エクスポートをオンにします。"</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"表示されたリンクをコピーします。"</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"大学のIS/STAGポータルにサインインします。"</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"タイトルページで「Rozcestník」アプリを開きます。"</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"カレンダーへのリンクを開いてコピーします。時間割と試験日が含まれます。"</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"ステップ%1$d：%2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"大学を探す"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"このリンクには今後数週間の分だけが表示されます。終わった授業はTabulaに残ります。この手順はPANS ChełmとVistulaで確認済みで、ほかのUSOS採用大学でもメニューは通常同じです。"</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"USOSwebにサインインし、「Mój USOSweb」を開きます。"</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"「Plan zajęć」を開き、「eksportuj」をタップします。"</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"リンクをコピーします。"</string>
+    <string name="calendarLink_keep_footer" formatted="false">"Tabulaはこのリンクをこのデバイスに保存し、変更を確認します。自分で加えた変更、課題、出欠はそのまま残ります。"</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"最新の状態に保つ"</string>
+    <string name="calendarLink_problem_download" formatted="false">"カレンダーを読み込めませんでした。"</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"このリンクは使えなくなりました。授業はそのまま残ります。大学から新しいリンクを取得し、「リンクを置き換える」をタップしてください。"</string>
+    <string name="calendarLink_problem_refused" formatted="false">"新しいカレンダーを時間割に保存できませんでした。何も変更されていません。"</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"このリンクの時間割は削除されました。連携を解除してから、もう一度リンクを追加してください。"</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"カレンダーが5 MBを超えているため、読み込みませんでした。"</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"リンクからカレンダーが返されませんでした。"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"授業を削除"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"授業を残す"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabulaはリンクを忘れますが、大学側ではリンクは引き続き有効です。大学が許可している場合は、大学側で無効にできます。リンクから取り込んだ授業は通常の授業として残すことも、削除することもできます。自分で追加したものは残ります。"</string>
+    <string name="calendarLink_remove_title" formatted="false">"カレンダーリンクを削除しますか？"</string>
+    <string name="calendarLink_settings_add" formatted="false">"カレンダーリンクを追加"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"大学のカレンダーリンクを一度追加すれば、Tabulaが時間割と試験を最新の状態に保ちます。"</string>
+    <string name="calendarLink_settings_footer" formatted="false">"Tabulaはアプリを開いたときと、ときどきバックグラウンドでリンクを確認します。自分で加えた変更、課題、出欠はそのまま残ります。"</string>
+    <string name="calendarLink_settings_paused" formatted="false">"3回続けて失敗したため、自動更新を一時停止しています。「今すぐ更新」をタップすると再試行します。"</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"今すぐ更新"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"連携を解除…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"リンクを置き換える…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"最終更新"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"それでも適用"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"今はしない"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"新しいカレンダーを適用しますか？"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"終了時刻が開始時刻より前の授業があります。"</string>
     <string name="conflict_missingSubject" formatted="false">"科目が未設定の授業があります。"</string>
     <plurals name="conflict_overlap">
@@ -530,6 +597,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s：%2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"警告付きで保存しました"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPageが追加の確認を求めています。学校のEduPageページで一度サインインしてから、もう一度試してください。"</string>
+    <string name="edupage_error_classNotFound" formatted="false">"このクラスは学校の時間割にもうありません。クラスをもう一度選んでください。"</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"学校でクラスのグループが変わりました。グループをもう一度選んでください。"</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"学校のEduPage名を入力してください（例：myschool.edupage.orgのmyschool）。"</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"この名前のEduPage校はありません。つづりを確認してください。"</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"サインインが時間内に確認されませんでした。もう一度試してください。"</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"EduPageからサインアウトされました。もう一度サインインしてください。"</string>
+    <string name="edupage_error_tooLarge" formatted="false">"EduPageからの応答が大きすぎて読み込めません。"</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPageからTabulaが読み取れない応答が届きました。後でもう一度試すか、時間割の写真を読み込んでください。"</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPageから別の生徒のデータが届いたため、何も保存されませんでした。もう一度試してください。"</string>
+    <string name="edupage_error_wrongName" formatted="false">"この学校のEduPageにこの名前は登録されていません。"</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"パスワードが正しくありません。"</string>
     <string name="entityType_absence" formatted="false">"欠席した授業"</string>
     <string name="entityType_bellSchedule" formatted="false">"時限表"</string>
     <string name="entityType_calendarBreak" formatted="false">"休暇"</string>
@@ -988,6 +1067,29 @@
     <string name="liveActivity_exam_finished" formatted="false">"試験終了"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"実施中"</string>
     <string name="liveActivity_exam_today" formatted="false">"今日は試験"</string>
+    <string name="mais_error_choiceGone" formatted="false">"保存した選択はもう提供されていません。もう一度選んでください。"</string>
+    <string name="mais_error_damaged" formatted="false">"大学のカレンダーが破損しています。"</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"大学のサーバーから空の応答が返されました。あとでもう一度お試しください。"</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"この選択の時間割には授業がありません。"</string>
+    <string name="mais_error_groupNeeded" formatted="false">"この時間割には複数のグループがあります。先に自分のグループを選んでください。"</string>
+    <string name="mais_error_noTimetable" formatted="false">"この大学は MAIS で時間割を公開していません。"</string>
+    <string name="mais_error_notACalendar" formatted="false">"大学からカレンダーではなく Web ページが送られました。"</string>
+    <string name="mais_error_notAllowed" formatted="false">"Tabula はこのアドレスを開きません。"</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"Tabula はこの MAIS ページをまだ読み取れません。"</string>
+    <string name="mais_error_notYourData" formatted="false">"このページがあなたのものだと確認できないため、Tabula は読み取りませんでした。"</string>
+    <string name="mais_error_nothingOffered" formatted="false">"ここにはまだ選べる項目がありません。"</string>
+    <string name="mais_error_pageChanged" formatted="false">"MAIS のページが Tabula の知っている形と異なります。アップデートで変更された可能性があります。"</string>
+    <string name="mais_error_sessionExpired" formatted="false">"MAIS のサインインが終了しました。もう一度サインインしてください。"</string>
+    <string name="mais_error_tooLarge" formatted="false">"大学からの応答が大きすぎます。"</string>
+    <string name="mais_error_unavailable" formatted="false">"大学のサーバーは現在利用できません。あとでもう一度お試しください。"</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="other">"読み取れなかった %1$d 行を除外しました。"</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"学部"</string>
+    <string name="mais_step_groups" formatted="false">"グループ"</string>
+    <string name="mais_step_programme" formatted="false">"専攻"</string>
+    <string name="mais_step_term" formatted="false">"学期"</string>
+    <string name="mais_step_year" formatted="false">"学年"</string>
     <string name="now_marker" formatted="false">"今"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"欠席を記録しない"</string>
     <string name="onboarding_absences_header" formatted="false">"欠席した授業"</string>
@@ -1358,6 +1460,12 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"その日の最後の時限を超える授業があり、短縮されました。"</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"この日の別の変更に置き換えられます。"</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"この変更は新しいバージョンのTabulaのもので、無視されます。"</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="other">"ほかのグループの予定 %1$d 件を除外しました。"</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"学校の時間割に授業がありません。正しいクラスを選んだか確認するか、このまま適用してください。"</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"学校から届いた内容が前回よりかなり少ないか、ほとんどが新しいため、何も変更していません。それでも適用する前に、学校のデータを確認してください。"</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"この学校連携の時間割は削除されました。元に戻すには、もう一度接続してください。"</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabulaはオープンソースのフォント、記号、ライブラリを使用しています。ライセンス表示は以下のとおりです。"</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabulaは他社製のライブラリを含んでいません。"</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"休みの日付には[OpenHolidays](https://www.openholidaysapi.org)の情報が含まれ、[Open Database License（ODbL）1.0](https://opendatacommons.org/licenses/odbl/1-0/)のもとで提供されています。その他の祝日は[Nager.Date](https://date.nager.at)（MITライセンス）の情報です。"</string>
@@ -1544,6 +1652,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"すぐに配信され、Androidの設定でTabulaの優先通知に許可していれば、サイレント モードを通り抜けて届きます。"</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"優先"</string>
     <string name="settings_reminders_title" formatted="false">"リマインダー"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"学校との連携"</string>
     <string name="settings_schooltype_title" formatted="false">"学校の種類"</string>
     <string name="settings_section_general" formatted="false">"一般"</string>
     <string name="settings_section_notifications" formatted="false">"通知"</string>

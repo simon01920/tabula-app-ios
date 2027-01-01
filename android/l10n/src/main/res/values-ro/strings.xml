@@ -86,6 +86,12 @@
     <string name="absences_summary_missed" formatted="false">"Ore pierdute"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Limită proprie pentru această materie"</string>
     <string name="absences_summary_remove" formatted="false">"Elimină"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula citește de la universitatea ta doar o listă fixă de pagini. Această cerere nu este pe ea, așa că nu s-a trimis nimic."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Conectarea ta la sistemul universității a expirat. Conectează-te din nou."</string>
+    <string name="ais_error_unavailable" formatted="false">"Sistemul universității tale nu răspunde acum. Încearcă din nou mai târziu."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Sistemul universității tale a răspuns într-un mod pe care Tabula nu îl cunoaște încă. Nu s-a schimbat nimic."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Unele ore au loc doar în săptămânile impare sau pare. Alege care săptămână este impară."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Ești conectat ca alt student sau la alt program de studii decât această conexiune. Nu s-a importat nimic. Conectează-te cu contul corect sau adaugă noul program ca orar nou."</string>
     <string name="alarm_button_done" formatted="false">"Gata"</string>
     <string name="alarm_button_snooze" formatted="false">"Amână"</string>
     <string name="alarm_button_stop" formatted="false">"Oprește"</string>
@@ -154,6 +160,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Înregistrarea s-a oprit din cauza unei întreruperi, de exemplu un apel."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Înregistrarea s-a oprit la limita de 10 minute."</string>
     <string name="attachments_voice_title" formatted="false">"Notă vocală"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"Toate grupele"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"Calendarul nu are acum ore sau examene. Încearcă mai târziu."</string>
+    <string name="calendarLink_connect_footer" formatted="false">"Linkul este păstrat doar pe acest dispozitiv, niciodată în copii de rezervă sau în Google Drive."</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"Celelalte dispozitive primesc orele prin Google Drive, dar nu și linkul."</string>
+    <string name="calendarLink_connect_from" formatted="false">"Sursă"</string>
+    <string name="calendarLink_connect_group" formatted="false">"Grupă"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"Calendarul numește grupe. Alege-o pe a ta ca să fie lăsate deoparte orele celorlalți."</string>
+    <string name="calendarLink_error_keychain" formatted="false">"Tabula nu a putut păstra linkul pe acest dispozitiv. Nu s-a schimbat nimic."</string>
+    <string name="calendarLink_error_save" formatted="false">"Orele au fost adăugate, dar Tabula nu a putut păstra linkul, așa că nu vor fi actualizate."</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"Deschide candle.fmph.uniba.sk/kruzky și găsește-ți grupa de studiu."</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"Calendarul grupei este adresa ei cu „.ics” la final, de exemplu candle.fmph.uniba.sk/kruzky/1BIN.ics."</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"Deschide timetable.fit.cvut.cz/new."</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"Atinge pictograma calendarului și copiază linkul."</string>
+    <string name="calendarLink_guide_help" formatted="false">"Pagina de ajutor"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"Acest sistem poate refuza cererile care nu vin dintr-un browser web. Dacă Tabula nu poate încărca linkul, deschide-l în browser, salvează fișierul și importă-l cu Fișier de calendar (.ics)."</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"În sistemul informațional, deschide „Kalendář”."</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"Deschide „Nastavení synchronizace” și copiază adresa. Sunt incluse doar straturile de calendar pe care le afișezi."</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"În Neptun-ul mai vechi: „Oktatás” › „Órarend” › „Naptár Export”."</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"Conectează-te la Neptun și deschide „Naptár” (în engleză „Calendar”)."</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"Deschide „Naptár kezelése” (în engleză „Download calendar”)."</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"Atinge „Feliratkozási link másolása” (în engleză „Copy subscription link”)."</string>
+    <string name="calendarLink_guide_others" formatted="false">"Lucrăm la alte țări."</string>
+    <string name="calendarLink_guide_paste" formatted="false">"Apoi revino și lipește linkul aici."</string>
+    <string name="calendarLink_guide_search" formatted="false">"Universitate sau sistem"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"Acest sistem poate refuza cererile care nu vin dintr-un browser web. Dacă Tabula nu poate încărca linkul, deschide-l în browser, salvează fișierul și importă-l cu Fișier de calendar (.ics)."</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"Conectează-te la SIS și deschide „Rozvrh NG”."</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"În „Můj rozvrh”, deschide fila „Export” și activează exportul."</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"Copiază linkul care apare."</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"Conectează-te la portalul IS/STAG al universității tale."</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"Pe pagina de titlu, deschide aplicația „Rozcestník”."</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"Deschide linkul către calendarul tău și copiază-l. Conține orarul și datele examenelor."</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"Pasul %1$d: %2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"Găsește-ți universitatea"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"Acest link arată doar săptămânile următoare; Tabula păstrează orele care au trecut. Pașii au fost verificați la PANS Chełm și Vistula; la alte universități cu USOS meniul este de obicei același."</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"Conectează-te la USOSweb și deschide „Mój USOSweb”."</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"Deschide „Plan zajęć” și atinge „eksportuj”."</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"Copiază linkul."</string>
+    <string name="calendarLink_keep_footer" formatted="false">"Tabula păstrează acest link pe acest dispozitiv și verifică modificările. Modificările tale, temele și prezențele rămân."</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"Ține la zi"</string>
+    <string name="calendarLink_problem_download" formatted="false">"Calendarul nu a putut fi încărcat."</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"Linkul nu mai funcționează. Orele tale rămân. Ia un link nou de la universitate și atinge Înlocuiește linkul."</string>
+    <string name="calendarLink_problem_refused" formatted="false">"Noul calendar nu a putut fi salvat în orar. Nu s-a schimbat nimic."</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"Orarul acestui link a fost șters. Elimină conexiunea, apoi adaugă linkul din nou."</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"Calendarul are peste 5 MB, așa că nu a fost încărcat."</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"Linkul nu a returnat un calendar."</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Șterge orele"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"Păstrează orele"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula uită linkul, dar el funcționează în continuare la universitate; dacă universitatea permite, îl poți dezactiva acolo. Orele din el pot rămâne ca ore obișnuite sau pot fi șterse. Ce ai adăugat tu rămâne."</string>
+    <string name="calendarLink_remove_title" formatted="false">"Elimini linkul de calendar?"</string>
+    <string name="calendarLink_settings_add" formatted="false">"Adaugă link de calendar"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"Adaugă o singură dată linkul calendarului universității tale, iar Tabula îți ține la zi orarul și examenele."</string>
+    <string name="calendarLink_settings_footer" formatted="false">"Tabula verifică linkul când deschizi aplicația și, din când în când, în fundal. Modificările tale, temele și prezențele rămân."</string>
+    <string name="calendarLink_settings_paused" formatted="false">"Actualizările automate sunt oprite după trei încercări nereușite. Atinge Reîmprospătează acum ca să încerci din nou."</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"Reîmprospătează acum"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"Elimină conexiunea…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"Înlocuiește linkul…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"Ultima actualizare"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s, %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"Aplică oricum"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"Nu acum"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"Aplici noul calendar?"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"O oră se termină înainte să înceapă."</string>
     <string name="conflict_missingSubject" formatted="false">"La o oră lipsește materia."</string>
     <plurals name="conflict_overlap">
@@ -576,6 +643,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Salvat cu avertismente"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPage cere o verificare suplimentară. Autentifică-te o dată pe pagina EduPage a școlii tale, apoi încearcă din nou."</string>
+    <string name="edupage_error_classNotFound" formatted="false">"Această clasă nu mai este în orarul școlii. Alege din nou clasa ta."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"Grupele clasei tale s-au schimbat la școală. Alege din nou grupele tale."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Introdu numele școlii tale în EduPage, de exemplu myschool din myschool.edupage.org."</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"Nicio școală din EduPage nu are acest nume. Verifică ortografia."</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"Autentificarea nu a fost confirmată la timp. Încearcă din nou."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"Sesiunea EduPage a expirat. Autentifică-te din nou."</string>
+    <string name="edupage_error_tooLarge" formatted="false">"Răspunsul de la EduPage este prea mare pentru import."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage a trimis un răspuns pe care Tabula nu îl poate citi. Încearcă din nou mai târziu sau importă o fotografie a orarului."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage a trimis datele altui elev, așa că nu s-a salvat nimic. Încearcă din nou."</string>
+    <string name="edupage_error_wrongName" formatted="false">"EduPage nu cunoaște acest nume la această școală."</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"Parola nu este corectă."</string>
     <string name="entityType_absence" formatted="false">"Absență"</string>
     <string name="entityType_bellSchedule" formatted="false">"Program de sonerie"</string>
     <string name="entityType_calendarBreak" formatted="false">"Vacanță"</string>
@@ -1072,6 +1151,31 @@
     <string name="liveActivity_exam_finished" formatted="false">"Examen încheiat"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"În desfășurare"</string>
     <string name="liveActivity_exam_today" formatted="false">"Examen azi"</string>
+    <string name="mais_error_choiceGone" formatted="false">"Alegerea salvată nu mai este oferită. Alege din nou."</string>
+    <string name="mais_error_damaged" formatted="false">"Calendarul primit de la universitate este deteriorat."</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"Serverul universității a trimis un răspuns gol. Încearcă mai târziu."</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"Orarul pentru această alegere nu are ore."</string>
+    <string name="mais_error_groupNeeded" formatted="false">"Acest orar are mai multe grupe. Alege-o mai întâi pe a ta."</string>
+    <string name="mais_error_noTimetable" formatted="false">"Această universitate nu își publică orarul în MAIS."</string>
+    <string name="mais_error_notACalendar" formatted="false">"Universitatea a trimis o pagină web în loc de calendar."</string>
+    <string name="mais_error_notAllowed" formatted="false">"Tabula nu deschide această adresă."</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"Tabula nu poate citi încă această pagină MAIS."</string>
+    <string name="mais_error_notYourData" formatted="false">"Pagina nu arată că este a ta, așa că Tabula nu a citit-o."</string>
+    <string name="mais_error_nothingOffered" formatted="false">"Deocamdată nu ai din ce alege aici."</string>
+    <string name="mais_error_pageChanged" formatted="false">"Pagina MAIS arată altfel decât o cunoaște Tabula. Poate a schimbat-o o actualizare."</string>
+    <string name="mais_error_sessionExpired" formatted="false">"Conectarea la MAIS a expirat. Conectează-te din nou."</string>
+    <string name="mais_error_tooLarge" formatted="false">"Răspunsul universității este prea mare."</string>
+    <string name="mais_error_unavailable" formatted="false">"Serverul universității nu este disponibil acum. Încearcă mai târziu."</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="few">"%1$d rânduri nu au putut fi citite și au fost omise."</item>
+        <item quantity="one">"%1$d rând nu a putut fi citit și a fost omis."</item>
+        <item quantity="other">"%1$d de rânduri nu au putut fi citite și au fost omise."</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"Facultate"</string>
+    <string name="mais_step_groups" formatted="false">"Grupe"</string>
+    <string name="mais_step_programme" formatted="false">"Program de studii"</string>
+    <string name="mais_step_term" formatted="false">"Semestru"</string>
+    <string name="mais_step_year" formatted="false">"An"</string>
     <string name="now_marker" formatted="false">"Acum"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Nu urmări absențele"</string>
     <string name="onboarding_absences_header" formatted="false">"Ore pierdute"</string>
@@ -1486,6 +1590,14 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"O oră depășește ultima oră a zilei și a fost scurtată."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"O altă modificare pentru această zi o înlocuiește pe aceasta."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Această modificare provine dintr-o versiune mai nouă a aplicației Tabula și este ignorată."</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="few">"%1$d evenimente ale altor grupe au fost omise."</item>
+        <item quantity="one">"%1$d eveniment al altei grupe a fost omis."</item>
+        <item quantity="other">"%1$d de evenimente ale altor grupe au fost omise."</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"Orarul de la școală nu are nicio oră. Verifică dacă ai ales clasa potrivită sau aplică-l totuși."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Școala a trimis mult mai puțin decât data trecută sau majoritatea datelor sunt noi, așa că nu s-a schimbat nimic. Verifică datele la școala ta înainte să le aplici totuși."</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"Orarul acestei conexiuni cu școala a fost șters. Conectează-te din nou ca să îl recuperezi."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula folosește fonturi, simboluri și biblioteci open-source. Notele lor de licență sunt afișate mai jos."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula nu include biblioteci de la terți."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"Datele vacanțelor conțin informații de la [OpenHolidays](https://www.openholidaysapi.org), disponibile sub licența [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Alte sărbători legale provin de la [Nager.Date](https://date.nager.at) (licența MIT)."</string>
@@ -1682,6 +1794,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"Livrată imediat și poate trece de modul Nu deranja, dacă permiți asta pentru notificările prioritare Tabula în Setările Android."</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"Prioritară"</string>
     <string name="settings_reminders_title" formatted="false">"Reamintiri"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"Conexiune cu școala"</string>
     <string name="settings_schooltype_title" formatted="false">"Tip de școală"</string>
     <string name="settings_section_general" formatted="false">"General"</string>
     <string name="settings_section_notifications" formatted="false">"Notificări"</string>

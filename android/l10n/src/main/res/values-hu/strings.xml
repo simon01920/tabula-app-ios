@@ -81,6 +81,12 @@
     <string name="absences_summary_missed" formatted="false">"Kihagyott órák"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Saját keret ehhez a tárgyhoz"</string>
     <string name="absences_summary_remove" formatted="false">"Eltávolítás"</string>
+    <string name="ais_error_notAllowed" formatted="false">"A Tabula csak egy rögzített oldallistát olvas az egyetemed rendszeréből. Ez a kérés nincs rajta, ezért semmi sem lett elküldve."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Az egyetemi bejelentkezésed lejárt. Jelentkezz be újra."</string>
+    <string name="ais_error_unavailable" formatted="false">"Az egyetemed rendszere most nem válaszol. Próbáld újra később."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Az egyetemed rendszere olyan választ adott, amelyet a Tabula még nem ismer. Semmi sem változott."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Egyes órák csak páratlan vagy páros heteken vannak. Válaszd ki, melyik hét páratlan."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Egy másik hallgatóként vagy egy másik képzésbe vagy bejelentkezve, mint ami ehhez a kapcsolathoz tartozik. Semmi sem lett importálva. Jelentkezz be a megfelelő fiókkal, vagy kapcsold az új képzést új órarendként."</string>
     <string name="alarm_button_done" formatted="false">"Kész"</string>
     <string name="alarm_button_snooze" formatted="false">"Szundi"</string>
     <string name="alarm_button_stop" formatted="false">"Leállítás"</string>
@@ -149,6 +155,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"A felvétel egy megszakítás, például hívás miatt leállt."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"A felvétel a 10 perces korlát elérésekor leállt."</string>
     <string name="attachments_voice_title" formatted="false">"Hangjegyzet"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"Összes csoport"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"A naptárban most nincs óra és vizsga. Próbáld újra később."</string>
+    <string name="calendarLink_connect_footer" formatted="false">"A hivatkozást csak ez az eszköz tárolja, soha nem a biztonsági mentések vagy a Google Drive."</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"A többi eszközöd a Google Drive-on át megkapja az órákat, a hivatkozást nem."</string>
+    <string name="calendarLink_connect_from" formatted="false">"Forrás"</string>
+    <string name="calendarLink_connect_group" formatted="false">"Csoport"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"A naptár csoportokat nevez meg. Válaszd ki a sajátodat, hogy a többiek órái kimaradjanak."</string>
+    <string name="calendarLink_error_keychain" formatted="false">"A Tabula nem tudta megtartani a hivatkozást ezen az eszközön. Semmi sem változott."</string>
+    <string name="calendarLink_error_save" formatted="false">"Az órák bekerültek, de a Tabula nem tudta megtartani a hivatkozást, így nem frissülnek."</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"Nyisd meg a candle.fmph.uniba.sk/kruzky oldalt, és keresd meg a tanulócsoportodat."</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"A csoport naptára a címe „.ics” végződéssel, például candle.fmph.uniba.sk/kruzky/1BIN.ics."</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"Nyisd meg a timetable.fit.cvut.cz/new oldalt."</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"Koppints a naptár ikonra, és másold ki a hivatkozást."</string>
+    <string name="calendarLink_guide_help" formatted="false">"Súgóoldal"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"Ez a rendszer elutasíthatja a nem böngészőből érkező kéréseket. Ha a Tabula nem tudja betölteni a hivatkozást, nyisd meg a böngészőben, mentsd a fájlt, és importáld a Naptárfájl (.ics) gombbal."</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"Az információs rendszerben nyisd meg a „Kalendář” részt."</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"Nyisd meg a „Nastavení synchronizace” részt, és másold ki a címet. Csak a megjelenített naptárrétegek kerülnek bele."</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"A régebbi Neptunban: „Oktatás” › „Órarend” › „Naptár Export”."</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"Jelentkezz be a Neptunba, és nyisd meg a „Naptár” menüt."</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"Nyisd meg a „Naptár kezelése” részt."</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"Koppints a „Feliratkozási link másolása” gombra."</string>
+    <string name="calendarLink_guide_others" formatted="false">"További országokon dolgozunk."</string>
+    <string name="calendarLink_guide_paste" formatted="false">"Ezután térj vissza, és illeszd be ide a hivatkozást."</string>
+    <string name="calendarLink_guide_search" formatted="false">"Egyetem vagy rendszer"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"Ez a rendszer elutasíthatja a nem böngészőből érkező kéréseket. Ha a Tabula nem tudja betölteni a hivatkozást, nyisd meg a böngészőben, mentsd a fájlt, és importáld a Naptárfájl (.ics) gombbal."</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"Jelentkezz be a SIS-be, és nyisd meg a „Rozvrh NG” részt."</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"A „Můj rozvrh” részben nyisd meg az „Export” lapot, és kapcsold be az exportot."</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"Másold ki a megjelenő hivatkozást."</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"Jelentkezz be az egyetemed IS/STAG portáljára."</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"A címlapon nyisd meg a „Rozcestník” alkalmazást."</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"Nyisd meg a naptárad hivatkozását, és másold ki. Tartalmazza az órarendet és a vizsgaidőpontokat."</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"%1$d. lépés: %2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"Egyetem keresése"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"Ez a hivatkozás csak a következő heteket mutatja; a Tabula megtartja a már lezajlott órákat. A lépéseket a PANS Chełm és a Vistula esetében ellenőrizték; a többi USOS-t használó egyetemen a menü általában ugyanilyen."</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"Jelentkezz be az USOSwebbe, és nyisd meg a „Mój USOSweb” részt."</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"Nyisd meg a „Plan zajęć” részt, és koppints az „eksportuj” gombra."</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"Másold ki a hivatkozást."</string>
+    <string name="calendarLink_keep_footer" formatted="false">"A Tabula megtartja ezt a hivatkozást ezen az eszközön, és figyeli a változásokat. A saját módosításaid, feladataid és jelenléteid megmaradnak."</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"Naprakészen tartás"</string>
+    <string name="calendarLink_problem_download" formatted="false">"A naptárt nem sikerült betölteni."</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"A hivatkozás már nem működik. Az óráid megmaradnak. Kérj új hivatkozást az egyetemedtől, és koppints a Hivatkozás cseréje gombra."</string>
+    <string name="calendarLink_problem_refused" formatted="false">"Az új naptárt nem sikerült menteni az órarendbe. Semmi sem változott."</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"Ennek a hivatkozásnak az órarendje törölve lett. Távolítsd el a kapcsolatot, majd add hozzá újra a hivatkozást."</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"A naptár nagyobb 5 MB-nál, ezért nem lett betöltve."</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"A hivatkozás nem naptárt adott vissza."</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Órák törlése"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"Órák megtartása"</string>
+    <string name="calendarLink_remove_message" formatted="false">"A Tabula elfelejti a hivatkozást, de az egyetemeden tovább működik; ha az egyetem engedi, ott kikapcsolhatod. Az onnan érkezett órák megmaradhatnak normál óraként, vagy törölhetők. Amit te adtál hozzá, megmarad."</string>
+    <string name="calendarLink_remove_title" formatted="false">"Eltávolítod a naptárhivatkozást?"</string>
+    <string name="calendarLink_settings_add" formatted="false">"Naptárhivatkozás hozzáadása"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"Add hozzá egyszer az egyetemed naptárhivatkozását, és a Tabula naprakészen tartja az órarendedet és a vizsgáidat."</string>
+    <string name="calendarLink_settings_footer" formatted="false">"A Tabula ellenőrzi a hivatkozást, amikor megnyitod az alkalmazást, és időnként a háttérben is. A saját módosításaid, feladataid és jelenléteid megmaradnak."</string>
+    <string name="calendarLink_settings_paused" formatted="false">"Az automatikus frissítés három sikertelen próbálkozás után szünetel. Koppints a Frissítés most gombra az újrapróbáláshoz."</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"Frissítés most"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"Kapcsolat eltávolítása…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"Hivatkozás cseréje…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"Utolsó frissítés"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s, %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"Alkalmazás mégis"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"Most nem"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"Alkalmazod az új naptárt?"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"Egy óra előbb ér véget, mint ahogy elkezdődik."</string>
     <string name="conflict_missingSubject" formatted="false">"Egy óráról hiányzik a tantárgy."</string>
     <plurals name="conflict_overlap">
@@ -553,6 +620,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Mentve figyelmeztetésekkel"</string>
+    <string name="edupage_error_captcha" formatted="false">"Az EduPage további ellenőrzést kér. Jelentkezz be egyszer az iskolád EduPage-oldalán, majd próbáld újra."</string>
+    <string name="edupage_error_classNotFound" formatted="false">"Ez az osztály már nincs az iskola órarendjében. Válaszd ki újra az osztályodat."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"Az osztályod csoportjai megváltoztak az iskolában. Válaszd ki újra a csoportjaidat."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Add meg az iskolád EduPage-nevét, például myschool a myschool.edupage.org címből."</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"Egyetlen EduPage-iskolának sincs ilyen neve. Ellenőrizd a helyesírást."</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"A bejelentkezést nem erősítették meg időben. Próbáld újra."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"Kijelentkeztél az EduPage-ből. Jelentkezz be újra."</string>
+    <string name="edupage_error_tooLarge" formatted="false">"Az EduPage válasza túl nagy az importáláshoz."</string>
+    <string name="edupage_error_unreadable" formatted="false">"Az EduPage olyan választ küldött, amelyet a Tabula nem tud olvasni. Próbáld újra később, vagy importálj fotót az órarendről."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"Az EduPage egy másik tanuló adatait küldte, ezért semmi sem lett mentve. Próbáld újra."</string>
+    <string name="edupage_error_wrongName" formatted="false">"Az EduPage nem ismeri ezt a nevet ebben az iskolában."</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"A jelszó nem helyes."</string>
     <string name="entityType_absence" formatted="false">"Mulasztott óra"</string>
     <string name="entityType_bellSchedule" formatted="false">"Csengetési rend"</string>
     <string name="entityType_calendarBreak" formatted="false">"Szünet"</string>
@@ -1030,6 +1109,30 @@
     <string name="liveActivity_exam_finished" formatted="false">"A vizsga véget ért"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"Folyamatban"</string>
     <string name="liveActivity_exam_today" formatted="false">"Ma vizsga"</string>
+    <string name="mais_error_choiceGone" formatted="false">"A mentett választás már nem elérhető. Válassz újra."</string>
+    <string name="mais_error_damaged" formatted="false">"Az egyetemtől kapott naptár sérült."</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"Az egyetem szervere üres választ küldött. Próbáld újra később."</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"Ehhez a választáshoz nincs óra az órarendben."</string>
+    <string name="mais_error_groupNeeded" formatted="false">"Ebben az órarendben több csoport van. Előbb válaszd ki a sajátodat."</string>
+    <string name="mais_error_noTimetable" formatted="false">"Ez az egyetem nem teszi közzé az órarendjét a MAIS-ban."</string>
+    <string name="mais_error_notACalendar" formatted="false">"Az egyetem naptár helyett weboldalt küldött."</string>
+    <string name="mais_error_notAllowed" formatted="false">"A Tabula nem nyitja meg ezt a címet."</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"A Tabula ezt a MAIS oldalt még nem tudja beolvasni."</string>
+    <string name="mais_error_notYourData" formatted="false">"Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be."</string>
+    <string name="mais_error_nothingOffered" formatted="false">"Itt még nincs miből választani."</string>
+    <string name="mais_error_pageChanged" formatted="false">"A MAIS oldal másképp néz ki, mint ahogy a Tabula ismeri. Egy frissítés megváltoztathatta."</string>
+    <string name="mais_error_sessionExpired" formatted="false">"A MAIS-bejelentkezés lejárt. Jelentkezz be újra."</string>
+    <string name="mais_error_tooLarge" formatted="false">"Az egyetem válasza túl nagy."</string>
+    <string name="mais_error_unavailable" formatted="false">"Az egyetem szervere most nem érhető el. Próbáld újra később."</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="one">"%1$d sort nem sikerült beolvasni, kimaradt."</item>
+        <item quantity="other">"%1$d sort nem sikerült beolvasni, kimaradtak."</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"Kar"</string>
+    <string name="mais_step_groups" formatted="false">"Csoportok"</string>
+    <string name="mais_step_programme" formatted="false">"Szak"</string>
+    <string name="mais_step_term" formatted="false">"Félév"</string>
+    <string name="mais_step_year" formatted="false">"Évfolyam"</string>
     <string name="now_marker" formatted="false">"Most"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Ne kövesse a hiányzásokat"</string>
     <string name="onboarding_absences_header" formatted="false">"Kihagyott órák"</string>
@@ -1422,6 +1525,13 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Egy óra túlnyúlik a nap utolsó órján, ezért le lett rövidítve."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Erre a napra egy másik változás felülírja ezt."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ez a változás a Tabula egy újabb verziójából származik, ezért figyelmen kívül marad."</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="one">"%1$d másik csoporthoz tartozó esemény kimaradt."</item>
+        <item quantity="other">"%1$d másik csoporthoz tartozó esemény kimaradt."</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"Az iskola órarendjében nincs egyetlen óra sem. Ellenőrizd, hogy a jó osztályt választottad-e, vagy alkalmazd mégis."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Az iskola sokkal kevesebbet küldött, mint legutóbb, vagy az adatok többsége új, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az adatokat az iskoládnál."</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"Ennek az iskolai kapcsolatnak az órarendje törölve lett. Csatlakozz újra, hogy visszakapd."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"A Tabula nyílt forráskódú betűtípusokat, szimbólumokat és programkönyvtárakat használ. A licencközleményeik alább találhatók."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"A Tabula nem tartalmaz harmadik féltől származó programkönyvtárakat."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"A szünidők dátumai az [OpenHolidays](https://www.openholidaysapi.org) adatait tartalmazzák, amelyek az [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) alatt érhetők el. További ünnepnapok forrása a [Nager.Date](https://date.nager.at) (MIT licenc)."</string>
@@ -1613,6 +1723,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"Azonnal megérkezik, és átjuthat a Ne zavarjanak módon, ha az Android Beállításaiban ezt engedélyezed a Tabula prioritásos értesítéseinek."</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"Prioritásos"</string>
     <string name="settings_reminders_title" formatted="false">"Emlékeztetők"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"Iskolai kapcsolat"</string>
     <string name="settings_schooltype_title" formatted="false">"Iskolatípus"</string>
     <string name="settings_section_general" formatted="false">"Általános"</string>
     <string name="settings_section_notifications" formatted="false">"Értesítések"</string>

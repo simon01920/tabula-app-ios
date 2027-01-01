@@ -1,0 +1,8 @@
+{
+  "calendarLink.connect.footer": "Link jest przechowywany tylko na tym urządzeniu, nigdy w kopiach zapasowych ani na Dysku Google.",
+  "calendarLink.connect.footer.sync": "Twoje inne urządzenia dostaną zajęcia przez Dysk Google, ale nie link.",
+  "calendarLink.guide.sis.note": "Ten system może odrzucać żądania, które nie pochodzą z przeglądarki. Jeśli Tabula nie wczyta linku, otwórz go w przeglądarce, zapisz plik i zaimportuj go przez Plik kalendarza (.ics).",
+  "calendarLink.guide.ismu.note": "Ten system może odrzucać żądania, które nie pochodzą z przeglądarki. Jeśli Tabula nie wczyta linku, otwórz go w przeglądarce, zapisz plik i zaimportuj go przez Plik kalendarza (.ics).",
+  "import.calendar.link.footer": "Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. To jednorazowa kopia: późniejsze zmiany w szkole nie pojawią się same. Link nie jest zapisywany.",
+  "settings.about.privacy.online": "Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz, i nigdy nie jest zapisywany."
+}

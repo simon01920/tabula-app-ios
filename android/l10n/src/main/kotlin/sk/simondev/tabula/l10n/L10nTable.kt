@@ -53,6 +53,7 @@ object L10nTable {
         "import.review.count.needsReview" to 0,
         "import.review.count.subjects" to 0,
         "lesson.badge.tasks" to 0,
+        "mais.notice.leftOut" to 0,
         "onboarding.rotation.cycleLength.value" to 0,
         "probe.lessons %lld" to 0,
         "reminder.exam.inDays" to 0,
@@ -75,6 +76,7 @@ object L10nTable {
         "sample.remove.addedByUser" to 0,
         "sample.remove.changedByUser" to 0,
         "sample.remove.unlinked" to 0,
+        "schoolSync.calendar.notice.otherGroups" to 0,
         "settings.bell.periods" to 0,
         "settings.colors.applied" to 0,
         "settings.colors.apply.confirm.message" to 0,
@@ -182,6 +184,12 @@ object L10nTable {
         m["absences.summary.missed"] = R.string.absences_summary_missed
         m["absences.summary.ownAllowance"] = R.string.absences_summary_ownAllowance
         m["absences.summary.remove"] = R.string.absences_summary_remove
+        m["ais.error.notAllowed"] = R.string.ais_error_notAllowed
+        m["ais.error.sessionExpired"] = R.string.ais_error_sessionExpired
+        m["ais.error.unavailable"] = R.string.ais_error_unavailable
+        m["ais.error.unexpectedAnswer"] = R.string.ais_error_unexpectedAnswer
+        m["ais.error.weekParityNeeded"] = R.string.ais_error_weekParityNeeded
+        m["ais.error.wrongPerson"] = R.string.ais_error_wrongPerson
         m["alarm.button.done"] = R.string.alarm_button_done
         m["alarm.button.snooze"] = R.string.alarm_button_snooze
         m["alarm.button.stop"] = R.string.alarm_button_stop
@@ -250,6 +258,67 @@ object L10nTable {
         m["attachments.voice.stopped.interrupted"] = R.string.attachments_voice_stopped_interrupted
         m["attachments.voice.stopped.limit"] = R.string.attachments_voice_stopped_limit
         m["attachments.voice.title"] = R.string.attachments_voice_title
+        m["calendarLink.connect.allGroups"] = R.string.calendarLink_connect_allGroups
+        m["calendarLink.connect.empty"] = R.string.calendarLink_connect_empty
+        m["calendarLink.connect.footer"] = R.string.calendarLink_connect_footer
+        m["calendarLink.connect.footer.sync"] = R.string.calendarLink_connect_footer_sync
+        m["calendarLink.connect.from"] = R.string.calendarLink_connect_from
+        m["calendarLink.connect.group"] = R.string.calendarLink_connect_group
+        m["calendarLink.connect.group.footer"] = R.string.calendarLink_connect_group_footer
+        m["calendarLink.error.keychain"] = R.string.calendarLink_error_keychain
+        m["calendarLink.error.save"] = R.string.calendarLink_error_save
+        m["calendarLink.guide.candle.step1"] = R.string.calendarLink_guide_candle_step1
+        m["calendarLink.guide.candle.step2"] = R.string.calendarLink_guide_candle_step2
+        m["calendarLink.guide.fit.step1"] = R.string.calendarLink_guide_fit_step1
+        m["calendarLink.guide.fit.step2"] = R.string.calendarLink_guide_fit_step2
+        m["calendarLink.guide.help"] = R.string.calendarLink_guide_help
+        m["calendarLink.guide.ismu.note"] = R.string.calendarLink_guide_ismu_note
+        m["calendarLink.guide.ismu.step1"] = R.string.calendarLink_guide_ismu_step1
+        m["calendarLink.guide.ismu.step2"] = R.string.calendarLink_guide_ismu_step2
+        m["calendarLink.guide.neptun.note"] = R.string.calendarLink_guide_neptun_note
+        m["calendarLink.guide.neptun.step1"] = R.string.calendarLink_guide_neptun_step1
+        m["calendarLink.guide.neptun.step2"] = R.string.calendarLink_guide_neptun_step2
+        m["calendarLink.guide.neptun.step3"] = R.string.calendarLink_guide_neptun_step3
+        m["calendarLink.guide.others"] = R.string.calendarLink_guide_others
+        m["calendarLink.guide.paste"] = R.string.calendarLink_guide_paste
+        m["calendarLink.guide.search"] = R.string.calendarLink_guide_search
+        m["calendarLink.guide.sis.note"] = R.string.calendarLink_guide_sis_note
+        m["calendarLink.guide.sis.step1"] = R.string.calendarLink_guide_sis_step1
+        m["calendarLink.guide.sis.step2"] = R.string.calendarLink_guide_sis_step2
+        m["calendarLink.guide.sis.step3"] = R.string.calendarLink_guide_sis_step3
+        m["calendarLink.guide.stag.step1"] = R.string.calendarLink_guide_stag_step1
+        m["calendarLink.guide.stag.step2"] = R.string.calendarLink_guide_stag_step2
+        m["calendarLink.guide.stag.step3"] = R.string.calendarLink_guide_stag_step3
+        m["calendarLink.guide.step.a11y"] = R.string.calendarLink_guide_step_a11y
+        m["calendarLink.guide.title"] = R.string.calendarLink_guide_title
+        m["calendarLink.guide.usos.note"] = R.string.calendarLink_guide_usos_note
+        m["calendarLink.guide.usos.step1"] = R.string.calendarLink_guide_usos_step1
+        m["calendarLink.guide.usos.step2"] = R.string.calendarLink_guide_usos_step2
+        m["calendarLink.guide.usos.step3"] = R.string.calendarLink_guide_usos_step3
+        m["calendarLink.keep.footer"] = R.string.calendarLink_keep_footer
+        m["calendarLink.keep.toggle"] = R.string.calendarLink_keep_toggle
+        m["calendarLink.problem.download"] = R.string.calendarLink_problem_download
+        m["calendarLink.problem.linkGone"] = R.string.calendarLink_problem_linkGone
+        m["calendarLink.problem.refused"] = R.string.calendarLink_problem_refused
+        m["calendarLink.problem.timetableDeleted"] = R.string.calendarLink_problem_timetableDeleted
+        m["calendarLink.problem.tooLarge"] = R.string.calendarLink_problem_tooLarge
+        m["calendarLink.problem.unreadable"] = R.string.calendarLink_problem_unreadable
+        m["calendarLink.remove.delete"] = R.string.calendarLink_remove_delete
+        m["calendarLink.remove.keep"] = R.string.calendarLink_remove_keep
+        m["calendarLink.remove.message"] = R.string.calendarLink_remove_message
+        m["calendarLink.remove.title"] = R.string.calendarLink_remove_title
+        m["calendarLink.settings.add"] = R.string.calendarLink_settings_add
+        m["calendarLink.settings.empty.footer"] = R.string.calendarLink_settings_empty_footer
+        m["calendarLink.settings.footer"] = R.string.calendarLink_settings_footer
+        m["calendarLink.settings.paused"] = R.string.calendarLink_settings_paused
+        m["calendarLink.settings.refresh"] = R.string.calendarLink_settings_refresh
+        m["calendarLink.settings.remove"] = R.string.calendarLink_settings_remove
+        m["calendarLink.settings.replaceLink"] = R.string.calendarLink_settings_replaceLink
+        m["calendarLink.settings.updated"] = R.string.calendarLink_settings_updated
+        m["calendarLink.settings.updatedAt"] = R.string.calendarLink_settings_updatedAt
+        m["calendarLink.suspicious.apply"] = R.string.calendarLink_suspicious_apply
+        m["calendarLink.suspicious.notNow"] = R.string.calendarLink_suspicious_notNow
+        m["calendarLink.suspicious.title"] = R.string.calendarLink_suspicious_title
         m["conflict.invalidTimeRange"] = R.string.conflict_invalidTimeRange
         m["conflict.missingSubject"] = R.string.conflict_missingSubject
         m["conflict.overlap"] = R.plurals.conflict_overlap
@@ -452,6 +521,8 @@ object L10nTable {
         m["editor.rotation.referenceWeek"] = R.string.editor_rotation_referenceWeek
         m["editor.rotation.today.day"] = R.string.editor_rotation_today_day
         m["editor.rotation.today.week"] = R.string.editor_rotation_today_week
+    }
+    private fun part1(m: MutableMap<String, Int>) {
         m["editor.rotation.week.footer"] = R.string.editor_rotation_week_footer
         m["editor.rotation.week.header"] = R.string.editor_rotation_week_header
         m["editor.rotation.week.label"] = R.string.editor_rotation_week_label
@@ -519,8 +590,6 @@ object L10nTable {
         m["editor.subjects.empty.message"] = R.string.editor_subjects_empty_message
         m["editor.subjects.empty.title"] = R.string.editor_subjects_empty_title
         m["editor.subjects.footer.single"] = R.string.editor_subjects_footer_single
-    }
-    private fun part1(m: MutableMap<String, Int>) {
         m["editor.subjects.moveDown"] = R.string.editor_subjects_moveDown
         m["editor.subjects.moveUp"] = R.string.editor_subjects_moveUp
         m["editor.subjects.moved"] = R.string.editor_subjects_moved
@@ -602,6 +671,18 @@ object L10nTable {
         m["editor.warnings.line"] = R.string.editor_warnings_line
         m["editor.warnings.ok"] = R.string.editor_warnings_ok
         m["editor.warnings.title"] = R.string.editor_warnings_title
+        m["edupage.error.captcha"] = R.string.edupage_error_captcha
+        m["edupage.error.classNotFound"] = R.string.edupage_error_classNotFound
+        m["edupage.error.groupsChanged"] = R.string.edupage_error_groupsChanged
+        m["edupage.error.invalidSchool"] = R.string.edupage_error_invalidSchool
+        m["edupage.error.schoolNotFound"] = R.string.edupage_error_schoolNotFound
+        m["edupage.error.secondFactorExpired"] = R.string.edupage_error_secondFactorExpired
+        m["edupage.error.sessionExpired"] = R.string.edupage_error_sessionExpired
+        m["edupage.error.tooLarge"] = R.string.edupage_error_tooLarge
+        m["edupage.error.unreadable"] = R.string.edupage_error_unreadable
+        m["edupage.error.wrongChild"] = R.string.edupage_error_wrongChild
+        m["edupage.error.wrongName"] = R.string.edupage_error_wrongName
+        m["edupage.error.wrongPassword"] = R.string.edupage_error_wrongPassword
         m["entityType.absence"] = R.string.entityType_absence
         m["entityType.bellSchedule"] = R.string.entityType_bellSchedule
         m["entityType.calendarBreak"] = R.string.entityType_calendarBreak
@@ -842,6 +923,8 @@ object L10nTable {
         m["health.timeSensitive.notSupported"] = R.string.health_timeSensitive_notSupported
         m["health.timeSensitive.title"] = R.string.health_timeSensitive_title
         m["holidays.add"] = R.plurals.holidays_add
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["holidays.added"] = R.string.holidays_added
         m["holidays.country"] = R.string.holidays_country
         m["holidays.footer"] = R.string.holidays_footer
@@ -921,8 +1004,6 @@ object L10nTable {
         m["import.field.lessonType"] = R.string.import_field_lessonType
         m["import.field.notes"] = R.string.import_field_notes
         m["import.field.room"] = R.string.import_field_room
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["import.field.subject"] = R.string.import_field_subject
         m["import.field.teacher"] = R.string.import_field_teacher
         m["import.image.a11y"] = R.string.import_image_a11y
@@ -1024,6 +1105,27 @@ object L10nTable {
         m["liveActivity.exam.finished"] = R.string.liveActivity_exam_finished
         m["liveActivity.exam.inProgress"] = R.string.liveActivity_exam_inProgress
         m["liveActivity.exam.today"] = R.string.liveActivity_exam_today
+        m["mais.error.choiceGone"] = R.string.mais_error_choiceGone
+        m["mais.error.damaged"] = R.string.mais_error_damaged
+        m["mais.error.emptyAnswer"] = R.string.mais_error_emptyAnswer
+        m["mais.error.emptyTimetable"] = R.string.mais_error_emptyTimetable
+        m["mais.error.groupNeeded"] = R.string.mais_error_groupNeeded
+        m["mais.error.noTimetable"] = R.string.mais_error_noTimetable
+        m["mais.error.notACalendar"] = R.string.mais_error_notACalendar
+        m["mais.error.notAllowed"] = R.string.mais_error_notAllowed
+        m["mais.error.notSupportedYet"] = R.string.mais_error_notSupportedYet
+        m["mais.error.notYourData"] = R.string.mais_error_notYourData
+        m["mais.error.nothingOffered"] = R.string.mais_error_nothingOffered
+        m["mais.error.pageChanged"] = R.string.mais_error_pageChanged
+        m["mais.error.sessionExpired"] = R.string.mais_error_sessionExpired
+        m["mais.error.tooLarge"] = R.string.mais_error_tooLarge
+        m["mais.error.unavailable"] = R.string.mais_error_unavailable
+        m["mais.notice.leftOut"] = R.plurals.mais_notice_leftOut
+        m["mais.step.faculty"] = R.string.mais_step_faculty
+        m["mais.step.groups"] = R.string.mais_step_groups
+        m["mais.step.programme"] = R.string.mais_step_programme
+        m["mais.step.term"] = R.string.mais_step_term
+        m["mais.step.year"] = R.string.mais_step_year
         m["now.marker"] = R.string.now_marker
         m["onboarding.absences.dontTrack"] = R.string.onboarding_absences_dontTrack
         m["onboarding.absences.header"] = R.string.onboarding_absences_header
@@ -1223,6 +1325,8 @@ object L10nTable {
         m["reminder.task.dueTodayAt"] = R.string.reminder_task_dueTodayAt
         m["reminder.task.dueTomorrow"] = R.string.reminder_task_dueTomorrow
         m["reminder.task.dueTomorrowAt"] = R.string.reminder_task_dueTomorrowAt
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["reminder.task.title"] = R.string.reminder_task_title
         m["reminder.test.alarmTitle"] = R.string.reminder_test_alarmTitle
         m["reminder.test.body"] = R.string.reminder_test_body
@@ -1323,8 +1427,6 @@ object L10nTable {
         m["sample.subject.history"] = R.string.sample_subject_history
         m["sample.subject.informatics"] = R.string.sample_subject_informatics
         m["sample.subject.linearAlgebra"] = R.string.sample_subject_linearAlgebra
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["sample.subject.mathematics"] = R.string.sample_subject_mathematics
         m["sample.subject.music"] = R.string.sample_subject_music
         m["sample.subject.nativeLanguage"] = R.string.sample_subject_nativeLanguage
@@ -1352,6 +1454,10 @@ object L10nTable {
         m["schedule.warning.spanExceedsSchedule"] = R.string.schedule_warning_spanExceedsSchedule
         m["schedule.warning.supersededOverride"] = R.string.schedule_warning_supersededOverride
         m["schedule.warning.unknownOverride"] = R.string.schedule_warning_unknownOverride
+        m["schoolSync.calendar.notice.otherGroups"] = R.plurals.schoolSync_calendar_notice_otherGroups
+        m["schoolSync.error.noLessons"] = R.string.schoolSync_error_noLessons
+        m["schoolSync.error.suspiciousAnswer"] = R.string.schoolSync_error_suspiciousAnswer
+        m["schoolSync.error.timetableDeleted"] = R.string.schoolSync_error_timetableDeleted
         m["settings.about.acknowledgements.body2"] = R.string.settings_about_acknowledgements_body2
         m["settings.about.acknowledgements.body3"] = R.string.settings_about_acknowledgements_body3
         m["settings.about.acknowledgements.holidays"] = R.string.settings_about_acknowledgements_holidays
@@ -1528,6 +1634,7 @@ object L10nTable {
         m["settings.reminders.timesensitive.detail"] = R.string.settings_reminders_timesensitive_detail
         m["settings.reminders.timesensitive.title"] = R.string.settings_reminders_timesensitive_title
         m["settings.reminders.title"] = R.string.settings_reminders_title
+        m["settings.schoolConnection.title"] = R.string.settings_schoolConnection_title
         m["settings.schooltype.title"] = R.string.settings_schooltype_title
         m["settings.section.general"] = R.string.settings_section_general
         m["settings.section.notifications"] = R.string.settings_section_notifications
@@ -1620,6 +1727,8 @@ object L10nTable {
         m["share.warning.listsShortened"] = R.plurals.share_warning_listsShortened
         m["share.warning.noLessons"] = R.string.share_warning_noLessons
         m["share.warning.overlappingPeriods"] = R.string.share_warning_overlappingPeriods
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["share.warning.skippedLessons"] = R.plurals.share_warning_skippedLessons
         m["share.warning.textShortened"] = R.plurals.share_warning_textShortened
         m["share.warning.unknownColorName"] = R.string.share_warning_unknownColorName
@@ -1725,8 +1834,6 @@ object L10nTable {
         m["tasks.editor.section.due"] = R.string.tasks_editor_section_due
         m["tasks.editor.study.end"] = R.string.tasks_editor_study_end
         m["tasks.editor.study.start"] = R.string.tasks_editor_study_start
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["tasks.editor.subtask.add"] = R.string.tasks_editor_subtask_add
         m["tasks.editor.subtask.doneReordering"] = R.string.tasks_editor_subtask_doneReordering
         m["tasks.editor.subtask.new"] = R.string.tasks_editor_subtask_new

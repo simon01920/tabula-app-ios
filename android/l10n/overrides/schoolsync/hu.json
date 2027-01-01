@@ -1,0 +1,8 @@
+{
+  "calendarLink.connect.footer": "A hivatkozást csak ez az eszköz tárolja, soha nem a biztonsági mentések vagy a Google Drive.",
+  "calendarLink.connect.footer.sync": "A többi eszközöd a Google Drive-on át megkapja az órákat, a hivatkozást nem.",
+  "calendarLink.guide.sis.note": "Ez a rendszer elutasíthatja a nem böngészőből érkező kéréseket. Ha a Tabula nem tudja betölteni a hivatkozást, nyisd meg a böngészőben, mentsd a fájlt, és importáld a Naptárfájl (.ics) gombbal.",
+  "calendarLink.guide.ismu.note": "Ez a rendszer elutasíthatja a nem böngészőből érkező kéréseket. Ha a Tabula nem tudja betölteni a hivatkozást, nyisd meg a böngészőben, mentsd a fájlt, és importáld a Naptárfájl (.ics) gombbal.",
+  "import.calendar.link.footer": "Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskolád weboldalán. Ez egyszeri másolat: a későbbi iskolai változások nem jelennek meg maguktól. A hivatkozást nem mentjük.",
+  "settings.about.privacy.online": "Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, és soha nem menti."
+}

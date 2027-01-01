@@ -1,0 +1,8 @@
+{
+  "calendarLink.connect.footer": "Le lien est conservé uniquement sur cet appareil, jamais dans les sauvegardes ni dans Google Drive.",
+  "calendarLink.connect.footer.sync": "Vos autres appareils reçoivent les cours via Google Drive, mais pas le lien.",
+  "calendarLink.guide.sis.note": "Ce système peut refuser les demandes qui ne viennent pas d’un navigateur web. Si Tabula ne peut pas charger le lien, ouvrez-le dans votre navigateur, enregistrez le fichier et importez-le avec Fichier de calendrier (.ics).",
+  "calendarLink.guide.ismu.note": "Ce système peut refuser les demandes qui ne viennent pas d’un navigateur web. Si Tabula ne peut pas charger le lien, ouvrez-le dans votre navigateur, enregistrez le fichier et importez-le avec Fichier de calendrier (.ics).",
+  "import.calendar.link.footer": "Cherchez un lien iCal, ICS ou d’abonnement sur le site de votre école. C’est une copie unique : les changements ultérieurs n’arrivent pas tout seuls. Le lien n’est pas enregistré.",
+  "settings.about.privacy.online": "Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez et n’est jamais enregistré."
+}

@@ -1,0 +1,8 @@
+{
+  "calendarLink.connect.footer": "リンクはこのデバイスにのみ保存され、バックアップやGoogleドライブには保存されません。",
+  "calendarLink.connect.footer.sync": "ほかのデバイスにはGoogleドライブで授業が届きますが、リンクは届きません。",
+  "calendarLink.guide.sis.note": "このシステムは、Webブラウザ以外からの要求を拒否することがあります。Tabulaでリンクを読み込めない場合は、ブラウザで開いてファイルを保存し、「カレンダーファイル（.ics）」で読み込んでください。",
+  "calendarLink.guide.ismu.note": "このシステムは、Webブラウザ以外からの要求を拒否することがあります。Tabulaでリンクを読み込めない場合は、ブラウザで開いてファイルを保存し、「カレンダーファイル（.ics）」で読み込んでください。",
+  "import.calendar.link.footer": "学校のWebサイトでiCal、ICS、または照会用のリンクを探してください。これは一度だけのコピーです。後の変更は自動では反映されません。リンクは保存されません。",
+  "settings.about.privacy.online": "休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは入力したときにだけ開き、保存することはありません。"
+}

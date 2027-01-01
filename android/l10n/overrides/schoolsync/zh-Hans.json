@@ -1,0 +1,8 @@
+{
+  "calendarLink.connect.footer": "链接只保存在此设备上，绝不会出现在备份或 Google 云端硬盘中。",
+  "calendarLink.connect.footer.sync": "你的其他设备会通过 Google 云端硬盘 收到课程，但不会收到链接。",
+  "calendarLink.guide.sis.note": "此系统可能会拒绝并非来自网页浏览器的请求。如果 Tabula 无法加载链接，请在浏览器中打开它，存储文件，然后通过“日历文件（.ics）”导入。",
+  "calendarLink.guide.ismu.note": "此系统可能会拒绝并非来自网页浏览器的请求。如果 Tabula 无法加载链接，请在浏览器中打开它，存储文件，然后通过“日历文件（.ics）”导入。",
+  "import.calendar.link.footer": "在学校网站上查找 iCal、ICS 或订阅链接。这是一次性副本：学校之后的改动不会自动同步。链接不会被保存。",
+  "settings.about.privacy.online": "查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入时打开，绝不保存。"
+}

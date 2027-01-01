@@ -76,6 +76,12 @@
     <string name="absences_summary_missed" formatted="false">"缺课记录"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"此课程单独设置上限"</string>
     <string name="absences_summary_remove" formatted="false">"移除"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula 只读取你学校系统中固定列表里的页面。此请求不在列表中，因此没有发送任何内容。"</string>
+    <string name="ais_error_sessionExpired" formatted="false">"你在学校系统的登录已失效。请重新登录。"</string>
+    <string name="ais_error_unavailable" formatted="false">"你学校的系统暂时没有响应。请稍后再试。"</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"你学校的系统返回了 Tabula 尚不认识的内容。未作任何更改。"</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"部分课程只在单周或双周上。请选择哪一周是单周。"</string>
+    <string name="ais_error_wrongPerson" formatted="false">"你登录的是另一名学生或另一个学业，与此连接不符。未导入任何内容。请用正确的账户登录，或将新学业作为新课表连接。"</string>
     <string name="alarm_button_done" formatted="false">"完成"</string>
     <string name="alarm_button_snooze" formatted="false">"稍后提醒"</string>
     <string name="alarm_button_stop" formatted="false">"停止"</string>
@@ -144,6 +150,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"录音因来电等中断而停止。"</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"已达到 10 分钟上限，录音已停止。"</string>
     <string name="attachments_voice_title" formatted="false">"语音备忘"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"所有小组"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"此日历目前没有课程或考试。请稍后再试。"</string>
+    <string name="calendarLink_connect_footer" formatted="false">"链接只保存在此设备上，绝不会出现在备份或 Google 云端硬盘中。"</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"你的其他设备会通过 Google 云端硬盘 收到课程，但不会收到链接。"</string>
+    <string name="calendarLink_connect_from" formatted="false">"来源"</string>
+    <string name="calendarLink_connect_group" formatted="false">"小组"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"此日历列出了小组。选择你的小组，即可略去其他小组的课程。"</string>
+    <string name="calendarLink_error_keychain" formatted="false">"Tabula 无法在此设备上保存链接。未做任何更改。"</string>
+    <string name="calendarLink_error_save" formatted="false">"课程已添加，但 Tabula 无法保存链接，因此它们不会更新。"</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"打开 candle.fmph.uniba.sk/kruzky，找到你的学习小组。"</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"小组日历就是其地址末尾加上“.ics”，例如 candle.fmph.uniba.sk/kruzky/1BIN.ics。"</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"打开 timetable.fit.cvut.cz/new。"</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"轻点日历图标并复制链接。"</string>
+    <string name="calendarLink_guide_help" formatted="false">"帮助页面"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"此系统可能会拒绝并非来自网页浏览器的请求。如果 Tabula 无法加载链接，请在浏览器中打开它，存储文件，然后通过“日历文件（.ics）”导入。"</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"在信息系统中打开“Kalendář”。"</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"打开“Nastavení synchronizace”并复制地址。只包含你显示的日历图层。"</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"在旧版 Neptun 中：“Oktatás”›“Órarend”›“Naptár Export”。"</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"登录 Neptun，打开“Naptár”（英文为“Calendar”）。"</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"打开“Naptár kezelése”（英文为“Download calendar”）。"</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"轻点“Feliratkozási link másolása”（英文为“Copy subscription link”）。"</string>
+    <string name="calendarLink_guide_others" formatted="false">"其他国家和地区正在开发中。"</string>
+    <string name="calendarLink_guide_paste" formatted="false">"然后回到这里粘贴链接。"</string>
+    <string name="calendarLink_guide_search" formatted="false">"大学或系统"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"此系统可能会拒绝并非来自网页浏览器的请求。如果 Tabula 无法加载链接，请在浏览器中打开它，存储文件，然后通过“日历文件（.ics）”导入。"</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"登录 SIS，打开“Rozvrh NG”。"</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"在“Můj rozvrh”中打开“Export”标签页并开启导出。"</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"复制显示的链接。"</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"登录你所在大学的 IS/STAG 门户。"</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"在首页打开“Rozcestník”应用。"</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"打开你的日历链接并复制。它包含你的课表和考试日期。"</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"第 %1$d 步：%2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"查找你的大学"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"此链接只显示接下来几周；已经上过的课程会保留在 Tabula 中。这些步骤已在 PANS Chełm 和 Vistula 确认；其他使用 USOS 的大学菜单通常相同。"</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"登录 USOSweb，打开“Mój USOSweb”。"</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"打开“Plan zajęć”，轻点“eksportuj”。"</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"复制链接。"</string>
+    <string name="calendarLink_keep_footer" formatted="false">"Tabula 会在此设备上保存此链接并检查更改。你自己做的修改、作业和考勤都会保留。"</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"保持最新"</string>
+    <string name="calendarLink_problem_download" formatted="false">"无法加载日历。"</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"此链接已失效。你的课程会保留。请从大学获取新链接，然后轻点“替换链接”。"</string>
+    <string name="calendarLink_problem_refused" formatted="false">"无法将新日历保存到课表中。未做任何更改。"</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"此链接的课表已被删除。请移除连接，然后重新添加链接。"</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"日历超过 5 MB，因此未加载。"</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"此链接没有返回日历。"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"删除课程"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"保留课程"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula 会忘记此链接，但它在你的大学那边仍然有效；如果大学允许，你可以在那里将其停用。来自它的课程可以作为普通课程保留，也可以删除。你自己添加的内容会保留。"</string>
+    <string name="calendarLink_remove_title" formatted="false">"要移除日历链接吗？"</string>
+    <string name="calendarLink_settings_add" formatted="false">"添加日历链接"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"只需添加一次大学的日历链接，Tabula 就会让你的课表和考试保持最新。"</string>
+    <string name="calendarLink_settings_footer" formatted="false">"Tabula 会在你打开应用时以及不时在后台检查链接。你自己做的修改、作业和考勤都会保留。"</string>
+    <string name="calendarLink_settings_paused" formatted="false">"连续三次失败后，自动更新已暂停。轻点“立即刷新”重试。"</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"立即刷新"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"移除连接…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"替换链接…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"上次更新"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"仍然应用"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"以后再说"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"要应用新的日历吗？"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"有课程的结束时间早于开始时间。"</string>
     <string name="conflict_missingSubject" formatted="false">"有课程缺少科目。"</string>
     <plurals name="conflict_overlap">
@@ -530,6 +597,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s：%2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"好"</string>
     <string name="editor_warnings_title" formatted="false">"已保存，但有警告"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPage 需要额外验证。请先在你学校的 EduPage 网页上登录一次，然后再试。"</string>
+    <string name="edupage_error_classNotFound" formatted="false">"学校课表中已没有这个班级。请重新选择你的班级。"</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"你班级的分组在学校发生了变化。请重新选择你的分组。"</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"请输入你学校的 EduPage 名称，例如 myschool.edupage.org 中的 myschool。"</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"没有使用此名称的 EduPage 学校。请检查拼写。"</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"登录未及时确认。请重试。"</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"你已退出 EduPage。请重新登录。"</string>
+    <string name="edupage_error_tooLarge" formatted="false">"EduPage 的回复太大，无法导入。"</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage 发送了 Tabula 无法读取的回复。请稍后再试，或导入课表照片。"</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage 发送了另一名学生的数据，因此未保存任何内容。请重试。"</string>
+    <string name="edupage_error_wrongName" formatted="false">"EduPage 在这所学校中不认识这个名称。"</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"密码不正确。"</string>
     <string name="entityType_absence" formatted="false">"缺课"</string>
     <string name="entityType_bellSchedule" formatted="false">"作息时间表"</string>
     <string name="entityType_calendarBreak" formatted="false">"假期"</string>
@@ -988,6 +1067,29 @@
     <string name="liveActivity_exam_finished" formatted="false">"考试结束"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"进行中"</string>
     <string name="liveActivity_exam_today" formatted="false">"今天考试"</string>
+    <string name="mais_error_choiceGone" formatted="false">"你保存的选择已不再提供。请重新选择。"</string>
+    <string name="mais_error_damaged" formatted="false">"来自大学的日历已损坏。"</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"大学服务器返回了空响应。请稍后再试。"</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"此选择的课表中没有课程。"</string>
+    <string name="mais_error_groupNeeded" formatted="false">"此课表包含多个组。请先选择你的组。"</string>
+    <string name="mais_error_noTimetable" formatted="false">"这所大学未在 MAIS 中公开课表。"</string>
+    <string name="mais_error_notACalendar" formatted="false">"大学发送的是网页，而不是日历。"</string>
+    <string name="mais_error_notAllowed" formatted="false">"Tabula 不会打开此地址。"</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"Tabula 暂时无法读取此 MAIS 页面。"</string>
+    <string name="mais_error_notYourData" formatted="false">"此页面未显示属于你，因此 Tabula 没有读取它。"</string>
+    <string name="mais_error_nothingOffered" formatted="false">"这里暂时没有可选项。"</string>
+    <string name="mais_error_pageChanged" formatted="false">"该 MAIS 页面与 Tabula 已知的样子不同，可能已被更新修改。"</string>
+    <string name="mais_error_sessionExpired" formatted="false">"你的 MAIS 登录已过期。请重新登录。"</string>
+    <string name="mais_error_tooLarge" formatted="false">"大学的响应过大。"</string>
+    <string name="mais_error_unavailable" formatted="false">"大学服务器暂时不可用。请稍后再试。"</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="other">"有 %1$d 行无法读取，已略过。"</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"学院"</string>
+    <string name="mais_step_groups" formatted="false">"小组"</string>
+    <string name="mais_step_programme" formatted="false">"专业"</string>
+    <string name="mais_step_term" formatted="false">"学期"</string>
+    <string name="mais_step_year" formatted="false">"年级"</string>
     <string name="now_marker" formatted="false">"现在"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"不记录缺勤"</string>
     <string name="onboarding_absences_header" formatted="false">"缺课"</string>
@@ -1358,6 +1460,12 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"有课程超出了当天的最后一节，已被缩短。"</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"这一天的另一项调整取代了此调整。"</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"此调整来自更新版本的 Tabula，已被忽略。"</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="other">"已略过其他组的 %1$d 个活动。"</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"学校的课表中没有任何课程。请确认选择了正确的班级，或仍然应用它。"</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"学校发送的内容比上次少很多，或大部分是新的，因此没有做任何更改。若仍要应用，请先查看你学校的数据。"</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"此学校连接的课表已被删除。重新连接即可恢复。"</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula 使用开源字体、符号和程序库。它们的许可声明列在下方。"</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula 不包含任何第三方库。"</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"假期日期包含来自 [OpenHolidays](https://www.openholidaysapi.org) 的信息，该信息依据 [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。其他节假日来自 [Nager.Date](https://date.nager.at)（MIT 许可证）。"</string>
@@ -1544,6 +1652,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"立即送达；如果你在 Android“设置”中为 Tabula 的优先通知开启此权限，则可突破勿扰模式。"</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"优先"</string>
     <string name="settings_reminders_title" formatted="false">"提醒"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"学校连接"</string>
     <string name="settings_schooltype_title" formatted="false">"学校类型"</string>
     <string name="settings_section_general" formatted="false">"通用"</string>
     <string name="settings_section_notifications" formatted="false">"通知"</string>

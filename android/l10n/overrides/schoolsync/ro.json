@@ -1,0 +1,8 @@
+{
+  "calendarLink.connect.footer": "Linkul este păstrat doar pe acest dispozitiv, niciodată în copii de rezervă sau în Google Drive.",
+  "calendarLink.connect.footer.sync": "Celelalte dispozitive primesc orele prin Google Drive, dar nu și linkul.",
+  "calendarLink.guide.sis.note": "Acest sistem poate refuza cererile care nu vin dintr-un browser web. Dacă Tabula nu poate încărca linkul, deschide-l în browser, salvează fișierul și importă-l cu Fișier de calendar (.ics).",
+  "calendarLink.guide.ismu.note": "Acest sistem poate refuza cererile care nu vin dintr-un browser web. Dacă Tabula nu poate încărca linkul, deschide-l în browser, salvează fișierul și importă-l cu Fișier de calendar (.ics).",
+  "import.calendar.link.footer": "Caută pe site-ul școlii un link iCal, ICS sau de abonare. Este o copie unică: modificările ulterioare de la școală nu apar singure. Linkul nu este salvat.",
+  "settings.about.privacy.online": "Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci și nu este salvat niciodată."
+}

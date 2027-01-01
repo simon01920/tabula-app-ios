@@ -81,6 +81,12 @@
     <string name="absences_summary_missed" formatted="false">"Missed lessons"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Own allowance for this course"</string>
     <string name="absences_summary_remove" formatted="false">"Remove"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula reads only a fixed list of pages from your university. This request is not on it, so nothing was sent."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Your university sign-in has ended. Sign in again."</string>
+    <string name="ais_error_unavailable" formatted="false">"Your university's system is not answering right now. Try again later."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Your university's system answered in a way Tabula does not know yet. Nothing was changed."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Some lessons take place only in odd or even weeks. Choose which week is odd."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"You are signed in as another student or to another study than this connection. Nothing was imported. Sign in with the right account, or connect the new study as a new timetable."</string>
     <string name="alarm_button_done" formatted="false">"Done"</string>
     <string name="alarm_button_snooze" formatted="false">"Snooze"</string>
     <string name="alarm_button_stop" formatted="false">"Stop"</string>
@@ -149,6 +155,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Recording stopped because of an interruption, such as a call."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Recording stopped at the 10-minute limit."</string>
     <string name="attachments_voice_title" formatted="false">"Voice Note"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"All Groups"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"The calendar has no lessons or exams right now. Try again later."</string>
+    <string name="calendarLink_connect_footer" formatted="false">"The link is kept only on this device, never in backups or Google Drive."</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"Your other devices get the lessons through Google Drive, but not the link."</string>
+    <string name="calendarLink_connect_from" formatted="false">"From"</string>
+    <string name="calendarLink_connect_group" formatted="false">"Group"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"The calendar names groups. Pick yours to leave out the lessons of the others."</string>
+    <string name="calendarLink_error_keychain" formatted="false">"Tabula could not keep the link on this device. Nothing was changed."</string>
+    <string name="calendarLink_error_save" formatted="false">"The lessons were added, but Tabula could not keep the link, so they will not be updated."</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"Open candle.fmph.uniba.sk/kruzky and find your study group."</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"Your group's calendar is its address with “.ics” at the end, for example candle.fmph.uniba.sk/kruzky/1BIN.ics."</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"Open timetable.fit.cvut.cz/new."</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"Tap the calendar icon and copy the link."</string>
+    <string name="calendarLink_guide_help" formatted="false">"Help Page"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"This system may refuse requests that do not come from a web browser. If Tabula cannot load the link, open it in your browser, save the file and import it with Calendar File (.ics)."</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"In the Information System, open “Kalendář”."</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"Open “Nastavení synchronizace” and copy the address. Only the calendar layers you show are included."</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"In the older Neptun: “Oktatás” › “Órarend” › “Naptár Export”."</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"Sign in to Neptun and open “Naptár” (in English: “Calendar”)."</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"Open “Naptár kezelése” (in English: “Download calendar”)."</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"Tap “Feliratkozási link másolása” (in English: “Copy subscription link”)."</string>
+    <string name="calendarLink_guide_others" formatted="false">"Other countries are in the works."</string>
+    <string name="calendarLink_guide_paste" formatted="false">"Then come back and paste the link here."</string>
+    <string name="calendarLink_guide_search" formatted="false">"University or system"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"This system may refuse requests that do not come from a web browser. If Tabula cannot load the link, open it in your browser, save the file and import it with Calendar File (.ics)."</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"Sign in to SIS and open “Rozvrh NG”."</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"In “Můj rozvrh”, open the “Export” tab and turn on the export."</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"Copy the link that appears."</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"Sign in to the IS/STAG portal of your university."</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"On the title page, open the “Rozcestník” app."</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"Open the link to your calendar and copy it. It has your timetable and exam dates."</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"Step %1$d: %2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"Find Your University"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"This link shows only the coming weeks; Tabula keeps the lessons that have passed. These steps were checked at PANS Chełm and Vistula; at other USOS universities the menu is usually the same."</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"Sign in to USOSweb and open “Mój USOSweb”."</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"Open “Plan zajęć” and tap “eksportuj”."</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"Copy the link."</string>
+    <string name="calendarLink_keep_footer" formatted="false">"Tabula keeps this link on this device and checks it for changes. Your own changes, homework and attendance stay."</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"Keep Up to Date"</string>
+    <string name="calendarLink_problem_download" formatted="false">"The calendar could not be loaded."</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"The link no longer works. Your lessons stay. Get a new link from your university and tap Replace Link."</string>
+    <string name="calendarLink_problem_refused" formatted="false">"The new calendar could not be saved into your timetable. Nothing was changed."</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"The timetable of this link was deleted. Remove the connection, then add the link again."</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"The calendar is larger than 5 MB, so it was not loaded."</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"The link did not return a calendar."</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Delete Lessons"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"Keep Lessons"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula forgets the link, but it keeps working at your university; where your university allows it, you can turn it off there. The lessons from it can stay as normal lessons, or be deleted. What you added yourself stays."</string>
+    <string name="calendarLink_remove_title" formatted="false">"Remove the calendar link?"</string>
+    <string name="calendarLink_settings_add" formatted="false">"Add Calendar Link"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"Add your university's calendar link once, and Tabula keeps your timetable and exams up to date."</string>
+    <string name="calendarLink_settings_footer" formatted="false">"Tabula checks the link when you open the app, and now and then in the background. Your own changes, homework and attendance stay."</string>
+    <string name="calendarLink_settings_paused" formatted="false">"Automatic updates are paused after three failed tries. Tap Refresh Now to try again."</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"Refresh Now"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"Remove Connection…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"Replace Link…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"Last Updated"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s at %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"Apply Anyway"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"Not Now"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"Apply the new calendar?"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"A lesson ends before it starts."</string>
     <string name="conflict_missingSubject" formatted="false">"A lesson's subject is missing."</string>
     <plurals name="conflict_overlap">
@@ -553,6 +620,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Saved with warnings"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPage wants an extra check. Sign in once on the EduPage page of your school, then try again."</string>
+    <string name="edupage_error_classNotFound" formatted="false">"This class is no longer in the timetable of the school. Choose your class again."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"The groups of your class have changed at school. Choose your groups again."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Enter the EduPage name of your school, for example myschool from myschool.edupage.org."</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"No EduPage school has this name. Check the spelling."</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"The sign-in was not confirmed in time. Try again."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"You were signed out of EduPage. Sign in again."</string>
+    <string name="edupage_error_tooLarge" formatted="false">"The answer from EduPage is too large to import."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage sent an answer Tabula cannot read. Try again later, or import a photo of the timetable."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage sent the data of another pupil, so nothing was saved. Try again."</string>
+    <string name="edupage_error_wrongName" formatted="false">"EduPage does not know this name at this school."</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"The password is not correct."</string>
     <string name="entityType_absence" formatted="false">"Missed lesson"</string>
     <string name="entityType_bellSchedule" formatted="false">"Bell schedule"</string>
     <string name="entityType_calendarBreak" formatted="false">"Holiday"</string>
@@ -1030,6 +1109,30 @@
     <string name="liveActivity_exam_finished" formatted="false">"Exam finished"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"In progress"</string>
     <string name="liveActivity_exam_today" formatted="false">"Exam today"</string>
+    <string name="mais_error_choiceGone" formatted="false">"Your saved choice is no longer offered. Choose again."</string>
+    <string name="mais_error_damaged" formatted="false">"The calendar from the university is damaged."</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"The university's server sent an empty answer. Try again later."</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"The timetable for this choice has no lessons."</string>
+    <string name="mais_error_groupNeeded" formatted="false">"This timetable has several groups. Choose yours first."</string>
+    <string name="mais_error_noTimetable" formatted="false">"This university does not publish its timetable in MAIS."</string>
+    <string name="mais_error_notACalendar" formatted="false">"The university sent a web page instead of a calendar."</string>
+    <string name="mais_error_notAllowed" formatted="false">"Tabula does not open this address."</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"Tabula cannot read this MAIS page yet."</string>
+    <string name="mais_error_notYourData" formatted="false">"This page does not show that it is yours, so Tabula did not read it."</string>
+    <string name="mais_error_nothingOffered" formatted="false">"There is nothing to choose here yet."</string>
+    <string name="mais_error_pageChanged" formatted="false">"The MAIS page looks different from what Tabula knows. An update may have changed it."</string>
+    <string name="mais_error_sessionExpired" formatted="false">"Your MAIS sign-in has ended. Sign in again."</string>
+    <string name="mais_error_tooLarge" formatted="false">"The answer from the university is too large."</string>
+    <string name="mais_error_unavailable" formatted="false">"The university's server is not available right now. Try again later."</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="one">"%1$d row could not be read and was left out."</item>
+        <item quantity="other">"%1$d rows could not be read and were left out."</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"Faculty"</string>
+    <string name="mais_step_groups" formatted="false">"Groups"</string>
+    <string name="mais_step_programme" formatted="false">"Study Programme"</string>
+    <string name="mais_step_term" formatted="false">"Term"</string>
+    <string name="mais_step_year" formatted="false">"Year"</string>
     <string name="now_marker" formatted="false">"Now"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Don't Track Absences"</string>
     <string name="onboarding_absences_header" formatted="false">"Missed lessons"</string>
@@ -1422,6 +1525,13 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"A lesson runs past the last period of the day and was shortened."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Another change for this day replaces this one."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"This change comes from a newer version of Tabula and is ignored."</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="one">"%1$d event for another group was left out."</item>
+        <item quantity="other">"%1$d events for other groups were left out."</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"The timetable from the school has no lessons. Check that you chose the right class, or apply it anyway."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"The school sent much less than last time, or most of it is new, so nothing was changed. Check the data at your school before you apply it anyway."</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"The timetable of this school connection was deleted. Connect again to get it back."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula uses open-source fonts, symbols and libraries. Their license notices are listed below."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula doesn't include any third-party libraries."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"Holiday dates contain information from [OpenHolidays](https://www.openholidaysapi.org), which is made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). More public holidays come from [Nager.Date](https://date.nager.at) (MIT License)."</string>
@@ -1613,6 +1723,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"Delivered right away and can break through Do Not Disturb, if you allow that for Tabula's priority notifications in Android Settings."</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"Priority"</string>
     <string name="settings_reminders_title" formatted="false">"Reminders"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"School Connection"</string>
     <string name="settings_schooltype_title" formatted="false">"School type"</string>
     <string name="settings_section_general" formatted="false">"General"</string>
     <string name="settings_section_notifications" formatted="false">"Notifications"</string>

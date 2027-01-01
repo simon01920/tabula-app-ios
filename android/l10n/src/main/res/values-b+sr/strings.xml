@@ -86,6 +86,12 @@
     <string name="absences_summary_missed" formatted="false">"Пропуштени часови"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Сопствена граница за овај предмет"</string>
     <string name="absences_summary_remove" formatted="false">"Уклони"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula чита са твог универзитета само утврђен списак страница. Овај захтев није на њему, па ништа није послато."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Твоја пријава на универзитетски систем је истекла. Пријави се поново."</string>
+    <string name="ais_error_unavailable" formatted="false">"Систем твог универзитета тренутно не одговара. Покушај поново касније."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Систем твог универзитета је одговорио на начин који Tabula још не познаје. Ништа није промењено."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Неки часови се одржавају само непарним или парним недељама. Изабери која недеља је непарна."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Пријављен си као други студент или на друге студије него што има ова веза. Ништа није увезено. Пријави се правим налогом или повежи нове студије као нови распоред."</string>
     <string name="alarm_button_done" formatted="false">"Готово"</string>
     <string name="alarm_button_snooze" formatted="false">"Одложи"</string>
     <string name="alarm_button_stop" formatted="false">"Заустави"</string>
@@ -154,6 +160,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Снимање је заустављено због прекида, на пример позива."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Снимање је заустављено на ограничењу од 10 минута."</string>
     <string name="attachments_voice_title" formatted="false">"Гласовна белешка"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"Све групе"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"Календар тренутно нема часове ни испите. Покушајте касније."</string>
+    <string name="calendarLink_connect_footer" formatted="false">"Линк се чува само на овом уређају, никада у резервним копијама ни на Google диску."</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"Ваши други уређаји добијају часове преко Google диска, али не и линк."</string>
+    <string name="calendarLink_connect_from" formatted="false">"Извор"</string>
+    <string name="calendarLink_connect_group" formatted="false">"Група"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"Календар наводи групе. Изаберите своју да бисте изоставили часове осталих."</string>
+    <string name="calendarLink_error_keychain" formatted="false">"Tabula није могла да сачува линк на овом уређају. Ништа није промењено."</string>
+    <string name="calendarLink_error_save" formatted="false">"Часови су додати, али Tabula није могла да сачува линк, па се неће ажурирати."</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"Отворите candle.fmph.uniba.sk/kruzky и пронађите своју студијску групу."</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"Календар групе је њена адреса са „.ics” на крају, на пример candle.fmph.uniba.sk/kruzky/1BIN.ics."</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"Отворите timetable.fit.cvut.cz/new."</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"Додирните икону календара и копирајте линк."</string>
+    <string name="calendarLink_guide_help" formatted="false">"Страница помоћи"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"Овај систем може да одбија захтеве који не долазе из веб прегледача. Ако Tabula не може да учита линк, отворите га у прегледачу, сачувајте фајл и увезите га преко Фајл календара (.ics)."</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"У информационом систему отворите „Kalendář”."</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"Отворите „Nastavení synchronizace” и копирајте адресу. Укључени су само слојеви календара које приказујете."</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"У старијем Neptun-у: „Oktatás” › „Órarend” › „Naptár Export”."</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"Пријавите се у Neptun и отворите „Naptár” (на енглеском „Calendar”)."</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"Отворите „Naptár kezelése” (на енглеском „Download calendar”)."</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"Додирните „Feliratkozási link másolása” (на енглеском „Copy subscription link”)."</string>
+    <string name="calendarLink_guide_others" formatted="false">"Радимо на другим земљама."</string>
+    <string name="calendarLink_guide_paste" formatted="false">"Затим се вратите и налепите линк овде."</string>
+    <string name="calendarLink_guide_search" formatted="false">"Универзитет или систем"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"Овај систем може да одбија захтеве који не долазе из веб прегледача. Ако Tabula не може да учита линк, отворите га у прегледачу, сачувајте фајл и увезите га преко Фајл календара (.ics)."</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"Пријавите се у SIS и отворите „Rozvrh NG”."</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"У одељку „Můj rozvrh” отворите картицу „Export” и укључите извоз."</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"Копирајте линк који се појави."</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"Пријавите се на IS/STAG портал свог универзитета."</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"На насловној страници отворите апликацију „Rozcestník”."</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"Отворите линк ка свом календару и копирајте га. Садржи распоред и датуме испита."</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"Корак %1$d: %2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"Пронађите свој универзитет"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"Овај линк приказује само наредне недеље; Tabula чува часове који су прошли. Ови кораци су проверени на PANS Chełm и Vistula; на другим универзитетима са USOS-ом мени је обично исти."</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"Пријавите се у USOSweb и отворите „Mój USOSweb”."</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"Отворите „Plan zajęć” и додирните „eksportuj”."</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"Копирајте линк."</string>
+    <string name="calendarLink_keep_footer" formatted="false">"Tabula чува овај линк на овом уређају и проверава измене. Ваше измене, домаћи задаци и присуства остају."</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"Ажурирај аутоматски"</string>
+    <string name="calendarLink_problem_download" formatted="false">"Календар није могао да се учита."</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"Линк више не ради. Ваши часови остају. Узмите нови линк од универзитета и додирните Замени линк."</string>
+    <string name="calendarLink_problem_refused" formatted="false">"Нови календар није могао да се сачува у распоред. Ништа није промењено."</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"Распоред овог линка је обрисан. Уклоните везу, па поново додајте линк."</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"Календар је већи од 5 MB, па није учитан."</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"Линк није вратио календар."</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Обриши часове"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"Задржи часове"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula заборавља линк, али он и даље ради на универзитету; где универзитет то дозвољава, можете га тамо искључити. Часови из њега могу остати као обични часови или бити обрисани. Оно што сте сами додали остаје."</string>
+    <string name="calendarLink_remove_title" formatted="false">"Уклонити линк календара?"</string>
+    <string name="calendarLink_settings_add" formatted="false">"Додај линк календара"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"Додајте једном линк календара свог универзитета и Tabula ће ажурирати Ваш распоред и испите."</string>
+    <string name="calendarLink_settings_footer" formatted="false">"Tabula проверава линк када отворите апликацију и повремено у позадини. Ваше измене, домаћи задаци и присуства остају."</string>
+    <string name="calendarLink_settings_paused" formatted="false">"Аутоматска ажурирања су паузирана после три неуспела покушаја. Додирните Освежи сада да покушате поново."</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"Освежи сада"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"Уклони везу…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"Замени линк…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"Последње ажурирање"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s у %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"Ипак примени"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"Не сада"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"Применити нови календар?"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"Час се завршава пре него што почне."</string>
     <string name="conflict_missingSubject" formatted="false">"Часу недостаје предмет."</string>
     <plurals name="conflict_overlap">
@@ -576,6 +643,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"У реду"</string>
     <string name="editor_warnings_title" formatted="false">"Сачувано уз упозорења"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPage тражи додатну проверу. Пријавите се једном на EduPage страници своје школе, па покушајте поново."</string>
+    <string name="edupage_error_classNotFound" formatted="false">"Ово одељење више није у распореду школе. Поново изаберите своје одељење."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"Групе вашег одељења су се у школи промениле. Поново изаберите своје групе."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Унесите назив своје школе у EduPage, на пример myschool из адресе myschool.edupage.org."</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"Ниједна школа у EduPage нема овај назив. Проверите правопис."</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"Пријава није потврђена на време. Покушајте поново."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"Одјављени сте са EduPage. Пријавите се поново."</string>
+    <string name="edupage_error_tooLarge" formatted="false">"Одговор из EduPage је превелик за увоз."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage је послао одговор који Tabula не може да прочита. Покушајте поново касније или увезите фотографију распореда."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage је послао податке другог ученика, па ништа није сачувано. Покушајте поново."</string>
+    <string name="edupage_error_wrongName" formatted="false">"EduPage не познаје ово име у овој школи."</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"Лозинка није тачна."</string>
     <string name="entityType_absence" formatted="false">"Изостанак"</string>
     <string name="entityType_bellSchedule" formatted="false">"Распоред звона"</string>
     <string name="entityType_calendarBreak" formatted="false">"Распуст"</string>
@@ -1072,6 +1151,31 @@
     <string name="liveActivity_exam_finished" formatted="false">"Испит је завршен"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"У току"</string>
     <string name="liveActivity_exam_today" formatted="false">"Данас испит"</string>
+    <string name="mais_error_choiceGone" formatted="false">"Сачувани избор се више не нуди. Изаберите поново."</string>
+    <string name="mais_error_damaged" formatted="false">"Календар са универзитета је оштећен."</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"Сервер универзитета је послао празан одговор. Покушајте касније."</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"Распоред за овај избор нема часова."</string>
+    <string name="mais_error_groupNeeded" formatted="false">"Овај распоред има више група. Прво изаберите своју."</string>
+    <string name="mais_error_noTimetable" formatted="false">"Овај универзитет не објављује распоред у MAIS-у."</string>
+    <string name="mais_error_notACalendar" formatted="false">"Универзитет је послао веб-страницу уместо календара."</string>
+    <string name="mais_error_notAllowed" formatted="false">"Tabula не отвара ову адресу."</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"Tabula још не уме да прочита ову страницу MAIS-а."</string>
+    <string name="mais_error_notYourData" formatted="false">"На страници се не види да је ваша, па је Tabula није прочитала."</string>
+    <string name="mais_error_nothingOffered" formatted="false">"Овде још нема шта да се изабере."</string>
+    <string name="mais_error_pageChanged" formatted="false">"Страница MAIS изгледа другачије него што је Tabula зна. Можда ју је променило ажурирање."</string>
+    <string name="mais_error_sessionExpired" formatted="false">"Пријава у MAIS је истекла. Пријавите се поново."</string>
+    <string name="mais_error_tooLarge" formatted="false">"Одговор универзитета је превелик."</string>
+    <string name="mais_error_unavailable" formatted="false">"Сервер универзитета тренутно није доступан. Покушајте касније."</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="few">"%1$d реда нису могла да се прочитају и изостављена су."</item>
+        <item quantity="one">"%1$d ред није могао да се прочита и изостављен је."</item>
+        <item quantity="other">"%1$d редова није могло да се прочита и изостављено је."</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"Факултет"</string>
+    <string name="mais_step_groups" formatted="false">"Групе"</string>
+    <string name="mais_step_programme" formatted="false">"Студијски програм"</string>
+    <string name="mais_step_term" formatted="false">"Семестар"</string>
+    <string name="mais_step_year" formatted="false">"Година"</string>
     <string name="now_marker" formatted="false">"Сада"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Не прати изостанке"</string>
     <string name="onboarding_absences_header" formatted="false">"Пропуштени часови"</string>
@@ -1486,6 +1590,14 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Час прелази последњи час у дану и скраћен је."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Друга измена за овај дан замењује ову."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ова измена потиче из новије верзије апликације Tabula и занемарује се."</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="few">"Изостављена су %1$d догађаја других група."</item>
+        <item quantity="one">"Изостављен је %1$d догађај друге групе."</item>
+        <item quantity="other">"Изостављено је %1$d догађаја других група."</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"Распоред из школе нема ниједан час. Проверите да ли сте изабрали право одељење или га ипак примените."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Школа је послала много мање него прошли пут или је већина података нова, па ништа није промењено. Проверите податке у својој школи пре него што их ипак примените."</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"Распоред ове везе са школом је обрисан. Повежите се поново да бисте га вратили."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula користи фонтове, симболе и библиотеке отвореног кода. Њихова обавештења о лиценцама наведена су испод."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula не садржи библиотеке других произвођача."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"Датуми распуста садрже информације из [OpenHolidays](https://www.openholidaysapi.org), доступне под лиценцом [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Остали празници долазе из [Nager.Date](https://date.nager.at) (MIT лиценца)."</string>
@@ -1682,6 +1794,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"Доставља се одмах и може да прође кроз режим Не узнемиравај ако у Android подешавањима то дозволите за приоритетна обавештења апликације Tabula."</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"Приоритетно"</string>
     <string name="settings_reminders_title" formatted="false">"Подсетници"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"Веза са школом"</string>
     <string name="settings_schooltype_title" formatted="false">"Тип школе"</string>
     <string name="settings_section_general" formatted="false">"Опште"</string>
     <string name="settings_section_notifications" formatted="false">"Обавештења"</string>

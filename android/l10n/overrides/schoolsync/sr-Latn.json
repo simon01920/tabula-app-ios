@@ -1,0 +1,8 @@
+{
+  "calendarLink.connect.footer": "Link se čuva samo na ovom uređaju, nikada u rezervnim kopijama ni na Google disku.",
+  "calendarLink.connect.footer.sync": "Vaši drugi uređaji dobijaju časove preko Google diska, ali ne i link.",
+  "calendarLink.guide.sis.note": "Ovaj sistem može da odbija zahteve koji ne dolaze iz veb pregledača. Ako Tabula ne može da učita link, otvorite ga u pregledaču, sačuvajte fajl i uvezite ga preko Fajl kalendara (.ics).",
+  "calendarLink.guide.ismu.note": "Ovaj sistem može da odbija zahteve koji ne dolaze iz veb pregledača. Ako Tabula ne može da učita link, otvorite ga u pregledaču, sačuvajte fajl i uvezite ga preko Fajl kalendara (.ics).",
+  "import.calendar.link.footer": "Potražite na sajtu škole iCal, ICS ili link za pretplatu. Ovo je jednokratna kopija: kasnije izmene u školi ne stižu same. Link se ne čuva.",
+  "settings.about.privacy.online": "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete i nikada se ne čuva."
+}

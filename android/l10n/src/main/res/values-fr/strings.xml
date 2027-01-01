@@ -81,6 +81,12 @@
     <string name="absences_summary_missed" formatted="false">"Cours manqués"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Limite propre à ce cours"</string>
     <string name="absences_summary_remove" formatted="false">"Retirer"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula ne lit qu’une liste fixe de pages de ton université. Cette requête n’y figure pas, donc rien n’a été envoyé."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Ta connexion au système de l’université a expiré. Reconnecte-toi."</string>
+    <string name="ais_error_unavailable" formatted="false">"Le système de ton université ne répond pas pour le moment. Réessaie plus tard."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Le système de ton université a répondu d’une manière que Tabula ne connaît pas encore. Rien n’a été modifié."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Certains cours n’ont lieu que les semaines impaires ou paires. Choisis quelle semaine est impaire."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Tu es connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connecte-toi avec le bon compte ou ajoute le nouveau cursus comme nouvel emploi du temps."</string>
     <string name="alarm_button_done" formatted="false">"Terminé"</string>
     <string name="alarm_button_snooze" formatted="false">"Répéter"</string>
     <string name="alarm_button_stop" formatted="false">"Arrêter"</string>
@@ -149,6 +155,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"L’enregistrement s’est arrêté à cause d’une interruption, par exemple un appel."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"L’enregistrement s’est arrêté à la limite de 10 minutes."</string>
     <string name="attachments_voice_title" formatted="false">"Mémo vocal"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"Tous les groupes"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"Le calendrier n’a pour l’instant ni cours ni examens. Réessayez plus tard."</string>
+    <string name="calendarLink_connect_footer" formatted="false">"Le lien est conservé uniquement sur cet appareil, jamais dans les sauvegardes ni dans Google Drive."</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"Vos autres appareils reçoivent les cours via Google Drive, mais pas le lien."</string>
+    <string name="calendarLink_connect_from" formatted="false">"Source"</string>
+    <string name="calendarLink_connect_group" formatted="false">"Groupe"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"Le calendrier nomme des groupes. Choisissez le vôtre pour laisser de côté les cours des autres."</string>
+    <string name="calendarLink_error_keychain" formatted="false">"Tabula n’a pas pu garder le lien sur cet appareil. Rien n’a été modifié."</string>
+    <string name="calendarLink_error_save" formatted="false">"Les cours ont été ajoutés, mais Tabula n’a pas pu garder le lien : ils ne seront donc pas mis à jour."</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"Ouvrez candle.fmph.uniba.sk/kruzky et trouvez votre groupe d’étude."</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"Le calendrier de votre groupe est son adresse suivie de « .ics », par exemple candle.fmph.uniba.sk/kruzky/1BIN.ics."</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"Ouvrez timetable.fit.cvut.cz/new."</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"Touchez l’icône du calendrier et copiez le lien."</string>
+    <string name="calendarLink_guide_help" formatted="false">"Page d’aide"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"Ce système peut refuser les demandes qui ne viennent pas d’un navigateur web. Si Tabula ne peut pas charger le lien, ouvrez-le dans votre navigateur, enregistrez le fichier et importez-le avec Fichier de calendrier (.ics)."</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"Dans le système d’information, ouvrez « Kalendář »."</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"Ouvrez « Nastavení synchronizace » et copiez l’adresse. Seules les couches de calendrier affichées sont incluses."</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"Dans l’ancien Neptun : « Oktatás » › « Órarend » › « Naptár Export »."</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"Connectez-vous à Neptun et ouvrez « Naptár » (en anglais « Calendar »)."</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"Ouvrez « Naptár kezelése » (en anglais « Download calendar »)."</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"Touchez « Feliratkozási link másolása » (en anglais « Copy subscription link »)."</string>
+    <string name="calendarLink_guide_others" formatted="false">"D’autres pays sont en préparation."</string>
+    <string name="calendarLink_guide_paste" formatted="false">"Revenez ensuite et collez le lien ici."</string>
+    <string name="calendarLink_guide_search" formatted="false">"Université ou système"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"Ce système peut refuser les demandes qui ne viennent pas d’un navigateur web. Si Tabula ne peut pas charger le lien, ouvrez-le dans votre navigateur, enregistrez le fichier et importez-le avec Fichier de calendrier (.ics)."</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"Connectez-vous à SIS et ouvrez « Rozvrh NG »."</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"Dans « Můj rozvrh », ouvrez l’onglet « Export » et activez l’export."</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"Copiez le lien qui apparaît."</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"Connectez-vous au portail IS/STAG de votre université."</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"Sur la page d’accueil, ouvrez l’app « Rozcestník »."</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"Ouvrez le lien vers votre calendrier et copiez-le. Il contient votre emploi du temps et vos dates d’examen."</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"Étape %1$d : %2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"Trouver votre université"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"Ce lien ne montre que les semaines à venir ; Tabula garde les cours déjà passés. Ces étapes ont été vérifiées à PANS Chełm et à Vistula ; dans les autres universités USOS, le menu est généralement le même."</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"Connectez-vous à USOSweb et ouvrez « Mój USOSweb »."</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"Ouvrez « Plan zajęć » et touchez « eksportuj »."</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"Copiez le lien."</string>
+    <string name="calendarLink_keep_footer" formatted="false">"Tabula garde ce lien sur cet appareil et y vérifie les changements. Vos propres modifications, devoirs et présences restent."</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"Tenir à jour"</string>
+    <string name="calendarLink_problem_download" formatted="false">"Le calendrier n’a pas pu être chargé."</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"Le lien ne fonctionne plus. Vos cours restent. Demandez un nouveau lien à votre université et touchez Remplacer le lien."</string>
+    <string name="calendarLink_problem_refused" formatted="false">"Le nouveau calendrier n’a pas pu être enregistré dans votre emploi du temps. Rien n’a été modifié."</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"L’emploi du temps de ce lien a été supprimé. Supprimez la connexion, puis ajoutez à nouveau le lien."</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"Le calendrier dépasse 5 Mo, il n’a donc pas été chargé."</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"Le lien n’a pas renvoyé de calendrier."</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Supprimer les cours"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"Garder les cours"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula oublie le lien, mais il continue de fonctionner dans votre université ; si elle le permet, vous pouvez le désactiver là-bas. Les cours qui en viennent peuvent rester comme cours normaux, ou être supprimés. Ce que vous avez ajouté vous-même reste."</string>
+    <string name="calendarLink_remove_title" formatted="false">"Supprimer le lien de calendrier ?"</string>
+    <string name="calendarLink_settings_add" formatted="false">"Ajouter un lien de calendrier"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"Ajoutez une fois le lien de calendrier de votre université, et Tabula garde votre emploi du temps et vos examens à jour."</string>
+    <string name="calendarLink_settings_footer" formatted="false">"Tabula vérifie le lien quand vous ouvrez l’app, et de temps en temps en arrière-plan. Vos propres modifications, devoirs et présences restent."</string>
+    <string name="calendarLink_settings_paused" formatted="false">"Les mises à jour automatiques sont suspendues après trois échecs. Touchez Actualiser maintenant pour réessayer."</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"Actualiser maintenant"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"Supprimer la connexion…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"Remplacer le lien…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"Dernière mise à jour"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s à %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"Appliquer quand même"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"Pas maintenant"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"Appliquer le nouveau calendrier ?"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"Un cours se termine avant de commencer."</string>
     <string name="conflict_missingSubject" formatted="false">"La matière d’un cours est manquante."</string>
     <plurals name="conflict_overlap">
@@ -553,6 +620,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s : %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Enregistré avec des avertissements"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPage demande une vérification supplémentaire. Connecte-toi une fois sur la page EduPage de ton école, puis réessaie."</string>
+    <string name="edupage_error_classNotFound" formatted="false">"Cette classe ne figure plus dans l’emploi du temps de l’école. Choisis à nouveau ta classe."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"Les groupes de ta classe ont changé à l’école. Choisis à nouveau tes groupes."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Saisis le nom EduPage de ton école, par exemple myschool dans myschool.edupage.org."</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"Aucune école EduPage ne porte ce nom. Vérifie l’orthographe."</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"La connexion n’a pas été confirmée à temps. Réessaie."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"Ta session EduPage a expiré. Reconnecte-toi."</string>
+    <string name="edupage_error_tooLarge" formatted="false">"La réponse d’EduPage est trop volumineuse pour être importée."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage a envoyé une réponse que Tabula ne peut pas lire. Réessaie plus tard ou importe une photo de l’emploi du temps."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage a envoyé les données d’un autre élève, rien n’a donc été enregistré. Réessaie."</string>
+    <string name="edupage_error_wrongName" formatted="false">"EduPage ne connaît pas ce nom dans cette école."</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"Le mot de passe est incorrect."</string>
     <string name="entityType_absence" formatted="false">"Cours manqué"</string>
     <string name="entityType_bellSchedule" formatted="false">"Horaires de sonnerie"</string>
     <string name="entityType_calendarBreak" formatted="false">"Vacances"</string>
@@ -1030,6 +1109,30 @@
     <string name="liveActivity_exam_finished" formatted="false">"Examen terminé"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"En cours"</string>
     <string name="liveActivity_exam_today" formatted="false">"Examen aujourd’hui"</string>
+    <string name="mais_error_choiceGone" formatted="false">"Votre choix enregistré n’est plus proposé. Choisissez à nouveau."</string>
+    <string name="mais_error_damaged" formatted="false">"Le calendrier de l’université est endommagé."</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"Le serveur de l’université a envoyé une réponse vide. Réessayez plus tard."</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"L’emploi du temps de ce choix ne contient aucun cours."</string>
+    <string name="mais_error_groupNeeded" formatted="false">"Cet emploi du temps comporte plusieurs groupes. Choisissez d’abord le vôtre."</string>
+    <string name="mais_error_noTimetable" formatted="false">"Cette université ne publie pas son emploi du temps dans MAIS."</string>
+    <string name="mais_error_notACalendar" formatted="false">"L’université a envoyé une page web au lieu d’un calendrier."</string>
+    <string name="mais_error_notAllowed" formatted="false">"Tabula n’ouvre pas cette adresse."</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"Tabula ne sait pas encore lire cette page MAIS."</string>
+    <string name="mais_error_notYourData" formatted="false">"Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue."</string>
+    <string name="mais_error_nothingOffered" formatted="false">"Il n’y a encore rien à choisir ici."</string>
+    <string name="mais_error_pageChanged" formatted="false">"La page MAIS ne ressemble pas à celle que connaît Tabula. Une mise à jour l’a peut-être modifiée."</string>
+    <string name="mais_error_sessionExpired" formatted="false">"Votre connexion à MAIS a expiré. Reconnectez-vous."</string>
+    <string name="mais_error_tooLarge" formatted="false">"La réponse de l’université est trop volumineuse."</string>
+    <string name="mais_error_unavailable" formatted="false">"Le serveur de l’université n’est pas disponible pour le moment. Réessayez plus tard."</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="one">"%1$d ligne n’a pas pu être lue et a été ignorée."</item>
+        <item quantity="other">"%1$d lignes n’ont pas pu être lues et ont été ignorées."</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"Faculté"</string>
+    <string name="mais_step_groups" formatted="false">"Groupes"</string>
+    <string name="mais_step_programme" formatted="false">"Programme d’études"</string>
+    <string name="mais_step_term" formatted="false">"Semestre"</string>
+    <string name="mais_step_year" formatted="false">"Année"</string>
     <string name="now_marker" formatted="false">"Maintenant"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Ne pas suivre les absences"</string>
     <string name="onboarding_absences_header" formatted="false">"Cours manqués"</string>
@@ -1422,6 +1525,13 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Un cours dépasse la dernière heure de la journée et a été raccourci."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Une autre modification pour ce jour remplace celle-ci."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Cette modification provient d’une version plus récente de Tabula et est ignorée."</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="one">"%1$d événement d’un autre groupe a été ignoré."</item>
+        <item quantity="other">"%1$d événements d’autres groupes ont été ignorés."</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"L’emploi du temps de l’école ne contient aucun cours. Vérifie que tu as choisi la bonne classe, ou applique-le quand même."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifie les données de ton école avant de les appliquer quand même."</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"L’emploi du temps de cette connexion à l’école a été supprimé. Reconnecte-toi pour le récupérer."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula utilise des polices, des symboles et des bibliothèques open source. Leurs mentions de licence figurent ci-dessous."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula n’inclut aucune bibliothèque tierce."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"Les dates de vacances contiennent des informations d’[OpenHolidays](https://www.openholidaysapi.org), mises à disposition sous la licence [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). D’autres jours fériés proviennent de [Nager.Date](https://date.nager.at) (licence MIT)."</string>
@@ -1613,6 +1723,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"Distribuée immédiatement, elle peut passer malgré le mode Ne pas déranger, si vous l’autorisez pour les notifications prioritaires de Tabula dans les Paramètres d’Android."</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"Prioritaire"</string>
     <string name="settings_reminders_title" formatted="false">"Rappels"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"Connexion à l’école"</string>
     <string name="settings_schooltype_title" formatted="false">"Type d’établissement"</string>
     <string name="settings_section_general" formatted="false">"Général"</string>
     <string name="settings_section_notifications" formatted="false">"Notifications"</string>

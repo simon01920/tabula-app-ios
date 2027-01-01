@@ -91,6 +91,12 @@
     <string name="absences_summary_missed" formatted="false">"Vymeškané hodiny"</string>
     <string name="absences_summary_ownAllowance" formatted="false">"Vlastný limit pre tento predmet"</string>
     <string name="absences_summary_remove" formatted="false">"Odstrániť"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula číta z tvojej univerzity len pevný zoznam stránok. Táto požiadavka v ňom nie je, preto sa nič neodoslalo."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Tvoje prihlásenie do univerzitného systému skončilo. Prihlás sa znova."</string>
+    <string name="ais_error_unavailable" formatted="false">"Systém tvojej univerzity práve neodpovedá. Skús to neskôr."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Systém tvojej univerzity odpovedal spôsobom, ktorý Tabula ešte nepozná. Nič sa nezmenilo."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Niektoré hodiny sú len v nepárnych alebo párnych týždňoch. Vyber, ktorý týždeň je nepárny."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Toto prihlásenie patrí inej osobe alebo inému štúdiu, než má toto prepojenie. Nič sa neimportovalo. Prihlás sa správnym účtom alebo pripoj nové štúdium ako nový rozvrh."</string>
     <string name="alarm_button_done" formatted="false">"Hotovo"</string>
     <string name="alarm_button_snooze" formatted="false">"Odložiť"</string>
     <string name="alarm_button_stop" formatted="false">"Zastaviť"</string>
@@ -159,6 +165,67 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Nahrávanie sa zastavilo pre prerušenie, napríklad hovor."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Nahrávanie sa zastavilo po dosiahnutí limitu 10 minút."</string>
     <string name="attachments_voice_title" formatted="false">"Hlasová poznámka"</string>
+    <string name="calendarLink_connect_allGroups" formatted="false">"Všetky skupiny"</string>
+    <string name="calendarLink_connect_empty" formatted="false">"Kalendár momentálne nemá žiadne hodiny ani skúšky. Skúste to neskôr."</string>
+    <string name="calendarLink_connect_footer" formatted="false">"Odkaz sa uchováva iba v tomto zariadení, nikdy v zálohách ani na Disku Google."</string>
+    <string name="calendarLink_connect_footer_sync" formatted="false">"Vaše ďalšie zariadenia dostanú hodiny cez Disk Google, odkaz nie."</string>
+    <string name="calendarLink_connect_from" formatted="false">"Zdroj"</string>
+    <string name="calendarLink_connect_group" formatted="false">"Skupina"</string>
+    <string name="calendarLink_connect_group_footer" formatted="false">"Kalendár uvádza skupiny. Vyberte svoju a hodiny ostatných sa vynechajú."</string>
+    <string name="calendarLink_error_keychain" formatted="false">"Tabula nemohla odkaz uložiť v tomto zariadení. Nič sa nezmenilo."</string>
+    <string name="calendarLink_error_save" formatted="false">"Hodiny sa pridali, ale Tabula nemohla odkaz uložiť, takže sa nebudú aktualizovať."</string>
+    <string name="calendarLink_guide_candle_step1" formatted="false">"Otvorte candle.fmph.uniba.sk/kruzky a nájdite svoj študijný krúžok."</string>
+    <string name="calendarLink_guide_candle_step2" formatted="false">"Kalendár krúžku je jeho adresa s „.ics“ na konci, napríklad candle.fmph.uniba.sk/kruzky/1BIN.ics."</string>
+    <string name="calendarLink_guide_fit_step1" formatted="false">"Otvorte timetable.fit.cvut.cz/new."</string>
+    <string name="calendarLink_guide_fit_step2" formatted="false">"Ťuknite na ikonu kalendára a skopírujte odkaz."</string>
+    <string name="calendarLink_guide_help" formatted="false">"Stránka pomocníka"</string>
+    <string name="calendarLink_guide_ismu_note" formatted="false">"Tento systém môže odmietať požiadavky, ktoré neprichádzajú z webového prehliadača. Ak Tabula odkaz nenačíta, otvorte ho v prehliadači, uložte súbor a importujte ho cez Súbor kalendára (.ics)."</string>
+    <string name="calendarLink_guide_ismu_step1" formatted="false">"V Informačnom systéme otvorte „Kalendář“."</string>
+    <string name="calendarLink_guide_ismu_step2" formatted="false">"Otvorte „Nastavení synchronizace“ a skopírujte adresu. Zahrnuté sú len vrstvy kalendára, ktoré máte zobrazené."</string>
+    <string name="calendarLink_guide_neptun_note" formatted="false">"V staršom Neptune: „Oktatás“ › „Órarend“ › „Naptár Export“."</string>
+    <string name="calendarLink_guide_neptun_step1" formatted="false">"Prihláste sa do Neptunu a otvorte „Naptár“ (po anglicky „Calendar“)."</string>
+    <string name="calendarLink_guide_neptun_step2" formatted="false">"Otvorte „Naptár kezelése“ (po anglicky „Download calendar“)."</string>
+    <string name="calendarLink_guide_neptun_step3" formatted="false">"Ťuknite na „Feliratkozási link másolása“ (po anglicky „Copy subscription link“)."</string>
+    <string name="calendarLink_guide_others" formatted="false">"Na ďalších krajinách pracujeme."</string>
+    <string name="calendarLink_guide_paste" formatted="false">"Potom sa vráťte a vložte odkaz sem."</string>
+    <string name="calendarLink_guide_search" formatted="false">"Univerzita alebo systém"</string>
+    <string name="calendarLink_guide_sis_note" formatted="false">"Tento systém môže odmietať požiadavky, ktoré neprichádzajú z webového prehliadača. Ak Tabula odkaz nenačíta, otvorte ho v prehliadači, uložte súbor a importujte ho cez Súbor kalendára (.ics)."</string>
+    <string name="calendarLink_guide_sis_step1" formatted="false">"Prihláste sa do SIS a otvorte „Rozvrh NG“."</string>
+    <string name="calendarLink_guide_sis_step2" formatted="false">"V časti „Můj rozvrh“ otvorte kartu „Export“ a zapnite export."</string>
+    <string name="calendarLink_guide_sis_step3" formatted="false">"Skopírujte odkaz, ktorý sa zobrazí."</string>
+    <string name="calendarLink_guide_stag_step1" formatted="false">"Prihláste sa na portál IS/STAG svojej univerzity."</string>
+    <string name="calendarLink_guide_stag_step2" formatted="false">"Na titulnej stránke otvorte aplikáciu „Rozcestník“."</string>
+    <string name="calendarLink_guide_stag_step3" formatted="false">"Otvorte odkaz na svoj kalendár a skopírujte ho. Obsahuje rozvrh aj termíny skúšok."</string>
+    <string name="calendarLink_guide_step_a11y" formatted="false">"Krok %1$d: %2$s"</string>
+    <string name="calendarLink_guide_title" formatted="false">"Nájdite svoju univerzitu"</string>
+    <string name="calendarLink_guide_usos_note" formatted="false">"Tento odkaz ukazuje len nasledujúce týždne; Tabula si hodiny, ktoré už prebehli, ponechá. Tieto kroky boli overené na PANS Chełm a Vistula; na iných univerzitách s USOS je ponuka zvyčajne rovnaká."</string>
+    <string name="calendarLink_guide_usos_step1" formatted="false">"Prihláste sa do USOSweb a otvorte „Mój USOSweb“."</string>
+    <string name="calendarLink_guide_usos_step2" formatted="false">"Otvorte „Plan zajęć“ a ťuknite na „eksportuj“."</string>
+    <string name="calendarLink_guide_usos_step3" formatted="false">"Skopírujte odkaz."</string>
+    <string name="calendarLink_keep_footer" formatted="false">"Tabula si tento odkaz ponechá v tomto zariadení a kontroluje v ňom zmeny. Vaše vlastné úpravy, úlohy a dochádzka zostanú."</string>
+    <string name="calendarLink_keep_toggle" formatted="false">"Udržiavať aktuálne"</string>
+    <string name="calendarLink_problem_download" formatted="false">"Kalendár sa nepodarilo načítať."</string>
+    <string name="calendarLink_problem_linkGone" formatted="false">"Odkaz už nefunguje. Vaše hodiny zostávajú. Získajte od univerzity nový odkaz a ťuknite na Nahradiť odkaz."</string>
+    <string name="calendarLink_problem_refused" formatted="false">"Nový kalendár sa nepodarilo uložiť do rozvrhu. Nič sa nezmenilo."</string>
+    <string name="calendarLink_problem_timetableDeleted" formatted="false">"Rozvrh tohto odkazu bol vymazaný. Odstráňte prepojenie a potom odkaz pridajte znova."</string>
+    <string name="calendarLink_problem_tooLarge" formatted="false">"Kalendár je väčší ako 5 MB, preto sa nenačítal."</string>
+    <string name="calendarLink_problem_unreadable" formatted="false">"Odkaz nevrátil kalendár."</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Vymazať hodiny"</string>
+    <string name="calendarLink_remove_keep" formatted="false">"Ponechať hodiny"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula odkaz zabudne, ale na vašej univerzite bude fungovať ďalej; ak to univerzita umožňuje, môžete ho tam vypnúť. Hodiny z neho môžu zostať ako bežné hodiny, alebo sa môžu vymazať. Čo ste pridali sami, zostane."</string>
+    <string name="calendarLink_remove_title" formatted="false">"Odstrániť odkaz na kalendár?"</string>
+    <string name="calendarLink_settings_add" formatted="false">"Pridať odkaz na kalendár"</string>
+    <string name="calendarLink_settings_empty_footer" formatted="false">"Pridajte raz odkaz na kalendár svojej univerzity a Tabula bude váš rozvrh a skúšky udržiavať aktuálne."</string>
+    <string name="calendarLink_settings_footer" formatted="false">"Tabula odkaz skontroluje, keď otvoríte aplikáciu, a občas aj na pozadí. Vaše vlastné úpravy, úlohy a dochádzka zostanú."</string>
+    <string name="calendarLink_settings_paused" formatted="false">"Automatické aktualizácie sú po troch neúspešných pokusoch pozastavené. Ťuknite na Obnoviť teraz a skúste to znova."</string>
+    <string name="calendarLink_settings_refresh" formatted="false">"Obnoviť teraz"</string>
+    <string name="calendarLink_settings_remove" formatted="false">"Odstrániť prepojenie…"</string>
+    <string name="calendarLink_settings_replaceLink" formatted="false">"Nahradiť odkaz…"</string>
+    <string name="calendarLink_settings_updated" formatted="false">"Naposledy aktualizované"</string>
+    <string name="calendarLink_settings_updatedAt" formatted="false">"%1$s o %2$s"</string>
+    <string name="calendarLink_suspicious_apply" formatted="false">"Napriek tomu použiť"</string>
+    <string name="calendarLink_suspicious_notNow" formatted="false">"Teraz nie"</string>
+    <string name="calendarLink_suspicious_title" formatted="false">"Použiť nový kalendár?"</string>
     <string name="conflict_invalidTimeRange" formatted="false">"Hodina sa končí skôr, než sa začne."</string>
     <string name="conflict_missingSubject" formatted="false">"Hodine chýba predmet."</string>
     <plurals name="conflict_overlap">
@@ -599,6 +666,18 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Uložené s upozorneniami"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPage chce ďalšie overenie. Raz sa prihláste na stránke EduPage vašej školy a potom to skúste znova."</string>
+    <string name="edupage_error_classNotFound" formatted="false">"Táto trieda už v rozvrhu školy nie je. Vyberte svoju triedu znova."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"Skupiny vašej triedy sa v škole zmenili. Vyberte svoje skupiny znova."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Zadajte názov vašej školy v EduPage, napríklad myschool z adresy myschool.edupage.org."</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"Žiadna škola v EduPage nemá tento názov. Skontrolujte, či je správne napísaný."</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"Prihlásenie nebolo potvrdené včas. Skúste to znova."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"EduPage vás odhlásila. Prihláste sa znova."</string>
+    <string name="edupage_error_tooLarge" formatted="false">"Odpoveď z EduPage je na import príliš veľká."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage poslala odpoveď, ktorú Tabula nevie prečítať. Skúste to neskôr znova alebo importujte fotku rozvrhu."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage poslala údaje iného žiaka, preto sa nič neuložilo. Skúste to znova."</string>
+    <string name="edupage_error_wrongName" formatted="false">"EduPage na tejto škole toto meno nepozná."</string>
+    <string name="edupage_error_wrongPassword" formatted="false">"Heslo nie je správne."</string>
     <string name="entityType_absence" formatted="false">"Vymeškaná hodina"</string>
     <string name="entityType_bellSchedule" formatted="false">"Rozvrh zvonenia"</string>
     <string name="entityType_calendarBreak" formatted="false">"Prázdniny"</string>
@@ -1114,6 +1193,32 @@
     <string name="liveActivity_exam_finished" formatted="false">"Skúška skončila"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"Prebieha"</string>
     <string name="liveActivity_exam_today" formatted="false">"Dnes skúška"</string>
+    <string name="mais_error_choiceGone" formatted="false">"Uložená voľba sa už neponúka. Vyberte znova."</string>
+    <string name="mais_error_damaged" formatted="false">"Kalendár od univerzity je poškodený."</string>
+    <string name="mais_error_emptyAnswer" formatted="false">"Server univerzity poslal prázdnu odpoveď. Skúste to neskôr."</string>
+    <string name="mais_error_emptyTimetable" formatted="false">"Rozvrh pre túto voľbu nemá žiadne hodiny."</string>
+    <string name="mais_error_groupNeeded" formatted="false">"Tento rozvrh má viac skupín. Najprv si vyberte svoju."</string>
+    <string name="mais_error_noTimetable" formatted="false">"Táto univerzita nezverejňuje rozvrh v MAIS."</string>
+    <string name="mais_error_notACalendar" formatted="false">"Univerzita poslala webovú stránku namiesto kalendára."</string>
+    <string name="mais_error_notAllowed" formatted="false">"Tabula túto adresu neotvára."</string>
+    <string name="mais_error_notSupportedYet" formatted="false">"Túto stránku MAIS Tabula zatiaľ nevie prečítať."</string>
+    <string name="mais_error_notYourData" formatted="false">"Na stránke nie je vidieť, že je vaša, preto ju Tabula nečítala."</string>
+    <string name="mais_error_nothingOffered" formatted="false">"Zatiaľ tu nie je z čoho vyberať."</string>
+    <string name="mais_error_pageChanged" formatted="false">"Stránka MAIS vyzerá inak, než ju Tabula pozná. Mohla ju zmeniť aktualizácia."</string>
+    <string name="mais_error_sessionExpired" formatted="false">"Prihlásenie do MAIS skončilo. Prihláste sa znova."</string>
+    <string name="mais_error_tooLarge" formatted="false">"Odpoveď univerzity je príliš veľká."</string>
+    <string name="mais_error_unavailable" formatted="false">"Server univerzity je teraz nedostupný. Skúste to neskôr."</string>
+    <plurals name="mais_notice_leftOut">
+        <item quantity="few">"%1$d riadky sa nedali prečítať a boli vynechané."</item>
+        <item quantity="many">"%1$d riadka sa nedalo prečítať a bolo vynechaných."</item>
+        <item quantity="one">"%1$d riadok sa nedal prečítať a bol vynechaný."</item>
+        <item quantity="other">"%1$d riadkov sa nedalo prečítať a bolo vynechaných."</item>
+    </plurals>
+    <string name="mais_step_faculty" formatted="false">"Fakulta"</string>
+    <string name="mais_step_groups" formatted="false">"Skupiny"</string>
+    <string name="mais_step_programme" formatted="false">"Študijný program"</string>
+    <string name="mais_step_term" formatted="false">"Obdobie"</string>
+    <string name="mais_step_year" formatted="false">"Ročník"</string>
     <string name="now_marker" formatted="false">"Teraz"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Nesledovať absencie"</string>
     <string name="onboarding_absences_header" formatted="false">"Vymeškané hodiny"</string>
@@ -1550,6 +1655,15 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Hodina presahuje poslednú hodinu dňa a bola skrátená."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Táto zmena je nahradená inou zmenou pre ten istý deň."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Táto zmena pochádza z novšej verzie aplikácie Tabula a ignoruje sa."</string>
+    <plurals name="schoolSync_calendar_notice_otherGroups">
+        <item quantity="few">"%1$d udalosti iných skupín boli vynechané."</item>
+        <item quantity="many">"%1$d udalosti iných skupín bolo vynechaných."</item>
+        <item quantity="one">"%1$d udalosť inej skupiny bola vynechaná."</item>
+        <item quantity="other">"%1$d udalostí iných skupín bolo vynechaných."</item>
+    </plurals>
+    <string name="schoolSync_error_noLessons" formatted="false">"Rozvrh zo školy nemá žiadne hodiny. Skontrolujte, či ste vybrali správnu triedu, alebo ho aj tak použite."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Škola poslala oveľa menej ako minule alebo je väčšina údajov nová, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje vo svojej škole."</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"Rozvrh tohto prepojenia so školou bol vymazaný. Ak ho chcete späť, pripojte sa znova."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula používa písma, symboly a knižnice s otvoreným zdrojovým kódom. Ich licenčné oznámenia sú uvedené nižšie."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula neobsahuje žiadne knižnice tretích strán."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"Termíny voľných dní obsahujú informácie z [OpenHolidays](https://www.openholidaysapi.org), ktoré sú dostupné pod licenciou [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Ďalšie sviatky pochádzajú z [Nager.Date](https://date.nager.at) (licencia MIT)."</string>
@@ -1751,6 +1865,7 @@
     <string name="settings_reminders_timesensitive_detail" formatted="false">"Doručené okamžite a môže prejsť cez režim bez vyrušení, ak to v Nastaveniach Androidu povolíte pre prioritné oznámenia Tabuly."</string>
     <string name="settings_reminders_timesensitive_title" formatted="false">"Prioritné"</string>
     <string name="settings_reminders_title" formatted="false">"Pripomienky"</string>
+    <string name="settings_schoolConnection_title" formatted="false">"Prepojenie so školou"</string>
     <string name="settings_schooltype_title" formatted="false">"Typ školy"</string>
     <string name="settings_section_general" formatted="false">"Všeobecné"</string>
     <string name="settings_section_notifications" formatted="false">"Oznámenia"</string>
