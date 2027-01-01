@@ -155,6 +155,14 @@ class CalendarLinkTests {
         connection.succeeded(later, null, null, null).etag shouldBe "\"v2\""
     }
 
+    /** An exams-only file (or a lessons-only one) does not make the connection forget the other part. */
+    @Test fun aPartialFileKeepsTheOtherPartInPrevious() {
+        val exams = SchoolPart(listOf(SchoolExam("e", feed.subjects.first().externalID, "Test", ExamKind.test, date("2027-01-20"))))
+        val kept = connection(previous = feed).succeeded(t0, null, null, feed.copy(timetable = null, exams = exams)).previous!!
+        kept.timetable shouldBe feed.timetable
+        kept.exams shouldBe exams
+    }
+
     @Test fun notNowIsAskedAgainOnlyAfterSixHours() {
         val asked = t0.hours(7.0)
         val (connection, asksUser) = connection(previous = feed).record(CalendarLinkApply.suspicious, feed, "e", null, asked)

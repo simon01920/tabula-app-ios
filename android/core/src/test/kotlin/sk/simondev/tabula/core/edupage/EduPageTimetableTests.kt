@@ -370,6 +370,26 @@ class EduPageTimetableTests {
         })
     }
 
+    /**
+     * A hostile answer: 20 000 cards of one lesson with 20 000 group IDs and a 20 000-position term mask, 20 000 weeks, 5 000 divisions with the
+     * same names. Work is linear in the answer, not in cards × lesson size.
+     */
+    @Test fun hostileAnswerIsLinear() {
+        val count = 20_000
+        val answer = base(
+            "periods" to periods, "weeks" to List(count) { row("id" to "w$it", "name" to "W$it") }, "terms" to listOf(row("id" to "0", "name" to "T1"), row("id" to "1", "name" to "T2")),
+            "classes" to listOf(row("id" to "7", "name" to "2.B")),
+            "groups" to listOf(row("id" to "a", "name" to "A", "classid" to "7"), row("id" to "b", "name" to "B", "classid" to "7")),
+            "divisions" to List(5_000) { row("id" to "d$it", "classid" to "7", "groupids" to listOf("a", "b")) },
+            "subjects" to listOf(row("id" to "m", "name" to "Maths")), "teachers" to listOf(row("id" to "t", "short" to "TT")),
+            "lessons" to listOf(
+                row("id" to "L", "subjectid" to "m", "classids" to listOf("7"), "groupids" to List(count) { "x$it" }, "teacherids" to List(count) { "t" }, "terms" to "1".repeat(count)),
+            ),
+            "cards" to List(count) { row("id" to "k$it", "lessonid" to "L", "period" to "1", "days" to "1", "weeks" to "1") },
+        )
+        assertTimeout(Duration.ofSeconds(10), Executable { EduPageBase.read(answer).read(Selection("2.B", term = 0)) })
+    }
+
     /** One lesson of the class with very many teachers and very many cards: the names are joined once, not per card. */
     @Test fun aHostileLessonCostsLinearTime() {
         val ids = List(100_000) { "t" }

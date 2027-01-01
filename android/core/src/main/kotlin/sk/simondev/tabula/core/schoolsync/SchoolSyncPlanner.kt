@@ -130,9 +130,6 @@ object SchoolSyncPlanner {
         ) throw SchoolSyncError.SuspiciousAnswer
     }
 
-    /** The day was read. */
-    private fun SchoolPart<*>.covers(day: LocalDate): Boolean = (range == null || day in range) && (dates == null || day in dates)
-
     private enum class Mode { connect, attach, refresh }
 
     private class Merge<E : SyncEntity>(val upserts: List<E>, val deletes: List<EntityID<E>>, val count: SchoolSyncCount)
@@ -240,9 +237,12 @@ object SchoolSyncPlanner {
                 plan = plan.copy(timetables = listOf(timetable))
             } else if (mode != Mode.attach) {
                 var edited = stored
-                if (read != null && previous?.timetable?.days != read.days) edited = edited.copy(enabledDays = read.days)
-                if ((previous == null || previous.timetable?.weekCycle != read?.weekCycle) && read != null) edited = edited.copy(rotation = rotation(read.weekCycle))
-                if (previous == null || structure(previous.timetable) != structure) edited = edited.copy(timeStructure = structure)
+                // No timetable read (exams or grades only): days, cycle and time structure stay as they are.
+                if (read != null) {
+                    if (previous?.timetable?.days != read.days) edited = edited.copy(enabledDays = read.days)
+                    if (previous == null || previous.timetable?.weekCycle != read.weekCycle) edited = edited.copy(rotation = rotation(read.weekCycle))
+                    if (previous == null || structure(previous.timetable) != structure) edited = edited.copy(timeStructure = structure)
+                }
                 if (mode == Mode.connect) edited = edited.copy(meta = edited.meta.copy(isDeleted = false))
                 if (edited != stored) plan = plan.copy(timetables = listOf(edited))
             }

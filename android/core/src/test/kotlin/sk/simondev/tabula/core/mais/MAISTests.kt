@@ -409,11 +409,14 @@ class MAISTests {
         listOf("Fx", "F", "1").map(MAISStudentReader::gradeValue) shouldBe listOf(400, null, null)
     }
 
-    /** Credits no `Int` holds and "nan" (iOS 2027-01-01 crashes on them): the largest or the usual weight. */
-    @Test fun absurdCreditsDoNotCrash() {
+    /**
+     * Credits beyond any count ("1e300") are cut to 1000 (the weight to its maximum), never a crash; "nan", "inf" and "-inf" are no numbers,
+     * so the weight is the default one, as for empty credits (iOS reads them the same way).
+     */
+    @Test fun hugeAndNonNumberCreditsNeverCrash() {
         fun weight(credits: String) = grades("<p>Jana Vzorová</p><table><tr><td>Predmet</td><td>Známka</td><td>Dátum</td><td>Kredity</td></tr><tr><td>A</td><td>A</td><td>1.2.2027</td><td>$credits</td></tr></table>")
             .grades.single().weightHundredths
-        listOf("1e300", "-1e300", "nan", "inf", "1000").map(::weight) shouldBe listOf(10_000, 1, 100, 100, 10_000)
+        listOf("1e300", "nan", "inf", "-inf", "", "-1e300", "1000").map(::weight) shouldBe listOf(10_000, 100, 100, 100, 100, 1, 10_000)
     }
 
     @Test fun examDatesAreReadByHeaderNames() {

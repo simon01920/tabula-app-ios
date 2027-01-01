@@ -158,11 +158,19 @@ class EduPageBase private constructor(
     fun divisionKeys(ofClass: String): List<KeyedDivision> {
         val all = divisions(ofClass).map { KeyedDivision(it, it.groups.map(Group::name).sortedCanonically().joinToString("|")) }
         val counts = all.groupingBy { it.key }.eachCount()
+        // Subject names per group of the class, once (only needed when two divisions share their names).
+        val subjectsByGroup = HashMap<String, HashSet<String>>()
+        if (counts.size < all.size) {
+            for (lesson in lessons.values) {
+                if (ofClass !in lesson.classIDs) continue
+                val name = subjectName(lesson.subjectID) ?: continue
+                for (group in lesson.groupIDs) subjectsByGroup.getOrPut(group) { HashSet() } += name
+            }
+        }
         val seen = HashMap<String, Int>()
         return all.map { keyed ->
             if (counts.getValue(keyed.key) == 1) return@map keyed
-            val ids = keyed.division.groups.mapTo(HashSet()) { it.id }
-            val subjects = lessons.values.filter { ofClass in it.classIDs && it.groupIDs.any(ids::contains) }.mapNotNullTo(HashSet()) { subjectName(it.subjectID) }
+            val subjects = keyed.division.groups.flatMapTo(HashSet()) { subjectsByGroup[it.id].orEmpty() }
             val key = keyed.key + "#" + subjects.sortedCanonically().joinToString(",")
             val count = seen.merge(key, 1, Int::plus)!!
             keyed.copy(key = if (count == 1) key else "$key#$count")

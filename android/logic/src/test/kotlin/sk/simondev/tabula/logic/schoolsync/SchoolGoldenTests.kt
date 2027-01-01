@@ -76,8 +76,12 @@ class SchoolGoldenTests {
         private val now: Instant get() = Instant.ofEpochSecond(1_798_700_000 + count * 60)
         private val out = LinkedHashMap<String, JSONValue>()
 
+        /** The parts the step does not read. */
+        private var omitted = emptySet<String>()
+
         fun run(step: JSONValue): Map<String, JSONValue> {
             out.clear()
+            omitted = (step["omit"] as? JSONValue.Array)?.items.orEmpty().mapTo(HashSet()) { it.stringValue!! }
             val error = try {
                 perform(step)
                 null
@@ -132,6 +136,16 @@ class SchoolGoldenTests {
                     )
                     put("texts", result.texts.map { it.key })
                     apply(result.snapshot, result.plannerPrevious, phone, today)
+                }
+                "edupageGrades" -> {
+                    val read = EduPageGrades.result(data("page"))
+                    put("leftOut", read.leftOut)
+                    put("subjects", read.subjects)
+                    put("grades", read.grades)
+                }
+                "universities" -> {
+                    val country = CalendarLinkGuide.Country.entries.first { it.regionCode == text("country") }
+                    put("found", CalendarLinkGuide.universities(country, text("query")!!).map { it.id + "|" + it.detail })
                 }
                 "maisPage" -> {
                     val flow = MAISTimetableFlow(MAISUniversity.all.first { it.id == "unipo" }, MAISChoice(faculty = text("faculty")))
@@ -229,7 +243,11 @@ class SchoolGoldenTests {
             apply(read.snapshot, phone.previous, phone, today)
         }
 
-        private fun apply(snapshot: SchoolSnapshot, previous: SchoolSnapshot?, phone: Phone, today: LocalDate, isEmpty: Boolean = false) {
+        private fun apply(read: SchoolSnapshot, previous: SchoolSnapshot?, phone: Phone, today: LocalDate, isEmpty: Boolean = false) {
+            val snapshot = read.copy(
+                timetable = read.timetable.takeIf { "timetable" !in omitted }, changes = read.changes.takeIf { "changes" !in omitted },
+                grades = read.grades.takeIf { "grades" !in omitted }, tasks = read.tasks.takeIf { "tasks" !in omitted }, exams = read.exams.takeIf { "exams" !in omitted },
+            )
             put("snapshot", snapshot)
             // The connection file survives: what is read back equals what was written.
             Fixture.roundTrip(SchoolSnapshot, snapshot) shouldBe snapshot
@@ -249,7 +267,9 @@ class SchoolGoldenTests {
             }
             put("plan", tree(plan))
             phone.apply(DatabaseMutation.applySchoolSync(previous, snapshot, confirmed = true, today = today))
-            phone.previous = snapshot
+            val kept = snapshot.keepingUnread(phone.previous)
+            if (kept != snapshot) put("kept", kept)
+            phone.previous = kept
             write(phone.database)
         }
 

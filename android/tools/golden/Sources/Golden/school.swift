@@ -144,6 +144,16 @@ private struct Runner {
                                                    previous: previous, database: previous == nil ? phones[id]!.database : nil)
             out["texts"] = result.texts.map(\.key)
             return try apply(result.snapshot, previous: result.plannerPrevious, phone: id, today: today, step: step, out: out)
+        case "edupageGrades":
+            let read = try EduPageGrades.result(page: data("page")!)
+            out["leftOut"] = read.leftOut
+            out["subjects"] = try tree(read.subjects)
+            out["grades"] = try tree(read.grades)
+            return out
+        case "universities":
+            let country = CalendarLinkGuide.Country(rawValue: step["country"] as! String)!
+            out["found"] = CalendarLinkGuide.universities(in: country, matching: step["query"] as! String).map { $0.id + "|" + $0.detail }
+            return out
         case "maisPage":
             var flow = MAISTimetableFlow(university: MAISUniversity.all.first { $0.id == "unipo" }!, choice: MAISChoice(faculty: step["faculty"] as? String))
             let page = try flow.start().url
@@ -201,10 +211,19 @@ private struct Runner {
         return try apply(read.snapshot, previous: phones[phone]!.previous, phone: phone, today: today, step: step, out: out)
     }
 
-    /// Plans and applies `snapshot`; "check" is what the planner says before the user confirms.
-    private mutating func apply(_ snapshot: SchoolSnapshot, previous: SchoolSnapshot?, isEmpty: Bool = false, phone: String, today: LocalDate, step: Object,
+    /// Plans and applies `snapshot`, without the parts in "omit" (not read); "check" is what the planner says before the user confirms.
+    private mutating func apply(_ read: SchoolSnapshot, previous: SchoolSnapshot?, isEmpty: Bool = false, phone: String, today: LocalDate, step: Object,
                                 out: Object) throws -> Object {
-        var out = out
+        var out = out, snapshot = read
+        for part in step["omit"] as? [String] ?? [] {
+            switch part {
+            case "timetable": snapshot.timetable = nil
+            case "changes": snapshot.changes = nil
+            case "grades": snapshot.grades = nil
+            case "tasks": snapshot.tasks = nil
+            default: snapshot.exams = nil
+            }
+        }
         out["snapshot"] = try tree(snapshot)
         if let previous, previous != phones[phone]!.previous { out["recognised"] = try tree(previous) }
         if isEmpty { return out }
@@ -222,7 +241,9 @@ private struct Runner {
         out["plan"] = try tree(plan)
         phones[phone]!.database = try DatabaseMutation.applySchoolSync(previous: previous, current: snapshot, confirmed: true, today: today)
             .apply(to: phones[phone]!.database, clock: &phones[phone]!.clock, now: now)
-        phones[phone]!.previous = snapshot
+        let kept = snapshot.keepingUnread(from: phones[phone]!.previous)
+        if kept != snapshot { out["kept"] = try tree(kept) }
+        phones[phone]!.previous = kept
         try write(phones[phone]!.database, to: &out)
         return out
     }
@@ -418,9 +439,15 @@ private struct Maker {
             if let week { wanted["week"] = week; wanted["weekDate"] = weekDate }
             for phone in step > 0 ? ["A", "B"] : ["A"] {
                 if phone == "B" { try runner.run(["op": "merge", "phone": "B", "from": "A"]) }
-                try runner.run(["op": "edupage", "phone": phone, "today": today.isoString, "school": "skola-\(weekCount)", "base": Self.json(["r": ["dbiAccessorRes": ["tables": tables]]]),
-                                "dated": dated, "selection": wanted, "picks": picks])
-                if phone == "A", chance(2) { try runner.run(["op": "edit", "phone": "A", "today": today.isoString, "edit": pick(["note", "room", "delete", "change", "unchange"])]) }
+                var input: Object = ["op": "edupage", "phone": phone, "today": today.isoString, "school": "skola-\(weekCount)", "base": Self.json(["r": ["dbiAccessorRes": ["tables": tables]]]),
+                                     "dated": dated, "selection": wanted, "picks": picks]
+                if chance(3) {
+                    input["grades"] = gradesPage.replacingOccurrences(of: #""data":"1,5""#, with: #""data":"\#(int(1...5))""#)
+                    input["homework"] = homeworkPage.replacingOccurrences(of: #""homeworkid":"h1""#, with: #""homeworkid":"h\#(int(1...2))""#)
+                }
+                if step > 0, chance(3) { input["omit"] = ["timetable", "changes", "grades", "tasks", "exams"].filter { _ in chance(2) } }
+                try runner.run(input)
+                if phone == "A", chance(2) { try runner.run(["op": "edit", "phone": "A", "today": today.isoString, "edit": pick(["note", "room", "delete", "change", "unchange", "tick"])]) }
                 if phone == "B" { try runner.run(["op": "merge", "phone": "A", "from": "B"]) }
             }
             if chance(2) { lessons[0].room = int(0...2); lessons[lessons.count - 1].period = int(1...6) }
@@ -496,6 +523,7 @@ private struct Maker {
                 input["exams"] = Self.json(codes.prefix(int(0...4)).enumerated().map { ["id": $0.offset, "predmetSkratka": $0.element, "datumEn": "2027-01-1\($0.offset)", "cas": "8:00", "datumPrihlasenia": chance(3) ? NSNull() as Any : "x"] })
             }
             if step == 2 { try runner.run(["op": "merge", "phone": "B", "from": "A"]) }
+            if step > 0, chance(3) { input["omit"] = ["timetable", "changes", "grades", "exams"].filter { _ in chance(2) } }
             try runner.run(input)
             if step == 0 { try runner.run(["op": "edit", "phone": "A", "today": today.isoString, "edit": pick(["note", "change", "tick"])]) }
             if chance(2) { lessons[0] = lesson(isUIS) }
@@ -628,6 +656,27 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     for kind in ["grades", "exams"] { try pages.run(["op": "maisStudent", "page": studentPage, "owner": "Jana Vzorová", "kind": kind]) }
     add("MAIS pages", pages)
 
+    // Numbers no grade or weight can be.
+    var numbers = Runner(isFull: false)
+    for number in ["1e300", "-1e300", "1e400", "1e-400", "nan", "inf", "-inf", "infinity", "0x1p3", "0x10", "1.", ".5", "+20", "1e2", "1e", "e5", "-0", "", " 20 ", "7,77", "1,000,5", "007", "２0", "٣",
+                   "99", "429496729.4", "2147483647", "9223372036854775808", "4.5", "0.1", "1_000"] {
+        try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""p_vaha":"40""#, with: #""p_vaha":"\#(number)""#)])
+        try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""p_vaha_body":"20""#, with: #""p_vaha_body":"\#(number)""#)])
+        try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""data":"13""#, with: #""data":"\#(number)""#)])
+        try numbers.run(["op": "maisStudent", "page": studentPage.replacingOccurrences(of: "<td>5,5</td>", with: "<td>\(number)</td>"), "owner": "Jana Vzorová", "kind": "grades"])
+        // AIS credits in hexadecimal: Swift reads them, Kotlin refuses the answer (PORTING.md).
+        if !number.hasPrefix("0x") { try numbers.run((ais2Input as Object).merging(["grades": #"[{"predmetSkratka":"MAT","kredit":"\#(number)","hodnotenieKod":"B","hodnotenieDatum":"20.01.2027"}]"#, "omit": ["timetable"]]) { $1 }) }
+    }
+    for number in ["1e300", "-1e300", "1e15", "20.0", "2e1", "-5"] {
+        try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""p_vaha":20"#, with: #""p_vaha":\#(number)"#)])
+    }
+    add("Numbers", numbers)
+    var lists = Runner(isFull: false)
+    for country in CalendarLinkGuide.Country.allCases {
+        for query in ["", "univerzita", "lodzki", "ŁÓDŹ uł", " UK ", "usos  aka", "TUDOMÁNY", "vš", "·"] { try lists.run(["op": "universities", "country": country.rawValue, "query": query]) }
+    }
+    add("University lists", lists)
+
     // Random ones.
     var maker = Maker(rng: SplitMix(state: seed))
     for index in 0..<count {
@@ -636,7 +685,7 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
         add("Random MAIS \(index)", try maker.maisScenario())
         add("Random AIS \(index)", try maker.aisScenario())
         // Damaged answers, each on a new phone.
-        for (key, input) in [("timetable", ais2Input), ("studies", ais2Input), ("timetable", uisInput), ("dated", uisInput), ("page", ["op": "maisPage", "page": maisPage]),
+        for (key, input) in [("page", ["op": "edupageGrades", "page": gradesPage]), ("timetable", ais2Input), ("studies", ais2Input), ("timetable", uisInput), ("dated", uisInput), ("page", ["op": "maisPage", "page": maisPage]),
                              ("page", ["op": "maisStudent", "page": studentPage, "owner": "Jana Vzorová", "kind": "grades"])] as [(String, Object)] {
             var runner = Runner(isFull: false)
             try runner.run(maker.damaged(input, key))

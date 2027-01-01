@@ -287,8 +287,10 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
 - Names from a school keep the file's form of an accent (`cleanAsWritten`), unlike the calendar import above: the IDs are made from these bytes.
   Swift still sees "ň" and "n" + "ˇ" as one text. Here a calendar lesson whose spelling changes between two reads stays the same lesson, but its
   text is written again; two spellings of one name inside one answer are two names.
-- Numbers too large for a grade, weight or credit are left out; the Swift code crashes on them (`EduPageGrades` weight "1e300", `MAISStudentReader` credits "1e300", tried on 2027-01-01).
-- A lesson of an EduPage answer with thousands of teachers or groups is joined once, not once per card (linear work on hostile answers).
+- Numbers of a school: Swift's `SchoolNumber` is `swiftDouble` and `roundedInt` here. AIS credits written in hexadecimal ("0x10") are refused here and
+  read as 16 on iOS (`AISDecoding` does not use `SchoolNumber`).
+- The app must store `snapshot.keepingUnread(previous)` as the next `previous`, never the bare answer (`CalendarLinkConnection.succeeded` does it itself).
+- The university list is sorted by `java.text.Collator` of the country's language; the golden file compares the order with Foundation's.
 - Answers in UTF-16 are unreadable here (Foundation reads them); no known school system sends them.
 - `toString` of every type that holds a session, cookie, link, person or answer is redacted, also where Swift relies on not printing it.
 - Texts: `l10n/overrides/schoolsync` replaces Apple's keychain, iCloud and Safari wording (machine translation, needs review in all languages). It also

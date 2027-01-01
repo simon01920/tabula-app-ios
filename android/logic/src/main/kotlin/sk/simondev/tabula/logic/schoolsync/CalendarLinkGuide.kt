@@ -1,8 +1,9 @@
 package sk.simondev.tabula.logic.schoolsync
 
+import java.text.Collator
+import java.util.Locale
 import sk.simondev.tabula.core.imports.ImportText
 import sk.simondev.tabula.core.support.parts
-import sk.simondev.tabula.core.support.trimSpaces
 
 /**
  * "Find your university" (docs/specs/CALENDAR_LINKS.md §5): where a student finds the calendar link in their university's system. Only
@@ -22,20 +23,45 @@ data class CalendarLinkGuide private constructor(
     val help: String?,
 ) {
     /** The screen names them with `Locale.getDisplayCountry`. */
-    enum class Country(val regionCode: String) { sk("SK"), cz("CZ"), pl("PL"), hu("HU") }
+    enum class Country(val regionCode: String, internal val language: String) {
+        sk("SK", "sk"), cz("CZ", "cs"), pl("PL", "pl"), hu("HU", "hu");
+
+        companion object {
+            /** The country shown first: the device's region, else the country of the app's language, else Slovakia. */
+            fun suggested(region: String?, language: String?): Country =
+                entries.firstOrNull { it.regionCode.equals(region, ignoreCase = true) } ?: entries.firstOrNull { it.language.equals(language, ignoreCase = true) } ?: sk
+        }
+    }
 
     val stepKeys: List<String> get() = (1..stepCount).map { "calendarLink.guide.$id.step$it" }
     val noteKey: String? get() = if (hasNote) "calendarLink.guide.$id.note" else null
 
-    /** Every word of [query] is in the system's name or a university's name (case and accents ignored). */
-    fun matches(query: String): Boolean {
-        val text = ImportText.folding((listOf(system) + universities).joinToString(" "))
-        return ImportText.folding(query).parts(' ').all { it in text }
+    /** One row of the list: a university and the guide of its system. */
+    data class University(
+        /** Without the abbreviation ("Uniwersytet Warszawski"); a name known only by its abbreviation stays as it is. */
+        val name: String,
+        val abbreviation: String?,
+        val guide: CalendarLinkGuide,
+    ) {
+        val id: String get() = guide.id + "|" + name
+
+        /** "UW · USOS" */
+        val detail: String get() = listOfNotNull(abbreviation, guide.system).joinToString(" · ")
     }
 
     companion object {
-        /** The guides that match [query] (all of them for an empty query), in country order. */
-        fun search(query: String): List<CalendarLinkGuide> = if (query.trimSpaces().isEmpty()) all else all.filter { it.matches(query) }
+        /** The universities of [country] by name; with a [query] those with every word of it in their name, abbreviation or system (case and accents ignored). */
+        fun universities(country: Country, query: String = ""): List<University> {
+            val words = ImportText.fold(query).parts(' ')
+            val names = Collator.getInstance(Locale.forLanguageTag(country.language)).apply { strength = Collator.SECONDARY }
+            return all.filter { it.country == country }.flatMap { guide ->
+                guide.universities.map { entry ->
+                    val parts = entry.split(" – ")
+                    University(parts.last(), if (parts.size > 1) parts.first() else null, guide)
+                }
+            }.filter { university -> ImportText.fold(university.name + " " + university.detail).let { text -> words.all { it in text } } }
+                .sortedWith { a, b -> names.compare(a.name, b.name) }
+        }
 
         val allL10nKeys: List<String> get() = all.flatMap { it.stepKeys + listOfNotNull(it.noteKey) }
 

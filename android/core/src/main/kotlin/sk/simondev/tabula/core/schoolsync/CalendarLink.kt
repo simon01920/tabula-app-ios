@@ -84,7 +84,7 @@ data class CalendarLinkConnection(
         val hasValidators = etag != null || lastModified != null
         return copy(
             lastSuccess = at, lastAttempt = at, failures = 0, problem = null, etag = if (hasValidators) etag else this.etag,
-            lastModified = if (hasValidators) lastModified else this.lastModified, previous = snapshot ?: previous,
+            lastModified = if (hasValidators) lastModified else this.lastModified, previous = snapshot?.keepingUnread(previous) ?: previous,
         )
     }
 

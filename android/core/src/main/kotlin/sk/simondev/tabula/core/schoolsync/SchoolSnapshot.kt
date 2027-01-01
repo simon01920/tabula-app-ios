@@ -28,6 +28,34 @@ data class SchoolSnapshot(
     /** Format of this value (the device-local connection file stores it). */
     val version: Int = currentVersion,
 ) : JSONEncodable {
+    /**
+     * **Store this as the next `previous`, never the bare answer.** This answer with what it did not read taken from [previous] (same source and
+     * scope): a null part is [previous]'s, and items of a read part dated on days it did not read (outside its `range` or `dates`) stay,
+     * together with the subjects those items use. So the planner still knows them: one the user deleted stays deleted and one the school
+     * withdrew is removed at the next read that covers it. The timetable is kept whole when not read; a read one is taken as it is (its window
+     * holds every lesson the planner may still change: the past is frozen).
+     */
+    fun keepingUnread(previous: SchoolSnapshot?): SchoolSnapshot {
+        if (previous == null || previous.source != source || previous.scope != scope) return this
+        fun <Item : JSONEncodable> keeping(new: SchoolPart<Item>?, old: SchoolPart<Item>?, id: (Item) -> String, date: (Item) -> LocalDate?): SchoolPart<Item>? {
+            if (new == null || old == null) return new ?: old
+            val ids = new.items.mapTo(HashSet(), id)
+            return new.copy(items = new.items + old.items.filter { item -> id(item) !in ids && date(item)?.let { !new.covers(it) } == true })
+        }
+        val result = copy(
+            timetable = timetable ?: previous.timetable, changes = keeping(changes, previous.changes, { it.externalID }, { it.date }),
+            grades = keeping(grades, previous.grades, { it.externalID }, { it.date }), tasks = keeping(tasks, previous.tasks, { it.externalID }, { it.due }),
+            exams = keeping(exams, previous.exams, { it.externalID }, { it.date }),
+        )
+        val used = HashSet<String?>()
+        result.timetable?.lessons?.mapTo(used) { it.subjectID }
+        result.changes?.items?.mapTo(used) { it.subjectID }
+        result.grades?.items?.mapTo(used) { it.subjectID }
+        result.tasks?.items?.mapTo(used) { it.subjectID }
+        result.exams?.items?.mapTo(used) { it.subjectID }
+        return result.addingSubjects(previous.subjects.filter { it.externalID in used })
+    }
+
     /** Adds subjects not in the list yet (by `externalID`), e.g. those of grades read after the timetable. */
     fun addingSubjects(more: List<SchoolSubject>): SchoolSnapshot {
         val known = subjects.mapTo(HashSet()) { it.externalID }
@@ -64,6 +92,9 @@ data class SchoolPart<Item : JSONEncodable>(
     /** The days inside [range] that were really read (a day the school did not publish keeps its earlier items); null = all. */
     val dates: Set<LocalDate>? = null,
 ) : JSONEncodable {
+    /** The day was read. */
+    internal fun covers(day: LocalDate): Boolean = (range == null || day in range) && (dates == null || day in dates)
+
     override fun toJSON() = jsonObject("items" to items, "range" to range, "dates" to dates)
 
     companion object {

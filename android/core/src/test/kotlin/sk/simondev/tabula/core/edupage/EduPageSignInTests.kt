@@ -160,7 +160,25 @@ class EduPageSignInTests {
         failsWith(EduPageError.WrongChild) { EduPageHomework.result(data("""homeworklist({"homeworks":[]})"""), studentID = "111") }
     }
 
-    /** Weights and values no `Int` holds (iOS 2027-01-01 crashes on them): left out. */
+    /**
+     * A weight no count can be ("1e300", a JSON 1e300, "-1e300") leaves the grade out, counted, never a crash; "nan" and "inf" are no numbers,
+     * so the weight is the default one (as a missing one; iOS reads them the same way).
+     */
+    @Test fun hugeAndNonNumberWeightsAreLeftOut() {
+        val weights = listOf("\"1e300\"", "\"nan\"", "\"inf\"", "1e300", "\"-1e300\"")
+        val events = weights.mapIndexed { index, weight -> """"e$index":{"p_typ_udalosti":"1","p_vaha":$weight}""" } +
+            """"ok":{"p_typ_udalosti":"1","p_vaha":"20"}""" + """"pts":{"p_typ_udalosti":"3","p_vaha_body":"1e-300"}"""
+        val rows = (weights.indices.map { "e$it" } + "ok" + "pts").mapIndexed { index, event ->
+            """{"znamkaid":"$index","data":"2","datum":"2026-12-01","predmetid":"m","udalostid":"$event"}"""
+        }
+        val result = EduPageGrades.result(
+            data("""znamkyStudentViewer({"predmety":{"m":{"p_meno":"Maths"}},"vsetkyUdalosti":{"edupage":{${events.joinToString(",")}}},"vsetkyZnamky":[${rows.joinToString(",")}]})"""),
+        )
+        result.grades.map { "${it.externalID} ${it.weightHundredths}" } shouldBe listOf("1 100", "2 100", "5 100")
+        result.leftOut shouldBe 4
+    }
+
+    /** More weights and values no `Int` holds: left out. */
     @Test fun absurdNumbersAreLeftOut() {
         fun result(event: String, value: String = "2") = EduPageGrades.result(
             data("""znamkyStudentViewer({"predmety":{"m":{"p_meno":"Maths"}},"vsetkyUdalosti":{"edupage":{"e":{$event}}},"vsetkyZnamky":[{"znamkaid":"1","data":"$value","datum":"2026-12-01","predmetid":"m","udalostid":"e"}]})"""),

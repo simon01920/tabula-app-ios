@@ -7,16 +7,37 @@ import sk.simondev.tabula.logic.formatting.DynamicL10nKeys
 
 /** CALENDAR_LINKS §5: the "Find your university" list. */
 class CalendarLinkGuideTests {
-    private fun found(query: String) = CalendarLinkGuide.search(query).map { it.id }
+    private fun found(query: String) = CalendarLinkGuide.Country.entries.flatMap { CalendarLinkGuide.universities(it, query) }.map { "${it.name}|${it.detail}" }
 
     @Test fun searchIgnoresCaseAndAccentsAndNeedsEveryWord() {
-        CalendarLinkGuide.search("") shouldBe CalendarLinkGuide.all
-        found("palackeho") shouldBe listOf("stag")
-        found("uniwersytet warszawski") shouldBe listOf("usos")
-        found("ELTE") shouldBe listOf("neptun")
-        found("komenskeho fmfi") shouldBe listOf("candle")
-        found("karlova") shouldBe listOf("sis")
+        found("palackeho") shouldBe listOf("Univerzita Palackého v Olomouci|UPOL · IS/STAG")
+        found("uniwersytet warszawski") shouldBe listOf("Uniwersytet Warszawski|UW · USOS")
+        found("ELTE") shouldBe listOf("Eötvös Loránd Tudományegyetem|ELTE · Neptun")
+        found("komenskeho fmfi") shouldBe listOf("Univerzita Komenského v Bratislave, FMFI|UK · Candle")
+        found("karlova") shouldBe listOf("Univerzita Karlova|UK · SIS")
+        found("ambis") shouldBe listOf("AMBIS|IS MU")
         found("warszawski brno") shouldBe emptyList()
+        // ł has no decomposition: it is folded by hand, in the list and in the query.
+        found("lodzki") shouldBe listOf("Uniwersytet Łódzki|UŁ · USOS")
+        found("ŁÓDZKI") shouldBe found("lodzki")
+        found("wroclawski") shouldBe listOf("Uniwersytet Wrocławski|UWr · USOS")
+    }
+
+    @Test fun aCountryListsEachOfItsUniversitiesOnceByName() {
+        found("").size shouldBe CalendarLinkGuide.all.sumOf { it.universities.size }
+        found("").toSet().size shouldBe found("").size
+        for (country in CalendarLinkGuide.Country.entries) {
+            val list = CalendarLinkGuide.universities(country)
+            expect(list.isNotEmpty() && list.all { it.guide.country == country } && list.map { it.id }.toSet().size == list.size)
+        }
+        CalendarLinkGuide.universities(CalendarLinkGuide.Country.hu).first().name shouldBe "Budapesti Corvinus Egyetem"
+    }
+
+    @Test fun theCountryIsSuggestedFromRegionThenLanguage() {
+        CalendarLinkGuide.Country.suggested("CZ", "sk") shouldBe CalendarLinkGuide.Country.cz
+        CalendarLinkGuide.Country.suggested("AT", "hu") shouldBe CalendarLinkGuide.Country.hu
+        CalendarLinkGuide.Country.suggested("US", "en") shouldBe CalendarLinkGuide.Country.sk
+        CalendarLinkGuide.Country.suggested(null, null) shouldBe CalendarLinkGuide.Country.sk
     }
 
     @Test fun everyGuideIsComplete() {
