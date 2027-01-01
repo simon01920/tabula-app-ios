@@ -39,10 +39,10 @@ internal class SchoolPhoneKit(name: String) {
 
     fun killed(body: () -> Unit) = expect(runCatching(body).exceptionOrNull() is Killed)
 
-    /** Notes every file that arrives under its name; [killAt]: the process dies when this one should; [failAt]: the disk is full then. */
-    inner class Files(private val killAt: String? = null, private val failAt: String? = null) : RepositoryFileSystem by DiskFileSystem() {
+    /** Notes every file that arrives under its name; [killAt]: the process dies when this one should (after it did [skips] times); [failAt]: the disk is full then. */
+    inner class Files(private val killAt: String? = null, private val failAt: String? = null, private var skips: Int = 0) : RepositoryFileSystem by DiskFileSystem() {
         override fun replaceItem(at: File, withItemAt: File) {
-            if (at.name == killAt) throw Killed()
+            if (at.name == killAt && skips-- == 0) throw Killed()
             if (at.name == failAt) throw IOException("full")
             DiskFileSystem().replaceItem(at, withItemAt)
             events += at.name

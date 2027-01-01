@@ -31,12 +31,12 @@ data class MAISUniversity(
             json.need("hasPublicTimetable", Decode.bool), json.opt("student", Decode.string),
         )
 
-        internal fun page(base: String, name: String) = base.removeSuffix("/") + "/" + name
+        fun page(base: String, name: String) = base.removeSuffix("/") + "/" + name
 
-        internal fun parse(url: String): URI? = try { URI(url) } catch (_: URISyntaxException) { null }
+        fun parse(url: String): URI? = try { URI(url) } catch (_: URISyntaxException) { null }
 
         /** Only HTTPS addresses on the host of [of] are ever requested or followed (no user, no port). */
-        internal fun isOnHost(url: URI?, of: String?): Boolean {
+        fun isOnHost(url: URI?, of: String?): Boolean {
             val host = of?.let(::parse)?.host ?: return false
             return url != null && url.scheme.equals("https", ignoreCase = true) && url.rawAuthority.equals(host, ignoreCase = true)
         }

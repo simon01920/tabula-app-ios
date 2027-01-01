@@ -206,7 +206,7 @@ class CalendarLinkSync(
         if (deleteLessons && previous != null) {
             val result = host.apply(DatabaseMutation.deleteSchoolData(previous, host.today))
             if (!CalendarLinkPolicy.mayForget(result)) return@run "share.preview.error.apply"
-            if (!host.flush()) return@run "share.error.failed"   // not on the disk: the link stays, to try again
+            if (!host.flush()) return@run "school.delete.error.save"   // not on the disk: the link stays, to try again
         }
         withContext(io) { store.forget() }
         connectionFlow.value = null

@@ -367,7 +367,7 @@ class CalendarLinkSyncTests {
         expect(phone.sync.connection.value != null && phone.store.secret("link") == link)
         phone.isReadOnly = false
         phone.flushes = false   // not on the disk: the link stays
-        phone.remove(deleteLessons = true) shouldBe "share.error.failed"
+        phone.remove(deleteLessons = true) shouldBe "school.delete.error.save"
         expect(phone.sync.connection.value != null && phone.store.secret("link") == link)
         phone.flushes = true
         phone.remove(deleteLessons = true) shouldBe null

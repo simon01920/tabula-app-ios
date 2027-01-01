@@ -19,8 +19,8 @@ object ImportText {
      * only ("ガ" keeps its own).
      */
     fun folding(text: String): String {
-        // Through upper case: "ß" and ligatures fold to two letters.
-        val folded = text.uppercase().lowercase().replace('ς', 'σ').replace("ß", "ss")
+        // Through upper case: "ß" and ligatures fold to two letters. "ı" has no case of its own there, as in Foundation.
+        val folded = text.split('ı').joinToString("ı") { it.uppercase().lowercase() }.replace('ς', 'σ').replace("ß", "ss")
         if (folded.all { it < '\u0080' }) return folded
         val out = StringBuilder(folded.length)
         for (c in Normalizer.normalize(folded, Normalizer.Form.NFD)) {

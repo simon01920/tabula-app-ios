@@ -186,6 +186,7 @@ class SchoolGoldenTests {
                     }
                 }
                 "maisStudent" -> maisStudent(step, phone, today)
+                "maisScope" -> put("scope", MAISConnection.StudentPart.scope(MAISUniversity.all.first { it.id == text("university") }, text("owner")!!))
                 "own" -> {
                     for ((index, item) in rows(step["timetables"]).withIndex()) phone.apply(
                         DatabaseMutation.upsert(Timetable(EntityID.parse(item[0])!!, made, item[1], timeStructure = TimeStructure.FreeForm(90), sortIndex = index)),
@@ -276,7 +277,7 @@ class SchoolGoldenTests {
         private fun applyInto(snapshot: SchoolSnapshot, step: JSONValue, phone: Phone, today: LocalDate) {
             val own = EntityID.parse<Timetable>(step["into"]!!.stringValue!!)!!
             val database = phone.database
-            val previous = phone.previous
+            val previous = phone.previous.takeIf { step["connect"] == null }
             val mine = database.subjects.filter { !it.isDeleted && it.timetableID == own }.sortedBy { it.id }
             val choices = (step["choices"] as? JSONValue.Object)?.members.orEmpty().mapValues { (external, pick) ->
                 val index = pick.int()!!

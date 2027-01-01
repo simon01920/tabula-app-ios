@@ -1,6 +1,7 @@
 package sk.simondev.tabula.logic.formatting
 
 import sk.simondev.tabula.core.edupage.EduPageError
+import sk.simondev.tabula.core.mais.MAISL10n
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.presets.ProfilePreset
 import sk.simondev.tabula.core.schedule.ModificationReason
@@ -21,6 +22,8 @@ import sk.simondev.tabula.logic.reminders.ReminderUIKeys
 import sk.simondev.tabula.logic.schoolsync.CalendarLinkGuide
 import sk.simondev.tabula.logic.schoolsync.EduPageConnection
 import sk.simondev.tabula.logic.schoolsync.EduPageFlow
+import sk.simondev.tabula.logic.schoolsync.MAISConnection
+import sk.simondev.tabula.logic.schoolsync.MAISProblem
 import sk.simondev.tabula.logic.settings.ProfileChoices
 import sk.simondev.tabula.logic.settings.ReminderHealthTriage
 import sk.simondev.tabula.logic.settings.SettingsSummaries
@@ -96,6 +99,7 @@ object DynamicL10nKeys {
             EduPageError.allCases.map { it.l10nKey }, SchoolSyncError.allCases.map { it.l10nKey }, // SCHOOL_SYNC errors
             EduPageConnection.Problem.entries.map { it.l10nKey }, EduPageFlow.Part.entries.map { it.l10nKey },
             CalendarLinkGuide.allL10nKeys, CalendarLinkProblem.entries.map { it.l10nKey }, ICSSchoolCalendar.allL10nKeys, // CALENDAR_LINKS
+            MAISL10n.allKeys, MAISProblem.entries.map { it.l10nKey }, MAISConnection.Part.entries.map { it.l10nKey }, // SCHOOL_SYNC_MAIS
             listOf(StoreProblem.Unrecoverable, StoreProblem.NewerVersion(0), StoreProblem.Other("")).flatMap { listOf(it.titleKey, it.messageKey) },
         ).flatten().distinct().sorted()
 

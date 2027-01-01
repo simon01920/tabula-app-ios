@@ -3,6 +3,7 @@ package sk.simondev.tabula.logic.schoolsync
 import java.text.Collator
 import java.util.Locale
 import sk.simondev.tabula.core.imports.ImportText
+import sk.simondev.tabula.core.mais.MAISUniversity
 import sk.simondev.tabula.core.support.parts
 
 /**
@@ -49,7 +50,19 @@ data class CalendarLinkGuide private constructor(
         val detail: String get() = listOfNotNull(abbreviation, guide.system).joinToString(" · ")
     }
 
+    /**
+     * A university Tabula connects to itself (no calendar link needed): listed by name beside the guides; its row opens that connection with the university
+     * chosen. Today MAIS.
+     */
+    data class Connector(val university: MAISUniversity) {
+        /** What it offers, in one short line. */
+        val offerKey: String get() = offerKey(university)
+    }
+
     companion object {
+        fun offerKey(university: MAISUniversity): String =
+            if (!university.hasPublicTimetable) "mais.offer.grades" else if (university.student != null) "mais.offer.both" else "mais.offer.timetable"
+
         /** The universities of [country] by name; with a [query] those with every word of it in their name, abbreviation or system (case and accents ignored). */
         fun universities(country: Country, query: String = ""): List<University> {
             val words = ImportText.fold(query).parts(' ')
@@ -61,6 +74,15 @@ data class CalendarLinkGuide private constructor(
                 }
             }.filter { university -> ImportText.fold(university.name + " " + university.detail).let { text -> words.all { it in text } } }
                 .sortedWith { a, b -> names.compare(a.name, b.name) }
+        }
+
+        /** The connector universities of [country] by name, filtered like [universities]. */
+        fun connectors(country: Country, query: String = ""): List<Connector> {
+            val words = ImportText.fold(query).parts(' ')
+            val names = Collator.getInstance(Locale.forLanguageTag("sk")).apply { strength = Collator.SECONDARY }
+            return if (country != Country.sk) emptyList() else MAISUniversity.all.filter { it.student != null || it.hasPublicTimetable }.map(::Connector)
+                .filter { connector -> ImportText.fold(connector.university.name + " MAIS").let { text -> words.all { it in text } } }
+                .sortedWith { a, b -> names.compare(a.university.name, b.university.name) }
         }
 
         val allL10nKeys: List<String> get() = all.flatMap { it.stepKeys + listOfNotNull(it.noteKey) }

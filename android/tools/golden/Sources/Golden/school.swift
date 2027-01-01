@@ -174,6 +174,9 @@ private struct Runner {
             case .calendar: fatalError("no export was asked")
             }
             return out
+        case "maisScope":
+            out["scope"] = MAISConnection.StudentPart.scope(MAISUniversity.all.first { $0.id == step["university"] as! String }!, owner: step["owner"] as! String)
+            return out
         case "own":
             for (index, item) in (step["timetables"] as! [[String]]).enumerated() {
                 try change(.upsert(Timetable(id: timetableID(item[0]), meta: .created(at: .zero), name: item[1],
@@ -289,10 +292,10 @@ private struct Runner {
     }
 
     /// Plans and applies `snapshot` into the own timetable "into". "choices": school subject → the n-th live subject of that timetable, -1 = none of
-    /// mine; "corrected": the student chose them just now; "forget": a phone without the kept map.
+    /// mine; "corrected": the student chose them just now; "forget": a phone without the kept map; "connect": connecting, without the last answer.
     private mutating func applyInto(_ snapshot: SchoolSnapshot, phone: String, today: LocalDate, step: Object, out: Object) throws -> Object {
         var out = out
-        let own = timetableID(step["into"]), database = phones[phone]!.database, previous = phones[phone]!.previous
+        let own = timetableID(step["into"]), database = phones[phone]!.database, previous = step["connect"] == nil ? phones[phone]!.previous : nil
         var matches = step["forget"] == nil ? phones[phone]!.matches : [:]
         let mine = database.subjects.filter { !$0.isDeleted && $0.timetableID == own }.sorted { $0.id < $1.id }
         let choices = step["choices"] as? [String: Int] ?? [:]
@@ -895,6 +898,8 @@ private func ownTimetable() throws -> Runner {
     try runner.run(["op": "merge", "phone": "B", "from": "A"])
     try into("B", firstTT, 100)
     try into("A", secondTT, nil)
+    // Connected again after the removal.
+    try into("A", firstTT, 100, ["connect": true, "forget": true])
     return runner
 }
 
@@ -976,6 +981,14 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
         try credits.run(["op": "maisStudent", "today": "2027-01-10", "owner": "Jana Vzorová", "into": firstTT, "pages": StudentPages.pages(grades: StudentPages.gradesPage(term: "1", terms: [], rows: [row]), more: [:], events: [])])
     }
     add("MAIS credits", credits)
+    // The person in the scope of the grades: a hash, never the name; the same on both phones. Every name is invented.
+    var people = Runner(isFull: false)
+    for (university, owner) in [("truni", "Jana Vzorová"), ("truni", "Bc. Jana Vzorová"), ("truni", "VZOROVÁ Jana, PhD."), ("truni", "jana\u{A0} vzorova"), ("tuke", "Jana Vzorová"),
+                                ("truni", "Ján Vzorový"), ("truni", "doc. Ing. Ľubomír Ťažký-Ďalší, CSc."), ("truni", "Łukasz Żółć"), ("truni", "Straße Øvel"), ("truni", "Олена Їжак"),
+                                ("truni", "O'Brien Zoë"), ("truni", "MBA Alex Vzorový 2"), ("truni", "İpek Işık"), ("truni", "山田 太郎"), ("truni", ""), ("truni", "Bc. PhD.")] {
+        try people.run(["op": "maisScope", "university": university, "owner": owner])
+    }
+    add("MAIS people", people)
     for number in ["1e300", "-1e300", "1e15", "20.0", "2e1", "-5"] {
         try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""p_vaha":20"#, with: #""p_vaha":\#(number)"#)])
     }

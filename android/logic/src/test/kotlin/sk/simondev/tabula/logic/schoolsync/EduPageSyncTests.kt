@@ -213,8 +213,10 @@ class EduPageSyncTests {
     @Test fun aRefreshWritesTheDatabaseFirstAndRepeatsAfterAKill() {
         Phone().connect(signsIn = true)
         events.clear()
-        kit.killed { Phone(kit.Files(killAt = "connection.json")).run { sessionEnds(); refresh() } }
-        events shouldBe listOf("session.secret", "apply", "database")
+        // The attempt is noted before the saved password goes (S5): killed right after the sign-in, the next one waits 6 hours.
+        kit.killed { Phone(kit.Files(killAt = "connection.json", skips = 1)).run { hours(1); sessionEnds(); refresh() } }
+        events shouldBe listOf("connection.json", "session.secret", "apply", "database")
+        Phone().run { hours(6); refresh(manual = false); expect(wire.requests.isEmpty() && connection.lastAttempt != connection.lastSuccess) }
         Phone().run {
             expect(store.secret("session") == "CANARY-session-2")
             refresh() shouldBe null
@@ -563,8 +565,8 @@ class EduPageSyncTests {
         val phone = Phone()
         phone.connect(signsIn = false)
         phone.flushes = false
-        phone.signOut(deleteData = true) shouldBe "share.error.failed"
-        phone.remove(deleteLessons = true) shouldBe "share.error.failed"
+        phone.signOut(deleteData = true) shouldBe "school.delete.error.save"
+        phone.remove(deleteLessons = true) shouldBe "school.delete.error.save"
         expect(phone.sync.connection.value != null && "connection.json" in kit.files())
         phone.flushes = true
         phone.remove(deleteLessons = true) shouldBe null

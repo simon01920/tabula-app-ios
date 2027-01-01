@@ -93,6 +93,18 @@ class MAISTimetableFlow(val university: MAISUniversity, choice: MAISChoice = MAI
     private var sent = 0
     private var redirects = 0
 
+    /** For a caller that keeps the next step only when it worked. */
+    fun copy(): MAISTimetableFlow = MAISTimetableFlow(university, choice).also {
+        it.step = step
+        it.form = form
+        it.options = options
+        it.isAsking = isAsking
+        it.isExporting = isExporting
+        it.lastPosted = lastPosted
+        it.sent = sent
+        it.redirects = redirects
+    }
+
     /** The last page's hidden fields stay out of logs. */
     override fun toString(): String = "MAISTimetableFlow(${university.id}, step: ${step ?: "-"})"
 

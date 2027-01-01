@@ -58,14 +58,15 @@ fun DatabaseMutation.Companion.applySchoolSync(
  * them with the connection) and `unmatchedSubjects` (let the student choose). [corrected]: the school subjects the student picked a subject for just now
  * (only that run moves their items away from another subject of the student). An answer with a timetable throws `SchoolSync(OwnTimetable)`; items in
  * another live timetable throw `ConnectedElsewhere` (ask `SchoolSyncPlanner.connectedTimetable` where), except for a removal.
+ * [isConnecting]: see [forConnecting].
  * An own name (Swift: `applySchoolSync(…, into:)`), so that it is never mixed up with `replacing`, which deletes the student's timetable.
  */
 fun DatabaseMutation.Companion.applySchoolSyncInto(
     into: EntityID<Timetable>, previous: SchoolSnapshot?, current: SchoolSnapshot, matches: Map<String, EntityID<Subject>> = emptyMap(), corrected: Set<String> = emptySet(),
-    confirmed: Boolean = false, today: LocalDate? = null,
+    confirmed: Boolean = false, today: LocalDate? = null, isConnecting: Boolean = false,
 ) = DatabaseMutation("school sync (own timetable)") { database, clock, now ->
     val plan = try {
-        SchoolSyncPlanner.planInto(into, previous, current, database, matches, corrected, confirmed, today)
+        SchoolSyncPlanner.planInto(into, previous, current, if (isConnecting) database.forConnecting(current) else database, matches, corrected, confirmed, today)
     } catch (error: SchoolSyncError) {
         throw MutationError.SchoolSync(error)
     }
@@ -187,12 +188,32 @@ fun previousForConnecting(known: SchoolSnapshot?, current: SchoolSnapshot, datab
 }
 
 /**
- * The database for a calendar's reader (`CalendarLinkFeed.snapshot`) on a phone that does not know the link yet: lessons deleted from the timetable of
- * [scope] count as there. The reader then recognises them and the planner leaves them deleted; otherwise one the user deleted would come back as new.
+ * The database for a calendar's reader (`CalendarLinkFeed.snapshot`, `MAISCalendar.snapshot`) on a phone that does not know the connection yet: lessons
+ * deleted from the timetable of [scope] count as there. The reader then recognises them and the planner leaves them deleted; otherwise one the user deleted would come back as new.
  */
-fun TabulaDatabase.forReader(scope: String): TabulaDatabase {
-    val timetable = SchoolSyncPlanner.timetableID(CalendarLinkConnection.source, scope)
+fun TabulaDatabase.forReader(scope: String, source: String = CalendarLinkConnection.source): TabulaDatabase {
+    val timetable = SchoolSyncPlanner.timetableID(source, scope)
     return copy(lessons = lessons.map { if (it.isDeleted && it.timetableID == timetable) it.copy(meta = it.meta.copy(isDeleted = false)) else it })
+}
+
+/**
+ * The database for connecting [current] into the student's own timetable on a phone without a last answer. After Sign Out with Delete its grades, exams and the
+ * subjects the sync made are deleted rows: nothing of the connection is left but items the student had changed. Then those rows are not there, so that
+ * everything comes back, into whichever timetable. When an item is left as the school has it, another phone keeps the connection (or Keep was chosen): what is
+ * deleted was deleted by hand, and stays deleted. The same rule as [previousForConnecting].
+ */
+fun TabulaDatabase.forConnecting(current: SchoolSnapshot): TabulaDatabase {
+    fun <E> id(kind: String, external: String): EntityID<E> = SchoolSyncPlanner.id(kind, external, current.source, current.scope)
+    val made = current.subjects.mapTo(HashSet()) { id<Subject>("subject", it.externalID) }
+    val marks = current.grades?.items.orEmpty().associateBy { id<Grade>("grade", it.externalID) }
+    val dates = current.exams?.items.orEmpty().associateBy { id<Exam>("exam", it.externalID) }
+    fun Grade.isSchools(item: SchoolGrade) = title == item.title && valueHundredths == item.valueHundredths && weightHundredths == item.weightHundredths && date == item.date
+    fun Exam.isSchools(item: SchoolExam) = this == Exam(id, meta, timetableID, subjectID, item.title, item.kind, item.date, notes = item.notes)
+    val isConnected = grades.any { !it.isDeleted && marks[it.id]?.let(it::isSchools) == true } || exams.any { !it.isDeleted && dates[it.id]?.let(it::isSchools) == true }
+    return if (isConnected) this else copy(
+        subjects = subjects.filter { !it.isDeleted || it.id !in made }, grades = grades.filter { !it.isDeleted || it.id !in marks },
+        exams = exams.filter { !it.isDeleted || it.id !in dates },
+    )
 }
 
 data class SchoolSyncReplaceImpact(val grades: Int, val absences: Int)

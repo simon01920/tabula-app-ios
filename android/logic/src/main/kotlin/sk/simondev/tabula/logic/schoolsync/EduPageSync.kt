@@ -160,6 +160,8 @@ class EduPageSync(
             } catch (_: IOException) {
                 return@run if (manual) failed(Problem.unreachable) else null   // next time
             }
+            // S5: the attempt is on the disk before the password may go, so a process killed after the sign-in waits 6 hours.
+            if (login != null && start.account != null && !start.autoSignInBlocked) persist(start.copy(lastAttempt = host.now))
             val outcome = operations.request { withContext(work) { read(start, session, login, today) } } ?: return@run null   // cut: signed out or removed
             when (outcome) {
                 is Outcome.Failed -> {
@@ -280,7 +282,7 @@ class EduPageSync(
 
     /** Refused, or not on the disk: the connection stays and the user can try again. */
     private suspend fun delete(mutation: DatabaseMutation): String? =
-        if (!CalendarLinkPolicy.mayForget(host.apply(mutation))) "share.preview.error.apply" else if (!host.flush()) "share.error.failed" else null
+        if (!CalendarLinkPolicy.mayForget(host.apply(mutation))) "share.preview.error.apply" else if (!host.flush()) "school.delete.error.save" else null
 
     // Store
 
