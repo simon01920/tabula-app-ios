@@ -106,7 +106,7 @@ public struct CalendarLinkConnection: Codable, Hashable, Sendable {
             self.etag = etag
             self.lastModified = lastModified
         }
-        if let snapshot { previous = snapshot }
+        if let snapshot { previous = snapshot.keepingUnread(from: previous) }
     }
 
     /// A refresh that did not arrive. A dead link or a deleted timetable is not a failure to retry.

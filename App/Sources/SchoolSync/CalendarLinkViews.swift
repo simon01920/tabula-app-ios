@@ -166,7 +166,8 @@ struct CalendarLinkConnectView: View {
         guard !isConnecting, let snapshot else { return }
         isConnecting = true
         Task {
-            if let key = await sync.connect(link: link.url, snapshot: snapshot, group: group, replacing: replacing) {
+            if let key = await sync.connect(link: link.url, snapshot: snapshot, previous: result?.plannerPrevious, group: group,
+                                            replacing: replacing) {
                 problemKey = key
                 isConnecting = false
             } else {
@@ -205,36 +206,51 @@ struct CalendarLinkConnectView: View {
 
 // MARK: - Find your university
 
+/// Country first, then its universities by name; a search looks in every country.
 struct CalendarLinkGuideView: View {
     @Environment(AppModel.self) private var model
     @State private var query = ""
+    @State private var country: CalendarLinkGuide.Country?
 
-    private var found: [CalendarLinkGuide] { CalendarLinkGuide.search(query) }
+    private var isSearching: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    /// The user's choice, until then the suggestion.
+    private var chosen: CalendarLinkGuide.Country {
+        country ?? .suggested(region: Locale.current.region?.identifier, language: model.formatter.locale.language.languageCode?.identifier)
+    }
 
     var body: some View {
+        let found = (isSearching ? CalendarLinkGuide.Country.allCases : [chosen])
+            .map { (country: $0, universities: CalendarLinkGuide.universities(in: $0, matching: query)) }
+            .filter { !$0.universities.isEmpty }
         List {
-            ForEach(CalendarLinkGuide.Country.allCases, id: \.self) { country in
-                let guides = found.filter { $0.country == country }
-                if !guides.isEmpty {
-                    Section {
-                        ForEach(guides) { guide in
-                            NavigationLink { CalendarLinkGuideDetail(guide: guide) } label: {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(verbatim: guide.system).font(.headline)
-                                    Text(verbatim: model.formatter.list(guide.universities.map(Self.shortName)))
-                                        .font(.subheadline)
-                                        .foregroundStyle(.secondary)
-                                        .lineLimit(3)
-                                }
-                            }
-                        }
-                    } header: {
-                        Text(verbatim: model.formatter.locale.localizedString(forRegionCode: country.rawValue) ?? country.rawValue)
+            if !isSearching {
+                Section {
+                    Picker(selection: Binding(get: { chosen }, set: { country = $0 })) {
+                        ForEach(CalendarLinkGuide.Country.allCases, id: \.self) { Text(verbatim: name($0)).tag($0) }
+                    } label: {
+                        Text("holidays.country")
                     }
+                    .pickerStyle(.menu)
+                    .font(.title3.weight(.semibold))
+                    .frame(minHeight: 52)
+                } footer: {
+                    Text("calendarLink.guide.others")
                 }
             }
-            if query.isEmpty {
-                Section { } footer: { Text("calendarLink.guide.others") }
+            ForEach(found, id: \.country) { group in
+                Section {
+                    ForEach(group.universities) { university in
+                        NavigationLink { CalendarLinkGuideDetail(guide: university.guide) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: university.name)
+                                Text(verbatim: university.detail).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                } header: {
+                    if isSearching { Text(verbatim: name(group.country)) }
+                }
             }
         }
         .overlay { if found.isEmpty { ContentUnavailableView.search(text: query) } }
@@ -243,9 +259,8 @@ struct CalendarLinkGuideView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    /// "UW – Uniwersytet Warszawski" → "UW"; names without an abbreviation stay whole.
-    static func shortName(_ university: String) -> String {
-        university.components(separatedBy: " – ").first ?? university
+    private func name(_ country: CalendarLinkGuide.Country) -> String {
+        model.formatter.locale.localizedString(forRegionCode: country.rawValue) ?? country.rawValue
     }
 }
 

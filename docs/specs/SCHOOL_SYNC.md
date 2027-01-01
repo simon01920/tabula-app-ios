@@ -23,10 +23,17 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   lessons, dated changes with the range they cover, grades, tasks, exams. A lesson (and a one-day change) is in a period (`periodID`,
   `span`) or at its own times (`start`, `end`), exactly one of the two; optional `validity` (date range), `lessonType`, `building`. No
   periods → a free-form timetable (no bell schedule), else a bell-schedule one. Every item has an `externalID`. `nil` for a part means "not asked or
-  not allowed" and changes nothing; an empty list means "there are none".
+  not allowed" and changes nothing (a `nil` timetable leaves the timetable entity, its days, cycle, time structure and bells as they are:
+  an exams-only or grades-only refresh never turns a 90-minute free-form default into 45 or a bell schedule into free form); an empty
+  list means "there are none". Numbers no count can be ("1e300", beyond 32 bits) leave their item out, counted; "nan", "inf" and
+  hexadecimal are no numbers (`SchoolNumber`, the same as the Kotlin twin).
 - **IDs are derived**: `DerivedUUID.make("tabula.school.v1|<source>|<scope>|<kind>|<externalID>")`. The same item gets the same ID on every
   device and every refresh. No schema change.
-- `SchoolSyncPlanner.plan(previous:current:database:timetableID:)` is a three-way merge. `previous` is the last snapshot applied on this device.
+- `SchoolSyncPlanner.plan(previous:current:database:timetableID:)` is a three-way merge. `previous` is the last snapshot applied on this device,
+  **stored as `current.keepingUnread(from: previous)`, never the bare answer**: a part not read (`nil`) stays as `previous` had it, and
+  items of a read part dated on days it did not read stay too (with their subjects), so a deletion by the user stays and a withdrawal
+  by the school is carried out at the next read that covers them. Every connector does this (calendar links in
+  `CalendarLinkConnection.succeeded`; EduPage, MAIS and AIS in their app layers).
   - A field is written only when it changed at the school (previous ≠ current) or the entity is new. A colour, name, note or reminder the
     user changed stays. A value that changed at the school is written also over an older edit of the user (a student needs the new room
     or time). Known limit (decided 2027-01-01): each device keeps its own `previous`, so when device A applied a school change, the user

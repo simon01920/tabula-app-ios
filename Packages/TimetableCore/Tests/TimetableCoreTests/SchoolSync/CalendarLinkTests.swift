@@ -187,6 +187,18 @@ struct CalendarLinkTests {
         #expect(connection.etag == "\"v2\"")
     }
 
+    /// An exams-only file (or a lessons-only one) does not make the connection forget the other part.
+    @Test func aPartialFileKeepsTheOtherPartInPrevious() throws {
+        let feed = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 3)]), today: "2027-01-11").snapshot
+        var connection = Self.connection(previous: feed)
+        var examsOnly = feed
+        examsOnly.timetable = nil
+        examsOnly.exams = SchoolPart(items: [SchoolExam(externalID: "e", subjectID: feed.subjects.first?.externalID, title: "Test", kind: .test,
+                                                        date: Fixture.date("2027-01-20"))])
+        connection.succeeded(at: Self.t0, etag: nil, lastModified: nil, snapshot: examsOnly)
+        #expect(connection.previous?.timetable == feed.timetable && connection.previous?.exams == examsOnly.exams)
+    }
+
     @Test func notNowIsAskedAgainOnlyAfterSixHours() throws {
         let feed = try Self.snapshot(Feed.calendar([Self.weekly("Algebra", from: "20270111", count: 3)]), today: "2027-01-11")
         var connection = Self.connection(previous: feed.snapshot)

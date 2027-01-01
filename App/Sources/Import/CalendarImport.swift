@@ -93,12 +93,14 @@ struct CalendarLinkView: View {
     let isLoading: Bool
     /// The checked HTTPS address, or why the text is not one.
     let open: (Result<URL, ICSLinkProblem>) -> Void
+    /// The same in every language, so it is no catalog text.
+    private static let addressStart = "https://"
     @State private var text = ""
 
     var body: some View {
         Form {
             Section {
-                TextField(text: $text, prompt: Text(emptyPrompt)) { Text("import.calendar.link.field") }
+                TextField(text: $text, prompt: Text(verbatim: Self.addressStart)) { Text("import.calendar.link.field") }
                     .keyboardType(.URL)
                     .textContentType(.URL)
                     .textInputAutocapitalization(.never)

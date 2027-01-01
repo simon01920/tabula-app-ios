@@ -48,7 +48,7 @@ enum EduPageJSON {
     static func double(_ value: Any?) -> Double? {
         if let number = value as? Double, number.isFinite { return number }
         if let number = value as? Int { return Double(number) }
-        if let text = value as? String { return Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")) }
+        if let text = value as? String { return SchoolNumber.double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")) }
         return nil
     }
 
