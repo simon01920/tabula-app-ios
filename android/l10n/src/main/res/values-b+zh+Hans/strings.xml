@@ -597,18 +597,124 @@
     <string name="editor_warnings_line" formatted="false">"%1$s：%2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"好"</string>
     <string name="editor_warnings_title" formatted="false">"已保存，但有警告"</string>
+    <string name="edupage_account_title" formatted="false">"选择账户"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"课程表不可用"</string>
+    <string name="edupage_beta" formatted="false">"测试版"</string>
+    <string name="edupage_class_search" formatted="false">"搜索班级"</string>
+    <string name="edupage_class_title" formatted="false">"班级"</string>
+    <string name="edupage_continue" formatted="false">"继续"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage 需要额外验证。请先在你学校的 EduPage 网页上登录一次，然后再试。"</string>
     <string name="edupage_error_classNotFound" formatted="false">"学校课表中已没有这个班级。请重新选择你的班级。"</string>
     <string name="edupage_error_groupsChanged" formatted="false">"你班级的分组在学校发生了变化。请重新选择你的分组。"</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"请输入你学校的 EduPage 名称，例如 myschool.edupage.org 中的 myschool。"</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"请输入你学校的 EduPage 名称或网址，例如 myschool、myschool.edupage.org 或 www.myschool.cn。"</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabula 无法在此设备上保留登录状态。课程表已添加；请在“设置 › 学校连接”中重新登录。"</string>
+    <string name="edupage_error_save" formatted="false">"课程表已添加，但 Tabula 无法保存连接，因此不会更新。请在“设置 › 学校连接”中重新连接。"</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"没有使用此名称的 EduPage 学校。请检查拼写。"</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"登录未及时确认。请重试。"</string>
     <string name="edupage_error_sessionExpired" formatted="false">"你已退出 EduPage。请重新登录。"</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"EduPage 的回复太大，无法导入。"</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabula 无法连接到学校。请检查网络连接，稍后再试。"</string>
     <string name="edupage_error_unreadable" formatted="false">"EduPage 发送了 Tabula 无法读取的回复。请稍后再试，或导入课表照片。"</string>
     <string name="edupage_error_wrongChild" formatted="false">"EduPage 发送了另一名学生的数据，因此未保存任何内容。请重试。"</string>
     <string name="edupage_error_wrongName" formatted="false">"EduPage 在这所学校中不认识这个名称。"</string>
     <string name="edupage_error_wrongPassword" formatted="false">"密码不正确。"</string>
+    <string name="edupage_groups_division" formatted="false">"分组方式 %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"为班级的每种分组选择你的小组，或选择“无”。全班的课程始终包含在内。"</string>
+    <string name="edupage_groups_none" formatted="false">"无"</string>
+    <string name="edupage_groups_term" formatted="false">"学期"</string>
+    <string name="edupage_groups_title" formatted="false">"小组"</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula 只保留一个 EduPage 连接。请在“设置 › 学校连接”中更改班级或移除连接。"</string>
+    <string name="edupage_import_connected_open" formatted="false">"打开设置"</string>
+    <string name="edupage_import_connected_title" formatted="false">"已连接 EduPage"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"请检查地址，然后点一下继续。"</string>
+    <string name="edupage_lookup_found_header" formatted="false">"你在 EduPage 上的学校"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"在学校网站上找到；请确认这是你的学校。"</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula 无法通过此网站找到你学校的 EduPage。请向学校询问 EduPage 名称（.edupage.org 前面的部分），或导入课程表的照片。"</string>
+    <string name="edupage_lookup_none_header" formatted="false">"未找到 EduPage"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula 与 aSc 或 EduPage 无任何关联。"</string>
+    <string name="edupage_nothing_message" formatted="false">"你的学校目前没有在 EduPage 上公布课程表。你可以改为导入课程表的照片或 PDF。"</string>
+    <string name="edupage_nothing_title" formatted="false">"未公布课程表"</string>
+    <string name="edupage_part_changes" formatted="false">"变更"</string>
+    <string name="edupage_part_exams" formatted="false">"测验和考试"</string>
+    <string name="edupage_part_grades" formatted="false">"成绩"</string>
+    <string name="edupage_part_homework" formatted="false">"作业"</string>
+    <string name="edupage_part_timetable" formatted="false">"课程表"</string>
+    <string name="edupage_parts_footer" formatted="false">"不会读取其他内容。成绩、作业和测验直接从学校发送到此设备，Tabula 不会将它们发送到任何地方。"</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"使用家长账户时，Tabula 目前只获取课程表：它还无法确认成绩和作业是否属于正确的孩子。"</string>
+    <string name="edupage_parts_title" formatted="false">"获取内容"</string>
+    <string name="edupage_photoInstead" formatted="false">"改为导入照片"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="other">"未来两周内有 %1$d 项变更"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"你打开应用时，Tabula 会从 EduPage 更新这份课程表。你的备注、作业和出勤记录会保留，删除的课程也会保持删除。如果学校更改了你编辑过的内容，则以学校的版本为准。"</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="other">"%1$d 项成绩"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="other">"有 %1$d 项无法读取，已被略过。"</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"同时获取成绩和作业"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"可选：登录 EduPage 后还能获取成绩、作业和测验。没有登录时课程表也能使用。"</string>
+    <string name="edupage_preview_title" formatted="false">"预览"</string>
+    <string name="edupage_private_message" formatted="false">"你的学校只向已登录的用户显示课程表。请使用 EduPage 账户登录，或导入课程表的照片。"</string>
+    <string name="edupage_private_title" formatted="false">"需要登录"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"学校也没有向这个 EduPage 账户显示课程表。请导入课程表的照片，或咨询学校。"</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"你的学校不再在 EduPage 上公布课程表。你的课程保持不变。请移除连接，或稍后再试。"</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPage 未接受已保存的密码，因此 Tabula 已停止自动登录。请重新登录。"</string>
+    <string name="edupage_problem_refused" formatted="false">"无法将 EduPage 的课程表保存到你的课程表中。未做任何更改。"</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"你的学校不再允许未登录查看课程表。请登录 EduPage，或移除连接。"</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"EduPage 已将你登出，因此成绩、作业和测验不再更新，课程表仍会更新。请重新登录以获取它们。"</string>
+    <string name="edupage_remove_delete" formatted="false">"删除来自 EduPage 的数据"</string>
+    <string name="edupage_remove_message" formatted="false">"来自 EduPage 的课程、成绩和作业可以作为你自己的内容保留（不再更新），也可以删除。你自己添加的内容会保留。"</string>
+    <string name="edupage_remove_title" formatted="false">"移除 EduPage 连接？"</string>
+    <string name="edupage_school_field" formatted="false">"学校网址或 EduPage 名称"</string>
+    <string name="edupage_school_footer" formatted="false">"填写 EduPage 名称或学校网站均可。"</string>
+    <string name="edupage_school_howItWorks" formatted="false">"工作原理"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"适用于斯洛伐克和捷克的学校。其他国家正在准备中。"</string>
+    <string name="edupage_school_privacy" formatted="false">"你的课程表、登录信息和其他所有内容只会发送到学校的 EduPage。学校网站只会打开一次，仅用于查找学校的 EduPage 名称。"</string>
+    <string name="edupage_school_prompt" formatted="false">"www.myschool.cn"</string>
+    <string name="edupage_school_signIn" formatted="false">"我的学校需要登录"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"如果学校公布了课程表，则无需登录。"</string>
+    <string name="edupage_school_where" formatted="false">"学校使用自己的网站时同样适用。你可以在浏览器地址栏、EduPage 应用或学校网站上找到该地址。"</string>
+    <string name="edupage_settings_account" formatted="false">"登录账户"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"更改班级"</string>
+    <string name="edupage_settings_connect" formatted="false">"连接 EduPage"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"只需选择一次学校和班级，Tabula 就会让你的课程表及其变更保持最新。"</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabula 会在你打开应用时以及偶尔在后台检查 EduPage。你的备注、作业和出勤记录会保留，删除的课程也会保持删除。如果学校更改了你编辑过的内容，则以学校的版本为准。"</string>
+    <string name="edupage_settings_groups" formatted="false">"选择小组"</string>
+    <string name="edupage_settings_school" formatted="false">"学校"</string>
+    <string name="edupage_settings_synced" formatted="false">"同步内容"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"成绩、作业和测验需要登录 EduPage。"</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"关闭的部分将不再更新；已有的内容会保留。"</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"登录是 Tabula 的新功能，尚未用所有类型的账户测试过。"</string>
+    <string name="edupage_signIn_button" formatted="false">"登录"</string>
+    <string name="edupage_signIn_footer" formatted="false">"你的用户名和密码只会发送到学校的 EduPage。Tabula 不会保存密码。"</string>
+    <string name="edupage_signIn_name" formatted="false">"用户名"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"用户名或邮箱"</string>
+    <string name="edupage_signIn_password" formatted="false">"密码"</string>
+    <string name="edupage_signIn_stay" formatted="false">"保持登录"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula 只会将你的用户名和密码保存在此设备的钥匙串中，以便在 EduPage 将你登出时重新登录。它们绝不会被发送到其他任何地方。"</string>
+    <string name="edupage_signIn_title" formatted="false">"登录 EduPage"</string>
+    <string name="edupage_signOut_button" formatted="false">"退出登录"</string>
+    <string name="edupage_signOut_delete" formatted="false">"删除成绩和作业"</string>
+    <string name="edupage_signOut_keep" formatted="false">"保留成绩和作业"</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula 会忘记此设备上的登录信息。如果学校公布课程表，课程表仍保持连接。来自 EduPage 的成绩、作业和测验可以保留（不再更新），也可以删除。"</string>
+    <string name="edupage_signOut_title" formatted="false">"退出 EduPage 登录？"</string>
+    <string name="edupage_suspicious_title" formatted="false">"应用来自 EduPage 的新课程表？"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"请在 %1$s 上的 EduPage 应用中确认登录。"</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula 最多等待五分钟，然后自动继续。"</string>
+    <string name="edupage_twoFactor_code" formatted="false">"验证码"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"确认验证码"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"通过邮件发送验证码"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"验证码会发送到 %1$s，五分钟内有效。"</string>
+    <string name="edupage_twoFactor_title" formatted="false">"确认登录"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPage 要求你稍等片刻再发送验证码。请一分钟后重试。"</string>
+    <string name="edupage_week_footer" formatted="false">"你的班级有按周轮换的课程。Tabula 会根据你的回答继续往后计算。"</string>
+    <string name="edupage_week_question" formatted="false">"本周是"</string>
+    <string name="edupage_week_title" formatted="false">"周"</string>
     <string name="entityType_absence" formatted="false">"缺课"</string>
     <string name="entityType_bellSchedule" formatted="false">"作息时间表"</string>
     <string name="entityType_calendarBreak" formatted="false">"假期"</string>
@@ -1021,6 +1127,8 @@
     <string name="import_review_pane_timetable" formatted="false">"课程表"</string>
     <string name="import_review_questions" formatted="false">"问题"</string>
     <string name="import_review_title" formatted="false">"检查课程表"</string>
+    <string name="import_school_footer" formatted="false">"如果你的学校使用 EduPage，Tabula 可以让你的课程表及其变更保持最新。"</string>
+    <string name="import_school_header" formatted="false">"学校系统"</string>
     <string name="import_step_done" formatted="false">"完成"</string>
     <string name="import_step_finding" formatted="false">"正在查找表格"</string>
     <string name="import_step_reading" formatted="false">"正在读取图片"</string>

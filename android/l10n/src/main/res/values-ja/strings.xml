@@ -597,18 +597,124 @@
     <string name="editor_warnings_line" formatted="false">"%1$s：%2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"警告付きで保存しました"</string>
+    <string name="edupage_account_title" formatted="false">"アカウントを選択"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"時間割を利用できません"</string>
+    <string name="edupage_beta" formatted="false">"ベータ"</string>
+    <string name="edupage_class_search" formatted="false">"クラスを検索"</string>
+    <string name="edupage_class_title" formatted="false">"クラス"</string>
+    <string name="edupage_continue" formatted="false">"続ける"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPageが追加の確認を求めています。学校のEduPageページで一度サインインしてから、もう一度試してください。"</string>
     <string name="edupage_error_classNotFound" formatted="false">"このクラスは学校の時間割にもうありません。クラスをもう一度選んでください。"</string>
     <string name="edupage_error_groupsChanged" formatted="false">"学校でクラスのグループが変わりました。グループをもう一度選んでください。"</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"学校のEduPage名を入力してください（例：myschool.edupage.orgのmyschool）。"</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"学校のEduPage名またはウェブアドレスを入力してください（例：myschool、myschool.edupage.org、www.myschool.jp）。"</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabulaはこのデバイスにサインインを保持できませんでした。時間割は追加されました。設定 › 学校との連携で、もう一度サインインしてください。"</string>
+    <string name="edupage_error_save" formatted="false">"時間割は追加されましたが、Tabulaが接続を保存できなかったため、更新されません。設定 › 学校との連携で、もう一度接続してください。"</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"この名前のEduPage校はありません。つづりを確認してください。"</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"サインインが時間内に確認されませんでした。もう一度試してください。"</string>
     <string name="edupage_error_sessionExpired" formatted="false">"EduPageからサインアウトされました。もう一度サインインしてください。"</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"EduPageからの応答が大きすぎて読み込めません。"</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabulaは学校に接続できませんでした。インターネット接続を確認して、後でもう一度お試しください。"</string>
     <string name="edupage_error_unreadable" formatted="false">"EduPageからTabulaが読み取れない応答が届きました。後でもう一度試すか、時間割の写真を読み込んでください。"</string>
     <string name="edupage_error_wrongChild" formatted="false">"EduPageから別の生徒のデータが届いたため、何も保存されませんでした。もう一度試してください。"</string>
     <string name="edupage_error_wrongName" formatted="false">"この学校のEduPageにこの名前は登録されていません。"</string>
     <string name="edupage_error_wrongPassword" formatted="false">"パスワードが正しくありません。"</string>
+    <string name="edupage_groups_division" formatted="false">"分割 %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"クラスの分け方ごとに自分のグループを選ぶか、「なし」を選んでください。クラス全体の授業は常に含まれます。"</string>
+    <string name="edupage_groups_none" formatted="false">"なし"</string>
+    <string name="edupage_groups_term" formatted="false">"学期"</string>
+    <string name="edupage_groups_title" formatted="false">"グループ"</string>
+    <string name="edupage_import_connected_message" formatted="false">"TabulaはEduPageとの接続を1つだけ保持します。クラスの変更や接続の削除は、設定 › 学校との連携で行えます。"</string>
+    <string name="edupage_import_connected_open" formatted="false">"設定を開く"</string>
+    <string name="edupage_import_connected_title" formatted="false">"EduPageには接続済みです"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"アドレスを確認し、タップして進んでください。"</string>
+    <string name="edupage_lookup_found_header" formatted="false">"EduPageの学校"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"学校のウェブサイトで見つかりました。あなたの学校か確認してください。"</string>
+    <string name="edupage_lookup_none" formatted="false">"このウェブサイトから学校のEduPageを見つけられませんでした。学校にEduPage名（.edupage.orgの前の部分）を尋ねるか、時間割の写真を読み込んでください。"</string>
+    <string name="edupage_lookup_none_header" formatted="false">"EduPageが見つかりません"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"TabulaはaScやEduPageとは無関係です。"</string>
+    <string name="edupage_nothing_message" formatted="false">"学校は現在EduPageで時間割を公開していません。代わりに、時間割の写真またはPDFを読み込めます。"</string>
+    <string name="edupage_nothing_title" formatted="false">"公開された時間割がありません"</string>
+    <string name="edupage_part_changes" formatted="false">"変更"</string>
+    <string name="edupage_part_exams" formatted="false">"テストと試験"</string>
+    <string name="edupage_part_grades" formatted="false">"成績"</string>
+    <string name="edupage_part_homework" formatted="false">"宿題"</string>
+    <string name="edupage_part_timetable" formatted="false">"時間割"</string>
+    <string name="edupage_parts_footer" formatted="false">"ほかのデータは読み込みません。成績、宿題、テストは学校からこのデバイスに直接届き、Tabula がどこかへ送ることはありません。"</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"保護者アカウントでは、今のところTabulaは時間割のみを取得します。成績や宿題が正しいお子さんのものかどうかは、まだ確認できません。"</string>
+    <string name="edupage_parts_title" formatted="false">"取得する内容"</string>
+    <string name="edupage_photoInstead" formatted="false">"代わりに写真を読み込む"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="other">"今後2週間の変更：%1$d件"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"アプリを開くと、TabulaがこのEduPageの時間割を更新します。メモ、宿題、出欠はそのまま残り、削除した授業は削除されたままです。編集した内容を学校が変更した場合は、学校側の内容が使われます。"</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="other">"成績%1$d件"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="other">"読み取れず除外した項目：%1$d件"</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"成績と宿題も取得"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"任意：EduPageにサインインすると、成績、宿題、テストも取得できます。時間割はサインインなしでも使えます。"</string>
+    <string name="edupage_preview_title" formatted="false">"プレビュー"</string>
+    <string name="edupage_private_message" formatted="false">"学校は時間割をサインイン済みのユーザーにだけ表示しています。EduPageアカウントでサインインするか、時間割の写真を読み込んでください。"</string>
+    <string name="edupage_private_title" formatted="false">"サインインが必要です"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"学校はこのEduPageアカウントにも時間割を表示していません。時間割の写真を読み込むか、学校に問い合わせてください。"</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"学校はEduPageで時間割を公開しなくなりました。授業はそのまま残ります。接続を削除するか、後でもう一度お試しください。"</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPageが保存されたパスワードを受け付けなかったため、Tabulaは自動サインインを停止しました。もう一度サインインしてください。"</string>
+    <string name="edupage_problem_refused" formatted="false">"EduPageの時間割をお使いの時間割に保存できませんでした。何も変更されていません。"</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"学校はサインインなしでは時間割を表示しなくなりました。EduPageにサインインするか、接続を削除してください。"</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"EduPageからサインアウトされたため、成績、宿題、テストは更新されません。時間割は引き続き更新されます。もう一度サインインすると取得できます。"</string>
+    <string name="edupage_remove_delete" formatted="false">"EduPageのデータを削除"</string>
+    <string name="edupage_remove_message" formatted="false">"EduPageの授業、成績、宿題は、更新されない自分のデータとして残すことも、削除することもできます。ご自身で追加したものは残ります。"</string>
+    <string name="edupage_remove_title" formatted="false">"EduPageとの接続を削除しますか？"</string>
+    <string name="edupage_school_field" formatted="false">"学校のウェブアドレスまたはEduPage名"</string>
+    <string name="edupage_school_footer" formatted="false">"EduPageの名前でも、学校のウェブサイトでも使えます。"</string>
+    <string name="edupage_school_howItWorks" formatted="false">"しくみ"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"スロバキアとチェコの学校に対応しています。他の国は準備中です。"</string>
+    <string name="edupage_school_privacy" formatted="false">"時間割、サインインなど、すべてのデータは学校のEduPageにのみ送信されます。学校のウェブサイトは、学校のEduPage名を見つけるためだけに一度開かれます。"</string>
+    <string name="edupage_school_prompt" formatted="false">"www.myschool.jp"</string>
+    <string name="edupage_school_signIn" formatted="false">"学校がサインインを求める場合"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"学校が時間割を公開している場合、サインインは不要です。"</string>
+    <string name="edupage_school_where" formatted="false">"学校が独自のウェブサイトを使っている場合も利用できます。アドレスは、ブラウザのアドレスバー、EduPageアプリ、または学校のウェブサイトで確認できます。"</string>
+    <string name="edupage_settings_account" formatted="false">"サインイン中のアカウント"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"クラスを変更"</string>
+    <string name="edupage_settings_connect" formatted="false">"EduPageに接続"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"学校とクラスを一度選ぶだけで、Tabulaが時間割とその変更を最新の状態に保ちます。"</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabulaは、アプリを開いたときと、ときどきバックグラウンドでEduPageを確認します。メモ、宿題、出欠はそのまま残り、削除した授業は削除されたままです。編集した内容を学校が変更した場合は、学校側の内容が使われます。"</string>
+    <string name="edupage_settings_groups" formatted="false">"グループを選択"</string>
+    <string name="edupage_settings_school" formatted="false">"学校"</string>
+    <string name="edupage_settings_synced" formatted="false">"同期する内容"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"成績、宿題、テストにはEduPageへのサインインが必要です。"</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"オフにした項目は更新されなくなりますが、すでにあるデータは残ります。"</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"サインインはTabulaの新機能で、まだすべての種類のアカウントでテストされていません。"</string>
+    <string name="edupage_signIn_button" formatted="false">"サインイン"</string>
+    <string name="edupage_signIn_footer" formatted="false">"名前とパスワードは学校のEduPageにのみ送信されます。Tabulaはパスワードを保存しません。"</string>
+    <string name="edupage_signIn_name" formatted="false">"ユーザー名"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"名前またはメールアドレス"</string>
+    <string name="edupage_signIn_password" formatted="false">"パスワード"</string>
+    <string name="edupage_signIn_stay" formatted="false">"サインインしたままにする"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabulaは、EduPageからサインアウトされたときに再度サインインするため、名前とパスワードをこのデバイスのキーチェーンにのみ保存します。ほかには一切送信されません。"</string>
+    <string name="edupage_signIn_title" formatted="false">"EduPageにサインイン"</string>
+    <string name="edupage_signOut_button" formatted="false">"サインアウト"</string>
+    <string name="edupage_signOut_delete" formatted="false">"成績と宿題を削除"</string>
+    <string name="edupage_signOut_keep" formatted="false">"成績と宿題を残す"</string>
+    <string name="edupage_signOut_message" formatted="false">"このデバイスのサインイン情報をTabulaが消去します。学校が時間割を公開していれば、時間割は接続されたままです。EduPageの成績、宿題、テストは、更新されない状態で残すことも、削除することもできます。"</string>
+    <string name="edupage_signOut_title" formatted="false">"EduPageからサインアウトしますか？"</string>
+    <string name="edupage_suspicious_title" formatted="false">"EduPageの新しい時間割を適用しますか？"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"%1$sのEduPageアプリでサインインを承認してください。"</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabulaは最長5分待ってから、自動的に先へ進みます。"</string>
+    <string name="edupage_twoFactor_code" formatted="false">"コード"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"コードを確認"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"コードをメールで送信"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"コードは%1$sに送信され、5分間有効です。"</string>
+    <string name="edupage_twoFactor_title" formatted="false">"サインインの確認"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPageがコードを送信するまで、少し待つよう求めています。1分後にもう一度お試しください。"</string>
+    <string name="edupage_week_footer" formatted="false">"クラスには週ごとに変わる授業があります。Tabulaはあなたの回答を起点に数え続けます。"</string>
+    <string name="edupage_week_question" formatted="false">"今週は"</string>
+    <string name="edupage_week_title" formatted="false">"週"</string>
     <string name="entityType_absence" formatted="false">"欠席した授業"</string>
     <string name="entityType_bellSchedule" formatted="false">"時限表"</string>
     <string name="entityType_calendarBreak" formatted="false">"休暇"</string>
@@ -1021,6 +1127,8 @@
     <string name="import_review_pane_timetable" formatted="false">"時間割"</string>
     <string name="import_review_questions" formatted="false">"質問"</string>
     <string name="import_review_title" formatted="false">"時間割を確認"</string>
+    <string name="import_school_footer" formatted="false">"学校がEduPageを使っている場合、Tabulaが時間割とその変更を最新の状態に保てます。"</string>
+    <string name="import_school_header" formatted="false">"学校システム"</string>
     <string name="import_step_done" formatted="false">"完了"</string>
     <string name="import_step_finding" formatted="false">"表を探しています"</string>
     <string name="import_step_reading" formatted="false">"画像を読み取っています"</string>

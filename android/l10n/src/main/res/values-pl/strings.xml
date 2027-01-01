@@ -666,18 +666,133 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Zapisano z ostrzeżeniami"</string>
+    <string name="edupage_account_title" formatted="false">"Wybierz konto"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"Plan niedostępny"</string>
+    <string name="edupage_beta" formatted="false">"Beta"</string>
+    <string name="edupage_class_search" formatted="false">"Szukaj klas"</string>
+    <string name="edupage_class_title" formatted="false">"Klasa"</string>
+    <string name="edupage_continue" formatted="false">"Dalej"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage wymaga dodatkowej weryfikacji. Zaloguj się raz na stronie EduPage swojej szkoły, a potem spróbuj ponownie."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Tej klasy nie ma już w planie lekcji szkoły. Wybierz swoją klasę ponownie."</string>
-    <string name="edupage_error_groupsChanged" formatted="false">"Grupy twojej klasy zmieniły się w szkole. Wybierz swoje grupy ponownie."</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"Wpisz nazwę swojej szkoły w EduPage, na przykład myschool z adresu myschool.edupage.org."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"Grupy Twojej klasy zmieniły się w szkole. Wybierz swoje grupy ponownie."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Wpisz nazwę swojej szkoły w EduPage lub jej adres internetowy, na przykład mojaszkola, mojaszkola.edupage.org lub www.mojaszkola.pl."</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabula nie mogła zachować logowania na tym urządzeniu. Plan został dodany; zaloguj się ponownie w Ustawienia › Połączenie ze szkołą."</string>
+    <string name="edupage_error_save" formatted="false">"Plan został dodany, ale Tabula nie mogła zapisać połączenia, więc nie będzie aktualizowany. Połącz się ponownie w Ustawienia › Połączenie ze szkołą."</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"Żadna szkoła w EduPage nie ma tej nazwy. Sprawdź pisownię."</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"Logowanie nie zostało potwierdzone na czas. Spróbuj ponownie."</string>
-    <string name="edupage_error_sessionExpired" formatted="false">"Wylogowano cię z EduPage. Zaloguj się ponownie."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"Wylogowano Cię z EduPage. Zaloguj się ponownie."</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"Odpowiedź z EduPage jest za duża, aby ją zaimportować."</string>
-    <string name="edupage_error_unreadable" formatted="false">"EduPage wysłało odpowiedź, której Tabula nie potrafi odczytać. Spróbuj ponownie później albo zaimportuj zdjęcie planu lekcji."</string>
-    <string name="edupage_error_wrongChild" formatted="false">"EduPage wysłało dane innego ucznia, więc nic nie zapisano. Spróbuj ponownie."</string>
-    <string name="edupage_error_wrongName" formatted="false">"EduPage nie zna tej nazwy w tej szkole."</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabula nie mogła połączyć się ze szkołą. Sprawdź połączenie z internetem i spróbuj później."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage wysłał odpowiedź, której Tabula nie potrafi odczytać. Spróbuj ponownie później albo zaimportuj zdjęcie planu lekcji."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage wysłał dane innego ucznia, więc nic nie zapisano. Spróbuj ponownie."</string>
+    <string name="edupage_error_wrongName" formatted="false">"EduPage nie zna takiej nazwy użytkownika w tej szkole."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"Hasło jest nieprawidłowe."</string>
+    <string name="edupage_groups_division" formatted="false">"Podział %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"Przy każdym podziale klasy wybierz swoją grupę lub Brak. Zajęcia dla całej klasy są zawsze uwzględnione."</string>
+    <string name="edupage_groups_none" formatted="false">"Brak"</string>
+    <string name="edupage_groups_term" formatted="false">"Semestr"</string>
+    <string name="edupage_groups_title" formatted="false">"Grupy"</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula obsługuje jedno połączenie z EduPage. Zmień klasę lub usuń połączenie w Ustawienia › Połączenie ze szkołą."</string>
+    <string name="edupage_import_connected_open" formatted="false">"Otwórz ustawienia"</string>
+    <string name="edupage_import_connected_title" formatted="false">"Już połączono z EduPage"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"Sprawdź adres i dotknij go, aby przejść dalej."</string>
+    <string name="edupage_lookup_found_header" formatted="false">"Twoja szkoła w EduPage"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"Znaleziono na stronie szkoły; sprawdź, czy to Twoja szkoła."</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula nie znalazła EduPage Twojej szkoły na podstawie tej strony. Zapytaj w szkole o nazwę w EduPage (część przed .edupage.org) albo zaimportuj zdjęcie planu."</string>
+    <string name="edupage_lookup_none_header" formatted="false">"Nie znaleziono EduPage"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula nie jest powiązana z aSc ani z EduPage."</string>
+    <string name="edupage_nothing_message" formatted="false">"Twoja szkoła nie publikuje teraz planu lekcji w EduPage. Zamiast tego możesz zaimportować zdjęcie lub PDF planu."</string>
+    <string name="edupage_nothing_title" formatted="false">"Brak opublikowanego planu"</string>
+    <string name="edupage_part_changes" formatted="false">"Zmiany"</string>
+    <string name="edupage_part_exams" formatted="false">"Sprawdziany i egzaminy"</string>
+    <string name="edupage_part_grades" formatted="false">"Oceny"</string>
+    <string name="edupage_part_homework" formatted="false">"Prace domowe"</string>
+    <string name="edupage_part_timetable" formatted="false">"Plan lekcji"</string>
+    <string name="edupage_parts_footer" formatted="false">"Nic więcej nie jest pobierane. Oceny, prace domowe i sprawdziany trafiają prosto ze szkoły na to urządzenie, a Tabula nigdzie ich nie wysyła."</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"Z kontem rodzica Tabula pobiera na razie tylko plan lekcji: nie potrafi jeszcze sprawdzić, czy oceny i prace domowe należą do właściwego dziecka."</string>
+    <string name="edupage_parts_title" formatted="false">"Co pobrać"</string>
+    <string name="edupage_photoInstead" formatted="false">"Zaimportuj zdjęcie"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="few">"%1$d zmiany w ciągu najbliższych dwóch tygodni"</item>
+        <item quantity="many">"%1$d zmian w ciągu najbliższych dwóch tygodni"</item>
+        <item quantity="one">"%1$d zmiana w ciągu najbliższych dwóch tygodni"</item>
+        <item quantity="other">"%1$d zmiany w ciągu najbliższych dwóch tygodni"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"Tabula aktualizuje ten plan z EduPage po otwarciu aplikacji. Twoje notatki, prace domowe i frekwencja zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co zostało zmienione ręcznie, obowiązuje wersja szkoły."</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="few">"%1$d oceny"</item>
+        <item quantity="many">"%1$d ocen"</item>
+        <item quantity="one">"%1$d ocena"</item>
+        <item quantity="other">"%1$d oceny"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="few">"Nie udało się odczytać %1$d elementów i zostały pominięte."</item>
+        <item quantity="many">"Nie udało się odczytać %1$d elementów i zostały pominięte."</item>
+        <item quantity="one">"Nie udało się odczytać %1$d elementu i został pominięty."</item>
+        <item quantity="other">"Nie udało się odczytać %1$d elementu i został pominięty."</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"Pobierz też oceny i prace domowe"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"Opcjonalnie: zaloguj się do EduPage, aby pobrać też oceny, prace domowe i sprawdziany. Plan działa także bez tego."</string>
+    <string name="edupage_preview_title" formatted="false">"Podgląd"</string>
+    <string name="edupage_private_message" formatted="false">"Twoja szkoła pokazuje plan tylko zalogowanym użytkownikom. Zaloguj się kontem EduPage albo zaimportuj zdjęcie planu."</string>
+    <string name="edupage_private_title" formatted="false">"Wymagane logowanie"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Twoja szkoła nie pokazuje planu także temu kontu EduPage. Zaimportuj zdjęcie planu lub zapytaj w szkole."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Twoja szkoła nie publikuje już planu w EduPage. Twoje zajęcia zostają bez zmian. Usuń połączenie lub spróbuj później."</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPage nie przyjął zapisanego hasła, więc Tabula przestała logować się automatycznie. Zaloguj się ponownie."</string>
+    <string name="edupage_problem_refused" formatted="false">"Nie udało się zapisać planu z EduPage w Twoim planie. Nic nie zostało zmienione."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Twoja szkoła nie pokazuje już planu bez logowania. Zaloguj się do EduPage lub usuń połączenie."</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"EduPage wylogował Cię, więc oceny, prace domowe i sprawdziany nie są aktualizowane. Plan nadal jest aktualizowany. Zaloguj się ponownie, aby je pobierać."</string>
+    <string name="edupage_remove_delete" formatted="false">"Usuń dane z EduPage"</string>
+    <string name="edupage_remove_message" formatted="false">"Zajęcia, oceny i prace domowe z EduPage mogą zostać jako Twoje, bez dalszych aktualizacji, albo zostać usunięte. Rzeczy dodane przez Ciebie zostają."</string>
+    <string name="edupage_remove_title" formatted="false">"Usunąć połączenie z EduPage?"</string>
+    <string name="edupage_school_field" formatted="false">"Adres internetowy szkoły lub nazwa w EduPage"</string>
+    <string name="edupage_school_footer" formatted="false">"Nazwa w EduPage albo strona Twojej szkoły – oba działają."</string>
+    <string name="edupage_school_howItWorks" formatted="false">"Jak to działa"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"Dla szkół na Słowacji i w Czechach. Kolejne kraje są w przygotowaniu."</string>
+    <string name="edupage_school_privacy" formatted="false">"Plan, logowanie i wszystko inne trafiają tylko do EduPage Twojej szkoły. Strona szkoły jest otwierana jednorazowo, wyłącznie po to, aby znaleźć nazwę szkoły w EduPage."</string>
+    <string name="edupage_school_prompt" formatted="false">"www.mojaszkola.pl"</string>
+    <string name="edupage_school_signIn" formatted="false">"Moja szkoła wymaga logowania"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"Jeśli Twoja szkoła publikuje plan, logowanie nie jest potrzebne."</string>
+    <string name="edupage_school_where" formatted="false">"Działa to także wtedy, gdy Twoja szkoła ma własną stronę. Adres znajdziesz w pasku adresu przeglądarki, w aplikacji EduPage lub na stronie szkoły."</string>
+    <string name="edupage_settings_account" formatted="false">"Zalogowano jako"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"Zmień klasę"</string>
+    <string name="edupage_settings_connect" formatted="false">"Połącz z EduPage"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"Wybierz szkołę i klasę tylko raz, a Tabula będzie na bieżąco aktualizować Twój plan i jego zmiany."</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabula sprawdza EduPage po otwarciu aplikacji oraz od czasu do czasu w tle. Twoje notatki, prace domowe i frekwencja zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co zostało zmienione ręcznie, obowiązuje wersja szkoły."</string>
+    <string name="edupage_settings_groups" formatted="false">"Wybierz grupy"</string>
+    <string name="edupage_settings_school" formatted="false">"Szkoła"</string>
+    <string name="edupage_settings_synced" formatted="false">"Co jest synchronizowane"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"Oceny, prace domowe i sprawdziany wymagają zalogowania do EduPage."</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"Wyłączona część nie jest już aktualizowana; to, co w niej jest, zostaje."</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"Logowanie to nowość w aplikacji Tabula i nie zostało jeszcze przetestowane ze wszystkimi rodzajami kont."</string>
+    <string name="edupage_signIn_button" formatted="false">"Zaloguj się"</string>
+    <string name="edupage_signIn_footer" formatted="false">"Twoja nazwa użytkownika i hasło trafiają tylko do EduPage Twojej szkoły. Tabula nie zapamiętuje hasła."</string>
+    <string name="edupage_signIn_name" formatted="false">"Nazwa użytkownika"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"Nazwa użytkownika lub e-mail"</string>
+    <string name="edupage_signIn_password" formatted="false">"Hasło"</string>
+    <string name="edupage_signIn_stay" formatted="false">"Zachowaj logowanie"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula przechowuje Twoją nazwę użytkownika i hasło wyłącznie w pęku kluczy na tym urządzeniu, aby zalogować Cię ponownie, gdy EduPage Cię wyloguje. Nigdy nie są wysyłane nigdzie indziej."</string>
+    <string name="edupage_signIn_title" formatted="false">"Logowanie do EduPage"</string>
+    <string name="edupage_signOut_button" formatted="false">"Wyloguj się"</string>
+    <string name="edupage_signOut_delete" formatted="false">"Usuń oceny i prace domowe"</string>
+    <string name="edupage_signOut_keep" formatted="false">"Zachowaj oceny i prace domowe"</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula zapomni logowanie na tym urządzeniu. Plan pozostanie połączony, jeśli Twoja szkoła go publikuje. Oceny, prace domowe i sprawdziany z EduPage mogą zostać bez dalszych aktualizacji albo zostać usunięte."</string>
+    <string name="edupage_signOut_title" formatted="false">"Wylogować z EduPage?"</string>
+    <string name="edupage_suspicious_title" formatted="false">"Zastosować nowy plan z EduPage?"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"Potwierdź logowanie w aplikacji EduPage na: %1$s."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula czeka do pięciu minut i sama przechodzi dalej."</string>
+    <string name="edupage_twoFactor_code" formatted="false">"Kod"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"Potwierdź kod"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"Wyślij kod e-mailem"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"Kod trafi na adres %1$s i jest ważny przez pięć minut."</string>
+    <string name="edupage_twoFactor_title" formatted="false">"Potwierdzenie logowania"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPage prosi o chwilę cierpliwości, zanim wyśle kod. Spróbuj ponownie za minutę."</string>
+    <string name="edupage_week_footer" formatted="false">"Twoja klasa ma zajęcia, które zmieniają się z tygodnia na tydzień. Tabula liczy dalej na podstawie Twojej odpowiedzi."</string>
+    <string name="edupage_week_question" formatted="false">"Ten tydzień to"</string>
+    <string name="edupage_week_title" formatted="false">"Tydzień"</string>
     <string name="entityType_absence" formatted="false">"Opuszczona lekcja"</string>
     <string name="entityType_bellSchedule" formatted="false">"Plan dzwonków"</string>
     <string name="entityType_calendarBreak" formatted="false">"Ferie"</string>
@@ -1144,6 +1259,8 @@
     <string name="import_review_pane_timetable" formatted="false">"Plan"</string>
     <string name="import_review_questions" formatted="false">"Pytania"</string>
     <string name="import_review_title" formatted="false">"Sprawdź plan"</string>
+    <string name="import_school_footer" formatted="false">"Jeśli Twoja szkoła używa EduPage, Tabula może na bieżąco aktualizować Twój plan i jego zmiany."</string>
+    <string name="import_school_header" formatted="false">"System szkolny"</string>
     <string name="import_step_done" formatted="false">"Gotowe"</string>
     <string name="import_step_finding" formatted="false">"Szukanie tabeli"</string>
     <string name="import_step_reading" formatted="false">"Odczytywanie obrazu"</string>

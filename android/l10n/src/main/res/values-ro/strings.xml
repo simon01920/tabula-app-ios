@@ -643,18 +643,130 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Salvat cu avertismente"</string>
+    <string name="edupage_account_title" formatted="false">"Alege contul"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"Orarul nu este disponibil"</string>
+    <string name="edupage_beta" formatted="false">"Beta"</string>
+    <string name="edupage_class_search" formatted="false">"Caută clase"</string>
+    <string name="edupage_class_title" formatted="false">"Clasa"</string>
+    <string name="edupage_continue" formatted="false">"Continuă"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage cere o verificare suplimentară. Autentifică-te o dată pe pagina EduPage a școlii tale, apoi încearcă din nou."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Această clasă nu mai este în orarul școlii. Alege din nou clasa ta."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Grupele clasei tale s-au schimbat la școală. Alege din nou grupele tale."</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"Introdu numele școlii tale în EduPage, de exemplu myschool din myschool.edupage.org."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Introdu numele școlii tale în EduPage sau adresa ei web, de exemplu scoalamea, scoalamea.edupage.org sau www.scoalamea.ro."</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabula nu a putut păstra autentificarea pe acest dispozitiv. Orarul a fost adăugat; autentifică-te din nou în Setări › Conexiune cu școala."</string>
+    <string name="edupage_error_save" formatted="false">"Orarul a fost adăugat, dar Tabula nu a putut salva conexiunea, așa că nu va fi actualizat. Conectează-te din nou în Setări › Conexiune cu școala."</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"Nicio școală din EduPage nu are acest nume. Verifică ortografia."</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"Autentificarea nu a fost confirmată la timp. Încearcă din nou."</string>
     <string name="edupage_error_sessionExpired" formatted="false">"Sesiunea EduPage a expirat. Autentifică-te din nou."</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"Răspunsul de la EduPage este prea mare pentru import."</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabula nu a putut contacta școala. Verifică conexiunea la internet și încearcă mai târziu."</string>
     <string name="edupage_error_unreadable" formatted="false">"EduPage a trimis un răspuns pe care Tabula nu îl poate citi. Încearcă din nou mai târziu sau importă o fotografie a orarului."</string>
     <string name="edupage_error_wrongChild" formatted="false">"EduPage a trimis datele altui elev, așa că nu s-a salvat nimic. Încearcă din nou."</string>
     <string name="edupage_error_wrongName" formatted="false">"EduPage nu cunoaște acest nume la această școală."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"Parola nu este corectă."</string>
+    <string name="edupage_groups_division" formatted="false">"Împărțirea %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"Alege grupa ta la fiecare împărțire a clasei sau Niciuna. Orele pentru toată clasa sunt incluse întotdeauna."</string>
+    <string name="edupage_groups_none" formatted="false">"Niciuna"</string>
+    <string name="edupage_groups_term" formatted="false">"Semestrul"</string>
+    <string name="edupage_groups_title" formatted="false">"Grupe"</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula păstrează o singură conexiune EduPage. Schimbă clasa sau elimină conexiunea în Setări › Conexiune cu școala."</string>
+    <string name="edupage_import_connected_open" formatted="false">"Deschide setările"</string>
+    <string name="edupage_import_connected_title" formatted="false">"EduPage este deja conectat"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"Verifică adresa și atinge-o ca să continui."</string>
+    <string name="edupage_lookup_found_header" formatted="false">"Școala ta în EduPage"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"Găsit pe site-ul școlii; verifică dacă este școala ta."</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula nu a găsit EduPage-ul școlii tale pe baza acestui site. Întreabă la școală numele din EduPage (partea dinaintea .edupage.org) sau importă o fotografie a orarului."</string>
+    <string name="edupage_lookup_none_header" formatted="false">"EduPage nu a fost găsit"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula nu are legătură cu aSc sau EduPage."</string>
+    <string name="edupage_nothing_message" formatted="false">"Școala ta nu publică acum un orar în EduPage. Poți importa în schimb o fotografie sau un PDF cu orarul."</string>
+    <string name="edupage_nothing_title" formatted="false">"Niciun orar publicat"</string>
+    <string name="edupage_part_changes" formatted="false">"Modificări"</string>
+    <string name="edupage_part_exams" formatted="false">"Teste și examene"</string>
+    <string name="edupage_part_grades" formatted="false">"Note"</string>
+    <string name="edupage_part_homework" formatted="false">"Teme"</string>
+    <string name="edupage_part_timetable" formatted="false">"Orar"</string>
+    <string name="edupage_parts_footer" formatted="false">"Nu se citește nimic altceva. Notele, temele și testele vin direct de la școală pe acest dispozitiv, iar Tabula nu le trimite nicăieri."</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"Cu un cont de părinte, Tabula primește deocamdată doar orarul: nu poate verifica încă dacă notele și temele aparțin copilului potrivit."</string>
+    <string name="edupage_parts_title" formatted="false">"Ce se preia"</string>
+    <string name="edupage_photoInstead" formatted="false">"Importă în schimb o fotografie"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="few">"%1$d modificări în următoarele două săptămâni"</item>
+        <item quantity="one">"%1$d modificare în următoarele două săptămâni"</item>
+        <item quantity="other">"%1$d de modificări în următoarele două săptămâni"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"Tabula actualizează acest orar din EduPage când deschizi aplicația. Notițele, temele și prezența rămân, iar o oră ștearsă rămâne ștearsă. Când școala schimbă ceva ce ai editat tu, se folosește versiunea școlii."</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="few">"%1$d note"</item>
+        <item quantity="one">"%1$d notă"</item>
+        <item quantity="other">"%1$d de note"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="few">"%1$d elemente nu au putut fi citite și au fost omise."</item>
+        <item quantity="one">"%1$d element nu a putut fi citit și a fost omis."</item>
+        <item quantity="other">"%1$d de elemente nu au putut fi citite și au fost omise."</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"Preia și notele și temele"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"Opțional: autentifică-te în EduPage ca să primești și notele, temele și testele. Orarul funcționează și fără asta."</string>
+    <string name="edupage_preview_title" formatted="false">"Previzualizare"</string>
+    <string name="edupage_private_message" formatted="false">"Școala ta arată orarul doar utilizatorilor autentificați. Autentifică-te cu contul EduPage sau importă o fotografie a orarului."</string>
+    <string name="edupage_private_title" formatted="false">"Autentificare necesară"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Școala ta nu arată orarul nici acestui cont EduPage. Importă o fotografie a orarului sau întreabă la școală."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Școala ta nu mai publică un orar în EduPage. Orele tale rămân așa cum sunt. Elimină conexiunea sau încearcă mai târziu."</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPage nu a acceptat parola salvată, așa că Tabula nu se mai autentifică singură. Autentifică-te din nou."</string>
+    <string name="edupage_problem_refused" formatted="false">"Orarul din EduPage nu a putut fi salvat în orarul tău. Nu s-a schimbat nimic."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Școala ta nu mai arată orarul fără autentificare. Autentifică-te în EduPage sau elimină conexiunea."</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"EduPage te-a deconectat, așa că notele, temele și testele nu se actualizează. Orarul se actualizează în continuare. Autentifică-te din nou ca să le primești."</string>
+    <string name="edupage_remove_delete" formatted="false">"Șterge datele din EduPage"</string>
+    <string name="edupage_remove_message" formatted="false">"Orele, notele și temele din EduPage pot rămâne ca ale tale, fără actualizări, sau pot fi șterse. Ce ai adăugat tu rămâne."</string>
+    <string name="edupage_remove_title" formatted="false">"Elimini conexiunea cu EduPage?"</string>
+    <string name="edupage_school_field" formatted="false">"Adresa web a școlii sau numele în EduPage"</string>
+    <string name="edupage_school_footer" formatted="false">"Numele din EduPage sau site-ul școlii tale – ambele merg."</string>
+    <string name="edupage_school_howItWorks" formatted="false">"Cum funcționează"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"Pentru școli din Slovacia și Cehia. Alte țări sunt în pregătire."</string>
+    <string name="edupage_school_privacy" formatted="false">"Orarul, autentificarea și tot restul ajung doar la EduPage-ul școlii tale. Site-ul școlii se deschide o singură dată, doar ca să se găsească numele școlii în EduPage."</string>
+    <string name="edupage_school_prompt" formatted="false">"www.scoalamea.ro"</string>
+    <string name="edupage_school_signIn" formatted="false">"Școala mea cere autentificare"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"Dacă școala ta publică orarul, nu este nevoie de autentificare."</string>
+    <string name="edupage_school_where" formatted="false">"Funcționează și când școala ta are propriul site. Adresa o găsești în bara de adrese a browserului, în aplicația EduPage sau pe site-ul școlii."</string>
+    <string name="edupage_settings_account" formatted="false">"Cont autentificat"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"Schimbă clasa"</string>
+    <string name="edupage_settings_connect" formatted="false">"Conectează EduPage"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"Alege o singură dată școala și clasa, iar Tabula îți ține orarul și modificările la zi."</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabula verifică EduPage când deschizi aplicația și din când în când în fundal. Notițele, temele și prezența rămân, iar o oră ștearsă rămâne ștearsă. Când școala schimbă ceva ce ai editat tu, se folosește versiunea școlii."</string>
+    <string name="edupage_settings_groups" formatted="false">"Alege grupele"</string>
+    <string name="edupage_settings_school" formatted="false">"Școala"</string>
+    <string name="edupage_settings_synced" formatted="false">"Ce se sincronizează"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"Notele, temele și testele necesită autentificare în EduPage."</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"O parte dezactivată nu mai este actualizată; ce există deja rămâne."</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"Autentificarea este nouă în Tabula și nu a fost încă testată cu toate tipurile de conturi."</string>
+    <string name="edupage_signIn_button" formatted="false">"Autentifică-te"</string>
+    <string name="edupage_signIn_footer" formatted="false">"Numele și parola ta ajung doar la EduPage-ul școlii tale. Tabula nu păstrează parola."</string>
+    <string name="edupage_signIn_name" formatted="false">"Nume de utilizator"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"Nume sau e-mail"</string>
+    <string name="edupage_signIn_password" formatted="false">"Parolă"</string>
+    <string name="edupage_signIn_stay" formatted="false">"Păstrează autentificarea"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula păstrează numele și parola doar în brelocul de chei al acestui dispozitiv, ca să te autentifice din nou când EduPage te deconectează. Nu sunt trimise niciodată în altă parte."</string>
+    <string name="edupage_signIn_title" formatted="false">"Autentificare în EduPage"</string>
+    <string name="edupage_signOut_button" formatted="false">"Deconectează-te"</string>
+    <string name="edupage_signOut_delete" formatted="false">"Șterge notele și temele"</string>
+    <string name="edupage_signOut_keep" formatted="false">"Păstrează notele și temele"</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula uită autentificarea pe acest dispozitiv. Orarul rămâne conectat dacă școala ta îl publică. Notele, temele și testele din EduPage pot rămâne, fără actualizări, sau pot fi șterse."</string>
+    <string name="edupage_signOut_title" formatted="false">"Te deconectezi de la EduPage?"</string>
+    <string name="edupage_suspicious_title" formatted="false">"Aplici noul orar din EduPage?"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"Confirmă autentificarea în aplicația EduPage pe: %1$s."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula așteaptă până la cinci minute și continuă singură."</string>
+    <string name="edupage_twoFactor_code" formatted="false">"Cod"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"Confirmă codul"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"Trimite un cod prin e-mail"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"Codul ajunge la %1$s și este valabil cinci minute."</string>
+    <string name="edupage_twoFactor_title" formatted="false">"Confirmarea autentificării"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPage îți cere să aștepți puțin înainte să trimită un cod. Încearcă din nou peste un minut."</string>
+    <string name="edupage_week_footer" formatted="false">"Clasa ta are ore care se schimbă de la o săptămână la alta. Tabula numără mai departe pornind de la răspunsul tău."</string>
+    <string name="edupage_week_question" formatted="false">"Săptămâna aceasta este"</string>
+    <string name="edupage_week_title" formatted="false">"Săptămâna"</string>
     <string name="entityType_absence" formatted="false">"Absență"</string>
     <string name="entityType_bellSchedule" formatted="false">"Program de sonerie"</string>
     <string name="entityType_calendarBreak" formatted="false">"Vacanță"</string>
@@ -1103,6 +1215,8 @@
     <string name="import_review_pane_timetable" formatted="false">"Orar"</string>
     <string name="import_review_questions" formatted="false">"Întrebări"</string>
     <string name="import_review_title" formatted="false">"Verifică orarul"</string>
+    <string name="import_school_footer" formatted="false">"Dacă școala ta folosește EduPage, Tabula îți poate ține orarul și modificările la zi."</string>
+    <string name="import_school_header" formatted="false">"Sistem școlar"</string>
     <string name="import_step_done" formatted="false">"Gata"</string>
     <string name="import_step_finding" formatted="false">"Se caută tabelul"</string>
     <string name="import_step_reading" formatted="false">"Se citește imaginea"</string>

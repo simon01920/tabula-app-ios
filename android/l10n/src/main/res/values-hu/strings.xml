@@ -620,18 +620,127 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Mentve figyelmeztetésekkel"</string>
+    <string name="edupage_account_title" formatted="false">"Fiók választása"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"Az órarend nem érhető el"</string>
+    <string name="edupage_beta" formatted="false">"Béta"</string>
+    <string name="edupage_class_search" formatted="false">"Osztályok keresése"</string>
+    <string name="edupage_class_title" formatted="false">"Osztály"</string>
+    <string name="edupage_continue" formatted="false">"Tovább"</string>
     <string name="edupage_error_captcha" formatted="false">"Az EduPage további ellenőrzést kér. Jelentkezz be egyszer az iskolád EduPage-oldalán, majd próbáld újra."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Ez az osztály már nincs az iskola órarendjében. Válaszd ki újra az osztályodat."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Az osztályod csoportjai megváltoztak az iskolában. Válaszd ki újra a csoportjaidat."</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"Add meg az iskolád EduPage-nevét, például myschool a myschool.edupage.org címből."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Add meg az iskolád EduPage-nevét vagy weboldalának címét, például iskolam, iskolam.edupage.org vagy www.iskolam.hu."</string>
+    <string name="edupage_error_keychain" formatted="false">"A Tabula nem tudta megtartani a bejelentkezést ezen az eszközön. Az órarend bekerült; jelentkezz be újra itt: Beállítások › Iskolai kapcsolat."</string>
+    <string name="edupage_error_save" formatted="false">"Az órarend bekerült, de a Tabula nem tudta elmenteni a kapcsolatot, ezért nem frissül. Csatlakozz újra itt: Beállítások › Iskolai kapcsolat."</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"Egyetlen EduPage-iskolának sincs ilyen neve. Ellenőrizd a helyesírást."</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"A bejelentkezést nem erősítették meg időben. Próbáld újra."</string>
     <string name="edupage_error_sessionExpired" formatted="false">"Kijelentkeztél az EduPage-ből. Jelentkezz be újra."</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"Az EduPage válasza túl nagy az importáláshoz."</string>
+    <string name="edupage_error_unreachable" formatted="false">"A Tabula nem érte el az iskolát. Ellenőrizd az internetkapcsolatot, és próbáld újra később."</string>
     <string name="edupage_error_unreadable" formatted="false">"Az EduPage olyan választ küldött, amelyet a Tabula nem tud olvasni. Próbáld újra később, vagy importálj fotót az órarendről."</string>
     <string name="edupage_error_wrongChild" formatted="false">"Az EduPage egy másik tanuló adatait küldte, ezért semmi sem lett mentve. Próbáld újra."</string>
     <string name="edupage_error_wrongName" formatted="false">"Az EduPage nem ismeri ezt a nevet ebben az iskolában."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"A jelszó nem helyes."</string>
+    <string name="edupage_groups_division" formatted="false">"%1$d. bontás"</string>
+    <string name="edupage_groups_footer" formatted="false">"Az osztály minden felosztásánál válaszd ki a csoportodat, vagy a Nincs lehetőséget. Az egész osztálynak szóló órák mindig benne vannak."</string>
+    <string name="edupage_groups_none" formatted="false">"Nincs"</string>
+    <string name="edupage_groups_term" formatted="false">"Félév"</string>
+    <string name="edupage_groups_title" formatted="false">"Csoportok"</string>
+    <string name="edupage_import_connected_message" formatted="false">"A Tabula egy EduPage-kapcsolatot tart fenn. Az osztályt módosíthatod, vagy a kapcsolatot eltávolíthatod itt: Beállítások › Iskolai kapcsolat."</string>
+    <string name="edupage_import_connected_open" formatted="false">"Beállítások megnyitása"</string>
+    <string name="edupage_import_connected_title" formatted="false">"Már csatlakoztatva az EduPage-hez"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"Ellenőrizd a címet, és koppintással folytasd."</string>
+    <string name="edupage_lookup_found_header" formatted="false">"Az iskolád az EduPage-en"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"Az iskola weboldalán találtuk; ellenőrizd, hogy a te iskolád-e."</string>
+    <string name="edupage_lookup_none" formatted="false">"A Tabula nem találta meg az iskolád EduPage-ét erről a weboldalról. Kérdezd meg az iskolától az EduPage-nevet (a .edupage.org előtti részt), vagy importáld az órarended fotóját."</string>
+    <string name="edupage_lookup_none_header" formatted="false">"Az EduPage nem található"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"A Tabula nem áll kapcsolatban az aSc-vel vagy az EduPage-dzsel."</string>
+    <string name="edupage_nothing_message" formatted="false">"Az iskolád jelenleg nem tesz közzé órarendet az EduPage-en. Importálhatod helyette az órarended fotóját vagy PDF-jét."</string>
+    <string name="edupage_nothing_title" formatted="false">"Nincs közzétett órarend"</string>
+    <string name="edupage_part_changes" formatted="false">"Változások"</string>
+    <string name="edupage_part_exams" formatted="false">"Dolgozatok és vizsgák"</string>
+    <string name="edupage_part_grades" formatted="false">"Jegyek"</string>
+    <string name="edupage_part_homework" formatted="false">"Házi feladatok"</string>
+    <string name="edupage_part_timetable" formatted="false">"Órarend"</string>
+    <string name="edupage_parts_footer" formatted="false">"Más adat nem kerül beolvasásra. A jegyek, a házi feladatok és a dolgozatok közvetlenül az iskolától érkeznek erre az eszközre, és a Tabula sehová sem küldi tovább őket."</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"Szülői fiókkal a Tabula egyelőre csak az órarendet kapja meg: még nem tudja ellenőrizni, hogy a jegyek és a házi feladatok a megfelelő gyerekhez tartoznak-e."</string>
+    <string name="edupage_parts_title" formatted="false">"Letöltendő adatok"</string>
+    <string name="edupage_photoInstead" formatted="false">"Fotó importálása helyette"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="one">"%1$d változás a következő két hétben"</item>
+        <item quantity="other">"%1$d változás a következő két hétben"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"A Tabula az alkalmazás megnyitásakor frissíti ezt az órarendet az EduPage-ről. A jegyzeteid, házi feladataid és jelenléted megmaradnak, a törölt óra pedig törölt marad. Ha az iskola megváltoztat valamit, amit te szerkesztettél, az iskola változata érvényes."</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="one">"%1$d jegy"</item>
+        <item quantity="other">"%1$d jegy"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="one">"%1$d elemet nem sikerült beolvasni, ezért kimaradt."</item>
+        <item quantity="other">"%1$d elemet nem sikerült beolvasni, ezért kimaradtak."</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"Jegyek és házi feladatok is"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"Opcionális: jelentkezz be az EduPage-be, hogy a jegyeket, házi feladatokat és dolgozatokat is megkapd. Az órarend enélkül is működik."</string>
+    <string name="edupage_preview_title" formatted="false">"Előnézet"</string>
+    <string name="edupage_private_message" formatted="false">"Az iskolád csak bejelentkezett felhasználóknak mutatja az órarendet. Jelentkezz be az EduPage-fiókoddal, vagy importáld az órarended fotóját."</string>
+    <string name="edupage_private_title" formatted="false">"Bejelentkezés szükséges"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Az iskolád ennek az EduPage-fióknak sem mutatja az órarendet. Importáld az órarended fotóját, vagy kérdezd meg az iskolát."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Az iskolád már nem tesz közzé órarendet az EduPage-en. Az óráid változatlanok maradnak. Távolítsd el a kapcsolatot, vagy próbáld újra később."</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"Az EduPage nem fogadta el a mentett jelszót, ezért a Tabula nem jelentkezik be magától. Jelentkezz be újra."</string>
+    <string name="edupage_problem_refused" formatted="false">"Az EduPage-ről érkezett órarendet nem sikerült elmenteni az órarendedbe. Semmi sem változott."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Az iskolád már csak bejelentkezés után mutatja az órarendet. Jelentkezz be az EduPage-be, vagy távolítsd el a kapcsolatot."</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"Az EduPage kijelentkeztetett, ezért a jegyek, a házi feladatok és a dolgozatok nem frissülnek. Az órarend továbbra is frissül. Jelentkezz be újra, hogy megkapd őket."</string>
+    <string name="edupage_remove_delete" formatted="false">"EduPage-adatok törlése"</string>
+    <string name="edupage_remove_message" formatted="false">"Az EduPage-ről származó órák, jegyek és házi feladatok megmaradhatnak sajátként, frissítés nélkül, vagy törölhetők. Amit te adtál hozzá, az megmarad."</string>
+    <string name="edupage_remove_title" formatted="false">"Eltávolítod az EduPage-kapcsolatot?"</string>
+    <string name="edupage_school_field" formatted="false">"A iskola webcíme vagy EduPage-neve"</string>
+    <string name="edupage_school_footer" formatted="false">"Név az EduPage-ben vagy az iskolád weboldala – mindkettő működik."</string>
+    <string name="edupage_school_howItWorks" formatted="false">"Hogyan működik"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"Szlovákiai és csehországi iskoláknak. További országok előkészületben."</string>
+    <string name="edupage_school_privacy" formatted="false">"Az órarended, a bejelentkezés és minden más csak az iskolád EduPage-ére kerül. Az iskola weboldalát egyszer nyitjuk meg, csak az iskola EduPage-nevének megkereséséhez."</string>
+    <string name="edupage_school_prompt" formatted="false">"www.iskolam.hu"</string>
+    <string name="edupage_school_signIn" formatted="false">"Az iskolám bejelentkezést kér"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"Ha az iskolád közzéteszi az órarendet, nincs szükség bejelentkezésre."</string>
+    <string name="edupage_school_where" formatted="false">"Akkor is működik, ha az iskolának saját weboldala van. A címet a böngésző címsorában, az EduPage alkalmazásban vagy az iskola honlapján találod."</string>
+    <string name="edupage_settings_account" formatted="false">"Bejelentkezve mint"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"Osztály módosítása"</string>
+    <string name="edupage_settings_connect" formatted="false">"EduPage csatlakoztatása"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"Válaszd ki egyszer az iskolát és az osztályt, és a Tabula naprakészen tartja az órarendedet és a változásokat."</string>
+    <string name="edupage_settings_footer" formatted="false">"A Tabula az alkalmazás megnyitásakor, valamint időnként a háttérben is ellenőrzi az EduPage-et. A jegyzeteid, házi feladataid és jelenléted megmaradnak, a törölt óra pedig törölt marad. Ha az iskola megváltoztat valamit, amit te szerkesztettél, az iskola változata érvényes."</string>
+    <string name="edupage_settings_groups" formatted="false">"Csoportok választása"</string>
+    <string name="edupage_settings_school" formatted="false">"Iskola"</string>
+    <string name="edupage_settings_synced" formatted="false">"Mi szinkronizálódik"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"A jegyekhez, házi feladatokhoz és dolgozatokhoz bejelentkezés kell az EduPage-be."</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"A kikapcsolt rész többé nem frissül; ami már benne van, az megmarad."</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"A bejelentkezés új a Tabulában, és még nem teszteltük minden fióktípussal."</string>
+    <string name="edupage_signIn_button" formatted="false">"Bejelentkezés"</string>
+    <string name="edupage_signIn_footer" formatted="false">"A neved és a jelszavad csak az iskolád EduPage-ére kerül. A Tabula nem tárolja a jelszót."</string>
+    <string name="edupage_signIn_name" formatted="false">"Felhasználónév"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"Név vagy e-mail"</string>
+    <string name="edupage_signIn_password" formatted="false">"Jelszó"</string>
+    <string name="edupage_signIn_stay" formatted="false">"Bejelentkezve maradás"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"A Tabula a neved és a jelszavad csak ennek az eszköznek a kulcskarikáján tárolja, hogy újra bejelentkeztessen, ha az EduPage kijelentkeztet. Máshová soha nem kerülnek elküldésre."</string>
+    <string name="edupage_signIn_title" formatted="false">"Bejelentkezés az EduPage-be"</string>
+    <string name="edupage_signOut_button" formatted="false">"Kijelentkezés"</string>
+    <string name="edupage_signOut_delete" formatted="false">"Jegyek és házi feladatok törlése"</string>
+    <string name="edupage_signOut_keep" formatted="false">"Jegyek és házi feladatok megtartása"</string>
+    <string name="edupage_signOut_message" formatted="false">"A Tabula elfelejti a bejelentkezést ezen az eszközön. Az órarend összekapcsolva marad, ha az iskolád közzéteszi. Az EduPage-ről származó jegyek, házi feladatok és dolgozatok frissítés nélkül megmaradhatnak, vagy törölhetők."</string>
+    <string name="edupage_signOut_title" formatted="false">"Kijelentkezel az EduPage-ből?"</string>
+    <string name="edupage_suspicious_title" formatted="false">"Alkalmazod az EduPage új órarendjét?"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"Hagyd jóvá a bejelentkezést az EduPage alkalmazásban itt: %1$s."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"A Tabula legfeljebb öt percig vár, majd magától folytatja."</string>
+    <string name="edupage_twoFactor_code" formatted="false">"Kód"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"Kód megerősítése"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"Kód küldése e-mailben"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"A kód a(z) %1$s címre érkezik, és öt percig érvényes."</string>
+    <string name="edupage_twoFactor_title" formatted="false">"Bejelentkezés megerősítése"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"Az EduPage kéri, hogy várj egy kicsit, mielőtt kódot küld. Próbáld újra egy perc múlva."</string>
+    <string name="edupage_week_footer" formatted="false">"Az osztályodnak hetente változó óráik vannak. A Tabula a válaszod alapján számolja tovább."</string>
+    <string name="edupage_week_question" formatted="false">"Ez a hét:"</string>
+    <string name="edupage_week_title" formatted="false">"Hét"</string>
     <string name="entityType_absence" formatted="false">"Mulasztott óra"</string>
     <string name="entityType_bellSchedule" formatted="false">"Csengetési rend"</string>
     <string name="entityType_calendarBreak" formatted="false">"Szünet"</string>
@@ -1062,6 +1171,8 @@
     <string name="import_review_pane_timetable" formatted="false">"Órarend"</string>
     <string name="import_review_questions" formatted="false">"Kérdések"</string>
     <string name="import_review_title" formatted="false">"Órarend ellenőrzése"</string>
+    <string name="import_school_footer" formatted="false">"Ha az iskolád az EduPage-et használja, a Tabula naprakészen tartja az órarendedet és a változásokat."</string>
+    <string name="import_school_header" formatted="false">"Iskolai rendszer"</string>
     <string name="import_step_done" formatted="false">"Kész"</string>
     <string name="import_step_finding" formatted="false">"A táblázat keresése"</string>
     <string name="import_step_reading" formatted="false">"A kép beolvasása"</string>

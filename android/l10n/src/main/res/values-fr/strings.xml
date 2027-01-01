@@ -620,18 +620,127 @@
     <string name="editor_warnings_line" formatted="false">"%1$s : %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Enregistré avec des avertissements"</string>
-    <string name="edupage_error_captcha" formatted="false">"EduPage demande une vérification supplémentaire. Connecte-toi une fois sur la page EduPage de ton école, puis réessaie."</string>
-    <string name="edupage_error_classNotFound" formatted="false">"Cette classe ne figure plus dans l’emploi du temps de l’école. Choisis à nouveau ta classe."</string>
-    <string name="edupage_error_groupsChanged" formatted="false">"Les groupes de ta classe ont changé à l’école. Choisis à nouveau tes groupes."</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"Saisis le nom EduPage de ton école, par exemple myschool dans myschool.edupage.org."</string>
-    <string name="edupage_error_schoolNotFound" formatted="false">"Aucune école EduPage ne porte ce nom. Vérifie l’orthographe."</string>
-    <string name="edupage_error_secondFactorExpired" formatted="false">"La connexion n’a pas été confirmée à temps. Réessaie."</string>
-    <string name="edupage_error_sessionExpired" formatted="false">"Ta session EduPage a expiré. Reconnecte-toi."</string>
+    <string name="edupage_account_title" formatted="false">"Choisir un compte"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"Emploi du temps indisponible"</string>
+    <string name="edupage_beta" formatted="false">"Bêta"</string>
+    <string name="edupage_class_search" formatted="false">"Rechercher une classe"</string>
+    <string name="edupage_class_title" formatted="false">"Classe"</string>
+    <string name="edupage_continue" formatted="false">"Continuer"</string>
+    <string name="edupage_error_captcha" formatted="false">"EduPage demande une vérification supplémentaire. Connectez-vous une fois sur la page EduPage de votre école, puis réessayez."</string>
+    <string name="edupage_error_classNotFound" formatted="false">"Cette classe ne figure plus dans l’emploi du temps de l’école. Choisissez à nouveau votre classe."</string>
+    <string name="edupage_error_groupsChanged" formatted="false">"Les groupes de votre classe ont changé à l’école. Choisissez à nouveau vos groupes."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Saisissez le nom EduPage ou l’adresse web de votre école, par exemple monecole, monecole.edupage.org ou www.monecole.fr."</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabula n’a pas pu conserver la connexion sur cet appareil. L’emploi du temps a été ajouté ; reconnectez-vous dans Réglages › Connexion à l’école."</string>
+    <string name="edupage_error_save" formatted="false">"L’emploi du temps a été ajouté, mais Tabula n’a pas pu enregistrer la connexion : il ne sera donc pas mis à jour. Reconnectez-vous dans Réglages › Connexion à l’école."</string>
+    <string name="edupage_error_schoolNotFound" formatted="false">"Aucune école EduPage ne porte ce nom. Vérifiez l’orthographe."</string>
+    <string name="edupage_error_secondFactorExpired" formatted="false">"La connexion n’a pas été confirmée à temps. Réessayez."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"Votre session EduPage a expiré. Reconnectez-vous."</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"La réponse d’EduPage est trop volumineuse pour être importée."</string>
-    <string name="edupage_error_unreadable" formatted="false">"EduPage a envoyé une réponse que Tabula ne peut pas lire. Réessaie plus tard ou importe une photo de l’emploi du temps."</string>
-    <string name="edupage_error_wrongChild" formatted="false">"EduPage a envoyé les données d’un autre élève, rien n’a donc été enregistré. Réessaie."</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabula n’a pas pu joindre l’école. Vérifiez votre connexion internet et réessayez plus tard."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage a envoyé une réponse que Tabula ne peut pas lire. Réessayez plus tard ou importez une photo de l’emploi du temps."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage a envoyé les données d’un autre élève, rien n’a donc été enregistré. Réessayez."</string>
     <string name="edupage_error_wrongName" formatted="false">"EduPage ne connaît pas ce nom dans cette école."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"Le mot de passe est incorrect."</string>
+    <string name="edupage_groups_division" formatted="false">"Répartition %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"Choisissez votre groupe pour chaque division de la classe, ou Aucun. Les cours de toute la classe sont toujours inclus."</string>
+    <string name="edupage_groups_none" formatted="false">"Aucun"</string>
+    <string name="edupage_groups_term" formatted="false">"Semestre"</string>
+    <string name="edupage_groups_title" formatted="false">"Groupes"</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula ne gère qu’une seule connexion EduPage. Changez de classe ou supprimez la connexion dans Réglages › Connexion à l’école."</string>
+    <string name="edupage_import_connected_open" formatted="false">"Ouvrir les réglages"</string>
+    <string name="edupage_import_connected_title" formatted="false">"Connexion à EduPage déjà établie"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"Vérifiez l’adresse et touchez-la pour continuer."</string>
+    <string name="edupage_lookup_found_header" formatted="false">"Votre école sur EduPage"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"Trouvé sur le site de l’école ; vérifiez qu’il s’agit bien de votre école."</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula n’a pas trouvé l’EduPage de votre école à partir de ce site. Demandez à votre école son nom EduPage (la partie avant .edupage.org) ou importez une photo de votre emploi du temps."</string>
+    <string name="edupage_lookup_none_header" formatted="false">"EduPage introuvable"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula n’est liée ni à aSc ni à EduPage."</string>
+    <string name="edupage_nothing_message" formatted="false">"Votre école ne publie pas d’emploi du temps sur EduPage pour le moment. Vous pouvez importer à la place une photo ou un PDF de votre emploi du temps."</string>
+    <string name="edupage_nothing_title" formatted="false">"Aucun emploi du temps publié"</string>
+    <string name="edupage_part_changes" formatted="false">"Modifications"</string>
+    <string name="edupage_part_exams" formatted="false">"Contrôles et examens"</string>
+    <string name="edupage_part_grades" formatted="false">"Notes"</string>
+    <string name="edupage_part_homework" formatted="false">"Devoirs"</string>
+    <string name="edupage_part_timetable" formatted="false">"Emploi du temps"</string>
+    <string name="edupage_parts_footer" formatted="false">"Rien d’autre n’est lu. Les notes, les devoirs et les contrôles arrivent directement de votre école sur cet appareil, et Tabula ne les envoie nulle part."</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"Avec un compte parent, Tabula ne récupère pour l’instant que l’emploi du temps : elle ne peut pas encore vérifier que les notes et les devoirs concernent le bon enfant."</string>
+    <string name="edupage_parts_title" formatted="false">"Quoi récupérer"</string>
+    <string name="edupage_photoInstead" formatted="false">"Importer plutôt une photo"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="one">"%1$d modification dans les deux prochaines semaines"</item>
+        <item quantity="other">"%1$d modifications dans les deux prochaines semaines"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"Tabula met à jour cet emploi du temps depuis EduPage à l’ouverture de l’app. Vos notes, devoirs et présences restent, et un cours supprimé reste supprimé. Quand l’école modifie un élément que vous avez modifié, la version de l’école est utilisée."</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="one">"%1$d note"</item>
+        <item quantity="other">"%1$d notes"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="one">"%1$d élément n’a pas pu être lu et a été ignoré."</item>
+        <item quantity="other">"%1$d éléments n’ont pas pu être lus et ont été ignorés."</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"Récupérer aussi notes et devoirs"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"Facultatif : connectez-vous à EduPage pour récupérer aussi les notes, devoirs et contrôles. L’emploi du temps fonctionne sans cela."</string>
+    <string name="edupage_preview_title" formatted="false">"Aperçu"</string>
+    <string name="edupage_private_message" formatted="false">"Votre école n’affiche son emploi du temps qu’aux utilisateurs connectés. Connectez-vous avec votre compte EduPage ou importez une photo de votre emploi du temps."</string>
+    <string name="edupage_private_title" formatted="false">"Connexion requise"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Votre école n’affiche pas non plus son emploi du temps à ce compte EduPage. Importez une photo de votre emploi du temps ou renseignez-vous auprès de votre école."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Votre école ne publie plus d’emploi du temps sur EduPage. Vos cours restent tels quels. Supprimez la connexion ou réessayez plus tard."</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPage a refusé le mot de passe enregistré ; Tabula ne se connecte donc plus toute seule. Reconnectez-vous."</string>
+    <string name="edupage_problem_refused" formatted="false">"L’emploi du temps d’EduPage n’a pas pu être enregistré dans le vôtre. Rien n’a été modifié."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Votre école n’affiche plus son emploi du temps sans connexion. Connectez-vous à EduPage ou supprimez la connexion."</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"Votre session EduPage a pris fin ; les notes, devoirs et contrôles ne sont donc plus mis à jour, contrairement à l’emploi du temps. Reconnectez-vous pour les récupérer."</string>
+    <string name="edupage_remove_delete" formatted="false">"Supprimer les données d’EduPage"</string>
+    <string name="edupage_remove_message" formatted="false">"Les cours, notes et devoirs d’EduPage peuvent rester comme les vôtres, sans mise à jour, ou être supprimés. Ce que vous avez ajouté vous-même reste."</string>
+    <string name="edupage_remove_title" formatted="false">"Supprimer la connexion à EduPage ?"</string>
+    <string name="edupage_school_field" formatted="false">"Adresse web de l’école ou nom EduPage"</string>
+    <string name="edupage_school_footer" formatted="false">"Nom dans EduPage ou site de votre école : les deux fonctionnent."</string>
+    <string name="edupage_school_howItWorks" formatted="false">"Comment ça marche"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"Pour les écoles de Slovaquie et de Tchéquie. D’autres pays sont en préparation."</string>
+    <string name="edupage_school_privacy" formatted="false">"Votre emploi du temps, la connexion et tout le reste vont uniquement à l’EduPage de votre école. Le site de l’école est ouvert une seule fois, uniquement pour trouver le nom EduPage de votre école."</string>
+    <string name="edupage_school_prompt" formatted="false">"www.monecole.fr"</string>
+    <string name="edupage_school_signIn" formatted="false">"Mon école exige une connexion"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"Aucune connexion n’est nécessaire si votre école publie son emploi du temps."</string>
+    <string name="edupage_school_where" formatted="false">"Cela fonctionne aussi quand votre école a son propre site. Vous trouvez l’adresse dans la barre d’adresse du navigateur, dans l’app EduPage ou sur le site de l’école."</string>
+    <string name="edupage_settings_account" formatted="false">"Compte connecté"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"Changer de classe"</string>
+    <string name="edupage_settings_connect" formatted="false">"Connecter EduPage"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"Choisissez une fois votre école et votre classe, et Tabula tient votre emploi du temps et ses modifications à jour."</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabula consulte EduPage à l’ouverture de l’app et de temps en temps en arrière-plan. Vos notes, devoirs et présences restent, et un cours supprimé reste supprimé. Quand l’école modifie un élément que vous avez modifié, la version de l’école est utilisée."</string>
+    <string name="edupage_settings_groups" formatted="false">"Choisir les groupes"</string>
+    <string name="edupage_settings_school" formatted="false">"École"</string>
+    <string name="edupage_settings_synced" formatted="false">"Éléments synchronisés"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"Les notes, devoirs et contrôles nécessitent une connexion à EduPage."</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"Un élément désactivé n’est plus mis à jour ; ce qu’il contient reste."</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"La connexion est nouvelle dans Tabula et n’a pas encore été testée avec tous les types de compte."</string>
+    <string name="edupage_signIn_button" formatted="false">"Se connecter"</string>
+    <string name="edupage_signIn_footer" formatted="false">"Votre nom et votre mot de passe vont uniquement à l’EduPage de votre école. Tabula ne conserve pas le mot de passe."</string>
+    <string name="edupage_signIn_name" formatted="false">"Nom d’utilisateur"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"Nom ou e-mail"</string>
+    <string name="edupage_signIn_password" formatted="false">"Mot de passe"</string>
+    <string name="edupage_signIn_stay" formatted="false">"Rester connecté"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula conserve votre nom et votre mot de passe uniquement dans le trousseau de cet appareil, pour vous reconnecter quand EduPage vous déconnecte. Ils ne sont jamais envoyés ailleurs."</string>
+    <string name="edupage_signIn_title" formatted="false">"Connexion à EduPage"</string>
+    <string name="edupage_signOut_button" formatted="false">"Se déconnecter"</string>
+    <string name="edupage_signOut_delete" formatted="false">"Supprimer notes et devoirs"</string>
+    <string name="edupage_signOut_keep" formatted="false">"Conserver notes et devoirs"</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula oublie la connexion sur cet appareil. L’emploi du temps reste connecté si votre école le publie. Les notes, devoirs et contrôles d’EduPage peuvent rester, sans mise à jour, ou être supprimés."</string>
+    <string name="edupage_signOut_title" formatted="false">"Se déconnecter d’EduPage ?"</string>
+    <string name="edupage_suspicious_title" formatted="false">"Appliquer le nouvel emploi du temps d’EduPage ?"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"Confirmez la connexion dans l’app EduPage sur : %1$s."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula attend jusqu’à cinq minutes, puis continue toute seule."</string>
+    <string name="edupage_twoFactor_code" formatted="false">"Code"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"Confirmer le code"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"Envoyer un code par e-mail"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"Le code est envoyé à %1$s et reste valable cinq minutes."</string>
+    <string name="edupage_twoFactor_title" formatted="false">"Confirmer la connexion"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPage vous demande d’attendre un instant avant d’envoyer un code. Réessayez dans une minute."</string>
+    <string name="edupage_week_footer" formatted="false">"Votre classe a des cours qui changent d’une semaine à l’autre. Tabula compte la suite à partir de votre réponse."</string>
+    <string name="edupage_week_question" formatted="false">"Cette semaine est"</string>
+    <string name="edupage_week_title" formatted="false">"Semaine"</string>
     <string name="entityType_absence" formatted="false">"Cours manqué"</string>
     <string name="entityType_bellSchedule" formatted="false">"Horaires de sonnerie"</string>
     <string name="entityType_calendarBreak" formatted="false">"Vacances"</string>
@@ -1062,6 +1171,8 @@
     <string name="import_review_pane_timetable" formatted="false">"Emploi du temps"</string>
     <string name="import_review_questions" formatted="false">"Questions"</string>
     <string name="import_review_title" formatted="false">"Vérifier l’emploi du temps"</string>
+    <string name="import_school_footer" formatted="false">"Si votre école utilise EduPage, Tabula peut tenir votre emploi du temps et ses modifications à jour."</string>
+    <string name="import_school_header" formatted="false">"Système scolaire"</string>
     <string name="import_step_done" formatted="false">"Terminé"</string>
     <string name="import_step_finding" formatted="false">"Recherche du tableau"</string>
     <string name="import_step_reading" formatted="false">"Lecture de l’image"</string>

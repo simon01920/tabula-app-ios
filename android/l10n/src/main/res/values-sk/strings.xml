@@ -666,18 +666,133 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Uložené s upozorneniami"</string>
+    <string name="edupage_account_title" formatted="false">"Výber účtu"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"Rozvrh nie je dostupný"</string>
+    <string name="edupage_beta" formatted="false">"Beta"</string>
+    <string name="edupage_class_search" formatted="false">"Hľadať triedy"</string>
+    <string name="edupage_class_title" formatted="false">"Trieda"</string>
+    <string name="edupage_continue" formatted="false">"Pokračovať"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage chce ďalšie overenie. Raz sa prihláste na stránke EduPage vašej školy a potom to skúste znova."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Táto trieda už v rozvrhu školy nie je. Vyberte svoju triedu znova."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Skupiny vašej triedy sa v škole zmenili. Vyberte svoje skupiny znova."</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"Zadajte názov vašej školy v EduPage, napríklad myschool z adresy myschool.edupage.org."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Zadajte názov školy v EduPage alebo jej webovú adresu, napríklad mojaskola, mojaskola.edupage.org alebo www.mojaskola.sk."</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabula nedokázala uchovať prihlásenie v tomto zariadení. Rozvrh bol pridaný; prihláste sa znova v časti Nastavenia › Prepojenie so školou."</string>
+    <string name="edupage_error_save" formatted="false">"Rozvrh bol pridaný, ale Tabula nedokázala uložiť prepojenie, preto sa nebude aktualizovať. Pripojte sa znova v časti Nastavenia › Prepojenie so školou."</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"Žiadna škola v EduPage nemá tento názov. Skontrolujte, či je správne napísaný."</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"Prihlásenie nebolo potvrdené včas. Skúste to znova."</string>
-    <string name="edupage_error_sessionExpired" formatted="false">"EduPage vás odhlásila. Prihláste sa znova."</string>
+    <string name="edupage_error_sessionExpired" formatted="false">"EduPage vás odhlásil. Prihláste sa znova."</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"Odpoveď z EduPage je na import príliš veľká."</string>
-    <string name="edupage_error_unreadable" formatted="false">"EduPage poslala odpoveď, ktorú Tabula nevie prečítať. Skúste to neskôr znova alebo importujte fotku rozvrhu."</string>
-    <string name="edupage_error_wrongChild" formatted="false">"EduPage poslala údaje iného žiaka, preto sa nič neuložilo. Skúste to znova."</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabula sa nedokázala spojiť so školou. Skontrolujte pripojenie na internet a skúste to neskôr."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage poslal odpoveď, ktorú Tabula nevie prečítať. Skúste to neskôr znova alebo importujte fotku rozvrhu."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage poslal údaje iného žiaka, preto sa nič neuložilo. Skúste to znova."</string>
     <string name="edupage_error_wrongName" formatted="false">"EduPage na tejto škole toto meno nepozná."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"Heslo nie je správne."</string>
+    <string name="edupage_groups_division" formatted="false">"Rozdelenie %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"Pri každom rozdelení triedy vyberte svoju skupinu, alebo Žiadna. Hodiny pre celú triedu sú vždy zahrnuté."</string>
+    <string name="edupage_groups_none" formatted="false">"Žiadna"</string>
+    <string name="edupage_groups_term" formatted="false">"Polrok"</string>
+    <string name="edupage_groups_title" formatted="false">"Skupiny"</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula udržiava jedno prepojenie s EduPage. Triedu zmeníte alebo prepojenie odstránite v časti Nastavenia › Prepojenie so školou."</string>
+    <string name="edupage_import_connected_open" formatted="false">"Otvoriť nastavenia"</string>
+    <string name="edupage_import_connected_title" formatted="false">"Už pripojené k EduPage"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"Skontrolujte adresu a klepnutím pokračujte."</string>
+    <string name="edupage_lookup_found_header" formatted="false">"Vaša škola v EduPage"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"Nájdené na webe školy; skontrolujte, že je to vaša škola."</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula nenašla EduPage vašej školy podľa tejto webovej stránky. Opýtajte sa v škole na názov v EduPage (časť pred .edupage.org), alebo importujte fotku rozvrhu."</string>
+    <string name="edupage_lookup_none_header" formatted="false">"EduPage sa nenašiel"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula nijako nesúvisí s aSc ani s EduPage."</string>
+    <string name="edupage_nothing_message" formatted="false">"Vaša škola momentálne nezverejňuje rozvrh v EduPage. Namiesto toho môžete importovať fotku alebo PDF rozvrhu."</string>
+    <string name="edupage_nothing_title" formatted="false">"Rozvrh nie je zverejnený"</string>
+    <string name="edupage_part_changes" formatted="false">"Zmeny"</string>
+    <string name="edupage_part_exams" formatted="false">"Písomky a skúšky"</string>
+    <string name="edupage_part_grades" formatted="false">"Známky"</string>
+    <string name="edupage_part_homework" formatted="false">"Domáce úlohy"</string>
+    <string name="edupage_part_timetable" formatted="false">"Rozvrh"</string>
+    <string name="edupage_parts_footer" formatted="false">"Nič iné sa nenačítava. Známky, domáce úlohy a testy prichádzajú priamo zo školy do tohto zariadenia a Tabula ich nikam neposiela."</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"S rodičovským účtom Tabula zatiaľ získa iba rozvrh: zatiaľ nevie overiť, či známky a domáce úlohy patria správnemu dieťaťu."</string>
+    <string name="edupage_parts_title" formatted="false">"Čo načítať"</string>
+    <string name="edupage_photoInstead" formatted="false">"Namiesto toho importovať fotku"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="few">"%1$d zmeny v nasledujúcich dvoch týždňoch"</item>
+        <item quantity="many">"%1$d zmeny v nasledujúcich dvoch týždňoch"</item>
+        <item quantity="one">"%1$d zmena v nasledujúcich dvoch týždňoch"</item>
+        <item quantity="other">"%1$d zmien v nasledujúcich dvoch týždňoch"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"Tabula aktualizuje tento rozvrh z EduPage pri otvorení aplikácie. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo bolo upravené ručne, použije sa verzia školy."</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="few">"%1$d známky"</item>
+        <item quantity="many">"%1$d známky"</item>
+        <item quantity="one">"%1$d známka"</item>
+        <item quantity="other">"%1$d známok"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="few">"%1$d položky sa nedali prečítať a vynechali sa."</item>
+        <item quantity="many">"%1$d položky sa nedali prečítať a vynechali sa."</item>
+        <item quantity="one">"%1$d položka sa nedala prečítať a vynechala sa."</item>
+        <item quantity="other">"%1$d položiek sa nedalo prečítať a vynechalo sa."</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"Načítať aj známky a domáce úlohy"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"Voliteľné: po prihlásení do EduPage sa načítajú aj známky, domáce úlohy a písomky. Rozvrh funguje aj bez toho."</string>
+    <string name="edupage_preview_title" formatted="false">"Náhľad"</string>
+    <string name="edupage_private_message" formatted="false">"Vaša škola zobrazuje rozvrh iba prihláseným používateľom. Prihláste sa účtom EduPage, alebo importujte fotku rozvrhu."</string>
+    <string name="edupage_private_title" formatted="false">"Vyžaduje sa prihlásenie"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Vaša škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu, alebo sa opýtajte v škole."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Vaša škola už nezverejňuje rozvrh v EduPage. Vaše hodiny zostanú, aké sú. Odstráňte prepojenie, alebo to skúste neskôr."</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPage neprijal uložené heslo, preto Tabula prestala prihlasovať automaticky. Prihláste sa znova."</string>
+    <string name="edupage_problem_refused" formatted="false">"Rozvrh z EduPage sa nepodarilo uložiť do vášho rozvrhu. Nič sa nezmenilo."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Vaša škola už nezobrazuje rozvrh bez prihlásenia. Prihláste sa do EduPage, alebo odstráňte prepojenie."</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"EduPage vás odhlásil, preto sa známky, domáce úlohy a písomky neaktualizujú. Rozvrh sa aktualizuje ďalej. Prihláste sa znova, aby sa načítali."</string>
+    <string name="edupage_remove_delete" formatted="false">"Vymazať údaje z EduPage"</string>
+    <string name="edupage_remove_message" formatted="false">"Hodiny, známky a domáce úlohy z EduPage môžu zostať ako vaše vlastné, bez ďalších aktualizácií, alebo sa môžu vymazať. Vaše vlastné položky zostanú."</string>
+    <string name="edupage_remove_title" formatted="false">"Odstrániť prepojenie s EduPage?"</string>
+    <string name="edupage_school_field" formatted="false">"Webová adresa školy alebo názov v EduPage"</string>
+    <string name="edupage_school_footer" formatted="false">"Názov v EduPage alebo web vašej školy; funguje oboje."</string>
+    <string name="edupage_school_howItWorks" formatted="false">"Ako to funguje"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"Pre školy na Slovensku a v Česku. Ďalšie krajiny pripravujeme."</string>
+    <string name="edupage_school_privacy" formatted="false">"Rozvrh, prihlásenie a všetko ostatné idú iba do EduPage vašej školy. Webová stránka školy sa otvorí raz, len aby sa našiel názov školy v EduPage."</string>
+    <string name="edupage_school_prompt" formatted="false">"www.mojaskola.sk"</string>
+    <string name="edupage_school_signIn" formatted="false">"Moja škola vyžaduje prihlásenie"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"Ak vaša škola rozvrh zverejňuje, prihlásenie nie je potrebné."</string>
+    <string name="edupage_school_where" formatted="false">"Funguje to aj vtedy, keď má vaša škola vlastnú webovú stránku. Adresu nájdete v paneli s adresou prehliadača, v aplikácii EduPage alebo na webe školy."</string>
+    <string name="edupage_settings_account" formatted="false">"Prihlásený účet"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"Zmeniť triedu"</string>
+    <string name="edupage_settings_connect" formatted="false">"Pripojiť EduPage"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"Vyberte školu a triedu raz a Tabula bude udržiavať váš rozvrh a jeho zmeny aktuálne."</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabula kontroluje EduPage pri otvorení aplikácie a občas aj na pozadí. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo bolo upravené ručne, použije sa verzia školy."</string>
+    <string name="edupage_settings_groups" formatted="false">"Vybrať skupiny"</string>
+    <string name="edupage_settings_school" formatted="false">"Škola"</string>
+    <string name="edupage_settings_synced" formatted="false">"Čo sa synchronizuje"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"Známky, domáce úlohy a písomky vyžadujú prihlásenie do EduPage."</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"Vypnutá časť sa už neaktualizuje; to, čo v nej je, zostane."</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"Prihlasovanie je v aplikácii Tabula nové a zatiaľ nebolo otestované so všetkými typmi účtov."</string>
+    <string name="edupage_signIn_button" formatted="false">"Prihlásiť sa"</string>
+    <string name="edupage_signIn_footer" formatted="false">"Vaše meno a heslo idú iba do EduPage vašej školy. Tabula heslo neuchováva."</string>
+    <string name="edupage_signIn_name" formatted="false">"Používateľské meno"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"Meno alebo e-mail"</string>
+    <string name="edupage_signIn_password" formatted="false">"Heslo"</string>
+    <string name="edupage_signIn_stay" formatted="false">"Zapamätať prihlásenie"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula uchováva vaše meno a heslo iba v kľúčenke tohto zariadenia, aby vás znova prihlásila, keď vás EduPage odhlási. Nikdy sa nikam inam neposielajú."</string>
+    <string name="edupage_signIn_title" formatted="false">"Prihlásenie do EduPage"</string>
+    <string name="edupage_signOut_button" formatted="false">"Odhlásiť sa"</string>
+    <string name="edupage_signOut_delete" formatted="false">"Vymazať známky a domáce úlohy"</string>
+    <string name="edupage_signOut_keep" formatted="false">"Ponechať známky a domáce úlohy"</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula zabudne prihlásenie v tomto zariadení. Rozvrh zostane prepojený, ak ho vaša škola zverejňuje. Známky, domáce úlohy a písomky z EduPage môžu zostať bez ďalších aktualizácií, alebo sa môžu vymazať."</string>
+    <string name="edupage_signOut_title" formatted="false">"Odhlásiť sa z EduPage?"</string>
+    <string name="edupage_suspicious_title" formatted="false">"Použiť nový rozvrh z EduPage?"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"Potvrďte prihlásenie v aplikácii EduPage na zariadení: %1$s."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula čaká až päť minút a potom pokračuje sama."</string>
+    <string name="edupage_twoFactor_code" formatted="false">"Kód"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"Potvrdiť kód"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"Poslať kód e-mailom"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"Kód sa odošle na %1$s a platí päť minút."</string>
+    <string name="edupage_twoFactor_title" formatted="false">"Potvrdenie prihlásenia"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPage vás žiada chvíľu počkať, kým pošle kód. Skúste to znova o minútu."</string>
+    <string name="edupage_week_footer" formatted="false">"Vaša trieda má hodiny, ktoré sa striedajú po týždňoch. Tabula počíta ďalej podľa vašej odpovede."</string>
+    <string name="edupage_week_question" formatted="false">"Tento týždeň je"</string>
+    <string name="edupage_week_title" formatted="false">"Týždeň"</string>
     <string name="entityType_absence" formatted="false">"Vymeškaná hodina"</string>
     <string name="entityType_bellSchedule" formatted="false">"Rozvrh zvonenia"</string>
     <string name="entityType_calendarBreak" formatted="false">"Prázdniny"</string>
@@ -1144,6 +1259,8 @@
     <string name="import_review_pane_timetable" formatted="false">"Rozvrh"</string>
     <string name="import_review_questions" formatted="false">"Otázky"</string>
     <string name="import_review_title" formatted="false">"Kontrola rozvrhu"</string>
+    <string name="import_school_footer" formatted="false">"Ak vaša škola používa EduPage, Tabula môže udržiavať váš rozvrh a jeho zmeny aktuálne."</string>
+    <string name="import_school_header" formatted="false">"Školský systém"</string>
     <string name="import_step_done" formatted="false">"Hotovo"</string>
     <string name="import_step_finding" formatted="false">"Hľadanie tabuľky"</string>
     <string name="import_step_reading" formatted="false">"Čítanie obrázka"</string>

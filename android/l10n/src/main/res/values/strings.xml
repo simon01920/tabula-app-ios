@@ -620,18 +620,127 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Saved with warnings"</string>
+    <string name="edupage_account_title" formatted="false">"Choose Account"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"Timetable Not Available"</string>
+    <string name="edupage_beta" formatted="false">"Beta"</string>
+    <string name="edupage_class_search" formatted="false">"Search Classes"</string>
+    <string name="edupage_class_title" formatted="false">"Class"</string>
+    <string name="edupage_continue" formatted="false">"Continue"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage wants an extra check. Sign in once on the EduPage page of your school, then try again."</string>
     <string name="edupage_error_classNotFound" formatted="false">"This class is no longer in the timetable of the school. Choose your class again."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"The groups of your class have changed at school. Choose your groups again."</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"Enter the EduPage name of your school, for example myschool from myschool.edupage.org."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Enter your school's EduPage name or web address, for example myschool, myschool.edupage.org or www.myschool.sk."</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabula could not keep the sign-in on this device. The timetable was added; sign in again in Settings › School Connection."</string>
+    <string name="edupage_error_save" formatted="false">"The timetable was added, but Tabula could not save the connection, so it will not be updated. Connect again in Settings › School Connection."</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"No EduPage school has this name. Check the spelling."</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"The sign-in was not confirmed in time. Try again."</string>
     <string name="edupage_error_sessionExpired" formatted="false">"You were signed out of EduPage. Sign in again."</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"The answer from EduPage is too large to import."</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabula could not reach the school. Check your internet connection and try again later."</string>
     <string name="edupage_error_unreadable" formatted="false">"EduPage sent an answer Tabula cannot read. Try again later, or import a photo of the timetable."</string>
     <string name="edupage_error_wrongChild" formatted="false">"EduPage sent the data of another pupil, so nothing was saved. Try again."</string>
     <string name="edupage_error_wrongName" formatted="false">"EduPage does not know this name at this school."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"The password is not correct."</string>
+    <string name="edupage_groups_division" formatted="false">"Split %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"Choose your group in each split of the class, or None. Lessons for the whole class are always included."</string>
+    <string name="edupage_groups_none" formatted="false">"None"</string>
+    <string name="edupage_groups_term" formatted="false">"Term"</string>
+    <string name="edupage_groups_title" formatted="false">"Groups"</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula keeps one EduPage connection. Change the class or remove the connection in Settings › School Connection."</string>
+    <string name="edupage_import_connected_open" formatted="false">"Open Settings"</string>
+    <string name="edupage_import_connected_title" formatted="false">"Already Connected to EduPage"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"Check the address and tap it to go on."</string>
+    <string name="edupage_lookup_found_header" formatted="false">"Your School on EduPage"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"Found on the school's website; check that it is your school."</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula could not find your school's EduPage from this website. Ask your school for its EduPage name (the part before .edupage.org), or import a photo of your timetable."</string>
+    <string name="edupage_lookup_none_header" formatted="false">"EduPage Not Found"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula is not connected with aSc or EduPage."</string>
+    <string name="edupage_nothing_message" formatted="false">"Your school does not publish a timetable on EduPage at the moment. You can import a photo or PDF of your timetable instead."</string>
+    <string name="edupage_nothing_title" formatted="false">"No Timetable Published"</string>
+    <string name="edupage_part_changes" formatted="false">"Changes"</string>
+    <string name="edupage_part_exams" formatted="false">"Tests and Exams"</string>
+    <string name="edupage_part_grades" formatted="false">"Grades"</string>
+    <string name="edupage_part_homework" formatted="false">"Homework"</string>
+    <string name="edupage_part_timetable" formatted="false">"Timetable"</string>
+    <string name="edupage_parts_footer" formatted="false">"Nothing else is read. Grades, homework and tests come straight from your school to this device, and Tabula sends them nowhere."</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"With a parent account, Tabula gets only the timetable for now: it cannot yet check that grades and homework belong to the right child."</string>
+    <string name="edupage_parts_title" formatted="false">"What to Get"</string>
+    <string name="edupage_photoInstead" formatted="false">"Import a Photo Instead"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="one">"%1$d change in the next two weeks"</item>
+        <item quantity="other">"%1$d changes in the next two weeks"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"Tabula updates this timetable from EduPage when you open the app. Your notes, homework and attendance stay, and a lesson you delete stays deleted. When the school changes something you edited, the school's version is used."</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="one">"%1$d grade"</item>
+        <item quantity="other">"%1$d grades"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="one">"%1$d item could not be read and was left out."</item>
+        <item quantity="other">"%1$d items could not be read and were left out."</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"Also Get Grades and Homework"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"Optional: sign in to EduPage to get grades, homework and tests as well. The timetable works without it."</string>
+    <string name="edupage_preview_title" formatted="false">"Preview"</string>
+    <string name="edupage_private_message" formatted="false">"Your school shows its timetable only to signed-in users. Sign in with your EduPage account, or import a photo of your timetable."</string>
+    <string name="edupage_private_title" formatted="false">"Sign-In Needed"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Your school does not show its timetable to this EduPage account either. Import a photo of your timetable, or ask your school."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Your school no longer publishes a timetable on EduPage. Your lessons stay as they are. Remove the connection, or try again later."</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPage did not accept the saved password, so Tabula stopped signing in by itself. Sign in again."</string>
+    <string name="edupage_problem_refused" formatted="false">"The timetable from EduPage could not be saved into your timetable. Nothing was changed."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Your school no longer shows its timetable without signing in. Sign in to EduPage, or remove the connection."</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"EduPage signed you out, so grades, homework and tests are not updated. The timetable still is. Sign in again to get them."</string>
+    <string name="edupage_remove_delete" formatted="false">"Delete Data from EduPage"</string>
+    <string name="edupage_remove_message" formatted="false">"The lessons, grades and homework from EduPage can stay as your own, no longer updated, or be deleted. What you added yourself stays."</string>
+    <string name="edupage_remove_title" formatted="false">"Remove the EduPage connection?"</string>
+    <string name="edupage_school_field" formatted="false">"School's Web Address or EduPage Name"</string>
+    <string name="edupage_school_footer" formatted="false">"Name in EduPage, or your school's website; both work."</string>
+    <string name="edupage_school_howItWorks" formatted="false">"How It Works"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"For schools in Slovakia and Czechia. Other countries are in the works."</string>
+    <string name="edupage_school_privacy" formatted="false">"Your timetable, the sign-in and everything else go only to your school's EduPage. A school website is opened once, only to find your school's EduPage name."</string>
+    <string name="edupage_school_prompt" formatted="false">"www.myschool.sk"</string>
+    <string name="edupage_school_signIn" formatted="false">"My School Needs Sign-In"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"No sign-in is needed when your school publishes its timetable."</string>
+    <string name="edupage_school_where" formatted="false">"It also works when your school has its own website. You find the address in your browser's address bar, in the EduPage app or on your school's website."</string>
+    <string name="edupage_settings_account" formatted="false">"Signed In As"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"Change Class"</string>
+    <string name="edupage_settings_connect" formatted="false">"Connect EduPage"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"Choose your school and class once, and Tabula keeps your timetable and its changes up to date."</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabula checks EduPage when you open the app, and now and then in the background. Your notes, homework and attendance stay, and a lesson you deleted stays deleted. When the school changes something you edited, the school's version is used."</string>
+    <string name="edupage_settings_groups" formatted="false">"Choose Groups"</string>
+    <string name="edupage_settings_school" formatted="false">"School"</string>
+    <string name="edupage_settings_synced" formatted="false">"What Is Synced"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"Grades, homework and tests need a sign-in to EduPage."</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"A part you turn off is no longer updated; what is there stays."</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"Signing in is new in Tabula and has not been tested with every kind of account yet."</string>
+    <string name="edupage_signIn_button" formatted="false">"Sign In"</string>
+    <string name="edupage_signIn_footer" formatted="false">"Your name and password go only to your school's EduPage. Tabula does not keep the password."</string>
+    <string name="edupage_signIn_name" formatted="false">"User Name"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"Name or e-mail"</string>
+    <string name="edupage_signIn_password" formatted="false">"Password"</string>
+    <string name="edupage_signIn_stay" formatted="false">"Stay Signed In"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula keeps your name and password in the keychain of this device only, to sign in again when EduPage signs you out. They are never sent anywhere else."</string>
+    <string name="edupage_signIn_title" formatted="false">"Sign In to EduPage"</string>
+    <string name="edupage_signOut_button" formatted="false">"Sign Out"</string>
+    <string name="edupage_signOut_delete" formatted="false">"Delete Grades and Homework"</string>
+    <string name="edupage_signOut_keep" formatted="false">"Keep Grades and Homework"</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula forgets the sign-in on this device. The timetable stays connected if your school publishes it. Grades, homework and tests from EduPage can stay, no longer updated, or be deleted."</string>
+    <string name="edupage_signOut_title" formatted="false">"Sign out of EduPage?"</string>
+    <string name="edupage_suspicious_title" formatted="false">"Apply the new timetable from EduPage?"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"Confirm the sign-in in the EduPage app on %1$s."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula waits up to five minutes and goes on by itself."</string>
+    <string name="edupage_twoFactor_code" formatted="false">"Code"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"Confirm Code"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"Send a Code by E-mail"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"The code goes to %1$s and is valid for five minutes."</string>
+    <string name="edupage_twoFactor_title" formatted="false">"Confirm Sign-In"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPage asks you to wait a moment before it sends a code. Try again in a minute."</string>
+    <string name="edupage_week_footer" formatted="false">"Your class has lessons that change between weeks. Tabula counts on from your answer."</string>
+    <string name="edupage_week_question" formatted="false">"This Week Is"</string>
+    <string name="edupage_week_title" formatted="false">"Week"</string>
     <string name="entityType_absence" formatted="false">"Missed lesson"</string>
     <string name="entityType_bellSchedule" formatted="false">"Bell schedule"</string>
     <string name="entityType_calendarBreak" formatted="false">"Holiday"</string>
@@ -1062,6 +1171,8 @@
     <string name="import_review_pane_timetable" formatted="false">"Timetable"</string>
     <string name="import_review_questions" formatted="false">"Questions"</string>
     <string name="import_review_title" formatted="false">"Check Timetable"</string>
+    <string name="import_school_footer" formatted="false">"If your school uses EduPage, Tabula can keep your timetable and its changes up to date."</string>
+    <string name="import_school_header" formatted="false">"School System"</string>
     <string name="import_step_done" formatted="false">"Done"</string>
     <string name="import_step_finding" formatted="false">"Finding the table"</string>
     <string name="import_step_reading" formatted="false">"Reading the image"</string>

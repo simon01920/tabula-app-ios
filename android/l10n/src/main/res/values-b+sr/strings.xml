@@ -643,18 +643,130 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"У реду"</string>
     <string name="editor_warnings_title" formatted="false">"Сачувано уз упозорења"</string>
+    <string name="edupage_account_title" formatted="false">"Избор налога"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"Распоред није доступан"</string>
+    <string name="edupage_beta" formatted="false">"Бета"</string>
+    <string name="edupage_class_search" formatted="false">"Претрага разреда"</string>
+    <string name="edupage_class_title" formatted="false">"Разред"</string>
+    <string name="edupage_continue" formatted="false">"Настави"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage тражи додатну проверу. Пријавите се једном на EduPage страници своје школе, па покушајте поново."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Ово одељење више није у распореду школе. Поново изаберите своје одељење."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Групе вашег одељења су се у школи промениле. Поново изаберите своје групе."</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"Унесите назив своје школе у EduPage, на пример myschool из адресе myschool.edupage.org."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Унесите назив своје школе у EduPage или њену веб адресу, на пример mojaskola, mojaskola.edupage.org или www.mojaskola.rs."</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabula није могла да сачува пријаву на овом уређају. Распоред је додат; пријавите се поново у Подешавања › Веза са школом."</string>
+    <string name="edupage_error_save" formatted="false">"Распоред је додат, али Tabula није могла да сачува везу, па се неће ажурирати. Повежите се поново у Подешавања › Веза са школом."</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"Ниједна школа у EduPage нема овај назив. Проверите правопис."</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"Пријава није потврђена на време. Покушајте поново."</string>
     <string name="edupage_error_sessionExpired" formatted="false">"Одјављени сте са EduPage. Пријавите се поново."</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"Одговор из EduPage је превелик за увоз."</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabula није могла да ступи у везу са школом. Проверите интернет везу и покушајте касније."</string>
     <string name="edupage_error_unreadable" formatted="false">"EduPage је послао одговор који Tabula не може да прочита. Покушајте поново касније или увезите фотографију распореда."</string>
     <string name="edupage_error_wrongChild" formatted="false">"EduPage је послао податке другог ученика, па ништа није сачувано. Покушајте поново."</string>
     <string name="edupage_error_wrongName" formatted="false">"EduPage не познаје ово име у овој школи."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"Лозинка није тачна."</string>
+    <string name="edupage_groups_division" formatted="false">"Подела %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"За сваку поделу разреда изаберите своју групу или Ниједна. Часови за цео разред су увек укључени."</string>
+    <string name="edupage_groups_none" formatted="false">"Ниједна"</string>
+    <string name="edupage_groups_term" formatted="false">"Полугодиште"</string>
+    <string name="edupage_groups_title" formatted="false">"Групе"</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula држи једну везу са EduPage-ом. Промените разред или уклоните везу у Подешавања › Веза са школом."</string>
+    <string name="edupage_import_connected_open" formatted="false">"Отвори подешавања"</string>
+    <string name="edupage_import_connected_title" formatted="false">"Већ повезано са EduPage-ом"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"Проверите адресу и додирните је да бисте наставили."</string>
+    <string name="edupage_lookup_found_header" formatted="false">"Ваша школа на EduPage-у"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"Пронађено на сајту школе; проверите да ли је то ваша школа."</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula није могла да пронађе EduPage ваше школе преко овог сајта. Питајте у школи за назив у EduPage-у (део пре .edupage.org) или увезите фотографију распореда."</string>
+    <string name="edupage_lookup_none_header" formatted="false">"EduPage није пронађен"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula није повезана са aSc-ом ни са EduPage-ом."</string>
+    <string name="edupage_nothing_message" formatted="false">"Ваша школа тренутно не објављује распоред на EduPage-у. Уместо тога можете увести фотографију или PDF распореда."</string>
+    <string name="edupage_nothing_title" formatted="false">"Распоред није објављен"</string>
+    <string name="edupage_part_changes" formatted="false">"Измене"</string>
+    <string name="edupage_part_exams" formatted="false">"Тестови и испити"</string>
+    <string name="edupage_part_grades" formatted="false">"Оцене"</string>
+    <string name="edupage_part_homework" formatted="false">"Домаћи задаци"</string>
+    <string name="edupage_part_timetable" formatted="false">"Распоред"</string>
+    <string name="edupage_parts_footer" formatted="false">"Ништа друго се не учитава. Оцене, домаћи задаци и контролни стижу директно из школе на овај уређај, а Tabula их никуда не шаље."</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"Са родитељским налогом Tabula за сада добија само распоред: још не може да провери да ли оцене и домаћи задаци припадају правом детету."</string>
+    <string name="edupage_parts_title" formatted="false">"Шта преузети"</string>
+    <string name="edupage_photoInstead" formatted="false">"Увези фотографију уместо тога"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="few">"%1$d измене у наредне две недеље"</item>
+        <item quantity="one">"%1$d измена у наредне две недеље"</item>
+        <item quantity="other">"%1$d измена у наредне две недеље"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"Tabula ажурира овај распоред из EduPage-а када отворите апликацију. Ваше белешке, домаћи задаци и присуство остају, а обрисани час остаје обрисан. Када школа измени нешто што сте уредили, користи се верзија школе."</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="few">"%1$d оцене"</item>
+        <item quantity="one">"%1$d оцена"</item>
+        <item quantity="other">"%1$d оцена"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="few">"%1$d ставке није било могуће прочитати и изостављене су."</item>
+        <item quantity="one">"%1$d ставку није било могуће прочитати и изостављена је."</item>
+        <item quantity="other">"%1$d ставки није било могуће прочитати и изостављено је."</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"Преузми и оцене и домаће задатке"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"Опционо: пријавите се на EduPage да бисте добили и оцене, домаће задатке и тестове. Распоред ради и без тога."</string>
+    <string name="edupage_preview_title" formatted="false">"Преглед"</string>
+    <string name="edupage_private_message" formatted="false">"Ваша школа приказује распоред само пријављеним корисницима. Пријавите се својим EduPage налогом или увезите фотографију распореда."</string>
+    <string name="edupage_private_title" formatted="false">"Потребна је пријава"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Ваша школа не приказује распоред ни овом EduPage налогу. Увезите фотографију распореда или питајте у школи."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Ваша школа више не објављује распоред на EduPage-у. Ваши часови остају какви јесу. Уклоните везу или покушајте касније."</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPage није прихватио сачувану лозинку, па Tabula више не обавља пријаву аутоматски. Пријавите се поново."</string>
+    <string name="edupage_problem_refused" formatted="false">"Распоред са EduPage-а није могао да се сачува у вашем распореду. Ништа није промењено."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Ваша школа више не приказује распоред без пријаве. Пријавите се на EduPage или уклоните везу."</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"EduPage вас је одјавио, па се оцене, домаћи задаци и тестови не ажурирају. Распоред се и даље ажурира. Пријавите се поново да бисте их добили."</string>
+    <string name="edupage_remove_delete" formatted="false">"Обриши податке са EduPage-а"</string>
+    <string name="edupage_remove_message" formatted="false">"Часови, оцене и домаћи задаци са EduPage-а могу остати као ваши, без даљег ажурирања, или бити обрисани. Оно што сте сами додали остаје."</string>
+    <string name="edupage_remove_title" formatted="false">"Уклонити везу са EduPage-ом?"</string>
+    <string name="edupage_school_field" formatted="false">"Веб адреса школе или назив у EduPage-у"</string>
+    <string name="edupage_school_footer" formatted="false">"Назив у EduPage-у или сајт ваше школе – оба раде."</string>
+    <string name="edupage_school_howItWorks" formatted="false">"Како функционише"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"За школе у Словачкој и Чешкој. Друге земље су у припреми."</string>
+    <string name="edupage_school_privacy" formatted="false">"Распоред, пријава и све остало иду само на EduPage ваше школе. Сајт школе се отвара једном, само да би се пронашао назив школе у EduPage-у."</string>
+    <string name="edupage_school_prompt" formatted="false">"www.mojaskola.rs"</string>
+    <string name="edupage_school_signIn" formatted="false">"Моја школа захтева пријаву"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"Ако ваша школа објављује распоред, пријава није потребна."</string>
+    <string name="edupage_school_where" formatted="false">"Ради и када ваша школа има сопствени сајт. Адресу налазите у траци за адресу прегледача, у апликацији EduPage или на сајту школе."</string>
+    <string name="edupage_settings_account" formatted="false">"Пријављени сте као"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"Промени разред"</string>
+    <string name="edupage_settings_connect" formatted="false">"Повежи EduPage"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"Изаберите школу и разред једном, а Tabula ће држати ваш распоред и његове измене ажурним."</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabula проверава EduPage када отворите апликацију и повремено у позадини. Ваше белешке, домаћи задаци и присуство остају, а обрисани час остаје обрисан. Када школа измени нешто што сте уредили, користи се верзија школе."</string>
+    <string name="edupage_settings_groups" formatted="false">"Изабери групе"</string>
+    <string name="edupage_settings_school" formatted="false">"Школа"</string>
+    <string name="edupage_settings_synced" formatted="false">"Шта се синхронизује"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"За оцене, домаће задатке и тестове потребна је пријава на EduPage."</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"Искључени део се више не ажурира; оно што у њему већ постоји остаје."</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"Пријава је нова у апликацији Tabula и још није тестирана са свим врстама налога."</string>
+    <string name="edupage_signIn_button" formatted="false">"Пријави се"</string>
+    <string name="edupage_signIn_footer" formatted="false">"Ваше име и лозинка иду само на EduPage ваше школе. Tabula не чува лозинку."</string>
+    <string name="edupage_signIn_name" formatted="false">"Корисничко име"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"Име или имејл"</string>
+    <string name="edupage_signIn_password" formatted="false">"Лозинка"</string>
+    <string name="edupage_signIn_stay" formatted="false">"Задржи пријаву"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula чува ваше име и лозинку само у привеску кључева овог уређаја, да би вас поново пријавила када вас EduPage одјави. Никада се не шаљу никуда другде."</string>
+    <string name="edupage_signIn_title" formatted="false">"Пријава на EduPage"</string>
+    <string name="edupage_signOut_button" formatted="false">"Одјави се"</string>
+    <string name="edupage_signOut_delete" formatted="false">"Обриши оцене и домаће задатке"</string>
+    <string name="edupage_signOut_keep" formatted="false">"Задржи оцене и домаће задатке"</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula заборавља пријаву на овом уређају. Распоред остаје повезан ако га ваша школа објављује. Оцене, домаћи задаци и тестови са EduPage-а могу остати без даљег ажурирања или бити обрисани."</string>
+    <string name="edupage_signOut_title" formatted="false">"Одјавити се са EduPage-а?"</string>
+    <string name="edupage_suspicious_title" formatted="false">"Применити нови распоред са EduPage-а?"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"Потврдите пријаву у апликацији EduPage на: %1$s."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula чека до пет минута и затим сама наставља."</string>
+    <string name="edupage_twoFactor_code" formatted="false">"Код"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"Потврди код"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"Пошаљи код имејлом"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"Код стиже на %1$s и важи пет минута."</string>
+    <string name="edupage_twoFactor_title" formatted="false">"Потврда пријаве"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPage тражи да мало сачекате пре него што пошаље код. Покушајте поново за минут."</string>
+    <string name="edupage_week_footer" formatted="false">"Ваш разред има часове који се мењају из недеље у недељу. Tabula наставља да броји на основу вашег одговора."</string>
+    <string name="edupage_week_question" formatted="false">"Ова недеља је"</string>
+    <string name="edupage_week_title" formatted="false">"Седмица"</string>
     <string name="entityType_absence" formatted="false">"Изостанак"</string>
     <string name="entityType_bellSchedule" formatted="false">"Распоред звона"</string>
     <string name="entityType_calendarBreak" formatted="false">"Распуст"</string>
@@ -1103,6 +1215,8 @@
     <string name="import_review_pane_timetable" formatted="false">"Распоред"</string>
     <string name="import_review_questions" formatted="false">"Питања"</string>
     <string name="import_review_title" formatted="false">"Провера распореда"</string>
+    <string name="import_school_footer" formatted="false">"Ако ваша школа користи EduPage, Tabula може држати ваш распоред и његове измене ажурним."</string>
+    <string name="import_school_header" formatted="false">"Школски систем"</string>
     <string name="import_step_done" formatted="false">"Готово"</string>
     <string name="import_step_finding" formatted="false">"Тражење табеле"</string>
     <string name="import_step_reading" formatted="false">"Читање слике"</string>

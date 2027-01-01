@@ -666,18 +666,133 @@
     <string name="editor_warnings_line" formatted="false">"%1$s: %2$s"</string>
     <string name="editor_warnings_ok" formatted="false">"OK"</string>
     <string name="editor_warnings_title" formatted="false">"Збережено з попередженнями"</string>
+    <string name="edupage_account_title" formatted="false">"Вибір облікового запису"</string>
+    <string name="edupage_accountNoTimetable_title" formatted="false">"Розклад недоступний"</string>
+    <string name="edupage_beta" formatted="false">"Бета"</string>
+    <string name="edupage_class_search" formatted="false">"Пошук класів"</string>
+    <string name="edupage_class_title" formatted="false">"Клас"</string>
+    <string name="edupage_continue" formatted="false">"Продовжити"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage просить додаткову перевірку. Один раз увійдіть на сторінці EduPage свого закладу, а потім спробуйте знову."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Цього класу вже немає в розкладі закладу. Виберіть свій клас знову."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Групи вашого класу в закладі змінилися. Виберіть свої групи знову."</string>
-    <string name="edupage_error_invalidSchool" formatted="false">"Введіть назву свого закладу в EduPage, наприклад myschool з адреси myschool.edupage.org."</string>
+    <string name="edupage_error_invalidSchool" formatted="false">"Введіть назву свого закладу в EduPage або його вебадресу, наприклад myschool, myschool.edupage.org або www.myschool.ua."</string>
+    <string name="edupage_error_keychain" formatted="false">"Tabula не вдалося зберегти вхід на цьому пристрої. Розклад додано; увійдіть знову в Параметри › Підключення до закладу."</string>
+    <string name="edupage_error_save" formatted="false">"Розклад додано, але Tabula не вдалося зберегти підключення, тож він не оновлюватиметься. Підключіться знову в Параметри › Підключення до закладу."</string>
     <string name="edupage_error_schoolNotFound" formatted="false">"Жоден заклад в EduPage не має такої назви. Перевірте написання."</string>
     <string name="edupage_error_secondFactorExpired" formatted="false">"Вхід не підтверджено вчасно. Спробуйте знову."</string>
     <string name="edupage_error_sessionExpired" formatted="false">"Ви вийшли з EduPage. Увійдіть знову."</string>
+    <string name="edupage_error_title" formatted="false">"EduPage"</string>
     <string name="edupage_error_tooLarge" formatted="false">"Відповідь від EduPage завелика для імпорту."</string>
-    <string name="edupage_error_unreadable" formatted="false">"EduPage надіслала відповідь, яку Tabula не може прочитати. Спробуйте пізніше або імпортуйте фото розкладу."</string>
-    <string name="edupage_error_wrongChild" formatted="false">"EduPage надіслала дані іншого учня, тому нічого не збережено. Спробуйте знову."</string>
+    <string name="edupage_error_unreachable" formatted="false">"Tabula не вдалося зв’язатися зі школою. Перевірте підключення до інтернету та спробуйте пізніше."</string>
+    <string name="edupage_error_unreadable" formatted="false">"EduPage надіслав відповідь, яку Tabula не може прочитати. Спробуйте пізніше або імпортуйте фото розкладу."</string>
+    <string name="edupage_error_wrongChild" formatted="false">"EduPage надіслав дані іншого учня, тому нічого не збережено. Спробуйте знову."</string>
     <string name="edupage_error_wrongName" formatted="false">"EduPage не знає цього імені в цьому закладі."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"Пароль неправильний."</string>
+    <string name="edupage_groups_division" formatted="false">"Поділ %1$d"</string>
+    <string name="edupage_groups_footer" formatted="false">"Для кожного поділу класу виберіть свою групу або «Немає». Заняття для всього класу завжди включено."</string>
+    <string name="edupage_groups_none" formatted="false">"Немає"</string>
+    <string name="edupage_groups_term" formatted="false">"Семестр"</string>
+    <string name="edupage_groups_title" formatted="false">"Групи"</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula підтримує одне підключення до EduPage. Змініть клас або вилучіть підключення в Параметри › Підключення до закладу."</string>
+    <string name="edupage_import_connected_open" formatted="false">"Відкрити параметри"</string>
+    <string name="edupage_import_connected_title" formatted="false">"Уже підключено до EduPage"</string>
+    <string name="edupage_lookup_found_footer" formatted="false">"Перевірте адресу й торкніться її, щоб продовжити."</string>
+    <string name="edupage_lookup_found_header" formatted="false">"Ваш заклад в EduPage"</string>
+    <string name="edupage_lookup_found_unconfirmed" formatted="false">"Знайдено на сайті закладу; перевірте, що це ваш заклад."</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula не вдалося знайти EduPage вашого закладу за цим сайтом. Запитайте в закладі назву в EduPage (частина перед .edupage.org) або імпортуйте фото розкладу."</string>
+    <string name="edupage_lookup_none_header" formatted="false">"EduPage не знайдено"</string>
+    <string name="edupage_name" formatted="false">"EduPage"</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula не пов’язана з aSc чи EduPage."</string>
+    <string name="edupage_nothing_message" formatted="false">"Ваш заклад зараз не публікує розклад в EduPage. Натомість можна імпортувати фото чи PDF розкладу."</string>
+    <string name="edupage_nothing_title" formatted="false">"Розклад не опубліковано"</string>
+    <string name="edupage_part_changes" formatted="false">"Зміни"</string>
+    <string name="edupage_part_exams" formatted="false">"Контрольні та іспити"</string>
+    <string name="edupage_part_grades" formatted="false">"Оцінки"</string>
+    <string name="edupage_part_homework" formatted="false">"Домашні завдання"</string>
+    <string name="edupage_part_timetable" formatted="false">"Розклад"</string>
+    <string name="edupage_parts_footer" formatted="false">"Більше нічого не зчитується. Оцінки, домашні завдання й контрольні надходять просто зі школи на цей пристрій, і Tabula нікуди їх не надсилає."</string>
+    <string name="edupage_parts_parent_footer" formatted="false">"З обліковим записом батьків Tabula поки отримує лише розклад: вона ще не може перевірити, чи оцінки та домашні завдання належать потрібній дитині."</string>
+    <string name="edupage_parts_title" formatted="false">"Що отримувати"</string>
+    <string name="edupage_photoInstead" formatted="false">"Імпортувати фото натомість"</string>
+    <plurals name="edupage_preview_changes">
+        <item quantity="few">"%1$d зміни протягом наступних двох тижнів"</item>
+        <item quantity="many">"%1$d змін протягом наступних двох тижнів"</item>
+        <item quantity="one">"%1$d зміна протягом наступних двох тижнів"</item>
+        <item quantity="other">"%1$d зміни протягом наступних двох тижнів"</item>
+    </plurals>
+    <string name="edupage_preview_footer" formatted="false">"Tabula оновлює цей розклад з EduPage, коли ви відкриваєте застосунок. Ваші нотатки, домашні завдання та відвідуваність залишаються, а видалене заняття лишається видаленим. Якщо заклад змінює те, що ви редагували, використовується версія закладу."</string>
+    <plurals name="edupage_preview_grades">
+        <item quantity="few">"%1$d оцінки"</item>
+        <item quantity="many">"%1$d оцінок"</item>
+        <item quantity="one">"%1$d оцінка"</item>
+        <item quantity="other">"%1$d оцінки"</item>
+    </plurals>
+    <plurals name="edupage_preview_leftOut">
+        <item quantity="few">"%1$d елементи не вдалося прочитати, їх пропущено."</item>
+        <item quantity="many">"%1$d елементів не вдалося прочитати, їх пропущено."</item>
+        <item quantity="one">"%1$d елемент не вдалося прочитати, його пропущено."</item>
+        <item quantity="other">"%1$d елемента не вдалося прочитати, їх пропущено."</item>
+    </plurals>
+    <string name="edupage_preview_signIn" formatted="false">"Отримувати також оцінки й завдання"</string>
+    <string name="edupage_preview_signIn_footer" formatted="false">"Необов’язково: увійдіть в EduPage, щоб отримувати також оцінки, домашні завдання та контрольні. Розклад працює і без цього."</string>
+    <string name="edupage_preview_title" formatted="false">"Попередній перегляд"</string>
+    <string name="edupage_private_message" formatted="false">"Ваш заклад показує розклад лише авторизованим користувачам. Увійдіть з обліковим записом EduPage або імпортуйте фото розкладу."</string>
+    <string name="edupage_private_title" formatted="false">"Потрібен вхід"</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Ваш заклад не показує розклад і цьому обліковому запису EduPage. Імпортуйте фото розкладу або зверніться до закладу."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Ваш заклад більше не публікує розклад в EduPage. Ваші заняття залишаються без змін. Вилучіть підключення або спробуйте пізніше."</string>
+    <string name="edupage_problem_passwordRefused" formatted="false">"EduPage не прийняв збережений пароль, тому Tabula більше не входить автоматично. Увійдіть знову."</string>
+    <string name="edupage_problem_refused" formatted="false">"Розклад з EduPage не вдалося зберегти у вашому розкладі. Нічого не змінено."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Ваш заклад більше не показує розклад без входу. Увійдіть в EduPage або вилучіть підключення."</string>
+    <string name="edupage_problem_signInForParts" formatted="false">"EduPage завершив ваш сеанс, тому оцінки, домашні завдання та контрольні не оновлюються. Розклад оновлюється. Увійдіть знову, щоб отримувати їх."</string>
+    <string name="edupage_remove_delete" formatted="false">"Видалити дані з EduPage"</string>
+    <string name="edupage_remove_message" formatted="false">"Заняття, оцінки та домашні завдання з EduPage можуть залишитися як ваші власні без подальших оновлень або бути видалені. Додане вами залишається."</string>
+    <string name="edupage_remove_title" formatted="false">"Вилучити підключення до EduPage?"</string>
+    <string name="edupage_school_field" formatted="false">"Вебадреса закладу або назва в EduPage"</string>
+    <string name="edupage_school_footer" formatted="false">"Назва в EduPage або сайт вашого закладу – підходить і те, і те."</string>
+    <string name="edupage_school_howItWorks" formatted="false">"Як це працює"</string>
+    <string name="edupage_school_otherCountries" formatted="false">"Для шкіл у Словаччині та Чехії. Інші країни в розробці."</string>
+    <string name="edupage_school_privacy" formatted="false">"Розклад, вхід і все інше надходять лише в EduPage вашого закладу. Сайт закладу відкривається один раз, лише щоб знайти назву закладу в EduPage."</string>
+    <string name="edupage_school_prompt" formatted="false">"www.myschool.ua"</string>
+    <string name="edupage_school_signIn" formatted="false">"Мій заклад вимагає входу"</string>
+    <string name="edupage_school_signIn_footer" formatted="false">"Якщо ваш заклад публікує розклад, вхід не потрібен."</string>
+    <string name="edupage_school_where" formatted="false">"Це працює й тоді, коли у вашого закладу є власний сайт. Адресу можна побачити в адресному рядку браузера, у застосунку EduPage або на сайті закладу."</string>
+    <string name="edupage_settings_account" formatted="false">"Ви увійшли як"</string>
+    <string name="edupage_settings_changeClass" formatted="false">"Змінити клас"</string>
+    <string name="edupage_settings_connect" formatted="false">"Підключити EduPage"</string>
+    <string name="edupage_settings_empty_footer" formatted="false">"Виберіть заклад і клас один раз, і Tabula підтримуватиме ваш розклад та його зміни актуальними."</string>
+    <string name="edupage_settings_footer" formatted="false">"Tabula перевіряє EduPage, коли ви відкриваєте застосунок, і час від часу у фоновому режимі. Ваші нотатки, домашні завдання та відвідуваність залишаються, а видалене заняття лишається видаленим. Якщо заклад змінює те, що ви редагували, використовується версія закладу."</string>
+    <string name="edupage_settings_groups" formatted="false">"Вибрати групи"</string>
+    <string name="edupage_settings_school" formatted="false">"Заклад"</string>
+    <string name="edupage_settings_synced" formatted="false">"Що синхронізується"</string>
+    <string name="edupage_settings_synced_footer" formatted="false">"Для оцінок, домашніх завдань і контрольних потрібен вхід в EduPage."</string>
+    <string name="edupage_settings_synced_footer_signedIn" formatted="false">"Вимкнену частину більше не оновлюють; те, що в ній є, залишається."</string>
+    <string name="edupage_signIn_beta_footer" formatted="false">"Вхід — новинка в Tabula, і його ще не перевірено з усіма типами облікових записів."</string>
+    <string name="edupage_signIn_button" formatted="false">"Увійти"</string>
+    <string name="edupage_signIn_footer" formatted="false">"Ваше ім’я та пароль надходять лише в EduPage вашого закладу. Tabula не зберігає пароль."</string>
+    <string name="edupage_signIn_name" formatted="false">"Ім’я користувача"</string>
+    <string name="edupage_signIn_name_prompt" formatted="false">"Ім’я або e-mail"</string>
+    <string name="edupage_signIn_password" formatted="false">"Пароль"</string>
+    <string name="edupage_signIn_stay" formatted="false">"Залишатися в системі"</string>
+    <string name="edupage_signIn_stay_footer" formatted="false">"Tabula зберігає ваше ім’я та пароль лише у в’язці ключів цього пристрою, щоб знову виконати вхід, коли EduPage завершить ваш сеанс. Їх ніколи не надсилають нікуди більше."</string>
+    <string name="edupage_signIn_title" formatted="false">"Вхід в EduPage"</string>
+    <string name="edupage_signOut_button" formatted="false">"Вийти"</string>
+    <string name="edupage_signOut_delete" formatted="false">"Видалити оцінки та домашні завдання"</string>
+    <string name="edupage_signOut_keep" formatted="false">"Залишити оцінки та домашні завдання"</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula забуде вхід на цьому пристрої. Розклад залишиться підключеним, якщо ваш заклад його публікує. Оцінки, домашні завдання та контрольні з EduPage можуть залишитися без подальших оновлень або бути видалені."</string>
+    <string name="edupage_signOut_title" formatted="false">"Вийти з EduPage?"</string>
+    <string name="edupage_suspicious_title" formatted="false">"Застосувати новий розклад з EduPage?"</string>
+    <string name="edupage_twoFactor_app" formatted="false">"Підтвердьте вхід у застосунку EduPage на: %1$s."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula чекає до п’яти хвилин і далі продовжує сама."</string>
+    <string name="edupage_twoFactor_code" formatted="false">"Код"</string>
+    <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
+    <string name="edupage_twoFactor_confirm" formatted="false">"Підтвердити код"</string>
+    <string name="edupage_twoFactor_email" formatted="false">"Надіслати код електронною поштою"</string>
+    <string name="edupage_twoFactor_email_footer" formatted="false">"Код надійде на %1$s і дійсний п’ять хвилин."</string>
+    <string name="edupage_twoFactor_title" formatted="false">"Підтвердження входу"</string>
+    <string name="edupage_twoFactor_wait" formatted="false">"EduPage просить трохи зачекати, перш ніж надіслати код. Спробуйте ще раз за хвилину."</string>
+    <string name="edupage_week_footer" formatted="false">"У вашому класі заняття змінюються від тижня до тижня. Tabula рахує далі, виходячи з вашої відповіді."</string>
+    <string name="edupage_week_question" formatted="false">"Цей тиждень —"</string>
+    <string name="edupage_week_title" formatted="false">"Тиждень"</string>
     <string name="entityType_absence" formatted="false">"Пропущене заняття"</string>
     <string name="entityType_bellSchedule" formatted="false">"Розклад дзвінків"</string>
     <string name="entityType_calendarBreak" formatted="false">"Канікули"</string>
@@ -1144,6 +1259,8 @@
     <string name="import_review_pane_timetable" formatted="false">"Розклад"</string>
     <string name="import_review_questions" formatted="false">"Запитання"</string>
     <string name="import_review_title" formatted="false">"Перевірка розкладу"</string>
+    <string name="import_school_footer" formatted="false">"Якщо ваш заклад використовує EduPage, Tabula може підтримувати розклад і його зміни актуальними."</string>
+    <string name="import_school_header" formatted="false">"Шкільна система"</string>
     <string name="import_step_done" formatted="false">"Готово"</string>
     <string name="import_step_finding" formatted="false">"Пошук таблиці"</string>
     <string name="import_step_reading" formatted="false">"Читання зображення"</string>

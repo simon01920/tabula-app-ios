@@ -9,6 +9,7 @@ object L10nTable {
         part2(this)
         part3(this)
         part4(this)
+        part5(this)
     }
     val plurals: Map<String, Int> = mapOf(
         "a11y.lesson.tasks" to 0,
@@ -34,6 +35,9 @@ object L10nTable {
         "editor.impact.subjects" to 0,
         "editor.impact.terms" to 0,
         "editor.warning.periodInFreeForm" to 0,
+        "edupage.preview.changes" to 0,
+        "edupage.preview.grades" to 0,
+        "edupage.preview.leftOut" to 0,
         "exams.period.count" to 0,
         "exams.revision.add" to 0,
         "exams.revision.minutes" to 0,
@@ -671,18 +675,118 @@ object L10nTable {
         m["editor.warnings.line"] = R.string.editor_warnings_line
         m["editor.warnings.ok"] = R.string.editor_warnings_ok
         m["editor.warnings.title"] = R.string.editor_warnings_title
+        m["edupage.account.title"] = R.string.edupage_account_title
+        m["edupage.accountNoTimetable.title"] = R.string.edupage_accountNoTimetable_title
+        m["edupage.beta"] = R.string.edupage_beta
+        m["edupage.class.search"] = R.string.edupage_class_search
+        m["edupage.class.title"] = R.string.edupage_class_title
+        m["edupage.continue"] = R.string.edupage_continue
         m["edupage.error.captcha"] = R.string.edupage_error_captcha
         m["edupage.error.classNotFound"] = R.string.edupage_error_classNotFound
         m["edupage.error.groupsChanged"] = R.string.edupage_error_groupsChanged
         m["edupage.error.invalidSchool"] = R.string.edupage_error_invalidSchool
+        m["edupage.error.keychain"] = R.string.edupage_error_keychain
+        m["edupage.error.save"] = R.string.edupage_error_save
         m["edupage.error.schoolNotFound"] = R.string.edupage_error_schoolNotFound
         m["edupage.error.secondFactorExpired"] = R.string.edupage_error_secondFactorExpired
         m["edupage.error.sessionExpired"] = R.string.edupage_error_sessionExpired
+        m["edupage.error.title"] = R.string.edupage_error_title
         m["edupage.error.tooLarge"] = R.string.edupage_error_tooLarge
+        m["edupage.error.unreachable"] = R.string.edupage_error_unreachable
         m["edupage.error.unreadable"] = R.string.edupage_error_unreadable
         m["edupage.error.wrongChild"] = R.string.edupage_error_wrongChild
         m["edupage.error.wrongName"] = R.string.edupage_error_wrongName
         m["edupage.error.wrongPassword"] = R.string.edupage_error_wrongPassword
+        m["edupage.groups.division"] = R.string.edupage_groups_division
+        m["edupage.groups.footer"] = R.string.edupage_groups_footer
+        m["edupage.groups.none"] = R.string.edupage_groups_none
+        m["edupage.groups.term"] = R.string.edupage_groups_term
+        m["edupage.groups.title"] = R.string.edupage_groups_title
+        m["edupage.import.connected.message"] = R.string.edupage_import_connected_message
+        m["edupage.import.connected.open"] = R.string.edupage_import_connected_open
+        m["edupage.import.connected.title"] = R.string.edupage_import_connected_title
+        m["edupage.lookup.found.footer"] = R.string.edupage_lookup_found_footer
+        m["edupage.lookup.found.header"] = R.string.edupage_lookup_found_header
+        m["edupage.lookup.found.unconfirmed"] = R.string.edupage_lookup_found_unconfirmed
+        m["edupage.lookup.none"] = R.string.edupage_lookup_none
+        m["edupage.lookup.none.header"] = R.string.edupage_lookup_none_header
+        m["edupage.name"] = R.string.edupage_name
+        m["edupage.notAffiliated"] = R.string.edupage_notAffiliated
+        m["edupage.nothing.message"] = R.string.edupage_nothing_message
+        m["edupage.nothing.title"] = R.string.edupage_nothing_title
+        m["edupage.part.changes"] = R.string.edupage_part_changes
+        m["edupage.part.exams"] = R.string.edupage_part_exams
+        m["edupage.part.grades"] = R.string.edupage_part_grades
+        m["edupage.part.homework"] = R.string.edupage_part_homework
+        m["edupage.part.timetable"] = R.string.edupage_part_timetable
+        m["edupage.parts.footer"] = R.string.edupage_parts_footer
+        m["edupage.parts.parent.footer"] = R.string.edupage_parts_parent_footer
+        m["edupage.parts.title"] = R.string.edupage_parts_title
+        m["edupage.photoInstead"] = R.string.edupage_photoInstead
+        m["edupage.preview.changes"] = R.plurals.edupage_preview_changes
+        m["edupage.preview.footer"] = R.string.edupage_preview_footer
+        m["edupage.preview.grades"] = R.plurals.edupage_preview_grades
+        m["edupage.preview.leftOut"] = R.plurals.edupage_preview_leftOut
+        m["edupage.preview.signIn"] = R.string.edupage_preview_signIn
+        m["edupage.preview.signIn.footer"] = R.string.edupage_preview_signIn_footer
+        m["edupage.preview.title"] = R.string.edupage_preview_title
+        m["edupage.private.message"] = R.string.edupage_private_message
+        m["edupage.private.title"] = R.string.edupage_private_title
+        m["edupage.problem.accountNoTimetable"] = R.string.edupage_problem_accountNoTimetable
+        m["edupage.problem.nothingPublished"] = R.string.edupage_problem_nothingPublished
+        m["edupage.problem.passwordRefused"] = R.string.edupage_problem_passwordRefused
+        m["edupage.problem.refused"] = R.string.edupage_problem_refused
+        m["edupage.problem.schoolPrivate"] = R.string.edupage_problem_schoolPrivate
+        m["edupage.problem.signInForParts"] = R.string.edupage_problem_signInForParts
+        m["edupage.remove.delete"] = R.string.edupage_remove_delete
+        m["edupage.remove.message"] = R.string.edupage_remove_message
+        m["edupage.remove.title"] = R.string.edupage_remove_title
+        m["edupage.school.field"] = R.string.edupage_school_field
+        m["edupage.school.footer"] = R.string.edupage_school_footer
+        m["edupage.school.howItWorks"] = R.string.edupage_school_howItWorks
+        m["edupage.school.otherCountries"] = R.string.edupage_school_otherCountries
+        m["edupage.school.privacy"] = R.string.edupage_school_privacy
+        m["edupage.school.prompt"] = R.string.edupage_school_prompt
+        m["edupage.school.signIn"] = R.string.edupage_school_signIn
+        m["edupage.school.signIn.footer"] = R.string.edupage_school_signIn_footer
+        m["edupage.school.where"] = R.string.edupage_school_where
+        m["edupage.settings.account"] = R.string.edupage_settings_account
+        m["edupage.settings.changeClass"] = R.string.edupage_settings_changeClass
+        m["edupage.settings.connect"] = R.string.edupage_settings_connect
+        m["edupage.settings.empty.footer"] = R.string.edupage_settings_empty_footer
+        m["edupage.settings.footer"] = R.string.edupage_settings_footer
+        m["edupage.settings.groups"] = R.string.edupage_settings_groups
+        m["edupage.settings.school"] = R.string.edupage_settings_school
+        m["edupage.settings.synced"] = R.string.edupage_settings_synced
+        m["edupage.settings.synced.footer"] = R.string.edupage_settings_synced_footer
+        m["edupage.settings.synced.footer.signedIn"] = R.string.edupage_settings_synced_footer_signedIn
+        m["edupage.signIn.beta.footer"] = R.string.edupage_signIn_beta_footer
+        m["edupage.signIn.button"] = R.string.edupage_signIn_button
+        m["edupage.signIn.footer"] = R.string.edupage_signIn_footer
+        m["edupage.signIn.name"] = R.string.edupage_signIn_name
+        m["edupage.signIn.name.prompt"] = R.string.edupage_signIn_name_prompt
+        m["edupage.signIn.password"] = R.string.edupage_signIn_password
+        m["edupage.signIn.stay"] = R.string.edupage_signIn_stay
+        m["edupage.signIn.stay.footer"] = R.string.edupage_signIn_stay_footer
+        m["edupage.signIn.title"] = R.string.edupage_signIn_title
+        m["edupage.signOut.button"] = R.string.edupage_signOut_button
+        m["edupage.signOut.delete"] = R.string.edupage_signOut_delete
+        m["edupage.signOut.keep"] = R.string.edupage_signOut_keep
+        m["edupage.signOut.message"] = R.string.edupage_signOut_message
+        m["edupage.signOut.title"] = R.string.edupage_signOut_title
+        m["edupage.suspicious.title"] = R.string.edupage_suspicious_title
+        m["edupage.twoFactor.app"] = R.string.edupage_twoFactor_app
+        m["edupage.twoFactor.app.footer"] = R.string.edupage_twoFactor_app_footer
+        m["edupage.twoFactor.code"] = R.string.edupage_twoFactor_code
+        m["edupage.twoFactor.code.prompt"] = R.string.edupage_twoFactor_code_prompt
+        m["edupage.twoFactor.confirm"] = R.string.edupage_twoFactor_confirm
+        m["edupage.twoFactor.email"] = R.string.edupage_twoFactor_email
+        m["edupage.twoFactor.email.footer"] = R.string.edupage_twoFactor_email_footer
+        m["edupage.twoFactor.title"] = R.string.edupage_twoFactor_title
+        m["edupage.twoFactor.wait"] = R.string.edupage_twoFactor_wait
+        m["edupage.week.footer"] = R.string.edupage_week_footer
+        m["edupage.week.question"] = R.string.edupage_week_question
+        m["edupage.week.title"] = R.string.edupage_week_title
         m["entityType.absence"] = R.string.entityType_absence
         m["entityType.bellSchedule"] = R.string.entityType_bellSchedule
         m["entityType.calendarBreak"] = R.string.entityType_calendarBreak
@@ -823,6 +927,8 @@ object L10nTable {
         m["export.range.from"] = R.string.export_range_from
         m["export.range.header"] = R.string.export_range_header
         m["export.range.span"] = R.string.export_range_span
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["export.range.term"] = R.string.export_range_term
         m["export.range.term.footer"] = R.string.export_range_term_footer
         m["export.range.thisWeek"] = R.string.export_range_thisWeek
@@ -923,8 +1029,6 @@ object L10nTable {
         m["health.timeSensitive.notSupported"] = R.string.health_timeSensitive_notSupported
         m["health.timeSensitive.title"] = R.string.health_timeSensitive_title
         m["holidays.add"] = R.plurals.holidays_add
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["holidays.added"] = R.string.holidays_added
         m["holidays.country"] = R.string.holidays_country
         m["holidays.footer"] = R.string.holidays_footer
@@ -1061,6 +1165,8 @@ object L10nTable {
         m["import.review.pane.timetable"] = R.string.import_review_pane_timetable
         m["import.review.questions"] = R.string.import_review_questions
         m["import.review.title"] = R.string.import_review_title
+        m["import.school.footer"] = R.string.import_school_footer
+        m["import.school.header"] = R.string.import_school_header
         m["import.step.done"] = R.string.import_step_done
         m["import.step.finding"] = R.string.import_step_finding
         m["import.step.reading"] = R.string.import_step_reading
@@ -1223,6 +1329,8 @@ object L10nTable {
         m["onboarding.week.repeat.customCycle.detail"] = R.string.onboarding_week_repeat_customCycle_detail
         m["onboarding.week.repeat.none"] = R.string.onboarding_week_repeat_none
         m["onboarding.week.repeat.title"] = R.string.onboarding_week_repeat_title
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["onboarding.week.subtitle"] = R.string.onboarding_week_subtitle
         m["onboarding.week.title"] = R.string.onboarding_week_title
         m["onboarding.week.weekA"] = R.string.onboarding_week_weekA
@@ -1325,8 +1433,6 @@ object L10nTable {
         m["reminder.task.dueTodayAt"] = R.string.reminder_task_dueTodayAt
         m["reminder.task.dueTomorrow"] = R.string.reminder_task_dueTomorrow
         m["reminder.task.dueTomorrowAt"] = R.string.reminder_task_dueTomorrowAt
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["reminder.task.title"] = R.string.reminder_task_title
         m["reminder.test.alarmTitle"] = R.string.reminder_test_alarmTitle
         m["reminder.test.body"] = R.string.reminder_test_body
@@ -1625,6 +1731,8 @@ object L10nTable {
         m["settings.reminders.later"] = R.string.settings_reminders_later
         m["settings.reminders.quiet.footer"] = R.string.settings_reminders_quiet_footer
         m["settings.reminders.quiet.toggle"] = R.string.settings_reminders_quiet_toggle
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["settings.reminders.standard.detail"] = R.string.settings_reminders_standard_detail
         m["settings.reminders.standard.title"] = R.string.settings_reminders_standard_title
         m["settings.reminders.summary.on"] = R.plurals.settings_reminders_summary_on
@@ -1727,8 +1835,6 @@ object L10nTable {
         m["share.warning.listsShortened"] = R.plurals.share_warning_listsShortened
         m["share.warning.noLessons"] = R.string.share_warning_noLessons
         m["share.warning.overlappingPeriods"] = R.string.share_warning_overlappingPeriods
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["share.warning.skippedLessons"] = R.plurals.share_warning_skippedLessons
         m["share.warning.textShortened"] = R.plurals.share_warning_textShortened
         m["share.warning.unknownColorName"] = R.string.share_warning_unknownColorName
@@ -2027,6 +2133,8 @@ object L10nTable {
         m["today.header.nextLesson"] = R.string.today_header_nextLesson
         m["today.header.nothingAhead"] = R.string.today_header_nothingAhead
         m["today.header.now"] = R.string.today_header_now
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["today.header.startsIn"] = R.string.today_header_startsIn
         m["today.header.timeLeft"] = R.string.today_header_timeLeft
         m["today.header.tomorrow"] = R.string.today_header_tomorrow
