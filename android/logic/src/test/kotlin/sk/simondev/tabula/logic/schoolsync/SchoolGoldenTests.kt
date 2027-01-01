@@ -14,7 +14,10 @@ import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schoolsync.*
 import sk.simondev.tabula.core.support.*
 import sk.simondev.tabula.core.sync.*
+import sk.simondev.tabula.core.theme.ColorValue
+import sk.simondev.tabula.logic.editors.TimetableManagement
 import sk.simondev.tabula.logic.state.DatabaseMutation
+import sk.simondev.tabula.logic.state.restore
 
 /**
  * School connections as the real Swift engine reads, plans and applies them (`tools/golden/…/school.swift`): the same inputs, edits and merges on
@@ -62,12 +65,35 @@ class SchoolGoldenTests {
         }
     }
 
+    /** It also sees another choice of the student, a grade page with another letter, and an own subject with another name. */
+    @Test fun theComparisonNoticesADifferenceInTheOwnTimetable() {
+        fun outcome(name: String, from: String = "", to: String = ""): String {
+            val steps = (scenarios.first { it["name"]?.stringValue == name }["steps"] as JSONValue.Array).items
+            val runner = Runner()
+            return steps.map { step ->
+                val input = JSONValue.Object((step as JSONValue.Object).members - "out")
+                expect(from.isEmpty() || steps.any { from in it.text()!! }, from)
+                runner.run(TabulaJSON.parse(input.text()!!.replace(from.ifEmpty { "\u0000" }, to).toByteArray()))["sha"].text()
+            }.toString()
+        }
+        for ((name, from, to) in listOf(
+            Triple("Own timetable", "\"code:KX/NEW\":0", "\"code:KX/NEW\":-1"), Triple("Own timetable", "Algebra (KX/ALG)", "Algebra (KX/ALG2)"), Triple("MAIS credits", "A (1.0)", "B (1.5)"),
+        )) expect(outcome(name, from, to) != outcome(name), "$from → $to")
+    }
+
     private fun JSONValue?.text(): String? = this?.let { TabulaJSON.encodeToString(it) }
 
     private class Phone(node: ULong) {
         var database = DatabaseMutation.emptyBase
         var clock = HybridLogicalClock(node)
         var previous: SchoolSnapshot? = null
+        /** Into the own timetable: the kept map, and a copy of the database ("save", "restore"). */
+        var matches = emptyMap<String, EntityID<Subject>>()
+        var saved: TabulaDatabase? = null
+    }
+
+    private companion object {
+        const val STUDENT = "truni|c1|student"
     }
 
     private class Runner {
@@ -159,12 +185,30 @@ class SchoolGoldenTests {
                         is MAISFlowState.Calendar -> error("no export was asked")
                     }
                 }
-                "maisStudent" -> {
-                    val result = if (text("kind") == "grades") MAISStudentReader.grades(data("page"), text("owner")!!) else MAISStudentReader.exams(data("page"), text("owner")!!)
-                    put("leftOut", result.leftOut)
-                    put("subjects", result.subjects)
-                    result.gradesPart?.let { put("grades", it) }
-                    result.examsPart?.let { put("exams", it) }
+                "maisStudent" -> maisStudent(step, phone, today)
+                "own" -> {
+                    for ((index, item) in rows(step["timetables"]).withIndex()) phone.apply(
+                        DatabaseMutation.upsert(Timetable(EntityID.parse(item[0])!!, made, item[1], timeStructure = TimeStructure.FreeForm(90), sortIndex = index)),
+                    )
+                    for ((index, item) in rows(step["subjects"]).withIndex()) phone.apply(
+                        DatabaseMutation.upsert(
+                            Subject(
+                                EntityID.parse(item[0])!!, made, EntityID.parse(item[1])!!, item[2], item[3].ifEmpty { null }, ColorValue(red = 40, green = 90, blue = 160),
+                                sortIndex = index.takeIf { it % 2 == 0 },
+                            ),
+                        ),
+                    )
+                    write(phone.database)
+                }
+                "ownEdit" -> {
+                    ownEdit(step, phone)
+                    write(phone.database)
+                }
+                "into" -> {
+                    val snapshot = text("snapshot")?.let { TabulaJSON.decode(SchoolSnapshot, it.toByteArray()) }
+                        // Removing the connection with its data.
+                        ?: SchoolSnapshot("mais", STUDENT, "MAIS", grades = SchoolPart(emptyList()), tasks = SchoolPart(emptyList()), exams = SchoolPart(emptyList()))
+                    applyInto(snapshot, step, phone, today)
                 }
                 "ais2" -> {
                     val sheet = AiS2.latestSheets(AiS2.decodeStudies(answer("studies")!!).part).firstOrNull() ?: throw AISError.WrongPerson
@@ -194,6 +238,97 @@ class SchoolGoldenTests {
                 }
                 else -> error("$step")
             }
+        }
+
+        private val made = EntityMeta.created(at = HLCTimestamp.zero)
+        private fun rows(value: JSONValue?) = (value as JSONValue.Array).items.map { row -> (row as JSONValue.Array).items.map { it.stringValue!! } }
+        private fun JSONValue?.int(): Int? = (this as? JSONValue.Integer)?.value?.toInt()
+
+        private fun maisStudent(step: JSONValue, phone: Phone, today: LocalDate) {
+            val pages = (step["pages"] as JSONValue.Object).members
+            val flow = MAISStudentFlow(MAISUniversity.all.first { it.id == "truni" }, step["owner"]!!.stringValue!!, phone.previous, today)
+            val log = ArrayList<String>()
+            var result: MAISStudentResult? = null
+            try {
+                var request = flow.start()
+                while (result == null) {
+                    val key = request.method + " " + request.url.removePrefix("https://student.truni.sk/student/") +
+                        if (request.method == "POST") " " + request.form.joinToString("&") { it.name + "=" + it.value } else ""
+                    log += key
+                    val (status, location, body) = (pages[key] as? JSONValue.Array)?.items ?: listOf(JSONValue.Integer(404), JSONValue.Text(""), JSONValue.Text(""))
+                    val answer = MAISResponse(status.int()!!, request.url, location.stringValue!!.ifEmpty { null }, Data(body.stringValue!!.toByteArray()))
+                    when (val state = flow.read(answer)) {
+                        is MAISStudentState.Send -> request = state.request
+                        is MAISStudentState.Done -> result = state.result
+                    }
+                }
+            } catch (error: MAISError) {
+                put("flowError", name(error))
+            }
+            put("log", log)
+            if (result == null) return
+            put("leftOut", listOf(result.leftOut, result.withoutLetter, result.waiting))
+            put("texts", result.texts.map { it.key })
+            applyInto(result.snapshot(STUDENT, "MAIS"), step, phone, today)
+        }
+
+        /** See `applyInto` in `school.swift`. */
+        private fun applyInto(snapshot: SchoolSnapshot, step: JSONValue, phone: Phone, today: LocalDate) {
+            val own = EntityID.parse<Timetable>(step["into"]!!.stringValue!!)!!
+            val database = phone.database
+            val previous = phone.previous
+            val mine = database.subjects.filter { !it.isDeleted && it.timetableID == own }.sortedBy { it.id }
+            val choices = (step["choices"] as? JSONValue.Object)?.members.orEmpty().mapValues { (external, pick) ->
+                val index = pick.int()!!
+                if (index < 0 || mine.isEmpty()) SchoolSyncPlanner.id("subject", external, snapshot.source, snapshot.scope) else mine[index % mine.size].id
+            }
+            val matches = (if (step["forget"] == null) phone.matches else emptyMap()) + choices
+            val corrected = if (step["corrected"] == null) emptySet() else choices.keys
+            put("snapshot", snapshot)
+            put("connected", SchoolSyncPlanner.connectedTimetable(previous, snapshot, database)?.uuidString ?: "-")
+            fun plan(confirmed: Boolean) = SchoolSyncPlanner.planInto(own, previous, snapshot, database, matches, corrected, confirmed, today)
+            try {
+                plan(confirmed = false)
+            } catch (error: SchoolSyncError) {
+                put("check", name(error))
+            }
+            val plan = try {
+                plan(confirmed = true)
+            } catch (error: SchoolSyncError) {
+                put("planError", name(error))
+                return
+            }
+            put("plan", tree(plan))
+            phone.apply(DatabaseMutation.applySchoolSyncInto(own, previous, snapshot, matches, corrected, confirmed = true, today))
+            phone.previous = snapshot.keepingUnread(previous)
+            phone.matches = plan.subjectMatches
+            write(phone.database)
+        }
+
+        private fun ownEdit(step: JSONValue, phone: Phone) {
+            val database = phone.database
+            val at = step["at"].int() ?: 0
+            fun <E : SyncEntity> nth(items: List<E>): E? = items.filter { !it.isDeleted }.sortedBy { it.id }.let { live -> if (live.isEmpty()) null else live[at % live.size] }
+            val mutations: List<DatabaseMutation?> = when (step["edit"]!!.stringValue) {
+                "renameSubject" -> listOf(nth(database.subjects)?.let { DatabaseMutation.upsert(it.copy(name = it.name + " (nové)")) })
+                "deleteSubject" -> nth(database.subjects)?.let { subject ->
+                    database.grades.filter { !it.isDeleted && it.subjectID == subject.id }.map { DatabaseMutation.delete(it.id) } + DatabaseMutation.delete(subject.id)
+                }.orEmpty()
+                "deleteGrade" -> listOf(nth(database.grades)?.let { DatabaseMutation.delete(it.id) })
+                "moveGrade" -> listOf(
+                    nth(database.grades)?.let { grade -> nth(database.subjects.filter { it.timetableID == grade.timetableID })?.let { DatabaseMutation.upsert(grade.copy(subjectID = it.id)) } },
+                )
+                "editGrade" -> listOf(nth(database.grades)?.let { DatabaseMutation.upsert(it.copy(valueHundredths = 333)) })
+                "noteTask" -> listOf(nth(database.tasks)?.let { DatabaseMutation.upsert(it.copy(notes = "moja poznámka")) })
+                "noteExam" -> listOf(nth(database.exams)?.let { DatabaseMutation.upsert(it.copy(topics = listOf("moja téma"))) })
+                "deleteExam" -> listOf(nth(database.exams)?.let { DatabaseMutation.delete(it.id) })
+                "deleteTimetable" -> listOf(TimetableManagement.deleteMutation(EntityID.parse(step["id"]!!.stringValue!!)!!, database))
+                "tombstone" -> listOf(DatabaseMutation.delete(EntityID.parse<Timetable>(step["id"]!!.stringValue!!)!!))
+                "save" -> emptyList<DatabaseMutation>().also { phone.saved = database }
+                "restore" -> listOf(phone.saved?.let { DatabaseMutation.restore(it, BackupRestore.Mode.replace) })
+                else -> error("$step")
+            }
+            mutations.filterNotNull().forEach { phone.apply(it) }
         }
 
         private fun eduPage(step: JSONValue, phone: Phone, today: LocalDate) {
@@ -285,6 +420,7 @@ class SchoolGoldenTests {
                 "grades" to plan.grades, "tasks" to plan.tasks, "exams" to plan.exams, "deletedSubjects" to plan.deletedSubjects, "deletedLessons" to plan.deletedLessons,
                 "deletedOverrides" to plan.deletedOverrides, "deletedGrades" to plan.deletedGrades, "deletedTasks" to plan.deletedTasks, "deletedExams" to plan.deletedExams,
             ).filter { it.second.isNotEmpty() }.toTypedArray(),
+            "subjectMatches" to plan.subjectMatches.ifEmpty { null }, "unmatchedSubjects" to plan.unmatchedSubjects.ifEmpty { null },
             "counts" to plan.counts.entries.associate { (kind, count) -> kind.name to listOf(count.added, count.changed, count.removed) },
         )
 

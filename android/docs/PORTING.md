@@ -83,7 +83,8 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | errors (`BackupArchiveError.notABackup`) | subclasses of a sealed exception: `catch (e: BackupArchiveError.NotABackup)`; payloads are properties |
 | `String.compare(options: .numeric)`, `sorted { a < b }` of school names | `compareNumeric(a, b, ignoreCase)`, `compareCanonical` / `thenByCanonical` (NFC, as `String <`); `compareScalars` stays for what was ported before |
 | `SchoolSnapshot`, `SchoolSyncPlanner`, `ICSSchoolCalendar`, `CalendarLink*` | `core.schoolsync`; `EduPage*` → `core.edupage`, `MAIS*` → `core.mais`, `AiS2`, `UIS`, `AIS*` → `core.ais`; addresses are `String`s |
-| `connection.record(…)`, `pacing.didStart(…)`, `EduPageFlow` (`mutating`) | return the new value: `Recorded(connection, asksUser)`, the next `AISPacing`, `EduPageFlow.Next(flow, requests)`. `MAISTimetableFlow` is a stateful class |
+| `connection.record(…)`, `pacing.didStart(…)`, `EduPageFlow` (`mutating`) | return the new value: `Recorded(connection, asksUser)`, the next `AISPacing`, `EduPageFlow.Next(flow, requests)`. `MAISTimetableFlow`, `MAISStudentFlow` and `MAISStudentAccess` are stateful classes |
+| `SchoolSyncPlanner.plan(…, into: own)`, `.applySchoolSync(…, into: own)` | `SchoolSyncPlanner.planInto(own, …)`, `applySchoolSyncInto(own, …)`: own names, because Kotlin does not ask for `into` and a call without it would mean the connection's own timetable, or `replacing` (which deletes the student's) |
 | `EduPageFlow`, `CalendarLinkGuide`, `DatabaseMutation.applySchoolSync` | `logic.schoolsync` |
 | `URLError` in `CalendarLinkPolicy` | `CalendarLinkPolicy.TransportError` (`tooLarge`, `cancelled`, `other`): the app maps its exceptions to it |
 | `FoundationFileSystem`, `databaseURL` | `DiskFileSystem`, `databaseFile` |
@@ -282,12 +283,16 @@ Differences:
 
 ## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`; `logic.schoolsync`)
 Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte for byte, because backups move between the two.
-`android/golden/school.json` (`run.sh school`) holds snapshots, plans and databases of the Swift engine; `SchoolGoldenTests` runs the same steps.
+`android/golden/school.json` (`run.sh school`) holds snapshots, plans and databases of the Swift engine; `SchoolGoldenTests` runs the same steps. It
+covers the own timetable and the signed-in MAIS pages too, with random rounds (`run.sh school <n> <seed> <file>`).
 - Names from a school keep the file's form of an accent (`cleanAsWritten`), unlike the calendar import above: the IDs are made from these bytes.
   Swift still sees "ň" and "n" + "ˇ" as one text. Here a calendar lesson whose spelling changes between two reads stays the same lesson, but its
   text is written again; two spellings of one name inside one answer are two names.
-- Numbers of a school: Swift's `SchoolNumber` is `swiftDouble` and `roundedInt` here. AIS credits written in hexadecimal ("0x10") are refused here and
-  read as 16 on iOS (`AISDecoding` does not use `SchoolNumber`).
+- Numbers of a school: Swift's `SchoolNumber` is `swiftDouble` and `roundedInt` here.
+- The golden file never damages the signed-in MAIS home page: the Swift core on `main` crashed on a link without an address there (fixed on iOS in
+  b581f24e, `MAISStudentTests.emptyLinksAreNoMenu` here). Add it to `studentScenario` once that commit is on `main`.
+- Into the own timetable: the names of the school and the student are compared without accents and case, so another spelling of an accent is the same
+  subject here too. Only a school's own IDs (`code:…`) are compared by their characters.
 - The app must store `snapshot.keepingUnread(previous)` as the next `previous`, never the bare answer (`CalendarLinkConnection.succeeded` does it itself).
 - The university list is sorted by `java.text.Collator` of the country's language; the golden file compares the order with Foundation's.
 - Answers in UTF-16 are unreadable here (Foundation reads them); no known school system sends them.

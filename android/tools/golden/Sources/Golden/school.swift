@@ -45,6 +45,8 @@ private func tree(_ plan: SchoolSyncPlan) throws -> Object {
         ("deletedExams", plan.deletedExams.map(\.uuidString)),
     ]
     var result = Dictionary(uniqueKeysWithValues: all.filter { !($0.1 as! [Any]).isEmpty })
+    if !plan.subjectMatches.isEmpty { result["subjectMatches"] = plan.subjectMatches.mapValues(\.uuidString) }
+    if !plan.unmatchedSubjects.isEmpty { result["unmatchedSubjects"] = try tree(plan.unmatchedSubjects) }
     result["counts"] = Dictionary(uniqueKeysWithValues: plan.counts.map { ($0.key.rawValue, [$0.value.added, $0.value.changed, $0.value.removed]) })
     return result
 }
@@ -53,7 +55,13 @@ private struct Phone {
     var database = DatabaseMutation.emptyBase
     var clock: HybridLogicalClock
     var previous: SchoolSnapshot?
+    /// Into the own timetable: the kept map, and a copy of the database ("save", "restore").
+    var matches: [String: Subject.ID] = [:]
+    var saved: TabulaDatabase?
 }
+
+private let studentScope = "truni|c1|student"
+private func timetableID(_ text: Any?) -> Timetable.ID { Timetable.ID(UUID(uuidString: text as! String)!) }
 
 /// Runs the steps of one scenario.
 private struct Runner {
@@ -166,14 +174,46 @@ private struct Runner {
             case .calendar: fatalError("no export was asked")
             }
             return out
+        case "own":
+            for (index, item) in (step["timetables"] as! [[String]]).enumerated() {
+                try change(.upsert(Timetable(id: timetableID(item[0]), meta: .created(at: .zero), name: item[1],
+                                             timeStructure: .freeForm(defaultDurationMinutes: 90), sortIndex: index)), phone: id)
+            }
+            for (index, item) in (step["subjects"] as! [[String]]).enumerated() {
+                try change(.upsert(Subject(id: Subject.ID(UUID(uuidString: item[0])!), meta: .created(at: .zero), timetableID: timetableID(item[1]), name: item[2],
+                                           shortName: item[3].isEmpty ? nil : item[3], color: ColorValue(red: 40, green: 90, blue: 160),
+                                           sortIndex: index % 2 == 0 ? index : nil)), phone: id)
+            }
+        case "ownEdit":
+            try ownEdit(step, phone: id)
+        case "into":
+            let snapshot = try (step["snapshot"] as? String).map { try TabulaJSON.makeDecoder().decode(SchoolSnapshot.self, from: Data($0.utf8)) }
+                // Removing the connection with its data.
+                ?? SchoolSnapshot(source: "mais", scope: studentScope, name: "MAIS", subjects: [], grades: SchoolPart(items: []), tasks: SchoolPart(items: []), exams: SchoolPart(items: []))
+            return try applyInto(snapshot, phone: id, today: today, step: step, out: out)
         case "maisStudent":
-            let result = step["kind"] as! String == "grades" ? try MAISStudentReader.grades(fromPage: data("page")!, owner: step["owner"] as! String)
-                : try MAISStudentReader.exams(fromPage: data("page")!, owner: step["owner"] as! String)
-            out["leftOut"] = result.leftOut
-            out["subjects"] = try tree(result.subjects)
-            if let part = result.gradesPart { out["grades"] = try tree(part) }
-            if let part = result.examsPart { out["exams"] = try tree(part) }
-            return out
+            // "pages": "GET path?query" / "POST path a=1" → status, location, body.
+            let pages = step["pages"] as! [String: [Any]], base = "https://student.truni.sk/student/"
+            var flow = MAISStudentFlow(university: MAISUniversity.all.first { $0.id == "truni" }!, owner: step["owner"] as! String, previous: phones[id]!.previous, today: today)
+            var log: [String] = [], result: MAISStudentResult?
+            do {
+                var request = try flow.start()
+                while result == nil {
+                    let key = request.method + " " + request.url.absoluteString.dropFirst(base.count)
+                        + (request.method == "POST" ? " " + request.form.map { $0.name + "=" + $0.value }.joined(separator: "&") : "")
+                    log.append(key)
+                    let page = pages[key] ?? [404, "", ""], location = page[1] as! String
+                    switch try flow.read(MAISResponse(status: page[0] as! Int, url: request.url, location: location.isEmpty ? nil : location, body: Data((page[2] as! String).utf8))) {
+                    case .send(let next): request = next
+                    case .done(let done): result = done
+                    }
+                }
+            } catch { out["flowError"] = name(of: error) }
+            out["log"] = log
+            guard let result else { return out }
+            out["leftOut"] = [result.leftOut, result.withoutLetter, result.waiting]
+            out["texts"] = result.texts.map(\.key)
+            return try applyInto(result.snapshot(scope: studentScope, name: "MAIS"), phone: id, today: today, step: step, out: out)
         case "ais2":
             let university = AISUniversity.named("upjs")!
             let studies = try AiS2.decodeStudies(answer("studies")!)
@@ -246,6 +286,71 @@ private struct Runner {
         phones[phone]!.previous = kept
         try write(phones[phone]!.database, to: &out)
         return out
+    }
+
+    /// Plans and applies `snapshot` into the own timetable "into". "choices": school subject → the n-th live subject of that timetable, -1 = none of
+    /// mine; "corrected": the student chose them just now; "forget": a phone without the kept map.
+    private mutating func applyInto(_ snapshot: SchoolSnapshot, phone: String, today: LocalDate, step: Object, out: Object) throws -> Object {
+        var out = out
+        let own = timetableID(step["into"]), database = phones[phone]!.database, previous = phones[phone]!.previous
+        var matches = step["forget"] == nil ? phones[phone]!.matches : [:]
+        let mine = database.subjects.filter { !$0.isDeleted && $0.timetableID == own }.sorted { $0.id < $1.id }
+        let choices = step["choices"] as? [String: Int] ?? [:]
+        for (external, pick) in choices {
+            matches[external] = pick < 0 || mine.isEmpty ? SchoolSyncPlanner.id("subject", external, source: snapshot.source, scope: snapshot.scope) : mine[pick % mine.count].id
+        }
+        let corrected = step["corrected"] == nil ? [] : Set(choices.keys)
+        out["snapshot"] = try tree(snapshot)
+        out["connected"] = SchoolSyncPlanner.connectedTimetable(previous: previous, current: snapshot, database: database)?.uuidString ?? "-"
+        do {
+            _ = try SchoolSyncPlanner.plan(previous: previous, current: snapshot, database: database, into: own, matches: matches, corrected: corrected, today: today)
+        } catch { out["check"] = name(of: error) }
+        let plan: SchoolSyncPlan
+        do {
+            plan = try SchoolSyncPlanner.plan(previous: previous, current: snapshot, database: database, into: own, matches: matches, corrected: corrected, confirmed: true, today: today)
+        } catch {
+            out["planError"] = name(of: error)
+            return out
+        }
+        out["plan"] = try tree(plan)
+        try change(.applySchoolSync(previous: previous, current: snapshot, into: own, matches: matches, corrected: corrected, confirmed: true, today: today), phone: phone)
+        phones[phone]!.previous = snapshot.keepingUnread(from: previous)
+        phones[phone]!.matches = plan.subjectMatches
+        try write(phones[phone]!.database, to: &out)
+        return out
+    }
+
+    private mutating func change(_ mutation: DatabaseMutation, phone: String) throws {
+        phones[phone]!.database = try mutation.apply(to: phones[phone]!.database, clock: &phones[phone]!.clock, now: now)
+    }
+
+    /// What the student does to the own timetable: the "at"-th live item, or the timetable "id".
+    private mutating func ownEdit(_ step: Object, phone: String) throws {
+        let database = phones[phone]!.database, at = step["at"] as? Int ?? 0
+        func nth<E: SyncEntity>(_ items: [E]) -> E? {
+            let live = items.filter { !$0.isDeleted }.sorted { $0.id < $1.id }
+            return live.isEmpty ? nil : live[at % live.count]
+        }
+        var mutations: [DatabaseMutation] = []
+        switch step["edit"] as! String {
+        case "renameSubject": if var item = nth(database.subjects) { item.name += " (nové)"; mutations = [.upsert(item)] }
+        case "deleteSubject":
+            if let item = nth(database.subjects) { mutations = database.grades.filter { !$0.isDeleted && $0.subjectID == item.id }.map { .delete($0.id) } + [.delete(item.id)] }
+        case "deleteGrade": if let item = nth(database.grades) { mutations = [.delete(item.id)] }
+        case "moveGrade":
+            if var item = nth(database.grades), let subject = nth(database.subjects.filter { $0.timetableID == item.timetableID }) { item.subjectID = subject.id; mutations = [.upsert(item)] }
+        case "editGrade": if var item = nth(database.grades) { item.valueHundredths = 333; mutations = [.upsert(item)] }
+        case "noteTask": if var item = nth(database.tasks) { item.notes = "moja poznámka"; mutations = [.upsert(item)] }
+        case "noteExam": if var item = nth(database.exams) { item.topics = ["moja téma"]; mutations = [.upsert(item)] }
+        case "deleteExam": if let item = nth(database.exams) { mutations = [.delete(item.id)] }
+        case "deleteTimetable": if let delete = TimetableManagement.deleteMutation(timetableID(step["id"]), in: database) { mutations = [delete] }
+        // Only the timetable itself, its subjects and grades stay live rows (another phone's older app, a merge).
+        case "tombstone": mutations = [.delete(timetableID(step["id"]))]
+        case "save": phones[phone]!.saved = database
+        case "restore": if let saved = phones[phone]!.saved { mutations = [.restore(saved, mode: .replace)] }
+        default: fatalError("\(step)")
+        }
+        for mutation in mutations { try change(mutation, phone: phone) }
     }
 
     private func write(_ database: TabulaDatabase, to out: inout Object) throws {
@@ -532,6 +637,135 @@ private struct Maker {
         return runner
     }
 
+    static let codes = ["KX/ALG", "KX/F", "KY/DEJ", "KX/CHE", "KZ/SEM", "KZ/ETI", "KX/NEW"]
+    static let codeNames = ["Algebra", "Fyzika", "Dejiny", "Chemistry", "Seminár", "Etika", "Nový"]
+    static let ownNames = ["Algebra", "algebra", "Álgebra", "Algebra 1 (KX/ALG)", "Fyzika", "Fyzika (KX/F)", "Dejiny", " Dejiny ( )", "Chémia", "Seminár", "Seminár (pondelok)", "Etika", "(KX/CHE)", "Nový)"]
+
+    /// Two own timetables on phones A and B, with subjects named somewhat like the school's.
+    mutating func ownStart(_ runner: inout Runner) throws {
+        let subjects = (1...int(3...9)).map { [subjectID($0), chance(4) ? secondTT : firstTT, pick(Self.ownNames), chance(3) ? pick(Self.codes + ["alg"]) : ""] }
+        try runner.run(["op": "own", "timetables": [[firstTT, "Môj"], [secondTT, "Druhý"]], "subjects": subjects])
+        try runner.run(["op": "merge", "phone": "B", "from": "A"])
+    }
+
+    /// Choices, a phone without its map, sometimes another timetable.
+    mutating func intoOptions(_ step: Object) -> Object {
+        var step = step
+        step["into"] = chance(6) ? secondTT : firstTT
+        if chance(2) { step["choices"] = Dictionary(uniqueKeysWithValues: shuffled(Self.codes).prefix(int(1...2)).map { ("code:" + $0, int(-1...8)) }) }
+        if !chance(3) { step["corrected"] = step["choices"] == nil ? nil : true }
+        if chance(5) { step["forget"] = true }
+        return step
+    }
+
+    mutating func ownEdits(_ runner: inout Runner, phone: String) throws {
+        for _ in 0..<int(0...2) {
+            let edit = pick(["renameSubject", "deleteSubject", "deleteGrade", "moveGrade", "moveGrade", "editGrade", "noteTask", "noteExam", "deleteExam", "save", "restore", "deleteTimetable", "tombstone"])
+            if ["deleteTimetable", "tombstone", "restore"].contains(edit), !chance(3) { continue }
+            try runner.run(["op": "ownEdit", "phone": phone, "edit": edit, "at": int(0...9), "id": chance(2) ? firstTT : secondTT])
+        }
+        if chance(6) {
+            try runner.run(["op": "own", "phone": phone, "timetables": [], "subjects": [[subjectID(int(20...29)), chance(4) ? secondTT : firstTT, pick(Self.ownNames), chance(2) ? pick(Self.codes) : ""]]])
+        }
+    }
+
+    /// Random answers (grades, homework, exams) into the own timetables of two phones that merge, with edits, deletions and removals.
+    mutating func ownScenario() throws -> Runner {
+        var runner = Runner(isFull: false)
+        try ownStart(&runner)
+        var today = LocalDate("2027-01-10")!
+        for _ in 0..<int(3...7) {
+            let phone = pick(["A", "A", "B"]), start = today
+            func codes(_ maker: inout Maker, _ count: ClosedRange<Int>) -> [Int] { (0..<maker.int(count)).map { _ in maker.int(0...(Self.codes.count - 1)) } }
+            let grades = codes(&self, 0...6).map { code in
+                SchoolGrade(externalID: "g\(code)-\(int(1...2))", subjectID: "code:" + Self.codes[code], title: pick(["A", "B"]), valueHundredths: pick([100, 150]), weightHundredths: 300, date: start.adding(days: -int(0...3)))
+            }
+            let tasks = codes(&self, 0...3).map { code in
+                SchoolTask(externalID: "t\(code)", subjectID: chance(5) ? nil : "code:" + Self.codes[code], title: pick(["Úloha", "Projekt"]), kind: .homework, due: chance(4) ? nil : start.adding(days: int(0...9)), notes: chance(2) ? "s. 5" : nil)
+            }
+            let exams = codes(&self, 0...3).map { code in
+                SchoolExam(externalID: "e\(code)", subjectID: chance(5) ? nil : "code:" + Self.codes[code], title: "Skúška", kind: .final, date: start.adding(days: int(0...9)))
+            }
+            let used = Set(grades.map(\.subjectID) + tasks.compactMap(\.subjectID) + exams.compactMap(\.subjectID))
+            let subjects = shuffled(Self.codes.indices.filter { used.contains("code:" + Self.codes[$0]) || chance(6) })
+                .map { SchoolSubject(externalID: "code:" + Self.codes[$0], name: Self.codeNames[$0] + (chance(6) ? " 2" : ""), shortName: chance(6) ? "X" : nil) }
+            let days = LocalDateRange(start: start.adding(days: -3), end: start)
+            let ahead = LocalDateRange(start: start, end: start.adding(days: 60))
+            let snapshot = SchoolSnapshot(source: "mais", scope: studentScope, name: "MAIS", subjects: subjects, grades: chance(6) ? nil : SchoolPart(items: grades, range: chance(3) ? nil : days),
+                                          tasks: chance(4) ? nil : SchoolPart(items: tasks, range: ahead), exams: chance(4) ? nil : SchoolPart(items: exams, range: ahead, dates: chance(4) ? [] : nil))
+            var step: Object = ["op": "into", "phone": phone, "today": today.isoString]
+            if !chance(8) { step["snapshot"] = String(decoding: try TabulaJSON.makeEncoder().encode(snapshot), as: UTF8.self) }
+            step = intoOptions(step)
+            try runner.run(step)
+            if chance(3) { try runner.run(step) }
+            try ownEdits(&runner, phone: phone)
+            if chance(2) { try runner.run(["op": "merge", "phone": phone == "A" ? "B" : "A", "from": phone]) }
+            today = today.adding(days: int(0...3))
+        }
+        return runner
+    }
+
+    /// The signed-in flow over changing pages: terms, grades, details, broken and damaged pages, exams.
+    mutating func studentScenario() throws -> Runner {
+        var runner = Runner(isFull: false)
+        try ownStart(&runner)
+        var today = LocalDate("2027-01-10")!
+        let labels = pick([["2025/2026 ZS", "2025/2026 LS", "2026/2027 ZS", "2026/2027 LS", "2027/2028 ZS"], ["ZS", "LS", "ZS", "LS", "ZS"], ["zimný 2026", "letný 2026", "LS 2027", "ZS 2027", "summer 2028"]])
+        var terms = labels.prefix(int(0...5)).enumerated().map { ["\(5000 + $0.offset)", $0.element] }
+        if chance(2) { terms.reverse() }
+        if chance(5) { terms.append(["", ""]) }
+        let real = terms.filter { !$0[0].isEmpty }.map { $0[0] }, current = real.isEmpty ? "ZS" : pick(real)
+        typealias Row = (term: String, subject: String, credits: String, final: String, id: Int, passed: Bool)
+        func row(_ maker: inout Maker, _ n: Int) -> Row {
+            let code = maker.int(0...(Self.codes.count - 1)), name = Self.codeNames[code]
+            return (real.isEmpty ? current : maker.pick(real), maker.pick(["(KX) \(name) (\(Self.codes[code]))", "(KX) \(name) (\(Self.codes[code]))", "\(name) (\(Self.codes[code]))", "(KX) \(name)", "\(name) (pre \(n)) (\(Self.codes[code]))", "", "(KX)"]),
+                    maker.pick(["6", "5,5", "", "x", "0"]), maker.pick(["A (1.0)", "B (1.5)", "FX (4)", "fx", "", "Z", "E-", "1"]), 9000 + n, maker.chance(2))
+        }
+        let many = chance(6)
+        var rows = (0..<(many ? int(24...34) : int(0...7))).map { row(&self, $0) }
+        for step in 0..<int(2...4) {
+            func grades(_ term: String) -> String {
+                StudentPages.gradesPage(term: term, terms: terms, rows: rows.filter { $0.term == term }.map { StudentPages.row($0.subject, credits: $0.credits, final: $0.final, id: $0.id % 7 == 0 ? nil : $0.id, passed: $0.passed) })
+            }
+            var more: [String: [Any]] = [:]
+            for term in real { more["POST \(StudentPages.grades) t=a&b&oarksId=\(term)"] = [200, "", grades(term)] }
+            for item in rows {
+                let date = pick(["08. 01. 2027", "8.1.2027 10:00", "00. 00. 0000", "2026-12-20", "", "x"])
+                let partials = (0..<int(0...2)).map { [pick(["\($0 + 1)", "", "1"]), pick(["Test", ""]), pick(["A", "C (2)", "18 b", ""]), pick(["12. 11. 2026", ""])] }
+                let finals = (0..<int(0...2)).map { _ in [chance(2) ? item.final : "FX", date] }
+                more[StudentPages.detail + "\(item.id)"] = chance(12) ? [pick([500, 404]), "", ""] : chance(60) ? [pick([403, 503, 302]), "", ""]
+                    : [200, "", chance(6) ? "<div>nič</div>" : StudentPages.detailPage(partials: partials, finals: finals)]
+            }
+            let events = (0..<int(0...4)).map { index -> String in
+                let code = int(0...(Self.codes.count - 1)), day = "202701\(int(10...28))"
+                let times = chance(8) ? pick(["DTSTART;VALUE=DATE:\(day)", "DTSTART:\(day)T230000\r\nDURATION:PT90M", "DURATION:PT90M"]) : "DTSTART:\(day)T\(int(10...15))0000\r\nDURATION:PT90M"
+                return StudentPages.event(chance(12) ? "" : "\(Self.codeNames[code]) (\(Self.codes[code]))" + pick(["", "", " - Skúška"]), times, category: pick(["Termín hodnotenia", "Písomka", ""]))
+            }
+            let phone = step > 0 && chance(3) ? "B" : "A"
+            if phone == "B" { try runner.run(["op": "merge", "phone": "B", "from": "A"]) }
+            var input = intoOptions(["op": "maisStudent", "phone": phone, "today": today.isoString, "owner": "Jana Vzorová", "pages": StudentPages.pages(grades: grades(current), more: more, events: events)])
+            if chance(4) {
+                // One page damaged, or another answer in its place. Not the home page: an empty link address stopped the Swift reader (PORTING.md).
+                var pages = input["pages"] as! [String: [Any]]
+                let key = pick(pages.keys.filter { $0 != StudentPages.home }.sorted())
+                if chance(5) {
+                    pages[key] = pick([[302, "/student/login.mais", ""], [302, "https://evil.example/", ""], [200, "", StudentPages.layout("", name: "Peter Iný")], [200, "", "<h1>Prebieha údržba</h1>"], [200, "", ""]])
+                } else if !(pages[key]![2] as! String).isEmpty {
+                    pages[key]![2] = damaged(["page": pages[key]![2]], "page")["page"]!
+                }
+                input["pages"] = pages
+            }
+            try runner.run(input)
+            try ownEdits(&runner, phone: phone)
+            if phone == "B" { try runner.run(["op": "merge", "phone": "A", "from": "B"]) }
+            if !rows.isEmpty, chance(2) { rows[int(0...(rows.count - 1))].final = pick(["A (1.0)", "C (2)", ""]) }
+            if chance(4), rows.count > 1 { rows.removeLast() }
+            if chance(3) { rows.append(row(&self, 50 + step)) }
+            today = today.adding(days: int(0...9))
+        }
+        return runner
+    }
+
     /// `input` with a few characters of one of its texts changed, removed or added.
     mutating func damaged(_ input: Object, _ key: String) -> Object {
         var input = input, text = Array((input[key] as! String).unicodeScalars)
@@ -572,11 +806,44 @@ private let maisPage = """
 <select name="zvoleneObdobieId"><option value="105" selected>ZS 2026/2027</option><option value="106">LS</option></select><select name="zvolenyStudijnyProgramStudiaId"><option value="777">P</option></select>
 <select name="zvolenyRokStudiaPoradie"><option value="PRVY">Prvý</select><select name="zvoleneSkupinyRozvrhovychJednotiekIds" multiple></select><input type="submit" name="s" value="x"></form></body></html>
 """
-private let studentPage = """
-<p>Prihlásený: <b>Jana Vzorová</b></p><table><tr><th>Kód</th><th>Predmet</th><th>Kredity</th><th>Hodnotenie</th><th>Dátum hodnotenia</th><th>Čas</th><th>Typ</th><th>Miestnosť</th></tr>
-<tr><td>KX/ALG</td><td>Algebra 1</td><td>6</td><td>B (veľmi dobre)</td><td>20.01.2027</td><td>08:30</td><td>Skúška</td><td>A-1</td></tr><tr><td></td><td>Čeština</td><td>5,5</td><td>FX</td><td>21. 1. 2027 9:15</td></tr>
-<tr><td colspan=2>Ďalší</td><td>1</td><td>absolvoval</td><td>neurčený</td></tr><tr><td>KX/ALG</td><td>Algebra 1</td><td>6</td><td>a</td><td>20.01.2027</td></tr></table>
-"""
+/// The signed-in MAIS pages, cut down and invented (MAISStudentTests has the full shape).
+private enum StudentPages {
+    static let home = "GET home.mais?site_preference=normal&lang=sk", grades = "mojePredmetyStudia.mais", detail = "POST hodnoteniePredmetuStudia.mais id="
+    static let exams = "GET termin/mojeTerminy.mais?smi=22", calendar = "POST tlacKalendar.mais "
+
+    static func layout(_ body: String, name: String = "Bc. Jana Vzorová") -> String {
+        #"<html><head><title>MAIS</title></head><body><div><span id="loggedIn">Prihlásený: <strong>\#(name)</strong> (Študent)</span></div><ul><li><a href="/student/mojeStudium.mais?smi=11">Moje štúdium</a></li><li><a href="/student/termin/mojeTerminy.mais;jsessionid=X?x=1&amp;smi=22">Termíny</a></li></ul><div id="content">\#(body)</div></body></html>"#
+    }
+
+    static func row(_ subject: String, credits: String, final: String, id: Int?, passed: Bool) -> String {
+        #"<tr><td><table><tr><td><img src="/img/icon-pr_stud_\#(passed ? "abs" : "zap").gif"></td><td>\#(subject)</td></tr></table></td><td>P</td><td>\#(credits)</td><td title="Neprospel">\#(final)</td><td>"#
+            + (id.map { #"<input type="button" onclick="ukazHodnotenie(\#($0)); return false;">"# } ?? "") + "</td></tr>"
+    }
+
+    /// `terms`: value and label; `term`: the selected one.
+    static func gradesPage(term: String, terms: [[String]], rows: [String]) -> String {
+        layout("<h2>Obdobie: \(term)</h2>" + (terms.isEmpty ? "" : #"<form id="obdobieForm" action="/student/mojePredmetyStudia.mais;jsessionid=Y" method="post"><input type="hidden" name="t" value="a&amp;b"><select name="oarksId">"#
+            + terms.map { #"<option value="\#($0[0])"\#($0[0] == term ? " selected" : "")>\#($0[1])</option>"# }.joined() + "</select></form>")
+            + #"<table class="basic_grid wide"><thead><tr><th>Predmet</th><th>Záv.</th><th title="Kredity">Kr.</th><th>CH</th><th></th></tr></thead><tr><td colspan="5">Povinné predmety</td></tr>"# + rows.joined() + "</table>")
+    }
+
+    /// Partial grades (number, name, grade, date) and final ones (grade, date).
+    static func detailPage(partials: [[String]], finals: [[String]]) -> String {
+        layout(#"<table class="basic_grid"><tr><th>P.č.</th><th>Názov</th><th>Hodn.</th><th>Dátum</th></tr>"# + partials.map { "<tr>" + $0.map { "<td>\($0)</td>" }.joined() + "</tr>" }.joined()
+            + #"</table><table class="basic_grid"><tr><th>Hodn.</th><th>Typ termínu</th><th>Dátum</th></tr>"# + finals.map { "<tr><td>\($0[0])</td><td>Riadny</td><td>\($0[1])</td></tr>" }.joined() + "</table>")
+    }
+
+    static func event(_ summary: String, _ times: String, category: String) -> String {
+        "BEGIN:VEVENT\r\n\(times)\r\nSUMMARY:\(summary)\r\nUID:1\r\nCATEGORIES:\(category)\r\nLOCATION:Hlavná 1\\, Budova A (A-101)\r\nEND:VEVENT"
+    }
+
+    static func pages(grades: String, more: [String: [Any]], events: [String]) -> [String: [Any]] {
+        [home: [200, "", layout("Vitajte")], "GET mojeStudium.mais?smi=11": [302, "/student/mojePredmetyStudia.mais", ""], "GET " + Self.grades: [200, "", grades],
+         exams: [200, "", layout(#"<form action="/student/tlacKalendar.mais"></form>"#)], calendar: [200, "", Maker.calendar(events)]].merging(more) { $1 }
+    }
+}
+private let firstTT = "00000000-0000-4000-8000-00000000000A", secondTT = "00000000-0000-4000-8000-00000000000B"
+private func subjectID(_ n: Int) -> String { "00000000-0000-4000-9000-" + String(format: "%012d", n) }
 private let ais2Input: [String: String] = [
     "op": "ais2", "today": "2026-12-01", "studies": #"[{"id":"101","name":"Informatika","zapisneListy":[{"id":5002,"akRok":"2026/2027"}]}]"#,
     "timetable": #"{"data":[{"den":1,"casOd":"08:00","casDo":"09:30","predmetNazov":"Analýza","predmetSkratka":"MAT","typ":"RSP","miestnostNazov":"A","budovaKod":"F1","vyucujuci":["A. Učiteľ","B. Asistent"],"pravidelnost":"TYZ","datumOd":"22.09.2026","datumDo":"19.12.2026"},{"den":"Streda","casOd":"09:15 - 10:45","casDo":"10:45","predmetNazov":"Analýza","predmetSkratka":"MAT","typ":"RSC"}]}"#,
@@ -593,6 +860,43 @@ private let links = [
     "https://example.org/%7euser/%c3%a9?q=%2f", "https://xn--ilina-tib.sk/a", "https://XN--ILINA-TIB.sk/a", "https://xn--ilina-abc.sk/a", "https://example.org:/a", "https://example.org:0443/a", "https://[::1]/a",
     "https://example.org/a;b=c?d;e", "https://example.org#", "HTTPS://example.org/A", "http://example.org/a", "ftp://example.org/a", "https:///a", "https://user@example.org/a",
 ]
+
+/// Connect into the own timetable, notes, the timetable deleted, connected into another one, a backup restored, the choice corrected, removed.
+private func ownTimetable() throws -> Runner {
+    var runner = Runner(isFull: true)
+    try runner.run(["op": "own", "timetables": [[firstTT, "Môj rozvrh"], [secondTT, "Nový rozvrh"]],
+                    "subjects": [[subjectID(1), firstTT, "Algebra (KX/ALG)", ""], [subjectID(2), firstTT, "Dejiny", "KX/DEJ"], [subjectID(3), secondTT, "fyzika", ""]]])
+    func snapshot(_ value: Int) throws -> String {
+        let day = LocalDate("2027-01-05")!, today = LocalDate("2027-01-10")!
+        let value = SchoolSnapshot(
+            source: "mais", scope: studentScope, name: "MAIS",
+            subjects: [SchoolSubject(externalID: "code:KX/ALG", name: "Algebra 1"), SchoolSubject(externalID: "code:KX/FYZ", name: "Fyzika"), SchoolSubject(externalID: "code:KX/NEW", name: "Nový", shortName: "N")],
+            grades: SchoolPart(items: [SchoolGrade(externalID: "g1", subjectID: "code:KX/ALG", title: "B", valueHundredths: value, weightHundredths: 500, date: day),
+                                       SchoolGrade(externalID: "g2", subjectID: "code:KX/NEW", title: "A", valueHundredths: 100, weightHundredths: 300, date: day)],
+                               range: LocalDateRange(start: day, end: day)),
+            tasks: SchoolPart(items: [SchoolTask(externalID: "t1", subjectID: "code:KX/FYZ", title: "Protokol", kind: .homework, due: today)], range: LocalDateRange(start: today, end: today.adding(days: 60))),
+            exams: SchoolPart(items: [SchoolExam(externalID: "e1", subjectID: "code:KX/ALG", title: "Algebra 1", kind: .final, date: today.adding(days: 10))], range: LocalDateRange(start: today, end: today.adding(days: 730))))
+        return String(decoding: try TabulaJSON.makeEncoder().encode(value), as: UTF8.self)
+    }
+    func into(_ phone: String, _ timetable: String, _ value: Int? = 150, _ more: Object = [:]) throws {
+        var step: Object = ["op": "into", "phone": phone, "today": "2027-01-10", "into": timetable]
+        if let value { step["snapshot"] = try snapshot(value) }
+        try runner.run(step.merging(more) { $1 })
+    }
+    try into("A", firstTT)
+    for edit in ["noteExam", "save"] { try runner.run(["op": "ownEdit", "edit": edit]) }
+    try runner.run(["op": "ownEdit", "edit": "deleteTimetable", "id": firstTT])
+    try into("A", firstTT)
+    try into("A", secondTT)
+    try into("A", secondTT, 200, ["choices": ["code:KX/NEW": 0], "corrected": true])
+    try runner.run(["op": "ownEdit", "edit": "restore"])
+    try into("A", secondTT)
+    try into("A", firstTT, 100)
+    try runner.run(["op": "merge", "phone": "B", "from": "A"])
+    try into("B", firstTT, 100)
+    try into("A", secondTT, nil)
+    return runner
+}
 
 func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     var scenarios: [Object] = []
@@ -637,6 +941,7 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     try exams.run(["op": "calendar", "today": "2027-02-15", "link": link, "ics": Maker.calendar([event("Skúška Algebra", "20270220", "0800", "1000", "")])])
     try exams.run(["op": "calendar", "today": "2027-02-16", "link": link, "ics": Maker.calendar([])])
     add("Calendar that ends with exams", exams)
+    add("Own timetable", try ownTimetable())
     var scopes = Runner(isFull: false)
     for link in links { try scopes.run(["op": "scope", "link": link]) }
     add("Scopes of links", scopes)
@@ -653,7 +958,6 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     var pages = Runner(isFull: false)
     for faculty in ["1", "3", "9"] { try pages.run(["op": "maisPage", "page": maisPage, "faculty": faculty]) }
     try pages.run(["op": "maisPage", "page": maisPage])
-    for kind in ["grades", "exams"] { try pages.run(["op": "maisStudent", "page": studentPage, "owner": "Jana Vzorová", "kind": kind]) }
     add("MAIS pages", pages)
 
     // Numbers no grade or weight can be.
@@ -663,10 +967,15 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
         try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""p_vaha":"40""#, with: #""p_vaha":"\#(number)""#)])
         try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""p_vaha_body":"20""#, with: #""p_vaha_body":"\#(number)""#)])
         try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""data":"13""#, with: #""data":"\#(number)""#)])
-        try numbers.run(["op": "maisStudent", "page": studentPage.replacingOccurrences(of: "<td>5,5</td>", with: "<td>\(number)</td>"), "owner": "Jana Vzorová", "kind": "grades"])
-        // AIS credits in hexadecimal: Swift reads them, Kotlin refuses the answer (PORTING.md).
-        if !number.hasPrefix("0x") { try numbers.run((ais2Input as Object).merging(["grades": #"[{"predmetSkratka":"MAT","kredit":"\#(number)","hodnotenieKod":"B","hodnotenieDatum":"20.01.2027"}]"#, "omit": ["timetable"]]) { $1 }) }
+        try numbers.run((ais2Input as Object).merging(["grades": #"[{"predmetSkratka":"MAT","kredit":"\#(number)","hodnotenieKod":"B","hodnotenieDatum":"20.01.2027"}]"#, "omit": ["timetable"]]) { $1 })
     }
+    var credits = Runner(isFull: false)
+    for number in ["1e300", "-1e300", "nan", "inf", "0x10", "1.", ".5", "+20", "1e2", "-0", "", "7,77", "007", "２0", "99", "0.004", "0,005"] {
+        let row = StudentPages.row("(KX) Algebra 1 (KX/ALG)", credits: number, final: "A (1.0)", id: nil, passed: true)
+        try credits.run(["op": "own", "timetables": [[firstTT, "Môj"]], "subjects": []])
+        try credits.run(["op": "maisStudent", "today": "2027-01-10", "owner": "Jana Vzorová", "into": firstTT, "pages": StudentPages.pages(grades: StudentPages.gradesPage(term: "1", terms: [], rows: [row]), more: [:], events: [])])
+    }
+    add("MAIS credits", credits)
     for number in ["1e300", "-1e300", "1e15", "20.0", "2e1", "-5"] {
         try numbers.run(["op": "edupageGrades", "page": gradesPage.replacingOccurrences(of: #""p_vaha":20"#, with: #""p_vaha":\#(number)"#)])
     }
@@ -684,9 +993,10 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
         add("Random EduPage \(index)", try maker.eduPageScenario())
         add("Random MAIS \(index)", try maker.maisScenario())
         add("Random AIS \(index)", try maker.aisScenario())
+        add("Random MAIS student \(index)", try maker.studentScenario())
+        add("Random own timetable \(index)", try maker.ownScenario())
         // Damaged answers, each on a new phone.
-        for (key, input) in [("page", ["op": "edupageGrades", "page": gradesPage]), ("timetable", ais2Input), ("studies", ais2Input), ("timetable", uisInput), ("dated", uisInput), ("page", ["op": "maisPage", "page": maisPage]),
-                             ("page", ["op": "maisStudent", "page": studentPage, "owner": "Jana Vzorová", "kind": "grades"])] as [(String, Object)] {
+        for (key, input) in [("page", ["op": "edupageGrades", "page": gradesPage]), ("timetable", ais2Input), ("studies", ais2Input), ("timetable", uisInput), ("dated", uisInput), ("page", ["op": "maisPage", "page": maisPage])] as [(String, Object)] {
             var runner = Runner(isFull: false)
             try runner.run(maker.damaged(input, key))
             add("Damaged \(input["op"]!) \(key) \(index)", runner)
