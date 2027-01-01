@@ -16,7 +16,10 @@ sealed class ICSLinkProblem(val rawValue: String) : Exception(rawValue, null, fa
     }
 }
 
-/** The address of a calendar feed. Such links are often private: never log or store one. */
+/**
+ * The address of a calendar feed. Such links are often private: never log one. A one-time import does not keep it; a link kept up to
+ * date is stored only in the app's secret store (docs/specs/CALENDAR_LINKS.md §6).
+ */
 object ICSLink {
     /** The HTTPS address in pasted [text]; `webcal:`, `webcals:`, `http:` and a missing scheme become `https:`. Throws [ICSLinkProblem]. */
     fun url(text: String): String {

@@ -11,8 +11,14 @@ import sk.simondev.tabula.core.share.ShareLimits
 import sk.simondev.tabula.core.share.ShareText
 import sk.simondev.tabula.core.support.*
 
-/** Turns the events of a file into dated occurrences in the timetable's time zone. */
-internal class ICSExpansion(private val file: ICSFile, timeZone: ZoneId, private val period: LocalDateRange, private val languages: List<String>) {
+/**
+ * Turns the events of a file into dated occurrences in the timetable's time zone. [titles]: subject and type already known for a
+ * SUMMARY text (school sync names its events itself).
+ */
+internal class ICSExpansion(
+    private val file: ICSFile, timeZone: ZoneId, private val period: LocalDateRange, private val languages: List<String>,
+    titles: Map<String, Pair<String, LessonType?>> = emptyMap(),
+) {
     private val target = CalendarContext(timeZone, Weekday.monday)
     val occurrences = HashSet<ICSOccurrence>()
     private var allDay = 0
@@ -24,7 +30,7 @@ internal class ICSExpansion(private val file: ICSFile, timeZone: ZoneId, private
     private var convertedZone: String? = null
     private var steps = 0
     private val zones = HashMap<String, CalendarContext?>()
-    private val titles = HashMap<String, Pair<String, LessonType?>>()
+    private val titles = HashMap(titles)
 
     val notices: List<ICSImportNotice>
         get() = listOfNotNull(
@@ -253,13 +259,14 @@ internal class ICSExpansion(private val file: ICSFile, timeZone: ZoneId, private
         }
 
         /** One line within the share limits. NFC, so that equal names are one subject, as Swift strings compare. */
-        fun clean(text: String): String {
-            val short = ShareText.sanitize(text, ShareLimits.maxNotesLength).text
-            val words = short.split(whitespace).filter { it.isNotEmpty() }.joinToString(" ")
-            return ShareText.sanitize(Normalizer.normalize(words, Normalizer.Form.NFC), ShareLimits.maxNameLength).text.trimSpaces()
-        }
+        fun clean(text: String): String = shortened(Normalizer.normalize(words(text), Normalizer.Form.NFC))
 
-        private val whitespace = Regex("[\\s\\p{Z}\\x85]+")
+        /** [clean] that keeps the form of accents as written, as Swift does: school sync hashes these texts into IDs. */
+        fun cleanAsWritten(text: String): String = shortened(words(text))
+
+        private fun words(text: String) = ShareText.sanitize(text, ShareLimits.maxNotesLength).text.collapsed()
+
+        private fun shortened(text: String) = ShareText.sanitize(text, ShareLimits.maxNameLength).text.trimSpaces()
 
         /**
          * Takes the lesson type out of a title: "Physics (Lecture)", "Lecture: Physics", "Fyzika - cvičenie", "VL Analysis",
@@ -293,7 +300,7 @@ internal class ICSExpansion(private val file: ICSFile, timeZone: ZoneId, private
             }
             val words = title.parts(' ')
             if (words.size > 1) {
-                fun isCode(word: String) = word.length <= 4 && word.all(Char::isUpperCase)
+                fun isCode(word: String) = word.characterCount <= 4 && word.characters().all { it[0].isUpperCase() }
                 val last = words.last()
                 val first = words.first()
                 if (last.characterCount > 2 || isCode(last)) type(last)?.let { return result(title.lastIndexOf(last), title.lastIndexOf(last) + last.length, it) }

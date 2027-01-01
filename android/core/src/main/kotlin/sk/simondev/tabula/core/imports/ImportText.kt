@@ -23,7 +23,7 @@ object ImportText {
             }
             Normalizer.normalize(out, Normalizer.Form.NFC)
         }
-        return plain.map { manual[it] ?: it }.joinToString("")
+        return if (plain.none { it in manual }) plain else plain.map { manual[it] ?: it }.joinToString("")
     }
 
     private val manual = mapOf('ł' to 'l', 'đ' to 'd', 'ı' to 'i', 'ø' to 'o')

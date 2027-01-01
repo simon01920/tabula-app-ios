@@ -143,6 +143,10 @@ internal class ICSEvent {
     var uid = ""
     var summary = ""
     var location = ""
+    /** DESCRIPTION; the calendar import ignores it, school sync reads groups and teachers from it. */
+    var description = ""
+    /** CATEGORIES, as written (comma-separated). */
+    var categories = ""
     var isCancelled = false
     var sequence = 0L
     var start: ICSValue? = null
@@ -158,6 +162,22 @@ internal class ICSEvent {
     var hasUnsupported = false
 
     class Extra(val start: ICSValue, val end: ICSValue?, val duration: Long?)
+
+    /** The same dates with another name and no place (school sync). */
+    fun named(summary: String): ICSEvent = ICSEvent().also {
+        it.uid = uid
+        it.summary = summary
+        it.isCancelled = isCancelled
+        it.sequence = sequence
+        it.start = start
+        it.end = end
+        it.duration = duration
+        it.rules += rules
+        it.extra += extra
+        it.excluded += excluded
+        it.replaces = replaces
+        it.hasUnsupported = hasUnsupported
+    }
 }
 
 internal class ICSFile {
@@ -165,6 +185,13 @@ internal class ICSFile {
     val events = ArrayList<ICSEvent>()
     /** TZID → X-LIC-LOCATION of the file's VTIMEZONEs. */
     val zoneLocations = HashMap<String, String>()
+
+    /** The same file with other events. */
+    fun with(events: List<ICSEvent>): ICSFile = ICSFile().also {
+        it.name = name
+        it.zoneLocations += zoneLocations
+        it.events += events
+    }
 }
 
 /** Swift `split(separator:maxSplits: 1)` with exactly two parts. */
@@ -270,6 +297,8 @@ internal class ICSReader private constructor() {
             "UID" -> event.uid = value
             "SUMMARY" -> event.summary = unescaped(value)
             "LOCATION" -> event.location = unescaped(value)
+            "DESCRIPTION" -> event.description = unescaped(value)
+            "CATEGORIES" -> event.categories += (if (event.categories.isEmpty()) "" else ",") + unescaped(value)
             "STATUS" -> event.isCancelled = value.trimSpaces().uppercase() == "CANCELLED"
             "SEQUENCE" -> event.sequence = value.swiftInt() ?: 0
             "DTSTART" -> event.start = date(value)
@@ -302,7 +331,8 @@ internal class ICSReader private constructor() {
         /** Components nest at most this deep (VCALENDAR › VEVENT › VALARM is 3). */
         private const val maxDepth = 8
         private val eventProperties = setOf(
-            "UID", "SUMMARY", "LOCATION", "STATUS", "SEQUENCE", "DTSTART", "DTEND", "DURATION", "RRULE", "RDATE", "EXDATE", "EXRULE", "RECURRENCE-ID",
+            "UID", "SUMMARY", "DESCRIPTION", "CATEGORIES", "LOCATION", "STATUS", "SEQUENCE", "DTSTART", "DTEND", "DURATION",
+            "RRULE", "RDATE", "EXDATE", "EXRULE", "RECURRENCE-ID",
         )
 
         fun read(data: ByteArray): ICSFile {

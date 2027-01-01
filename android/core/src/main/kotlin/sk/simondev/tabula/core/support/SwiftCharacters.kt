@@ -47,3 +47,40 @@ fun String.parts(separator: Char): List<String> = split(separator).filter { it.i
 
 /** Swift `Int(text)` for unsigned text: ASCII digits only (`toIntOrNull` also reads other digits). */
 fun String.asciiInt(): Int? = if (all { it in '0'..'9' }) toIntOrNull() else null
+
+/** Swift `Character.isLetter`, `isNumber`, `isWhitespace` of the character starting with [scalar]. (`isNumber` leaves out the Chinese numerals.) */
+fun isLetter(scalar: Int): Boolean = Character.isAlphabetic(scalar)
+fun isNumber(scalar: Int): Boolean = when (Character.getType(scalar).toByte()) {
+    Character.DECIMAL_DIGIT_NUMBER, Character.LETTER_NUMBER, Character.OTHER_NUMBER -> true
+    else -> false
+}
+fun isWhitespace(scalar: Int): Boolean = Character.isSpaceChar(scalar) || scalar in 9..13 || scalar == 0x85
+
+/** Swift `split(whereSeparator:)` by character, in one pass: a combining mark belongs to the character before it. */
+inline fun String.partsWhere(isSeparator: (Int) -> Boolean): List<String> {
+    val result = ArrayList<String>()
+    var start = 0
+    var index = 0
+    var wasSeparator = true
+    while (index <= length) {
+        val scalar = if (index < length) codePointAt(index) else -1
+        val separates = scalar < 0 || if (index > 0 && isExtending(scalar)) wasSeparator else isSeparator(scalar)
+        if (separates) {
+            if (!wasSeparator) result.add(substring(start, index))
+        } else if (wasSeparator) {
+            start = index
+        }
+        wasSeparator = separates
+        index += if (scalar < 0) 1 else Character.charCount(scalar)
+    }
+    return result
+}
+
+@PublishedApi
+internal fun isExtending(scalar: Int): Boolean = scalar >= 0x300 && when (Character.getType(scalar).toByte()) {
+    Character.NON_SPACING_MARK, Character.ENCLOSING_MARK, Character.COMBINING_SPACING_MARK -> true
+    else -> scalar == 0x200D
+}
+
+/** White space runs (also no-break spaces and line breaks) as one space, trimmed. */
+fun String.collapsed(): String = partsWhere(::isWhitespace).joinToString(" ")

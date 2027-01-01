@@ -44,15 +44,18 @@ object TabulaJSON {
     /** The tree of [data] with the leniency of Foundation's decoder: the first of duplicate keys wins, trailing commas pass. */
     fun parse(data: ByteArray): JSONValue = parse(data, strict = false)
 
-    /** [strict]: the rules of iOS `SyncJSONParser` (the last duplicate key wins, no trailing commas). */
-    internal fun parse(data: ByteArray, strict: Boolean): JSONValue {
+    /**
+     * [strict]: the rules of iOS `SyncJSONParser` (the last duplicate key wins, no trailing commas). [lastKeyWins] alone: `JSONSerialization`.
+     * [keepsNumberForm]: as `SyncJSONParser`, "5.0" and "1e3" stay `Real`, and forms like "007" or ".5" are numbers.
+     */
+    internal fun parse(data: ByteArray, strict: Boolean, lastKeyWins: Boolean = strict, keepsNumberForm: Boolean = false): JSONValue {
         checkNestingDepth(data)
         val text = try {
             Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(data)).toString()
         } catch (_: CharacterCodingException) {
             throw DecodingError("Invalid UTF-8")
         }
-        return Parser(text, strict).document()
+        return Parser(text, strict, lastKeyWins, keepsNumberForm).document()
     }
 
     // Dates
@@ -197,7 +200,9 @@ object TabulaJSON {
 
     // Parser
 
-    private class Parser(private val text: String, private val strict: Boolean) {
+    private class Parser(
+        private val text: String, private val strict: Boolean, private val lastKeyWins: Boolean, private val keepsNumberForm: Boolean,
+    ) {
         private var index = 0
 
         fun document(): JSONValue {
@@ -257,7 +262,7 @@ object TabulaJSON {
                 index += 1
                 skipWhitespace()
                 val value = value()
-                if (strict || key !in members) members[key] = value
+                if (lastKeyWins || key !in members) members[key] = value
             } while (continues('}'))
             return JSONValue.Object(members)
         }
@@ -334,6 +339,12 @@ object TabulaJSON {
 
         private fun number(): JSONValue {
             val start = index
+            if (keepsNumberForm) {
+                while (index < text.length && (text[index] in '0'..'9' || text[index] in ".eE+-")) index += 1
+                val token = text.substring(start, index)
+                if (token.removePrefix("-").all { it in '0'..'9' }) token.toLongOrNull()?.let { return JSONValue.Integer(it) }
+                return JSONValue.Real(token.swiftDouble() ?: fail("invalid number"))
+            }
             if (peek() == '-') index += 1
             val leadingZero = peek() == '0'
             if (digits() > 1 && leadingZero) fail("leading zero")
