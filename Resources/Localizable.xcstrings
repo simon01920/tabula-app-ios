@@ -53467,6 +53467,90 @@
         }
       }
     },
+    "edupage.lookup.found.unconfirmed" : {
+      "comment" : "EduPage school page: small line under a found EduPage address that was only seen on the school's website and that EduPage did not confirm.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nalezeno na webu školy; zkontrolujte, že je to vaše škola."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf der Website der Schule gefunden; prüfe, ob es deine Schule ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found on the school's website; check that it is your school."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trouvé sur le site de l’école ; vérifiez qu’il s’agit bien de votre école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola weboldalán találtuk; ellenőrizd, hogy a te iskolád-e."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校のウェブサイトで見つかりました。あなたの学校か確認してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Znaleziono na stronie szkoły; sprawdź, czy to Twoja szkoła."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Găsit pe site-ul școlii; verifică dacă este școala ta."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nájdené na webe školy; skontrolujte, že je to vaša škola."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пронађено на сајту школе; проверите да ли је то ваша школа."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pronađeno na sajtu škole; proverite da li je to vaša škola."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Знайдено на сайті закладу; перевірте, що це ваш заклад."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在学校网站上找到；请确认这是你的学校。"
+          }
+        }
+      }
+    },
     "edupage.lookup.none" : {
       "comment" : "EduPage school page: no EduPage address was found from the typed website; the two ways out.",
       "extractionState" : "manual",

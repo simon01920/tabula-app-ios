@@ -20,6 +20,8 @@ public struct EduPageConnecting: Sendable {
     /// The school's own website was typed: the EduPage names found from it (`[]` = none). The page shows them; the user picks
     /// one (`choose`), so nothing is sent to a school the user did not confirm.
     public private(set) var found: [EduPageSchool]?
+    /// The only name on the website, not confirmed by EduPage: the row asks the user to check it is their school.
+    public private(set) var foundUnconfirmed = false
     /// "Stay signed in": the name and password stay (for `takeLogin()`) after the sign-in; otherwise they go as soon as the
     /// sign-in no longer needs them (after the login, or after the second factor's web login).
     public var keepsLogin = false
@@ -77,7 +79,10 @@ public struct EduPageConnecting: Sendable {
     }
 
     /// The user picked a found name on the sign-in page (the field now holds it).
-    public mutating func clearFound() { found = nil }
+    public mutating func clearFound() {
+        found = nil
+        foundUnconfirmed = false
+    }
 
     /// A found (or typed) EduPage name confirmed by the user: on to its timetable.
     public mutating func choose(_ school: EduPageSchool, today: LocalDate) async throws {
@@ -89,11 +94,13 @@ public struct EduPageConnecting: Sendable {
     /// when it did.
     mutating func lookUpWebsite() async throws -> Bool {
         found = nil
+        foundUnconfirmed = false
         guard (try? EduPageSchool(input: flow.schoolInput)) == nil, let site = EduPageSiteLookup.site(flow.schoolInput) else { return false }
-        var result: [EduPageSchool]?
+        var result: (schools: [EduPageSchool], confirmed: Bool)?
         let failure = try await Self.catching { result = try await EduPageSiteLookup.find(site, wire: wire) }
         note(failure)
-        found = result
+        found = result?.schools
+        foundUnconfirmed = result.map { !$0.confirmed && !$0.schools.isEmpty } ?? false
         return true
     }
 

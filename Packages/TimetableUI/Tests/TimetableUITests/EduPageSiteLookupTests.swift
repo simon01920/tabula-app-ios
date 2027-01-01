@@ -71,7 +71,7 @@ struct EduPageSiteLookupTests {
         let wire = SiteWire { host, path in
             host == "skolka.edupage.org" && path == "/" ? EduPageAnswer(status: 302, location: "https://www.skolka.sk/") : EduPageAnswer(status: 404)
         }
-        let found = try await EduPageSiteLookup.find(EduPageSiteLookup.site("skolka.sk")!, wire: wire)
+        let found = try await EduPageSiteLookup.find(EduPageSiteLookup.site("skolka.sk")!, wire: wire).schools
         #expect(found.map(\.subdomain) == ["skolka"] && wire.requests.count == 1)
         #expect(wire.requests.allSatisfy { $0.method == "GET" && $0.body == nil && $0.headers.isEmpty && $0.url.scheme == "https" })
     }
@@ -85,16 +85,16 @@ struct EduPageSiteLookupTests {
             default: EduPageAnswer(status: 404)
             }
         }
-        let found = try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skupina.sk")!, wire: two)
+        let found = try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skupina.sk")!, wire: two).schools
         #expect(found.map(\.subdomain) == ["prva", "druha"])
         let one = SiteWire { host, path in
             host == "www.jedna.sk" ? page(#"<a href="https://inemeno.edupage.org">Rozvrh</a>"#) : EduPageAnswer(status: 404)
         }
-        #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.jedna.sk")!, wire: one).map(\.subdomain) == ["inemeno"])
+        #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.jedna.sk")!, wire: one).schools.map(\.subdomain) == ["inemeno"])
         let unconfirmed = SiteWire { host, _ in
             host == "www.dve.sk" ? page("a.edupage.org b.edupage.org") : EduPageAnswer(status: 404)
         }
-        #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.dve.sk")!, wire: unconfirmed).isEmpty)
+        #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.dve.sk")!, wire: unconfirmed).schools.isEmpty)
     }
 
     /// Redirects of the school's site: https public hosts only, at most three; anything else reads as "no page".
@@ -104,10 +104,10 @@ struct EduPageSiteLookupTests {
                 host.hasSuffix(".edupage.org") ? EduPageAnswer(status: 404)
                     : (host == "www.skolka.sk" ? EduPageAnswer(status: 302, location: location) : page("evil.edupage.org"))
             }
-            #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: wire).isEmpty, "\(location)")
+            #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: wire).schools.isEmpty, "\(location)")
         }
         let loop = SiteWire { host, _ in host.hasSuffix(".edupage.org") ? EduPageAnswer(status: 404) : EduPageAnswer(status: 302, location: "/again") }
-        #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: loop).isEmpty)
+        #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: loop).schools.isEmpty)
         #expect(loop.requests.filter { !($0.url.host ?? "").hasSuffix(".edupage.org") }.count == 4)
         let offline = SiteWire { host, _ in
             if host.hasSuffix(".edupage.org") { return EduPageAnswer(status: 404) }
@@ -156,5 +156,82 @@ struct EduPageSiteLookupTests {
         try await steps.openSchool(today: today)
         #expect(steps.flow.step == .signInRequired && steps.error == nil)
         #expect(wire.requests.allSatisfy { $0.url.host == "skolka.edupage.org" } && !wire.requests.contains { $0.url.path == "/" })
+    }
+
+    /// The second review round: a hostile page is scanned in linear time and at most about 200 hits; the lookup can be
+    /// cancelled and ends after its overall limit.
+    @Test func hostilePagesAreFastAndBounded() async throws {
+        let junk = Data(String(repeating: "www.edupage.org ", count: EduPageSiteLookup.maxBytes / 16).utf8)
+        let clock = ContinuousClock()
+        var start = clock.now
+        #expect(EduPageSiteLookup.names(inPage: junk).isEmpty)
+        #expect(clock.now - start < .seconds(1), "scan took \(clock.now - start)")
+        let plain = Data(repeating: UInt8(ascii: "a"), count: EduPageSiteLookup.maxBytes)
+        start = clock.now
+        #expect(EduPageSiteLookup.names(inPage: plain).isEmpty)
+        #expect(clock.now - start < .seconds(1), "plain scan took \(clock.now - start)")
+        // A name after the first 200 hits is not reached.
+        let late = String(repeating: "www.edupage.org ", count: 250) + "late.edupage.org"
+        #expect(EduPageSiteLookup.names(inPage: Data(late.utf8)).isEmpty)
+        #expect(EduPageSiteLookup.names(inPage: Data((String(repeating: "www.edupage.org ", count: 150) + "late.edupage.org").utf8)) == ["late"])
+        // The overall limit: a site that never answers ends as "cannot reach".
+        start = clock.now
+        await #expect(throws: EduPageError.unreachable) {
+            try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: SleepingWire(), limit: .milliseconds(200))
+        }
+        #expect(clock.now - start < .seconds(2))
+        // Cancelled: no result.
+        let task = Task { try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: SleepingWire()) }
+        task.cancel()
+        await #expect(throws: CancellationError.self) { try await task.value }
+    }
+
+    /// The school's site redirects only within its own domain (with or without www); a redirect to `<name>.edupage.org`
+    /// names the school and is not followed. RISKS #138: a public name may still point to a private address.
+    @Test func homePageRedirectsStayOnTheSite() async throws {
+        let within = SiteWire { host, path in
+            switch (host, path) {
+            case ("skolka.sk", "/"): EduPageAnswer(status: 301, location: "https://www.skolka.sk/home")
+            case ("www.skolka.sk", "/home"): page("inemeno.edupage.org")
+            default: EduPageAnswer(status: 404)
+            }
+        }
+        #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("skolka.sk")!, wire: within).schools.map(\.subdomain) == ["inemeno"])
+        for location in ["https://192.168.1.1.nip.io/", "https://other.sk/", "https://sub.skolka.sk/"] {
+            let away = SiteWire { host, _ in
+                host == "www.skolka.sk" ? EduPageAnswer(status: 302, location: location) : page("evil.edupage.org")
+            }
+            #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: away).schools.isEmpty, "\(location)")
+            #expect(away.requests.allSatisfy { $0.url.host == "www.skolka.sk" || ($0.url.host ?? "").hasSuffix(".edupage.org") })
+        }
+        let toEduPage = SiteWire { host, _ in
+            host == "www.skolka.sk" ? EduPageAnswer(status: 302, location: "https://inemeno.edupage.org/") : EduPageAnswer(status: 404)
+        }
+        let found = try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: toEduPage)
+        #expect(found.schools.map(\.subdomain) == ["inemeno"] && !found.confirmed)
+        #expect(!toEduPage.requests.contains { $0.url.host == "inemeno.edupage.org" && $0.url.path != "/" })
+    }
+
+    /// A single name found on the page that EduPage does not confirm is offered, but marked as not confirmed.
+    @Test func unconfirmedNameIsMarked() async throws {
+        let one = SiteWire { host, _ in host == "www.jedna.sk" ? page("inemeno.edupage.org") : EduPageAnswer(status: 404) }
+        let found = try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.jedna.sk")!, wire: one)
+        #expect(found.schools.map(\.subdomain) == ["inemeno"] && !found.confirmed)
+        let sure = SiteWire { host, path in
+            host == "skolka.edupage.org" && path == "/" ? EduPageAnswer(status: 302, location: "https://www.skolka.sk/") : EduPageAnswer(status: 404)
+        }
+        #expect(try await EduPageSiteLookup.find(EduPageSiteLookup.site("skolka.sk")!, wire: sure).confirmed)
+        var steps = EduPageConnecting(wire: one, pause: .zero)
+        steps.flow.schoolInput = "www.jedna.sk"
+        try await steps.openSchool(today: today)
+        #expect(steps.found?.map(\.subdomain) == ["inemeno"] && steps.foundUnconfirmed)
+    }
+}
+
+/// Never answers (until cancelled).
+private struct SleepingWire: EduPageWire {
+    func send(_ request: EduPageWireRequest, maxBytes: Int) async throws -> EduPageAnswer {
+        try await Task.sleep(for: .seconds(60))
+        return EduPageAnswer(status: 404)
     }
 }
