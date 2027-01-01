@@ -22,6 +22,8 @@ import sk.simondev.tabula.logic.reminders.ReminderUIKeys
 import sk.simondev.tabula.logic.schoolsync.CalendarLinkGuide
 import sk.simondev.tabula.logic.schoolsync.EduPageConnection
 import sk.simondev.tabula.logic.schoolsync.EduPageFlow
+import sk.simondev.tabula.logic.schoolsync.AISPart
+import sk.simondev.tabula.logic.schoolsync.AISProblem
 import sk.simondev.tabula.logic.schoolsync.MAISConnection
 import sk.simondev.tabula.logic.schoolsync.MAISProblem
 import sk.simondev.tabula.logic.settings.ProfileChoices
@@ -100,6 +102,7 @@ object DynamicL10nKeys {
             EduPageConnection.Problem.entries.map { it.l10nKey }, EduPageFlow.Part.entries.map { it.l10nKey },
             CalendarLinkGuide.allL10nKeys, CalendarLinkProblem.entries.map { it.l10nKey }, ICSSchoolCalendar.allL10nKeys, // CALENDAR_LINKS
             MAISL10n.allKeys, MAISProblem.entries.map { it.l10nKey }, MAISConnection.Part.entries.map { it.l10nKey }, // SCHOOL_SYNC_MAIS
+            AISProblem.entries.map { it.l10nKey }, AISPart.entries.map { it.l10nKey }, CalendarLinkGuide.offerKeys, // SCHOOL_SYNC_AIS
             listOf(StoreProblem.Unrecoverable, StoreProblem.NewerVersion(0), StoreProblem.Other("")).flatMap { listOf(it.titleKey, it.messageKey) },
         ).flatten().distinct().sorted()
 

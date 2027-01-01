@@ -35,8 +35,11 @@ class EduPageWireRequest internal constructor(
     override fun toString(): String = "$method ${url.substringAfter("://").substringBefore('?').let { "/" + it.substringAfter('/', "") }}"
 }
 
-/** What the wire got back. [cookies]: the `Set-Cookie` values for the requested host, by name. */
-class EduPageAnswer(val status: Int, val location: String? = null, val cookies: Map<String, EduPageSecret> = emptyMap(), val body: ByteArray = ByteArray(0))
+/** What the wire got back. [cookies]: the `Set-Cookie` values for the requested host, by name. [headers]: the other response headers. Prints nothing of them. */
+class EduPageAnswer(
+    val status: Int, val location: String? = null, val cookies: Map<String, EduPageSecret> = emptyMap(), val body: ByteArray = ByteArray(0),
+    val headers: Map<String, String> = emptyMap(),
+)
 
 /** Sends bytes and nothing else. Throws [HttpsFetch.TooLarge] for a body over `maxBytes`, another [IOException] for every other failure. */
 fun interface EduPageWire {
@@ -66,6 +69,7 @@ class EduPageHttpsWire(private val allowsThisDevice: Boolean = false, private va
         EduPageAnswer(
             status, connection.getHeaderField("Location"),
             cookies.filter { it.isFor(host) }.associate { it.name to EduPageSecret(it.value) }, body,
+            connection.headerFields.filterKeys { it != null && !it.equals("Set-Cookie", ignoreCase = true) }.mapValues { it.value.last() },
         )
     }
 

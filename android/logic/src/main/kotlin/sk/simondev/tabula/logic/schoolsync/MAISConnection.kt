@@ -179,20 +179,20 @@ sealed interface MAISSubjectChoice {
     data object Skip : MAISSubjectChoice
 
     companion object {
-        private fun made(external: String, scope: String): EntityID<Subject> = SchoolSyncPlanner.id("subject", external, MAISConnection.source, scope)
+        private fun made(external: String, scope: String, source: String): EntityID<Subject> = SchoolSyncPlanner.id("subject", external, source, scope)
 
         /** The page's start: the matches kept (or planned), the skipped subjects. */
-        fun initial(matches: Map<String, EntityID<Subject>>, skipped: Set<String>, scope: String): Map<String, MAISSubjectChoice> =
-            matches.mapValues { (external, subject) -> if (subject == made(external, scope)) New else Mine(subject) } + skipped.associateWith { Skip }
+        fun initial(matches: Map<String, EntityID<Subject>>, skipped: Set<String>, scope: String, source: String = MAISConnection.source): Map<String, MAISSubjectChoice> =
+            matches.mapValues { (external, subject) -> if (subject == made(external, scope, source)) New else Mine(subject) } + skipped.associateWith { Skip }
 
         /**
          * For the planner's `matches`: a subject of the student's, or the derived ID for "Add as New", so the planner never matches that one automatically
          * again.
          */
-        fun matches(choices: Map<String, MAISSubjectChoice>, scope: String): Map<String, EntityID<Subject>> = buildMap {
+        fun matches(choices: Map<String, MAISSubjectChoice>, scope: String, source: String = MAISConnection.source): Map<String, EntityID<Subject>> = buildMap {
             for ((external, choice) in choices) when (choice) {
                 is Mine -> put(external, choice.id)
-                New -> put(external, made(external, scope))
+                New -> put(external, made(external, scope, source))
                 Skip -> {}
             }
         }
@@ -204,8 +204,10 @@ sealed interface MAISSubjectChoice {
         fun skipped(choices: Map<String, MAISSubjectChoice>): Set<String> = choices.filterValues { it == Skip }.keys
 
         /** The student's live subjects of [timetable] to choose from, without the ones this sync made itself (derived IDs of [school]). */
-        fun ownSubjects(database: TabulaDatabase?, timetable: EntityID<Timetable>, school: List<SchoolSubject>, scope: String): List<Subject> {
-            val made = school.mapTo(HashSet()) { made(it.externalID, scope) }
+        fun ownSubjects(
+            database: TabulaDatabase?, timetable: EntityID<Timetable>, school: List<SchoolSubject>, scope: String, source: String = MAISConnection.source,
+        ): List<Subject> {
+            val made = school.mapTo(HashSet()) { made(it.externalID, scope, source) }
             return database?.subjects.orEmpty().filter { it.timetableID == timetable && !it.isDeleted && it.id !in made }
                 .sortedWith { a, b -> compareNumeric(a.name, b.name, ignoreCase = true) }
         }

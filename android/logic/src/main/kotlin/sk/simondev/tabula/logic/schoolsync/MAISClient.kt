@@ -120,8 +120,11 @@ object MAISSignInPolicy {
         signInElsewhere,
     }
 
-    fun navigation(to: String?, isMainFrame: Boolean, isLinkTap: Boolean, university: MAISUniversity): Navigation {
-        if (allows(to, university)) return Navigation.allow
+    fun navigation(to: String?, isMainFrame: Boolean, isLinkTap: Boolean, university: MAISUniversity): Navigation =
+        navigation(to, allows(to, university), isMainFrame, isLinkTap)
+
+    internal fun navigation(to: String?, isAllowed: Boolean, isMainFrame: Boolean, isLinkTap: Boolean): Navigation {
+        if (isAllowed) return Navigation.allow
         val scheme = to?.substringBefore(':')?.lowercase()
         if (!isMainFrame || scheme != "https" && scheme != "http") return Navigation.ignore
         return if (isLinkTap) Navigation.linkElsewhere else Navigation.signInElsewhere
@@ -150,6 +153,10 @@ object MAISSignInPolicy {
         }.map { it.value }.distinct().singleOrNull()?.let(::EduPageSecret)
     }
 
+    /** The values of the cookie [name] in "name=value; …". */
+    internal fun values(name: String, cookies: String?): List<String> =
+        cookies.orEmpty().split(';').map { it.trim() }.filter { it.substringBefore('=') == name }.map { it.substringAfter('=', "") }
+
     /**
      * The session cookies of Android's store, which only answers "name=value; …" for an address ([store]; it sends nothing). Those of the student address fit its
      * host and path. One that a subdomain would get too has a `Domain`, one that plain http would get is not `Secure`: [session] refuses both.
@@ -157,8 +164,7 @@ object MAISSignInPolicy {
     fun cookies(university: MAISUniversity, store: (address: String) -> String?): List<Cookie> {
         val host = university.student?.let(MAISUniversity::parse)?.host ?: return emptyList()
         val path = studentPath(university)
-        fun values(address: String) = store(address).orEmpty().split(';').map { it.trim() }
-            .filter { it.substringBefore('=') == MAISClient.sessionCookie }.map { it.substringAfter('=', "") }
+        fun values(address: String) = values(MAISClient.sessionCookie, store(address))
         val shared = values("https://tabula-check.$host$path")
         val plain = values("http://$host$path")
         return values("https://$host$path").map { Cookie(MAISClient.sessionCookie, it, if (it in shared) ".$host" else host, path, isSecure = it !in plain) }

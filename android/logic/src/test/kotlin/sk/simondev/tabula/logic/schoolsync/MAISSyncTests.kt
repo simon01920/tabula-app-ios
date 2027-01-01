@@ -221,6 +221,18 @@ class MAISSyncTests {
         expectNoLeak(phone)
     }
 
+    /** A much smaller answer right after signing in: the session works, so "sign in again" goes and only the question stays. */
+    @Test fun signingInWithAQuestionIsNoEndedSession() = runBlocking<Unit> {
+        val phone = Phone()
+        phone.special = { if (it.isGrades) answer(more(it, phone)) else null }
+        phone.sync.connectStudent(phone.studentSheet(stays = true, own)) shouldBe null
+        phone.special = { null }
+        phone.goodSession = "CANARY-session-2"
+        phone.sync.refresh(manual = true) shouldBe "mais.error.sessionExpired"
+        phone.sync.signedInAgain(EduPageSecret("CANARY-session-2")) shouldBe null
+        expect(phone.sync.pending.value is MAISSync.Pending.OfStudent && phone.student.status.problem == null && phone.grades.size == 9)
+    }
+
     @Test fun anotherPersonsSessionIsDropped() {
         val phone = Phone()
         phone.connectStudent(stays = true)
@@ -390,6 +402,14 @@ class MAISSyncTests {
         phone.apply(DatabaseMutation.applySchoolSyncInto(school, null, other.snapshot, confirmed = true, today = phone.today))
         phone.sync.refresh(manual = true) shouldBe "schoolSync.error.timetableDeleted"
         phone.sync.elsewhere.value shouldBe school
+        // After a restart the way out is found again from the last answer, when the page opens.
+        kit.database = phone.database!!
+        Phone().run {
+            sync.refresh(manual = false)
+            expect(sync.elsewhere.value == null && student.status.problem == MAISProblem.timetableDeleted)
+            sync.locateElsewhere()
+            sync.elsewhere.value shouldBe school
+        }
         phone.wire.requests.clear()
         phone.sync.keepSyncing(school) shouldBe null
         expect(phone.student.into == school && phone.student.status.problem == null && phone.sync.elsewhere.value == null)

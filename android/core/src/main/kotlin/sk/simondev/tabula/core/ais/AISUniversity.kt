@@ -78,6 +78,9 @@ data class AISUniversity internal constructor(
             AISUniversity("paneurouni", "Paneurópska vysoká škola", AISProduct.uis, "is.paneurouni.com"),
         )
 
+        /** A university that does not exist, for tests and the screenshots of debug builds (release builds do not contain one). */
+        fun madeUp(id: String, name: String, product: AISProduct, host: String) = AISUniversity(id, name, product, host)
+
         /** The university with this [id]. */
         fun named(id: String): AISUniversity? = all.firstOrNull { it.id == id }
     }

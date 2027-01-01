@@ -3,6 +3,8 @@ package sk.simondev.tabula.logic.schoolsync
 import java.text.Collator
 import java.util.Locale
 import sk.simondev.tabula.core.imports.ImportText
+import sk.simondev.tabula.core.ais.AISProduct
+import sk.simondev.tabula.core.ais.AISUniversity
 import sk.simondev.tabula.core.mais.MAISUniversity
 import sk.simondev.tabula.core.support.parts
 
@@ -52,16 +54,34 @@ data class CalendarLinkGuide private constructor(
 
     /**
      * A university Tabula connects to itself (no calendar link needed): listed by name beside the guides; its row opens that connection with the university
-     * chosen. Today MAIS.
+     * chosen: MAIS, and AiS2 and UIS (one "AIS" connection; the student never picks the product).
      */
-    data class Connector(val university: MAISUniversity) {
+    sealed interface Connector {
+        val id: String
+        val name: String
         /** What it offers, in one short line. */
-        val offerKey: String get() = offerKey(university)
+        val offerKey: String
+
+        data class OfMAIS(val university: MAISUniversity) : Connector {
+            override val id get() = "mais|" + university.id
+            override val name get() = university.name
+            override val offerKey get() = offerKey(university)
+        }
+
+        data class OfAIS(val university: AISUniversity) : Connector {
+            override val id get() = "ais|" + university.id
+            override val name get() = university.name
+            override val offerKey get() = offerKey(university)
+        }
     }
 
     companion object {
         fun offerKey(university: MAISUniversity): String =
             if (!university.hasPublicTimetable) "mais.offer.grades" else if (university.student != null) "mais.offer.both" else "mais.offer.timetable"
+
+        fun offerKey(university: AISUniversity): String = if (university.product == AISProduct.uis) "ais.offer.uis" else "ais.offer.ais2"
+
+        val offerKeys: List<String> = listOf("mais.offer.grades", "mais.offer.both", "mais.offer.timetable", "ais.offer.uis", "ais.offer.ais2")
 
         /** The universities of [country] by name; with a [query] those with every word of it in their name, abbreviation or system (case and accents ignored). */
         fun universities(country: Country, query: String = ""): List<University> {
@@ -80,9 +100,12 @@ data class CalendarLinkGuide private constructor(
         fun connectors(country: Country, query: String = ""): List<Connector> {
             val words = ImportText.fold(query).parts(' ')
             val names = Collator.getInstance(Locale.forLanguageTag("sk")).apply { strength = Collator.SECONDARY }
-            return if (country != Country.sk) emptyList() else MAISUniversity.all.filter { it.student != null || it.hasPublicTimetable }.map(::Connector)
-                .filter { connector -> ImportText.fold(connector.university.name + " MAIS").let { text -> words.all { it in text } } }
-                .sortedWith { a, b -> names.compare(a.university.name, b.university.name) }
+            if (country != Country.sk) return emptyList()
+            // Every AiS2 and UIS university, also those whose address did not answer when checked (their page says so).
+            val all = MAISUniversity.all.filter { it.student != null || it.hasPublicTimetable }.map { Connector.OfMAIS(it) to " MAIS" } +
+                AISUniversity.all.map { Connector.OfAIS(it) to " AIS" }
+            return all.filter { (connector, system) -> ImportText.fold(connector.name + system).let { text -> words.all { it in text } } }.map { it.first }
+                .sortedWith { a, b -> names.compare(a.name, b.name) }
         }
 
         val allL10nKeys: List<String> get() = all.flatMap { it.stepKeys + listOfNotNull(it.noteKey) }

@@ -313,8 +313,9 @@ class MAISSync(
             }
             CalendarLinkApply.suspicious -> {
                 pendingFlow.value = Pending.OfStudent(result.snapshot)
-                persist(now.copy(status = now.status.copy(lastAttempt = host.now)))
-                now.status.problem?.l10nKey
+                // The session worked: an ended one is no problem any more (Sign In would start again and again).
+                persist(now.copy(status = now.status.copy(lastAttempt = host.now, failures = 0, problem = null)))
+                null
             }
             CalendarLinkApply.timetableDeleted, CalendarLinkApply.refused -> failed(now, applied.problem)
         }
@@ -395,6 +396,14 @@ class MAISSync(
         val student = connectionFlow.value.student
         if (student != null && student.into != into) persist(student.copy(into = into, status = student.status.copy(problem = null)))
         refreshStudent(manual = true)
+    }
+
+    /** After a restart [elsewhere] is empty: found again from the last answer when the page opens with that problem. */
+    fun locateElsewhere() {
+        val student = connectionFlow.value.student ?: return
+        if (elsewhereFlow.value != null || student.status.problem != MAISProblem.connectedElsewhere && student.status.problem != MAISProblem.timetableDeleted) return
+        val previous = student.previous ?: return
+        elsewhereFlow.value = SchoolSyncPlanner.connectedTimetable(previous, previous, host.database ?: return)
     }
 
     // Leaving

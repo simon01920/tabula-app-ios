@@ -316,11 +316,11 @@ class MAISAppTests {
 
     @Test fun findYourUniversityListsTheMAISUniversitiesUnderSlovakia() {
         val all = CalendarLinkGuide.connectors(CalendarLinkGuide.Country.sk)
-        fun offer(id: String) = all.firstOrNull { it.university.id == id }?.offerKey
+        fun offer(id: String) = all.firstOrNull { it.id == "mais|$id" }?.offerKey
         listOf("dti", "tuke", "aos", "vsbm").map(::offer) shouldBe listOf("mais.offer.grades", "mais.offer.both", "mais.offer.timetable", null)   // vsbm: neither a portal nor a sign-in page is known
         CalendarLinkGuide.connectors(CalendarLinkGuide.Country.cz) shouldBe emptyList()
-        CalendarLinkGuide.connectors(CalendarLinkGuide.Country.sk, "dti").map { it.university.id } shouldBe listOf("dti")
-        CalendarLinkGuide.connectors(CalendarLinkGuide.Country.sk, "mais").size shouldBe all.size
+        CalendarLinkGuide.connectors(CalendarLinkGuide.Country.sk, "dti").map { it.id } shouldBe listOf("mais|dti")
+        CalendarLinkGuide.connectors(CalendarLinkGuide.Country.sk, "mais") shouldBe all.filterIsInstance<CalendarLinkGuide.Connector.OfMAIS>()
     }
 
     @Test fun bothSwitchesOffAsksNothing() = runBlocking {
