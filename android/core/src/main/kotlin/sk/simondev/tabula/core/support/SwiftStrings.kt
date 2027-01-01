@@ -32,7 +32,7 @@ fun Iterable<String>.sortedCanonically(): List<String> = sortedWith(::compareCan
 fun <T> Comparator<T>.thenByCanonical(selector: (T) -> String): Comparator<T> =
     thenComparator { a, b -> compareCanonical(selector(a), selector(b)) }
 
-private fun nfc(text: String): String = if (text.all { it < '\u0300' }) text else Normalizer.normalize(text, Normalizer.Form.NFC)
+internal fun nfc(text: String): String = if (text.all { it < '\u0300' }) text else Normalizer.normalize(text, Normalizer.Form.NFC)
 
 /**
  * Foundation `a.compare(b, options: [.numeric])`, with [ignoreCase] also `.caseInsensitive`: runs of ASCII digits compare as

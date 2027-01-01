@@ -436,6 +436,7 @@ private struct Maker {
 
     mutating func maisScenario() throws -> Runner {
         var runner = Runner(isFull: false)
+        decomposes = false
         var today = LocalDate("2026-12-31")!
         var series = (0..<int(2...6)).map { _ -> Series in
             var item = self.series(from: today)
@@ -642,8 +643,9 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
             add("Damaged \(input["op"]!) \(key) \(index)", runner)
         }
     }
-    let data = try JSONSerialization.data(withJSONObject: scenarios, options: [.sortedKeys, .withoutEscapingSlashes, .prettyPrinted])
-    // One space per level: the file is large.
+    // One line per scenario: the file is large, and a change still shows where it is.
+    let lines = try scenarios.map { String(decoding: try JSONSerialization.data(withJSONObject: $0, options: [.sortedKeys, .withoutEscapingSlashes]), as: UTF8.self) }
+    let data = Data(("[\n" + lines.joined(separator: ",\n") + "\n]\n").utf8)
     try data.write(to: file)
     print(scenarios.count, "school scenarios", data.count, "bytes")
 }

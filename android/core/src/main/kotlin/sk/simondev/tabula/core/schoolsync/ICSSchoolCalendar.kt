@@ -140,8 +140,9 @@ class ICSSchoolCalendar internal constructor(
             for (occurrence in expansion.occurrences) {
                 val info = keys[occurrence.subject.toInt()]
                 if (info.exam == null) {
-                    slots += slotKey(
-                        subjectID(info), info.lessonType, occurrence.date.weekday, occurrence.start, occurrence.end, info.room, info.building,
+                    // Swift compares text by its characters: another spelling of an accent ("ň", "n" + "ˇ") is the same place.
+                    slots += nfc(
+                        slotKey(subjectID(info), info.lessonType, occurrence.date.weekday, occurrence.start, occurrence.end, info.room, info.building),
                     )
                 }
             }
@@ -235,7 +236,7 @@ class ICSSchoolCalendar internal constructor(
                 val range = (lesson.validity as? LessonValidity.Range)?.range ?: return@mapNotNull null
                 val weekday = (lesson.occurrence.day as? DayKey.Weekday)?.weekday ?: return@mapNotNull null
                 val slot = slotKey(subject, lesson.lessonType, weekday, time.start, time.end, lesson.room, lesson.building)
-                if (slot !in slots) return@mapNotNull null
+                if (nfc(slot) !in slots) return@mapNotNull null
                 val isWeekly = lesson.occurrence.cycleWeeks == null
                 val step = if (isWeekly) 7 else 14
                 val external = turns.asSequence().map { slot + "|" + (if (isWeekly) "" else "ab") + range.start.adding(days = -step * it).isoString }
@@ -320,14 +321,14 @@ class ICSSchoolCalendar internal constructor(
                     if (count > 1) lesson.copy(externalID = "${lesson.externalID}#$count") else lesson
                 }
             // Continuations keep the ID they had: the best pairs of a lesson of `previous` and a run of the same slot go first.
-            val bySlot = carried.indices.groupBy { slotKey(carried[it]) }
+            val bySlot = carried.indices.groupBy { nfc(slotKey(carried[it])) }
             val taken = HashSet<String>()
             val carriedIndices = HashSet<Int>()
             val pairs = ArrayList<Pair3>()
             for (old in previous) {
                 val had = old.validity ?: continue
                 val step = if (old.cycleWeeks == null) 7 else 14
-                for (index in bySlot[slotKey(old)].orEmpty()) {
+                for (index in bySlot[nfc(slotKey(old))].orEmpty()) {
                     val lesson = carried[index]
                     val range = lesson.validity!!
                     if (lesson.cycleWeeks != old.cycleWeeks || range.start.adding(days = -step) > had.end || had.start.adding(days = -step) > range.end) continue

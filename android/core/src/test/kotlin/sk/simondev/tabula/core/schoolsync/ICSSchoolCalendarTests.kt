@@ -271,6 +271,20 @@ class ICSSchoolCalendarTests {
         result.notices shouldBe listOf(ICSImportNotice.Unreadable(1))
     }
 
+    /** Android's own: to Swift the two spellings of an accent are one text, so a lesson (and the user's notes on it) stays. */
+    @Test fun anotherSpellingOfAnAccentKeepsTheLesson() {
+        fun file(room: String) = C.calendar(C.event("Algebra", "20270104T080000", "20270104T093000", "FREQ=WEEKLY;COUNT=5", extra = listOf("LOCATION:$room")))
+        val first = snapshot(file("Kaviare\u0148"))
+        val (db, _) = apply(first, null, T.empty)
+        val other = file("Kaviaren\u030C")
+        val second = result(other, previous = first).snapshot
+        second.timetable!!.lessons.map { it.externalID } shouldBe first.timetable!!.lessons.map { it.externalID }
+        apply(second, first, db).second.deletedLessons shouldBe emptyList()
+        // A second phone finds the lesson in the database too.
+        C.read(other).snapshot("calendar", "feed-1", "Feed", null, C.zone, today, null, null, db).snapshot.timetable!!.lessons
+            .map { it.externalID } shouldBe first.timetable.lessons.map { it.externalID }
+    }
+
     @Test fun everyKeyIsInTheCatalog() {
         val strings = TabulaJSON.parse(RepositoryFile.file("Resources/Localizable.xcstrings").readBytes())["strings"] as JSONValue.Object
         ICSSchoolCalendar.allL10nKeys.filter { it !in strings.members } shouldBe emptyList()

@@ -14,6 +14,7 @@ Components (SwiftUI to Kotlin table): `design/README.md`. Phone checklist: `docs
 | Fresh first launches | `bash android/tools/first-launch.sh <apk> emulator-5580` |
 | Date formats, phone against iOS | `bash android/tools/format-check.sh` |
 | Reference data from the Swift engine (WSL) | `android/tools/golden/run.sh` |
+| The same for school connections only; a longer random run | `run.sh school`; `run.sh school 400 7 <file>`, then `TABULA_SCHOOL=<file> bash android/gw :logic:test --rerun --tests '*SchoolGolden*'` |
 | Texts after a change of the iOS catalog or `l10n/overrides` | `py -3 android/tools/xcstrings_to_android.py` |
 
 `gw` sets the right JDK and allows two builds at a time. Never run two builds in the same checkout at once.

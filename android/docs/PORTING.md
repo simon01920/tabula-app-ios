@@ -81,6 +81,11 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `HybridLogicalClock` (`inout`) | mutable class, one thread only; `HybridLogicalClock.withRandomNode()`, `clock.copy()`; persist with `TabulaJSON.encode(clock)` |
 | `MutationStamper.stamp(old:new:clock:now:)` | `MutationStamper.stamp(old, new, clock, now)`; same for `delete`, `restore` |
 | errors (`BackupArchiveError.notABackup`) | subclasses of a sealed exception: `catch (e: BackupArchiveError.NotABackup)`; payloads are properties |
+| `String.compare(options: .numeric)`, `sorted { a < b }` of school names | `compareNumeric(a, b, ignoreCase)`, `compareCanonical` / `thenByCanonical` (NFC, as `String <`); `compareScalars` stays for what was ported before |
+| `SchoolSnapshot`, `SchoolSyncPlanner`, `ICSSchoolCalendar`, `CalendarLink*` | `core.schoolsync`; `EduPage*` → `core.edupage`, `MAIS*` → `core.mais`, `AiS2`, `UIS`, `AIS*` → `core.ais`; addresses are `String`s |
+| `connection.record(…)`, `pacing.didStart(…)`, `EduPageFlow` (`mutating`) | return the new value: `Recorded(connection, asksUser)`, the next `AISPacing`, `EduPageFlow.Next(flow, requests)`. `MAISTimetableFlow` is a stateful class |
+| `EduPageFlow`, `CalendarLinkGuide`, `DatabaseMutation.applySchoolSync` | `logic.schoolsync` |
+| `URLError` in `CalendarLinkPolicy` | `CalendarLinkPolicy.TransportError` (`tooLarge`, `cancelled`, `other`): the app maps its exceptions to it |
 | `FoundationFileSystem`, `databaseURL` | `DiskFileSystem`, `databaseFile` |
 | `FirstSyncChoice.useICloud`, `CloudSyncStatus.iCloudDataDeleted` | `useCloud`, `CloudDataDeleted` |
 
@@ -273,6 +278,22 @@ Differences:
   that the clipboard was read). A spinner covers the page as on iOS; Back stops the download.
 - `HolidayLookupView` gets `onAdd` instead of a binding to the draft. Country and region search ignores accents with `ImportText.fold`.
 - "Add Homework" has no Lock Screen widget: phones with Android 12 to 16 have no such place. The tile asks to unlock first.
+
+## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`; `logic.schoolsync`)
+Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte for byte, because backups move between the two.
+`android/golden/school.json` (`run.sh school`) holds snapshots, plans and databases of the Swift engine; `SchoolGoldenTests` runs the same steps.
+- Not ported yet: the EduPage steps of the app and its transport rules, still being built on `feature/edupage-app`. No screen, network, storage
+  or background refresh exists on Android yet.
+- Names from a school keep the file's form of an accent (`cleanAsWritten`), unlike the calendar import above: the IDs are made from these bytes.
+  Swift still sees "ň" and "n" + "ˇ" as one text. Here a calendar lesson whose spelling changes between two reads stays the same lesson, but its
+  text is written again; two spellings of one name inside one answer are two names.
+- Numbers too large for a grade, weight or credit are left out; the Swift code crashes on them (`EduPageGrades` weight "1e300", `MAISStudentReader` credits "1e300", tried on 2027-01-01).
+- A lesson of an EduPage answer with thousands of teachers or groups is joined once, not once per card (linear work on hostile answers).
+- Answers in UTF-16 are unreadable here (Foundation reads them); no known school system sends them.
+- `toString` of every type that holds a session, cookie, link, person or answer is redacted, also where Swift relies on not printing it.
+- Texts: `l10n/overrides/schoolsync` replaces Apple's keychain, iCloud and Safari wording (machine translation, needs review in all languages). It also
+  keeps the earlier texts of `import.calendar.link.footer` and `settings.about.privacy.online`, true while the app cannot keep a link up to date:
+  delete these two overrides together with the first release that can, and write the Android versions of the new texts.
 
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
