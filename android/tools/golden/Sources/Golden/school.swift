@@ -748,9 +748,9 @@ private struct Maker {
             if phone == "B" { try runner.run(["op": "merge", "phone": "B", "from": "A"]) }
             var input = intoOptions(["op": "maisStudent", "phone": phone, "today": today.isoString, "owner": "Jana Vzorová", "pages": StudentPages.pages(grades: grades(current), more: more, events: events)])
             if chance(4) {
-                // One page damaged, or another answer in its place. Not the home page: an empty link address stopped the Swift reader (PORTING.md).
+                // One page damaged, or another answer in its place.
                 var pages = input["pages"] as! [String: [Any]]
-                let key = pick(pages.keys.filter { $0 != StudentPages.home }.sorted())
+                let key = pick(pages.keys.sorted())
                 if chance(5) {
                     pages[key] = pick([[302, "/student/login.mais", ""], [302, "https://evil.example/", ""], [200, "", StudentPages.layout("", name: "Peter Iný")], [200, "", "<h1>Prebieha údržba</h1>"], [200, "", ""]])
                 } else if !(pages[key]![2] as! String).isEmpty {
