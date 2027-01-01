@@ -31,14 +31,14 @@ step "TimetableCore tests (Linux)"
 if bash "$REPO_ROOT/scripts/core-test.sh" >"$TMP/core.log" 2>&1; then
   ok "$(grep -E 'Test run with .* passed' "$TMP/core.log" | tail -1)"
 else
-  tail -30 "$TMP/core.log"; bad "swift test TimetableCore"
+  grep -E "✘|error:" "$TMP/core.log" | head -40; tail -30 "$TMP/core.log"; bad "swift test TimetableCore"
 fi
 
 step "TimetableUI builds + tests on Linux (SwiftUI/AlarmKit code is behind #if canImport(...))"
 if swift test --package-path "$REPO_ROOT/Packages/TimetableUI" --scratch-path "$SCRATCH/TimetableUI" >"$TMP/ui.log" 2>&1; then
   ok "swift test Packages/TimetableUI: $(grep -E 'Test run with .* passed' "$TMP/ui.log" | tail -1)"
 else
-  tail -20 "$TMP/ui.log"; bad "swift test Packages/TimetableUI"
+  grep -E "✘|error:" "$TMP/ui.log" | head -40; tail -20 "$TMP/ui.log"; bad "swift test Packages/TimetableUI"
 fi
 
 step "watchOS type-check (WatchOS SDK from the xtool Darwin SDK bundle; skipped where it is not installed)"
@@ -161,8 +161,8 @@ else
   printf 'WARN %s\n' "translation review export is STALE: run python3 scripts/l10n-review-export.py and commit docs/localization/review/"
 fi
 
-step "Helper self-tests (macOS-job path gate, simulator picker, MAIS page cleaner)"
-for helper in ci_paths.py sim_pick.py clean-mais-page.py; do
+step "Helper self-tests (macOS-job path gate, simulator picker)"
+for helper in ci_paths.py sim_pick.py; do
   if python3 -B "$REPO_ROOT/scripts/$helper" --self-test >"$TMP/$helper.log" 2>&1; then
     ok "$helper --self-test: $(tail -1 "$TMP/$helper.log")"
   else

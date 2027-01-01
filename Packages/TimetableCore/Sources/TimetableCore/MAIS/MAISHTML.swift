@@ -179,6 +179,8 @@ enum HTML {
     struct Form: Hashable, Sendable {
         var id: String?
         var method: String
+        /// The `action` as written, without a ";jsessionid=…" part (never logged).
+        var action = ""
         var controls: [Control] = []
 
         func select(_ name: String) -> Control? { controls.first { $0.type == "select" && $0.name == name } }
@@ -241,7 +243,8 @@ enum HTML {
                 case ("form", false) where form == nil:
                     // The action is not kept: MAIS puts ";jsessionid=…" in it, and requests go to the fixed page anyway.
                     form = Form(id: tag.attributes["id"] ?? tag.attributes["name"],
-                                method: (tag.attributes["method"] ?? "get").lowercased())
+                                method: (tag.attributes["method"] ?? "get").lowercased(),
+                                action: String((tag.attributes["action"] ?? "").split(separator: ";", maxSplits: 1, omittingEmptySubsequences: false).first ?? ""))
                 case ("form", true):
                     closeOption()
                     inSelect = false
@@ -275,6 +278,127 @@ enum HTML {
         closeOption()
         if let done = form { forms.append(done) }
         return forms
+    }
+
+    // MARK: Elements
+
+    /// The text of the first element `match` finds (or of its first `inner` element, e.g. the `strong` in `#loggedIn`), collapsed;
+    /// `nil` when there is none or it is empty.
+    static func firstText(_ tokens: [Token], inner: String? = nil, where match: (Tag) -> Bool) -> String? {
+        guard let start = tokens.firstIndex(where: { if case .tag(let tag) = $0 { !tag.isEnd && match(tag) } else { false } }),
+              case .tag(let outer) = tokens[start] else { return nil }
+        var index = start + 1, name = outer.name
+        if let inner {
+            // The inner element must start before the outer one ends.
+            guard let found = tokens[index...].firstIndex(where: {
+                if case .tag(let tag) = $0 { (tag.name == inner && !tag.isEnd) || (tag.name == outer.name && tag.isEnd) } else { false }
+            }), case .tag(let tag) = tokens[found], !tag.isEnd else { return nil }
+            index = found + 1
+            name = inner
+        }
+        var text = ""
+        while index < tokens.count {
+            switch tokens[index] {
+            case .text(let part): text += part
+            case .tag(let tag) where tag.name == name && tag.isEnd: index = tokens.count
+            case .tag: text += " "
+            }
+            index += 1
+        }
+        let result = collapse(text)
+        return result.isEmpty ? nil : result
+    }
+
+    /// The `href` of every link.
+    static func links(_ tokens: [Token]) -> [String] {
+        tokens.compactMap { if case .tag(let tag) = $0, tag.name == "a", !tag.isEnd { tag.attributes["href"] } else { nil } }
+    }
+
+    // MARK: Grids
+
+    struct GridCell: Hashable, Sendable {
+        var text: String
+        var isHeader: Bool
+        /// `src` of the images in it, also in inner tables.
+        var images: [String]
+        /// Its `colspan` (the columns after it are empty cells).
+        var span = 1
+    }
+
+    struct GridRow: Hashable, Sendable {
+        var cells: [GridCell] = []
+        /// Every `onclick` in the row.
+        var onclicks: [String] = []
+
+        var isHeader: Bool { !cells.isEmpty && cells.allSatisfy(\.isHeader) }
+    }
+
+    /// Every `<table>` with `className` among its classes, as rows. Unlike `tables`, an inner table is part of the cell it is in
+    /// (MAIS puts the icon and the subject's name in one), and a `colspan` cell fills that many columns.
+    /// `nil` over `maxCells`: a grid read in part is not read at all.
+    static func grids(_ tokens: [Token], className: String) -> [[GridRow]]? {
+        var grids: [[GridRow]] = [], rows: [GridRow] = []
+        var depth = 0, cells = 0, span = 1
+        var cell: GridCell?
+        var text = ""
+        func closeCell() {
+            guard let done = cell else { return }
+            cell = nil
+            cells += span
+            if rows.isEmpty { rows.append(GridRow()) }
+            var filled = done
+            filled.text = collapse(text)
+            filled.span = span
+            rows[rows.count - 1].cells.append(filled)
+            rows[rows.count - 1].cells += Array(repeating: GridCell(text: "", isHeader: done.isHeader, images: []), count: span - 1)
+        }
+        for token in tokens {
+            switch token {
+            case .text(let part):
+                if depth > 0, cell != nil { text += part }
+            case .tag(let tag):
+                if depth == 0 {
+                    if tag.name == "table", !tag.isEnd, (tag.attributes["class"] ?? "").split(separator: " ").contains(Substring(className)) {
+                        depth = 1
+                        rows = []
+                    }
+                    continue
+                }
+                switch (tag.name, tag.isEnd) {
+                case ("table", false):
+                    depth += 1
+                case ("table", true):
+                    depth -= 1
+                    if depth == 0 {
+                        closeCell()
+                        grids.append(rows)
+                    }
+                case ("tr", false) where depth == 1:
+                    closeCell()
+                    rows.append(GridRow())
+                case ("td", false) where depth == 1, ("th", false) where depth == 1:
+                    closeCell()
+                    cell = GridCell(text: "", isHeader: tag.name == "th", images: [])
+                    text = ""
+                    span = min(50, max(1, Int(tag.attributes["colspan"] ?? "") ?? 1))
+                case ("td", true) where depth == 1, ("th", true) where depth == 1, ("tr", true) where depth == 1:
+                    closeCell()
+                case ("img", false):
+                    if let src = tag.attributes["src"] { cell?.images.append(src) }
+                case ("br", _), ("td", _), ("th", _), ("tr", _):
+                    if cell != nil { text += " " }
+                default:
+                    break
+                }
+                if let onclick = tag.attributes["onclick"], !tag.isEnd, !rows.isEmpty { rows[rows.count - 1].onclicks.append(onclick) }
+                guard cells <= maxCells else { return nil }
+            }
+        }
+        if depth > 0 {
+            closeCell()
+            grids.append(rows)
+        }
+        return cells <= maxCells ? grids : nil
     }
 
     // MARK: Tables

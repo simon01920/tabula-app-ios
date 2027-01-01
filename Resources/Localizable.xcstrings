@@ -100339,6 +100339,90 @@
         }
       }
     },
+    "mais.error.maintenance" : {
+      "comment" : "MAIS error: the university's student system shows a maintenance page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V MAIS právě probíhá údržba. Zkuste to později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS wird gerade gewartet. Versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAIS is down for maintenance. Try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS est en maintenance. Réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A MAIS éppen karbantartás alatt áll. Próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS は現在メンテナンス中です。あとでもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "W systemie MAIS trwają prace konserwacyjne. Spróbuj później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS este în mentenanță acum. Încearcă mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V systéme MAIS práve prebieha údržba. Skúste to neskôr."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "На MAIS-у је тренутно у току одржавање. Покушајте касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na MAIS-u je trenutno u toku održavanje. Pokušajte kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У MAIS зараз тривають технічні роботи. Спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAIS 正在维护。请稍后再试。"
+          }
+        }
+      }
+    },
     "mais.error.noTimetable" : {
       "comment" : "MAIS import error: the university's portal has no public timetable page.",
       "extractionState" : "manual",
@@ -101279,7 +101363,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld sort nem sikerült beolvasni, kimaradtak."
+                  "value" : "%lld sort nem sikerült beolvasni, kimaradt."
                 }
               }
             }
@@ -101466,6 +101550,594 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "有 %lld 行无法读取，已略过。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mais.notice.waiting" : {
+      "comment" : "MAIS notice: too many new grades for one refresh; the rest come at the next one (plural on the count).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Další %lld známky se načtou při příští aktualizaci."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Další %lld známky se načte při příští aktualizaci."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Další %lld známka se načte při příští aktualizaci."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Dalších %lld známek se načte při příští aktualizaci."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld weitere Note wird bei der nächsten Aktualisierung gelesen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld weitere Noten werden bei der nächsten Aktualisierung gelesen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more grade will be read at the next refresh."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more grades will be read at the next refresh."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld autre note sera lue à la prochaine actualisation."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld autres notes seront lues à la prochaine actualisation."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "További %lld jegy a következő frissítéskor töltődik be."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "További %lld jegy a következő frissítéskor töltődik be."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "残りの成績 %lld 件は次回の更新で読み込まれます。"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Kolejne %lld oceny zostaną wczytane przy następnym odświeżeniu."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Kolejnych %lld ocen zostanie wczytanych przy następnym odświeżeniu."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Kolejna %lld ocena zostanie wczytana przy następnym odświeżeniu."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Kolejne %lld oceny zostanie wczytane przy następnym odświeżeniu."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Încă %lld note vor fi citite la următoarea actualizare."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Încă %lld notă va fi citită la următoarea actualizare."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Încă %lld de note vor fi citite la următoarea actualizare."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ďalšie %lld známky sa načítajú pri najbližšej aktualizácii."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ďalšej %lld známky sa načíta pri najbližšej aktualizácii."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ďalšia %lld známka sa načíta pri najbližšej aktualizácii."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ďalších %lld známok sa načíta pri najbližšej aktualizácii."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Још %lld оцене биће учитане при следећем освежавању."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Још %lld оцена биће учитана при следећем освежавању."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Још %lld оцена биће учитано при следећем освежавању."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Još %lld ocene biće učitane pri sledećem osvežavanju."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Još %lld ocena biće učitana pri sledećem osvežavanju."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Još %lld ocena biće učitano pri sledećem osvežavanju."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ще %lld оцінки буде прочитано під час наступного оновлення."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ще %lld оцінок буде прочитано під час наступного оновлення."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ще %lld оцінку буде прочитано під час наступного оновлення."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ще %lld оцінки буде прочитано під час наступного оновлення."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "其余 %lld 个成绩将在下次刷新时读取。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mais.notice.withoutLetter" : {
+      "comment" : "MAIS notice after reading grades: subjects completed without an A–FX letter are not imported as grades (plural on the count).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld předměty mají výsledek bez známky (například jen absolvování), proto nejsou mezi známkami."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld předmětu má výsledek bez známky (například jen absolvování), proto není mezi známkami."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld předmět má výsledek bez známky (například jen absolvování), proto není mezi známkami."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld předmětů má výsledek bez známky (například jen absolvování), proto není mezi známkami."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Fach hat ein Ergebnis ohne Buchstabennote (zum Beispiel nur bestanden) und steht deshalb nicht bei deinen Noten."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Fächer haben ein Ergebnis ohne Buchstabennote (zum Beispiel nur bestanden) und stehen deshalb nicht bei deinen Noten."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld subject has a result without a letter grade (for example, passed), so it is not among your grades."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld subjects have a result without a letter grade (for example, passed), so they are not among your grades."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld matière a un résultat sans note en lettre (par exemple, seulement validée) : elle ne figure donc pas parmi vos notes."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld matières ont un résultat sans note en lettre (par exemple, seulement validées) : elles ne figurent donc pas parmi vos notes."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld tárgy eredménye betűjegy nélküli (például csak teljesítve), ezért nincs a jegyek között."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld tárgy eredménye betűjegy nélküli (például csak teljesítve), ezért nincs a jegyek között."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 科目は文字評価のない結果（例：合格のみ）のため、成績には含まれていません。"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld przedmioty mają wynik bez oceny literowej (na przykład samo zaliczenie), więc nie ma ich wśród ocen."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld przedmiotów ma wynik bez oceny literowej (na przykład samo zaliczenie), więc nie ma ich wśród ocen."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld przedmiot ma wynik bez oceny literowej (na przykład samo zaliczenie), więc nie ma go wśród ocen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld przedmiotu ma wynik bez oceny literowej (na przykład samo zaliczenie), więc nie ma go wśród ocen."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld materii au un rezultat fără notă cu literă (de exemplu, doar promovate), așa că nu apar printre note."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld materie are un rezultat fără notă cu literă (de exemplu, doar promovată), așa că nu apare printre note."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de materii au un rezultat fără notă cu literă (de exemplu, doar promovate), așa că nu apar printre note."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld predmety majú výsledok bez známky (napríklad iba absolvovanie), preto nie sú medzi známkami."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld predmetu má výsledok bez známky (napríklad iba absolvovanie), preto nie je medzi známkami."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld predmet má výsledok bez známky (napríklad iba absolvovanie), preto nie je medzi známkami."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld predmetov má výsledok bez známky (napríklad iba absolvovanie), preto nie je medzi známkami."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld предмета имају резултат без словне оцене (на пример, само положени), па нису међу оценама."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld предмет има резултат без словне оцене (на пример, само положен), па није међу оценама."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld предмета има резултат без словне оцене (на пример, само положени), па нису међу оценама."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld predmeta imaju rezultat bez slovne ocene (na primer, samo položeni), pa nisu među ocenama."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld predmet ima rezultat bez slovne ocene (na primer, samo položen), pa nije među ocenama."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld predmeta ima rezultat bez slovne ocene (na primer, samo položeni), pa nisu među ocenama."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld предмети мають результат без літерної оцінки (наприклад, лише зараховано), тому їх немає серед оцінок."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld предметів мають результат без літерної оцінки (наприклад, лише зараховано), тому їх немає серед оцінок."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld предмет має результат без літерної оцінки (наприклад, лише зараховано), тому його немає серед оцінок."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld предмета мають результат без літерної оцінки (наприклад, лише зараховано), тому їх немає серед оцінок."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 门课程的结果没有字母成绩（例如仅为通过），因此未列入成绩。"
                 }
               }
             }
@@ -134191,6 +134863,90 @@
         }
       }
     },
+    "schoolSync.error.connectedElsewhere" : {
+      "comment" : "School sync error: the grades of this connection were imported into a different timetable than the one chosen now; moving them is not possible yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Známky a termíny z tohoto připojení jsou v jiném rozvrhu. Synchronizujte je dál tam, nebo připojení odstraňte i s daty a připojte ho znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Noten und Prüfungen dieser Verbindung sind in einem anderen Stundenplan. Synchronisiere sie weiter dort oder entferne die Verbindung mit ihren Daten und verbinde sie neu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The grades and exams of this connection are in another timetable. Keep syncing them there, or remove the connection with its data and connect it again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les notes et examens de cette connexion sont dans un autre emploi du temps. Continuez à les synchroniser là-bas, ou supprimez la connexion avec ses données et reconnectez-la."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ennek a kapcsolatnak a jegyei és vizsgái egy másik órarendben vannak. Szinkronizáld őket továbbra is ott, vagy töröld a kapcsolatot az adatokkal együtt, és csatlakozz újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この接続の成績と試験は別の時間割にあります。そのまま同期を続けるか、データごと接続を削除してから接続し直してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oceny i egzaminy z tego połączenia są w innym planie. Synchronizuj je dalej tam albo usuń połączenie razem z danymi i połącz ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notele și examenele acestei conexiuni sunt în alt orar. Continuă să le sincronizezi acolo sau elimină conexiunea împreună cu datele și conectează-te din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Známky a termíny z tohto pripojenia sú v inom rozvrhu. Synchronizujte ich ďalej tam alebo pripojenie odstráňte aj s údajmi a pripojte ho znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оцене и испити ове везе налазе се у другом распореду. Наставите да их синхронизујете тамо или уклоните везу заједно са подацима и повежите је поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ocene i ispiti ove veze nalaze se u drugom rasporedu. Nastavite da ih sinhronizujete tamo ili uklonite vezu zajedno sa podacima i povežite je ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Оцінки та іспити цього підключення вже в іншому розкладі. Синхронізуйте їх і далі там або видаліть підключення разом із даними й підключіть знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此连接的成绩和考试在另一个课表中。请继续同步到那里，或连同数据删除该连接后重新连接。"
+          }
+        }
+      }
+    },
     "schoolSync.error.noLessons" : {
       "comment" : "School timetable sync: the school's answer has no lessons at all (on the first connection, or the school emptied it); the user may confirm.",
       "extractionState" : "manual",
@@ -134271,6 +135027,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "学校的课表中没有任何课程。请确认选择了正确的班级，或仍然应用它。"
+          }
+        }
+      }
+    },
+    "schoolSync.error.ownTimetable" : {
+      "comment" : "School sync error: only grades, homework and exams can go into a timetable the user made; this answer also has lessons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato škola posílá i vlastní rozvrh, proto nemůže jít do vašeho rozvrhu. Připojte ji jako nový rozvrh."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Schule sendet auch einen eigenen Stundenplan und kann deshalb nicht in deinen Stundenplan. Verbinde sie als neuen Stundenplan."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This school sends a timetable of its own, so it cannot go into your timetable. Connect it as a new timetable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet établissement envoie aussi son propre emploi du temps : il ne peut donc pas aller dans le vôtre. Connectez-le comme nouvel emploi du temps."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az iskola saját órarendet is küld, ezért nem kerülhet a te órarendedbe. Csatold új órarendként."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この学校は独自の時間割も送るため、あなたの時間割には入れられません。新しい時間割として接続してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta szkoła wysyła też własny plan, więc nie może trafić do Twojego planu. Połącz ją jako nowy plan."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această școală trimite și un orar propriu, așa că nu poate intra în orarul tău. Conectează-o ca orar nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto škola posiela aj vlastný rozvrh, preto sa nedá pridať do vášho rozvrhu. Pripojte ju ako nový rozvrh."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ова школа шаље и свој распоред, па не може да иде у ваш распоред. Повежите је као нови распоред."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova škola šalje i svoj raspored, pa ne može da ide u vaš raspored. Povežite je kao novi raspored."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цей заклад надсилає й власний розклад, тому його не можна додати до вашого розкладу. Підключіть його як новий розклад."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "该学校也发送自己的课表，因此不能放入你的课表。请将其作为新课表连接。"
           }
         }
       }

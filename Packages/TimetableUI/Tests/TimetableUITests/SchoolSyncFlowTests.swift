@@ -279,3 +279,35 @@ struct EduPageFlowTests {
         #expect(flow.error == .wrongName)
     }
 }
+
+@Suite("School sync into the own timetable (mutation)")
+struct SchoolSyncOwnTimetableMutationTests {
+    /// Grades and exams go into the student's own timetable, onto the subject of the same name; the timetable, its lessons and
+    /// the student's subjects stay as they are; an answer with a timetable is refused.
+    @Test func gradesGoIntoTheOwnTimetable() throws {
+        let database = SampleScenarios.secondary().database
+        let own = try #require(database.settings.activeTimetableID)
+        let mine = try #require(database.subjects.first { $0.timetableID == own && !$0.isDeleted })
+        let current = SchoolSnapshot(source: "mais", scope: "truni|c1|student", name: "MAIS",
+                                     subjects: [SchoolSubject(externalID: "code:X/1", name: mine.name.uppercased()),
+                                                SchoolSubject(externalID: "code:X/2", name: "Úplne nový predmet")],
+                                     grades: SchoolPart(items: [SchoolGrade(externalID: "g1", subjectID: "code:X/1", title: "B", valueHundredths: 150,
+                                                                            weightHundredths: 500, date: today),
+                                                                SchoolGrade(externalID: "g2", subjectID: "code:X/2", title: "A", valueHundredths: 100,
+                                                                            weightHundredths: 300, date: today)],
+                                                        range: LocalDateRange(start: today, end: today)))
+        let after = try apply(.applySchoolSync(previous: nil, current: current, into: own), to: database)
+        let grades = after.grades.filter { $0.id == SchoolSyncPlanner.id("grade", "g1", source: "mais", scope: "truni|c1|student") }
+        #expect(grades.map(\.subjectID) == [mine.id] && grades.map(\.timetableID) == [own])
+        #expect(after.subjects.first { $0.id == mine.id } == mine)
+        #expect(after.timetables == database.timetables && after.lessons == database.lessons)
+        #expect(after.subjects.filter { !$0.isDeleted }.count == database.subjects.filter { !$0.isDeleted }.count + 1)
+        var withLessons = current
+        withLessons.timetable = SchoolTimetable(periods: [], days: Weekday.workweek, lessons: [])
+        #expect(throws: MutationError.schoolSync(.ownTimetable)) {
+            try DatabaseMutation.applySchoolSync(previous: nil, current: withLessons, into: own).apply(to: database, clock: &Self.clock, now: SampleScenarios.referenceNow)
+        }
+    }
+
+    nonisolated(unsafe) static var clock = HybridLogicalClock(node: 0x5D)
+}

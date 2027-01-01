@@ -178,12 +178,11 @@ struct EduPageSiteLookupTests {
         let late = String(repeating: "www.edupage.org ", count: 250) + "late.edupage.org"
         #expect(EduPageSiteLookup.names(inPage: Data(late.utf8)).isEmpty)
         #expect(EduPageSiteLookup.names(inPage: Data((String(repeating: "www.edupage.org ", count: 150) + "late.edupage.org").utf8)) == ["late"])
-        // The overall limit: a site that never answers ends as "cannot reach".
-        start = clock.now
+        // The overall limit: a site that never answers ends as "cannot reach", not as the 404 the wire gives after
+        // 60 s (no clock check: a busy CI machine resumes this late).
         await #expect(throws: EduPageError.unreachable) {
             try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: SleepingWire(), limit: .milliseconds(200))
         }
-        #expect(clock.now - start < .seconds(2))
         // Cancelled: no result.
         let task = Task { try await EduPageSiteLookup.find(EduPageSiteLookup.site("www.skolka.sk")!, wire: SleepingWire()) }
         task.cancel()

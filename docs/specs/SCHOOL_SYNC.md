@@ -105,6 +105,55 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   "#2" by order: never asked again for good, but a school that swaps two such twins swaps the user's choice there, a known limit).
   Keys stored before 2027-01-01 for such divisions ("…#2") are not found again: the flow asks once. When a chosen group or its
   division is gone, the read fails with `groupsChanged` and the flow asks for the groups again.
+- **Into your own timetable** (decided 2027-01-01): many universities publish no timetable in their system, so the student
+  already has one in Tabula, typed or from a photo. Grades, homework and exams then go into that timetable, not into a second, empty
+  one (`SchoolSyncPlanner.plan(…, into:matches:)`, `DatabaseMutation.applySchoolSync(…, into:matches:)`). For the student:
+  - Only an answer without a timetable and without changes may go there (`ownTimetable` otherwise); the timetable, its lessons,
+    days, cycle, time structure and bells are never written.
+  - Each of the school's subjects goes to one of the student's subjects: the one chosen or matched before (kept by the app with the
+    connection: `plan.subjectMatches`), else the one the already imported grades and exams are on (so a second phone or a reinstall
+    finds the same one through the derived item IDs, and renaming a subject or adding another of the same name changes nothing), else
+    a new subject of the sync's own from an earlier refresh, else the one subject whose short name or name is the school's code
+    ("Chémia (KX/CHE)"), else the one subject of the same name (case, accents, a trailing "(…)" and the short name ignored). Two
+    candidates are no match.
+  - The student's subject keeps its name, colour, teacher and everything else; the sync never changes or deletes it, not when its
+    last school grade leaves and not when the connection is removed with its data.
+  - Without a match the subject is added (derived ID) and listed in `plan.unmatchedSubjects`, so the app can ask "Which of your
+    subjects is this?". The answer goes into the same map; at the next refresh the grades move there and the added subject goes when
+    nothing uses it. A subject the student deleted stays deleted, with its grades, and is not asked about again (it is not in
+    `unmatchedSubjects`); nothing is ever moved onto a deleted subject.
+  - The app keeps a pick in `corrected` until a plan with it was really applied: a failed run must not undo it silently.
+  - A removal deletes a school grade also when the student moved it to another subject (where an item sits is no edit); a changed value,
+    notes or own text keep it.
+  - A corrected match (the student picks another subject for a school subject that already had one) moves the grades, homework and
+    exams still on the old subject to the new one (`movesFrom`), so a second phone finds the new one through the items too. Items the
+    student moved one by one stay where they are. The move happens only in the run right after the pick: the app passes that school
+    subject in `corrected`. In every other run a kept match that differs from the student's subject most of the stored items are on
+    gives way to it, and `subjectMatches` returns that one; so two phones with different maps settle after one refresh and write
+    nothing more (no B, C, B, C). Items still on a subject the sync made move to the match in every run, as before.
+  - "None of mine": the choice may be the derived ID of the school subject (`SchoolSyncPlanner.id("subject", externalID, source:,
+    scope:)`). Then the school subject keeps a subject of its own, made when missing, and that choice is kept in `subjectMatches`.
+  - One connection, one timetable: when live grades, exams or homework of this connection, or a subject it made that this run
+    would use, are in another **live** timetable, the plan throws `connectedElsewhere` (no references across timetables).
+    `SchoolSyncPlanner.connectedTimetable(previous:current:database:)` names the live timetable holding most of them (then the
+    smallest ID), so the app offers "keep syncing there" (`into:` that one), or removing the connection with its data and
+    connecting again (`schoolSync.error.connectedElsewhere`). It is also what a second phone uses when its stored timetable was
+    deleted (`timetableDeleted`). A subject the sync made that nothing uses any more is deleted, in whichever live timetable it is
+    (after an undo of a timetable deletion, say). A "move to another timetable" step is not built.
+  - Rows left in a **deleted** timetable do not count. `TimetableManagement.deleteMutation` deletes its subjects and grades and
+    leaves the homework and exams without a timetable (and without a subject that was the timetable's): connecting into another
+    timetable makes the grades again under the same IDs, with the school's values (also for a grade the student had edited or
+    deleted before the timetable went), and takes this connection's homework and exams over: they get the new timetable and the
+    matched live subject, and keep the student's notes, topics, reminders and the rest. Items of the student's own without a
+    timetable are not touched (only the connection's derived IDs are looked at).
+  - Removing the connection with its data applies an empty snapshot (no subjects, grades, homework or exams) with
+    `confirmed: true` (the student asked for it; without it the empty answer is a suspicious one and asks first). It is never
+    refused with `connectedElsewhere`: the items go by ID in whichever live timetable they are, and so do the subjects the sync
+    made there when nothing uses them. Where an item sits is not an edit then: an item counts as touched (and stays) only for its
+    other fields, so a grade the student only moved to another subject goes too. Touched homework and exams stay, and still
+    belong to the connection: connecting again into another timetable then throws `connectedElsewhere` until the student deletes
+    them or keeps syncing where they are (RISKS #146).
+  - Deleting, tombstones, touched items, `keepingUnread`, suspicious answers and a second phone work as for every other sync.
 - Applying is one `DatabaseMutation` (one undo, validated). A backup is written before the first sync into an existing timetable.
 
 ## 3. EduPage without sign-in (V: three public schools, one of them a university faculty)

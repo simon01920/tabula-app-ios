@@ -100,7 +100,7 @@ public enum MAISCalendar {
         }
     }
 
-    private static func map(_ error: ICSImportError) -> MAISError {
+    static func map(_ error: ICSImportError) -> MAISError {
         switch error {
         case .tooLarge: .tooLarge
         case .notACalendar: .notACalendar

@@ -212,7 +212,8 @@ struct AISObject {
         case .integer(let number): return Double(number)
         case .double(let number) where number.isFinite: return number
         case .string(let text):
-            if let number = Double(AISText.clean(text).replacingOccurrences(of: ",", with: ".")), number.isFinite { return number }
+            // Not `Double(text)`: it takes "0x10", "nan" and "inf" (SchoolNumber is what the Kotlin twin reads).
+            if let number = SchoolNumber.double(AISText.clean(text).replacingOccurrences(of: ",", with: ".")) { return number }
         default: break
         }
         report.add(path + "." + key)

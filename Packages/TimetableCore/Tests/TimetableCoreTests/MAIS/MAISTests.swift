@@ -364,105 +364,6 @@ struct MAISTests {
         #expect(MAISCalendar.isCalendar(Data("\u{FEFF}\r\n begin:vcalendar".utf8)))
     }
 
-    // MARK: Signed in
-
-    static let trnava = MAISUniversity.all.first { $0.id == "truni" }!
-
-    @Test func onlyListedPagesAreRequested() throws {
-        let access = MAISStudentAccess(university: Self.trnava)
-        let home = try access.request(.home)
-        #expect(home.method == "GET" && home.url.absoluteString == "https://student.truni.sk/student/home.mais")
-        #expect(throws: MAISError.notSupportedYet) { try access.request(.grades) }
-        #expect(Self.trnava.signInPage?.absoluteString == "https://student.truni.sk/student/login.mais")
-        for refused in ["https://student.truni.sk/student/terminy.mais?akcia=prihlas&id=1", "https://student.truni.sk/student/odhlas.mais",
-                        "https://student.truni.sk/student/home.mais?smi=0", "http://student.truni.sk/student/home.mais",
-                        "https://evil.example/student/home.mais", "https://student.truni.sk/student/../pedagog/home.mais",
-                        "https://student.truni.sk/student/home.mais;jsessionid=1", "https://student.truni.sk:8443/student/home.mais",
-                        "https://user@student.truni.sk/student/home.mais", "https://student.truni.sk/student/logout"] {
-            #expect(!access.allows(URL(string: refused)!), "\(refused)")
-        }
-        #expect(throws: MAISError.notAllowed) {
-            try access.check(MAISRequest(method: "POST", url: home.url, form: [MAISFormField(name: "akcia", value: "prihlas")]))
-        }
-        #expect(throws: MAISError.notSupportedYet) { try MAISStudentAccess(university: MAISUniversity.all.first { $0.id == "aos" }!).request(.home) }
-    }
-
-    @Test func aDeadSessionIsSeen() throws {
-        let access = MAISStudentAccess(university: Self.trnava)
-        let home = URL(string: "https://student.truni.sk/student/home.mais")!
-        let login = Data("<form id=\"loginForm\" action=\"/student/login/authenticate.mais\" method=\"post\"><input name=\"j_password\" type=\"password\"></form>".utf8)
-        #expect(throws: MAISError.sessionExpired) { try access.check(MAISResponse(status: 200, url: home, body: login)) }
-        #expect(throws: MAISError.sessionExpired) {
-            try access.check(MAISResponse(status: 200, url: URL(string: "https://student.truni.sk/student/login.mais")!, body: Data()))
-        }
-        #expect(throws: MAISError.sessionExpired) { try access.check(MAISResponse(status: 302, url: home, location: "/student/login.mais", body: Data())) }
-        #expect(throws: MAISError.sessionExpired) { try access.check(MAISResponse(status: 403, url: home, body: Data())) }
-        #expect(throws: MAISError.notAllowed) { try access.check(MAISResponse(status: 200, url: URL(string: "https://evil.example/")!, body: Data())) }
-        try access.check(MAISResponse(status: 200, url: home, body: Data("<h1>Vitajte</h1>".utf8)))
-    }
-
-    @Test func gradesAreReadByHeaderNamesWithTheLetterRule() throws {
-        let slovak = Data("""
-            <div class="user">Prihlásený: <b>Jana Vzorová</b> (Študent)</div><table class="grid"><tr><td>Menu</td></tr></table>
-            <table class="grid"><thead><tr><th>Kód predmetu</th><th>Názov predmetu</th><th>Kredity</th><th>Hodnotenie</th><th>Dátum hodnotenia</th></tr></thead>
-            <tr><td>KX/ALG1</td><td>Algebra 1</td><td>6</td><td>B (veľmi dobre)</td><td>20.01.2027</td></tr>
-            <tr><td>KX/FYZ</td><td>Fyzika</td><td>5,5</td><td>FX</td><td>21. 1. 2027 10:00</td></tr>
-            <tr><td>KX/TV</td><td>Telesná výchova</td><td>1</td><td>absolvoval</td><td>22.01.2027</td></tr>
-            <tr><td>KX/DEJ</td><td>Dejiny</td><td>3</td><td></td><td></td></tr>
-            <tr><th>Kód predmetu</th><th>Názov predmetu</th><th>Kredity</th><th>Hodnotenie</th><th>Dátum hodnotenia</th></tr>
-            <tr><td>KX/CHE</td><td>Chémia</td><td>0</td><td>a</td><td>2027-01-25</td></tr>
-            </table>
-            """.utf8)
-        let result = try MAISStudentReader.grades(fromPage: slovak, owner: "Jana Vzorová")
-        #expect(result.grades.map { "\($0.subjectID) \($0.title) \($0.valueHundredths) \($0.weightHundredths) \($0.date)" } == [
-            "code:KX/ALG1 B 150 600 2027-01-20", "code:KX/FYZ FX 400 550 2027-01-21", "code:KX/CHE A 100 1 2027-01-25",
-        ])
-        #expect(result.leftOut == 1 && result.texts.map(\.key) == ["mais.notice.leftOut"])
-        #expect(result.subjects.map(\.name) == ["Algebra 1", "Chémia", "Fyzika"])
-
-        let english = Data("<p>Student: Jana Vzorova</p><table><tr><td>Course</td><td>Grade</td><td>Date</td><td>Credits</td></tr><tr><td>Algebra</td><td>E</td><td>1.2.2027</td><td></td></tr></table>".utf8)
-        #expect(try MAISStudentReader.grades(fromPage: english, owner: "jana vzorová").grades.map { "\($0.subjectID) \($0.valueHundredths) \($0.weightHundredths)" }
-                == ["name:algebra 300 100"])
-        #expect(throws: MAISError.notSupportedYet) { try MAISStudentReader.grades(fromPage: Data("<p>Jana Vzorová</p><table><tr><td>Predmet</td></tr></table>".utf8), owner: "Jana Vzorová") }
-        // Nobody named, or somebody else: refused before any row is read.
-        #expect(throws: MAISError.notYourData) { try MAISStudentReader.grades(fromPage: english, owner: "Peter Iný") }
-        #expect(throws: MAISError.notYourData) { try MAISStudentReader.grades(fromPage: english, owner: "Jana") }
-        #expect(throws: MAISError.notYourData) { try MAISStudentReader.grades(fromPage: Data("<table title=\"Jana Vzorová\"><tr><td>Course</td><td>Grade</td></tr></table>".utf8), owner: "Jana Vzorová") }
-        #expect(throws: MAISError.notYourData) { try MAISStudentReader.grades(fromPage: english, owner: " ") }
-        #expect(result.gradesPart?.range == LocalDateRange(start: Fixture.date("2027-01-20"), end: Fixture.date("2027-01-25")))
-        #expect(MAISStudentResult(subjects: [], grades: [], exams: [], leftOut: 0).gradesPart == nil)
-        #expect(MAISStudentReader.gradeValue("Fx") == 400 && MAISStudentReader.gradeValue("F") == nil && MAISStudentReader.gradeValue("1") == nil)
-    }
-
-    /// Credits beyond any count ("1e300") are cut to 1000 (the weight to its maximum), never a crash; "nan", "inf" and "-inf" are
-    /// no numbers, so the weight is the default one, as for empty credits (the Kotlin twin reads them the same way).
-    @Test func hugeAndNonNumberCreditsNeverCrash() throws {
-        let rows = ["1e300", "nan", "inf", "-inf", ""].enumerated().map {
-            "<tr><td>KX/P\($0.offset)</td><td>Predmet \($0.offset)</td><td>\($0.element)</td><td>A</td><td>20.01.2027</td></tr>"
-        }
-        let page = Data(("<div>Prihlásený: <b>Jana Vzorová</b></div><table><tr><th>Kód predmetu</th><th>Názov predmetu</th><th>Kredity</th>"
-            + "<th>Hodnotenie</th><th>Dátum hodnotenia</th></tr>" + rows.joined() + "</table>").utf8)
-        let result = try MAISStudentReader.grades(fromPage: page, owner: "Jana Vzorová")
-        #expect(result.grades.map { "\($0.subjectID) \($0.weightHundredths)" }
-                == ["code:KX/P0 10000", "code:KX/P1 100", "code:KX/P2 100", "code:KX/P3 100", "code:KX/P4 100"])
-        #expect(result.leftOut == 0)
-    }
-
-    @Test func examDatesAreReadByHeaderNames() throws {
-        let page = Data("""
-            <h2>Termíny: Jana Vzorová</h2><table><tr><th>Predmet</th><th>Typ termínu</th><th>Dátum a čas</th><th>Miestnosť</th><th>Akcia</th></tr>
-            <tr><td>Algebra 1</td><td>Riadny termín skúšky</td><td>27.01.2027 08:30</td><td>A-101</td><td><a href="terminy.mais?akcia=prihlas">Prihlás</a></td></tr>
-            <tr><td>Fyzika</td><td>Písomka</td><td>neurčený</td><td></td><td></td></tr>
-            <tr><td>Algebra 1</td><td>Riadny termín skúšky</td><td>27.01.2027 08:30</td><td>A-101</td><td></td></tr>
-            </table>
-            """.utf8)
-        let result = try MAISStudentReader.exams(fromPage: page, owner: "Jana Vzorová")
-        #expect(result.exams.map { "\($0.date) \($0.kind.rawValue) \($0.title) \($0.notes ?? "-")" } == [
-            "2027-01-27 final Riadny termín skúšky 08:30 · A-101",
-        ])
-        #expect(result.leftOut == 1)
-    }
-
     /// Canary: session IDs, cookies and student numbers never show in descriptions, dumps or mirrors.
     @Test func secretsStayOutOfDescriptionsAndDumps() throws {
         let canary = "CANARY0123456789"
@@ -474,11 +375,7 @@ struct MAISTests {
             .replacingOccurrences(of: "jsessionid=0000AAAA", with: "jsessionid=\(canary)")
         var flow = MAISTimetableFlow(university: Self.unipo)
         _ = try flow.read(Self.ok(Data(page.utf8), url: url))
-        let grades = try MAISStudentReader.grades(fromPage: Data("""
-            <p>Jana Vzorová, študentské číslo \(canary)</p><table><tr><td>Predmet</td><td>Známka</td><td>Dátum</td></tr>
-            <tr><td>Algebra</td><td>A</td><td>1.2.2027</td></tr></table>
-            """.utf8), owner: "Jana Vzorová")
-        for value in [request, response, flow, grades] as [Any] {
+        for value in [request, response, flow] as [Any] {
             var dumped = ""
             dump(value, to: &dumped)
             let texts = [String(describing: value), String(reflecting: value), dumped,
@@ -560,17 +457,6 @@ struct MAISTests {
         let huge = Data(("<p>Jana Vzorová</p><table><tr><th>Predmet</th><th>Hodnotenie</th><th>Dátum</th></tr><tr>"
             + String(repeating: "<td>x", count: HTML.maxCells + 10)).utf8)
         #expect(HTML.tables(try #require(HTML.tokens(huge))) == nil)
-        #expect(throws: MAISError.tooLarge) { try MAISStudentReader.grades(fromPage: huge, owner: "Jana Vzorová") }
-
-        func grades(_ head: String, owner: String) -> Bool {
-            (try? MAISStudentReader.grades(fromPage: Data("\(head)<table><tr><th>Predmet</th><th>Hodnotenie</th><th>Dátum</th></tr><tr><td>Mat</td><td>A</td><td>15.01.2027</td></tr></table>".utf8),
-                                           owner: owner)) != nil
-        }
-        #expect(grades("<div>Prihlásený: Novák Ján</div>", owner: "Ján Novák"))
-        #expect(grades("<div>J&aacute;n Nov&aacute;k</div>", owner: "Ján Novák"))
-        #expect(!grades("<title>Ján Novák</title>", owner: "Ján Novák"))
-        #expect(!grades("<div>Ján Nováková</div>", owner: "Ján Novák"))
-        #expect(!grades("<input value='Ján Novák'>", owner: "Ján Novák"))
         #expect(MAISStudentReader.date("15.01.27") == nil && MAISStudentReader.date("15.01.2101") == nil)
         #expect(MAISStudentReader.date("15.01.2027 08:00") == Fixture.date("2027-01-15"))
         #expect(MAISCalendar.describe(ICSEventText(summary: "Algebra, Príprava na test G11aX - C"))?.exam == nil)

@@ -353,6 +353,12 @@ ja "奇数週/偶数週", zh "单周/双周"); "university system" stays generic
 - "Keychain" uses Apple's names: sk "kľúčenka", cs "klíčenka", pl "pęk kluczy", hu "kulcskarika", ro "breloc de chei",
   de "Schlüsselbund", fr "trousseau", uk "в’язка ключів", sr "привезак кључева", ja "キーチェーン", zh "钥匙串" (check on a device).
 
+### MAIS grades and exams after sign-in (2027-01-01)
+2 new keys, model-authored for 11 languages (`sr-Latn` derived), all `needs_review`: `mais.error.maintenance` (MAIS shows a
+maintenance page) and `mais.notice.withoutLetter` (plural: subjects finished without an A–FX letter, for example only
+"absolvované", are not imported as grades). Slovak and Czech avoid the gendered "absolvoval/a" by naming the result
+("iba absolvovanie", "jen absolvování").
+
 ### EduPage connection, app layer (2027-01-01)
 88 new keys (`edupage.*` screens, `edupage.problem.*`, `edupage.error.unreachable`, `import.school.header`, `import.school.footer`),
 model-authored for 11 languages (`sr-Latn` derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC.md` §6.
@@ -362,3 +368,8 @@ model-authored for 11 languages (`sr-Latn` derived), all `needs_review`. See `do
   real school.
 - "Beta" (`edupage.beta`) is a badge: keep it one short word.
 - Longest buttons to check on a device: `edupage.photoInstead`, `edupage.preview.signIn` (Slovak and German first).
+
+### Grades into the own timetable, MAIS details cap (2027-01-01)
+2 new keys, model-authored for 11 languages (`sr-Latn` derived), all `needs_review`: `schoolSync.error.ownTimetable` (an answer
+with lessons cannot go into a timetable the student made) and `mais.notice.waiting` (plural: more new grades than one refresh reads;
+the rest come next time). Slovak "many" (`Ďalšej %lld známky…`) is only used for fractions; check the other forms.

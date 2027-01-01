@@ -35,41 +35,7 @@ extension DatabaseMutation {
                     plan.timetables[index].sortIndex = append.sortIndex
                 }
             }
-            var steps: [DatabaseMutation] = plan.timetables.map { .upsert($0) } + plan.bellSchedules.map { .upsert($0) }
-            steps += plan.subjects.map { .upsert($0) } + plan.lessons.map { .upsert($0) } + plan.overrides.map { .upsert($0) }
-            steps += plan.grades.map { .upsert($0) } + plan.tasks.map { .upsert($0) } + plan.exams.map { .upsert($0) }
-            steps += plan.deletedOverrides.map { .delete($0) }
-            for step in steps { try step.step(&database, &clock, now) }
-            // Lessons go with the changes that refer to them, and tasks lose their link (the existing delete rules).
-            for lesson in plan.deletedLessons {
-                try TimetableManagement.deleteLessonMutation(lesson, in: database).step(&database, &clock, now)
-            }
-            // Grades, homework and tests the school removed keep no text in their tombstones (privacy: they may name a pupil's
-            // results); the same stamp writes the cleared fields and the delete.
-            var deletes: [DatabaseMutation] = []
-            for id in plan.deletedGrades {
-                guard var grade = database.grades.first(where: { $0.id == id }) else { continue }
-                grade.title = ""
-                grade.meta.isDeleted = true
-                deletes.append(.upsert(grade))
-            }
-            for id in plan.deletedTasks {
-                guard var task = database.tasks.first(where: { $0.id == id }) else { continue }
-                task.title = ""
-                task.notes = nil
-                task.meta.isDeleted = true
-                deletes.append(.upsert(task))
-            }
-            for id in plan.deletedExams {
-                guard var exam = database.exams.first(where: { $0.id == id }) else { continue }
-                exam.title = ""
-                exam.notes = nil
-                exam.topics = []
-                exam.meta.isDeleted = true
-                deletes.append(.upsert(exam))
-            }
-            deletes += plan.deletedSubjects.map { .delete($0) }
-            for step in deletes { try step.step(&database, &clock, now) }
+            try apply(plan, to: &database, clock: &clock, now: now)
             if let replaced {
                 for step in SchoolSyncReplace.moves(from: replaced.id, to: id, in: database) { try step.step(&database, &clock, now) }
                 if let delete = TimetableManagement.deleteMutation(replaced.id, in: database) { try delete.step(&database, &clock, now) }
@@ -78,6 +44,67 @@ extension DatabaseMutation {
                 try DatabaseMutation.settings { $0.activeTimetableID = id }.step(&database, &clock, now)
             }
         }
+    }
+
+    /// Grades, homework and exams of a school that publishes no timetable, **into the user's own timetable** `into`
+    /// (`SchoolSyncPlanner.plan(…, into:matches:)`): the timetable itself is never written, the user's subjects are never changed
+    /// or deleted. Plan first with the same arguments to get `subjectMatches` (keep them with the connection) and
+    /// `unmatchedSubjects` (let the student choose). `corrected`: the school subjects the student picked a subject for just now
+    /// (only that run moves their items away from another subject of the student). An answer with a timetable throws
+    /// `MutationError.schoolSync(.ownTimetable)`; items in another live timetable throw `.connectedElsewhere` (ask
+    /// `SchoolSyncPlanner.connectedTimetable` where), except for a removal.
+    public static func applySchoolSync(previous: SchoolSnapshot?, current: SchoolSnapshot, into own: Timetable.ID,
+                                       matches: [String: Subject.ID] = [:], corrected: Set<String> = [], confirmed: Bool = false,
+                                       today: LocalDate? = nil) -> DatabaseMutation {
+        DatabaseMutation(label: "school sync (own timetable)") { database, clock, now in
+            let plan: SchoolSyncPlan
+            do throws(SchoolSyncError) {
+                plan = try SchoolSyncPlanner.plan(previous: previous, current: current, database: database, into: own, matches: matches,
+                                                  corrected: corrected, confirmed: confirmed, today: today)
+            } catch {
+                throw MutationError.schoolSync(error)
+            }
+            try apply(plan, to: &database, clock: &clock, now: now)
+        }
+    }
+
+    /// Upserts, then deletes: lessons with their changes, and removed grades, homework and exams with their texts cleared.
+    static func apply(_ plan: SchoolSyncPlan, to database: inout TabulaDatabase, clock: inout HybridLogicalClock, now: Date) throws {
+        var steps: [DatabaseMutation] = plan.timetables.map { .upsert($0) } + plan.bellSchedules.map { .upsert($0) }
+        steps += plan.subjects.map { .upsert($0) } + plan.lessons.map { .upsert($0) } + plan.overrides.map { .upsert($0) }
+        steps += plan.grades.map { .upsert($0) } + plan.tasks.map { .upsert($0) } + plan.exams.map { .upsert($0) }
+        steps += plan.deletedOverrides.map { .delete($0) }
+        for step in steps { try step.step(&database, &clock, now) }
+        // Lessons go with the changes that refer to them, and tasks lose their link (the existing delete rules).
+        for lesson in plan.deletedLessons {
+            try TimetableManagement.deleteLessonMutation(lesson, in: database).step(&database, &clock, now)
+        }
+        // Grades, homework and tests the school removed keep no text in their tombstones (privacy: they may name a pupil's
+        // results); the same stamp writes the cleared fields and the delete.
+        var deletes: [DatabaseMutation] = []
+        for id in plan.deletedGrades {
+            guard var grade = database.grades.first(where: { $0.id == id }) else { continue }
+            grade.title = ""
+            grade.meta.isDeleted = true
+            deletes.append(.upsert(grade))
+        }
+        for id in plan.deletedTasks {
+            guard var task = database.tasks.first(where: { $0.id == id }) else { continue }
+            task.title = ""
+            task.notes = nil
+            task.meta.isDeleted = true
+            deletes.append(.upsert(task))
+        }
+        for id in plan.deletedExams {
+            guard var exam = database.exams.first(where: { $0.id == id }) else { continue }
+            exam.title = ""
+            exam.notes = nil
+            exam.topics = []
+            exam.meta.isDeleted = true
+            deletes.append(.upsert(exam))
+        }
+        deletes += plan.deletedSubjects.map { .delete($0) }
+        for step in deletes { try step.step(&database, &clock, now) }
     }
 
     /// Change Class (a new scope for the same pupil): first the old connection's grades, homework and tests go, as when the

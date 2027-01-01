@@ -177,6 +177,8 @@ public enum MAISError: String, Error, Hashable, Sendable, CaseIterable {
     case notAllowed
     /// The sign-in has ended; sign in again.
     case sessionExpired
+    /// MAIS shows a maintenance page (or 503); try later.
+    case maintenance
     /// The page does not show that it is the connected student's, or shows somebody else's: nothing is read from it.
     case notYourData
     /// This page cannot be read yet.
@@ -188,6 +190,8 @@ public enum MAISError: String, Error, Hashable, Sendable, CaseIterable {
 public enum MAISL10n {
     /// Every catalog key MAIS code can emit.
     public static var allKeys: [String] {
-        MAISError.allCases.map(\.l10nKey) + MAISStep.allCases.map(\.l10nKey) + [MAISStudentReader.leftOutKey] + ICSSchoolCalendar.allL10nKeys
+        MAISError.allCases.map(\.l10nKey) + MAISStep.allCases.map(\.l10nKey) + [MAISStudentReader.leftOutKey, MAISStudentReader.withoutLetterKey,
+                                                                          MAISStudentReader.waitingKey]
+            + ICSSchoolCalendar.allL10nKeys
     }
 }
