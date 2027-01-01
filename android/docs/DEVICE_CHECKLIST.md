@@ -52,6 +52,24 @@ Everything here was built and tried on emulators only. Tick, or note what you sa
   addresses: no request to `firebaselogging.googleapis.com` while you do it (close other apps, they use it too).
 - [ ] H8 Import › Take Photo and refuse the camera: the message leads to Settings; Choose Photo still works. Cancel in the camera app: back on the import page.
 
+## I. School connection: calendar link
+Use a calendar of your own (e.g. a shared calendar's secret iCal address), never a classmate's.
+- [ ] I1 Import › Calendar Link: paste, Open Calendar. The preview has **Keep Up to Date**, off. Left off, it is a one-time import: Settings › School Connection stays empty.
+- [ ] I2 The same with the switch on: source, lessons, exams and subjects are right; with groups, another group changes the counts. Add as New: the timetable is there,
+  School Connection shows the source and "Last Updated".
+- [ ] I3 Replace "…": the alert names the grades and absences that go; Settings › Backup has the automatic copy.
+- [ ] I4 Change the calendar, then Refresh Now and pull down: the change arrives, a room you changed yourself stays, a past lesson that left the calendar stays.
+- [ ] I5 Cut the calendar to less than half: the question appears, also above an open editor. Not Now changes nothing; Apply Anyway applies.
+- [ ] I6 Flight mode, Refresh Now three times: "could not be loaded", then "paused". Online again: Refresh Now works.
+- [ ] I7 Revoke the link at its source: "The link no longer works", lessons stay. Replace Link with a new one: updates again, nothing doubled.
+- [ ] I8 Leave the app closed overnight, open it: "Last Updated" is new. With luck the phone refreshed in the background; Samsung and Xiaomi may never do it.
+- [ ] I9 Refresh Now on a slow network and go to the home screen at once: no error afterwards.
+- [ ] I10 Remove Connection, in flight mode too: Keep Lessons keeps them; Delete Lessons takes only what came from the link, your own homework and lessons stay.
+- [ ] I11 Restart the phone, update the app: the connection still works. Move to a new phone: the timetable is there, the link is not; adding it again doubles nothing.
+- [ ] I12 A student of Masaryk University (IS MU), Charles University (SIS) and a Neptun or USOS university: does their link load at all?
+- [ ] I13 Find Your University: choose each country, search "lodzki", "palackeho", "xyz"; Help Page opens the browser.
+- [ ] I14 TalkBack: the country, the switch and each step ("Step 1: …") are read; largest text and dark mode on every page.
+
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
 - [ ] E2 Change a lesson on the phone with the watch app closed: the complication and the tile follow.

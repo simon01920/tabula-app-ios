@@ -182,8 +182,10 @@ fun CalendarLinkGuideView() {
         GroupedList {
             section(key = "search", background = Color.Transparent) { SearchField(query, { query = it }, prompt) }
             if (!isSearching) section(key = "country", footer = others) {
-                Styled(Font.title3.semibold()) {
-                    MenuPicker(countryLabel, CalendarLinkGuide.Country.entries, chosen, { country = it }, Modifier.heightIn(min = 52.dp).wrapContentHeight()) { name(it) }
+                LabeledContent({ Text(countryLabel, font = Font.title3.semibold()) }, Modifier.heightIn(min = 52.dp).wrapContentHeight()) {
+                    PickerMenu(
+                        CalendarLinkGuide.Country.entries, chosen, { country = it }, Modifier.semantics { contentDescription = "$countryLabel, ${name(chosen)}" },
+                    ) { name(it) }
                 }
             }
             for ((group, universities) in found) rows(universities, { it.id }, header = if (isSearching) name(group) else null) { university ->
@@ -242,7 +244,7 @@ fun SettingsSchoolConnectionView() {
     var problemKey by remember { mutableStateOf<String?>(null) }
     fun remove(deleteLessons: Boolean) { scope.launch { problemKey = sync.remove(deleteLessons) } }
 
-    NavigationPage(l10n("settings.schoolConnection.title")) {
+    NavigationPage(l10n("settings.schoolConnection.title"), TitleMode.Large) {
         val current = connection
         val form = @Composable {
             Form {

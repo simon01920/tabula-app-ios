@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import sk.simondev.tabula.attachments.AttachmentCleanupRunner
 import sk.simondev.tabula.intents.AppIntentHost
 import sk.simondev.tabula.onboarding.SampleContentController
@@ -51,7 +53,8 @@ class AppServices(context: Context, val environment: AppEnvironment) {
         refreshAll(ReplanReason.backgroundRefresh)
         val before = model.database
         calendarLinks.refresh(manual = false)
-        if (model.database !== before) refreshAll(ReplanReason.backgroundRefresh)
+        // A second wake-up after the one just asked for would stay in the queue, so this one replaces it; that also cancels the running worker.
+        if (model.database !== before) withContext(NonCancellable) { refreshAll(ReplanReason.dataChange) }
     }
 }
 

@@ -249,6 +249,7 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - `settings.language.footer`, `onboarding.language.hint`: done (the row is hidden on Android 12). `reminders.permission.why`: Android 12 has no permission prompt; do not show the pre-explainer there.
 - `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
 - Android system terms were written from memory: a native speaker should check them.
+- Needs review in all 12 languages (machine translation, 2027-01-01): `import.calendar.link.footer`, `settings.about.privacy.online`, `system.noResults`, `system.noResults.hint`.
 - Needs review in all 12 languages (machine translation, 2026-12-31): `settings.about.privacy.body`, `settings.backup.footer` (from iOS),
   `import.capture.camera`, `import.capture.message`, `onboarding.start.importPhoto.detail`,
   and the 7 days of a share code: `share.service.notFound`, `share.sheet.code.footer`, `share.sheet.footer.code`.
@@ -282,8 +283,7 @@ Differences:
 ## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`; `logic.schoolsync`)
 Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte for byte, because backups move between the two.
 `android/golden/school.json` (`run.sh school`) holds snapshots, plans and databases of the Swift engine; `SchoolGoldenTests` runs the same steps.
-- Not ported yet: the EduPage steps of the app and its transport rules, still being built on `feature/edupage-app`. No screen, network, storage
-  or background refresh exists on Android yet.
+- Not ported yet: the EduPage steps of the app and its transport rules, still being built on `feature/edupage-app`. Calendar links that refresh are done (below).
 - Names from a school keep the file's form of an accent (`cleanAsWritten`), unlike the calendar import above: the IDs are made from these bytes.
   Swift still sees "ň" and "n" + "ˇ" as one text. Here a calendar lesson whose spelling changes between two reads stays the same lesson, but its
   text is written again; two spellings of one name inside one answer are two names.
@@ -293,9 +293,24 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
 - The university list is sorted by `java.text.Collator` of the country's language; the golden file compares the order with Foundation's.
 - Answers in UTF-16 are unreadable here (Foundation reads them); no known school system sends them.
 - `toString` of every type that holds a session, cookie, link, person or answer is redacted, also where Swift relies on not printing it.
-- Texts: `l10n/overrides/schoolsync` replaces Apple's keychain, iCloud and Safari wording (machine translation, needs review in all languages). It also
-  keeps the earlier texts of `import.calendar.link.footer` and `settings.about.privacy.online`, true while the app cannot keep a link up to date:
-  delete these two overrides together with the first release that can, and write the Android versions of the new texts.
+- Texts: `l10n/overrides/schoolsync` replaces Apple's keychain, iCloud and Safari wording (machine translation, needs review in all languages).
+
+### Calendar links that refresh (`logic.schoolsync.CalendarLinkSync`, `app/…/schoolsync`)
+- For every connector: `SchoolConnectionStore<C>` (connection file and named secrets), `ConnectionOperations` (one at a time; a leaving operation cuts the
+  running request), `SchoolSyncHost` (what the app gives), `HttpsFetch.get`, `MuchSmallerAnswerAlert`. All but the last run in `:logic` tests.
+- Storage: `no_backup/calendar-link/connection.json` and `link.secret` (AES-256-GCM, key `tabula.calendar-link` in the Android Keystore, deleted with the
+  connection). No connection file at the start → the secrets go. Order of writes: link, database, connection file.
+- Differences from iOS:
+  - A locked phone does not stop a background refresh: app files stay readable after the first unlock, and S9 asks only for a key that cannot be exported.
+  - When the system lost the key, the connection says that the link no longer works (Replace Link helps); iOS has no such state. A damaged connection file is
+    forgotten with its secret; iOS leaves it alone, because there it can mean a locked phone.
+  - Operations run to their end when the screen that started them closes. Only the request is cut by Remove.
+  - The question about a much smaller answer is the app's own alert above every sheet, so nothing has to wait for a sheet to close. A later answer that
+    is fine, or the next question, takes the place of an unanswered one.
+  - The background part is in the reminders' worker, after the reminders. Android decides when it runs.
+  - "No Results" of the search is our own text (`system.noResults`); iOS brings its own.
+- Screenshot routes (debug builds): `settings.school-connection`, `calendar-link.guide`, `import.calendar-link`, `calendar-link.keep`, `calendar-link.connect`,
+  `settings.school-connection-connected`, `-link-gone`, `-paused`, `-question`. They need no network.
 
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
