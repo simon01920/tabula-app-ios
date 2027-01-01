@@ -4,6 +4,7 @@ import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schedule.AbsenceCounter
 import sk.simondev.tabula.core.schedule.AbsenceRecorder
 import sk.simondev.tabula.core.schedule.GradeAverage
+import sk.simondev.tabula.core.schoolsync.SchoolSyncError
 import sk.simondev.tabula.core.support.IDGenerator
 import sk.simondev.tabula.core.support.SystemIDGenerator
 import sk.simondev.tabula.core.sync.*
@@ -22,6 +23,8 @@ sealed class MutationError(message: String) : Exception(message) {
     data class UnsupportedSchemaVersion(val version: Int) : MutationError("schema version $version")
     /** `markAbsence` refused the occurrence (future, cancelled, not scheduled, lesson gone). */
     data class AbsenceRejected(val reason: AbsenceRecorder.Reason) : MutationError("absence rejected: $reason")
+    /** `applySchoolSync` refused the school's answer (suspicious, or the timetable was deleted). */
+    data class SchoolSync(val error: SchoolSyncError) : MutationError("school sync: ${error.rawValue}")
 }
 
 /** Returns the changed database; stamps with the clock it is given. */

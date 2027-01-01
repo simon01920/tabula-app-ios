@@ -1,8 +1,12 @@
 package sk.simondev.tabula.logic.formatting
 
+import sk.simondev.tabula.core.edupage.EduPageError
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.presets.ProfilePreset
 import sk.simondev.tabula.core.schedule.ModificationReason
+import sk.simondev.tabula.core.schoolsync.CalendarLinkProblem
+import sk.simondev.tabula.core.schoolsync.ICSSchoolCalendar
+import sk.simondev.tabula.core.schoolsync.SchoolSyncError
 import sk.simondev.tabula.logic.components.*
 import sk.simondev.tabula.logic.editors.*
 import sk.simondev.tabula.logic.exams.ExamCompletionAction
@@ -14,6 +18,7 @@ import sk.simondev.tabula.logic.grades.GradesModel
 import sk.simondev.tabula.logic.reminders.ReminderKindList
 import sk.simondev.tabula.logic.reminders.ReminderRuleDefaults
 import sk.simondev.tabula.logic.reminders.ReminderUIKeys
+import sk.simondev.tabula.logic.schoolsync.CalendarLinkGuide
 import sk.simondev.tabula.logic.settings.ProfileChoices
 import sk.simondev.tabula.logic.settings.ReminderHealthTriage
 import sk.simondev.tabula.logic.settings.SettingsSummaries
@@ -86,6 +91,8 @@ object DynamicL10nKeys {
                 StoreBanner.RestoredFromBackup, StoreBanner.DiscardedIncompleteWrite, StoreBanner.ReadOnly(0), StoreBanner.SaveFailed,
                 StoreBanner.ChangeRejected,
             ).flatMap { listOf(it.titleKey, it.messageKey) },
+            EduPageError.allCases.map { it.l10nKey }, SchoolSyncError.allCases.map { it.l10nKey }, // SCHOOL_SYNC errors
+            CalendarLinkGuide.allL10nKeys, CalendarLinkProblem.entries.map { it.l10nKey }, ICSSchoolCalendar.allL10nKeys, // CALENDAR_LINKS
             listOf(StoreProblem.Unrecoverable, StoreProblem.NewerVersion(0), StoreProblem.Other("")).flatMap { listOf(it.titleKey, it.messageKey) },
         ).flatten().distinct().sorted()
 

@@ -8,22 +8,26 @@ import sk.simondev.tabula.core.support.trimBlank
 object ImportText {
     fun fold(text: String): String = foldCharacters(text).trimBlank()
 
-    /**
-     * Foundation `folding(options: [.caseInsensitive, .diacriticInsensitive])` plus the letters without a decomposition.
-     * Foundation strips marks from Latin, Greek and Cyrillic letters only ("ガ" keeps its own).
-     */
+    /** [folding] plus the letters without a decomposition. */
     private fun foldCharacters(text: String): String {
+        val plain = folding(text)
+        return if (plain.none { it in manual }) plain else plain.map { manual[it] ?: it }.joinToString("")
+    }
+
+    /**
+     * Foundation `folding(options: [.caseInsensitive, .diacriticInsensitive])`. It strips marks from Latin, Greek and Cyrillic letters
+     * only ("ガ" keeps its own).
+     */
+    fun folding(text: String): String {
         // Through upper case: "ß" and ligatures fold to two letters.
         val folded = text.uppercase().lowercase().replace('ς', 'σ').replace("ß", "ss")
-        val plain = if (folded.all { it < '\u0080' }) folded else {
-            val out = StringBuilder(folded.length)
-            for (c in Normalizer.normalize(folded, Normalizer.Form.NFD)) {
-                val isMark = c in '\u0300'..'\u036F' || c in '\u0483'..'\u0487'
-                if (!(isMark && out.isNotEmpty() && out.last() < '\u2000')) out.append(c)
-            }
-            Normalizer.normalize(out, Normalizer.Form.NFC)
+        if (folded.all { it < '\u0080' }) return folded
+        val out = StringBuilder(folded.length)
+        for (c in Normalizer.normalize(folded, Normalizer.Form.NFD)) {
+            val isMark = c in '\u0300'..'\u036F' || c in '\u0483'..'\u0487'
+            if (!(isMark && out.isNotEmpty() && out.last() < '\u2000')) out.append(c)
         }
-        return if (plain.none { it in manual }) plain else plain.map { manual[it] ?: it }.joinToString("")
+        return Normalizer.normalize(out, Normalizer.Form.NFC)
     }
 
     private val manual = mapOf('ł' to 'l', 'đ' to 'd', 'ı' to 'i', 'ø' to 'o')
