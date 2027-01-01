@@ -40,8 +40,16 @@ public enum EduPageError: String, Error, Hashable, Sendable, CaseIterable {
 public struct EduPageSchool: Codable, Hashable, Sendable {
     public let subdomain: String
 
-    /// Names that are EduPage's own pages, not schools.
-    static let reserved: Set<String> = ["www", "portal", "help", "login", "login1"]
+    /// Names that are EduPage's own pages or services, not schools.
+    static let reserved: Set<String> = ["www", "portal", "help", "login", "login1", "static", "cdn", "img", "m", "api", "mail", "support",
+                                        "blog", "forum", "edupage", "cloud", "demo", "test"]
+
+    /// `true` for one of EduPage's own names (also `cloud-…`, `login…`, `static…`), which a school page may link to without being
+    /// a school: the lookup from a school's own website skips them.
+    public static func isServiceName(_ name: String) -> Bool {
+        let name = name.lowercased()
+        return reserved.contains(name) || name.hasPrefix("cloud-") || name.hasPrefix("login") || name.hasPrefix("static")
+    }
 
     /// Reads what the user typed: "school", "school.edupage.org" or any address on that host. Anything else is refused before
     /// a request is made.
@@ -54,7 +62,7 @@ public struct EduPageSchool: Codable, Hashable, Sendable {
         if text.hasSuffix(".") { text.removeLast() }
         if text.hasSuffix(".edupage.org") { text.removeLast(".edupage.org".count) }
         guard (1...63).contains(text.utf8.count), text.utf8.allSatisfy({ (97...122).contains($0) || (48...57).contains($0) || $0 == 45 }),
-              !Self.reserved.contains(text) else { throw .invalidSchool }
+              !Self.isServiceName(text) else { throw .invalidSchool }
         subdomain = text
     }
 
