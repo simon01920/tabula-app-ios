@@ -80,6 +80,23 @@ extension DatabaseMutation {
         }
     }
 
+    /// Change Class (a new scope for the same pupil): first the old connection's grades, homework and tests go, as when the
+    /// school removes them (untouched ones with their texts; ones the user touched stay), then `current` is synced, in one change
+    /// (one undo), so the same marks are never imported twice under new IDs. An old timetable the user deleted is skipped.
+    public static func applySchoolSync(previous: SchoolSnapshot?, current: SchoolSnapshot, retiring old: SchoolSnapshot,
+                                       replacing: Timetable.ID? = nil, confirmed: Bool = false, today: LocalDate? = nil) -> DatabaseMutation {
+        let retire = applySchoolSync(previous: old, current: EduPageConnection.withoutSignedInParts(old), confirmed: true, today: today)
+        let sync = applySchoolSync(previous: previous, current: current, replacing: replacing, confirmed: confirmed, today: today)
+        return DatabaseMutation(label: sync.label) { database, clock, now in
+            do {
+                try retire.step(&database, &clock, now)
+            } catch MutationError.schoolSync(.timetableDeleted) {
+                // nothing left to retire
+            }
+            try sync.step(&database, &clock, now)
+        }
+    }
+
     /// What replacing `old` with the timetable of `current` deletes: grades and absences of subjects that have no namesake in the
     /// school's subjects (the others move). For the question before "into the current timetable".
     public static func schoolSyncReplaceImpact(_ current: SchoolSnapshot, replacing old: Timetable.ID,

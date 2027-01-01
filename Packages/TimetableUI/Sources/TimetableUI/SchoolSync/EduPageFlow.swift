@@ -268,7 +268,9 @@ public struct EduPageFlow: Sendable {
     public mutating func received(login answer: Data) {
         guard let accounts = record({ try EduPageSignIn.accounts(answer: answer) }) else { return }
         signedIn = accounts
-        if accounts.count == 1 { chooseAccount(accounts[0].account) } else { step = .chooseAccount }
+        // One account at the school typed goes on by itself; another school is only used after the user picked it, so a
+        // second-factor sign-in never sends the password to a school the user did not choose.
+        if accounts.count == 1, accounts[0].account.school == school { chooseAccount(accounts[0].account) } else { step = .chooseAccount }
     }
 
     public mutating func chooseAccount(_ account: EduPageAccount) {

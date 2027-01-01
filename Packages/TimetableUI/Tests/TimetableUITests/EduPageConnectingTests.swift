@@ -26,6 +26,11 @@ private final class FakeWire: EduPageWire, @unchecked Sendable {
     var requests: [EduPageWireRequest] { lock.withLock { log } }
     var paths: [String] { requests.map(FakeWire.route) }
 
+    /// The request carries a signed-in session (not the cookie a visitor gets).
+    static func hasSession(_ request: EduPageWireRequest) -> Bool {
+        request.headers["Cookie"].map { $0 != "PHPSESSID=CANARY-cookie-1" } ?? false
+    }
+
     static func route(_ request: EduPageWireRequest) -> String {
         let parts = URLComponents(url: request.url, resolvingAgainstBaseURL: false)
         return (parts?.percentEncodedPath ?? "") + (parts?.percentEncodedQuery.map { "?" + $0 } ?? "")
@@ -41,12 +46,19 @@ private final class FakeWire: EduPageWire, @unchecked Sendable {
 
     /// A published school: school-a's fixtures, a cookie on the first page.
     static func published(list: String = "school-a-list", extra: @escaping @Sendable (String) -> EduPageAnswer? = { _ in nil }) throws -> FakeWire {
+        try published(list: list, request: { path, _ in extra(path) })
+    }
+
+    /// The same, with the request at hand (is a signed-in session in it?). A request that brings a cookie keeps it (no new one).
+    static func published(list: String = "school-a-list", request extra: @escaping @Sendable (String, EduPageWireRequest) -> EduPageAnswer?) throws -> FakeWire {
         let listData = try fixture(list), timetable = try fixture("school-a-tt"), dated = try fixture("school-a-cur")
         return FakeWire { request in
             let path = route(request)
-            if let answer = extra(path) { return answer }
+            if let answer = extra(path, request) { return answer }
             switch true {
-            case path == "/timetable/": return EduPageAnswer(status: 200, cookies: ["PHPSESSID": EduPageSecret("CANARY-cookie-1")], body: data("<html>"))
+            case path == "/timetable/":
+                return EduPageAnswer(status: 200, cookies: request.headers["Cookie"] == nil ? ["PHPSESSID": EduPageSecret("CANARY-cookie-1")] : [:],
+                                     body: data("<html>"))
             case path.contains("getTTViewerData"): return EduPageAnswer(status: 200, body: listData)
             case path.contains("regularttGetData"): return EduPageAnswer(status: 200, body: timetable)
             case path.contains("curentttGetData"): return EduPageAnswer(status: 200, body: dated)
@@ -212,6 +224,7 @@ struct EduPageConnectingTests {
             }
         }
         var steps = connecting(wire)
+        steps.keepsLogin = true   // "Stay signed in" on: the password is handed over at the end
         try await steps.signIn(name: "pupil", password: EduPageSecret("CANARY-password-1"))
         #expect(steps.flow.step == .secondFactor(EduPageSignIn.SecondFactor(deviceNames: ["Phone"], email: "p***@x.sk")))
         // The web login started without the mobile login's session.
@@ -343,28 +356,34 @@ struct EduPageRefreshTests {
         let result = try await EduPageRefresh.run(connection, wire: wire, session: EduPageSecret("CANARY-session-old"), savedLogin: login,
                                                   today: today, pause: .zero)
         #expect(result.newSession?.value == "CANARY-session-new" && wire.paths.filter { $0 == "/login/mauth" }.count == 1)
-        // Always dead: exactly one sign-in, then "Sign in again".
-        let always = try FakeWire.published { path in
-            dead(path) ?? (path.contains("getTTViewerData") ? EduPageAnswer(status: 302, location: "/login/") : nil)
+        // Always dead with a session: exactly one sign-in; then the published timetable without it (H2).
+        let sessionDead: @Sendable (String, EduPageWireRequest) -> EduPageAnswer? = { path, request in
+            path.contains("getTTViewerData") && FakeWire.hasSession(request) ? EduPageAnswer(status: 302, location: "/login/") : nil
         }
-        await #expect(throws: EduPageConnection.Problem.sessionExpired) {
-            try await EduPageRefresh.run(connection, wire: always, session: EduPageSecret("s"), savedLogin: login, today: today, pause: .zero)
-        }
+        let always = try FakeWire.published(request: { path, request in dead(path) ?? sessionDead(path, request) })
+        let fallback = try await EduPageRefresh.run(connection, wire: always, session: EduPageSecret("s"), savedLogin: login, today: today, pause: .zero)
+        #expect(fallback.partsProblem == .signInForParts && fallback.newSession == nil && !fallback.passwordRefused)
         #expect(always.paths.filter { $0 == "/login/mauth" }.count == 1)
-        // A refused password: one request, then nothing until the user signs in.
-        let refusing = try FakeWire.published { path in
-            path == "/login/mauth" ? EduPageAnswer(status: 200, body: data(#"{"users":[]}"#))
-                : (path.contains("getTTViewerData") ? EduPageAnswer(status: 302, location: "/login/") : nil)
-        }
-        await #expect(throws: EduPageConnection.Problem.passwordRefused) {
-            try await EduPageRefresh.run(connection, wire: refusing, session: EduPageSecret("s"), savedLogin: login, today: today, pause: .zero)
-        }
-        connection.failed(.passwordRefused, at: Date())
-        #expect(connection.autoSignInBlocked && connection.isPaused)
-        await #expect(throws: EduPageConnection.Problem.sessionExpired) {
-            try await EduPageRefresh.run(connection, wire: refusing, session: EduPageSecret("s"), savedLogin: login, today: today, pause: .zero)
-        }
+        // A refused password: one request, then nothing until the user signs in; the published timetable still comes.
+        let refusing = try FakeWire.published(request: { path, request in
+            path == "/login/mauth" ? EduPageAnswer(status: 200, body: data(#"{"users":[]}"#)) : sessionDead(path, request)
+        })
+        let refused = try await EduPageRefresh.run(connection, wire: refusing, session: EduPageSecret("s"), savedLogin: login, today: today, pause: .zero)
+        #expect(refused.passwordRefused && refused.partsProblem == .signInForParts)
+        _ = connection.recordRefresh(refused, applied: .applied, at: Date())
+        #expect(connection.autoSignInBlocked && !connection.isPaused)
+        _ = try await EduPageRefresh.run(connection, wire: refusing, session: EduPageSecret("s"), savedLogin: login, today: today, pause: .zero)
         #expect(refusing.paths.filter { $0 == "/login/mauth" }.count == 1)
+        // A private school: no published timetable to fall back on, so "sign in again" (or the refused password) stands.
+        let closedRefusing = try FakeWire.published(list: "private-list", request: { path, _ in
+            path == "/login/mauth" ? EduPageAnswer(status: 200, body: data(#"{"users":[]}"#)) : nil
+        })
+        var fresh = try await self.connection()
+        fresh.account = Self.account
+        fresh.staySignedIn = true
+        await #expect(throws: EduPageConnection.Problem.passwordRefused) {
+            try await EduPageRefresh.run(fresh, wire: closedRefusing, session: EduPageSecret("s"), savedLogin: login, today: today, pause: .zero)
+        }
     }
 
     @Test func policyFileAndCanaries() async throws {
@@ -468,5 +487,147 @@ struct EduPageFixtureTests {
         one.flow.chooseClass("c2")
         let preview = try #require(try await one.preview(today: today))
         #expect(preview.snapshot.grades?.items.count == 1 && preview.snapshot.tasks?.items.count == 1 && preview.snapshot.exams?.items.count == 1)
+    }
+}
+
+
+/// The independent review's findings (2027-01-01), as tests.
+@Suite("EduPage review findings")
+struct EduPageReviewTests {
+    static let account = try! EduPageSignIn.accounts(answer: data(#"{"users":[{"userid":"Student1","edupage":"school-a","esid":"x","typ":"Student"}]}"#))[0].account
+
+    func connection(parts: Set<EduPageFlow.Part> = [.timetable, .changes]) async throws -> EduPageConnection {
+        let (steps, preview) = try await previewed(try FakeWire.published())
+        return EduPageConnection(school: try EduPageSchool(input: "school-a"), selection: try #require(steps.flow.selection), account: nil,
+                                 parts: parts, staySignedIn: false, previous: preview.snapshot, at: Date(timeIntervalSince1970: 0))
+    }
+
+    /// M1: a name that does not resolve on a refresh is a network problem that is retried, not "nothing published" for good.
+    @Test func dnsFailureOnRefreshIsUnreachable() async throws {
+        let wire = FakeWire { _ in throw URLError(.cannotFindHost) }
+        await #expect(throws: EduPageConnection.Problem.unreachable) {
+            try await EduPageRefresh.run(try await connection(), wire: wire, session: nil, savedLogin: nil, today: today, pause: .zero)
+        }
+        #expect(!EduPageConnection.Problem.unreachable.pausesRefresh)
+        var connect = connecting(FakeWire { _ in throw URLError(.cannotFindHost) })
+        try await connect.openSchool(today: today)
+        #expect(connect.error == .schoolNotFound)   // while connecting it is said
+    }
+
+    /// H2: a dead session on the grades page still brings the published timetable; grades stay as they are, and the problem
+    /// does not pause refreshing.
+    @Test func deadSessionOnGradesKeepsThePublishedTimetable() async throws {
+        var connection = try await connection(parts: Set(EduPageFlow.Part.allCases))
+        connection.account = Self.account
+        let wire = try FakeWire.published { path in path.hasPrefix("/znamky") ? EduPageAnswer(status: 302, location: "/login/") : nil }
+        let result = try await EduPageRefresh.run(connection, wire: wire, session: EduPageSecret("s"), savedLogin: nil, today: today, pause: .zero)
+        #expect(result.partsProblem == .signInForParts && result.snapshot.grades == nil && result.snapshot.tasks == nil)
+        #expect(result.snapshot.timetable?.lessons.isEmpty == false)
+        #expect(wire.requests.last?.headers["Cookie"] != "PHPSESSID=s")   // the last reads went without the dead session
+        _ = connection.recordRefresh(result, applied: .applied, at: Date())
+        #expect(connection.problem == .signInForParts && !connection.isPaused && connection.isDue(now: Date().addingTimeInterval(7 * 3600)))
+        // A private school cannot be read without the session: then it is "sign in again".
+        await #expect(throws: EduPageConnection.Problem.sessionExpired) {
+            try await EduPageRefresh.run(connection, wire: try FakeWire.published(list: "private-list"), session: EduPageSecret("s"),
+                                         savedLogin: nil, today: today, pause: .zero)
+        }
+    }
+
+    /// M4: signed in again and the school still says `asklogin`: this account has no timetable (an own message, no loop).
+    @Test func signedInButStillPrivate() async throws {
+        var connection = try await connection()
+        connection.account = Self.account
+        connection.staySignedIn = true
+        let privateList = try fixture("private-list")
+        let wire = try FakeWire.published { path in
+            if path == "/login/mauth" { return EduPageAnswer(status: 200, body: data(#"{"users":[{"userid":"Student1","edupage":"school-a","esid":"new","typ":"Student"}]}"#)) }
+            return path.contains("getTTViewerData") ? EduPageAnswer(status: 200, body: privateList) : nil
+        }
+        await #expect(throws: EduPageConnection.Problem.accountNoTimetable) {
+            try await EduPageRefresh.run(connection, wire: wire, session: EduPageSecret("old"), savedLogin: ("pupil", EduPageSecret("pw")),
+                                         today: today, pause: .zero)
+        }
+        #expect(EduPageConnection.Problem.accountNoTimetable.pausesRefresh)
+    }
+
+    /// L3: another school after Back starts from the class list again; nothing of the old school stays.
+    @Test func newSchoolStartsAgain() async throws {
+        var steps = connecting(try FakeWire.published())
+        try await steps.openSchool(today: today)
+        steps.flow.chooseClass("c1")
+        steps.flow.schoolInput = "school-b"
+        try await steps.openSchool(today: today)
+        #expect(steps.flow.step == .chooseClass && steps.flow.selection == nil && steps.flow.school?.subdomain == "school-b")
+    }
+
+    /// L4: a login answer for another school than the one typed is confirmed by the user before anything goes there.
+    @Test func anotherSchoolIsConfirmedFirst() async throws {
+        let wire = FakeWire { _ in
+            EduPageAnswer(status: 200, body: data(#"{"users":[{"userid":"Student1","edupage":"school-z","esid":"s","typ":"Student","need2fa":"1"}]}"#))
+        }
+        var steps = connecting(wire)
+        try await steps.signIn(name: "pupil", password: EduPageSecret("CANARY-password-1"))
+        #expect(steps.flow.step == .chooseAccount && wire.requests.count == 1)
+    }
+
+    /// L1: without "Stay signed in" the password is gone as soon as the sign-in no longer needs it.
+    @Test func passwordGoesAfterUse() async throws {
+        let wire = FakeWire { _ in EduPageAnswer(status: 200, body: data(#"{"users":[{"userid":"Student1","edupage":"school-a","esid":"s","typ":"Student"}]}"#)) }
+        var steps = connecting(wire)
+        try await steps.signIn(name: "pupil", password: EduPageSecret("CANARY-password-1"))
+        #expect(steps.flow.step == .chooseParts && steps.takeLogin() == nil)
+        #expect(!"\(steps) \(String(reflecting: steps))".contains("CANARY"))
+    }
+
+    /// M2: Change Class never imports the same pupil's grades twice; a grade the user touched stays.
+    @Test func changeClassRetiresTheOldGrades() throws {
+        func snap(_ scope: String, grades: [String]) -> SchoolSnapshot {
+            SchoolSnapshot(source: "edupage", scope: scope, name: scope, subjects: [SchoolSubject(externalID: "m", name: "Maths")],
+                           timetable: SchoolTimetable(periods: [SchoolPeriod(externalID: "1", label: "1", start: LocalTime("08:00")!, end: LocalTime("08:45")!)],
+                                                      days: Weekday.workweek,
+                                                      lessons: [SchoolLesson(externalID: "a", subjectID: "m", weekday: .tuesday, periodID: "1", room: "R1")]),
+                           grades: SchoolPart(items: grades.map { SchoolGrade(externalID: $0, subjectID: "m", title: "Test " + $0, valueHundredths: 100, date: today) }))
+        }
+        var db = SampleScenarios.secondary().database
+        var clock = HybridLogicalClock(node: 0x5C)
+        func apply(_ m: DatabaseMutation) throws {
+            clock.receive(db.latestTimestamp, now: SampleScenarios.referenceNow)
+            db = try m.apply(to: db, clock: &clock, now: SampleScenarios.referenceNow)
+        }
+        let a = snap("school-a|class:1.A", grades: ["g1", "g2"]), b = snap("school-a|class:1.B", grades: ["g1", "g2"])
+        try apply(.applySchoolSync(previous: nil, current: a, today: today))
+        let count = { db.grades.filter { !$0.isDeleted && $0.title.hasPrefix("Test") }.count }
+        #expect(count() == 2)
+        // The user adds a note-like change to one grade (another weight): it stays when the school's copy goes.
+        var touched = try #require(db.grades.first { !$0.isDeleted && $0.title == "Test g2" })
+        touched.weightHundredths = 200
+        try apply(.upsert(touched))
+        let old = SchoolSyncPlanner.timetableID(source: "edupage", scope: a.scope)
+        try apply(.applySchoolSync(previous: nil, current: b, retiring: a, replacing: old, confirmed: true, today: today))
+        #expect(count() == 3, "two new ones plus the one the user touched, never four")
+    }
+
+    /// The decisions EduPageSync follows: secrets after a connect, secrets at launch, failures while in the background.
+    @Test func syncDecisions() async throws {
+        #expect(EduPageConnection.keptLogin(signedIn: false, finishedSignIn: true, staySignedIn: true) == .deleteAll)
+        #expect(EduPageConnection.keptLogin(signedIn: true, finishedSignIn: false, staySignedIn: false) == .keepSession)
+        #expect(EduPageConnection.keptLogin(signedIn: true, finishedSignIn: true, staySignedIn: true) == .saveLogin)
+        #expect(EduPageConnection.keptLogin(signedIn: true, finishedSignIn: true, staySignedIn: false) == .deleteLogin)
+        #expect(EduPageConnection.FileAtLaunch.missing.deletesSecrets && !EduPageConnection.FileAtLaunch.unreadable.deletesSecrets
+                && !EduPageConnection.FileAtLaunch.present.deletesSecrets)
+        var connection = try await connection()
+        let background = connection.recordFailure(.unreachable, appActive: false, at: Date())
+        #expect(!background && connection.failures == 0)
+        let foreground = connection.recordFailure(.unreachable, appActive: true, at: Date())
+        #expect(foreground && connection.failures == 1)
+        let result = EduPageRefresh.Result(snapshot: connection.previous!, selection: connection.selection, newSession: nil)
+        let asks = connection.recordRefresh(result, applied: .suspicious, at: Date())
+        #expect(asks && connection.failures == 1)   // ask first, nothing recorded as success
+        let asksAgain = connection.recordRefresh(result, applied: .applied, at: Date())
+        #expect(!asksAgain && connection.failures == 0 && connection.problem == nil)
+        var refused = result
+        refused.passwordRefused = true
+        _ = connection.recordRefresh(refused, applied: .applied, at: Date())
+        #expect(connection.autoSignInBlocked)
     }
 }

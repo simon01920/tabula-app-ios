@@ -17,6 +17,9 @@ public struct EduPageConnecting: Sendable {
     private let wire: any EduPageWire
     private let pause: Duration
     private var login: Login?
+    /// "Stay signed in": the name and password stay (for `takeLogin()`) after the sign-in; otherwise they go as soon as the
+    /// sign-in no longer needs them (after the login, or after the second factor's web login).
+    public var keepsLogin = false
 
     struct Login: Sendable {
         var name: String
@@ -54,6 +57,16 @@ public struct EduPageConnecting: Sendable {
     /// signInRequired or nothingPublished, or `error` is set.
     public mutating func openSchool(today: LocalDate) async throws {
         thrown = nil
+        // Another school than before (Back, a new name): nothing of the old one stays (class, groups, account, session).
+        if let before = flow.school, let typed = try? EduPageSchool(input: flow.schoolInput), typed != before {
+            var fresh = EduPageFlow()
+            fresh.schoolInput = flow.schoolInput
+            flow = fresh
+            account = nil
+            login = nil
+            client = nil
+            resumeClass = nil
+        }
         guard flow.submitSchool() != nil, let school = flow.school else { return }
         if client?.school != school { client = EduPageClient(school: school, wire: wire, pause: pause) }
         try await readTimetable(today: today)
@@ -148,8 +161,10 @@ public struct EduPageConnecting: Sendable {
         self.account = account
         guard case .secondFactor = flow.step, let login else {
             client = EduPageClient(school: account.school, wire: wire, session: session, pause: pause)
+            if !keepsLogin { self.login = nil }
             return
         }
+        defer { if !keepsLogin { self.login = nil } }   // the web login below is the last use
         // The web login starts without the mobile login's session; its own cookie becomes the session.
         let client = EduPageClient(school: account.school, wire: wire, pause: pause)
         self.client = client

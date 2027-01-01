@@ -20,22 +20,28 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
         case timetableDeleted
         /// The data was read but the database refused the change.
         case refused
+        /// The session ended: the published timetable is still updated, grades, homework and tests are not (does not pause).
+        case signInForParts
+        /// Signed in, the school still shows its timetable only to others: an own message, no Sign In loop.
+        case accountNoTimetable
 
         public var l10nKey: String {
             switch self {
-            case .schoolPrivate, .nothingPublished, .passwordRefused, .refused: "edupage.problem." + rawValue
+            case .schoolPrivate, .nothingPublished, .passwordRefused, .refused, .signInForParts, .accountNoTimetable: "edupage.problem." + rawValue
             case .timetableDeleted: SchoolSyncError.timetableDeleted.l10nKey
             default: EduPageError(rawValue: rawValue)?.l10nKey ?? EduPageError.unreadable.l10nKey
             }
         }
 
         /// Automatic refresh stops: only the user can fix these.
-        public var pausesRefresh: Bool { ![.unreachable, .unreadable, .tooLarge, .refused, .wrongChild].contains(self) }
+        public var pausesRefresh: Bool { ![.unreachable, .unreadable, .tooLarge, .refused, .wrongChild, .signInForParts].contains(self) }
 
         public init(_ error: EduPageError) {
             switch error {
             case .wrongName, .wrongPassword, .captcha, .secondFactorExpired: self = .passwordRefused
-            case .invalidSchool, .schoolNotFound: self = .nothingPublished
+            // On a refresh a name that does not resolve is a network problem (DNS), not a school that is gone: "no such
+            // school" is only said while connecting.
+            case .invalidSchool, .schoolNotFound: self = .unreachable
             default: self = Problem(rawValue: error.rawValue) ?? .unreadable
             }
         }
@@ -108,12 +114,57 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
         if problem == .passwordRefused { autoSignInBlocked = true }
     }
 
+    // MARK: What the app does after a refresh (EduPageSync applies and writes; the decisions are here, tested)
+
+    /// A refresh that did not arrive. `false` = nothing recorded: "unreachable" while the app was not in front is iOS suspending
+    /// it mid-request, not a failure (as for calendar links).
+    public mutating func recordFailure(_ problem: Problem, appActive: Bool, at date: Date) -> Bool {
+        if problem == .unreachable, !appActive { return false }
+        failed(problem, at: date)
+        return true
+    }
+
+    /// A refresh that arrived, applied with `applied`. `true` = ask about the much smaller answer (nothing changed yet).
+    public mutating func recordRefresh(_ result: EduPageRefresh.Result, applied: CalendarLinkApply, at date: Date) -> Bool {
+        switch applied {
+        case .applied:
+            succeeded(at: date, snapshot: result.snapshot, selection: result.selection)
+            problem = result.partsProblem
+            if result.passwordRefused { autoSignInBlocked = true }
+        case .suspicious:
+            lastAttempt = date
+            return true
+        case .timetableDeleted:
+            failed(.timetableDeleted, at: date)
+        case .refused:
+            failed(.refused, at: date)
+        }
+        return false
+    }
+
+    /// Which Keychain items a finished connect leaves (S10): no account → none; a sign-in that just finished brings name and
+    /// password, kept only with "Stay signed in"; Change Class and the groups question bring none and keep what is saved.
+    public enum KeptLogin: Hashable, Sendable { case deleteAll, keepSession, saveLogin, deleteLogin }
+
+    public static func keptLogin(signedIn: Bool, finishedSignIn: Bool, staySignedIn: Bool) -> KeptLogin {
+        guard signedIn else { return .deleteAll }
+        guard finishedSignIn else { return .keepSession }
+        return staySignedIn ? .saveLogin : .deleteLogin
+    }
+
+    /// The connection file at launch: without one, Keychain items left by an earlier installation go (S11); a file that
+    /// cannot be read now (locked device) changes nothing.
+    public enum FileAtLaunch: Hashable, Sendable {
+        case missing, unreadable, present
+        public var deletesSecrets: Bool { self == .missing }
+    }
+
     /// The user signed in again: a saved password may be tried again, and the session problem is gone.
     public mutating func signedIn(_ account: EduPageAccount, staySignedIn: Bool) {
         self.account = account
         self.staySignedIn = staySignedIn
         autoSignInBlocked = false
-        if problem == .sessionExpired || problem == .passwordRefused || problem == .schoolPrivate { problem = nil }
+        if [.sessionExpired, .passwordRefused, .schoolPrivate, .signInForParts, .accountNoTimetable].contains(problem) { problem = nil }
         failures = 0
     }
 
@@ -154,6 +205,10 @@ public enum EduPageRefresh {
         public var selection: EduPageBase.Selection
         /// A new session when the saved password signed in again: the app stores it.
         public var newSession: EduPageSecret?
+        /// Applied, but with this problem to show (`signInForParts`: the session ended, only the published timetable was read).
+        public var partsProblem: EduPageConnection.Problem?
+        /// EduPage refused the saved password on the way: the app deletes it and signs in by itself no more (S5).
+        public var passwordRefused = false
     }
 
     /// Reads the connection again. `session`: the Keychain's (`nil` = published only). `savedLogin`: with "Stay signed in", at
@@ -164,25 +219,45 @@ public enum EduPageRefresh {
                            pause: Duration = .milliseconds(250)) async throws -> Result {
         do {
             return try await read(connection, wire: wire, session: session, today: today, pause: pause)
-        } catch EduPageConnection.Problem.sessionExpired {
-            guard let savedLogin, connection.staySignedIn, !connection.autoSignInBlocked, let account = connection.account else {
-                throw EduPageConnection.Problem.sessionExpired
+        } catch EduPageConnection.Problem.sessionExpired where session != nil {
+            var refused = false
+            if let savedLogin, connection.staySignedIn, !connection.autoSignInBlocked, let account = connection.account {
+                do {
+                    let fresh = try await signInAgain(account, login: savedLogin, wire: wire, pause: pause)
+                    var result = try await read(connection, wire: wire, session: fresh, today: today, pause: pause,
+                                                privateWithSession: .accountNoTimetable)
+                    result.newSession = fresh
+                    return result
+                } catch EduPageConnection.Problem.sessionExpired {
+                    // a second factor, or the account is gone: on to the published timetable
+                } catch EduPageConnection.Problem.passwordRefused {
+                    refused = true
+                }
             }
-            let fresh = try await signInAgain(account, login: savedLogin, wire: wire, pause: pause)
-            var result = try await read(connection, wire: wire, session: fresh, today: today, pause: pause)
-            result.newSession = fresh
-            return result
+            // The published timetable without the session; grades, homework and tests are not read, so they stay as they are.
+            var published = connection
+            published.parts.subtract([.grades, .homework, .exams])
+            do {
+                var result = try await read(published, wire: wire, session: nil, today: today, pause: pause)
+                result.partsProblem = .signInForParts
+                result.passwordRefused = refused
+                return result
+            } catch EduPageConnection.Problem.schoolPrivate {
+                throw refused ? EduPageConnection.Problem.passwordRefused : EduPageConnection.Problem.sessionExpired
+            }
         }
     }
 
+    /// `privateWithSession`: what a session that still gets `asklogin` means (right after a new sign-in: the account has no
+    /// access; otherwise the session probably ended).
     static func read(_ connection: EduPageConnection, wire: any EduPageWire, session: EduPageSecret?, today: LocalDate,
-                     pause: Duration) async throws -> Result {
+                     pause: Duration, privateWithSession: EduPageConnection.Problem = .sessionExpired) async throws -> Result {
         let flow = EduPageFlow(resuming: connection.school, selection: connection.selection, parts: connection.parts)
         var steps = EduPageConnecting(wire: wire, flow: flow, session: session, account: connection.account, pause: pause)
         try await steps.readTimetable(today: today)
         if let error = steps.error { throw EduPageConnection.Problem(error) }
         switch steps.flow.step {
-        case .signInRequired: throw session == nil ? EduPageConnection.Problem.schoolPrivate : EduPageConnection.Problem.sessionExpired
+        case .signInRequired: throw session == nil ? EduPageConnection.Problem.schoolPrivate : privateWithSession
         case .nothingPublished: throw EduPageConnection.Problem.nothingPublished
         default: break
         }
