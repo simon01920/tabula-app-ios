@@ -149,6 +149,17 @@ struct ICSSchoolCalendarTests {
         #expect(ICSSchoolText.examKind("Testovanie") == nil)
     }
 
+    /// Two exams of one subject at the same time that differ only in kind share an ID: the first in the file wins, every run.
+    @Test func sameTimeExamsOfTwoKindsResolveInFileOrder() throws {
+        let exam = Self.event("Fyzika", "20270121T090000", "20270121T110000", extra: ["CATEGORIES:Exam"])
+        let test = Self.event("Fyzika", "20270121T090000", "20270121T110000", extra: ["CATEGORIES:Test"])
+        let lessons = (1...6).map { Self.event("Predmet \($0)", "2027011\($0)T080000", "2027011\($0)T090000") }
+        for _ in 0..<8 {
+            #expect(try Self.snapshot(Self.calendar(lessons + [exam, test])).snapshot.exams?.items.map(\.kind) == [.final])
+            #expect(try Self.snapshot(Self.calendar([test] + lessons + [exam])).snapshot.exams?.items.map(\.kind) == [.test])
+        }
+    }
+
     @Test func aFileWithOnlyExamsLeavesTheLessonsAlone() throws {
         let lessons = try Self.snapshot(Self.calendar([Self.event("Algebra", "20270111T080000", "20270111T090000", rule: "FREQ=WEEKLY;COUNT=4")])).snapshot
         let (database, _) = try Self.apply(lessons, previous: nil, to: SchoolSyncPlannerTests.empty)
