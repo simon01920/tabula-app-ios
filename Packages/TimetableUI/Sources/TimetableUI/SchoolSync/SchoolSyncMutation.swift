@@ -52,14 +52,16 @@ extension DatabaseMutation {
     /// `unmatchedSubjects` (let the student choose). `corrected`: the school subjects the student picked a subject for just now
     /// (only that run moves their items away from another subject of the student). An answer with a timetable throws
     /// `MutationError.schoolSync(.ownTimetable)`; items in another live timetable throw `.connectedElsewhere` (ask
-    /// `SchoolSyncPlanner.connectedTimetable` where), except for a removal.
+    /// `SchoolSyncPlanner.connectedTimetable` where), except for a removal. `connecting`: a connection just made
+    /// (`TabulaDatabase.forConnecting`; plan with the same database).
     public static func applySchoolSync(previous: SchoolSnapshot?, current: SchoolSnapshot, into own: Timetable.ID,
-                                       matches: [String: Subject.ID] = [:], corrected: Set<String> = [], confirmed: Bool = false,
-                                       today: LocalDate? = nil) -> DatabaseMutation {
+                                       matches: [String: Subject.ID] = [:], corrected: Set<String> = [], connecting: Bool = false,
+                                       confirmed: Bool = false, today: LocalDate? = nil) -> DatabaseMutation {
         DatabaseMutation(label: "school sync (own timetable)") { database, clock, now in
             let plan: SchoolSyncPlan
             do throws(SchoolSyncError) {
-                plan = try SchoolSyncPlanner.plan(previous: previous, current: current, database: database, into: own, matches: matches,
+                plan = try SchoolSyncPlanner.plan(previous: previous, current: current,
+                                                  database: connecting ? database.forConnecting(current) : database, into: own, matches: matches,
                                                   corrected: corrected, confirmed: confirmed, today: today)
             } catch {
                 throw MutationError.schoolSync(error)
@@ -287,5 +289,37 @@ extension SchoolSnapshot {
         result.exams = current.exams.map { SchoolPart(items: $0.items.filter { live.contains(uuid("exam", $0.externalID, Exam.self)) },
                                                       range: $0.range, dates: $0.dates) }
         return result
+    }
+}
+
+extension TabulaDatabase {
+    /// The database for connecting `current` into the student's own timetable without a last answer. After Sign Out with Delete
+    /// its grades, exams and the subjects the sync made are deleted rows, and nothing of the connection is left but items the
+    /// student changed: then those rows count as not there, so everything comes back. When an item is left as the school has it,
+    /// another phone keeps the connection (or Keep was chosen): what is deleted was deleted by hand and stays deleted. The same
+    /// rule as `SchoolSnapshot.previousForConnecting`.
+    public func forConnecting(_ current: SchoolSnapshot) -> TabulaDatabase {
+        func id<E>(_ kind: String, _ externalID: String) -> EntityID<E> {
+            SchoolSyncPlanner.id(kind, externalID, source: current.source, scope: current.scope)
+        }
+        let made = Set(current.subjects.map { id("subject", $0.externalID) as Subject.ID })
+        let marks = Dictionary((current.grades?.items ?? []).map { (id("grade", $0.externalID) as Grade.ID, $0) }, uniquingKeysWith: { first, _ in first })
+        let dates = Dictionary((current.exams?.items ?? []).map { (id("exam", $0.externalID) as Exam.ID, $0) }, uniquingKeysWith: { first, _ in first })
+        // Left as the school has it (wherever it sits).
+        let isConnected = grades.contains { grade in
+            guard !grade.isDeleted, let item = marks[grade.id] else { return false }
+            return grade == Grade(id: grade.id, meta: grade.meta, timetableID: grade.timetableID, subjectID: grade.subjectID, title: item.title,
+                                  valueHundredths: item.valueHundredths, weightHundredths: item.weightHundredths, date: item.date)
+        } || exams.contains { exam in
+            guard !exam.isDeleted, let item = dates[exam.id] else { return false }
+            return exam == Exam(id: exam.id, meta: exam.meta, timetableID: exam.timetableID, subjectID: exam.subjectID, title: item.title,
+                                kind: item.kind, date: item.date, notes: item.notes)
+        }
+        guard !isConnected else { return self }
+        var copy = self
+        copy.subjects.removeAll { $0.isDeleted && made.contains($0.id) }
+        copy.grades.removeAll { $0.isDeleted && marks[$0.id] != nil }
+        copy.exams.removeAll { $0.isDeleted && dates[$0.id] != nil }
+        return copy
     }
 }

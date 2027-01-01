@@ -596,7 +596,7 @@ final class MAISStudentModel {
                                                      session: model.steps.session, today: model.today, pause: model.pause)
             guard !Task.isCancelled else { return }
             let current = MAISConnection.StudentPart.filtered(read.snapshot, parts: Set(MAISConnection.Part.allCases), skipped: [])
-            let plan = try? SchoolSyncPlanner.plan(previous: nil, current: current, database: database, into: into, confirmed: true,
+            let plan = try? SchoolSyncPlanner.plan(previous: nil, current: current, database: database.forConnecting(current), into: into, confirmed: true,
                                                    today: model.today)
             model.read = read
             model.unmatched = Set(plan?.unmatchedSubjects.map(\.externalID) ?? [])

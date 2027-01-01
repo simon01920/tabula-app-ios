@@ -122,6 +122,8 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     subjects is this?". The answer goes into the same map; at the next refresh the grades move there and the added subject goes when
     nothing uses it. A subject the student deleted stays deleted, with its grades, and is not asked about again (it is not in
     `unmatchedSubjects`); nothing is ever moved onto a deleted subject.
+  - Connecting again after Sign Out with Delete brings the grades, exams and made subjects back (`TabulaDatabase.forConnecting`): when no
+    item is left as the school has it, the deleted rows count as not there. Else (Keep, another phone) what was deleted by hand stays deleted.
   - The app keeps a pick in `corrected` until a plan with it was really applied: a failed run must not undo it silently.
   - A removal deletes a school grade also when the student moved it to another subject (where an item sits is no edit); a changed value,
     notes or own text keep it.
