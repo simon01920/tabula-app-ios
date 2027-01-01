@@ -324,7 +324,7 @@ struct SettingsSchoolConnectionView: View {
                     .disabled(model.isReadOnly || model.database == nil)
                 }
             } header: {
-                Text(verbatim: "EduPage")
+                Text("edupage.name")
             } footer: {
                 if edupage.connection == nil { Text("edupage.settings.empty.footer") }
             }

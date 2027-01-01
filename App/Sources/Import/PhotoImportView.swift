@@ -273,7 +273,7 @@ private struct ImportCaptureChoices<Extra: View>: View {
         if let connectEduPage {
             Section {
                 Button(action: connectEduPage) {
-                    Label { Text(verbatim: "EduPage") } icon: { Image(systemName: "graduationcap") }
+                    Label { Text("edupage.name") } icon: { Image(systemName: "graduationcap") }
                 }
             } header: {
                 Text("import.school.header")

@@ -298,6 +298,10 @@ debug_screen = (ROOT / "App/Sources/Debug/DebugScreen.swift").read_text(encoding
 area_block = re.search(r"enum DebugArea[^{]*\{(.*?)\n\}", debug_screen, re.S)
 for rid in re.findall(r'case \w+ = "([^"]+)"', area_block.group(1) if area_block else ""):
     route_ids.append((rid, "App/Sources/Debug/DebugScreen.swift"))
+edupage_routes = (ROOT / "App/Sources/SchoolSync/EduPageRoutes.swift").read_text(encoding="utf-8")
+scenario_block = re.search(r"enum EduPageScenario[^{]*\{(.*?)\n\}", edupage_routes, re.S)
+for rid in re.findall(r'case `?\w+`? = "([^"]+)"', scenario_block.group(1) if scenario_block else ""):
+    route_ids.append((rid, "App/Sources/SchoolSync/EduPageRoutes.swift"))
 bad_ids = [r for r in route_ids if not ROUTE_ID.match(r[0])]
 seen, dup_ids = {}, []
 for rid, where in route_ids:

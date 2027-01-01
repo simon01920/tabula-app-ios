@@ -20,7 +20,7 @@ enum EduPageRoutes: RouteProvider {
     @MainActor static var routes: [AppRoute] {
         #if DEBUG
         EduPageScenario.allCases.map { scenario in
-            AppRoute("edupage." + scenario.rawValue, scenario.isConnected ? .tabRoot(.settings) : .sheet(over: .settings)) {
+            AppRoute(scenario.rawValue, scenario.isConnected ? .tabRoot(.settings) : .sheet(over: .settings)) {
                 EduPageScenarioView(scenario: scenario)
             }
         }
@@ -31,15 +31,32 @@ enum EduPageRoutes: RouteProvider {
 }
 
 #if DEBUG
+/// Raw value = the route id, written out so validate.sh checks it like every other id.
 enum EduPageScenario: String, CaseIterable {
-    case school, notFound = "not-found", offline, `private`, nothing, classes, groups, week, preview
-    case signIn = "sign-in", wrongPassword = "wrong-password", captcha, secondFactor = "second-factor", accounts, parts
-    case previewSignedIn = "preview-signed-in"
-    case connected, connectedPublic = "connected-public"
-    case problemSession = "problem-session", problemGroups = "problem-groups", problemPrivate = "problem-private"
-    case problemPaused = "problem-paused"
+    case school = "edupage.school"
+    case notFound = "edupage.not-found"
+    case offline = "edupage.offline"
+    case `private` = "edupage.private"
+    case nothing = "edupage.nothing"
+    case classes = "edupage.classes"
+    case groups = "edupage.groups"
+    case week = "edupage.week"
+    case preview = "edupage.preview"
+    case signIn = "edupage.sign-in"
+    case wrongPassword = "edupage.wrong-password"
+    case captcha = "edupage.captcha"
+    case secondFactor = "edupage.second-factor"
+    case accounts = "edupage.accounts"
+    case parts = "edupage.parts"
+    case previewSignedIn = "edupage.preview-signed-in"
+    case connected = "edupage.connected"
+    case connectedPublic = "edupage.connected-public"
+    case problemSession = "edupage.problem-session"
+    case problemGroups = "edupage.problem-groups"
+    case problemPrivate = "edupage.problem-private"
+    case problemPaused = "edupage.problem-paused"
 
-    var isConnected: Bool { rawValue.hasPrefix("connected") || rawValue.hasPrefix("problem") }
+    var isConnected: Bool { rawValue.hasPrefix("edupage.connected") || rawValue.hasPrefix("edupage.problem") }
 
     var mode: EduPageFixtureWire.Mode {
         switch self {

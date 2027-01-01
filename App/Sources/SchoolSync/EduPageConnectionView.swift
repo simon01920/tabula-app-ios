@@ -44,12 +44,12 @@ struct EduPageConnectionView: View {
                 }
                 Section { actions(connection) }
             } else {
-                ContentUnavailableView { Label { Text(verbatim: "EduPage") } icon: { Image(systemName: "graduationcap") } }
+                ContentUnavailableView { Label { Text("edupage.name") } icon: { Image(systemName: "graduationcap") } }
             }
         }
         .readableWidth()
         .refreshable { if sync.connection != nil { problemKey = await sync.refresh(manual: true) } }
-        .navigationTitle(Text(verbatim: "EduPage"))
+        .navigationTitle(Text("edupage.name"))
         .sheet(item: $sheet) { sheet in
             if let connection = sync.connection {
                 EduPageConnectView(start: start(sheet, connection)) { _ in self.sheet = nil }

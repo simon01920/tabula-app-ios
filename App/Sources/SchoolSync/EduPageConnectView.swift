@@ -266,7 +266,7 @@ private struct EduPageSchoolPage: View {
                         .submitLabel(.continue)
                         .focused($focused)
                         .onSubmit(next)
-                    Text(verbatim: ".edupage.org").foregroundStyle(.secondary).accessibilityHidden(true)
+                    Text("edupage.school.suffix").foregroundStyle(.secondary).accessibilityHidden(true)
                 }
                 Button(action: next) {
                     LabeledContent {
@@ -292,7 +292,7 @@ private struct EduPageSchoolPage: View {
                 Text("edupage.school.signIn.footer")
             }
         }
-        .navigationTitle(Text(verbatim: "EduPage"))
+        .navigationTitle(Text("edupage.name"))
         .onAppear { if model.steps.flow.schoolInput.isEmpty { focused = true } }
     }
 
@@ -624,7 +624,7 @@ private struct EduPageSignInPage: View {
                             .autocorrectionDisabled()
                             .keyboardType(.URL)
                             .focused($field, equals: .school)
-                        Text(verbatim: ".edupage.org").foregroundStyle(.secondary).accessibilityHidden(true)
+                        Text("edupage.school.suffix").foregroundStyle(.secondary).accessibilityHidden(true)
                     }
                 } header: {
                     Text("edupage.school.header")
@@ -700,7 +700,7 @@ private struct EduPageSecondFactorPage: View {
             }
             Section {
                 if model.emailCodeSent {
-                    TextField(text: $model.code, prompt: Text(verbatim: "123456")) { Text("edupage.twoFactor.code") }
+                    TextField(text: $model.code, prompt: Text("edupage.twoFactor.code.prompt")) { Text("edupage.twoFactor.code") }
                         .textContentType(.oneTimeCode)
                         .keyboardType(.numberPad)
                     Button {
