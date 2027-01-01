@@ -1220,22 +1220,38 @@
     <string name="liveActivity_exam_finished" formatted="false">"A vizsga véget ért"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"Folyamatban"</string>
     <string name="liveActivity_exam_today" formatted="false">"Ma vizsga"</string>
+    <string name="mais_confirm_no" formatted="false">"Nem, jelentkezz be újra"</string>
+    <string name="mais_confirm_question" formatted="false">"A MAIS ezt a nevet mutatja"</string>
+    <string name="mais_confirm_title" formatted="false">"Te vagy az?"</string>
+    <string name="mais_confirm_yes" formatted="false">"Igen, én vagyok"</string>
     <string name="mais_error_choiceGone" formatted="false">"A mentett választás már nem elérhető. Válassz újra."</string>
     <string name="mais_error_damaged" formatted="false">"Az egyetemtől kapott naptár sérült."</string>
     <string name="mais_error_emptyAnswer" formatted="false">"Az egyetem szervere üres választ küldött. Próbáld újra később."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Ehhez a választáshoz nincs óra az órarendben."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Ebben az órarendben több csoport van. Előbb válaszd ki a sajátodat."</string>
+    <string name="mais_error_keychain" formatted="false">"Az adatok bekerültek, de a Tabula nem tudta megőrizni a bejelentkezést ezen az eszközön, ezért legközelebb újra be kell jelentkezned."</string>
+    <string name="mais_error_keychainStay" formatted="false">"A Tabula nem tudta megőrizni a bejelentkezést ezen az eszközön, ezért a „Bejelentkezve maradás” kikapcsolva marad."</string>
     <string name="mais_error_maintenance" formatted="false">"A MAIS éppen karbantartás alatt áll. Próbáld újra később."</string>
     <string name="mais_error_noTimetable" formatted="false">"Ez az egyetem nem teszi közzé az órarendjét a MAIS-ban."</string>
     <string name="mais_error_notACalendar" formatted="false">"Az egyetem naptár helyett weboldalt küldött."</string>
     <string name="mais_error_notAllowed" formatted="false">"A Tabula nem nyitja meg ezt a címet."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"A Tabula ezt a MAIS oldalt még nem tudja beolvasni."</string>
-    <string name="mais_error_notYourData" formatted="false">"Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be."</string>
+    <string name="mais_error_notYourData" formatted="false">"Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be. Ha a neved megváltozott a MAIS-ban, jelentkezz ki a Törlés lehetőséggel, és csatlakozz újra."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Itt még nincs miből választani."</string>
     <string name="mais_error_pageChanged" formatted="false">"A MAIS oldal másképp néz ki, mint ahogy a Tabula ismeri. Egy frissítés megváltoztathatta."</string>
+    <string name="mais_error_save" formatted="false">"Az adatok bekerültek, de a Tabula nem tudta elmenteni a kapcsolatot, ezért nem frissülnek. Csatlakozz újra itt: Beállítások › Iskolai kapcsolat."</string>
     <string name="mais_error_sessionExpired" formatted="false">"A MAIS-bejelentkezés lejárt. Jelentkezz be újra."</string>
     <string name="mais_error_tooLarge" formatted="false">"Az egyetem válasza túl nagy."</string>
     <string name="mais_error_unavailable" formatted="false">"Az egyetem szervere most nem érhető el. Próbáld újra később."</string>
+    <string name="mais_fileGroups_footer" formatted="false">"Minden listában válassz legalább egy csoportot."</string>
+    <string name="mais_groups_footer" formatted="false">"Egyik sem: az ajánlott tanterv órarendje."</string>
+    <string name="mais_guide_header" formatted="false">"Közvetlen csatlakozás"</string>
+    <string name="mais_how_kept" formatted="false">"Ahol az egyetemed közzéteszi az órarendet, ott nincs szükség bejelentkezésre. A Tabula csak az egyetemeddel kommunikál, máshová nem küld semmit."</string>
+    <string name="mais_how_readOnly" formatted="false">"A Tabula csak olvassa a tantárgyaidat, jegyeidet és a vizsgaidőpontjaidat, amelyekre jelentkeztél. A MAIS-ban semmit sem módosít."</string>
+    <string name="mais_how_signIn" formatted="false">"Az egyetemed saját MAIS-oldalán jelentkezel be. A Tabula nem látja és nem tárolja a jelszavadat; ezen az eszközön csak a bejelentkezést őrzi meg."</string>
+    <string name="mais_keepSyncing" formatted="false">"Szinkronizálás tovább itt: „%1$s”"</string>
+    <string name="mais_name" formatted="false">"MAIS"</string>
+    <string name="mais_notAffiliated" formatted="false">"A Tabulának nincs köze az ITernalhoz vagy a MAIS-hoz."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d sort nem sikerült beolvasni, kimaradt."</item>
         <item quantity="other">"%1$d sort nem sikerült beolvasni, kimaradt."</item>
@@ -1248,11 +1264,61 @@
         <item quantity="one">"%1$d tárgy eredménye betűjegy nélküli (például csak teljesítve), ezért nincs a jegyek között."</item>
         <item quantity="other">"%1$d tárgy eredménye betűjegy nélküli (például csak teljesítve), ezért nincs a jegyek között."</item>
     </plurals>
+    <string name="mais_offer_both" formatted="false">"Órarend bejelentkezés nélkül, jegyek és vizsgaidőpontok bejelentkezéssel"</string>
+    <string name="mais_offer_grades" formatted="false">"Jegyek és vizsgaidőpontok bejelentkezéssel"</string>
+    <string name="mais_offer_timetable" formatted="false">"Órarend bejelentkezés nélkül"</string>
+    <string name="mais_part_exams" formatted="false">"Vizsgaidőpontok"</string>
+    <string name="mais_part_grades" formatted="false">"Jegyek"</string>
+    <string name="mais_preview_add" formatted="false">"Hozzáadás"</string>
+    <plurals name="mais_preview_exams">
+        <item quantity="one">"%1$d vizsgaidőpont"</item>
+        <item quantity="other">"%1$d vizsgaidőpont"</item>
+    </plurals>
+    <plurals name="mais_preview_newSubjects">
+        <item quantity="one">"%1$d új tantárgy"</item>
+        <item quantity="other">"%1$d új tantárgy"</item>
+    </plurals>
+    <string name="mais_problem_otherSignInSite" formatted="false">"Ez az egyetem másik oldalon jelentkeztet be, amelyet a Tabula még nem nyit meg."</string>
+    <string name="mais_problem_refused" formatted="false">"A MAIS adatait nem sikerült elmenteni. Semmi sem változott."</string>
+    <string name="mais_readOnly" formatted="false">"Csak olvasás: a Tabula soha nem jelentkeztet vizsgára, és nem is mond le egyről sem."</string>
+    <string name="mais_remove_delete" formatted="false">"Órák törlése a MAIS-ból"</string>
+    <string name="mais_remove_message" formatted="false">"A MAIS-ból származó órák megmaradhatnak saját óráidként frissítés nélkül, vagy törölhetők. Amit te adtál hozzá, megmarad."</string>
+    <string name="mais_remove_title" formatted="false">"Eltávolítod az órarend-kapcsolatot?"</string>
+    <string name="mais_replace_grades" formatted="false">"A MAIS-ból származó jegyeid és vizsgaidőpontjaid ebbe az órarendbe kerülnek. A csere után nyisd meg a Beállítások › MAIS oldalt: szinkronizálj tovább az új órarendbe, vagy jelentkezz ki és csatlakozz újra."</string>
+    <string name="mais_settings_connect" formatted="false">"MAIS csatlakoztatása"</string>
+    <string name="mais_settings_empty_footer" formatted="false">"A MAIS-t használó szlovákiai egyetemeknek."</string>
+    <string name="mais_signIn_button" formatted="false">"Bejelentkezés a MAIS-ba"</string>
+    <string name="mais_signIn_elsewhere" formatted="false">"A Tabula itt csak az egyetemed oldalait nyitja meg."</string>
+    <string name="mais_signIn_footer" formatted="false">"Ez az egyetemed saját oldala. A Tabula soha nem látja a jelszavadat."</string>
+    <string name="mais_signIn_title" formatted="false">"Bejelentkezés"</string>
+    <string name="mais_signOut_delete" formatted="false">"Jegyek és vizsgaidőpontok törlése"</string>
+    <string name="mais_signOut_keep" formatted="false">"Jegyek és vizsgaidőpontok megtartása"</string>
+    <string name="mais_signOut_message" formatted="false">"A Tabula elfelejti a bejelentkezést ezen az eszközön. A MAIS-ból származó jegyek és vizsgaidőpontok megmaradhatnak frissítés nélkül, vagy törölhetők. A tantárgyaid megmaradnak."</string>
+    <string name="mais_signOut_title" formatted="false">"Kijelentkezel a MAIS-ból?"</string>
+    <string name="mais_stay_footer" formatted="false">"A Tabula a bejelentkezést csak ennek az eszköznek a kulcstartójában őrzi. Ha a MAIS lezárja, újra be kell jelentkezned."</string>
+    <string name="mais_stay_off_footer" formatted="false">"Kikapcsolva: a Tabula bezárása után újra be kell jelentkezned."</string>
     <string name="mais_step_faculty" formatted="false">"Kar"</string>
     <string name="mais_step_groups" formatted="false">"Csoportok"</string>
     <string name="mais_step_programme" formatted="false">"Szak"</string>
     <string name="mais_step_term" formatted="false">"Félév"</string>
     <string name="mais_step_year" formatted="false">"Évfolyam"</string>
+    <string name="mais_student_into" formatted="false">"Órarendbe"</string>
+    <string name="mais_student_into_footer" formatted="false">"Másik órarend használatához jelentkezz ki, és csatlakozz újra."</string>
+    <string name="mais_student_title" formatted="false">"Jegyek és vizsgaidőpontok"</string>
+    <string name="mais_subjects_found" formatted="false">"Megtalálva az órarendedben"</string>
+    <string name="mais_subjects_found_footer" formatted="false">"Ellenőrizd mindet; koppintással módosíthatod."</string>
+    <string name="mais_subjects_new" formatted="false">"Hozzáadás újként"</string>
+    <string name="mais_subjects_question" formatted="false">"Melyik a tantárgyaid közül?"</string>
+    <string name="mais_subjects_skip" formatted="false">"Kihagyás"</string>
+    <string name="mais_subjects_title" formatted="false">"Tantárgyak"</string>
+    <string name="mais_suspicious_title" formatted="false">"Alkalmazod a MAIS új adatait?"</string>
+    <string name="mais_target_footer" formatted="false">"Egyszer választod ki. A tantárgyaid változatlanok maradnak."</string>
+    <string name="mais_target_title" formatted="false">"Hová kerül"</string>
+    <string name="mais_timetable_choice" formatted="false">"Kiválasztva"</string>
+    <string name="mais_timetable_connect" formatted="false">"Órarend csatlakoztatása"</string>
+    <string name="mais_timetable_title" formatted="false">"Órarend"</string>
+    <string name="mais_university" formatted="false">"Egyetem"</string>
+    <string name="mais_university_choose" formatted="false">"Válassz"</string>
     <string name="now_marker" formatted="false">"Most"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Ne kövesse a hiányzásokat"</string>
     <string name="onboarding_absences_header" formatted="false">"Kihagyott órák"</string>
@@ -1645,6 +1711,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Egy óra túlnyúlik a nap utolsó órján, ezért le lett rövidítve."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Erre a napra egy másik változás felülírja ezt."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ez a változás a Tabula egy újabb verziójából származik, ezért figyelmen kívül marad."</string>
+    <string name="school_delete_error_save" formatted="false">"A Tabula nem tudta menteni a törlést ezen az eszközön, ezért a kapcsolat megmarad. Szabadíts fel tárhelyet, majd próbáld újra."</string>
     <plurals name="schoolSync_calendar_notice_otherGroups">
         <item quantity="one">"%1$d másik csoporthoz tartozó esemény kimaradt."</item>
         <item quantity="other">"%1$d másik csoporthoz tartozó esemény kimaradt."</item>

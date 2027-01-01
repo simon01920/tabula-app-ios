@@ -1265,22 +1265,38 @@
     <string name="liveActivity_exam_finished" formatted="false">"Ispit je završen"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"U toku"</string>
     <string name="liveActivity_exam_today" formatted="false">"Danas ispit"</string>
+    <string name="mais_confirm_no" formatted="false">"Ne, prijavi se ponovo"</string>
+    <string name="mais_confirm_question" formatted="false">"MAIS prikazuje ovo ime"</string>
+    <string name="mais_confirm_title" formatted="false">"Jeste li to vi?"</string>
+    <string name="mais_confirm_yes" formatted="false">"Da, to sam ja"</string>
     <string name="mais_error_choiceGone" formatted="false">"Sačuvani izbor se više ne nudi. Izaberite ponovo."</string>
     <string name="mais_error_damaged" formatted="false">"Kalendar sa univerziteta je oštećen."</string>
     <string name="mais_error_emptyAnswer" formatted="false">"Server univerziteta je poslao prazan odgovor. Pokušajte kasnije."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Raspored za ovaj izbor nema časova."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Ovaj raspored ima više grupa. Prvo izaberite svoju."</string>
+    <string name="mais_error_keychain" formatted="false">"Podaci su dodati, ali Tabula nije mogla da sačuva prijavu na ovom uređaju, pa ćete se sledeći put ponovo prijaviti."</string>
+    <string name="mais_error_keychainStay" formatted="false">"Tabula nije mogla da sačuva prijavu na ovom uređaju, pa „Zadrži prijavu“ ostaje isključeno."</string>
     <string name="mais_error_maintenance" formatted="false">"Na MAIS-u je trenutno u toku održavanje. Pokušajte kasnije."</string>
     <string name="mais_error_noTimetable" formatted="false">"Ovaj univerzitet ne objavljuje raspored u MAIS-u."</string>
     <string name="mais_error_notACalendar" formatted="false">"Univerzitet je poslao veb-stranicu umesto kalendara."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula ne otvara ovu adresu."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula još ne ume da pročita ovu stranicu MAIS-a."</string>
-    <string name="mais_error_notYourData" formatted="false">"Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala."</string>
+    <string name="mais_error_notYourData" formatted="false">"Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala. Ako vam se ime u MAIS-u promenilo, odjavite se sa opcijom Obriši i ponovo se povežite."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Ovde još nema šta da se izabere."</string>
     <string name="mais_error_pageChanged" formatted="false">"Stranica MAIS izgleda drugačije nego što je Tabula zna. Možda ju je promenilo ažuriranje."</string>
+    <string name="mais_error_save" formatted="false">"Podaci su dodati, ali Tabula nije mogla da sačuva vezu, pa se neće ažurirati. Povežite se ponovo u Podešavanja › Veza sa školom."</string>
     <string name="mais_error_sessionExpired" formatted="false">"Prijava u MAIS je istekla. Prijavite se ponovo."</string>
     <string name="mais_error_tooLarge" formatted="false">"Odgovor univerziteta je prevelik."</string>
     <string name="mais_error_unavailable" formatted="false">"Server univerziteta trenutno nije dostupan. Pokušajte kasnije."</string>
+    <string name="mais_fileGroups_footer" formatted="false">"U svakoj listi izaberite bar jednu grupu."</string>
+    <string name="mais_groups_footer" formatted="false">"Nijedna: raspored preporučenog studijskog plana."</string>
+    <string name="mais_guide_header" formatted="false">"Poveži direktno"</string>
+    <string name="mais_how_kept" formatted="false">"Tamo gde vaš univerzitet objavljuje raspored, prijava nije potrebna. Tabula komunicira samo sa vašim univerzitetom i ništa ne šalje drugde."</string>
+    <string name="mais_how_readOnly" formatted="false">"Tabula samo čita vaše predmete, ocene i rokove za ispite na koje ste prijavljeni. U MAIS-u ništa ne menja."</string>
+    <string name="mais_how_signIn" formatted="false">"Prijavljujete se na MAIS stranici svog univerziteta. Tabula ne vidi niti čuva vašu lozinku; na ovom uređaju čuva samo prijavu."</string>
+    <string name="mais_keepSyncing" formatted="false">"Nastavi sinhronizaciju u „%1$s“"</string>
+    <string name="mais_name" formatted="false">"MAIS"</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula nije povezana sa ITernal ni MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="few">"%1$d reda nisu mogla da se pročitaju i izostavljena su."</item>
         <item quantity="one">"%1$d red nije mogao da se pročita i izostavljen je."</item>
@@ -1296,11 +1312,63 @@
         <item quantity="one">"%1$d predmet ima rezultat bez slovne ocene (na primer, samo položen), pa nije među ocenama."</item>
         <item quantity="other">"%1$d predmeta ima rezultat bez slovne ocene (na primer, samo položeni), pa nisu među ocenama."</item>
     </plurals>
+    <string name="mais_offer_both" formatted="false">"Raspored bez prijave, ocene i rokovi za ispite uz prijavu"</string>
+    <string name="mais_offer_grades" formatted="false">"Ocene i rokovi za ispite uz prijavu"</string>
+    <string name="mais_offer_timetable" formatted="false">"Raspored bez prijave"</string>
+    <string name="mais_part_exams" formatted="false">"Rokovi za ispite"</string>
+    <string name="mais_part_grades" formatted="false">"Ocene"</string>
+    <string name="mais_preview_add" formatted="false">"Dodaj"</string>
+    <plurals name="mais_preview_exams">
+        <item quantity="few">"%1$d termina ispita"</item>
+        <item quantity="one">"%1$d termin ispita"</item>
+        <item quantity="other">"%1$d termina ispita"</item>
+    </plurals>
+    <plurals name="mais_preview_newSubjects">
+        <item quantity="few">"%1$d nova predmeta"</item>
+        <item quantity="one">"%1$d nov predmet"</item>
+        <item quantity="other">"%1$d novih predmeta"</item>
+    </plurals>
+    <string name="mais_problem_otherSignInSite" formatted="false">"Ovaj univerzitet se prijavljuje na drugom sajtu, koji Tabula još ne otvara."</string>
+    <string name="mais_problem_refused" formatted="false">"Podaci iz MAIS-a nisu mogli da se sačuvaju. Ništa se nije promenilo."</string>
+    <string name="mais_readOnly" formatted="false">"Samo za čitanje: Tabula vas nikada ne prijavljuje na ispit niti ga odjavljuje."</string>
+    <string name="mais_remove_delete" formatted="false">"Obriši časove iz MAIS-a"</string>
+    <string name="mais_remove_message" formatted="false">"Časovi iz MAIS-a mogu ostati kao vaši, bez ažuriranja, ili biti obrisani. Ono što ste sami dodali ostaje."</string>
+    <string name="mais_remove_title" formatted="false">"Ukloniti vezu sa rasporedom?"</string>
+    <string name="mais_replace_grades" formatted="false">"Vaše ocene i termini ispita iz MAIS-a idu u ovaj raspored. Posle zamene otvorite Podešavanja › MAIS: nastavite sinhronizaciju u novi raspored ili se odjavite i ponovo povežite."</string>
+    <string name="mais_settings_connect" formatted="false">"Poveži MAIS"</string>
+    <string name="mais_settings_empty_footer" formatted="false">"Za univerzitete u Slovačkoj koji koriste MAIS."</string>
+    <string name="mais_signIn_button" formatted="false">"Prijavi se u MAIS"</string>
+    <string name="mais_signIn_elsewhere" formatted="false">"Tabula ovde otvara samo stranice vašeg univerziteta."</string>
+    <string name="mais_signIn_footer" formatted="false">"Ovo je stranica vašeg univerziteta. Tabula nikada ne vidi vašu lozinku."</string>
+    <string name="mais_signIn_title" formatted="false">"Prijava"</string>
+    <string name="mais_signOut_delete" formatted="false">"Obriši ocene i rokove za ispite"</string>
+    <string name="mais_signOut_keep" formatted="false">"Zadrži ocene i rokove za ispite"</string>
+    <string name="mais_signOut_message" formatted="false">"Tabula zaboravlja prijavu na ovom uređaju. Ocene i rokovi za ispite iz MAIS-a mogu ostati, bez ažuriranja, ili biti obrisani. Vaši predmeti ostaju."</string>
+    <string name="mais_signOut_title" formatted="false">"Odjaviti se iz MAIS-a?"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula čuva prijavu samo u privezku ključeva ovog uređaja. Kada je MAIS okonča, prijavljujete se ponovo."</string>
+    <string name="mais_stay_off_footer" formatted="false">"Isključeno: nakon zatvaranja Tabula prijavljujete se ponovo."</string>
     <string name="mais_step_faculty" formatted="false">"Fakultet"</string>
     <string name="mais_step_groups" formatted="false">"Grupe"</string>
     <string name="mais_step_programme" formatted="false">"Studijski program"</string>
     <string name="mais_step_term" formatted="false">"Semestar"</string>
     <string name="mais_step_year" formatted="false">"Godina"</string>
+    <string name="mais_student_into" formatted="false">"U raspored"</string>
+    <string name="mais_student_into_footer" formatted="false">"Da biste koristili drugi raspored, odjavite se i povežite ponovo."</string>
+    <string name="mais_student_title" formatted="false">"Ocene i rokovi za ispite"</string>
+    <string name="mais_subjects_found" formatted="false">"Pronađeno u vašem rasporedu"</string>
+    <string name="mais_subjects_found_footer" formatted="false">"Proverite svaki; dodirnite ga da biste ga promenili."</string>
+    <string name="mais_subjects_new" formatted="false">"Dodaj kao novi"</string>
+    <string name="mais_subjects_question" formatted="false">"Koji je to od vaših predmeta?"</string>
+    <string name="mais_subjects_skip" formatted="false">"Preskoči"</string>
+    <string name="mais_subjects_title" formatted="false">"Predmeti"</string>
+    <string name="mais_suspicious_title" formatted="false">"Primeniti nove podatke iz MAIS-a?"</string>
+    <string name="mais_target_footer" formatted="false">"Bira se jednom. Vaši predmeti ostaju kako jesu."</string>
+    <string name="mais_target_title" formatted="false">"Gde ide"</string>
+    <string name="mais_timetable_choice" formatted="false">"Izabrano"</string>
+    <string name="mais_timetable_connect" formatted="false">"Poveži raspored"</string>
+    <string name="mais_timetable_title" formatted="false">"Raspored"</string>
+    <string name="mais_university" formatted="false">"Univerzitet"</string>
+    <string name="mais_university_choose" formatted="false">"Izaberi"</string>
     <string name="now_marker" formatted="false">"Sada"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Ne prati izostanke"</string>
     <string name="onboarding_absences_header" formatted="false">"Propušteni časovi"</string>
@@ -1715,6 +1783,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Čas prelazi poslednji čas u danu i skraćen je."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Druga izmena za ovaj dan zamenjuje ovu."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ova izmena potiče iz novije verzije aplikacije Tabula i zanemaruje se."</string>
+    <string name="school_delete_error_save" formatted="false">"Tabula nije mogla da sačuva brisanje na ovom uređaju, pa veza ostaje. Oslobodite malo prostora, pa pokušajte ponovo."</string>
     <plurals name="schoolSync_calendar_notice_otherGroups">
         <item quantity="few">"Izostavljena su %1$d događaja drugih grupa."</item>
         <item quantity="one">"Izostavljen je %1$d događaj druge grupe."</item>

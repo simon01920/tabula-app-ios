@@ -212,7 +212,7 @@
     <string name="calendarLink_problem_unreadable" formatted="false">"Odkaz nevrátil kalendár."</string>
     <string name="calendarLink_remove_delete" formatted="false">"Vymazať hodiny"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Ponechať hodiny"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula odkaz zabudne, ale na vašej univerzite bude fungovať ďalej; ak to univerzita umožňuje, môžete ho tam vypnúť. Hodiny z neho môžu zostať ako bežné hodiny, alebo sa môžu vymazať. Čo ste pridali sami, zostane."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula odkaz zabudne, ale na vašej univerzite bude fungovať ďalej; ak to univerzita umožňuje, môžete ho tam vypnúť. Hodiny z neho môžu zostať ako bežné hodiny alebo sa môžu vymazať. Čo ste pridali sami, zostane."</string>
     <string name="calendarLink_remove_title" formatted="false">"Odstrániť odkaz na kalendár?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Pridať odkaz na kalendár"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Pridajte raz odkaz na kalendár svojej univerzity a Tabula bude váš rozvrh a skúšky udržiavať aktuálne."</string>
@@ -689,7 +689,7 @@
     <string name="edupage_error_wrongName" formatted="false">"EduPage na tejto škole toto meno nepozná."</string>
     <string name="edupage_error_wrongPassword" formatted="false">"Heslo nie je správne."</string>
     <string name="edupage_groups_division" formatted="false">"Rozdelenie %1$d"</string>
-    <string name="edupage_groups_footer" formatted="false">"Pri každom rozdelení triedy vyberte svoju skupinu, alebo Žiadna. Hodiny pre celú triedu sú vždy zahrnuté."</string>
+    <string name="edupage_groups_footer" formatted="false">"Pri každom rozdelení triedy vyberte svoju skupinu alebo Žiadna. Hodiny pre celú triedu sú vždy zahrnuté."</string>
     <string name="edupage_groups_none" formatted="false">"Žiadna"</string>
     <string name="edupage_groups_term" formatted="false">"Polrok"</string>
     <string name="edupage_groups_title" formatted="false">"Skupiny"</string>
@@ -699,7 +699,7 @@
     <string name="edupage_lookup_found_footer" formatted="false">"Skontrolujte adresu a klepnutím pokračujte."</string>
     <string name="edupage_lookup_found_header" formatted="false">"Vaša škola v EduPage"</string>
     <string name="edupage_lookup_found_unconfirmed" formatted="false">"Nájdené na webe školy; skontrolujte, že je to vaša škola."</string>
-    <string name="edupage_lookup_none" formatted="false">"Tabula nenašla EduPage vašej školy podľa tejto webovej stránky. Opýtajte sa v škole na názov v EduPage (časť pred .edupage.org), alebo importujte fotku rozvrhu."</string>
+    <string name="edupage_lookup_none" formatted="false">"Tabula nenašla EduPage vašej školy podľa tejto webovej stránky. Opýtajte sa v škole na názov v EduPage (časť pred .edupage.org) alebo importujte fotku rozvrhu."</string>
     <string name="edupage_lookup_none_header" formatted="false">"EduPage sa nenašiel"</string>
     <string name="edupage_name" formatted="false">"EduPage"</string>
     <string name="edupage_notAffiliated" formatted="false">"Tabula nijako nesúvisí s aSc ani s EduPage."</string>
@@ -736,13 +736,13 @@
     <string name="edupage_preview_signIn" formatted="false">"Načítať aj známky a domáce úlohy"</string>
     <string name="edupage_preview_signIn_footer" formatted="false">"Voliteľné: po prihlásení do EduPage sa načítajú aj známky, domáce úlohy a písomky. Rozvrh funguje aj bez toho."</string>
     <string name="edupage_preview_title" formatted="false">"Náhľad"</string>
-    <string name="edupage_private_message" formatted="false">"Vaša škola zobrazuje rozvrh iba prihláseným používateľom. Prihláste sa účtom EduPage, alebo importujte fotku rozvrhu."</string>
+    <string name="edupage_private_message" formatted="false">"Vaša škola zobrazuje rozvrh iba prihláseným používateľom. Prihláste sa účtom EduPage alebo importujte fotku rozvrhu."</string>
     <string name="edupage_private_title" formatted="false">"Vyžaduje sa prihlásenie"</string>
-    <string name="edupage_problem_accountNoTimetable" formatted="false">"Vaša škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu, alebo sa opýtajte v škole."</string>
-    <string name="edupage_problem_nothingPublished" formatted="false">"Vaša škola už nezverejňuje rozvrh v EduPage. Vaše hodiny zostanú, aké sú. Odstráňte prepojenie, alebo to skúste neskôr."</string>
+    <string name="edupage_problem_accountNoTimetable" formatted="false">"Vaša škola nezobrazuje rozvrh ani tomuto účtu EduPage. Importujte fotku rozvrhu alebo sa opýtajte v škole."</string>
+    <string name="edupage_problem_nothingPublished" formatted="false">"Vaša škola už nezverejňuje rozvrh v EduPage. Vaše hodiny zostanú, aké sú. Odstráňte prepojenie alebo to skúste neskôr."</string>
     <string name="edupage_problem_passwordRefused" formatted="false">"EduPage neprijal uložené heslo, preto Tabula prestala prihlasovať automaticky. Prihláste sa znova."</string>
     <string name="edupage_problem_refused" formatted="false">"Rozvrh z EduPage sa nepodarilo uložiť do vášho rozvrhu. Nič sa nezmenilo."</string>
-    <string name="edupage_problem_schoolPrivate" formatted="false">"Vaša škola už nezobrazuje rozvrh bez prihlásenia. Prihláste sa do EduPage, alebo odstráňte prepojenie."</string>
+    <string name="edupage_problem_schoolPrivate" formatted="false">"Vaša škola už nezobrazuje rozvrh bez prihlásenia. Prihláste sa do EduPage alebo odstráňte prepojenie."</string>
     <string name="edupage_problem_signInForParts" formatted="false">"EduPage vás odhlásil, preto sa známky, domáce úlohy a písomky neaktualizujú. Rozvrh sa aktualizuje ďalej. Prihláste sa znova, aby sa načítali."</string>
     <string name="edupage_remove_delete" formatted="false">"Vymazať údaje z EduPage"</string>
     <string name="edupage_remove_message" formatted="false">"Hodiny, známky a domáce úlohy z EduPage môžu zostať ako vaše vlastné, bez ďalších aktualizácií, alebo sa môžu vymazať. Vaše vlastné položky zostanú."</string>
@@ -778,11 +778,11 @@
     <string name="edupage_signOut_button" formatted="false">"Odhlásiť sa"</string>
     <string name="edupage_signOut_delete" formatted="false">"Vymazať známky a domáce úlohy"</string>
     <string name="edupage_signOut_keep" formatted="false">"Ponechať známky a domáce úlohy"</string>
-    <string name="edupage_signOut_message" formatted="false">"Tabula zabudne prihlásenie v tomto zariadení. Rozvrh zostane prepojený, ak ho vaša škola zverejňuje. Známky, domáce úlohy a písomky z EduPage môžu zostať bez ďalších aktualizácií, alebo sa môžu vymazať."</string>
+    <string name="edupage_signOut_message" formatted="false">"Tabula zabudne prihlásenie v tomto zariadení. Rozvrh zostane prepojený, ak ho vaša škola zverejňuje. Známky, domáce úlohy a písomky z EduPage môžu zostať bez ďalších aktualizácií alebo sa môžu vymazať."</string>
     <string name="edupage_signOut_title" formatted="false">"Odhlásiť sa z EduPage?"</string>
     <string name="edupage_suspicious_title" formatted="false">"Použiť nový rozvrh z EduPage?"</string>
     <string name="edupage_twoFactor_app" formatted="false">"Potvrďte prihlásenie v aplikácii EduPage na zariadení: %1$s."</string>
-    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula čaká až päť minút a potom pokračuje sama."</string>
+    <string name="edupage_twoFactor_app_footer" formatted="false">"Tabula čaká najviac päť minút a po potvrdení pokračuje sama."</string>
     <string name="edupage_twoFactor_code" formatted="false">"Kód"</string>
     <string name="edupage_twoFactor_code_prompt" formatted="false">"123456"</string>
     <string name="edupage_twoFactor_confirm" formatted="false">"Potvrdiť kód"</string>
@@ -1310,22 +1310,38 @@
     <string name="liveActivity_exam_finished" formatted="false">"Skúška skončila"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"Prebieha"</string>
     <string name="liveActivity_exam_today" formatted="false">"Dnes skúška"</string>
+    <string name="mais_confirm_no" formatted="false">"Nie, prihlásiť znova"</string>
+    <string name="mais_confirm_question" formatted="false">"MAIS zobrazuje toto meno"</string>
+    <string name="mais_confirm_title" formatted="false">"Ste to vy?"</string>
+    <string name="mais_confirm_yes" formatted="false">"Áno, som to ja"</string>
     <string name="mais_error_choiceGone" formatted="false">"Uložená voľba sa už neponúka. Vyberte znova."</string>
     <string name="mais_error_damaged" formatted="false">"Kalendár od univerzity je poškodený."</string>
     <string name="mais_error_emptyAnswer" formatted="false">"Server univerzity poslal prázdnu odpoveď. Skúste to neskôr."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Rozvrh pre túto voľbu nemá žiadne hodiny."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Tento rozvrh má viac skupín. Najprv si vyberte svoju."</string>
+    <string name="mais_error_keychain" formatted="false">"Údaje sa pridali, ale Tabula nedokázala uchovať prihlásenie v tomto zariadení, preto sa nabudúce prihlásite znova."</string>
+    <string name="mais_error_keychainStay" formatted="false">"Tabula nedokázala uchovať prihlásenie v tomto zariadení, preto zapamätanie prihlásenia zostáva vypnuté."</string>
     <string name="mais_error_maintenance" formatted="false">"V systéme MAIS práve prebieha údržba. Skúste to neskôr."</string>
     <string name="mais_error_noTimetable" formatted="false">"Táto univerzita nezverejňuje rozvrh v MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"Univerzita poslala webovú stránku namiesto kalendára."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula túto adresu neotvára."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Túto stránku MAIS Tabula zatiaľ nevie prečítať."</string>
-    <string name="mais_error_notYourData" formatted="false">"Na stránke nie je vidieť, že je vaša, preto ju Tabula nečítala."</string>
+    <string name="mais_error_notYourData" formatted="false">"Na stránke nie je vidieť, že je vaša, preto ju Tabula nečítala. Ak sa vaše meno v MAIS zmenilo, odhláste sa s možnosťou Zmazať a pripojte sa znova."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Zatiaľ tu nie je z čoho vyberať."</string>
     <string name="mais_error_pageChanged" formatted="false">"Stránka MAIS vyzerá inak, než ju Tabula pozná. Mohla ju zmeniť aktualizácia."</string>
+    <string name="mais_error_save" formatted="false">"Údaje sa pridali, ale Tabula nedokázala uložiť prepojenie, preto sa nebudú aktualizovať. Pripojte sa znova v časti Nastavenia › Prepojenie so školou."</string>
     <string name="mais_error_sessionExpired" formatted="false">"Prihlásenie do MAIS skončilo. Prihláste sa znova."</string>
     <string name="mais_error_tooLarge" formatted="false">"Odpoveď univerzity je príliš veľká."</string>
     <string name="mais_error_unavailable" formatted="false">"Server univerzity je teraz nedostupný. Skúste to neskôr."</string>
+    <string name="mais_fileGroups_footer" formatted="false">"V každom zozname vyberte aspoň jednu skupinu."</string>
+    <string name="mais_groups_footer" formatted="false">"Žiadna: rozvrh odporúčaného študijného plánu."</string>
+    <string name="mais_guide_header" formatted="false">"Pripojiť priamo"</string>
+    <string name="mais_how_kept" formatted="false">"Ak vaša univerzita zverejňuje rozvrh, prihlásenie nie je potrebné. Tabula komunikuje len s vašou univerzitou a nič inam neposiela."</string>
+    <string name="mais_how_readOnly" formatted="false">"Tabula len číta vaše predmety, známky a termíny skúšok, na ktoré ste sa prihlásili. V MAIS nič nemení."</string>
+    <string name="mais_how_signIn" formatted="false">"Prihlasujete sa na stránke MAIS vašej univerzity. Tabula vaše heslo nevidí ani neukladá; v tomto zariadení uchováva len prihlásenie."</string>
+    <string name="mais_keepSyncing" formatted="false">"Pokračovať v rozvrhu „%1$s“"</string>
+    <string name="mais_name" formatted="false">"MAIS"</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula nesúvisí s ITernal ani MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="few">"%1$d riadky sa nedali prečítať a boli vynechané."</item>
         <item quantity="many">"%1$d riadka sa nedalo prečítať a bolo vynechaných."</item>
@@ -1344,11 +1360,65 @@
         <item quantity="one">"%1$d predmet má výsledok bez známky (napríklad iba absolvovanie), preto nie je medzi známkami."</item>
         <item quantity="other">"%1$d predmetov má výsledok bez známky (napríklad iba absolvovanie), preto nie je medzi známkami."</item>
     </plurals>
+    <string name="mais_offer_both" formatted="false">"Rozvrh bez prihlásenia, známky a termíny skúšok po prihlásení"</string>
+    <string name="mais_offer_grades" formatted="false">"Známky a termíny skúšok po prihlásení"</string>
+    <string name="mais_offer_timetable" formatted="false">"Rozvrh bez prihlásenia"</string>
+    <string name="mais_part_exams" formatted="false">"Termíny skúšok"</string>
+    <string name="mais_part_grades" formatted="false">"Známky"</string>
+    <string name="mais_preview_add" formatted="false">"Pridať"</string>
+    <plurals name="mais_preview_exams">
+        <item quantity="few">"%1$d termíny skúšok"</item>
+        <item quantity="many">"%1$d termínov skúšok"</item>
+        <item quantity="one">"%1$d termín skúšky"</item>
+        <item quantity="other">"%1$d termínov skúšok"</item>
+    </plurals>
+    <plurals name="mais_preview_newSubjects">
+        <item quantity="few">"%1$d nové predmety"</item>
+        <item quantity="many">"%1$d nových predmetov"</item>
+        <item quantity="one">"%1$d nový predmet"</item>
+        <item quantity="other">"%1$d nových predmetov"</item>
+    </plurals>
+    <string name="mais_problem_otherSignInSite" formatted="false">"Prihlásenie tejto univerzity je na inej stránke, ktorú Tabula zatiaľ neotvára."</string>
+    <string name="mais_problem_refused" formatted="false">"Údaje z MAIS sa nepodarilo uložiť. Nič sa nezmenilo."</string>
+    <string name="mais_readOnly" formatted="false">"Len na čítanie: Tabula vás nikdy neprihlási na skúšku ani neodhlási."</string>
+    <string name="mais_remove_delete" formatted="false">"Zmazať hodiny z MAIS"</string>
+    <string name="mais_remove_message" formatted="false">"Hodiny z MAIS môžu zostať ako vaše vlastné, bez aktualizácií, alebo sa zmažú. Čo ste pridali sami, zostane."</string>
+    <string name="mais_remove_title" formatted="false">"Odstrániť prepojenie rozvrhu?"</string>
+    <string name="mais_replace_grades" formatted="false">"Do tohto rozvrhu idú vaše známky a termíny skúšok z MAIS. Po nahradení otvorte Nastavenia › MAIS: pokračujte v novom rozvrhu alebo sa odhláste a pripojte sa znova."</string>
+    <string name="mais_settings_connect" formatted="false">"Pripojiť MAIS"</string>
+    <string name="mais_settings_empty_footer" formatted="false">"Pre univerzity na Slovensku, ktoré používajú MAIS."</string>
+    <string name="mais_signIn_button" formatted="false">"Prihlásiť sa do MAIS"</string>
+    <string name="mais_signIn_elsewhere" formatted="false">"Tabula tu otvára len stránky vašej univerzity."</string>
+    <string name="mais_signIn_footer" formatted="false">"Toto je stránka vašej univerzity. Tabula vaše heslo nikdy nevidí."</string>
+    <string name="mais_signIn_title" formatted="false">"Prihlásenie"</string>
+    <string name="mais_signOut_delete" formatted="false">"Zmazať známky a termíny skúšok"</string>
+    <string name="mais_signOut_keep" formatted="false">"Ponechať známky a termíny skúšok"</string>
+    <string name="mais_signOut_message" formatted="false">"Tabula zabudne prihlásenie v tomto zariadení. Známky a termíny skúšok z MAIS môžu zostať, bez aktualizácií, alebo sa zmažú. Vaše predmety zostanú."</string>
+    <string name="mais_signOut_title" formatted="false">"Odhlásiť sa z MAIS?"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula uchováva prihlásenie len v kľúčenke tohto zariadenia. Keď ho MAIS ukončí, prihlásite sa znova."</string>
+    <string name="mais_stay_off_footer" formatted="false">"Vypnuté: po zavretí Tabuly sa prihlásite znova."</string>
     <string name="mais_step_faculty" formatted="false">"Fakulta"</string>
     <string name="mais_step_groups" formatted="false">"Skupiny"</string>
     <string name="mais_step_programme" formatted="false">"Študijný program"</string>
     <string name="mais_step_term" formatted="false">"Obdobie"</string>
     <string name="mais_step_year" formatted="false">"Ročník"</string>
+    <string name="mais_student_into" formatted="false">"Do rozvrhu"</string>
+    <string name="mais_student_into_footer" formatted="false">"Ak chcete použiť iný rozvrh, odhláste sa a pripojte sa znova."</string>
+    <string name="mais_student_title" formatted="false">"Známky a termíny skúšok"</string>
+    <string name="mais_subjects_found" formatted="false">"Nájdené vo vašom rozvrhu"</string>
+    <string name="mais_subjects_found_footer" formatted="false">"Skontrolujte každý; klepnutím ho zmeníte."</string>
+    <string name="mais_subjects_new" formatted="false">"Pridať ako nový"</string>
+    <string name="mais_subjects_question" formatted="false">"Ktorý je to z vašich predmetov?"</string>
+    <string name="mais_subjects_skip" formatted="false">"Preskočiť"</string>
+    <string name="mais_subjects_title" formatted="false">"Predmety"</string>
+    <string name="mais_suspicious_title" formatted="false">"Použiť nové údaje z MAIS?"</string>
+    <string name="mais_target_footer" formatted="false">"Vyberá sa raz. Vaše predmety zostanú, ako sú."</string>
+    <string name="mais_target_title" formatted="false">"Kam sa to uloží"</string>
+    <string name="mais_timetable_choice" formatted="false">"Vybrané"</string>
+    <string name="mais_timetable_connect" formatted="false">"Pripojiť rozvrh"</string>
+    <string name="mais_timetable_title" formatted="false">"Rozvrh"</string>
+    <string name="mais_university" formatted="false">"Univerzita"</string>
+    <string name="mais_university_choose" formatted="false">"Vybrať"</string>
     <string name="now_marker" formatted="false">"Teraz"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Nesledovať absencie"</string>
     <string name="onboarding_absences_header" formatted="false">"Vymeškané hodiny"</string>
@@ -1785,13 +1855,14 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Hodina presahuje poslednú hodinu dňa a bola skrátená."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Táto zmena je nahradená inou zmenou pre ten istý deň."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Táto zmena pochádza z novšej verzie aplikácie Tabula a ignoruje sa."</string>
+    <string name="school_delete_error_save" formatted="false">"Tabula nemohla uložiť vymazanie v tomto zariadení, preto prepojenie zostáva. Uvoľnite trochu miesta a skúste to znova."</string>
     <plurals name="schoolSync_calendar_notice_otherGroups">
         <item quantity="few">"%1$d udalosti iných skupín boli vynechané."</item>
         <item quantity="many">"%1$d udalosti iných skupín bolo vynechaných."</item>
         <item quantity="one">"%1$d udalosť inej skupiny bola vynechaná."</item>
         <item quantity="other">"%1$d udalostí iných skupín bolo vynechaných."</item>
     </plurals>
-    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Známky a termíny z tohto pripojenia sú v inom rozvrhu. Synchronizujte ich ďalej tam alebo pripojenie odstráňte aj s údajmi a pripojte ho znova."</string>
+    <string name="schoolSync_error_connectedElsewhere" formatted="false">"Známky a termíny z tohto prepojenia sú v inom rozvrhu. Synchronizujte ich ďalej tam alebo prepojenie odstráňte aj s údajmi a pripojte ho znova."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Rozvrh zo školy nemá žiadne hodiny. Skontrolujte, či ste vybrali správnu triedu, alebo ho aj tak použite."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Táto škola posiela aj vlastný rozvrh, preto sa nedá pridať do vášho rozvrhu. Pripojte ju ako nový rozvrh."</string>
     <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Škola poslala oveľa menej ako minule alebo je väčšina údajov nová, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje vo svojej škole."</string>

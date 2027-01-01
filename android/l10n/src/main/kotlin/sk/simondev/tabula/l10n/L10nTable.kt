@@ -60,6 +60,8 @@ object L10nTable {
         "mais.notice.leftOut" to 0,
         "mais.notice.waiting" to 0,
         "mais.notice.withoutLetter" to 0,
+        "mais.preview.exams" to 0,
+        "mais.preview.newSubjects" to 0,
         "onboarding.rotation.cycleLength.value" to 0,
         "probe.lessons %lld" to 0,
         "reminder.exam.inDays" to 0,
@@ -1213,11 +1215,17 @@ object L10nTable {
         m["liveActivity.exam.finished"] = R.string.liveActivity_exam_finished
         m["liveActivity.exam.inProgress"] = R.string.liveActivity_exam_inProgress
         m["liveActivity.exam.today"] = R.string.liveActivity_exam_today
+        m["mais.confirm.no"] = R.string.mais_confirm_no
+        m["mais.confirm.question"] = R.string.mais_confirm_question
+        m["mais.confirm.title"] = R.string.mais_confirm_title
+        m["mais.confirm.yes"] = R.string.mais_confirm_yes
         m["mais.error.choiceGone"] = R.string.mais_error_choiceGone
         m["mais.error.damaged"] = R.string.mais_error_damaged
         m["mais.error.emptyAnswer"] = R.string.mais_error_emptyAnswer
         m["mais.error.emptyTimetable"] = R.string.mais_error_emptyTimetable
         m["mais.error.groupNeeded"] = R.string.mais_error_groupNeeded
+        m["mais.error.keychain"] = R.string.mais_error_keychain
+        m["mais.error.keychainStay"] = R.string.mais_error_keychainStay
         m["mais.error.maintenance"] = R.string.mais_error_maintenance
         m["mais.error.noTimetable"] = R.string.mais_error_noTimetable
         m["mais.error.notACalendar"] = R.string.mais_error_notACalendar
@@ -1226,17 +1234,71 @@ object L10nTable {
         m["mais.error.notYourData"] = R.string.mais_error_notYourData
         m["mais.error.nothingOffered"] = R.string.mais_error_nothingOffered
         m["mais.error.pageChanged"] = R.string.mais_error_pageChanged
+        m["mais.error.save"] = R.string.mais_error_save
         m["mais.error.sessionExpired"] = R.string.mais_error_sessionExpired
         m["mais.error.tooLarge"] = R.string.mais_error_tooLarge
         m["mais.error.unavailable"] = R.string.mais_error_unavailable
+        m["mais.fileGroups.footer"] = R.string.mais_fileGroups_footer
+        m["mais.groups.footer"] = R.string.mais_groups_footer
+        m["mais.guide.header"] = R.string.mais_guide_header
+        m["mais.how.kept"] = R.string.mais_how_kept
+        m["mais.how.readOnly"] = R.string.mais_how_readOnly
+        m["mais.how.signIn"] = R.string.mais_how_signIn
+        m["mais.keepSyncing"] = R.string.mais_keepSyncing
+        m["mais.name"] = R.string.mais_name
+        m["mais.notAffiliated"] = R.string.mais_notAffiliated
         m["mais.notice.leftOut"] = R.plurals.mais_notice_leftOut
         m["mais.notice.waiting"] = R.plurals.mais_notice_waiting
         m["mais.notice.withoutLetter"] = R.plurals.mais_notice_withoutLetter
+        m["mais.offer.both"] = R.string.mais_offer_both
+        m["mais.offer.grades"] = R.string.mais_offer_grades
+        m["mais.offer.timetable"] = R.string.mais_offer_timetable
+        m["mais.part.exams"] = R.string.mais_part_exams
+        m["mais.part.grades"] = R.string.mais_part_grades
+        m["mais.preview.add"] = R.string.mais_preview_add
+        m["mais.preview.exams"] = R.plurals.mais_preview_exams
+        m["mais.preview.newSubjects"] = R.plurals.mais_preview_newSubjects
+        m["mais.problem.otherSignInSite"] = R.string.mais_problem_otherSignInSite
+        m["mais.problem.refused"] = R.string.mais_problem_refused
+        m["mais.readOnly"] = R.string.mais_readOnly
+        m["mais.remove.delete"] = R.string.mais_remove_delete
+        m["mais.remove.message"] = R.string.mais_remove_message
+        m["mais.remove.title"] = R.string.mais_remove_title
+        m["mais.replace.grades"] = R.string.mais_replace_grades
+        m["mais.settings.connect"] = R.string.mais_settings_connect
+        m["mais.settings.empty.footer"] = R.string.mais_settings_empty_footer
+        m["mais.signIn.button"] = R.string.mais_signIn_button
+        m["mais.signIn.elsewhere"] = R.string.mais_signIn_elsewhere
+        m["mais.signIn.footer"] = R.string.mais_signIn_footer
+        m["mais.signIn.title"] = R.string.mais_signIn_title
+        m["mais.signOut.delete"] = R.string.mais_signOut_delete
+        m["mais.signOut.keep"] = R.string.mais_signOut_keep
+        m["mais.signOut.message"] = R.string.mais_signOut_message
+        m["mais.signOut.title"] = R.string.mais_signOut_title
+        m["mais.stay.footer"] = R.string.mais_stay_footer
+        m["mais.stay.off.footer"] = R.string.mais_stay_off_footer
         m["mais.step.faculty"] = R.string.mais_step_faculty
         m["mais.step.groups"] = R.string.mais_step_groups
         m["mais.step.programme"] = R.string.mais_step_programme
         m["mais.step.term"] = R.string.mais_step_term
         m["mais.step.year"] = R.string.mais_step_year
+        m["mais.student.into"] = R.string.mais_student_into
+        m["mais.student.into.footer"] = R.string.mais_student_into_footer
+        m["mais.student.title"] = R.string.mais_student_title
+        m["mais.subjects.found"] = R.string.mais_subjects_found
+        m["mais.subjects.found.footer"] = R.string.mais_subjects_found_footer
+        m["mais.subjects.new"] = R.string.mais_subjects_new
+        m["mais.subjects.question"] = R.string.mais_subjects_question
+        m["mais.subjects.skip"] = R.string.mais_subjects_skip
+        m["mais.subjects.title"] = R.string.mais_subjects_title
+        m["mais.suspicious.title"] = R.string.mais_suspicious_title
+        m["mais.target.footer"] = R.string.mais_target_footer
+        m["mais.target.title"] = R.string.mais_target_title
+        m["mais.timetable.choice"] = R.string.mais_timetable_choice
+        m["mais.timetable.connect"] = R.string.mais_timetable_connect
+        m["mais.timetable.title"] = R.string.mais_timetable_title
+        m["mais.university"] = R.string.mais_university
+        m["mais.university.choose"] = R.string.mais_university_choose
         m["now.marker"] = R.string.now_marker
         m["onboarding.absences.dontTrack"] = R.string.onboarding_absences_dontTrack
         m["onboarding.absences.header"] = R.string.onboarding_absences_header
@@ -1271,6 +1333,8 @@ object L10nTable {
         m["onboarding.reminders.target.lesson"] = R.string.onboarding_reminders_target_lesson
         m["onboarding.reminders.target.packTonight"] = R.string.onboarding_reminders_target_packTonight
         m["onboarding.reminders.target.todo"] = R.string.onboarding_reminders_target_todo
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["onboarding.rotation.cycleLength"] = R.string.onboarding_rotation_cycleLength
         m["onboarding.rotation.cycleLength.value"] = R.plurals.onboarding_rotation_cycleLength_value
         m["onboarding.schoolType.subtitle"] = R.string.onboarding_schoolType_subtitle
@@ -1331,8 +1395,6 @@ object L10nTable {
         m["onboarding.week.repeat.alternatingWeeks"] = R.string.onboarding_week_repeat_alternatingWeeks
         m["onboarding.week.repeat.alternatingWeeks.detail"] = R.string.onboarding_week_repeat_alternatingWeeks_detail
         m["onboarding.week.repeat.customCycle"] = R.string.onboarding_week_repeat_customCycle
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["onboarding.week.repeat.customCycle.detail"] = R.string.onboarding_week_repeat_customCycle_detail
         m["onboarding.week.repeat.none"] = R.string.onboarding_week_repeat_none
         m["onboarding.week.repeat.title"] = R.string.onboarding_week_repeat_title
@@ -1565,6 +1627,7 @@ object L10nTable {
         m["schedule.warning.spanExceedsSchedule"] = R.string.schedule_warning_spanExceedsSchedule
         m["schedule.warning.supersededOverride"] = R.string.schedule_warning_supersededOverride
         m["schedule.warning.unknownOverride"] = R.string.schedule_warning_unknownOverride
+        m["school.delete.error.save"] = R.string.school_delete_error_save
         m["schoolSync.calendar.notice.otherGroups"] = R.plurals.schoolSync_calendar_notice_otherGroups
         m["schoolSync.error.connectedElsewhere"] = R.string.schoolSync_error_connectedElsewhere
         m["schoolSync.error.noLessons"] = R.string.schoolSync_error_noLessons
@@ -1672,6 +1735,8 @@ object L10nTable {
         m["settings.icloud.status.itemsTooLarge"] = R.string.settings_icloud_status_itemsTooLarge
         m["settings.icloud.status.newerAppVersion"] = R.string.settings_icloud_status_newerAppVersion
         m["settings.icloud.status.noAccount"] = R.string.settings_icloud_status_noAccount
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["settings.icloud.status.notSyncedYet"] = R.string.settings_icloud_status_notSyncedYet
         m["settings.icloud.status.off"] = R.string.settings_icloud_status_off
         m["settings.icloud.status.quotaExceeded"] = R.string.settings_icloud_status_quotaExceeded
@@ -1733,8 +1798,6 @@ object L10nTable {
         m["settings.reminders.alarms.footer"] = R.string.settings_reminders_alarms_footer
         m["settings.reminders.alarms.toggle"] = R.string.settings_reminders_alarms_toggle
         m["settings.reminders.delivery.row"] = R.string.settings_reminders_delivery_row
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["settings.reminders.delivery.title"] = R.string.settings_reminders_delivery_title
         m["settings.reminders.kinds.title"] = R.string.settings_reminders_kinds_title
         m["settings.reminders.later"] = R.string.settings_reminders_later
@@ -2074,6 +2137,8 @@ object L10nTable {
         m["timetable.legend.title"] = R.string.timetable_legend_title
         m["timetable.list.break"] = R.string.timetable_list_break
         m["timetable.list.free"] = R.string.timetable_list_free
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["timetable.list.lunch"] = R.string.timetable_list_lunch
         m["timetable.list.todayTag"] = R.string.timetable_list_todayTag
         m["timetable.options"] = R.string.timetable_options
@@ -2135,8 +2200,6 @@ object L10nTable {
         m["today.header.dayOver"] = R.string.today_header_dayOver
         m["today.header.first"] = R.string.today_header_first
         m["today.header.free"] = R.string.today_header_free
-    }
-    private fun part5(m: MutableMap<String, Int>) {
         m["today.header.holiday"] = R.string.today_header_holiday
         m["today.header.next"] = R.string.today_header_next
         m["today.header.nextLesson"] = R.string.today_header_nextLesson

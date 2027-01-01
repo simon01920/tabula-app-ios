@@ -1220,22 +1220,38 @@
     <string name="liveActivity_exam_finished" formatted="false">"Examen terminé"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"En cours"</string>
     <string name="liveActivity_exam_today" formatted="false">"Examen aujourd’hui"</string>
+    <string name="mais_confirm_no" formatted="false">"Non, me reconnecter"</string>
+    <string name="mais_confirm_question" formatted="false">"MAIS affiche ce nom"</string>
+    <string name="mais_confirm_title" formatted="false">"C’est vous ?"</string>
+    <string name="mais_confirm_yes" formatted="false">"Oui, c’est moi"</string>
     <string name="mais_error_choiceGone" formatted="false">"Votre choix enregistré n’est plus proposé. Choisissez à nouveau."</string>
     <string name="mais_error_damaged" formatted="false">"Le calendrier de l’université est endommagé."</string>
     <string name="mais_error_emptyAnswer" formatted="false">"Le serveur de l’université a envoyé une réponse vide. Réessayez plus tard."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"L’emploi du temps de ce choix ne contient aucun cours."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Cet emploi du temps comporte plusieurs groupes. Choisissez d’abord le vôtre."</string>
+    <string name="mais_error_keychain" formatted="false">"Les données ont été ajoutées, mais Tabula n’a pas pu conserver la connexion sur cet appareil ; vous vous reconnecterez la prochaine fois."</string>
+    <string name="mais_error_keychainStay" formatted="false">"Tabula n’a pas pu conserver la connexion sur cet appareil ; « Rester connecté » reste désactivé."</string>
     <string name="mais_error_maintenance" formatted="false">"MAIS est en maintenance. Réessayez plus tard."</string>
     <string name="mais_error_noTimetable" formatted="false">"Cette université ne publie pas son emploi du temps dans MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"L’université a envoyé une page web au lieu d’un calendrier."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula n’ouvre pas cette adresse."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula ne sait pas encore lire cette page MAIS."</string>
-    <string name="mais_error_notYourData" formatted="false">"Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue."</string>
+    <string name="mais_error_notYourData" formatted="false">"Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue. Si votre nom a changé dans MAIS, déconnectez-vous avec Supprimer et reconnectez-vous."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Il n’y a encore rien à choisir ici."</string>
     <string name="mais_error_pageChanged" formatted="false">"La page MAIS ne ressemble pas à celle que connaît Tabula. Une mise à jour l’a peut-être modifiée."</string>
+    <string name="mais_error_save" formatted="false">"Les données ont été ajoutées, mais Tabula n’a pas pu enregistrer la connexion : elles ne seront donc pas mises à jour. Reconnectez-vous dans Réglages › Connexion à l’école."</string>
     <string name="mais_error_sessionExpired" formatted="false">"Votre connexion à MAIS a expiré. Reconnectez-vous."</string>
     <string name="mais_error_tooLarge" formatted="false">"La réponse de l’université est trop volumineuse."</string>
     <string name="mais_error_unavailable" formatted="false">"Le serveur de l’université n’est pas disponible pour le moment. Réessayez plus tard."</string>
+    <string name="mais_fileGroups_footer" formatted="false">"Choisissez au moins un groupe dans chaque liste."</string>
+    <string name="mais_groups_footer" formatted="false">"Aucun : l’emploi du temps du cursus recommandé."</string>
+    <string name="mais_guide_header" formatted="false">"Se connecter directement"</string>
+    <string name="mais_how_kept" formatted="false">"Quand votre université publie son emploi du temps, aucune connexion n’est nécessaire. Tabula ne parle qu’à votre université et n’envoie rien ailleurs."</string>
+    <string name="mais_how_readOnly" formatted="false">"Tabula lit seulement vos matières, vos notes et les dates d’examen auxquelles vous êtes inscrit. Elle ne modifie rien dans MAIS."</string>
+    <string name="mais_how_signIn" formatted="false">"Vous vous connectez sur la page MAIS de votre université. Tabula ne voit ni ne conserve votre mot de passe ; elle garde seulement la connexion, sur cet appareil."</string>
+    <string name="mais_keepSyncing" formatted="false">"Continuer dans « %1$s »"</string>
+    <string name="mais_name" formatted="false">"MAIS"</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula n’a aucun lien avec ITernal ni MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d ligne n’a pas pu être lue et a été ignorée."</item>
         <item quantity="other">"%1$d lignes n’ont pas pu être lues et ont été ignorées."</item>
@@ -1248,11 +1264,61 @@
         <item quantity="one">"%1$d matière a un résultat sans note en lettre (par exemple, seulement validée) : elle ne figure donc pas parmi vos notes."</item>
         <item quantity="other">"%1$d matières ont un résultat sans note en lettre (par exemple, seulement validées) : elles ne figurent donc pas parmi vos notes."</item>
     </plurals>
+    <string name="mais_offer_both" formatted="false">"Emploi du temps sans connexion, notes et dates d’examen avec connexion"</string>
+    <string name="mais_offer_grades" formatted="false">"Notes et dates d’examen avec connexion"</string>
+    <string name="mais_offer_timetable" formatted="false">"Emploi du temps sans connexion"</string>
+    <string name="mais_part_exams" formatted="false">"Dates d’examen"</string>
+    <string name="mais_part_grades" formatted="false">"Notes"</string>
+    <string name="mais_preview_add" formatted="false">"Ajouter"</string>
+    <plurals name="mais_preview_exams">
+        <item quantity="one">"%1$d date d’examen"</item>
+        <item quantity="other">"%1$d dates d’examen"</item>
+    </plurals>
+    <plurals name="mais_preview_newSubjects">
+        <item quantity="one">"%1$d nouvelle matière"</item>
+        <item quantity="other">"%1$d nouvelles matières"</item>
+    </plurals>
+    <string name="mais_problem_otherSignInSite" formatted="false">"Cette université se connecte sur un autre site, que Tabula n’ouvre pas encore."</string>
+    <string name="mais_problem_refused" formatted="false">"Les données de MAIS n’ont pas pu être enregistrées. Rien n’a changé."</string>
+    <string name="mais_readOnly" formatted="false">"Lecture seule : Tabula ne vous inscrit ni ne vous désinscrit jamais d’un examen."</string>
+    <string name="mais_remove_delete" formatted="false">"Supprimer les cours de MAIS"</string>
+    <string name="mais_remove_message" formatted="false">"Les cours de MAIS peuvent rester comme les vôtres, sans mise à jour, ou être supprimés. Ce que vous avez ajouté vous-même reste."</string>
+    <string name="mais_remove_title" formatted="false">"Retirer la connexion à l’emploi du temps ?"</string>
+    <string name="mais_replace_grades" formatted="false">"Vos notes et dates d’examen de MAIS vont dans cet emploi du temps. Après le remplacement, ouvrez Réglages › MAIS : continuez dans le nouvel emploi du temps, ou déconnectez-vous et reconnectez-vous."</string>
+    <string name="mais_settings_connect" formatted="false">"Connecter MAIS"</string>
+    <string name="mais_settings_empty_footer" formatted="false">"Pour les universités de Slovaquie qui utilisent MAIS."</string>
+    <string name="mais_signIn_button" formatted="false">"Se connecter à MAIS"</string>
+    <string name="mais_signIn_elsewhere" formatted="false">"Ici, Tabula n’ouvre que les pages de votre université."</string>
+    <string name="mais_signIn_footer" formatted="false">"C’est la page de votre université. Tabula ne voit jamais votre mot de passe."</string>
+    <string name="mais_signIn_title" formatted="false">"Connexion"</string>
+    <string name="mais_signOut_delete" formatted="false">"Supprimer notes et dates d’examen"</string>
+    <string name="mais_signOut_keep" formatted="false">"Garder notes et dates d’examen"</string>
+    <string name="mais_signOut_message" formatted="false">"Tabula oublie la connexion sur cet appareil. Les notes et dates d’examen de MAIS peuvent rester, sans mise à jour, ou être supprimées. Vos matières restent."</string>
+    <string name="mais_signOut_title" formatted="false">"Se déconnecter de MAIS ?"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula garde la connexion uniquement dans le trousseau de cet appareil. Quand MAIS y met fin, vous vous reconnectez."</string>
+    <string name="mais_stay_off_footer" formatted="false">"Désactivé : vous vous reconnectez après la fermeture de Tabula."</string>
     <string name="mais_step_faculty" formatted="false">"Faculté"</string>
     <string name="mais_step_groups" formatted="false">"Groupes"</string>
     <string name="mais_step_programme" formatted="false">"Programme d’études"</string>
     <string name="mais_step_term" formatted="false">"Semestre"</string>
     <string name="mais_step_year" formatted="false">"Année"</string>
+    <string name="mais_student_into" formatted="false">"Dans l’emploi du temps"</string>
+    <string name="mais_student_into_footer" formatted="false">"Pour utiliser un autre emploi du temps, déconnectez-vous puis reconnectez-vous."</string>
+    <string name="mais_student_title" formatted="false">"Notes et dates d’examen"</string>
+    <string name="mais_subjects_found" formatted="false">"Trouvées dans votre emploi du temps"</string>
+    <string name="mais_subjects_found_footer" formatted="false">"Vérifiez chacune ; touchez-la pour la modifier."</string>
+    <string name="mais_subjects_new" formatted="false">"Ajouter comme nouvelle"</string>
+    <string name="mais_subjects_question" formatted="false">"Laquelle de vos matières est-ce ?"</string>
+    <string name="mais_subjects_skip" formatted="false">"Ignorer"</string>
+    <string name="mais_subjects_title" formatted="false">"Matières"</string>
+    <string name="mais_suspicious_title" formatted="false">"Appliquer les nouvelles données de MAIS ?"</string>
+    <string name="mais_target_footer" formatted="false">"Choisi une seule fois. Vos matières restent telles quelles."</string>
+    <string name="mais_target_title" formatted="false">"Où cela va"</string>
+    <string name="mais_timetable_choice" formatted="false">"Choisi"</string>
+    <string name="mais_timetable_connect" formatted="false">"Connecter l’emploi du temps"</string>
+    <string name="mais_timetable_title" formatted="false">"Emploi du temps"</string>
+    <string name="mais_university" formatted="false">"Université"</string>
+    <string name="mais_university_choose" formatted="false">"Choisir"</string>
     <string name="now_marker" formatted="false">"Maintenant"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Ne pas suivre les absences"</string>
     <string name="onboarding_absences_header" formatted="false">"Cours manqués"</string>
@@ -1645,6 +1711,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Un cours dépasse la dernière heure de la journée et a été raccourci."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Une autre modification pour ce jour remplace celle-ci."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Cette modification provient d’une version plus récente de Tabula et est ignorée."</string>
+    <string name="school_delete_error_save" formatted="false">"Tabula n’a pas pu enregistrer la suppression sur cet appareil, la connexion reste donc en place. Libérez de l’espace, puis réessayez."</string>
     <plurals name="schoolSync_calendar_notice_otherGroups">
         <item quantity="one">"%1$d événement d’un autre groupe a été ignoré."</item>
         <item quantity="other">"%1$d événements d’autres groupes ont été ignorés."</item>

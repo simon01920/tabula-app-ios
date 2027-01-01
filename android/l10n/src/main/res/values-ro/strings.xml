@@ -1265,22 +1265,38 @@
     <string name="liveActivity_exam_finished" formatted="false">"Examen încheiat"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"În desfășurare"</string>
     <string name="liveActivity_exam_today" formatted="false">"Examen azi"</string>
+    <string name="mais_confirm_no" formatted="false">"Nu, autentifică-te din nou"</string>
+    <string name="mais_confirm_question" formatted="false">"MAIS afișează acest nume"</string>
+    <string name="mais_confirm_title" formatted="false">"Ești tu?"</string>
+    <string name="mais_confirm_yes" formatted="false">"Da, sunt eu"</string>
     <string name="mais_error_choiceGone" formatted="false">"Alegerea salvată nu mai este oferită. Alege din nou."</string>
     <string name="mais_error_damaged" formatted="false">"Calendarul primit de la universitate este deteriorat."</string>
     <string name="mais_error_emptyAnswer" formatted="false">"Serverul universității a trimis un răspuns gol. Încearcă mai târziu."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"Orarul pentru această alegere nu are ore."</string>
     <string name="mais_error_groupNeeded" formatted="false">"Acest orar are mai multe grupe. Alege-o mai întâi pe a ta."</string>
+    <string name="mais_error_keychain" formatted="false">"Datele au fost adăugate, dar Tabula nu a putut păstra conectarea pe acest dispozitiv, așa că data viitoare te vei conecta din nou."</string>
+    <string name="mais_error_keychainStay" formatted="false">"Tabula nu a putut păstra conectarea pe acest dispozitiv, așa că „Păstrează autentificarea” rămâne oprit."</string>
     <string name="mais_error_maintenance" formatted="false">"MAIS este în mentenanță acum. Încearcă mai târziu."</string>
     <string name="mais_error_noTimetable" formatted="false">"Această universitate nu își publică orarul în MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"Universitatea a trimis o pagină web în loc de calendar."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula nu deschide această adresă."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula nu poate citi încă această pagină MAIS."</string>
-    <string name="mais_error_notYourData" formatted="false">"Pagina nu arată că este a ta, așa că Tabula nu a citit-o."</string>
+    <string name="mais_error_notYourData" formatted="false">"Pagina nu arată că este a ta, așa că Tabula nu a citit-o. Dacă numele tău s-a schimbat în MAIS, deconectează-te cu Șterge și conectează-te din nou."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Deocamdată nu ai din ce alege aici."</string>
     <string name="mais_error_pageChanged" formatted="false">"Pagina MAIS arată altfel decât o cunoaște Tabula. Poate a schimbat-o o actualizare."</string>
+    <string name="mais_error_save" formatted="false">"Datele au fost adăugate, dar Tabula nu a putut salva conexiunea, așa că nu vor fi actualizate. Conectează-te din nou în Setări › Conexiune cu școala."</string>
     <string name="mais_error_sessionExpired" formatted="false">"Conectarea la MAIS a expirat. Conectează-te din nou."</string>
     <string name="mais_error_tooLarge" formatted="false">"Răspunsul universității este prea mare."</string>
     <string name="mais_error_unavailable" formatted="false">"Serverul universității nu este disponibil acum. Încearcă mai târziu."</string>
+    <string name="mais_fileGroups_footer" formatted="false">"Alege cel puțin un grup în fiecare listă."</string>
+    <string name="mais_groups_footer" formatted="false">"Niciunul: orarul planului de studii recomandat."</string>
+    <string name="mais_guide_header" formatted="false">"Conectare directă"</string>
+    <string name="mais_how_kept" formatted="false">"Acolo unde universitatea ta publică orarul, nu e nevoie de autentificare. Tabula comunică doar cu universitatea ta și nu trimite nimic în altă parte."</string>
+    <string name="mais_how_readOnly" formatted="false">"Tabula doar citește materiile, notele și datele de examen la care ești înscris(ă). Nu modifică nimic în MAIS."</string>
+    <string name="mais_how_signIn" formatted="false">"Te autentifici pe pagina MAIS a universității tale. Tabula nu îți vede și nu păstrează parola; păstrează doar autentificarea, pe acest dispozitiv."</string>
+    <string name="mais_keepSyncing" formatted="false">"Continuă sincronizarea în „%1$s”"</string>
+    <string name="mais_name" formatted="false">"MAIS"</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula nu are legătură cu ITernal sau MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="few">"%1$d rânduri nu au putut fi citite și au fost omise."</item>
         <item quantity="one">"%1$d rând nu a putut fi citit și a fost omis."</item>
@@ -1296,11 +1312,63 @@
         <item quantity="one">"%1$d materie are un rezultat fără notă cu literă (de exemplu, doar promovată), așa că nu apare printre note."</item>
         <item quantity="other">"%1$d de materii au un rezultat fără notă cu literă (de exemplu, doar promovate), așa că nu apar printre note."</item>
     </plurals>
+    <string name="mais_offer_both" formatted="false">"Orar fără autentificare, note și date de examen cu autentificare"</string>
+    <string name="mais_offer_grades" formatted="false">"Note și date de examen cu autentificare"</string>
+    <string name="mais_offer_timetable" formatted="false">"Orar fără autentificare"</string>
+    <string name="mais_part_exams" formatted="false">"Date de examen"</string>
+    <string name="mais_part_grades" formatted="false">"Note"</string>
+    <string name="mais_preview_add" formatted="false">"Adaugă"</string>
+    <plurals name="mais_preview_exams">
+        <item quantity="few">"%1$d date de examen"</item>
+        <item quantity="one">"%1$d dată de examen"</item>
+        <item quantity="other">"%1$d de date de examen"</item>
+    </plurals>
+    <plurals name="mais_preview_newSubjects">
+        <item quantity="few">"%1$d materii noi"</item>
+        <item quantity="one">"%1$d materie nouă"</item>
+        <item quantity="other">"%1$d de materii noi"</item>
+    </plurals>
+    <string name="mais_problem_otherSignInSite" formatted="false">"Această universitate se autentifică pe alt site, pe care Tabula nu îl deschide încă."</string>
+    <string name="mais_problem_refused" formatted="false">"Datele din MAIS nu au putut fi salvate. Nimic nu s-a schimbat."</string>
+    <string name="mais_readOnly" formatted="false">"Doar citire: Tabula nu te poate înscrie niciodată la un examen și nici nu te poate retrage de la unul."</string>
+    <string name="mais_remove_delete" formatted="false">"Șterge orele din MAIS"</string>
+    <string name="mais_remove_message" formatted="false">"Orele din MAIS pot rămâne ca ale tale, fără actualizări, sau pot fi șterse. Ce ai adăugat tu rămâne."</string>
+    <string name="mais_remove_title" formatted="false">"Elimini conexiunea orarului?"</string>
+    <string name="mais_replace_grades" formatted="false">"Notele și datele examenelor din MAIS ajung în acest orar. După înlocuire, deschide Setări › MAIS: continuă sincronizarea în noul orar sau deconectează-te și conectează-te din nou."</string>
+    <string name="mais_settings_connect" formatted="false">"Conectează MAIS"</string>
+    <string name="mais_settings_empty_footer" formatted="false">"Pentru universitățile din Slovacia care folosesc MAIS."</string>
+    <string name="mais_signIn_button" formatted="false">"Autentifică-te în MAIS"</string>
+    <string name="mais_signIn_elsewhere" formatted="false">"Aici, Tabula deschide doar paginile universității tale."</string>
+    <string name="mais_signIn_footer" formatted="false">"Aceasta este pagina universității tale. Tabula nu îți vede niciodată parola."</string>
+    <string name="mais_signIn_title" formatted="false">"Autentificare"</string>
+    <string name="mais_signOut_delete" formatted="false">"Șterge notele și datele de examen"</string>
+    <string name="mais_signOut_keep" formatted="false">"Păstrează notele și datele de examen"</string>
+    <string name="mais_signOut_message" formatted="false">"Tabula uită autentificarea pe acest dispozitiv. Notele și datele de examen din MAIS pot rămâne, fără actualizări, sau pot fi șterse. Materiile tale rămân."</string>
+    <string name="mais_signOut_title" formatted="false">"Te deconectezi din MAIS?"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula păstrează autentificarea doar în breloc (Keychain) pe acest dispozitiv. Când MAIS o încheie, te autentifici din nou."</string>
+    <string name="mais_stay_off_footer" formatted="false">"Dezactivat: te autentifici din nou după ce Tabula este închisă."</string>
     <string name="mais_step_faculty" formatted="false">"Facultate"</string>
     <string name="mais_step_groups" formatted="false">"Grupe"</string>
     <string name="mais_step_programme" formatted="false">"Program de studii"</string>
     <string name="mais_step_term" formatted="false">"Semestru"</string>
     <string name="mais_step_year" formatted="false">"An"</string>
+    <string name="mais_student_into" formatted="false">"În orar"</string>
+    <string name="mais_student_into_footer" formatted="false">"Pentru a folosi alt orar, deconectează-te și conectează-te din nou."</string>
+    <string name="mais_student_title" formatted="false">"Note și date de examen"</string>
+    <string name="mais_subjects_found" formatted="false">"Găsite în orarul tău"</string>
+    <string name="mais_subjects_found_footer" formatted="false">"Verifică-le pe fiecare; atinge-l pentru a-l schimba."</string>
+    <string name="mais_subjects_new" formatted="false">"Adaugă ca nouă"</string>
+    <string name="mais_subjects_question" formatted="false">"Care dintre materiile tale este aceasta?"</string>
+    <string name="mais_subjects_skip" formatted="false">"Sari peste"</string>
+    <string name="mais_subjects_title" formatted="false">"Materii"</string>
+    <string name="mais_suspicious_title" formatted="false">"Aplici noile date din MAIS?"</string>
+    <string name="mais_target_footer" formatted="false">"Se alege o singură dată. Materiile tale rămân așa cum sunt."</string>
+    <string name="mais_target_title" formatted="false">"Unde ajung datele"</string>
+    <string name="mais_timetable_choice" formatted="false">"Ales"</string>
+    <string name="mais_timetable_connect" formatted="false">"Conectează orarul"</string>
+    <string name="mais_timetable_title" formatted="false">"Orar"</string>
+    <string name="mais_university" formatted="false">"Universitate"</string>
+    <string name="mais_university_choose" formatted="false">"Alege"</string>
     <string name="now_marker" formatted="false">"Acum"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Nu urmări absențele"</string>
     <string name="onboarding_absences_header" formatted="false">"Ore pierdute"</string>
@@ -1715,6 +1783,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"O oră depășește ultima oră a zilei și a fost scurtată."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"O altă modificare pentru această zi o înlocuiește pe aceasta."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Această modificare provine dintr-o versiune mai nouă a aplicației Tabula și este ignorată."</string>
+    <string name="school_delete_error_save" formatted="false">"Tabula nu a putut salva ștergerea pe acest dispozitiv, așa că legătura rămâne. Eliberează spațiu, apoi încearcă din nou."</string>
     <plurals name="schoolSync_calendar_notice_otherGroups">
         <item quantity="few">"%1$d evenimente ale altor grupe au fost omise."</item>
         <item quantity="one">"%1$d eveniment al altei grupe a fost omis."</item>

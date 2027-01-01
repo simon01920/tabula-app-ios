@@ -1310,22 +1310,38 @@
     <string name="liveActivity_exam_finished" formatted="false">"Іспит завершено"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"Триває"</string>
     <string name="liveActivity_exam_today" formatted="false">"Сьогодні іспит"</string>
+    <string name="mais_confirm_no" formatted="false">"Ні, увійти знову"</string>
+    <string name="mais_confirm_question" formatted="false">"MAIS показує це ім’я"</string>
+    <string name="mais_confirm_title" formatted="false">"Це ви?"</string>
+    <string name="mais_confirm_yes" formatted="false">"Так, це я"</string>
     <string name="mais_error_choiceGone" formatted="false">"Збережений вибір більше не пропонується. Виберіть знову."</string>
     <string name="mais_error_damaged" formatted="false">"Календар від університету пошкоджений."</string>
     <string name="mais_error_emptyAnswer" formatted="false">"Сервер університету надіслав порожню відповідь. Спробуйте пізніше."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"У розкладі для цього вибору немає занять."</string>
     <string name="mais_error_groupNeeded" formatted="false">"У цьому розкладі кілька груп. Спершу виберіть свою."</string>
+    <string name="mais_error_keychain" formatted="false">"Дані додано, але Tabula не змогла зберегти вхід на цьому пристрої, тож наступного разу ви увійдете знову."</string>
+    <string name="mais_error_keychainStay" formatted="false">"Tabula не змогла зберегти вхід на цьому пристрої, тому «Залишатися в системі» лишається вимкненим."</string>
     <string name="mais_error_maintenance" formatted="false">"У MAIS зараз тривають технічні роботи. Спробуйте пізніше."</string>
     <string name="mais_error_noTimetable" formatted="false">"Цей університет не публікує розклад у MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"Університет надіслав вебсторінку замість календаря."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula не відкриває цю адресу."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula поки не вміє читати цю сторінку MAIS."</string>
-    <string name="mais_error_notYourData" formatted="false">"На сторінці не видно, що вона ваша, тому Tabula її не прочитала."</string>
+    <string name="mais_error_notYourData" formatted="false">"На сторінці не видно, що вона ваша, тому Tabula її не прочитала. Якщо ваше ім’я в MAIS змінилося, вийдіть із варіантом «Видалити» й підключіться знову."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Тут поки нічого вибрати."</string>
     <string name="mais_error_pageChanged" formatted="false">"Сторінка MAIS виглядає інакше, ніж її знає Tabula. Можливо, її змінило оновлення."</string>
+    <string name="mais_error_save" formatted="false">"Дані додано, але Tabula не вдалося зберегти підключення, тож вони не оновлюватимуться. Підключіться знову в Параметри › Підключення до закладу."</string>
     <string name="mais_error_sessionExpired" formatted="false">"Вхід до MAIS завершився. Увійдіть знову."</string>
     <string name="mais_error_tooLarge" formatted="false">"Відповідь університету завелика."</string>
     <string name="mais_error_unavailable" formatted="false">"Сервер університету зараз недоступний. Спробуйте пізніше."</string>
+    <string name="mais_fileGroups_footer" formatted="false">"У кожному списку виберіть принаймні одну групу."</string>
+    <string name="mais_groups_footer" formatted="false">"Жодної: розклад рекомендованого навчального плану."</string>
+    <string name="mais_guide_header" formatted="false">"Підключити напряму"</string>
+    <string name="mais_how_kept" formatted="false">"Там, де ваш університет публікує розклад, вхід не потрібен. Tabula спілкується лише з вашим університетом і нікуди більше нічого не надсилає."</string>
+    <string name="mais_how_readOnly" formatted="false">"Tabula лише читає ваші предмети, оцінки та терміни іспитів, на які ви записані. У MAIS вона нічого не змінює."</string>
+    <string name="mais_how_signIn" formatted="false">"Ви входите на сторінці MAIS вашого університету. Tabula не бачить і не зберігає ваш пароль; на цьому пристрої вона зберігає лише вхід."</string>
+    <string name="mais_keepSyncing" formatted="false">"Синхронізувати далі в «%1$s»"</string>
+    <string name="mais_name" formatted="false">"MAIS"</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula не пов’язана з ITernal чи MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="few">"Не вдалося прочитати %1$d рядки, їх пропущено."</item>
         <item quantity="many">"Не вдалося прочитати %1$d рядків, їх пропущено."</item>
@@ -1344,11 +1360,65 @@
         <item quantity="one">"%1$d предмет має результат без літерної оцінки (наприклад, лише зараховано), тому його немає серед оцінок."</item>
         <item quantity="other">"%1$d предмета мають результат без літерної оцінки (наприклад, лише зараховано), тому їх немає серед оцінок."</item>
     </plurals>
+    <string name="mais_offer_both" formatted="false">"Розклад без входу, оцінки й терміни іспитів після входу"</string>
+    <string name="mais_offer_grades" formatted="false">"Оцінки й терміни іспитів після входу"</string>
+    <string name="mais_offer_timetable" formatted="false">"Розклад без входу"</string>
+    <string name="mais_part_exams" formatted="false">"Терміни іспитів"</string>
+    <string name="mais_part_grades" formatted="false">"Оцінки"</string>
+    <string name="mais_preview_add" formatted="false">"Додати"</string>
+    <plurals name="mais_preview_exams">
+        <item quantity="few">"%1$d дати іспитів"</item>
+        <item quantity="many">"%1$d дат іспитів"</item>
+        <item quantity="one">"%1$d дата іспиту"</item>
+        <item quantity="other">"%1$d дати іспитів"</item>
+    </plurals>
+    <plurals name="mais_preview_newSubjects">
+        <item quantity="few">"%1$d нові предмети"</item>
+        <item quantity="many">"%1$d нових предметів"</item>
+        <item quantity="one">"%1$d новий предмет"</item>
+        <item quantity="other">"%1$d нового предмета"</item>
+    </plurals>
+    <string name="mais_problem_otherSignInSite" formatted="false">"Цей університет вхід виконує на іншому сайті, який Tabula ще не відкриває."</string>
+    <string name="mais_problem_refused" formatted="false">"Дані з MAIS не вдалося зберегти. Нічого не змінилося."</string>
+    <string name="mais_readOnly" formatted="false">"Лише читання: Tabula ніколи не запише вас на іспит і не скасує запис."</string>
+    <string name="mais_remove_delete" formatted="false">"Видалити заняття з MAIS"</string>
+    <string name="mais_remove_message" formatted="false">"Заняття з MAIS можуть залишитися як ваші власні, без оновлень, або бути видалені. Те, що ви додали самі, залишається."</string>
+    <string name="mais_remove_title" formatted="false">"Вилучити підключення розкладу?"</string>
+    <string name="mais_replace_grades" formatted="false">"Ваші оцінки й дати іспитів з MAIS надходять у цей розклад. Після заміни відкрийте Параметри › MAIS: синхронізуйте далі в новий розклад або вийдіть і підключіться знову."</string>
+    <string name="mais_settings_connect" formatted="false">"Підключити MAIS"</string>
+    <string name="mais_settings_empty_footer" formatted="false">"Для університетів Словаччини, які використовують MAIS."</string>
+    <string name="mais_signIn_button" formatted="false">"Увійти в MAIS"</string>
+    <string name="mais_signIn_elsewhere" formatted="false">"Tabula відкриває тут лише сторінки вашого університету."</string>
+    <string name="mais_signIn_footer" formatted="false">"Це власна сторінка вашого університету. Tabula ніколи не бачить ваш пароль."</string>
+    <string name="mais_signIn_title" formatted="false">"Вхід"</string>
+    <string name="mais_signOut_delete" formatted="false">"Видалити оцінки й терміни іспитів"</string>
+    <string name="mais_signOut_keep" formatted="false">"Залишити оцінки й терміни іспитів"</string>
+    <string name="mais_signOut_message" formatted="false">"Tabula забуде вхід на цьому пристрої. Оцінки й терміни іспитів з MAIS можуть залишитися, без оновлень, або бути видалені. Ваші предмети залишаються."</string>
+    <string name="mais_signOut_title" formatted="false">"Вийти з MAIS?"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula зберігає вхід лише в в’язці ключів цього пристрою. Коли MAIS його завершить, ви входите знову."</string>
+    <string name="mais_stay_off_footer" formatted="false">"Вимкнено: після закриття Tabula ви входите знову."</string>
     <string name="mais_step_faculty" formatted="false">"Факультет"</string>
     <string name="mais_step_groups" formatted="false">"Групи"</string>
     <string name="mais_step_programme" formatted="false">"Освітня програма"</string>
     <string name="mais_step_term" formatted="false">"Семестр"</string>
     <string name="mais_step_year" formatted="false">"Курс"</string>
+    <string name="mais_student_into" formatted="false">"У розклад"</string>
+    <string name="mais_student_into_footer" formatted="false">"Щоб використати інший розклад, вийдіть і підключіться знову."</string>
+    <string name="mais_student_title" formatted="false">"Оцінки й терміни іспитів"</string>
+    <string name="mais_subjects_found" formatted="false">"Знайдено у вашому розкладі"</string>
+    <string name="mais_subjects_found_footer" formatted="false">"Перевірте кожен; торкніться, щоб змінити."</string>
+    <string name="mais_subjects_new" formatted="false">"Додати як новий"</string>
+    <string name="mais_subjects_question" formatted="false">"Який це з ваших предметів?"</string>
+    <string name="mais_subjects_skip" formatted="false">"Пропустити"</string>
+    <string name="mais_subjects_title" formatted="false">"Предмети"</string>
+    <string name="mais_suspicious_title" formatted="false">"Застосувати нові дані з MAIS?"</string>
+    <string name="mais_target_footer" formatted="false">"Вибирається один раз. Ваші предмети залишаються як є."</string>
+    <string name="mais_target_title" formatted="false">"Куди це потрапить"</string>
+    <string name="mais_timetable_choice" formatted="false">"Вибрано"</string>
+    <string name="mais_timetable_connect" formatted="false">"Підключити розклад"</string>
+    <string name="mais_timetable_title" formatted="false">"Розклад"</string>
+    <string name="mais_university" formatted="false">"Університет"</string>
+    <string name="mais_university_choose" formatted="false">"Вибрати"</string>
     <string name="now_marker" formatted="false">"Зараз"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Не вести облік пропусків"</string>
     <string name="onboarding_absences_header" formatted="false">"Пропущені заняття"</string>
@@ -1785,6 +1855,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"Урок виходить за межі останнього уроку дня й був скорочений."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Іншу зміну на цей день замінює ця."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"Ця зміна походить із новішої версії Tabula й ігнорується."</string>
+    <string name="school_delete_error_save" formatted="false">"Tabula не вдалося зберегти видалення на цьому пристрої, тому підключення залишається. Звільніть трохи місця й спробуйте ще раз."</string>
     <plurals name="schoolSync_calendar_notice_otherGroups">
         <item quantity="few">"Пропущено %1$d події інших груп."</item>
         <item quantity="many">"Пропущено %1$d подій інших груп."</item>

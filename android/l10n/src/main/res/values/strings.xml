@@ -1220,22 +1220,38 @@
     <string name="liveActivity_exam_finished" formatted="false">"Exam finished"</string>
     <string name="liveActivity_exam_inProgress" formatted="false">"In progress"</string>
     <string name="liveActivity_exam_today" formatted="false">"Exam today"</string>
+    <string name="mais_confirm_no" formatted="false">"No, Sign In Again"</string>
+    <string name="mais_confirm_question" formatted="false">"MAIS shows this name"</string>
+    <string name="mais_confirm_title" formatted="false">"Is This You?"</string>
+    <string name="mais_confirm_yes" formatted="false">"Yes, That’s Me"</string>
     <string name="mais_error_choiceGone" formatted="false">"Your saved choice is no longer offered. Choose again."</string>
     <string name="mais_error_damaged" formatted="false">"The calendar from the university is damaged."</string>
     <string name="mais_error_emptyAnswer" formatted="false">"The university's server sent an empty answer. Try again later."</string>
     <string name="mais_error_emptyTimetable" formatted="false">"The timetable for this choice has no lessons."</string>
     <string name="mais_error_groupNeeded" formatted="false">"This timetable has several groups. Choose yours first."</string>
+    <string name="mais_error_keychain" formatted="false">"The data was added, but Tabula could not keep the sign-in on this device, so you will sign in again next time."</string>
+    <string name="mais_error_keychainStay" formatted="false">"Tabula could not keep the sign-in on this device, so Stay Signed In stays off."</string>
     <string name="mais_error_maintenance" formatted="false">"MAIS is down for maintenance. Try again later."</string>
     <string name="mais_error_noTimetable" formatted="false">"This university does not publish its timetable in MAIS."</string>
     <string name="mais_error_notACalendar" formatted="false">"The university sent a web page instead of a calendar."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula does not open this address."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula cannot read this MAIS page yet."</string>
-    <string name="mais_error_notYourData" formatted="false">"This page does not show that it is yours, so Tabula did not read it."</string>
+    <string name="mais_error_notYourData" formatted="false">"This page does not show that it is yours, so Tabula did not read it. If your name changed in MAIS, sign out with Delete and connect again."</string>
     <string name="mais_error_nothingOffered" formatted="false">"There is nothing to choose here yet."</string>
     <string name="mais_error_pageChanged" formatted="false">"The MAIS page looks different from what Tabula knows. An update may have changed it."</string>
+    <string name="mais_error_save" formatted="false">"The data was added, but Tabula could not save the connection, so it will not be updated. Connect again in Settings › School Connection."</string>
     <string name="mais_error_sessionExpired" formatted="false">"Your MAIS sign-in has ended. Sign in again."</string>
     <string name="mais_error_tooLarge" formatted="false">"The answer from the university is too large."</string>
     <string name="mais_error_unavailable" formatted="false">"The university's server is not available right now. Try again later."</string>
+    <string name="mais_fileGroups_footer" formatted="false">"Choose at least one group in each list."</string>
+    <string name="mais_groups_footer" formatted="false">"None: the timetable of the recommended study plan."</string>
+    <string name="mais_guide_header" formatted="false">"Connect Directly"</string>
+    <string name="mais_how_kept" formatted="false">"Where your university publishes its timetable, it needs no sign-in. Tabula talks only to your university and sends nothing anywhere else."</string>
+    <string name="mais_how_readOnly" formatted="false">"Tabula only reads your subjects, grades and the exam dates you are signed up for. It changes nothing in MAIS."</string>
+    <string name="mais_how_signIn" formatted="false">"You sign in on your university’s own MAIS page. Tabula does not see or keep your password; it keeps only the sign-in, on this device."</string>
+    <string name="mais_keepSyncing" formatted="false">"Keep Syncing in “%1$s”"</string>
+    <string name="mais_name" formatted="false">"MAIS"</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula is not connected with ITernal or MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d row could not be read and was left out."</item>
         <item quantity="other">"%1$d rows could not be read and were left out."</item>
@@ -1248,11 +1264,61 @@
         <item quantity="one">"%1$d subject has a result without a letter grade (for example, passed), so it is not among your grades."</item>
         <item quantity="other">"%1$d subjects have a result without a letter grade (for example, passed), so they are not among your grades."</item>
     </plurals>
+    <string name="mais_offer_both" formatted="false">"Timetable without sign-in, grades and exam dates with sign-in"</string>
+    <string name="mais_offer_grades" formatted="false">"Grades and exam dates with sign-in"</string>
+    <string name="mais_offer_timetable" formatted="false">"Timetable without sign-in"</string>
+    <string name="mais_part_exams" formatted="false">"Exam Dates"</string>
+    <string name="mais_part_grades" formatted="false">"Grades"</string>
+    <string name="mais_preview_add" formatted="false">"Add"</string>
+    <plurals name="mais_preview_exams">
+        <item quantity="one">"%1$d exam date"</item>
+        <item quantity="other">"%1$d exam dates"</item>
+    </plurals>
+    <plurals name="mais_preview_newSubjects">
+        <item quantity="one">"%1$d new subject"</item>
+        <item quantity="other">"%1$d new subjects"</item>
+    </plurals>
+    <string name="mais_problem_otherSignInSite" formatted="false">"This university signs in on another site, which Tabula does not open yet."</string>
+    <string name="mais_problem_refused" formatted="false">"The data from MAIS could not be saved. Nothing changed."</string>
+    <string name="mais_readOnly" formatted="false">"Read only: Tabula can never sign you up for an exam or off one."</string>
+    <string name="mais_remove_delete" formatted="false">"Delete Lessons from MAIS"</string>
+    <string name="mais_remove_message" formatted="false">"The lessons from MAIS can stay as your own, no longer updated, or be deleted. What you added yourself stays."</string>
+    <string name="mais_remove_title" formatted="false">"Remove the timetable connection?"</string>
+    <string name="mais_replace_grades" formatted="false">"Your grades and exam dates from MAIS go into this timetable. After replacing it, open Settings › MAIS: keep syncing into the new timetable, or sign out and connect again."</string>
+    <string name="mais_settings_connect" formatted="false">"Connect MAIS"</string>
+    <string name="mais_settings_empty_footer" formatted="false">"For universities in Slovakia that use MAIS."</string>
+    <string name="mais_signIn_button" formatted="false">"Sign In to MAIS"</string>
+    <string name="mais_signIn_elsewhere" formatted="false">"Tabula opens only your university’s pages here."</string>
+    <string name="mais_signIn_footer" formatted="false">"This is your university's own page. Tabula never sees your password."</string>
+    <string name="mais_signIn_title" formatted="false">"Sign In"</string>
+    <string name="mais_signOut_delete" formatted="false">"Delete Grades and Exam Dates"</string>
+    <string name="mais_signOut_keep" formatted="false">"Keep Grades and Exam Dates"</string>
+    <string name="mais_signOut_message" formatted="false">"Tabula forgets the sign-in on this device. Grades and exam dates from MAIS can stay, no longer updated, or be deleted. Your subjects stay."</string>
+    <string name="mais_signOut_title" formatted="false">"Sign out of MAIS?"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula keeps the sign-in in the keychain of this device only. When MAIS ends it, you sign in again."</string>
+    <string name="mais_stay_off_footer" formatted="false">"Off: you sign in again after Tabula is closed."</string>
     <string name="mais_step_faculty" formatted="false">"Faculty"</string>
     <string name="mais_step_groups" formatted="false">"Groups"</string>
     <string name="mais_step_programme" formatted="false">"Study Programme"</string>
     <string name="mais_step_term" formatted="false">"Term"</string>
     <string name="mais_step_year" formatted="false">"Year"</string>
+    <string name="mais_student_into" formatted="false">"Into Timetable"</string>
+    <string name="mais_student_into_footer" formatted="false">"To use another timetable, sign out and connect again."</string>
+    <string name="mais_student_title" formatted="false">"Grades and Exam Dates"</string>
+    <string name="mais_subjects_found" formatted="false">"Found in Your Timetable"</string>
+    <string name="mais_subjects_found_footer" formatted="false">"Check each one; tap it to change it."</string>
+    <string name="mais_subjects_new" formatted="false">"Add as New"</string>
+    <string name="mais_subjects_question" formatted="false">"Which of Your Subjects Is This?"</string>
+    <string name="mais_subjects_skip" formatted="false">"Skip"</string>
+    <string name="mais_subjects_title" formatted="false">"Subjects"</string>
+    <string name="mais_suspicious_title" formatted="false">"Apply the new data from MAIS?"</string>
+    <string name="mais_target_footer" formatted="false">"Chosen once. Your subjects stay as they are."</string>
+    <string name="mais_target_title" formatted="false">"Where It Goes"</string>
+    <string name="mais_timetable_choice" formatted="false">"Chosen"</string>
+    <string name="mais_timetable_connect" formatted="false">"Connect Timetable"</string>
+    <string name="mais_timetable_title" formatted="false">"Timetable"</string>
+    <string name="mais_university" formatted="false">"University"</string>
+    <string name="mais_university_choose" formatted="false">"Choose"</string>
     <string name="now_marker" formatted="false">"Now"</string>
     <string name="onboarding_absences_dontTrack" formatted="false">"Don't Track Absences"</string>
     <string name="onboarding_absences_header" formatted="false">"Missed lessons"</string>
@@ -1645,6 +1711,7 @@
     <string name="schedule_warning_spanExceedsSchedule" formatted="false">"A lesson runs past the last period of the day and was shortened."</string>
     <string name="schedule_warning_supersededOverride" formatted="false">"Another change for this day replaces this one."</string>
     <string name="schedule_warning_unknownOverride" formatted="false">"This change comes from a newer version of Tabula and is ignored."</string>
+    <string name="school_delete_error_save" formatted="false">"Tabula could not save the deletion on this device, so the connection stays. Free up some storage, then try again."</string>
     <plurals name="schoolSync_calendar_notice_otherGroups">
         <item quantity="one">"%1$d event for another group was left out."</item>
         <item quantity="other">"%1$d events for other groups were left out."</item>
