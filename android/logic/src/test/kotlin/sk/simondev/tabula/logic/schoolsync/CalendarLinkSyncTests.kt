@@ -32,56 +32,18 @@ import javax.crypto.SecretKey
 /** CALENDAR_LINKS §2, §3, §6, §7 on a phone: store, order of writes, kills, one operation at a time. Feeds and links are invented. */
 class CalendarLinkSyncTests {
     private val link = "https://feeds.example.edu/cal/CANARY-link-1.ics?key=CANARY-key-1"
-    private val folder = Files.createTempDirectory("tabula-links").toFile()
-    private val directory = File(folder, "calendar-link")
-    private val keys = MemoryKeys()
-    private val zone = ZoneId.of("Europe/Bratislava")
-    private val monday = date("2027-01-11")
+    private val kit = SchoolPhoneKit("calendar-link")
+    private val directory = kit.directory
+    private val keys = kit.keys
+    private val events = kit.events
+    private val zone = kit.zone
+    private val disk get() = kit.database
 
-    @AfterEach fun clean() { folder.deleteRecursively() }
+    @AfterEach fun clean() = kit.clean()
 
-    /** The process was killed here. */
-    private class Killed : Error()
+    private fun Disk(killAt: String? = null, failAt: String? = null): RepositoryFileSystem = kit.Files(killAt, failAt)
 
-    /** Notes every file that arrives under its name; [killAt]: the process dies when this one should. */
-    private inner class Disk(val killAt: String? = null, val failAt: String? = null) : RepositoryFileSystem by DiskFileSystem() {
-        override fun replaceItem(at: File, withItemAt: File) {
-            if (at.name == killAt) throw Killed()
-            if (at.name == failAt) throw IOException("full")
-            DiskFileSystem().replaceItem(at, withItemAt)
-            events += at.name
-        }
-    }
-
-    private val events = ArrayList<String>()
-    /** The database as it is on disk: what survives a kill. */
-    private var disk: TabulaDatabase = SampleScenarios.secondary().database
-
-    private inner class Phone(files: RepositoryFileSystem = Disk(), val killAtFlush: Boolean = false, keys: SecretKeys = this@CalendarLinkSyncTests.keys) : SchoolSyncHost {
-        override var database: TabulaDatabase? = disk
-        override var isReadOnly = false
-        override var now: Instant = CalendarContext(zone, Weekday.monday).date(monday, Fixture.time("07:00"))
-        override val today: LocalDate get() = CalendarContext(zone, Weekday.monday).localDate(now)
-        override var timeZone: ZoneId = zone
-        override val languages = listOf("sk")
-        override var isAppActive = true
-        var flushes = true
-        var backsUp = true
-        override suspend fun load() {}
-        override fun apply(mutation: DatabaseMutation): CalendarLinkApply {
-            if (isReadOnly) return CalendarLinkApply.refused
-            val clock = HybridLogicalClock(0x5Cu).also { it.receive(database!!.latestTimestamp, now) }
-            database = try { mutation.apply(database!!, clock, now).database } catch (error: MutationError) { return error.schoolSyncResult }
-            events += "apply"
-            return CalendarLinkApply.applied
-        }
-        override suspend fun flush(): Boolean {
-            if (killAtFlush) throw Killed()
-            if (flushes) { disk = database!!; events += "database" }
-            return flushes
-        }
-        override suspend fun backUp(label: String): Boolean { events += "backup $label"; return backsUp }
-
+    private inner class Phone(files: RepositoryFileSystem = Disk(), killAtFlush: Boolean = false, keys: SecretKeys = this@CalendarLinkSyncTests.keys) : SchoolPhoneKit.Phone(kit, killAtFlush) {
         /** What the university's server answers; every request is noted with its `If-None-Match`. */
         var answer: suspend (String) -> HttpsFetch.Answer = { HttpsFetch.Answer(304, ByteArray(0), null, null) }
         val requests = ArrayList<Pair<String, String?>>()
@@ -92,7 +54,6 @@ class CalendarLinkSyncTests {
         }
 
         fun serves(vararg events: String, etag: String? = null) { answer = { HttpsFetch.Answer(200, calendar(*events), etag, null) } }
-        fun hours(hours: Long) { now = now.plusSeconds(hours * 3600) }
         fun connect(vararg events: String, replacing: EntityID<Timetable>? = null, link: String = this@CalendarLinkSyncTests.link) = runBlocking {
             val result = CalendarLinkFeed.snapshot(
                 CalendarLinkFeed.read(calendar(*events), languages), CalendarLinkConnection.scope(link)!!, "Feed", null, timeZone, today, database = database,
@@ -117,8 +78,8 @@ class CalendarLinkSyncTests {
     private val chemistry = weekly("Chémia", 13)
     private val biology = weekly("Biológia", 14)
 
-    private fun files() = directory.listFiles().orEmpty().map { it.name }.sorted()
-    private fun killed(body: () -> Unit) = expect(runCatching(body).exceptionOrNull() is Killed)
+    private fun files() = kit.files()
+    private fun killed(body: () -> Unit) = kit.killed(body)
 
     // Connect
 
@@ -398,6 +359,7 @@ class CalendarLinkSyncTests {
     @Test fun deletingLessonsForgetsOnlyWhenItWorked() {
         val phone = Phone()
         phone.connect(algebra, physics)
+        phone.hours(24 * 15)   // lessons already took place: they go too
         phone.isReadOnly = true
         phone.remove(deleteLessons = true) shouldBe "share.preview.error.apply"
         expect(phone.sync.connection.value != null && phone.store.secret("link") == link)

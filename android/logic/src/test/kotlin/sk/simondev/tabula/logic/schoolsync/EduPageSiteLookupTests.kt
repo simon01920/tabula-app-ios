@@ -157,7 +157,7 @@ class EduPageSiteLookupTests {
         val signIn = connecting(wire, "www.skolka.sk")
         signIn.keepsLogin = true
         signIn.signIn("alex", EduPageSecret("CANARY-password-1"))
-        expect(signIn.found?.schools?.size == 1 && signIn.flow.step == Step.School && signIn.takeLogin() == null)
+        expect(signIn.found?.schools?.size == 1 && signIn.flow.step == Step.School && signIn.login == null)
         expect(wire.requests.all { it.method == "GET" && it.body == null })
     }
 

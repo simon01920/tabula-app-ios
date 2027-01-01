@@ -28,7 +28,7 @@ internal val EduPageWireRequest.hasSession: Boolean get() = cookie != null && co
 
 /** A login answer with one account. */
 internal fun users(session: String, id: String = "Student1", school: String = "school-a", role: String = "Student", factor: Boolean = false) =
-    """{"users":[{"userid":"$id","edupage":"$school","esid":"$session","typ":"$role","firstname":"CANARY-first","lastname":"CANARY-last","need2fa":"${if (factor) 1 else 0}"}]}"""
+    """{"users":[{"userid":"$id","edupage":"$school","esid":"$session","typ":"$role","firstname":"PERSON-first","lastname":"PERSON-last","need2fa":"${if (factor) 1 else 0}"}]}"""
 internal val account: EduPageAccount = EduPageSignIn.accounts(users("x").toByteArray())[0].account
 
 /** Answers with [respond] and records every request. */

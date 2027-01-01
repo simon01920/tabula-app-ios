@@ -52,6 +52,7 @@ class EduPageFixtureWire(private val mode: Mode = Mode.published, private val de
                 else -> EduPageAnswer(404)
             }
             path == "/timetable/" -> if (mode == Mode.notFound) EduPageAnswer(404)   // EduPage has wildcard DNS: an unknown name answers 404
+            else if ("Cookie" in request.headers) page("<html></html>")   // a session stays as it is
             else EduPageAnswer(200, cookies = mapOf(EduPageClient.sessionCookie to EduPageSecret("fixture")), body = "<html></html>".toByteArray())
             "getTTViewerData" in path -> r(
                 when (mode) {

@@ -150,7 +150,7 @@ class EduPageConnectingTests {
             val wire = FakeWire { answer(body) }
             val steps = connecting(wire).also { it.keepsLogin = true }
             steps.signIn("pupil", password)
-            expect(steps.error == expected && wire.requests.size == 1 && steps.takeLogin() == null, steps.error)
+            expect(steps.error == expected && wire.requests.size == 1 && steps.login == null, steps.error)
         }
     }
 
@@ -186,9 +186,9 @@ class EduPageConnectingTests {
         steps.session?.value shouldBe "CANARY-session-2"
         // The confirmation secret went only into the finishing request.
         wire.requests.map { "CANARY-2fa-1" in String(it.body ?: ByteArray(0)) } shouldBe List(wire.requests.size - 1) { false } + true
-        expect("CANARY" !in "$steps ${steps.flow} ${steps.account} ${wire.requests}")
-        val login = steps.takeLogin()!!
-        expect(login.password.value == "CANARY-password-1" && "CANARY" !in "$login ${login.password}" && steps.takeLogin() == null)
+        "$steps ${steps.flow} ${steps.account} ${wire.requests}".let { expect("CANARY" !in it && "PERSON" !in it) }
+        val login = steps.login!!
+        expect(login.password.value == "CANARY-password-1" && "CANARY" !in "$login ${login.password}")
     }
 
     @Test fun secondFactorByEmailAndExpiry() = runTest {
@@ -227,7 +227,7 @@ class EduPageConnectingTests {
         steps.confirm("111111")
         expect(steps.error != null && steps.flow.step is Step.SecondFactor)
         steps.confirm("222222")
-        expect(steps.error == null && steps.flow.step == Step.ChooseParts && steps.session?.value == "CANARY-session-3" && steps.takeLogin() != null)
+        expect(steps.error == null && steps.flow.step == Step.ChooseParts && steps.session?.value == "CANARY-session-3" && steps.login != null)
     }
 
     /** Back and Cancel: the caller works on a copy, which goes with it. */
@@ -245,7 +245,7 @@ class EduPageConnectingTests {
             val sent = silent.requests.size
             expect(sent > 0)
             job.cancelAndJoin()
-            expect(silent.requests.size == sent && before.error == null && before.flow.school == null && before.takeLogin() == null)
+            expect(silent.requests.size == sent && before.error == null && before.flow.school == null && before.login == null)
         }
         // Waiting for the app's confirmation, the groups' weeks and the preview.
         val (open, _) = previewed(FakeWire.published())
@@ -393,7 +393,7 @@ class EduPageRefreshTests {
         (TabulaJSON.parse(json) as JSONValue.Object).members.keys shouldBe
             setOf("school", "selection", "account", "parts", "staySignedIn", "autoSignInBlocked", "lastSuccess", "lastAttempt", "failures", "problem", "previous")
         TabulaJSON.decode(EduPageConnection, json) shouldBe full
-        expect("CANARY" !in full.toString() && "school-a" !in full.toString())   // a person, and the school
+        expect("PERSON" !in full.toString() && "school-a" !in full.toString())
         // Delete: nothing from EduPage stays in the snapshot that removes it.
         val graded = full.previous!!.copy(grades = SchoolPart(listOf(SchoolGrade("g", "Maths", "CANARY-grade", 100, 100, monday))))
         val emptied = EduPageConnection.emptied(graded)
@@ -485,7 +485,7 @@ class EduPageReviewTests {
         steps.flow = steps.flow.withSchoolInput("school-b")
         steps.openSchool(monday)
         expect(steps.flow.step == Step.ChooseClass && steps.flow.selection == null && steps.flow.school?.subdomain == "school-b")
-        expect(!steps.isSignedIn && steps.session?.value == "CANARY-visitor" && steps.takeLogin() == null)
+        expect(!steps.isSignedIn && steps.session?.value == "CANARY-visitor" && steps.login == null)
     }
 
     /** A login answer for another school than the one typed is confirmed by the user before anything goes there. */
@@ -500,7 +500,7 @@ class EduPageReviewTests {
     @Test fun passwordGoesAfterUse() = runTest {
         val steps = connecting(FakeWire { answer(users("s")) })
         steps.signIn("pupil", password)
-        expect(steps.flow.step == Step.ChooseParts && steps.takeLogin() == null)
+        expect(steps.flow.step == Step.ChooseParts && steps.login == null)
     }
 }
 

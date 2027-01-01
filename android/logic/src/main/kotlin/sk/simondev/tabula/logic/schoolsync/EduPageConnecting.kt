@@ -24,7 +24,7 @@ class EduPageLogin(val name: String, val password: EduPageSecret)
 /**
  * Which EduPage request follows which answer (docs/specs/SCHOOL_SYNC.md §3, §4): the connect flow and the refresh, on top of [EduPageFlow] (the
  * decisions) and [EduPageClient] (the transport rules). The functions change this object; a caller that may be cancelled works on a [copy] and
- * keeps it only when the step ended. The password lives here only while a sign-in runs (second factor included) and goes with [takeLogin] (S10).
+ * keeps it only when the step ended. The password lives here only while a sign-in runs (second factor included), or with [keepsLogin] (S10).
  *
  * [session] and [account]: a refresh, or a change on an existing connection. [pause]: between requests.
  */
@@ -38,7 +38,9 @@ class EduPageConnecting(
     /** The signed-in account (the flow's after a sign-in, the connection's on a refresh with a session). */
     var account: EduPageAccount? = if (session == null) null else account
         private set
-    private var login: EduPageLogin? = null
+    /** The name and password of the sign-in, for the secret store; after the sign-in only with [keepsLogin]. */
+    var login: EduPageLogin? = null
+        private set
     /**
      * The school's own website was typed: the EduPage names found from it (empty = none). The page shows them; the user picks one ([choose]), so nothing
      * is sent to a school the user did not confirm.
@@ -46,8 +48,8 @@ class EduPageConnecting(
     var found: EduPageSiteLookup.Found? = null
         private set
     /**
-     * "Stay signed in": the name and password stay (for [takeLogin]) after the sign-in; otherwise they go as soon as the sign-in no longer needs
-     * them (after the login, or after the second factor's web login).
+     * "Stay signed in": the name and password stay after the sign-in; otherwise they go as soon as the sign-in no longer needs them (after the login,
+     * or after the second factor's web login).
      */
     var keepsLogin = false
 
@@ -279,8 +281,13 @@ class EduPageConnecting(
         readTimetable(today)
     }
 
-    /** The name and password of the sign-in that just finished, once: the app keeps them only with "Stay signed in", else they are dropped here. */
-    fun takeLogin(): EduPageLogin? = login.also { login = null }
+    /** What [EduPageSync.connect] gets of a preview. Null before a class is chosen. */
+    fun connected(snapshot: SchoolSnapshot): EduPageSync.Connected? {
+        val school = flow.school ?: return null
+        return EduPageSync.Connected(
+            school, flow.selection ?: return null, account, flow.parts, snapshot, session.takeIf { isSignedIn }, hasSignedIn = flow.account != null, login,
+        )
+    }
 
     /** Transport and sign-in errors become [thrown]; cancellation goes on. What a strange answer may trip besides is "cannot read" (no crash at every start). */
     private inline fun attempt(step: () -> Unit) {
