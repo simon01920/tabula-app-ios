@@ -166,7 +166,8 @@ struct CalendarLinkConnectView: View {
         guard !isConnecting, let snapshot else { return }
         isConnecting = true
         Task {
-            if let key = await sync.connect(link: link.url, snapshot: snapshot, group: group, replacing: replacing) {
+            if let key = await sync.connect(link: link.url, snapshot: snapshot, previous: result?.plannerPrevious, group: group,
+                                            replacing: replacing) {
                 problemKey = key
                 isConnecting = false
             } else {

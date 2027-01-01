@@ -64,7 +64,7 @@ file, so **every feed is treated as a window**, the safe choice:
   feed ends yesterday, and a week dropped from the past changes nothing. The window's start (never before today) also keeps past exams and
   the days before a feed that starts later.
 - `ICSSchoolCalendar.snapshot(…, previous:, database:)`: the connection's last snapshot on every refresh, so a lesson keeps its ID; the
-  database only when there is no saved snapshot (reinstall, second phone), so lessons already there are recognised, not doubled.
+  database only when there is no saved snapshot (reinstall, second phone), so lessons already there are recognised, not doubled; the planner gets the result's `plannerPrevious`.
 - After the last date in the file nothing is deleted either (a feed that ends early, holidays at the end).
 - Inside the window the planner's normal three-way merge runs: what the university removed goes, what the user changed stays.
 - A feed without exams leaves the exams part `nil` (not read), so it never deletes exams or trips the suspicious check; the same for

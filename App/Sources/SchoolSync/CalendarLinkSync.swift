@@ -17,6 +17,8 @@ final class CalendarLinkSync {
     /// A much smaller answer, waiting for Apply Anyway (memory only; kept until the user answers).
     struct Pending: Sendable {
         let snapshot: SchoolSnapshot
+        /// The planner's `previous` (`ICSSchoolCalendarResult.plannerPrevious`).
+        let previous: SchoolSnapshot?
         let etag: String?
         let lastModified: String?
     }
@@ -58,12 +60,16 @@ final class CalendarLinkSync {
     // MARK: Connect
 
     /// "Keep Up to Date" in the preview: the link to the Keychain, the snapshot into the database and onto the disk, then the
-    /// file. Returns the catalog key of what went wrong, or `nil`.
-    func connect(link: URL, snapshot: SchoolSnapshot, group: String?, replacing: Timetable.ID?) async -> String? {
-        await exclusively { await self.performConnect(link: link, snapshot: snapshot, group: group, replacing: replacing) }
+    /// file. `previous` is the preview's `plannerPrevious`: lessons a reinstall or a second phone already has. Returns the catalog
+    /// key of what went wrong, or `nil`.
+    func connect(link: URL, snapshot: SchoolSnapshot, previous: SchoolSnapshot?, group: String?, replacing: Timetable.ID?) async -> String? {
+        await exclusively {
+            await self.performConnect(link: link, snapshot: snapshot, previous: previous, group: group, replacing: replacing)
+        }
     }
 
-    private func performConnect(link: URL, snapshot: SchoolSnapshot, group: String?, replacing: Timetable.ID?) async -> String? {
+    private func performConnect(link: URL, snapshot: SchoolSnapshot, previous: SchoolSnapshot?, group: String?,
+                                replacing: Timetable.ID?) async -> String? {
         load()
         guard connection == nil,
               let made = CalendarLinkConnection(link: link, group: group, name: snapshot.name,
@@ -81,8 +87,8 @@ final class CalendarLinkSync {
                 return "settings.backup.error.copyFailed"
             }
         }
-        guard Self.result(of: model.apply(.applySchoolSync(previous: nil, current: snapshot, replacing: replacing,
-                                                                       today: model.today))) == .applied else {
+        guard Self.result(of: model.apply(.applySchoolSync(previous: previous, current: snapshot, replacing: replacing,
+                                                                  confirmed: true, today: model.today))) == .applied else {
             store.deleteLinks()
             return "share.preview.error.apply"
         }
@@ -127,7 +133,7 @@ final class CalendarLinkSync {
     private func performApplyPending() async -> String? {
         guard let pending, connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
         self.pending = nil
-        let result = Self.result(of: model.apply(.applySchoolSync(previous: connection?.previous, current: pending.snapshot,
+        let result = Self.result(of: model.apply(.applySchoolSync(previous: pending.previous, current: pending.snapshot,
                                                                   confirmed: true, today: model.today)))
         if result == .applied, !(await model.flushForSync()) { return CalendarLinkProblem.refused.l10nKey }
         guard var current = connection else { return "share.preview.error.apply" }
@@ -217,15 +223,15 @@ final class CalendarLinkSync {
             current.failed(problem, at: now)
             persist(current)
             return problem.l10nKey
-        case .content(let snapshot, let etag, let lastModified):
-            let result = Self.result(of: model.apply(.applySchoolSync(previous: current.previous, current: snapshot, today: model.today)))
+        case .content(let snapshot, let previous, let etag, let lastModified):
+            let result = Self.result(of: model.apply(.applySchoolSync(previous: previous, current: snapshot, today: model.today)))
             if result == .applied {
                 guard await model.flushForSync() else { return CalendarLinkProblem.refused.l10nKey }   // the next refresh repeats it
                 guard let latest = connection, latest.scope == scope else { return nil }
                 current = latest
             }
             if current.record(result, snapshot: snapshot, etag: etag, lastModified: lastModified, at: now) {
-                pending = Pending(snapshot: snapshot, etag: etag, lastModified: lastModified)
+                pending = Pending(snapshot: snapshot, previous: previous, etag: etag, lastModified: lastModified)
             }
             persist(current)
             return current.problem?.l10nKey
@@ -267,7 +273,7 @@ final class CalendarLinkSync {
 
     private enum Outcome: Sendable {
         case unchanged(etag: String?, lastModified: String?)
-        case content(SchoolSnapshot, etag: String?, lastModified: String?)
+        case content(SchoolSnapshot, previous: SchoolSnapshot?, etag: String?, lastModified: String?)
         case failed(CalendarLinkProblem)
         /// The request did not arrive (offline, timeout, cancelled, suspended); what it means is decided on the main actor.
         case transport(URLError)
@@ -296,7 +302,7 @@ final class CalendarLinkSync {
                                                            previous: connection.previous, database: database)
                 // Nothing in it (holidays, an empty window): a success that changes nothing.
                 guard !result.isEmpty else { return .unchanged(etag: answer.etag, lastModified: answer.lastModified) }
-                return .content(result.snapshot, etag: answer.etag, lastModified: answer.lastModified)
+                return .content(result.snapshot, previous: result.plannerPrevious, etag: answer.etag, lastModified: answer.lastModified)
             } catch {
                 return .failed(error == .tooLarge ? .tooLarge : .unreadable)
             }
