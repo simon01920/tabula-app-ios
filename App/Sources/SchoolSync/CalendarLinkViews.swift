@@ -208,6 +208,7 @@ struct CalendarLinkConnectView: View {
 
 struct CalendarLinkGuideView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var query = ""
 
     private var found: [CalendarLinkGuide] { CalendarLinkGuide.search(query) }
@@ -222,10 +223,10 @@ struct CalendarLinkGuideView: View {
                             NavigationLink { CalendarLinkGuideDetail(guide: guide) } label: {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(verbatim: guide.system).font(.headline)
-                                    Text(verbatim: model.formatter.list(guide.universities.map(Self.shortName)))
+                                    Text(verbatim: Self.summary(guide, list: model.formatter.list))
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
-                                        .lineLimit(3)
+                                        .lineLimit(typeSize.isAccessibilitySize ? nil : 3)
                                 }
                             }
                         }
@@ -244,9 +245,11 @@ struct CalendarLinkGuideView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    /// "UW – Uniwersytet Warszawski" → "UW"; names without an abbreviation stay whole.
-    static func shortName(_ university: String) -> String {
-        university.components(separatedBy: " – ").first ?? university
+    /// One university by its full name ("UK" alone says little), several by their abbreviations
+    /// ("UW – Uniwersytet Warszawski" → "UW"; names without an abbreviation stay whole).
+    private static func summary(_ guide: CalendarLinkGuide, list: ([String]) -> String) -> String {
+        let parts = guide.universities.map { $0.components(separatedBy: " – ") }
+        return parts.count == 1 ? parts[0].last ?? "" : list(parts.compactMap(\.first))
     }
 }
 

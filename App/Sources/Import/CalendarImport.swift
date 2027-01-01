@@ -98,7 +98,7 @@ struct CalendarLinkView: View {
     var body: some View {
         Form {
             Section {
-                TextField(text: $text, prompt: Text(emptyPrompt)) { Text("import.calendar.link.field") }
+                TextField(text: $text, prompt: Text(verbatim: "https://")) { Text("import.calendar.link.field") }
                     .keyboardType(.URL)
                     .textContentType(.URL)
                     .textInputAutocapitalization(.never)
