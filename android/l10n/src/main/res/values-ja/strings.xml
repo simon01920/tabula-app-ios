@@ -903,7 +903,7 @@
     <string name="import_calendar_header" formatted="false">"カレンダー"</string>
     <string name="import_calendar_link" formatted="false">"カレンダーリンク"</string>
     <string name="import_calendar_link_field" formatted="false">"Webアドレス"</string>
-    <string name="import_calendar_link_footer" formatted="false">"学校のWebサイトでiCal、ICS、または照会用のリンクを探してください。これは一度だけのコピーです。後の変更は自動では反映されません。リンクは保存されません。"</string>
+    <string name="import_calendar_link_footer" formatted="false">"学校のWebサイトでiCal、ICS、または照会用のリンクを探してください。一度だけの読み込みではリンクは保存されません。「最新の状態に保つ」をオンにすると、このデバイスに保存されます。"</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"このリンクにはユーザ名またはパスワードが含まれています。それらを含まないカレンダーリンクを使ってください。"</string>
     <string name="import_calendar_link_notALink" formatted="false">"これはWebアドレスではありません。カレンダーのリンク全体を貼り付けてください。"</string>
     <string name="import_calendar_link_open" formatted="false">"カレンダーを開く"</string>
@@ -1473,7 +1473,7 @@
     <string name="settings_about_build" formatted="false">"ビルド"</string>
     <string name="settings_about_feedback" formatted="false">"フィードバックを送信"</string>
     <string name="settings_about_privacy_body" formatted="false">"時間割はあなたのデバイスに保存されます。Androidのバックアップがオンの場合は、エンドツーエンドで暗号化されたコピーがあなたのGoogle アカウントにも保存されます。コードで時間割を共有すると、そのコピーがTabulaの共有サーバーに7日間保管され、その後削除されます。Tabulaにはアカウントがなく、トラッキング、分析、広告もありません。"</string>
-    <string name="settings_about_privacy_online" formatted="false">"休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは入力したときにだけ開き、保存することはありません。"</string>
+    <string name="settings_about_privacy_online" formatted="false">"休みを検索すると、Tabulaは2つの公開サービスに日付を問い合わせ、国、言語、期間だけを送信します。カレンダーリンクは、入力したときと最新の状態に保つときだけ開きます。保存したリンクはこのデバイスにのみ残り、バックアップには保存されません。"</string>
     <string name="settings_about_privacy_title" formatted="false">"プライバシー"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"プライバシーポリシー"</string>
     <string name="settings_about_rate" formatted="false">"Tabulaを評価"</string>
@@ -1839,6 +1839,8 @@
     <string name="system_moveDown" formatted="false">"下へ移動"</string>
     <string name="system_moveUp" formatted="false">"上へ移動"</string>
     <string name="system_nextMonth" formatted="false">"次の月"</string>
+    <string name="system_noResults" formatted="false">"“%1$s”の検索結果はありません"</string>
+    <string name="system_noResults_hint" formatted="false">"スペルを確認するか、別の言葉で検索してください。"</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"前の月"</string>
     <string name="system_refresh" formatted="false">"更新"</string>

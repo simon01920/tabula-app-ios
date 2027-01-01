@@ -967,7 +967,7 @@
     <string name="import_calendar_header" formatted="false">"Календар"</string>
     <string name="import_calendar_link" formatted="false">"Линк календара"</string>
     <string name="import_calendar_link_field" formatted="false">"Веб-адреса"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Потражите на сајту школе iCal, ICS или линк за претплату. Ово је једнократна копија: касније измене у школи не стижу саме. Линк се не чува."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Потражите на сајту школе iCal, ICS или линк за претплату. Једнократан увоз не чува линк; уз Ажурирај аутоматски остаје на овом уређају."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"Овај линк садржи корисничко име или лозинку. Користите линк календара без њих."</string>
     <string name="import_calendar_link_notALink" formatted="false">"Ово није веб-адреса. Налепите цео линк календара."</string>
     <string name="import_calendar_link_open" formatted="false">"Отвори календар"</string>
@@ -1605,7 +1605,7 @@
     <string name="settings_about_build" formatted="false">"Верзија изградње"</string>
     <string name="settings_about_feedback" formatted="false">"Пошаљи повратну информацију"</string>
     <string name="settings_about_privacy_body" formatted="false">"Ваши распореди остају на вашем уређају. Ако је на Android-у укључено прављење резервних копија, на вашем Google налогу чува се и копија са потпуним шифровањем (end-to-end). Када делите распоред помоћу кода, копија се 7 дана чува на Tabula серверу за дељење, а затим се уклања. Tabula нема налоге, праћење, аналитику ни рекламе."</string>
-    <string name="settings_about_privacy_online" formatted="false">"Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете и никада се не чува."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Када тражите распусте, Tabula пита два јавна сервиса за датуме и шаље само земљу, језик и период. Линк календара отвара се само када га унесете или аутоматски ажурирате; сачувани линк остаје на овом уређају, никада у резервним копијама."</string>
     <string name="settings_about_privacy_title" formatted="false">"Приватност"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Политика приватности"</string>
     <string name="settings_about_rate" formatted="false">"Оцени Tabula"</string>
@@ -2025,6 +2025,8 @@
     <string name="system_moveDown" formatted="false">"Помери надоле"</string>
     <string name="system_moveUp" formatted="false">"Помери нагоре"</string>
     <string name="system_nextMonth" formatted="false">"Следећи месец"</string>
+    <string name="system_noResults" formatted="false">"Нема резултата за „%1$s“"</string>
+    <string name="system_noResults_hint" formatted="false">"Проверите правопис или покушајте нову претрагу."</string>
     <string name="system_ok" formatted="false">"У реду"</string>
     <string name="system_previousMonth" formatted="false">"Претходни месец"</string>
     <string name="system_refresh" formatted="false">"Освежи"</string>

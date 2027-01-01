@@ -935,7 +935,7 @@
     <string name="import_calendar_header" formatted="false">"Kalender"</string>
     <string name="import_calendar_link" formatted="false">"Kalenderlink"</string>
     <string name="import_calendar_link_field" formatted="false">"Webadresse"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Suche auf der Website deiner Schule nach einem iCal-, ICS- oder Abo-Link. Dies ist eine einmalige Kopie: Spätere Änderungen an deiner Schule kommen nicht von selbst an. Der Link wird nicht gespeichert."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Suche auf der Website deiner Schule nach einem iCal-, ICS- oder Abo-Link. Ein einmaliger Import behält den Link nicht; mit „Aktuell halten“ bleibt er auf diesem Gerät."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"Dieser Link enthält einen Benutzernamen oder ein Passwort. Verwende einen Kalenderlink ohne diese."</string>
     <string name="import_calendar_link_notALink" formatted="false">"Das ist keine Webadresse. Füge den ganzen Kalenderlink ein."</string>
     <string name="import_calendar_link_open" formatted="false">"Kalender öffnen"</string>
@@ -1539,7 +1539,7 @@
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Feedback senden"</string>
     <string name="settings_about_privacy_body" formatted="false">"Deine Stundenpläne bleiben auf deinem Gerät. Wenn in Android die Sicherung eingeschaltet ist, wird auch eine Ende-zu-Ende-verschlüsselte Kopie in deinem Google-Konto gespeichert. Wenn du einen Stundenplan mit einem Code teilst, wird 7 Tage lang eine Kopie auf dem Tabula-Server für geteilte Stundenpläne gespeichert und danach entfernt. Tabula hat keine Konten, kein Tracking, keine Analyse und keine Werbung."</string>
-    <string name="settings_about_privacy_online" formatted="false">"Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst, und nie gespeichert."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst oder aktuell hältst; ein behaltener Link bleibt auf diesem Gerät, nie in Backups."</string>
     <string name="settings_about_privacy_title" formatted="false">"Datenschutz"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Datenschutzerklärung"</string>
     <string name="settings_about_rate" formatted="false">"Tabula bewerten"</string>
@@ -1932,6 +1932,8 @@
     <string name="system_moveDown" formatted="false">"Nach unten"</string>
     <string name="system_moveUp" formatted="false">"Nach oben"</string>
     <string name="system_nextMonth" formatted="false">"Nächster Monat"</string>
+    <string name="system_noResults" formatted="false">"Keine Ergebnisse für „%1$s“"</string>
+    <string name="system_noResults_hint" formatted="false">"Prüfe die Schreibweise oder versuche eine neue Suche."</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Vorheriger Monat"</string>
     <string name="system_refresh" formatted="false">"Aktualisieren"</string>

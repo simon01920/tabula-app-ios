@@ -21,5 +21,7 @@
  "system.color.green": "绿色",
  "system.color.blue": "蓝色",
  "system.refresh": "刷新",
- "system.search": "搜索"
+ "system.search": "搜索",
+ "system.noResults": "没有“%@”的搜索结果",
+ "system.noResults.hint": "请检查拼写或尝试新的搜索。"
 }

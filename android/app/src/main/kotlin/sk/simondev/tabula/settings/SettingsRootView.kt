@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import sk.simondev.tabula.absences.AbsencesSettingsView
 import sk.simondev.tabula.appshell.ClosesForDeepLink
 import sk.simondev.tabula.debug.DeveloperSettingsLink
@@ -32,12 +33,14 @@ import sk.simondev.tabula.editors.SubjectsListView
 import sk.simondev.tabula.editors.TermsEditorView
 import sk.simondev.tabula.editors.TimetableEditorView
 import sk.simondev.tabula.editors.TimetablesManagerView
+import sk.simondev.tabula.environment.LocalServices
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.logic.settings.PalettePackChoice
 import sk.simondev.tabula.logic.settings.ProfileChoices
 import sk.simondev.tabula.logic.settings.SettingsSummaries
 import sk.simondev.tabula.logic.state.DatabaseMutation
 import sk.simondev.tabula.logic.theme.AppSymbol
+import sk.simondev.tabula.schoolsync.SettingsSchoolConnectionView
 import sk.simondev.tabula.sharing.ShareImportView
 import java.text.NumberFormat
 
@@ -168,6 +171,8 @@ private fun GeneralSection() {
             l10n(GridLayoutStrings.nameKey(model.settings.effectiveGridLayout)),
         ) { SettingsGridLayoutView() }
         SettingsLink(l10n("settings.import.title"), "doc.viewfinder.fill", Color.cyan) { SettingsImportView() }
+        val connection by LocalServices.current.calendarLinks.connection.collectAsStateWithLifecycle()
+        SettingsLink(l10n("settings.schoolConnection.title"), "link", Color.blue, connection?.host) { SettingsSchoolConnectionView() }
         // Per-app language exists from Android 13.
         if (Build.VERSION.SDK_INT >= 33) {
             val hint = l10n("settings.language.footer")

@@ -21,11 +21,14 @@ import sk.simondev.tabula.core.imports.ICSImport
 import sk.simondev.tabula.core.imports.ICSImportError
 import sk.simondev.tabula.core.imports.ICSLink
 import sk.simondev.tabula.core.imports.ICSLinkProblem
+import sk.simondev.tabula.core.schoolsync.CalendarLinkFeed
+import sk.simondev.tabula.core.schoolsync.ICSSchoolCalendar
 import sk.simondev.tabula.core.support.LocalizedText
 import sk.simondev.tabula.design.*
 import sk.simondev.tabula.logic.network.HttpsFetch
 import sk.simondev.tabula.logic.network.readAtMost
 import sk.simondev.tabula.logic.sharing.ShareImportSummary
+import sk.simondev.tabula.schoolsync.CalendarLinkGuideView
 import sk.simondev.tabula.sharing.ResolvedShare
 import sk.simondev.tabula.sharing.clipboardText
 import java.io.FileNotFoundException
@@ -33,9 +36,13 @@ import java.io.IOException
 
 /**
  * Calendar import (STUDENT_TOOLS.md §4): an .ics file or link → `ICSImport` (core) → `ShareImportPreview` (Add as New / Replace with backup). A stage
- * of the photo import's sheet, so every import entry has it. A link can be private: it lives in the text field only, and is never logged or stored.
+ * of the photo import's sheet, so every import entry has it. A link can be private: never logged; a one-time import does not
+ * keep it, Keep Up to Date puts it in the encrypted store (CALENDAR_LINKS.md).
  */
-class CalendarImport(val resolved: ResolvedShare, val notices: List<LocalizedText>) {
+class CalendarImport(val resolved: ResolvedShare, val notices: List<LocalizedText>, val link: Link? = null) {
+    /** A link that was read, for "Keep Up to Date" (memory only, while the sheet is open). No data class, see [Source.Link]. */
+    class Link(val url: String, val calendar: ICSSchoolCalendar)
+
     sealed interface Source {
         data class File(val uri: Uri) : Source
         class Link(val url: String) : Source   // no data class: its text would show the link
@@ -51,28 +58,28 @@ class CalendarImport(val resolved: ResolvedShare, val notices: List<LocalizedTex
         /** Loads and reads [source], off the main thread. Throws [Problem]. */
         suspend fun read(resolver: ContentResolver, source: Source, options: Options): CalendarImport = withContext(Dispatchers.Default) {
             try {
-                parse(
-                    when (source) {
-                        is Source.File -> withContext(Dispatchers.IO) { readPicked(resolver, source.uri) }
-                        is Source.Link -> try {
-                            HttpsFetch.data(source.url, ICSImport.maxBytes)
-                        } catch (_: HttpsFetch.TooLarge) {
-                            throw ICSImportError.TooLarge
-                        } catch (_: IOException) {
-                            throw Problem("import.calendar.error.download")
-                        }
-                    },
-                    options,
-                )
+                val data = when (source) {
+                    is Source.File -> withContext(Dispatchers.IO) { readPicked(resolver, source.uri) }
+                    is Source.Link -> try {
+                        HttpsFetch.data(source.url, ICSImport.maxBytes)
+                    } catch (_: HttpsFetch.TooLarge) {
+                        throw ICSImportError.TooLarge
+                    } catch (_: IOException) {
+                        throw Problem("import.calendar.error.download")
+                    }
+                }
+                parse(data, options, (source as? Source.Link)?.url)
             } catch (error: ICSImportError) {
                 throw Problem(error.l10nKey)
             }
         }
 
-        /** Throws [ICSImportError]. */
-        fun parse(data: ByteArray, options: Options): CalendarImport {
+        /** [link]: where [data] came from. Throws [ICSImportError]. */
+        fun parse(data: ByteArray, options: Options, link: String? = null): CalendarImport {
             val result = ICSImport.result(data, options.context.timeZone, options.today, listOf(options.language), options.name, options.breakName)
-            return CalendarImport(ResolvedShare(result.payload, ShareImportSummary.of(result.payload, options.context)), result.notices.map { it.text })
+            return CalendarImport(ResolvedShare(result.payload, ShareImportSummary.of(result.payload, options.context)), result.notices.map { it.text },
+                link?.let { url -> runCatching { Link(url, CalendarLinkFeed.read(data, listOf(options.language))) }.getOrNull() },
+            )
         }
 
         /** One byte over the limit is enough to be refused as too large. A file that cannot be read counts as damaged. */
@@ -88,7 +95,7 @@ class CalendarImport(val resolved: ResolvedShare, val notices: List<LocalizedTex
 
 /** "Calendar Link", pushed from the import choices: paste or type, then Open Calendar. [open] gets the checked HTTPS address. */
 @Composable
-fun CalendarLinkView(isLoading: Boolean, open: (String) -> Unit, onProblem: (ICSLinkProblem) -> Unit) {
+fun CalendarLinkView(isLoading: Boolean, open: (String) -> Unit, leading: (@Composable () -> Unit)? = null, onProblem: (ICSLinkProblem) -> Unit) {
     val context = LocalContext.current
     var text by remember { mutableStateOf("") }
     fun submit() {
@@ -99,7 +106,7 @@ fun CalendarLinkView(isLoading: Boolean, open: (String) -> Unit, onProblem: (ICS
             onProblem(problem)
         }
     }
-    NavigationPage(l10n("import.calendar.link")) {
+    NavigationPage(l10n("import.calendar.link"), leading = leading) {
         Disabled(isLoading) {
             Form {
                 Section(l10n("import.calendar.link.field"), l10n("import.calendar.link.footer")) {
@@ -110,6 +117,7 @@ fun CalendarLinkView(isLoading: Boolean, open: (String) -> Unit, onProblem: (ICS
                     Button(l10n("share.import.link.paste"), { context.clipboardText()?.let { text = it } }, icon = "doc.on.clipboard", style = ButtonStyle.BorderedProminent)
                     ButtonRow(l10n("import.calendar.link.open"), ::submit, enabled = text.isNotEmpty() && LocalEnabled.current)
                 }
+                Section { NavigationLink({ CalendarLinkGuideView() }) { Label(l10n("calendarLink.guide.title"), "building.columns") } }
             }
         }
         if (isLoading) Box(Modifier.fillMaxSize(), Alignment.Center) { ProgressView(size = ControlSize.Large) }

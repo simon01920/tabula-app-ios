@@ -10,6 +10,7 @@ import sk.simondev.tabula.onboarding.SampleContentController
 import sk.simondev.tabula.reminders.ReminderCoordinator
 import sk.simondev.tabula.reminders.ReplanReason
 import sk.simondev.tabula.routing.AppNavigation
+import sk.simondev.tabula.schoolsync.calendarLinkSync
 import sk.simondev.tabula.state.AppModel
 import sk.simondev.tabula.sync.CloudSyncController
 import sk.simondev.tabula.widgets.LiveActivityController
@@ -28,6 +29,7 @@ class AppServices(context: Context, val environment: AppEnvironment) {
     val liveActivities = LiveActivityController(context, model, widgets.source)
     /** Null in builds without Google Drive sync and in seed runs. */
     val cloudSync = CloudSyncController.install(context, model)
+    val calendarLinks = calendarLinkSync(context, model) { liveActivities.isAppActive }
     val intents = AppIntentHost(model, reminders, widgets, liveActivities)
 
     init {
@@ -42,6 +44,14 @@ class AppServices(context: Context, val environment: AppEnvironment) {
         liveActivities.refresh()   // first: the re-plan asks it for the next wake-up
         reminders.replanNow(reason)
         widgets.flushAndWait()
+    }
+
+    /** The reminders' background wake-up: first they, then a school connection that is due, and what it changed (CALENDAR_LINKS §3). */
+    suspend fun backgroundRefresh() {
+        refreshAll(ReplanReason.backgroundRefresh)
+        val before = model.database
+        calendarLinks.refresh(manual = false)
+        if (model.database !== before) refreshAll(ReplanReason.backgroundRefresh)
     }
 }
 

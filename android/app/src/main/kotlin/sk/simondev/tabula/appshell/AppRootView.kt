@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import sk.simondev.tabula.design.Detent
 import sk.simondev.tabula.design.LocalSafeArea
 import sk.simondev.tabula.design.LocalTraits
@@ -37,6 +38,7 @@ import sk.simondev.tabula.routing.AppRoute
 import sk.simondev.tabula.routing.AppTab
 import sk.simondev.tabula.routing.LaunchRoute
 import sk.simondev.tabula.routing.RoutePlacement
+import sk.simondev.tabula.schoolsync.MuchSmallerAnswerAlert
 import sk.simondev.tabula.settings.SettingsRootView
 import sk.simondev.tabula.sync.FirstSyncAlert
 import sk.simondev.tabula.tasks.RescuedTaskEditor
@@ -78,6 +80,10 @@ fun AppRootView(launchRoute: LaunchRoute) {
         }
         if (model.phase == ShellPhase.Main) RescuedTaskEditor()
         LocalServices.current.cloudSync?.let { FirstSyncAlert(it) }
+        LocalServices.current.calendarLinks.let { links ->
+            val pending by links.pending.collectAsStateWithLifecycle()
+            MuchSmallerAnswerAlert(pending != null, links::dismissPending) { links.applyPending() }
+        }
     }
 }
 

@@ -967,7 +967,7 @@
     <string name="import_calendar_header" formatted="false">"Calendar"</string>
     <string name="import_calendar_link" formatted="false">"Link de calendar"</string>
     <string name="import_calendar_link_field" formatted="false">"Adresă web"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Caută pe site-ul școlii un link iCal, ICS sau de abonare. Este o copie unică: modificările ulterioare de la școală nu apar singure. Linkul nu este salvat."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Caută pe site-ul școlii un link iCal, ICS sau de abonare. Un import unic nu păstrează linkul; cu Ține la zi, rămâne pe acest dispozitiv."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"Acest link conține un nume de utilizator sau o parolă. Folosește un link de calendar fără ele."</string>
     <string name="import_calendar_link_notALink" formatted="false">"Aceasta nu este o adresă web. Lipește linkul complet al calendarului."</string>
     <string name="import_calendar_link_open" formatted="false">"Deschide calendarul"</string>
@@ -1605,7 +1605,7 @@
     <string name="settings_about_build" formatted="false">"Versiune de build"</string>
     <string name="settings_about_feedback" formatted="false">"Trimite feedback"</string>
     <string name="settings_about_privacy_body" formatted="false">"Orarele tale rămân pe dispozitivul tău. Dacă în Android este activată copierea de rezervă, o copie criptată end-to-end este păstrată și în Contul tău Google. Când partajezi un orar cu un cod, o copie este păstrată 7 zile pe serverul de partajare Tabula, apoi este eliminată. Tabula nu are conturi, urmărire, analiză sau reclame."</string>
-    <string name="settings_about_privacy_online" formatted="false">"Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci și nu este salvat niciodată."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci sau îl ții la zi; un link păstrat rămâne pe acest dispozitiv, niciodată în copii de rezervă."</string>
     <string name="settings_about_privacy_title" formatted="false">"Confidențialitate"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Politica de confidențialitate"</string>
     <string name="settings_about_rate" formatted="false">"Evaluează Tabula"</string>
@@ -2025,6 +2025,8 @@
     <string name="system_moveDown" formatted="false">"Mutați în jos"</string>
     <string name="system_moveUp" formatted="false">"Mutați în sus"</string>
     <string name="system_nextMonth" formatted="false">"Luna următoare"</string>
+    <string name="system_noResults" formatted="false">"Niciun rezultat pentru „%1$s”"</string>
+    <string name="system_noResults_hint" formatted="false">"Verifică ortografia sau încearcă o altă căutare."</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Luna precedentă"</string>
     <string name="system_refresh" formatted="false">"Reîmprospătați"</string>

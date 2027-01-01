@@ -21,5 +21,7 @@
  "system.color.green": "Зелена",
  "system.color.blue": "Плава",
  "system.refresh": "Освежи",
- "system.search": "Претражи"
+ "system.search": "Претражи",
+ "system.noResults": "Нема резултата за „%@“",
+ "system.noResults.hint": "Проверите правопис или покушајте нову претрагу."
 }

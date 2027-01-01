@@ -21,5 +21,7 @@
  "system.color.green": "緑",
  "system.color.blue": "青",
  "system.refresh": "更新",
- "system.search": "検索"
+ "system.search": "検索",
+ "system.noResults": "“%@”の検索結果はありません",
+ "system.noResults.hint": "スペルを確認するか、別の言葉で検索してください。"
 }

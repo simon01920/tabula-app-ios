@@ -21,5 +21,7 @@
  "system.color.green": "Zelená",
  "system.color.blue": "Modrá",
  "system.refresh": "Obnovit",
- "system.search": "Hledat"
+ "system.search": "Hledat",
+ "system.noResults": "Žádné výsledky pro „%@“",
+ "system.noResults.hint": "Zkontrolujte pravopis nebo zkuste jiné hledání."
 }

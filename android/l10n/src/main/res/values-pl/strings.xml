@@ -999,7 +999,7 @@
     <string name="import_calendar_header" formatted="false">"Kalendarz"</string>
     <string name="import_calendar_link" formatted="false">"Link do kalendarza"</string>
     <string name="import_calendar_link_field" formatted="false">"Adres internetowy"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. To jednorazowa kopia: późniejsze zmiany w szkole nie pojawią się same. Link nie jest zapisywany."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. Jednorazowy import nie zachowuje linku; z opcją Aktualizuj na bieżąco zostaje on na tym urządzeniu."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"Ten link zawiera nazwę użytkownika lub hasło. Użyj linku do kalendarza bez nich."</string>
     <string name="import_calendar_link_notALink" formatted="false">"To nie jest adres internetowy. Wklej cały link do kalendarza."</string>
     <string name="import_calendar_link_open" formatted="false">"Otwórz kalendarz"</string>
@@ -1671,7 +1671,7 @@
     <string name="settings_about_build" formatted="false">"Kompilacja"</string>
     <string name="settings_about_feedback" formatted="false">"Wyślij opinię"</string>
     <string name="settings_about_privacy_body" formatted="false">"Twoje plany pozostają na Twoim urządzeniu. Jeśli w Androidzie jest włączona kopia zapasowa, na Twoim koncie Google jest też przechowywana kopia chroniona pełnym szyfrowaniem (end-to-end). Gdy udostępnisz plan za pomocą kodu, jego kopia jest przechowywana na serwerze udostępniania Tabuli przez 7 dni, a potem usuwana. Tabula nie ma kont, śledzenia, analityki ani reklam."</string>
-    <string name="settings_about_privacy_online" formatted="false">"Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz, i nigdy nie jest zapisywany."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz lub aktualizujesz na bieżąco; zachowany link zostaje na tym urządzeniu, nigdy w kopiach zapasowych."</string>
     <string name="settings_about_privacy_title" formatted="false">"Prywatność"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Polityka prywatności"</string>
     <string name="settings_about_rate" formatted="false">"Oceń Tabula"</string>
@@ -2118,6 +2118,8 @@
     <string name="system_moveDown" formatted="false">"Przenieś w dół"</string>
     <string name="system_moveUp" formatted="false">"Przenieś w górę"</string>
     <string name="system_nextMonth" formatted="false">"Następny miesiąc"</string>
+    <string name="system_noResults" formatted="false">"Brak wyników dla „%1$s”"</string>
+    <string name="system_noResults_hint" formatted="false">"Sprawdź pisownię lub spróbuj wyszukać coś innego."</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Poprzedni miesiąc"</string>
     <string name="system_refresh" formatted="false">"Odśwież"</string>

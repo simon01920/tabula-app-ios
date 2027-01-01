@@ -21,5 +21,7 @@
  "system.color.green": "Grün",
  "system.color.blue": "Blau",
  "system.refresh": "Aktualisieren",
- "system.search": "Suchen"
+ "system.search": "Suchen",
+ "system.noResults": "Keine Ergebnisse für „%@“",
+ "system.noResults.hint": "Prüfe die Schreibweise oder versuche eine neue Suche."
 }

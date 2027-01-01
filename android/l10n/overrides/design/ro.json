@@ -21,5 +21,7 @@
  "system.color.green": "Verde",
  "system.color.blue": "Albastru",
  "system.refresh": "Reîmprospătați",
- "system.search": "Caută"
+ "system.search": "Caută",
+ "system.noResults": "Niciun rezultat pentru „%@”",
+ "system.noResults.hint": "Verifică ortografia sau încearcă o altă căutare."
 }

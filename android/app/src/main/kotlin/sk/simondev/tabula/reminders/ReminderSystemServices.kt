@@ -22,7 +22,7 @@ import java.time.Instant
 /** The background wake-up that keeps the rolling plan full when the app is not opened for days. */
 class ReminderRefreshWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result = withContext(Dispatchers.Main.immediate) {
-        (applicationContext as TabulaApplication).services.refreshAll(ReplanReason.backgroundRefresh)
+        (applicationContext as TabulaApplication).services.backgroundRefresh()
         Result.success()
     }
 }

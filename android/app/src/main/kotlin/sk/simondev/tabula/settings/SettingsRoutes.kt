@@ -11,6 +11,8 @@ import sk.simondev.tabula.routing.AppRoute
 import sk.simondev.tabula.routing.AppTab
 import sk.simondev.tabula.routing.RoutePlacement
 import sk.simondev.tabula.routing.RouteProvider
+import sk.simondev.tabula.schoolsync.CalendarLinkGuideView
+import sk.simondev.tabula.schoolsync.SettingsSchoolConnectionView
 
 /** Launch routes of Settings: ids and placements as in `SettingsRoutes.swift` (`settings.appearance` is an alias of Colors). */
 object SettingsRoutes : RouteProvider {
@@ -34,6 +36,8 @@ object SettingsRoutes : RouteProvider {
         page("settings.grid-layout") { SettingsGridLayoutView() },
         AppRoute("settings.timetable-new", RoutePlacement.Sheet(AppTab.settings)) { NewTimetableSheet() },
         page("settings.import-model") { SettingsImportView() },
+        page("settings.school-connection") { SettingsSchoolConnectionView() },
+        page("calendar-link.guide") { CalendarLinkGuideView() },
         page("settings.absences") { AbsencesSettingsView() },
     )
 }

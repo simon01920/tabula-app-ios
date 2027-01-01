@@ -999,7 +999,7 @@
     <string name="import_calendar_header" formatted="false">"Календар"</string>
     <string name="import_calendar_link" formatted="false">"Посилання на календар"</string>
     <string name="import_calendar_link_field" formatted="false">"Вебадреса"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Пошукайте на сайті закладу посилання iCal, ICS або посилання для підписки. Це одноразова копія: пізніші зміни самі не з’являться. Посилання не зберігається."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Пошукайте на сайті закладу посилання iCal, ICS або посилання для підписки. Одноразовий імпорт не зберігає посилання; з «Оновлювати автоматично» воно залишається на цьому пристрої."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"Це посилання містить ім’я користувача або пароль. Використайте посилання на календар без них."</string>
     <string name="import_calendar_link_notALink" formatted="false">"Це не вебадреса. Вставте повне посилання на календар."</string>
     <string name="import_calendar_link_open" formatted="false">"Відкрити календар"</string>
@@ -1671,7 +1671,7 @@
     <string name="settings_about_build" formatted="false">"Збірка"</string>
     <string name="settings_about_feedback" formatted="false">"Надіслати відгук"</string>
     <string name="settings_about_privacy_body" formatted="false">"Ваші розклади залишаються на вашому пристрої. Якщо в Android увімкнено резервне копіювання, у вашому обліковому записі Google також зберігається копія з наскрізним шифруванням. Коли ви ділитеся розкладом за допомогою коду, його копія зберігається на сервері обміну Tabula 7 днів, а потім видаляється. Tabula не має облікових записів, відстеження, аналітики та реклами."</string>
-    <string name="settings_about_privacy_online" formatted="false">"Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите, і ніколи не зберігається."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Коли ви шукаєте канікули, Tabula запитує дати у двох публічних сервісів і надсилає лише країну, мову та період. Посилання на календар відкривається лише тоді, коли ви його вводите або оновлюєте автоматично; збережене посилання залишається на цьому пристрої, ніколи в резервних копіях."</string>
     <string name="settings_about_privacy_title" formatted="false">"Конфіденційність"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Політика конфіденційності"</string>
     <string name="settings_about_rate" formatted="false">"Оцінити Tabula"</string>
@@ -2118,6 +2118,8 @@
     <string name="system_moveDown" formatted="false">"Перемістити вниз"</string>
     <string name="system_moveUp" formatted="false">"Перемістити вгору"</string>
     <string name="system_nextMonth" formatted="false">"Наступний місяць"</string>
+    <string name="system_noResults" formatted="false">"Немає результатів для «%1$s»"</string>
+    <string name="system_noResults_hint" formatted="false">"Перевірте правопис або спробуйте інший запит."</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Попередній місяць"</string>
     <string name="system_refresh" formatted="false">"Оновити"</string>

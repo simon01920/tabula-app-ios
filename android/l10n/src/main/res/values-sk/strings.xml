@@ -999,7 +999,7 @@
     <string name="import_calendar_header" formatted="false">"Kalendár"</string>
     <string name="import_calendar_link" formatted="false">"Odkaz na kalendár"</string>
     <string name="import_calendar_link_field" formatted="false">"Webová adresa"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Je to jednorazová kópia: neskoršie zmeny v škole sa neprenesú samy. Odkaz sa neukladá."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Na stránkach školy hľadajte odkaz iCal, ICS alebo odkaz na odber. Jednorazový import odkaz neuchováva; s voľbou Udržiavať aktuálne zostane v tomto zariadení."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"Tento odkaz obsahuje meno používateľa alebo heslo. Použite odkaz na kalendár bez nich."</string>
     <string name="import_calendar_link_notALink" formatted="false">"Toto nie je webová adresa. Vložte celý odkaz na kalendár."</string>
     <string name="import_calendar_link_open" formatted="false">"Otvoriť kalendár"</string>
@@ -1671,7 +1671,7 @@
     <string name="settings_about_build" formatted="false">"Zostavenie"</string>
     <string name="settings_about_feedback" formatted="false">"Poslať spätnú väzbu"</string>
     <string name="settings_about_privacy_body" formatted="false">"Vaše rozvrhy zostávajú vo vašom zariadení. Ak je v Androide zapnuté zálohovanie, vo vašom účte Google sa uchováva aj ich kópia chránená end-to-end šifrovaním. Keď zdieľate rozvrh pomocou kódu, kópia sa 7 dní uchováva na zdieľacom serveri Tabuly a potom sa odstráni. Tabula nemá účty, sledovanie, analytiku ani reklamy."</string>
-    <string name="settings_about_privacy_online" formatted="false">"Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte, a nikdy sa neukladá."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte alebo udržiavate aktuálny; uchovaný odkaz zostáva v tomto zariadení, nikdy v zálohách."</string>
     <string name="settings_about_privacy_title" formatted="false">"Súkromie"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Zásady ochrany osobných údajov"</string>
     <string name="settings_about_rate" formatted="false">"Ohodnotiť Tabula"</string>
@@ -2118,6 +2118,8 @@
     <string name="system_moveDown" formatted="false">"Posunúť nadol"</string>
     <string name="system_moveUp" formatted="false">"Posunúť nahor"</string>
     <string name="system_nextMonth" formatted="false">"Ďalší mesiac"</string>
+    <string name="system_noResults" formatted="false">"Žiadne výsledky pre „%1$s“"</string>
+    <string name="system_noResults_hint" formatted="false">"Skontrolujte pravopis alebo skúste iné hľadanie."</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Predchádzajúci mesiac"</string>
     <string name="system_refresh" formatted="false">"Obnoviť"</string>

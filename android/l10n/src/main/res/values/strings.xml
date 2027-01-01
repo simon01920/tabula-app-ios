@@ -935,7 +935,7 @@
     <string name="import_calendar_header" formatted="false">"Calendar"</string>
     <string name="import_calendar_link" formatted="false">"Calendar Link"</string>
     <string name="import_calendar_link_field" formatted="false">"Web Address"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Look for iCal, ICS or subscription link on your school's website. This is a one-time copy: later changes at your school don't arrive by themselves. The link isn't saved."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Look for an iCal, ICS or subscription link on your school's website. A one-time import doesn't keep the link; with Keep Up to Date it stays on this device."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"This link contains a user name or password. Use a calendar link without one."</string>
     <string name="import_calendar_link_notALink" formatted="false">"This is not a web address. Paste the whole calendar link."</string>
     <string name="import_calendar_link_open" formatted="false">"Open Calendar"</string>
@@ -1539,7 +1539,7 @@
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Send Feedback"</string>
     <string name="settings_about_privacy_body" formatted="false">"Your timetables stay on your device. If backup is on in Android, an end-to-end encrypted copy is also kept in your Google Account. When you share a timetable with a code, a copy is kept on Tabula's share server for 7 days and then removed. Tabula has no accounts, no tracking, no analytics and no ads."</string>
-    <string name="settings_about_privacy_online" formatted="false">"When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."</string>
+    <string name="settings_about_privacy_online" formatted="false">"When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it or keep it up to date; a kept link stays on this device, never in backups."</string>
     <string name="settings_about_privacy_title" formatted="false">"Privacy"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Privacy Policy"</string>
     <string name="settings_about_rate" formatted="false">"Rate Tabula"</string>
@@ -1932,6 +1932,8 @@
     <string name="system_moveDown" formatted="false">"Move down"</string>
     <string name="system_moveUp" formatted="false">"Move up"</string>
     <string name="system_nextMonth" formatted="false">"Next month"</string>
+    <string name="system_noResults" formatted="false">"No Results for “%1$s”"</string>
+    <string name="system_noResults_hint" formatted="false">"Check the spelling or try a new search."</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Previous month"</string>
     <string name="system_refresh" formatted="false">"Refresh"</string>

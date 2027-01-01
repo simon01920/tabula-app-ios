@@ -1779,6 +1779,8 @@ object L10nTable {
         m["system.moveDown"] = R.string.system_moveDown
         m["system.moveUp"] = R.string.system_moveUp
         m["system.nextMonth"] = R.string.system_nextMonth
+        m["system.noResults"] = R.string.system_noResults
+        m["system.noResults.hint"] = R.string.system_noResults_hint
         m["system.ok"] = R.string.system_ok
         m["system.previousMonth"] = R.string.system_previousMonth
         m["system.refresh"] = R.string.system_refresh

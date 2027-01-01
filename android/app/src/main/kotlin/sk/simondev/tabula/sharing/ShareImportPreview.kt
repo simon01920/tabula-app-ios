@@ -27,6 +27,7 @@ import sk.simondev.tabula.logic.sharing.importShared
 import sk.simondev.tabula.logic.state.BackupFolder
 import sk.simondev.tabula.logic.state.DatabaseMutation
 import sk.simondev.tabula.logic.theme.AppSymbol
+import sk.simondev.tabula.schoolsync.CalendarLinkKeepSection
 import sk.simondev.tabula.state.ApplyResult
 
 /** A decoded, validated payload and what the preview shows of it. */
@@ -36,9 +37,13 @@ class ResolvedShare(val payload: SharePayloadV1, val summary: ShareImportSummary
  * What arrives, then the choice: "Add as New Timetable" (the default) or "Replace “…”" (an alert names what goes and where the backup copy is
  * kept). Shared text is the sender's data and is shown as it is. Rows without content are absent. One import at a time; [onFinish] is called after
  * it succeeded (true): the caller closes the sheet. [notices]: what the reader of a calendar left out or changed.
+ * [keepUpToDate]: a calendar link's switch, off here (CALENDAR_LINKS §2); null = not offered.
  */
 @Composable
-fun ShareImportPreview(title: String, resolved: ResolvedShare, profile: UserProfile?, leading: (@Composable () -> Unit)? = null, notices: List<LocalizedText> = emptyList(), onFinish: (Boolean) -> Unit) {
+fun ShareImportPreview(
+    title: String, resolved: ResolvedShare, profile: UserProfile?, leading: (@Composable () -> Unit)? = null, notices: List<LocalizedText> = emptyList(),
+    keepUpToDate: ((Boolean) -> Unit)? = null, onFinish: (Boolean) -> Unit,
+) {
     val model = appModel
     val renderer = model.renderer
     val scope = rememberCoroutineScope()
@@ -87,6 +92,7 @@ fun ShareImportPreview(title: String, resolved: ResolvedShare, profile: UserProf
         }
     }) {
         Form {
+            if (keepUpToDate != null) CalendarLinkKeepSection(false, keepUpToDate)
             Section {
                 val emoji = summary.emoji
                 Text(

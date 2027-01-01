@@ -935,7 +935,7 @@
     <string name="import_calendar_header" formatted="false">"Calendrier"</string>
     <string name="import_calendar_link" formatted="false">"Lien de calendrier"</string>
     <string name="import_calendar_link_field" formatted="false">"Adresse web"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Cherchez un lien iCal, ICS ou d’abonnement sur le site de votre école. C’est une copie unique : les changements ultérieurs n’arrivent pas tout seuls. Le lien n’est pas enregistré."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Cherchez un lien iCal, ICS ou d’abonnement sur le site de votre école. Un import unique ne garde pas le lien ; avec Tenir à jour, il reste sur cet appareil."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"Ce lien contient un nom d’utilisateur ou un mot de passe. Utilisez un lien de calendrier sans ces informations."</string>
     <string name="import_calendar_link_notALink" formatted="false">"Ce n’est pas une adresse web. Collez le lien complet du calendrier."</string>
     <string name="import_calendar_link_open" formatted="false">"Ouvrir le calendrier"</string>
@@ -1539,7 +1539,7 @@
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Envoyer des commentaires"</string>
     <string name="settings_about_privacy_body" formatted="false">"Vos emplois du temps restent sur votre appareil. Si la sauvegarde est activée dans Android, une copie chiffrée de bout en bout est aussi conservée dans votre compte Google. Lorsque vous partagez un emploi du temps avec un code, une copie est conservée pendant 7 jours sur le serveur de partage de Tabula, puis supprimée. Tabula n’a ni comptes, ni suivi, ni analyse, ni publicité."</string>
-    <string name="settings_about_privacy_online" formatted="false">"Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez et n’est jamais enregistré."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez ou le tenez à jour ; un lien gardé reste sur cet appareil, jamais dans les sauvegardes."</string>
     <string name="settings_about_privacy_title" formatted="false">"Confidentialité"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Politique de confidentialité"</string>
     <string name="settings_about_rate" formatted="false">"Noter Tabula"</string>
@@ -1932,6 +1932,8 @@
     <string name="system_moveDown" formatted="false">"Déplacer vers le bas"</string>
     <string name="system_moveUp" formatted="false">"Déplacer vers le haut"</string>
     <string name="system_nextMonth" formatted="false">"Mois suivant"</string>
+    <string name="system_noResults" formatted="false">"Aucun résultat pour « %1$s »"</string>
+    <string name="system_noResults_hint" formatted="false">"Vérifiez l’orthographe ou faites une nouvelle recherche."</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Mois précédent"</string>
     <string name="system_refresh" formatted="false">"Actualiser"</string>

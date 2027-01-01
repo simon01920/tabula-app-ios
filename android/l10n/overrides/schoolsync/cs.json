@@ -3,6 +3,6 @@
   "calendarLink.connect.footer.sync": "Vaše další zařízení dostanou hodiny přes Disk Google, odkaz ne.",
   "calendarLink.guide.sis.note": "Tento systém může odmítat požadavky, které nepřicházejí z webového prohlížeče. Pokud Tabula odkaz nenačte, otevřete ho v prohlížeči, uložte soubor a importujte ho přes Soubor kalendáře (.ics).",
   "calendarLink.guide.ismu.note": "Tento systém může odmítat požadavky, které nepřicházejí z webového prohlížeče. Pokud Tabula odkaz nenačte, otevřete ho v prohlížeči, uložte soubor a importujte ho přes Soubor kalendáře (.ics).",
-  "import.calendar.link.footer": "Na webu školy hledejte odkaz iCal, ICS nebo odkaz k odběru. Je to jednorázová kopie: pozdější změny ve škole se samy nepřenesou. Odkaz se neukládá.",
-  "settings.about.privacy.online": "Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte, a nikdy se neukládá."
+  "import.calendar.link.footer": "Na webu školy hledejte odkaz iCal, ICS nebo odkaz k odběru. Jednorázový import odkaz neuchovává; s volbou Udržovat aktuální zůstane v tomto zařízení.",
+  "settings.about.privacy.online": "Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte nebo udržujete aktuální; uchovaný odkaz zůstává v tomto zařízení, nikdy v zálohách."
 }

@@ -935,7 +935,7 @@
     <string name="import_calendar_header" formatted="false">"Naptár"</string>
     <string name="import_calendar_link" formatted="false">"Naptárhivatkozás"</string>
     <string name="import_calendar_link_field" formatted="false">"Webcím"</string>
-    <string name="import_calendar_link_footer" formatted="false">"Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskolád weboldalán. Ez egyszeri másolat: a későbbi iskolai változások nem jelennek meg maguktól. A hivatkozást nem mentjük."</string>
+    <string name="import_calendar_link_footer" formatted="false">"Keress iCal-, ICS- vagy feliratkozási hivatkozást az iskolád weboldalán. Az egyszeri importálás nem tartja meg a hivatkozást; a Naprakészen tartás beállítással ezen az eszközön marad."</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"Ez a hivatkozás felhasználónevet vagy jelszót tartalmaz. Használj ezek nélküli naptárhivatkozást."</string>
     <string name="import_calendar_link_notALink" formatted="false">"Ez nem webcím. Illeszd be a teljes naptárhivatkozást."</string>
     <string name="import_calendar_link_open" formatted="false">"Naptár megnyitása"</string>
@@ -1539,7 +1539,7 @@
     <string name="settings_about_build" formatted="false">"Build"</string>
     <string name="settings_about_feedback" formatted="false">"Visszajelzés küldése"</string>
     <string name="settings_about_privacy_body" formatted="false">"Az órarendjeid az eszközödön maradnak. Ha az Androidon be van kapcsolva a biztonsági mentés, a Google-fiókod is megőriz egy végpontok közötti titkosítással védett másolatot. Ha egy órarendet kóddal osztasz meg, annak egy másolatát 7 napig a Tabula megosztási szerverén tároljuk, majd töröljük. A Tabulának nincsenek fiókjai, nem követ, nem végez elemzést, és nincsenek benne reklámok."</string>
-    <string name="settings_about_privacy_online" formatted="false">"Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, és soha nem menti."</string>
+    <string name="settings_about_privacy_online" formatted="false">"Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, vagy naprakészen tartod; a megtartott hivatkozás ezen az eszközön marad, soha nem kerül a biztonsági mentésekbe."</string>
     <string name="settings_about_privacy_title" formatted="false">"Adatvédelem"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"Adatvédelmi irányelvek"</string>
     <string name="settings_about_rate" formatted="false">"Tabula értékelése"</string>
@@ -1932,6 +1932,8 @@
     <string name="system_moveDown" formatted="false">"Mozgatás lefelé"</string>
     <string name="system_moveUp" formatted="false">"Mozgatás felfelé"</string>
     <string name="system_nextMonth" formatted="false">"Következő hónap"</string>
+    <string name="system_noResults" formatted="false">"Nincs találat erre: „%1$s”"</string>
+    <string name="system_noResults_hint" formatted="false">"Ellenőrizd a helyesírást, vagy próbálkozz új kereséssel."</string>
     <string name="system_ok" formatted="false">"OK"</string>
     <string name="system_previousMonth" formatted="false">"Előző hónap"</string>
     <string name="system_refresh" formatted="false">"Frissítés"</string>

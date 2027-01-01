@@ -21,5 +21,7 @@
  "system.color.green": "Vert",
  "system.color.blue": "Bleu",
  "system.refresh": "Actualiser",
- "system.search": "Rechercher"
+ "system.search": "Rechercher",
+ "system.noResults": "Aucun résultat pour « %@ »",
+ "system.noResults.hint": "Vérifiez l’orthographe ou faites une nouvelle recherche."
 }

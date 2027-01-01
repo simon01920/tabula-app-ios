@@ -116,6 +116,7 @@ class SchoolConnectionStore<C : JSONEncodable>(
         for (file in directory.listFiles().orEmpty()) if (file != connectionFile) file.delete()
         try {
             keys.delete()
+        } catch (_: IOException) {
         } catch (_: GeneralSecurityException) {
         } catch (_: ProviderException) {
         }

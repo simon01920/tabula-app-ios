@@ -3,6 +3,6 @@
   "calendarLink.connect.footer.sync": "Your other devices get the lessons through Google Drive, but not the link.",
   "calendarLink.guide.sis.note": "This system may refuse requests that do not come from a web browser. If Tabula cannot load the link, open it in your browser, save the file and import it with Calendar File (.ics).",
   "calendarLink.guide.ismu.note": "This system may refuse requests that do not come from a web browser. If Tabula cannot load the link, open it in your browser, save the file and import it with Calendar File (.ics).",
-  "import.calendar.link.footer": "Look for iCal, ICS or subscription link on your school's website. This is a one-time copy: later changes at your school don't arrive by themselves. The link isn't saved.",
-  "settings.about.privacy.online": "When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it and is never saved."
+  "import.calendar.link.footer": "Look for an iCal, ICS or subscription link on your school's website. A one-time import doesn't keep the link; with Keep Up to Date it stays on this device.",
+  "settings.about.privacy.online": "When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it or keep it up to date; a kept link stays on this device, never in backups."
 }

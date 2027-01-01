@@ -903,7 +903,7 @@
     <string name="import_calendar_header" formatted="false">"日历"</string>
     <string name="import_calendar_link" formatted="false">"日历链接"</string>
     <string name="import_calendar_link_field" formatted="false">"网址"</string>
-    <string name="import_calendar_link_footer" formatted="false">"在学校网站上查找 iCal、ICS 或订阅链接。这是一次性副本：学校之后的改动不会自动同步。链接不会被保存。"</string>
+    <string name="import_calendar_link_footer" formatted="false">"在学校网站上查找 iCal、ICS 或订阅链接。一次性导入不会保存链接；开启“保持最新”后，链接会保存在此设备上。"</string>
     <string name="import_calendar_link_hasLogin" formatted="false">"此链接包含用户名或密码。请使用不含这些信息的日历链接。"</string>
     <string name="import_calendar_link_notALink" formatted="false">"这不是网址。请粘贴完整的日历链接。"</string>
     <string name="import_calendar_link_open" formatted="false">"打开日历"</string>
@@ -1473,7 +1473,7 @@
     <string name="settings_about_build" formatted="false">"构建版本"</string>
     <string name="settings_about_feedback" formatted="false">"发送反馈"</string>
     <string name="settings_about_privacy_body" formatted="false">"你的课表保存在你的设备上。如果 Android 的备份功能已开启，你的 Google 账号中还会保留一份端到端加密的副本。当你用代码分享课表时，副本会在 Tabula 的分享服务器上保留 7 天，然后被移除。Tabula 没有账户，没有跟踪、分析或广告。"</string>
-    <string name="settings_about_privacy_online" formatted="false">"查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入时打开，绝不保存。"</string>
+    <string name="settings_about_privacy_online" formatted="false">"查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入它或保持其最新时打开；保存的链接只留在此设备上，绝不会出现在备份中。"</string>
     <string name="settings_about_privacy_title" formatted="false">"隐私"</string>
     <string name="settings_about_privacyPolicy" formatted="false">"隐私政策"</string>
     <string name="settings_about_rate" formatted="false">"为 Tabula 评分"</string>
@@ -1839,6 +1839,8 @@
     <string name="system_moveDown" formatted="false">"下移"</string>
     <string name="system_moveUp" formatted="false">"上移"</string>
     <string name="system_nextMonth" formatted="false">"下个月"</string>
+    <string name="system_noResults" formatted="false">"没有“%1$s”的搜索结果"</string>
+    <string name="system_noResults_hint" formatted="false">"请检查拼写或尝试新的搜索。"</string>
     <string name="system_ok" formatted="false">"好"</string>
     <string name="system_previousMonth" formatted="false">"上个月"</string>
     <string name="system_refresh" formatted="false">"刷新"</string>

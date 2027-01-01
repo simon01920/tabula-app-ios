@@ -17,20 +17,23 @@ import androidx.compose.ui.unit.dp
 import sk.simondev.tabula.appshell.ProtectsUnsavedWork
 import sk.simondev.tabula.core.model.UserProfile
 import sk.simondev.tabula.design.*
+import sk.simondev.tabula.environment.LocalServices
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.environment.appNavigation
 import sk.simondev.tabula.routing.AppTab
+import sk.simondev.tabula.schoolsync.CalendarLinkConnectView
 import sk.simondev.tabula.sharing.CameraDeniedAlert
 import sk.simondev.tabula.sharing.ShareImportPreview
 
 /**
  * "Import Timetable" from a photo or PDF (onboarding, the timetables manager, the Timetable menu, Settings › Import):
- * capture → (PDF page) → processing → review → Approve → `ShareImportPreview`; capture → calendar file or link → `ShareImportPreview`. While the review holds edits, a swipe does not close it and a deep
- * link waits. [profile]: the school type chosen in onboarding. [initial], [enteringLink]: a later stage (screenshot routes). [extra]: more capture sections.
+ * capture → (PDF page) → processing → review → Approve → `ShareImportPreview`; capture → calendar file or link → `ShareImportPreview`, or with Keep Up to
+ * Date `CalendarLinkConnectView` (CALENDAR_LINKS §2). While the review holds edits, a swipe does not close it and a deep link waits. [profile]: the school type chosen in onboarding. [initial], [enteringLink]: a later stage (screenshot routes). [keepsUpToDate]: a link's
+ * "Keep Up to Date" starts on (School Connection). [extra]: more capture sections.
  */
 @Composable
 fun PhotoImportView(
-    profile: UserProfile? = null, initial: () -> PhotoImportModel = { PhotoImportModel() }, enteringLink: Boolean = false,
+    profile: UserProfile? = null, initial: () -> PhotoImportModel = { PhotoImportModel() }, enteringLink: Boolean = false, keepsUpToDate: Boolean = false,
     extra: @Composable (start: (PhotoImportModel.Source) -> Unit) -> Unit = {},
 ) {
     val model = appModel
@@ -39,6 +42,9 @@ fun PhotoImportView(
     val context = LocalContext.current
     val flow = remember(calculation = initial)
     var isEnteringLink by remember { mutableStateOf(enteringLink) }
+    /** "Keep Up to Date" of a calendar link (CALENDAR_LINKS §2). */
+    var keepUpToDate by remember { mutableStateOf(keepsUpToDate) }
+    val links = LocalServices.current.calendarLinks
     DisposableEffect(flow) { onDispose(flow::close) }
 
     val defaultName = l10n("import.review.defaultName")
@@ -99,7 +105,15 @@ fun PhotoImportView(
             }
             PhotoImportModel.Stage.Processing -> NavigationPage(l10n("import.processing.title"), leading = cancel) { ImportProcessingView(flow.image, flow.step) }
             PhotoImportModel.Stage.Review -> ImportReviewScreen(flow, profile, cancel, finish)
-            is PhotoImportModel.Stage.Calendar -> ShareImportPreview(l10n("import.approve.title"), stage.calendar.resolved, profile, cancel, stage.calendar.notices, finish)
+            is PhotoImportModel.Stage.Calendar -> {
+                val calendar = stage.calendar
+                // Keeping a link needs a database (not in onboarding) and no other link connection; asked once, or the page would change while it closes.
+                val link = remember(calendar) { calendar.link.takeIf { model.database != null && links.connection.value == null } }
+                if (link != null && keepUpToDate) CalendarLinkConnectView(link, calendar.resolved.summary.name, cancel, { keepUpToDate = it }, finish)
+                else ShareImportPreview(
+                    l10n("import.approve.title"), calendar.resolved, profile, cancel, calendar.notices, if (link == null) null else ({ keepUpToDate = it }), finish,
+                )
+            }
         }
     }
     val problem = flow.problemKey
