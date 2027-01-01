@@ -95,7 +95,7 @@ public enum MAISStudentReader {
     /// The `smi` of the menu link to `page` ("mojeStudium.mais?smi=12").
     static func menuValue(_ tokens: [HTML.Token], page: MAISStudentPage) -> String? {
         for href in HTML.links(tokens) {
-            let parts = href.split(separator: "?", maxSplits: 1).map(String.init)
+            let parts = href.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
             let path = parts[0].split(separator: ";", maxSplits: 1).first.map(String.init) ?? ""
             guard parts.count == 2, path == page.rawValue || path.hasSuffix("/" + page.rawValue) else { continue }
             for item in parts[1].split(separator: "&") where item.hasPrefix("smi=") {

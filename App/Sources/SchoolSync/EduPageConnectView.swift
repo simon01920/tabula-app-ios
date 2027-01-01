@@ -679,18 +679,18 @@ private struct EduPagePreviewPage: View {
         guard !model.isConnecting, let snapshot, let school = model.steps.flow.school, let selection = model.steps.flow.selection else { return }
         model.isConnecting = true
         model.connectTask = Task {
-            var steps = model.steps
-            let login = steps.takeLogin()
-            model.steps = steps
+            let steps = model.steps
+            // The login is read, not taken: a failed Add keeps it (and "Stay signed in") for the next try.
             let result = EduPageSync.Connected(school: school, selection: selection, account: steps.account, parts: steps.flow.parts,
-                                               snapshot: snapshot, session: await steps.session, login: login,
-                                               staySignedIn: model.staySignedIn)
+                                               snapshot: snapshot, session: await steps.session, login: steps.loginForConnect,
+                                               signedInNow: steps.hasSignedIn, staySignedIn: model.staySignedIn)
             let key = await sync.connect(result, replacing: replacing)
             guard !Task.isCancelled else { return }   // Cancel: the sheet is gone (or going)
             if let key {
                 model.problemKey = key
                 model.isConnecting = false
             } else {
+                _ = model.steps.takeLogin()   // S10: the password leaves the sheet's memory
                 onFinish(.connected)
             }
         }
@@ -719,6 +719,7 @@ private struct EduPagePreviewPage: View {
 private struct EduPageSignInPage: View {
     @Bindable var model: EduPageConnectModel
     let page: EduPageFlow.Step?
+    @Environment(AppModel.self) private var app
     @FocusState private var field: Field?
 
     enum Field { case school, name, password }
@@ -727,7 +728,9 @@ private struct EduPageSignInPage: View {
         Form {
             if model.steps.flow.school == nil {
                 Section {
-                    TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
+                    TextField(text: $model.steps.flow.schoolInput, prompt: Text(verbatim: app.renderer.string(forKey: "edupage.school.prompt"))) {
+                        Text("edupage.school.field")
+                    }
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .keyboardType(.URL)
@@ -817,9 +820,11 @@ private struct EduPageSecondFactorPage: View {
                     .disabled(model.code.isEmpty || model.isWorking)
                 } else {
                     Button {
+                        // The tap stops the waiting for the EduPage app (one operation at a time): it goes on in this one.
                         model.run(from: page) { [model] in
                             if try await $0.sendEmailCode() != nil {
                                 model.problemKey = "edupage.twoFactor.wait"   // EduPage asks to wait: the user taps again later
+                                if $0.waitsForApp { try await $0.waitForConfirmation() }   // meanwhile the app may still confirm
                             } else {
                                 model.emailCodeSent = true
                             }
@@ -838,7 +843,7 @@ private struct EduPageSecondFactorPage: View {
         .navigationTitle(Text("edupage.twoFactor.title"))
         .task(id: factor) {
             // Waits for the confirmation in the EduPage app while this page is open (every 3 s, at most 5 minutes).
-            guard !factor.deviceNames.isEmpty, !model.emailCodeSent else { return }
+            guard model.steps.waitsForApp, !model.emailCodeSent else { return }
             let polling = model.run(from: page) { try await $0.waitForConfirmation() }
             // Leaving the page (Back) stops the polling.
             await withTaskCancellationHandler { await polling.value } onCancel: { polling.cancel() }
@@ -892,7 +897,7 @@ private struct EduPagePartsPage: View {
 
 /// The one main action of a page: the prominent button in the bottom bar (above the keyboard when it is open), as on the preview;
 /// the system greys it out when disabled, and a spinner shows inside while the step runs.
-private struct MainAction: ViewModifier {
+struct MainAction: ViewModifier {
     let title: LocalizedStringKey
     let isWorking: Bool
     let isEnabled: Bool
@@ -948,7 +953,7 @@ struct EduPageMainButton<Title: View>: View {
 }
 
 extension View {
-    fileprivate func mainAction(_ title: LocalizedStringKey, isWorking: Bool, isEnabled: Bool = true,
+    func mainAction(_ title: LocalizedStringKey, isWorking: Bool, isEnabled: Bool = true,
                                 action: @escaping () -> Void) -> some View {
         modifier(MainAction(title: title, isWorking: isWorking, isEnabled: isEnabled, action: action))
     }

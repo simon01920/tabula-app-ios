@@ -88,7 +88,10 @@ final class CalendarLinkSync {
                 return "settings.backup.error.copyFailed"
             }
         }
-        guard Self.result(of: model.apply(.applySchoolSync(previous: previous, current: snapshot, replacing: replacing,
+        // After Delete the timetable is still there with nothing of the school in it: everything comes back (not "the user's wish").
+        let known = SchoolSnapshot.previousForConnecting(known: previous, current: snapshot, database: model.database,
+                                                         today: model.today)
+        guard Self.result(of: model.apply(.applySchoolSync(previous: known, current: snapshot, replacing: replacing,
                                                                   confirmed: true, today: model.today))) == .applied else {
             store.deleteLinks()
             return "share.preview.error.apply"
@@ -120,7 +123,7 @@ final class CalendarLinkSync {
         guard let link = store.link(account: start.scope) else { return nil }
         let outcome = await Self.fetch(link, connection: start, timeZone: start.timeZone(fallback: model.calendarContext.timeZone),
                                        today: model.today, languages: Bundle.main.preferredLocalizations,
-                                       database: start.previous == nil ? model.database : nil)
+                                       database: start.previous == nil ? model.database?.forReader(scope: start.scope) : nil)
         return await finish(outcome, scope: start.scope)
     }
 
@@ -135,8 +138,9 @@ final class CalendarLinkSync {
     /// `asked`: the answer pending when the user tapped. One that came in since was not what they agreed to.
     private func performApplyPending(_ asked: UUID?) async -> String? {
         guard connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
-        defer { self.pending = nil }
-        guard let pending, pending.id == asked else { return nil }   // a newer answer is in, or the next refresh asks again
+        // A newer answer is in (its own question stays), or none waits any more: nothing to apply.
+        guard let pending, pending.id == asked else { return nil }
+        self.pending = nil
         let result = Self.result(of: model.apply(.applySchoolSync(previous: pending.previous, current: pending.snapshot,
                                                                   confirmed: true, today: model.today)))
         if result == .applied, !(await model.flushForSync()) { return CalendarLinkProblem.refused.l10nKey }
@@ -168,7 +172,7 @@ final class CalendarLinkSync {
         fresh.linkReplaced(host: host)
         let outcome = await Self.fetch(link, connection: fresh, timeZone: start.timeZone(fallback: model.calendarContext.timeZone),
                                        today: model.today, languages: Bundle.main.preferredLocalizations,
-                                       database: start.previous == nil ? model.database : nil)
+                                       database: start.previous == nil ? model.database?.forReader(scope: start.scope) : nil)
         switch outcome {
         case .transport(let error): return (CalendarLinkPolicy.problem(for: error, appActive: true) ?? .download).l10nKey
         case .failed(let problem): return problem.l10nKey
@@ -194,10 +198,10 @@ final class CalendarLinkSync {
         load()
         guard let current = connection else { return nil }   // already gone: nothing left to do
         if deleteLessons, let previous = current.previous {
-            let result = Self.result(of: model.apply(.applySchoolSync(previous: previous, current: CalendarLinkFeed.emptied(previous),
-                                                                      confirmed: true, today: model.today)))
+            let result = Self.result(of: model.apply(.deleteSchoolData(previous: previous, today: model.today)))
             guard CalendarLinkPolicy.mayForget(after: result) else { return "share.preview.error.apply" }
-            await model.flush()
+            // Not on the disk (full storage): the connection stays, so Delete can be tried again.
+            guard await model.flushForSync() else { return "school.delete.error.save" }
         }
         guard connection?.scope == current.scope else { return nil }
         store.deleteLinks()

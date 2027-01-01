@@ -121,7 +121,7 @@ struct CalendarLinkConnectView: View {
         .task(id: group) {
             result = nil
             readFailed = false
-            let read = await Self.read(link.calendar, scope: scope, name: name, group: group, database: model.database,
+            let read = await Self.read(link.calendar, scope: scope, name: name, group: group, database: model.database?.forReader(scope: scope),
                                        timeZone: model.calendarContext.timeZone, today: model.today)
             result = read
             readFailed = read == nil
@@ -223,6 +223,7 @@ struct CalendarLinkGuideView: View {
         let found = (isSearching ? CalendarLinkGuide.Country.allCases : [chosen])
             .map { (country: $0, universities: CalendarLinkGuide.universities(in: $0, matching: query)) }
             .filter { !$0.universities.isEmpty }
+        let direct = (isSearching ? CalendarLinkGuide.Country.allCases : [chosen]).flatMap { CalendarLinkGuide.connectors(in: $0, matching: query) }
         List {
             if !isSearching {
                 Section {
@@ -236,6 +237,22 @@ struct CalendarLinkGuideView: View {
                     .frame(minHeight: 52)
                 } footer: {
                     Text("calendarLink.guide.others")
+                }
+            }
+            if !direct.isEmpty {
+                // Universities Tabula connects to itself: the row opens that connection with the university chosen.
+                Section {
+                    ForEach(direct) { connector in
+                        NavigationLink { connection(connector) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: connector.name)
+                                Text(LocalizedStringKey(connector.offerKey))
+                                    .font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                } header: {
+                    Text("mais.guide.header")
                 }
             }
             ForEach(found, id: \.country) { group in
@@ -253,10 +270,16 @@ struct CalendarLinkGuideView: View {
                 }
             }
         }
-        .overlay { if found.isEmpty { ContentUnavailableView.search(text: query) } }
+        .overlay { if found.isEmpty && direct.isEmpty { ContentUnavailableView.search(text: query) } }
         .searchable(text: $query, prompt: Text("calendarLink.guide.search"))
         .navigationTitle(Text("calendarLink.guide.title"))
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder private func connection(_ connector: CalendarLinkGuide.Connector) -> some View {
+        switch connector.system {
+        case .mais: MAISConnectionView(chosen: MAISUniversity.all.first { $0.id == connector.universityID })
+        }
     }
 
     private func name(_ country: CalendarLinkGuide.Country) -> String {
@@ -311,6 +334,7 @@ struct SettingsSchoolConnectionView: View {
     @Environment(AppModel.self) private var model
     @Environment(CalendarLinkSync.self) private var sync
     @Environment(EduPageSync.self) private var edupage
+    @Environment(MAISSync.self) private var mais
     @State private var adding = false
     @State private var connectingEduPage = false
     @State private var importingPhoto = false
@@ -341,6 +365,19 @@ struct SettingsSchoolConnectionView: View {
                 Text("edupage.name")
             } footer: {
                 if edupage.connection == nil { Text("edupage.settings.empty.footer") }
+            }
+            Section {
+                NavigationLink { MAISConnectionView() } label: {
+                    if let name = (mais.connection.timetable?.university ?? mais.connection.student?.university)?.name {
+                        Label { Text(verbatim: name) } icon: { Image(systemName: "building.columns") }
+                    } else {
+                        Label { Text("mais.settings.connect") } icon: { Image(systemName: "building.columns") }
+                    }
+                }
+            } header: {
+                Text("mais.name")
+            } footer: {
+                if mais.connection.isEmpty { Text("mais.settings.empty.footer") }
             }
             Section {
                 if let connection = sync.connection {

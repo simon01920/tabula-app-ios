@@ -35,8 +35,11 @@ public struct EduPageFlow: Sendable {
     }
 
     public private(set) var step: Step = .school
-    /// The field before ".edupage.org".
-    public var schoolInput = ""
+    /// The school field. Typing another school forgets the one opened before, so every page (and the sign-in) shows and uses
+    /// exactly what was typed last.
+    public var schoolInput = "" {
+        didSet { if let school, (try? EduPageSchool(input: schoolInput)) != school { self.school = nil } }
+    }
     public private(set) var school: EduPageSchool?
     public private(set) var list: EduPageTimetableList?
     public private(set) var timetable: EduPageTimetableList.Entry?

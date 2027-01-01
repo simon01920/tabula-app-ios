@@ -373,3 +373,9 @@ model-authored for 11 languages (`sr-Latn` derived), all `needs_review`. See `do
 2 new keys, model-authored for 11 languages (`sr-Latn` derived), all `needs_review`: `schoolSync.error.ownTimetable` (an answer
 with lessons cannot go into a timetable the student made) and `mais.notice.waiting` (plural: more new grades than one refresh reads;
 the rest come next time). Slovak "many" (`Ďalšej %lld známky…`) is only used for fractions; check the other forms.
+
+### MAIS app layer (2027-01-01)
+55 new `mais.*` keys (the MAIS page, the timetable and sign-in sheets, subjects, dialogs), model-authored for 11 languages
+(`sr-Latn` derived), all `needs_review`. Slovak and Czech first (polite, gender-neutral: "termíny skúšok, ktoré máte zapísané").
+Polish and Romanian keep bracketed endings ("zapisany(-a)", "înscris(ă)"); rephrase if the reviewer prefers. Longest in de, pl, ro,
+uk, sr: `mais.signOut.message`, `mais.how.signIn`, `mais.error.save` and the Sign Out dialog buttons.
