@@ -382,7 +382,6 @@ the connection and says `school.delete.error.save` (EduPage and calendar links t
 
 **Differences from iOS**
 - `forConnecting`, `planInto`, `applySchoolSyncInto`: own names; Swift has overloads.
-- EduPage notes `lastAttempt` in its file before an automatic sign-in goes (S5), so a killed process does not try again at once.
 - Own subjects are sorted by `compareNumeric`, iOS uses the system's Finder order. Universities: Slovak order in the guide, the app's language on the MAIS page.
 - `mais.stay.footer` says "encrypted on this device" instead of naming the keychain (13 languages, overrides).
 - The sign-in page offers Try Again in its place after a failed load; iOS reloads by itself.
