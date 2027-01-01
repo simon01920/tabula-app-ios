@@ -173,11 +173,11 @@ struct OwnTimetableSyncTests {
         func stored(_ db: TabulaDatabase) -> Subject? { db.subjects.first { $0.id == made } }
         let (db, _) = try Self.sync(nil, first, into: Self.database)
         #expect(stored(db)?.credits == SubjectCredits(hundredths: 300))
-        // (a) The cell is blank once: the credits go, the subject stays, also at the next refresh.
+        // (a) The cell is blank once: nothing changes (credits and subject stay), also at the next refresh.
         var blank = first
         blank.subjects[blank.subjects.count - 1].credits = nil
         let (cleared, _) = try Self.sync(first, blank, into: db)
-        #expect(stored(cleared)?.isDeleted == false && stored(cleared)?.credits == nil)
+        #expect(stored(cleared)?.isDeleted == false && stored(cleared)?.credits == SubjectCredits(hundredths: 300))
         #expect(try stored(Self.sync(blank, blank, into: cleared).0)?.isDeleted == false)
         // (b) Skip (left out of the answer) deletes it; listed again without a pick it stays deleted.
         var skipped = first

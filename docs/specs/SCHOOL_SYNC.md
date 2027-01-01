@@ -118,7 +118,7 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     candidates are no match.
   - The student's subject keeps its name, colour, teacher and everything else; the sync never changes or deletes it, not when its
     last school grade leaves and not when the connection is removed with its data.
-  - **The one exception: credits** (STUDENT_TOOLS §7, owner request 2027-01-01). `SchoolSubject.credits` (`nil` = none read;
+  - **The one exception: credits** (STUDENT_TOOLS §7, owner request 2027-01-01). `SchoolSubject.credits` (`nil` = not read or blank, changes nothing;
     `keepingUnread` keeps the last answer's when a term or cell was not read) goes onto the subject it matches, the
     student's too: filled while the subject has none, updated while it still holds what the sync wrote (the credits in this device's
     `previous`); a value the student typed is never changed. Without credits in `previous` (a second phone, a reinstall, the first
@@ -128,11 +128,10 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     them, the old one is cleared while it still holds what the sync wrote (two phones with different maps settle the same way). Subjects the sync makes get them at once. Into the own
     timetable a school subject with credits counts as used: without a match it gets a subject of its own also without grades
     or exams (enrolled, or completed without a letter), listed like any unmatched one ("Add as New"; "Skip" leaves it out), kept
-    while the answer lists it (a blank credits cell clears the credits by the rule above, the subject stays), deleted with Sign
+    while the answer lists it (a blank credits cell changes nothing), deleted with Sign
     Out with Delete when nothing of the student's uses it, and made again on connecting again. One the sync deleted after Skip
     comes back only when the student picks "Add as New" for it (the derived ID in `matches`, the school ID in `corrected`);
-    one the student deleted and did not pick again stays deleted. A blank cell clears the credits on any subject while they
-    still are what the sync wrote (`keepingUnread` already kept the ones not read). A subject without credits, grades, homework or exams is still not made. MAIS carries the credited subjects of terms
+    one the student deleted and did not pick again stays deleted. A subject without credits, grades, homework or exams is still not made. MAIS carries the credited subjects of terms
     it did not read (RISKS #157); with every term read, a missing one goes. Sign Out with
     Delete clears them only while they still are what `previous` says; connecting again (also after Delete) fills them again.
     Only the two fields are written (the upsert stamps only those), never name, colour or anything else. The same rule runs

@@ -883,13 +883,14 @@ public enum SchoolSyncPlanner {
         mutating func subjectCredits() {
             let school = isRemoval ? [:] : credits(of: current, at: subjectEntity)
             let written = credits(of: previous, at: wrote)
-            // No credits from the school now (a removal, a target no school subject goes to any more, or a blank cell; an unread
-            // one was kept by `keepingUnread`): cleared while it still holds what the sync wrote.
+            // Old targets of school subjects still in this answer that no school subject goes to any more. (A blank or unread
+            // credits cell of a listed subject changes nothing: one bad page must not shrink the total.)
+            let left = Set(current.subjects.map { wrote($0.externalID) }).subtracting(current.subjects.map { subjectEntity($0.externalID) })
             for target in Set(school.keys).union(written.keys).sorted() {
                 let planned = plan.subjects.firstIndex { $0.id == target }
                 guard var subject = planned.map({ plan.subjects[$0] }) ?? database.subjects.first(where: { $0.id == target }),
                       !subject.isDeleted, subject.timetableID == timetableID else { continue }
-                let next = school[target] == nil ? (subject.credits != nil && subject.credits == written[target] ? .some(nil) : nil)
+                let next = isRemoval || left.contains(target) ? (subject.credits != nil && subject.credits == written[target] ? .some(nil) : nil)
                     : SchoolSyncPlanner.credits(stored: subject.credits, written: written[target], school: school[target])
                 guard let next else { continue }
                 subject.credits = next
