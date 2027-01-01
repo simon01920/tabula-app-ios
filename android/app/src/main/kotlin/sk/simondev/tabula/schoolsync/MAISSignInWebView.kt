@@ -2,10 +2,12 @@ package sk.simondev.tabula.schoolsync
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.net.http.SslError
 import android.util.AndroidRuntimeException
 import android.webkit.CookieManager
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ServiceWorkerController
+import android.webkit.SslErrorHandler
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -152,7 +154,6 @@ private fun webView(context: Context, university: MAISUniversity, events: () -> 
     if (MAISSignInPolicy.allows(page, university)) loadUrl(page!!) else post { events().onFailed() }
 }
 
-/** Certificate errors keep WebView's own answer, which is to cancel. */
 private class Client(private val university: MAISUniversity, private val events: () -> SignInPageEvents) : WebViewClient() {
     /** The address the page was last refused, so that one refusal is told once. */
     private var refused: String? = null
@@ -193,6 +194,12 @@ private class Client(private val university: MAISUniversity, private val events:
 
     override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
         if (request.isForMainFrame && refused == null) events().onFailed()
+    }
+
+    /** A certificate the phone does not trust is always refused; WebView alone would leave an empty page without a word. */
+    override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
+        handler.cancel()
+        events().onFailed()
     }
 
     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {

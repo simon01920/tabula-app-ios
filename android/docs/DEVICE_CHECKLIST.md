@@ -95,6 +95,19 @@ Sign in only with your own account, never a classmate's. Every state also exists
 - [ ] J16 Restart the phone, update the app: still signed in. New phone: the timetable is there, the connection is not; connecting again doubles nothing.
 - [ ] J17 TalkBack: the found school is announced, each switch, group and the Beta mark are read. Largest text and dark mode on every page; the disabled Continue is readable.
 
+## K. School connection: MAIS
+Never press "Prihlás" or "Odhlás" on a MAIS page. Sign in only with your own account. Steps and the expected texts: `docs/checklists/MAIS_DEVICE.md` (iPhone); the
+same on Android, and in addition:
+- [ ] K1 Sign-in page: the address of your university with a lock above it, the page is readable, can be zoomed, and the keyboard does not hide the button. **Never tried
+  with a real MAIS server.**
+- [ ] K2 The phone's password manager may offer to fill in the password: that is the phone, not Tabula. Filling in works.
+- [ ] K3 A link in the footer: does not open, one line says so. Recent apps and screenshots: the sheet is hidden on every page.
+- [ ] K4 Signed in, "Is this you?": press "No, Sign In Again": the page is empty and asks for the name again. Cancel while it works: nothing is added.
+- [ ] K5 Close Tabula from recent apps while the sign-in page is open. Open it again: the sign-in page asks for the name again.
+- [ ] K6 Stay Signed In on, restart the phone: still signed in. Off: after closing Tabula one clear message and Sign In; the timetable still updates.
+- [ ] K7 Sign Out with Delete, then sign in again: all grades are back. A grade you changed yourself stays as you changed it.
+- [ ] K8 TalkBack: the address line, each subject with its choice, the problem and then its way out are read in this order.
+
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
 - [ ] E2 Change a lesson on the phone with the watch app closed: the complication and the tile follow.

@@ -53,7 +53,7 @@ abstract class PrivacyCheck : DefaultTask() {
         val webPages = Regex("WebView|CookieManager")
         val reachesIn = Regex(
             "addJavascriptInterface|evaluateJavascript|[jJ]ava[sS]cript:|addWebMessageListener|postWebMessage|createWebMessageChannel|WebViewCompat|DocumentStart|" +
-                "onReceivedSslError|SslErrorHandler|onReceivedHttpAuthRequest|onReceivedClientCertRequest|setWebContentsDebuggingEnabled|WebChromeClient|DownloadListener|" +
+                "\\bproceed\\(|onReceivedHttpAuthRequest|onReceivedClientCertRequest|setWebContentsDebuggingEnabled|WebChromeClient|DownloadListener|" +
                 "load(Data|DataWithBaseURL)\\(|saveWebArchive|allowFileAccess\\w*\\s*=\\s*true|allowContentAccess\\s*=\\s*true|ThirdPartyCookies",
         )
         // Texts and characters are kept, so that "https://" does not start a comment; a comment becomes its line breaks.

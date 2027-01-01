@@ -289,8 +289,6 @@ covers the own timetable and the signed-in MAIS pages too, with random rounds (`
   Swift still sees "ň" and "n" + "ˇ" as one text. Here a calendar lesson whose spelling changes between two reads stays the same lesson, but its
   text is written again; two spellings of one name inside one answer are two names.
 - Numbers of a school: Swift's `SchoolNumber` is `swiftDouble` and `roundedInt` here.
-- The golden file never damages the signed-in MAIS home page: the Swift core on `main` crashed on a link without an address there (fixed on iOS in
-  b581f24e, `MAISStudentTests.emptyLinksAreNoMenu` here). Add it to `studentScenario` once that commit is on `main`.
 - Into the own timetable: the names of the school and the student are compared without accents and case, so another spelling of an accent is the same
   subject here too. Only a school's own IDs (`code:…`) are compared by their characters.
 - The app must store `snapshot.keepingUnread(previous)` as the next `previous`, never the bare answer (`CalendarLinkConnection.succeeded` does it itself).
@@ -354,12 +352,12 @@ covers the own timetable and the signed-in MAIS pages too, with random rounds (`
 
 ### MAIS (`logic.schoolsync.MAIS*`, `app/…/schoolsync/MAIS*`)
 **The sign-in page (S7).** One file, `MAISSignInWebView.kt`, may use a WebView and the cookie store; `privacyCheck` refuses them anywhere else, and everywhere
-what would reach into a page or ignore a certificate (`addJavascriptInterface`, `evaluateJavascript`, `javascript:`, `onReceivedSslError`, …).
+what would reach into a page or ignore a certificate (`addJavascriptInterface`, `evaluateJavascript`, `javascript:`, `proceed(`, …).
 - Opens: only https on exactly the student host (`MAISSignInPolicy.allows`, no port, no user). Every request is asked about before it goes
   (`shouldInterceptRequest`, pictures and scripts too; the login page seen loads everything from its own host), every page change again
   (`shouldOverrideUrlLoading`, redirects included). A tapped link elsewhere says so in one line, a sign-in that goes elsewhere is `otherSignInSite`.
 - There is no second window (such a link is judged like any other), no download, file chooser, location, camera, file or `content:` access; other schemes
-  are ignored. JavaScript runs (MAIS needs it), none of it ours. No debugging in release builds. Certificate errors: WebView's own "cancel"; the page then
+  are ignored. JavaScript runs (MAIS needs it), none of it ours. No debugging in release builds. Certificate errors: always "cancel"; the page then
   says "cannot reach" with Try Again. The address line above the page is ours.
 - Cookies: Android has one cookie store per app, and it gives names and values for an address, nothing else. Nothing in Tabula uses it but this page, so it is
   emptied completely: before the page opens, after every way out (proved, "No", Cancel, back, a crash of the page), once more two seconds later (an answer
@@ -368,6 +366,27 @@ what would reach into a page or ignore a certificate (`addJavascriptInterface`, 
   rest: a cookie that a made-up subdomain would get too has a `Domain`, one that plain http would get is not `Secure`; both are refused, and so are two
   different values. What is taken is proved by one GET of `home.mais` with our own client, which follows no redirect and sends the cookie only to that host.
 - The whole sheet has `FLAG_SECURE` (not in seed runs).
+- Limits, seen on Android 12 with WebView 91 (release build, local https server with an invented MAIS):
+  - A university's server that answers the sent sign-in form with a 307 (308 too, not tried) to another https host gets the form sent on there: WebView tells nobody about
+    such a redirect before it goes. Its page is not shown, and the sheet says "signs in on another site". iOS is asked before (`decidePolicyFor`). A 302 (the usual one) and
+    a form that points elsewhere are stopped before anything goes. By its documentation WebView asks as little about the redirect of a
+    picture or script of the university's page (not tried).
+  - While the page is open, WebView keeps its cookie and the pages in the app's private folder (not encrypted). A process killed there leaves them until the
+    next start of the app, which deletes them.
+  - The phone's own password manager may offer to fill in or save the password, as in a browser. Tabula does not ask it to and sees nothing of it.
+  - Clearing empties the app's only web store. A second feature with web pages would have to share or split it (WebView profiles).
+
+**Storage and order of writes.** `noBackupFilesDir/mais`: `connection.json` (iOS keys) and, only with Stay Signed In, `session.secret` (key `tabula.mais` in the
+Keystore). Database, then session, then connection file. A start deletes a session that no connection file asks for. Delete whose change is not on the disk keeps
+the connection and says `school.delete.error.save` (EduPage and calendar links too).
+
+**Differences from iOS**
+- `forConnecting`, `planInto`, `applySchoolSyncInto`: own names; Swift has overloads.
+- EduPage notes `lastAttempt` in its file before an automatic sign-in goes (S5), so a killed process does not try again at once.
+- Own subjects are sorted by `compareNumeric`, iOS uses the system's Finder order. Universities: Slovak order in the guide, the app's language on the MAIS page.
+- `mais.stay.footer` says "encrypted on this device" instead of naming the keychain (13 languages, overrides).
+- The sign-in page offers Try Again in its place after a failed load; iOS reloads by itself.
+- Screenshot routes: the iOS ids, plus `mais.page-empty`, `.no-timetable`, `.sign-in-changed`, `.connected-timetable`, `.settings`, `.question`, `.problem-person`.
 
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
