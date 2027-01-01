@@ -173,7 +173,9 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
 ## 6. Screens (HIG, Dynamic Type, VoiceOver, 12 languages)
 1. Import Timetable gets a section "School system" with "EduPage" (every import entry; **not in onboarding**: the sync writes into an
    existing database, as calendar links do).
-2. **School:** field with the fixed ending ".edupage.org", Continue. Errors: not found, offline.
+2. **School:** field with the fixed ending ".edupage.org", Continue. Errors: not found, offline. **No country picker** (owner feedback
+   2027-01-01: a choice must change something; EduPage addresses are the same in Slovakia and Czechia): the footer names the two
+   countries and says others are in the works.
 3. **Published:** class list with search → groups (only when there are any; week A question when needed) → preview with counts → Add as New or into the current
    timetable. **Built:** the preview itself offers "Also Get Grades and Homework" (Beta) before adding, instead of a question after it.
    **Private:** "Your school shows its timetable only to signed-in users." with Sign In and "Import a Photo Instead".

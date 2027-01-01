@@ -238,24 +238,12 @@ private struct EduPagePage: View {
 private struct EduPageSchoolPage: View {
     @Bindable var model: EduPageConnectModel
     let page: EduPageFlow.Step?
-    @State private var country = Country.slovakia
     @FocusState private var focused: Bool
-    @Environment(AppModel.self) private var app
 
-    enum Country: String, CaseIterable { case slovakia = "SK", czechia = "CZ" }
-
+    // No country picker: every EduPage school, in Slovakia and in Czechia, is `<school>.edupage.org`, so the choice would change
+    // nothing (owner feedback 2027-01-01 asked to say so rather than keep a choice without effect). The footer names the countries.
     var body: some View {
         Form {
-            Section {
-                Picker(selection: $country) {
-                    ForEach(Country.allCases, id: \.self) { country in
-                        Text(verbatim: app.formatter.locale.localizedString(forRegionCode: country.rawValue) ?? country.rawValue).tag(country)
-                    }
-                } label: {
-                    Text("edupage.school.country")
-                }
-                Text("edupage.school.otherCountries").foregroundStyle(.secondary)
-            }
             Section {
                 HStack(spacing: 2) {
                     TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
@@ -281,6 +269,7 @@ private struct EduPageSchoolPage: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("edupage.school.footer")
+                    Text("edupage.school.otherCountries")
                     Text("edupage.notAffiliated")
                 }
             }

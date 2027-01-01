@@ -56029,90 +56029,6 @@
         }
       }
     },
-    "edupage.school.country" : {
-      "comment" : "EduPage school page: country picker (Slovakia, Czechia).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Země"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Land"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Country"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pays"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ország"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "国"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kraj"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Țara"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Krajina"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Земља"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zemlja"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Країна"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "国家/地区"
-          }
-        }
-      }
-    },
     "edupage.school.field" : {
       "comment" : "EduPage: accessibility label of the school field.",
       "extractionState" : "manual",
@@ -56366,85 +56282,85 @@
       }
     },
     "edupage.school.otherCountries" : {
-      "comment" : "EduPage school page: greyed note under the country picker.",
+      "comment" : "EduPage school page footer: the countries supported now. No country choice is needed: every EduPage address ends in .edupage.org.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Další země se připravují."
+            "value" : "Pro školy na Slovensku a v Česku. Další země připravujeme."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Weitere Länder sind in Arbeit."
+            "value" : "Für Schulen in der Slowakei und in Tschechien. Weitere Länder sind in Arbeit."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Other countries are in the works."
+            "value" : "For schools in Slovakia and Czechia. Other countries are in the works."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "D’autres pays sont en préparation."
+            "value" : "Pour les écoles de Slovaquie et de Tchéquie. D’autres pays sont en préparation."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "További országok készülőben vannak."
+            "value" : "Szlovákiai és csehországi iskoláknak. További országok előkészületben."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ほかの国も準備中です。"
+            "value" : "スロバキアとチェコの学校に対応しています。他の国は準備中です。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kolejne kraje są w przygotowaniu."
+            "value" : "Dla szkół na Słowacji i w Czechach. Kolejne kraje są w przygotowaniu."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alte țări sunt în pregătire."
+            "value" : "Pentru școli din Slovacia și Cehia. Alte țări sunt în pregătire."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ďalšie krajiny sa pripravujú."
+            "value" : "Pre školy na Slovensku a v Česku. Ďalšie krajiny pripravujeme."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Остале земље су у припреми."
+            "value" : "За школе у Словачкој и Чешкој. Друге земље су у припреми."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ostale zemlje su u pripremi."
+            "value" : "Za škole u Slovačkoj i Češkoj. Druge zemlje su u pripremi."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Інші країни в розробці."
+            "value" : "Для шкіл у Словаччині та Чехії. Інші країни в розробці."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "其他国家/地区正在筹备中。"
+            "value" : "适用于斯洛伐克和捷克的学校。其他国家正在准备中。"
           }
         }
       }

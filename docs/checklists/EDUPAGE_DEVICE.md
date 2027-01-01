@@ -12,7 +12,8 @@ Every screen below also exists as a network-free DEBUG route on the made-up scho
 1. Settings › School Connection: an "EduPage" section with Connect EduPage, above Calendar Link.
 2. Import Timetable (Timetable ⋯ › Import, or Settings › Import): a "School System" section with EduPage. In onboarding it is
    absent (no timetable to write into yet).
-3. School page: Country (Slovakia, Czechia) and the grey "Other countries are in the works"; the field with the fixed ending
+3. School page: no country choice (every EduPage address is <school>.edupage.org); the footer says "For schools in Slovakia and
+   Czechia. Other countries are in the works."; the field with the fixed ending
    ".edupage.org"; Continue is off while the field is empty; the keyboard has no autocorrect or capitals.
 4. Type "nonsense!": "Enter the EduPage name of your school…". Type a name that does not exist: "No EduPage school has this
    name…". Flight mode: "Tabula could not reach the school…".
