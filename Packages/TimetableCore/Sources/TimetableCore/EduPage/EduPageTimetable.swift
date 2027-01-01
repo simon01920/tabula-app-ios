@@ -233,6 +233,14 @@ public struct EduPageBase: Hashable, Sendable {
     /// "#" and the sorted subject names of its lessons, so the key never depends on the order in the answer. Divisions equal in
     /// both ("twins") get "#2", "#3" by order: a school that swaps twins swaps the user's choice there (documented limit; never asked
     /// again for good).
+    /// The subjects the groups of `division` are taught (names, sorted): tells a pupil which split of the class a choice is about
+    /// ("English, German" rather than "Group 1 / Group 2").
+    public func subjectNames(of division: Division) -> [String] {
+        let ids = Set(division.groups.map(\.id))
+        return Set(lessons.values.filter { $0.classIDs.contains(division.classID) && !ids.isDisjoint(with: $0.groupIDs) }
+            .compactMap { subjectName($0.subjectID) }).sorted()
+    }
+
     public func divisionKeys(ofClass classID: String) -> [(division: Division, key: String)] {
         let all = divisions(ofClass: classID)
         let allNames = all.map { $0.groups.map(\.name).sorted().joined(separator: "|") }

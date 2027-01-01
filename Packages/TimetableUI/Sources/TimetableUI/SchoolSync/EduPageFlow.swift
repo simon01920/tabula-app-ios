@@ -136,6 +136,9 @@ public struct EduPageFlow: Sendable {
 
     public var divisions: [EduPageBase.Division] { classID.flatMap { base?.divisions(ofClass: $0) } ?? [] }
 
+    /// The subjects a division's groups are taught, for the groups page's section titles.
+    public func subjects(of division: EduPageBase.Division) -> [String] { base?.subjectNames(of: division) ?? [] }
+
     public mutating func chooseClass(_ id: String) {
         guard let base, let chosen = base.classes.first(where: { $0.id == id }) else { error = .classNotFound; return }
         selection = EduPageBase.Selection(className: chosen.name)

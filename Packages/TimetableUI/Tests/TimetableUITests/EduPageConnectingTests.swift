@@ -420,6 +420,8 @@ struct EduPageFixtureTests {
         #expect(steps.flow.step == .chooseClass && steps.flow.classes.count == 6)
         steps.flow.chooseClass("c1")
         #expect(steps.flow.step == .chooseGroups && steps.flow.divisions.count == 2)
+        // Section titles: the subjects each split is about.
+        #expect(steps.flow.divisions.map { steps.flow.subjects(of: $0) } == [["Chemistry"], ["English"]])
         for division in steps.flow.divisions { steps.flow.setGroup(division.groups[0].id, in: division) }
         try await steps.confirmGroups(today: today)
         #expect(steps.flow.step == .preview && steps.flow.selection?.weekAnchor != nil && steps.error == nil)

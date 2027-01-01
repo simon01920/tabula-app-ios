@@ -353,10 +353,11 @@ private struct EduPageClassPage: View {
 private struct EduPageGroupsPage: View {
     @Bindable var model: EduPageConnectModel
     let page: EduPageFlow.Step?
+    @Environment(AppModel.self) private var app
 
     var body: some View {
         Form {
-            ForEach(Array(model.steps.flow.divisions.enumerated()), id: \.offset) { _, division in
+            ForEach(Array(model.steps.flow.divisions.enumerated()), id: \.offset) { index, division in
                 Section {
                     Picker(selection: Binding(get: { model.steps.flow.group(in: division) },
                                               set: { model.steps.flow.setGroup($0, in: division) })) {
@@ -368,7 +369,11 @@ private struct EduPageGroupsPage: View {
                     .pickerStyle(.inline)
                     .labelsHidden()
                 } header: {
-                    Text(verbatim: division.groups.map(\.name).joined(separator: " / "))
+                    // What the split is about: its subjects; a split without lessons yet gets its number.
+                    let subjects = model.steps.flow.subjects(of: division)
+                    Text(verbatim: subjects.isEmpty
+                         ? app.renderer.format(key: "edupage.groups.division", arguments: [.integer(Int64(index + 1))])
+                         : app.formatter.list(subjects))
                 }
             }
             if let terms = model.steps.flow.base?.terms, terms.count > 1 {
