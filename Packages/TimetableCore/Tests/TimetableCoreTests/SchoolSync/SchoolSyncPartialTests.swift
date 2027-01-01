@@ -85,6 +85,24 @@ struct SchoolSyncPartialTests {
         #expect(partial.keepingUnread(from: other) == partial && partial.keepingUnread(from: nil) == partial)
     }
 
+    // A refresh without a timetable part (exams only, grades only) touches neither the timetable nor its bells: a free-form
+    // timetable keeps its 90-minute default, a bell-schedule one stays one.
+    @Test func aRefreshWithoutATimetableLeavesTheTimetableAlone() throws {
+        let free = T.snapshot([SchoolLesson(externalID: "f", subjectID: "s0", weekday: .monday, start: Fixture.time("08:00"), end: Fixture.time("09:30"))],
+                              periods: [])
+        for first in [free, Self.full()] {
+            var clock = TestClock()
+            var db = T.empty
+            let previous = try Self.sync(nil, first, &db, &clock)
+            var partial = first
+            partial.timetable = nil
+            partial.exams = SchoolPart(items: [SchoolExam(externalID: "e", subjectID: "s0", title: "Test", kind: .test, date: T.monday)])
+            let plan = try SchoolSyncPlanner.plan(previous: previous, current: partial, database: db, timetableID: Self.tt, confirmed: true)
+            #expect(plan.timetables.isEmpty && plan.bellSchedules.isEmpty && plan.lessons.isEmpty && plan.deletedLessons.isEmpty)
+            #expect(plan.exams.count == 1)
+        }
+    }
+
     /// Random refreshes that read random parts (and narrower ranges), with user deletions: after every step the parts read show
     /// exactly the school's items minus those the user deleted, and the parts not read are untouched.
     @Test func propertyPartialRefreshes() throws {
@@ -115,9 +133,10 @@ struct SchoolSyncPartialTests {
                         != (lessons.contains(lesson) && !deletedLessons.contains(lesson.externalID)) {
                         budget.record("round \(round) step \(step): lesson \(lesson.externalID) live \(Self.live(db.lessons, "lesson", lesson.externalID))")
                     }
-                } else if db.lessons != before.lessons {
-                    budget.record("round \(round) step \(step): lessons changed without a timetable read")
+                } else if db.lessons != before.lessons || db.timetables != before.timetables || db.bellSchedules != before.bellSchedules {
+                    budget.record("round \(round) step \(step): timetable, bells or lessons changed without a timetable read")
                 }
+                if !readGrades, db.grades != before.grades { budget.record("round \(round) step \(step): grades changed without a read") }
                 if readGrades {
                     deletedGrades = deletedGrades.filter { !range.contains(Self.grade($0).date) || grades.contains($0) }
                 }
