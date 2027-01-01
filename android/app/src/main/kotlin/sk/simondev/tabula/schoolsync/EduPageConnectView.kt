@@ -64,6 +64,8 @@ fun EduPageConnectView(
     }
     // No swipe closes it while it works; Android's back is Cancel then.
     InteractiveDismissDisabled(model.isWorking || model.isConnecting, cancel)
+    val focus = LocalFocusManager.current
+    LaunchedEffect(model.top) { focus.clearFocus() }   // the keyboard belongs to the page before
     if (model.top.let { it == Step.SignIn || it is Step.SecondFactor }) HiddenFromScreenshots()
 
     val button: @Composable () -> Unit = { ToolbarButton(null, l10n("editor.common.cancel"), cancel) }

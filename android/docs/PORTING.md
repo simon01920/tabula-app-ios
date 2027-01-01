@@ -283,7 +283,6 @@ Differences:
 ## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`; `logic.schoolsync`)
 Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte for byte, because backups move between the two.
 `android/golden/school.json` (`run.sh school`) holds snapshots, plans and databases of the Swift engine; `SchoolGoldenTests` runs the same steps.
-- Not ported yet: the EduPage steps of the app and its transport rules, still being built on `feature/edupage-app`. Calendar links that refresh are done (below).
 - Names from a school keep the file's form of an accent (`cleanAsWritten`), unlike the calendar import above: the IDs are made from these bytes.
   Swift still sees "ň" and "n" + "ˇ" as one text. Here a calendar lesson whose spelling changes between two reads stays the same lesson, but its
   text is written again; two spellings of one name inside one answer are two names.
@@ -297,7 +296,10 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
 
 ### Calendar links that refresh (`logic.schoolsync.CalendarLinkSync`, `app/…/schoolsync`)
 - For every connector: `SchoolConnectionStore<C>` (connection file and named secrets), `ConnectionOperations` (one at a time; a leaving operation cuts the
-  running request), `SchoolSyncHost` (what the app gives), `HttpsFetch.get`, `MuchSmallerAnswerAlert`. All but the last run in `:logic` tests.
+  running request; `steps` for a connect sheet, which stop with their caller), `SchoolSyncHost` (what the app gives), `CalendarLinkPolicy.isDue`,
+  `TabulaConnection.use` (time limit, cancelling) and for the screens `ConnectionStateRows`, `AddOrReplaceBar`, `ReplaceTimetableAlert`,
+  `MuchSmallerAnswerAlert`. Tests: `SchoolPhoneKit` (kills between writes, full disk). `HttpsFetch.get` follows redirects to other hosts: never for a
+  request with a password or cookie.
 - Storage: `no_backup/calendar-link/connection.json` and `link.secret` (AES-256-GCM, key `tabula.calendar-link` in the Android Keystore, deleted with the
   connection). No connection file at the start → the secrets go. Order of writes: link, database, connection file.
 - Differences from iOS:
@@ -311,10 +313,32 @@ Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte f
   - Errors of Refresh Now and of pulling down are shown in an alert.
   - Known limit: a 304 ("not changed") keeps the lessons as they were read before. After an app update that reads calendars better, or another app
     language, the new reading comes with the next change of the calendar, or at once with Replace Link and the same link.
+  - Delete Lessons also takes the lessons of the past. iOS passes the day to the planner there, which then only ends them yesterday.
   - The background part is in the reminders' worker, after the reminders. Android decides when it runs.
   - "No Results" of the search is our own text (`system.noResults`); iOS brings its own.
 - Screenshot routes (debug builds): `settings.school-connection`, `calendar-link.guide`, `import.calendar-link`, `calendar-link.keep`, `calendar-link.connect`,
   `settings.school-connection-connected`, `-link-gone`, `-paused`, `-question`. They need no network.
+
+### EduPage (`logic.schoolsync.EduPage*`, `app/…/schoolsync/EduPage*`)
+- `EduPageClient` decides (S2 to S6), `EduPageHttpsWire` only sends: no redirect followed, no cookie store, 15 s / 30 s, 8 MB, a login never sent twice by the
+  system. `EduPageSiteLookup`, `EduPageConnecting`, `EduPageConnection` / `EduPageRefresh` as in Swift; `EduPageSync` is the app's class, here in `:logic`.
+- Storage: `no_backup/edupage/connection.json`, `session.secret`, and with "Stay signed in" `name.secret`, `password.secret` (one key, `tabula.edupage`).
+  Order of writes: database, secrets, connection file. No connection file at the start → the secrets go.
+- `EduPageFixtureWire` is the made-up `demo-school`. Seed runs of debug builds talk only to it; release builds do not contain it.
+- Differences from iOS:
+  - A name that does not resolve is "cannot reach the school", never "no such school": Android says the same when it is offline, and EduPage answers 404 for
+    unknown schools.
+  - Steps stop when the user goes back or types another address (iOS lets them end). After an error the sheet stays on its page. Another address typed
+    after a school was opened also counts for Sign In; on iOS the sign-in still goes to the school opened before.
+  - Signing in again without "Stay signed in" deletes an older saved password, and an add that failed can be repeated without losing the switch. The
+    stop of the automatic sign-in survives Change Class.
+  - A wait asked by EduPage before the e-mail code does not stop the waiting for the app's confirmation; a failed request does not show the code field.
+  - Signing out clears an open question about a much smaller answer. Delete Data also takes the lessons of the past (see above).
+  - A locked phone, a lost key and a damaged file: as for calendar links. A lost key is an ended session: the published timetable goes on.
+  - The sign-in and second-factor pages have `FLAG_SECURE` (not in seed runs, which are made for screenshots).
+  - After Remove the page closes. The free limit is explained under "Add as New", as in the other imports.
+- The disabled prominent button has an outline and a grey label in the whole app, not iOS's white on near-white.
+- Screenshot routes: the iOS ids (`edupage.school` … `edupage.problem-parts`), plus `edupage.sign-in-stay`, `.second-factor-code`, `.settings`, `.question`.
 
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button

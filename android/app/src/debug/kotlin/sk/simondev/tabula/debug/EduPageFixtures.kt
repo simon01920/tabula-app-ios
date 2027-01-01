@@ -27,6 +27,7 @@ import sk.simondev.tabula.schoolsync.EduPageConnectView
 import sk.simondev.tabula.schoolsync.EduPageConnectionView
 import sk.simondev.tabula.schoolsync.EduPageStart
 import sk.simondev.tabula.schoolsync.SettingsSchoolConnectionView
+import kotlin.time.Duration
 
 // The screenshot routes of the EduPage connection (SCHOOL_SYNC §6), ids as on iOS: the made-up school of `EduPageFixtureWire` drives the real steps to the
 // state each screenshot shows. They write into a seed run's throwaway store only, and need no network.
@@ -41,7 +42,7 @@ private suspend fun EduPageConnectModel.open(school: String = EduPageFixtureWire
     typeSchool(school)
     openSchool(null).join()
 }
-private suspend fun EduPageConnectModel.signIn(from: Step) {
+private suspend fun EduPageConnectModel.signInAfter(from: Step) {
     change(from) { it.startSignIn() }
     fillSignIn()
     signIn(Step.SignIn)?.join()
@@ -65,7 +66,7 @@ private fun connected(id: String, signsIn: Boolean = true, view: @Composable () 
         val app = appModel
         val sync = LocalServices.current.edupage
         LaunchedEffect(Unit) {
-            val steps = EduPageConnecting(EduPageFixtureWire(), EduPageFlow().withSchoolInput(EduPageFixtureWire.school))
+            val steps = EduPageConnecting(EduPageFixtureWire(delay = Duration.ZERO), EduPageFlow().withSchoolInput(EduPageFixtureWire.school), pause = Duration.ZERO)
             if (signsIn) {
                 steps.signIn("alex", EduPageSecret("fixture"))
                 steps.confirmParts(app.today)
@@ -109,17 +110,17 @@ val eduPageRoutes: List<AppRoute> = listOf(
     sheet("sign-in-stay") { open(); change(Step.ChooseClass) { it.startSignIn() }; fillSignIn(); staySignedIn = true },
     sheet("wrong-password", Mode.wrongPassword, EduPageStart.SignInFirst) { typeSchool(EduPageFixtureWire.school); fillSignIn(); signIn(null)?.join() },
     sheet("captcha", Mode.captcha, EduPageStart.SignInFirst) { typeSchool(EduPageFixtureWire.school); fillSignIn(); signIn(null)?.join() },
-    sheet("second-factor", Mode.secondFactor) { open(); signIn(Step.ChooseClass) },
-    sheet("second-factor-code", Mode.secondFactor) { open(); signIn(Step.ChooseClass); delay(500); sendEmailCode(top) },
-    sheet("accounts", Mode.twoAccounts) { open(); signIn(Step.ChooseClass) },
-    sheet("parts") { open(); signIn(Step.ChooseClass) },
+    sheet("second-factor", Mode.secondFactor) { open(); signInAfter(Step.ChooseClass) },
+    sheet("second-factor-code", Mode.secondFactor) { open(); signInAfter(Step.ChooseClass); delay(500); sendEmailCode(top) },
+    sheet("accounts", Mode.twoAccounts) { open(); signInAfter(Step.ChooseClass) },
+    sheet("parts") { open(); signInAfter(Step.ChooseClass) },
     sheet("preview-signed-in") {
         open()
-        signIn(Step.ChooseClass)
+        signInAfter(Step.ChooseClass)
         run(Step.ChooseParts) { confirmParts(today) }.join()
         change(Step.ChooseClass) { it.chooseClass("c2") }
     },
-    sheet("signed-in-private", Mode.privateSchool) { open(); signIn(Step.SignInRequired); run(Step.ChooseParts) { confirmParts(today) }.join() },
+    sheet("signed-in-private", Mode.privateSchool) { open(); signInAfter(Step.SignInRequired); run(Step.ChooseParts) { confirmParts(today) }.join() },
     connected("connected"),
     connected("connected-public", signsIn = false),
     connected("settings", view = { SettingsSchoolConnectionView() }),

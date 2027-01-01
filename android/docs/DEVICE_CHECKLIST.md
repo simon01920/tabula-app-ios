@@ -70,6 +70,29 @@ Use a calendar of your own (e.g. a shared calendar's secret iCal address), never
 - [ ] I13 Find Your University: choose each country, search "lodzki", "palackeho", "xyz"; Help Page opens the browser.
 - [ ] I14 TalkBack: the country, the switch and each step ("Step 1: …") are read; largest text and dark mode on every page.
 
+## J. School connection: EduPage
+Sign in only with your own account, never a classmate's. Every state also exists without a network in a debug build (`edupage.*`, PORTING.md).
+- [ ] J1 Settings › School Connection › Connect EduPage: the keyboard is open, no capitals or corrections. Type your school's EduPage name, then its website: both lead to
+  the classes. A website shows the school right under the field, the keyboard closes; Continue opens it.
+- [ ] J2 A name that does not exist: "No EduPage school has this name". Flight mode: "could not reach the school".
+- [ ] J3 A published school needs no sign-in: class, groups (each split names its subjects), preview with lessons and changes, Add as New.
+- [ ] J4 Compare a week with EduPage itself: lessons, rooms, A/B weeks, today's substitutions.
+- [ ] J5 Replace "…": the alert names the grades and absences that go; Settings › Backup has the copy. Cancel right after Add: no connection, or a complete one.
+- [ ] J6 A school that hides its timetable: "Sign-In Needed"; Import a Photo Instead opens the photo import.
+- [ ] J7 Sign in: the password manager offers your password, the keyboard suggests no words. A wrong password: one message, an empty field. Two-step sign-in: confirm in
+  the EduPage app, and once with the e-mail code.
+- [ ] J8 Sign-in page: a screenshot is refused and the card in the recent apps is empty; on the class page a screenshot works again.
+- [ ] J9 Grades, homework and tests are right; each mark appears once. Change Class: still once.
+- [ ] J10 Stay Signed In is off until you turn it on. On: a day later the grades still update. Off in Settings: after EduPage signs you out the timetable goes on and the
+  grades ask you to sign in.
+- [ ] J11 Change a room yourself, add a note and an absence; Refresh Now and pull down: they stay. A lesson the school cancels shows it.
+- [ ] J12 Leave the app closed overnight, open it: "Last Updated" is new. Flight mode, Refresh Now three times: the error, then "paused".
+- [ ] J13 Sign Out in flight mode, Keep and Delete: the timetable stays connected; Delete takes grades and homework. Your own homework stays.
+- [ ] J14 Remove Connection in flight mode: Keep, and after connecting again Delete: no lesson of EduPage is left, in past weeks either.
+- [ ] J15 Import › EduPage with a connection: "Already Connected", Open Settings.
+- [ ] J16 Restart the phone, update the app: still signed in. New phone: the timetable is there, the connection is not; connecting again doubles nothing.
+- [ ] J17 TalkBack: the found school is announced, each switch, group and the Beta mark are read. Largest text and dark mode on every page; the disabled Continue is readable.
+
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
 - [ ] E2 Change a lesson on the phone with the watch app closed: the complication and the tile follow.
