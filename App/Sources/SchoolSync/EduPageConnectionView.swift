@@ -111,13 +111,20 @@ struct EduPageConnectionView: View {
     }
 
     @ViewBuilder private func actions(_ connection: EduPageConnection) -> some View {
-        let needsSignIn = connection.account == nil || connection.problem.map { [.sessionExpired, .passwordRefused, .schoolPrivate].contains($0) } == true
+        let needsSignIn = connection.account == nil
+            || connection.problem.map { [.sessionExpired, .passwordRefused, .schoolPrivate, .signInForParts].contains($0) } == true
         if needsSignIn {
             Button { sheet = .signIn } label: {
                 Label { EduPageBetaLabel("edupage.signIn.button") } icon: { Image(systemName: "person.badge.key") }
             }
         }
         if connection.account != nil {
+            // L2: turning it off deletes the saved name and password at once; turning it on needs the password: Sign In.
+            Toggle(isOn: Binding(get: { connection.staySignedIn }, set: { on in
+                if on { sheet = .signIn } else { sync.stopStayingSignedIn() }
+            })) {
+                Text("edupage.signIn.stay")
+            }
             Button { confirmingSignOut = true } label: {
                 Label { Text("edupage.signOut.button") } icon: { Image(systemName: "person.crop.circle.badge.xmark") }
             }

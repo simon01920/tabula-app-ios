@@ -26,6 +26,9 @@ struct PhotoImportView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppNavigation.self) private var navigation
     @Environment(CalendarLinkSync.self) private var calendarLinks
+    @Environment(EduPageSync.self) private var edupage
+    /// One EduPage connection per device: with one, EduPage here leads to Settings instead of replacing it (M3).
+    @State private var edupageConnected = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var flow: PhotoImportModel
@@ -97,6 +100,15 @@ struct PhotoImportView: View {
             }
             .ignoresSafeArea()
         }
+        .alert(Text("edupage.import.connected.title"), isPresented: $edupageConnected) {
+            Button {
+                navigation.selectedTab = .settings
+                dismiss()
+            } label: { Text("edupage.import.connected.open") }
+            Button(role: .cancel) { } label: { Text("editor.common.cancel") }
+        } message: {
+            Text("edupage.import.connected.message")
+        }
         .sheet(isPresented: $connectingEduPage) {
             EduPageConnectView { result in
                 connectingEduPage = false
@@ -165,7 +177,9 @@ struct PhotoImportView: View {
         case .capture:
             ImportCaptureChoices(scan: scan, choosePhoto: { choosingPhoto = true }, chooseFile: { chooseFile(calendar: false) },
                                  chooseCalendar: { chooseFile(calendar: true) }, enterLink: { path = [.calendarLink] },
-                                 connectEduPage: model.database == nil ? nil : { connectingEduPage = true }) {
+                                 connectEduPage: model.database == nil ? nil : {
+                                     if edupage.connection == nil { connectingEduPage = true } else { edupageConnected = true }
+                                 }) {
                 #if DEBUG
                 ImportSampleSection { start(.image($0)) }
                 #endif

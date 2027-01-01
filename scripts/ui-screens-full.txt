@@ -132,3 +132,5 @@ edupage.problem-paused@secondary
 edupage.preview@secondary@sk
 edupage.connected@secondary@cs
 settings.school-connection@secondary
+edupage.problem-parts@secondary
+edupage.signed-in-private@secondary

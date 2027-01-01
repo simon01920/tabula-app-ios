@@ -14,8 +14,7 @@ import UIKit
 @Observable
 final class EduPageSync {
     struct Pending: Sendable {
-        let snapshot: SchoolSnapshot
-        let selection: EduPageBase.Selection
+        let result: EduPageRefresh.Result
     }
 
     /// What the connect sheet hands over after its preview.
@@ -54,16 +53,16 @@ final class EduPageSync {
 
     func load() {
         guard !isLoaded else { return }
-        switch store.load() {
-        case .none:
-            store.delete()   // S11: secrets left by an earlier installation of the app
-            isLoaded = true
-        case .connection(let connection):
-            self.connection = connection
-            isLoaded = true
-        case .unreadable:
-            break
+        let loaded = store.load()
+        let file: EduPageConnection.FileAtLaunch
+        switch loaded {
+        case .none: file = .missing
+        case .connection: file = .present
+        case .unreadable: file = .unreadable
         }
+        if file.deletesSecrets { store.delete() }   // S11: secrets left by an earlier installation of the app
+        if case .connection(let connection) = loaded { self.connection = connection }
+        if file != .unreadable { isLoaded = true }
     }
 
     /// The session for a Sign In or Change Class on the connection (`nil` when signed out or locked).
@@ -81,6 +80,8 @@ final class EduPageSync {
         guard model.database != nil else { return "share.preview.error.apply" }
         let scope = EduPageBase.scope(school: result.school, className: result.selection.className)
         let previous = connection?.scope == scope ? connection?.previous : nil
+        // Change Class: the old class's grades, homework and tests go in the same change (M2), else they come twice.
+        let retiring = connection?.scope == scope ? nil : connection?.previous
         if replacing != nil {
             // The automatic copy comes first; no copy → nothing is replaced (same rule as the share import).
             guard let current = model.database,
@@ -88,29 +89,35 @@ final class EduPageSync {
                                            in: model.environment.backupDirectory)) != nil else { return "settings.backup.error.copyFailed" }
         }
         // The user saw the preview's counts: confirmed.
-        guard CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: previous, current: result.snapshot, replacing: replacing,
-                                                                        confirmed: true, today: model.today))) == .applied else {
+        let mutation: DatabaseMutation = retiring.map {
+            .applySchoolSync(previous: previous, current: result.snapshot, retiring: $0, replacing: replacing, confirmed: true, today: model.today)
+        } ?? .applySchoolSync(previous: previous, current: result.snapshot, replacing: replacing, confirmed: true, today: model.today)
+        guard CalendarLinkSync.result(of: model.apply(mutation)) == .applied else {
             return "share.preview.error.apply"
         }
         guard await model.flushForSync() else { return "edupage.error.save" }
         // A sign-in that just finished brings its name and password: kept only with "Stay signed in" (S10). Change Class and
         // the groups question bring none and leave the saved ones alone.
         var stay = connection?.staySignedIn ?? false
-        if result.account == nil {
+        let kept = EduPageConnection.keptLogin(signedIn: result.account != nil, finishedSignIn: result.login != nil,
+                                               staySignedIn: result.staySignedIn)
+        if kept != .deleteAll, let session = result.session, !store.save(session, as: .session) { return "edupage.error.keychain" }
+        switch kept {
+        case .deleteAll:
             store.delete()
             stay = false
-        } else {
-            if let session = result.session, !store.save(session, as: .session) { return "edupage.error.keychain" }
+        case .keepSession:
+            break
+        case .saveLogin:
             if let login = result.login {
-                stay = result.staySignedIn
-                if stay {
-                    store.save(EduPageSecret(login.name), as: .name)
-                    store.save(login.password, as: .password)
-                } else {
-                    store.delete(.name)
-                    store.delete(.password)
-                }
+                store.save(EduPageSecret(login.name), as: .name)
+                store.save(login.password, as: .password)
             }
+            stay = true
+        case .deleteLogin:
+            store.delete(.name)
+            store.delete(.password)
+            stay = false
         }
         var made = EduPageConnection(school: result.school, selection: result.selection, account: result.account, parts: result.parts,
                                      staySignedIn: stay, previous: result.snapshot, at: model.now)
@@ -136,9 +143,16 @@ final class EduPageSync {
         load()
         guard let start = connection, model.database != nil, !model.isReadOnly,
               manual || start.isDue(now: model.now) else { return nil }
+        // Locked device: the file and the session cannot be read. An automatic refresh waits (M5).
+        guard manual || UIApplication.shared.isProtectedDataAvailable else { return nil }
         let session = start.account == nil ? nil : store.secret(.session)
-        // Locked device in the background: the session cannot be read. Skipped, not a failure.
-        if start.account != nil, session == nil, !manual { return nil }
+        if start.account != nil, session == nil, UIApplication.shared.isProtectedDataAvailable {
+            // Unlocked and still no session (the item is gone): say so, never silence.
+            var current = start
+            current.failed(.sessionExpired, at: model.now)
+            persist(current)
+            return EduPageConnection.Problem.sessionExpired.l10nKey
+        }
         let outcome: Result<EduPageRefresh.Result, EduPageConnection.Problem>
         do {
             outcome = .success(try await EduPageRefresh.run(start, wire: wire, session: session,
@@ -151,28 +165,21 @@ final class EduPageSync {
         guard var current = connection, current.scope == start.scope else { return nil }   // removed or changed meanwhile
         switch outcome {
         case .failure(let problem):
-            // The app was not in front (iOS suspends it mid-request): not a failure, as for calendar links.
-            if problem == .unreachable, UIApplication.shared.applicationState != .active { return nil }
             if problem == .passwordRefused { store.delete(.password) }   // S5: no second try with it
-            current.failed(problem, at: model.now)
+            guard current.recordFailure(problem, appActive: UIApplication.shared.applicationState == .active, at: model.now) else {
+                return nil
+            }
         case .success(let result):
             if let fresh = result.newSession { store.save(fresh, as: .session) }
+            if result.passwordRefused { store.delete(.password) }
             let applied = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: current.previous, current: result.snapshot,
                                                                                   today: model.today)))
-            switch applied {
-            case .applied:
+            if applied == .applied {
                 guard await model.flushForSync() else { return EduPageConnection.Problem.refused.l10nKey }   // the next refresh repeats it
                 guard let latest = connection, latest.scope == start.scope else { return nil }
                 current = latest
-                current.succeeded(at: model.now, snapshot: result.snapshot, selection: result.selection)
-            case .suspicious:
-                current.lastAttempt = model.now
-                pending = Pending(snapshot: result.snapshot, selection: result.selection)
-            case .timetableDeleted:
-                current.failed(.timetableDeleted, at: model.now)
-            case .refused:
-                current.failed(.refused, at: model.now)
             }
+            if current.recordRefresh(result, applied: applied, at: model.now) { pending = Pending(result: result) }
         }
         persist(current)
         return current.problem?.l10nKey
@@ -188,15 +195,11 @@ final class EduPageSync {
     private func performApplyPending() async -> String? {
         guard let pending, connection != nil else { return "share.preview.error.apply" }   // removed meanwhile
         self.pending = nil
-        let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: connection?.previous, current: pending.snapshot,
+        let result = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: connection?.previous, current: pending.result.snapshot,
                                                                               confirmed: true, today: model.today)))
         if result == .applied, !(await model.flushForSync()) { return EduPageConnection.Problem.refused.l10nKey }
         guard var current = connection else { return "share.preview.error.apply" }
-        switch result {
-        case .applied: current.succeeded(at: model.now, snapshot: pending.snapshot, selection: pending.selection)
-        case .timetableDeleted: current.failed(.timetableDeleted, at: model.now)
-        case .suspicious, .refused: current.failed(.refused, at: model.now)
-        }
+        _ = current.recordRefresh(pending.result, applied: result == .suspicious ? .refused : result, at: model.now)
         persist(current)
         return current.problem?.l10nKey
     }
@@ -209,6 +212,23 @@ final class EduPageSync {
 
     /// The switches of "What Is Synced"; the next refresh reads accordingly (a part turned off is not read, which changes
     /// nothing in what is there).
+    /// Settings' "Stay Signed In" turned off (L2): the saved name and password go at once; the session stays until it ends.
+    func stopStayingSignedIn() {
+        store.delete(.name)
+        store.delete(.password)
+        guard var current = connection else { return }
+        current.staySignedIn = false
+        persist(current)
+    }
+
+    /// The connect sheet's requests run as one operation with refreshes and the rest (L7): never two at once.
+    func serialized(_ body: @escaping @MainActor () async -> Void) async {
+        _ = await exclusively {
+            await body()
+            return nil
+        }
+    }
+
     func setPart(_ part: EduPageFlow.Part, on: Bool) {
         guard var current = connection, part != .timetable else { return }
         if on { current.parts.insert(part) } else { current.parts.remove(part) }
@@ -276,7 +296,8 @@ final class EduPageSync {
         let task = Task { @MainActor in await body() }
         operation = task
         isRefreshing = true
-        let result = await task.value
+        // The caller going away (Back in the connect sheet) cancels the operation it started.
+        let result = await withTaskCancellationHandler { await task.value } onCancel: { task.cancel() }
         if operation == task { operation = nil }
         isRefreshing = operation != nil
         return result

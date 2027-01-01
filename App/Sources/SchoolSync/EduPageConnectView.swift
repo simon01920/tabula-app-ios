@@ -46,9 +46,20 @@ final class EduPageConnectModel {
     var emailCodeSent = false
     let today: LocalDate
     @ObservationIgnored private var task: Task<Void, Never>?
+    /// `EduPageSync.serialized`: the sheet's requests never run beside a refresh (L7).
+    @ObservationIgnored private let serialize: (@escaping @MainActor () async -> Void) async -> Void
 
-    init(wire: any EduPageWire, today: LocalDate, start: Start) {
+    /// The steps while an operation runs (the operation changes this copy; it replaces `steps` only when it was not cancelled).
+    private final class Running {
+        var steps: EduPageConnecting
+        var failed = false
+        init(_ steps: EduPageConnecting) { self.steps = steps }
+    }
+
+    init(wire: any EduPageWire, today: LocalDate, start: Start,
+         serialize: @escaping (@escaping @MainActor () async -> Void) async -> Void = { await $0() }) {
         self.today = today
+        self.serialize = serialize
         switch start {
         case .new:
             steps = EduPageConnecting(wire: wire)
@@ -67,9 +78,9 @@ final class EduPageConnectModel {
                                       session: session, account: connection.account)
             root = .school
         case .groups(let connection, let session):
-            var selection = connection.selection
-            selection.groups = [:]
-            steps = EduPageConnecting(wire: wire, flow: EduPageFlow(resuming: connection.school, selection: selection, parts: connection.parts),
+            // The current groups stay chosen (L9); groups that are gone are asked again by the flow itself.
+            steps = EduPageConnecting(wire: wire, flow: EduPageFlow(resuming: connection.school, selection: connection.selection,
+                                                                    parts: connection.parts),
                                       session: session, account: connection.account)
             root = .school
         }
@@ -81,15 +92,16 @@ final class EduPageConnectModel {
         task?.cancel()
         isWorking = true
         problemKey = nil
+        let running = Running(steps)
         let task = Task { @MainActor in
-            var copy = steps
-            do {
-                try await operation(&copy)
-            } catch {
+            await serialize {
+                do { try await operation(&running.steps) } catch { running.failed = true }
+            }
+            guard !running.failed, !Task.isCancelled else {
                 if !Task.isCancelled { isWorking = false }
                 return   // cancelled: nothing changes
             }
-            guard !Task.isCancelled else { return }
+            let copy = running.steps
             steps = copy
             isWorking = false
             if let key = copy.error?.l10nKey { problemKey = key }
@@ -156,7 +168,7 @@ struct EduPageConnectView: View {
         }
         .task {
             guard model == nil else { return }
-            let made = EduPageConnectModel(wire: wire ?? sync.wire, today: appModel.today, start: start)
+            let made = EduPageConnectModel(wire: wire ?? sync.wire, today: appModel.today, start: start) { [sync] in await sync.serialized($0) }
             model = made
             switch start {
             case .groups, .changeClass: await made.run(from: nil) { try await $0.readTimetable(today: made.today) }.value
@@ -170,13 +182,14 @@ struct EduPageConnectView: View {
 private struct EduPageConnectStack: View {
     @Bindable var model: EduPageConnectModel
     let onFinish: (EduPageFinish) -> Void
+    @Environment(EduPageSync.self) private var sync
 
     var body: some View {
         NavigationStack(path: $model.path) {
             EduPagePage(step: model.root, model: model, onFinish: onFinish)
                 .navigationDestination(for: EduPageFlow.Step.self) { EduPagePage(step: $0, model: model, onFinish: onFinish) }
         }
-        .interactiveDismissDisabled(model.isWorking)
+        .interactiveDismissDisabled(model.isWorking || sync.isRefreshing)   // no swipe-down while connecting (L7)
         .alert(Text("import.error.title"), isPresented: Binding(get: { model.problemKey != nil }, set: { if !$0 { model.problemKey = nil } })) {
             Button { } label: { Text("editor.warnings.ok") }
         } message: {
@@ -295,6 +308,14 @@ private struct EduPageClosedPage: View {
     let isPrivate: Bool
     let onFinish: (EduPageFinish) -> Void
 
+    /// Signed in and still private (M4): this account does not get the timetable; no Sign In again (no loop).
+    private var signedInButPrivate: Bool { isPrivate && model.steps.isSignedIn }
+
+    private var message: LocalizedStringKey {
+        if signedInButPrivate { return LocalizedStringKey(EduPageConnection.Problem.accountNoTimetable.l10nKey) }
+        return isPrivate ? "edupage.private.message" : "edupage.nothing.message"
+    }
+
     var body: some View {
         Form {
             Section {
@@ -303,20 +324,20 @@ private struct EduPageClosedPage: View {
                         .font(.title3.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
-                    Text(isPrivate ? "edupage.private.message" : "edupage.nothing.message")
+                    Text(message)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 4)
             }
             Section {
-                if isPrivate { signIn }
+                if isPrivate && !signedInButPrivate { signIn }
                 Button { onFinish(.photoInstead) } label: {
                     Label { Text("edupage.photoInstead") } icon: { Image(systemName: "doc.viewfinder") }
                 }
-                if !isPrivate { signIn }
+                if !isPrivate && !model.steps.isSignedIn { signIn }
             } footer: {
-                if isPrivate { Text("edupage.signIn.beta.footer") }
+                if isPrivate && !signedInButPrivate { Text("edupage.signIn.beta.footer") }
             }
         }
         .navigationTitle(Text(verbatim: model.steps.flow.school?.host ?? "EduPage"))
@@ -465,13 +486,20 @@ private struct EduPagePreviewPage: View {
                 }
             }
         }
-        .overlay { if model.preview == nil && model.isWorking { ProgressView().controlSize(.large) } }
+        .overlay {
+            if model.preview == nil {
+                if model.isWorking {
+                    ProgressView().controlSize(.large)
+                } else {
+                    // The read failed (the alert said why): Try Again here (L5).
+                    Button { loadPreview() } label: { Text("share.sheet.retry") }
+                        .buttonStyle(.bordered)
+                }
+            }
+        }
         .safeAreaInset(edge: .bottom) { actions }
         .navigationTitle(Text("edupage.preview.title"))
-        .task {
-            guard model.preview == nil else { return }
-            model.run(from: page) { [model] in model.preview = try await $0.preview(today: model.today) }
-        }
+        .task { if model.preview == nil { loadPreview() } }
         .alert(Text(verbatim: replaceText("share.preview.replace.title")), isPresented: $confirmingReplace) {
             Button(role: .destructive) { connect(replacing: replaceTarget?.id) } label: { Text("share.preview.replace.confirm") }
             Button(role: .cancel) { } label: { Text("editor.common.cancel") }
@@ -546,6 +574,10 @@ private struct EduPagePreviewPage: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .background(.bar)
+    }
+
+    private func loadPreview() {
+        model.run(from: page) { [model] in model.preview = try await $0.preview(today: model.today) }
     }
 
     private func connect(replacing: Timetable.ID?) {
@@ -640,12 +672,14 @@ private struct EduPageSignInPage: View {
         .mainAction("edupage.signIn.button", isWorking: model.isWorking, isEnabled: !model.name.isEmpty && !model.password.isEmpty,
                     action: signIn)
         .onAppear { field = model.steps.flow.school == nil ? .school : .name }
+        .onDisappear { model.password = "" }   // Back or Cancel: a typed password never stays (L1)
     }
 
     private func signIn() {
         guard !model.isWorking, !model.name.isEmpty, !model.password.isEmpty else { return }
         let name = model.name.trimmingCharacters(in: .whitespaces), password = EduPageSecret(model.password)
         model.password = ""   // S10: the field never keeps it
+        model.steps.keepsLogin = model.staySignedIn   // without "Stay signed in" the password goes right after the sign-in (L1)
         field = nil
         model.run(from: page) { try await $0.signIn(name: name, password: password) }
     }

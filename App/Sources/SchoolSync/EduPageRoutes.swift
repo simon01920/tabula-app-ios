@@ -55,6 +55,8 @@ enum EduPageScenario: String, CaseIterable {
     case problemGroups = "edupage.problem-groups"
     case problemPrivate = "edupage.problem-private"
     case problemPaused = "edupage.problem-paused"
+    case problemParts = "edupage.problem-parts"
+    case signedInPrivate = "edupage.signed-in-private"
 
     var isConnected: Bool { rawValue.hasPrefix("edupage.connected") || rawValue.hasPrefix("edupage.problem") }
 
@@ -62,7 +64,7 @@ enum EduPageScenario: String, CaseIterable {
         switch self {
         case .notFound: .notFound
         case .offline: .offline
-        case .private: .privateSchool
+        case .private, .signedInPrivate: .privateSchool
         case .nothing: .nothingPublished
         case .week: .noDatedWeeks
         case .wrongPassword: .wrongPassword
@@ -81,8 +83,16 @@ private struct EduPageScenarioView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var ready = false
 
+    private var isSeedRun: Bool {
+        if case .seed = model.environment.dataSource { return true }
+        return false
+    }
+
     var body: some View {
-        if scenario.isConnected {
+        if !isSeedRun {
+            // L6: these routes write the made-up school into the database; only with `-TabulaSeed`.
+            ContentUnavailableView { Label { Text("edupage.name") } icon: { Image(systemName: "exclamationmark.triangle") } }
+        } else if scenario.isConnected {
             NavigationStack { EduPageConnectionView() }
                 .task { await seedConnection() }
         } else {
@@ -112,6 +122,11 @@ private struct EduPageScenarioView: View {
             switch scenario {
             case .school: break
             case .notFound, .offline, .private, .nothing, .classes: await school()
+            case .signedInPrivate:
+                await school()
+                connect.change(from: .signInRequired) { $0.startSignIn() }
+                await signIn(.signIn)
+                await connect.run(from: .chooseParts) { try await $0.confirmParts(today: today) }.value
             case .groups: await groups()
             case .week, .preview:
                 await groups()
@@ -137,7 +152,8 @@ private struct EduPageScenarioView: View {
 
     /// A connection to the made-up school applied into the seed timetable, then the scenario's problem.
     private func seedConnection() async {
-        guard !ready else { return }
+        // L6: only a seed run (`-TabulaSeed`, in-memory store and database) is ever written to; live data is never touched.
+        guard !ready, isSeedRun else { return }
         ready = true
         var steps = EduPageConnecting(wire: EduPageFixtureWire(delay: .zero), pause: .zero)
         steps.flow.schoolInput = EduPageFixtureWire.school
@@ -163,6 +179,7 @@ private struct EduPageScenarioView: View {
         case .problemPrivate: connection.failed(.schoolPrivate, at: model.now)
         case .problemPaused:
             for _ in 0..<CalendarLinkPolicy.maxFailures { connection.failed(.unreachable, at: model.now) }
+        case .problemParts: connection.failed(.signInForParts, at: model.now)
         default: return
         }
         sync.seedForScreenshots(connection)
