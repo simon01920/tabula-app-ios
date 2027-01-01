@@ -2,6 +2,7 @@ package sk.simondev.tabula.schoolsync
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -43,6 +44,7 @@ private class KeystoreKeys(private val alias: String) : SecretKeys {
     }.generateKey()
 
     override fun delete() = store.deleteEntry(alias)
+    override fun isLost(error: Exception) = error is KeyPermanentlyInvalidatedException
 
     private companion object { const val provider = "AndroidKeyStore" }
 }

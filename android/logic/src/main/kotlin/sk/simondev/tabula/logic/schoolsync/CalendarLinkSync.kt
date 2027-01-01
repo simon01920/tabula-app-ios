@@ -148,19 +148,24 @@ class CalendarLinkSync(
         }
     }
 
-    /** The question about a much smaller answer: the user applies it anyway. */
-    suspend fun applyPending(): String? = operations.run {
-        val pending = pendingFlow.value
-        val current = connectionFlow.value
-        if (pending == null || current == null) return@run "share.preview.error.apply"   // removed meanwhile
-        pendingFlow.value = null
-        val result = host.apply(DatabaseMutation.applySchoolSync(pending.previous, pending.snapshot, confirmed = true, today = host.today))
-        if (result == CalendarLinkApply.applied && !host.flush()) return@run CalendarLinkProblem.refused.l10nKey
-        val recorded = current.record(
-            if (result == CalendarLinkApply.suspicious) CalendarLinkApply.refused else result, pending.snapshot, pending.etag, pending.lastModified, host.now,
-        ).connection
-        persist(recorded)
-        recorded.problem?.l10nKey
+    /**
+     * The question about a much smaller answer: the user applies it anyway. Only the answer that waited at the tap: one that a running refresh
+     * replaced or cleared meanwhile is out of date, so nothing happens (a newer question is asked by itself).
+     */
+    suspend fun applyPending(): String? {
+        val asked = pendingFlow.value
+        return operations.run {
+            val current = connectionFlow.value ?: return@run "share.preview.error.apply"   // removed meanwhile
+            if (asked == null || pendingFlow.value !== asked) return@run null
+            pendingFlow.value = null
+            val result = host.apply(DatabaseMutation.applySchoolSync(asked.previous, asked.snapshot, confirmed = true, today = host.today))
+            if (result == CalendarLinkApply.applied && !host.flush()) return@run CalendarLinkProblem.refused.l10nKey
+            val recorded = current.record(
+                if (result == CalendarLinkApply.suspicious) CalendarLinkApply.refused else result, asked.snapshot, asked.etag, asked.lastModified, host.now,
+            ).connection
+            persist(recorded)
+            recorded.problem?.l10nKey
+        }
     }
 
     fun dismissPending() { pendingFlow.value = null }

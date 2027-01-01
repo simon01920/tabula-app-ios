@@ -21,8 +21,13 @@ import sk.simondev.tabula.logic.state.MutationError
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
+import java.security.InvalidKeyException
+import java.security.KeyStoreException
+import java.security.ProviderException
+import java.security.UnrecoverableKeyException
 import java.time.Instant
 import java.time.ZoneId
+import javax.crypto.SecretKey
 
 /** CALENDAR_LINKS §2, §3, §6, §7 on a phone: store, order of writes, kills, one operation at a time. Feeds and links are invented. */
 class CalendarLinkSyncTests {
@@ -52,7 +57,7 @@ class CalendarLinkSyncTests {
     /** The database as it is on disk: what survives a kill. */
     private var disk: TabulaDatabase = SampleScenarios.secondary().database
 
-    private inner class Phone(files: RepositoryFileSystem = Disk(), val killAtFlush: Boolean = false) : SchoolSyncHost {
+    private inner class Phone(files: RepositoryFileSystem = Disk(), val killAtFlush: Boolean = false, keys: SecretKeys = this@CalendarLinkSyncTests.keys) : SchoolSyncHost {
         override var database: TabulaDatabase? = disk
         override var isReadOnly = false
         override var now: Instant = CalendarContext(zone, Weekday.monday).date(monday, Fixture.time("07:00"))
@@ -311,13 +316,33 @@ class CalendarLinkSyncTests {
         runBlocking { phone.sync.applyPending() } shouldBe null
         phone.lessons shouldBe listOf("Algebra")
         expect(phone.sync.pending.value == null && Phone().lessons == listOf("Algebra"))
-        runBlocking { phone.sync.applyPending() } shouldBe "share.preview.error.apply"   // never silent
+        runBlocking { phone.sync.applyPending() } shouldBe null   // nothing waits any more: nothing to apply, nothing to say
 
         // A later good answer makes the question out of date.
         phone.serves(algebra, physics, chemistry, biology); phone.refresh()
         phone.serves(algebra); phone.refresh()
         phone.serves(algebra, physics, chemistry, biology); phone.refresh()
         phone.sync.pending.value shouldBe null
+    }
+
+    /** Apply Anyway is tapped while a refresh still runs, whose answer makes the question out of date. */
+    @Test fun applyAnywayOnlyAppliesTheAnswerThatWasAsked() = runBlocking<Unit> {
+        for (next in listOf(listOf(algebra, physics, chemistry, biology), listOf(physics))) {
+            val phone = Phone()
+            phone.connect(algebra, physics, chemistry, biology)
+            phone.serves(algebra)
+            phone.refresh()
+            val gate = CompletableDeferred<Unit>()
+            phone.answer = { gate.await(); HttpsFetch.Answer(200, calendar(*next.toTypedArray()), null, null) }
+            val running = async(Dispatchers.Unconfined) { phone.sync.refresh(true) }
+            val tap = async(Dispatchers.Unconfined) { phone.sync.applyPending() }
+            gate.complete(Unit)
+            running.await()
+            tap.await() shouldBe null
+            phone.lessons.size shouldBe 4
+            (phone.sync.pending.value != null) shouldBe (next.size == 1)   // the newer question is still to be answered
+            phone.remove(deleteLessons = false)
+        }
     }
 
     @Test fun aDeletedTimetableIsNotBroughtBack() {
@@ -400,6 +425,27 @@ class CalendarLinkSyncTests {
         File(directory, "password.secret").writeBytes(ByteArray(3))
         store.secret("password") shouldBe null
         store.secret("nothing") shouldBe null
+    }
+
+    /** Only the system's word that the key is gone for good asks for a new link; any other trouble with the key store passes. */
+    @Test fun aPassingKeyErrorIsNoLostLink() {
+        Phone().connect(algebra)
+        class Troubled(val error: () -> Exception, val isGone: Boolean) : SecretKeys by keys {
+            override fun key(): SecretKey = throw error()
+            override fun isLost(error: Exception) = isGone
+        }
+        for (error in listOf<() -> Exception>({ InvalidKeyException() }, { UnrecoverableKeyException() }, { KeyStoreException() }, { ProviderException() }, { IOException() })) {
+            Phone(keys = Troubled(error, isGone = false)).run {
+                hours(7)
+                refresh(manual = false) shouldBe null
+                refresh() shouldBe "calendarLink.problem.download"
+                expect(requests.isEmpty())
+            }
+        }
+        // A new secret that cannot be locked now is not kept, and the key of the others stays.
+        expect(!SchoolConnectionStore(directory, CalendarLinkConnection, Troubled({ InvalidKeyException() }, isGone = false)).saveSecret("x", "other"))
+        expect(keys.key() != null && Phone().store.secret("link") == link)
+        Phone(keys = Troubled({ InvalidKeyException() }, isGone = true)).refresh() shouldBe "calendarLink.problem.linkGone"
     }
 
     @Test fun aLostKeyAsksForANewLinkAndADamagedFileIsForgotten() {

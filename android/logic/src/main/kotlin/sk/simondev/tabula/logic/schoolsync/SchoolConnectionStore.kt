@@ -3,7 +3,6 @@ package sk.simondev.tabula.logic.schoolsync
 import java.io.File
 import java.io.IOException
 import java.security.GeneralSecurityException
-import java.security.InvalidKeyException
 import java.security.ProviderException
 import java.security.UnrecoverableKeyException
 import javax.crypto.AEADBadTagException
@@ -23,6 +22,8 @@ interface SecretKeys {
     fun key(): SecretKey?
     fun create(): SecretKey
     fun delete()
+    /** [error], from [key] or from using it, says that the key is gone for good; any other error passes. */
+    fun isLost(error: Exception): Boolean = false
 }
 
 /** A key that lives as long as the process: seed runs and tests. */
@@ -74,8 +75,8 @@ class SchoolConnectionStore<C : JSONEncodable>(
         try {
             cipher.init(Cipher.ENCRYPT_MODE, keys.key() ?: keys.create())
         } catch (error: GeneralSecurityException) {
-            if (error !is InvalidKeyException && error !is UnrecoverableKeyException) throw error
-            // The phone lost the key (what it locked is lost too): a new one.
+            if (!keys.isLost(error) && error !is UnrecoverableKeyException) throw error
+            // The phone lost the key, or cannot read it back (what it locked is lost too): a new one.
             keys.delete()
             cipher.init(Cipher.ENCRYPT_MODE, keys.create())
         }
@@ -102,9 +103,8 @@ class SchoolConnectionStore<C : JSONEncodable>(
             return String(cipher.doFinal(sealed, ivBytes, sealed.size - ivBytes))
         } catch (_: AEADBadTagException) {
             return null
-        } catch (_: InvalidKeyException) {
-            return null
-        } catch (_: GeneralSecurityException) {
+        } catch (error: GeneralSecurityException) {
+            if (keys.isLost(error)) return null
             throw IOException("key store")
         } catch (_: ProviderException) {
             throw IOException("key store")
