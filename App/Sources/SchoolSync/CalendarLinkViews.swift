@@ -310,13 +310,38 @@ struct CalendarLinkGuideDetail: View {
 struct SettingsSchoolConnectionView: View {
     @Environment(AppModel.self) private var model
     @Environment(CalendarLinkSync.self) private var sync
+    @Environment(EduPageSync.self) private var edupage
     @State private var adding = false
+    @State private var connectingEduPage = false
+    @State private var importingPhoto = false
+    /// "Import a Photo Instead" in the EduPage sheet: the photo import opens once that sheet is gone.
+    @State private var photoAfterEduPage = false
     @State private var replacingLink = false
     @State private var confirmingRemove = false
     @State private var problemKey: String?
 
     var body: some View {
         Form {
+            Section {
+                if let connection = edupage.connection {
+                    NavigationLink { EduPageConnectionView() } label: {
+                        LabeledContent {
+                            Text(verbatim: connection.selection.className)
+                        } label: {
+                            Label { Text(verbatim: connection.school.host) } icon: { Image(systemName: "graduationcap") }
+                        }
+                    }
+                } else {
+                    Button { connectingEduPage = true } label: {
+                        Label { Text("edupage.settings.connect") } icon: { Image(systemName: "graduationcap") }
+                    }
+                    .disabled(model.isReadOnly || model.database == nil)
+                }
+            } header: {
+                Text("edupage.name")
+            } footer: {
+                if edupage.connection == nil { Text("edupage.settings.empty.footer") }
+            }
             Section {
                 if let connection = sync.connection {
                     rows(connection)
@@ -336,6 +361,13 @@ struct SettingsSchoolConnectionView: View {
         .refreshable { if sync.connection != nil { await sync.refresh(manual: true) } }
         .navigationTitle(Text("settings.schoolConnection.title"))
         .sheet(isPresented: $adding) { PhotoImportView(enteringLink: true, keepsUpToDate: true) }
+        .sheet(isPresented: $connectingEduPage, onDismiss: { if photoAfterEduPage { photoAfterEduPage = false; importingPhoto = true } }) {
+            EduPageConnectView { finish in
+                photoAfterEduPage = finish == .photoInstead
+                connectingEduPage = false
+            }
+        }
+        .sheet(isPresented: $importingPhoto) { PhotoImportView() }
         .sheet(isPresented: $replacingLink) { CalendarLinkReplaceSheet() }
         .confirmationDialog(Text("calendarLink.remove.title"), isPresented: $confirmingRemove, titleVisibility: .visible) {
             Button { Task { problemKey = await sync.remove(deleteLessons: false) } } label: { Text("calendarLink.remove.keep") }
@@ -354,6 +386,8 @@ struct SettingsSchoolConnectionView: View {
         .closesForDeepLink {
             adding = false
             replacingLink = false
+            connectingEduPage = false
+            importingPhoto = false
         }
     }
 
@@ -433,30 +467,43 @@ struct CalendarLinkReplaceSheet: View {
 
 // MARK: - A much smaller answer
 
+/// A school connection that may hold a much smaller answer waiting for the user (calendar links, EduPage).
+@MainActor
+protocol PendingSchoolAnswer: AnyObject, Sendable {
+    var hasPending: Bool { get }
+    /// A sheet that is about to close is up: the question waits until it is gone.
+    var holdsQuestion: Bool { get }
+    /// The question's title (the message is the shared `schoolSync.error.suspiciousAnswer`).
+    var pendingTitleKey: String { get }
+    /// Returns the catalog key of what went wrong, or `nil`.
+    func applyPending() async -> String?
+    func dismissPending()
+}
+
 /// Asks before a much smaller calendar replaces the lessons (SCHOOL_SYNC §2, the existing question). A UIKit alert on the
 /// topmost presented screen, so it also appears above an open sheet; when it cannot be shown now (the app is not active,
 /// another alert is up), the question waits and is asked at the next activation.
 struct CalendarLinkPendingQuestion: ViewModifier {
-    let sync: CalendarLinkSync
+    let sync: any PendingSchoolAnswer
     let model: AppModel
     @Environment(\.scenePhase) private var phase
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: sync.pending != nil, initial: true) { _, waiting in if waiting { ask() } }
+            .onChange(of: sync.hasPending, initial: true) { _, waiting in if waiting { ask() } }
             .onChange(of: phase) { _, phase in if phase == .active { ask() } }
             .onChange(of: sync.holdsQuestion) { _, held in if !held { ask() } }
     }
 
     private func ask() {
-        guard sync.pending != nil, !sync.holdsQuestion, phase == .active, let top = Self.topViewController(),
+        guard sync.hasPending, !sync.holdsQuestion, phase == .active, let top = Self.topViewController(),
               !(top is UIAlertController) else { return }
         // A screen still opening or closing cannot present: ask when its transition is over.
         if let transition = top.transitionCoordinator {
             transition.animate(alongsideTransition: nil) { _ in MainActor.assumeIsolated { ask() } }
             return
         }
-        let alert = UIAlertController(title: model.renderer.string(forKey: "calendarLink.suspicious.title"),
+        let alert = UIAlertController(title: model.renderer.string(forKey: sync.pendingTitleKey),
                                       message: model.renderer.string(forKey: SchoolSyncError.suspiciousAnswer.l10nKey),
                                       preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: model.renderer.string(forKey: "calendarLink.suspicious.notNow"), style: .cancel) { _ in

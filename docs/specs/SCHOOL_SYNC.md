@@ -16,7 +16,8 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
 | Sync base, no school named | `TimetableCore/SchoolSync/` | `SchoolSnapshot`, `SchoolSyncPlanner`: snapshot + database → changes |
 | EduPage format | `TimetableCore/EduPage/` | request values, decoding, → `SchoolSnapshot`. Pure, Linux-tested, no network |
 | Drafts and texts | `TimetableUI/SchoolSync/` | flow state, notices, `DatabaseMutation.applySchoolSync` |
-| Transport, Keychain, screens | `App/Sources/SchoolSync/` | `EduPageClient`, `SchoolConnectionStore`, views |
+| Step logic and transport rules | `TimetableUI/SchoolSync/` | `EduPageClient` (host, redirects, cookies, size, dead session), `EduPageConnecting` (which request follows which answer), `EduPageConnection` (file, policy), `EduPageRefresh`. Pure, Linux-tested with fake answers; `EduPageFixtureWire` = the made-up DEBUG school |
+| Bytes, Keychain, screens | `App/Sources/SchoolSync/` | `EduPageURLSessionWire` (only sends), `EduPageStore`, `EduPageSync`, `EduPageConnectView`, `EduPageConnectionView`, `EduPageRoutes` |
 
 ## 2. Sync base
 - `SchoolSnapshot` (Codable): `source` ("edupage"), `scope` (school + class or pupil, part of every ID), bell periods, subjects, base
@@ -108,8 +109,10 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
 
 ## 3. EduPage without sign-in (V: three public schools, one of them a university faculty)
 Host `https://<school>.edupage.org`. School input: "myschool", "myschool.edupage.org" or any address on that host → subdomain
-`[a-z0-9-]{1,63}`; anything else is refused before a request. Not `www`, `portal`, `help`, `login`.
-1. `GET /timetable/` → cookie `PHPSESSID`. A host that does not exist or redirects elsewhere → `schoolNotFound`.
+`[a-z0-9-]{1,63}`; a school's own website is looked up (§3a); anything else is refused before a request. Not EduPage's own names
+(`EduPageSchool.isServiceName`: `www`, `portal`, `help`, `login…`, `static…`, `cloud-…`, …).
+1. `GET /timetable/` → cookie `PHPSESSID`. An unknown name answers 404 (wildcard DNS), a redirect elsewhere → `schoolNotFound`;
+   a private school may redirect to `/login/` on its own host (followed; its list then says `asklogin`).
 2. `POST /timetable/server/ttviewer.js?__func=getTTViewerData`, JSON `{"__args":[null,<school year>],"__gsh":"00000000"}` →
    `r.regular.timetables[]` (`tt_num`, `year`, `text`, `datefrom`, `hidden`), `r.regular.default_num`, `r.current.allow`, `r.asklogin`.
    **Private** = `asklogin == true` and no timetables. **Nothing published** = no visible timetable and no `asklogin`.
@@ -128,6 +131,26 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
   same place in the day and another subject, teacher or room → `modifyLesson`; missing → `cancelLesson`; extra → `addLesson`. A day with no items at
   all is left alone (not published, or a holiday) unless an `event` item covers it. Overrides made by hand win on their lesson and day.
 
+## 3a. Schools with their own website (owner feedback 2027-01-01)
+Some schools run EduPage under their own domain: `https://<name>.edupage.org/` redirects to `https://www.<school>.sk/`, while
+`/timetable/`, the RPC calls and `/login/` on the EduPage name answer as usual (checked read-only 2027-01-01 at one such school:
+`/` → 302 to the school's site, `/timetable/` → 200, the list → 200 published, `/login/` → 200). Unknown names answer 404 (EduPage
+has wildcard DNS). **No request of ours uses `/`**, so such a school connects and refreshes like any other.
+- The field takes whatever the pupil knows: the EduPage name, the EduPage address, or the school's website with or without `www`
+  and path (no fixed ".edupage.org" beside it). A website is looked up (`EduPageSiteLookup`, TimetableUI):
+  1. the label before the top-level domain (generic `edu`, `gov`, `ac`, `co`, `com`, `org`, `net`, `sch`… skipped; at most two):
+     GET `https://<label>.edupage.org/` without following; a redirect to the typed host (www ignored) confirms it;
+  2. else one GET of the website's home page (at most 3 redirects, https, only within the typed domain with or without `www`; a
+     redirect to `<name>.edupage.org` is not followed, it names the school), every `<name>.edupage.org` in it (EduPage's service
+     names skipped: `EduPageSchool.isServiceName`; one linear pass, at most 200 hits and 10 names); each confirmed like 1, or
+     taken when it is the only one, and then its row says "Found on the school's website; check that it is your school".
+  One or several found: "Your School on EduPage" with the address(es); nothing goes there before the user's tap. None: ask the
+  school for its EduPage name, or import a photo.
+- **Safety (the one exception to S2/S4):** only on the user's tap; https; GET; no cookies, session or password; 15 s a request and
+  30 s in all; 2 MB; at most 3 redirects, within the typed domain; no IP address, localhost, `.local`/`.lan`/`.internal`, port or user; the page is only searched for the name, nothing is
+  kept. Session, password and every timetable request go only to `<name>.edupage.org`, as before. International (non-ASCII) host
+  names are not looked up (shortcut, RISKS #138): the pupil is asked for the EduPage name.
+
 ## 4. EduPage with sign-in (C)
 - `POST /login/mauth` (form: `m` name, `h` password, `edupage`, `fromEdupage`, `mobileLogin=1`, `ajheslo=1`, `hasujheslo=1`, `ajportal=1`, `ajportallogin=1`,
   `version=2020.0.18`, empty `plgc device_name device_id device_key os murl edid`) → `users[]`: `userid`, `edupage`, `esid`, `typ`, `firstname`,
@@ -138,6 +161,9 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
   page, then try again".
 - Several schools or children: the user picks. A parent account selects the child with `GET /login/switchchild?studentid=` (answer starts with `OK`) before
   every read, and the answer's `studentid` is checked: another child's data is never stored.
+  **Built (2027-01-01, SS-3):** where a parent account's child IDs come from is not known without a real account, so a parent account
+  (`typ` "Rodic…") gets the timetable only; grades, homework and tests are switched off with a note, and `switchchild` is never sent.
+  A pupil's own pages are not checked against a `studentid` (they may not carry one).
 - **Private timetable:** the calls of §3 with the session cookie. If they still say `asklogin`, say so honestly.
 - **Grades:** `GET /znamky/?barNoSkin=1&nadobdobie=P1` and `P2` → JSON argument of `znamkyStudentViewer(`: `vsetkyZnamky[]` (`znamkaid`, `data`, `datum`, `predmetid`,
   `udalostid`, `provider`) joined with `vsetkyUdalosti[provider][udalostid]` (`p_meno`, `p_typ_udalosti`, `p_vaha`, `p_vaha_body`, `PredmetID`). Weight = `p_vaha`/20.
@@ -152,9 +178,13 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
 - A dead session: redirect to `/login/` or the body `notlogged`.
 
 ## 5. Privacy and safety
-- The phone talks only to `https://<school>.edupage.org`. Nothing goes to a server of ours. Redirects to another host are refused.
+- The phone talks only to `https://<school>.edupage.org`, except the one-time lookup from a school's own website (§3a). Nothing goes
+  to a server of ours. Redirects to another host are refused; one to
+  the same host is followed as a GET without body, at most twice (`EduPageClient`). Cookies live per connection in memory; only the
+  session goes to the Keychain. Live check 2027-01-01 (3 read-only requests to a public school): `/timetable/` answers 200 without a
+  redirect and sets a host-only `PHPSESSID` (`secure; HttpOnly`); the list and a timetable (≈ 0.7 MB) answer 200 in the §3 shapes.
 - Session and, with "Stay signed in" (**off by default**, visible; the password is stored only when the user turns it on), name and password
-  in the Keychain, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, not synced (refresh runs only in the open app). Never in the database,
+  in the Keychain, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, not synced (a locked phone skips the refresh). Never in the database,
   backups, logs, screenshots or crash texts: in code they are `EduPageSecret` (not `Codable`, not `Hashable`, prints "•••"); `EduPageAccount`
   carries no session, and `EduPageRequest` prints without its body. Sign Out deletes them and the session, and asks whether to keep the
   imported data. "Delete" (Sign Out or Disconnect) also removes the saved snapshot and the automatic backups made for the sync; items the user
@@ -163,20 +193,67 @@ order in `periods`, label = `name`. `studentids` are never decoded or stored. Te
   results text; no schema change. Lessons, subjects and changes keep their tombstone fields as every other delete does.
 - The connection (school, class, groups, account name, last snapshot, last refresh) is a file on the device, excluded from backup. Another device
   shows the synced timetable without being connected.
-- Requests one at a time, 15 s, 8 MB, at least 30 minutes between automatic refreshes, only while the app is opened. After three failures in a row
-  automatic refresh stops and Settings says why.
+- Requests one at a time, 15 s, 8 MB, at least 30 minutes between automatic refreshes. **Built:** as calendar links (CALENDAR_LINKS §3): when
+  the app opens and the last success is over 6 hours old, Refresh Now and pull, and the existing `BGAppRefreshTask` (skipped while locked);
+  1 h / 3 h after failures; after three failures in a row, or a problem only the user can fix (signed out, groups changed, school went
+  private, nothing published, timetable deleted), automatic refresh stops and Settings says why.
+- A dead session with "Stay signed in": at most one new sign-in with the saved name and password per ended session, never with a second
+  factor; a refused password is deleted and no further automatic sign-in happens until the user signs in (S5). The same stop after a
+  sign-in that brought no working session (a second factor, an unknown account, a fresh session dead on a page): the published
+  timetable goes on with "sign in for grades", the password is not sent again by itself. A session whose Keychain item is gone
+  (phone unlocked) is taken as an ended one.
+- Sign Out with Keep: the grades, homework and tests that stay are the user's own from then on (the snapshot forgets them). Change
+  Class retires only the parts the new connection reads; grades it does not read (not signed in, a parent account, a part off) stay.
+- Remove Connection: the secrets go at once, offline too; the data (with Delete) next; the file last, so a refused delete can be tried again.
 
 ## 6. Screens (HIG, Dynamic Type, VoiceOver, 12 languages)
-1. Import Timetable gets a section "School system" with "EduPage" (every import entry, also onboarding).
-2. **School:** field with the fixed ending ".edupage.org", Continue. Errors: not found, offline.
+1. Import Timetable gets a section "School system" with "EduPage" (every import entry; **not in onboarding**: the sync writes into an
+   existing database, as calendar links do).
+2. **School:** one field (EduPage name, address or the school's website; no fixed ending), one short line under it, the lookup
+   result directly below (keyboard closes, VoiceOver announces it), Continue (takes the one found school; off while several wait for
+   a tap or none was found). Errors: not found, offline. **No country picker** (owner feedback 2027-01-01: a choice must change
+   something; EduPage addresses are the same in Slovakia and Czechia): the countries, where to find the address, what is opened and
+   "not affiliated" are behind a "How It Works" row at the end. No example address is ever shown as a link (texts with one are
+   rendered verbatim).
 3. **Published:** class list with search → groups (only when there are any; week A question when needed) → preview with counts → Add as New or into the current
-   timetable → "Also get grades and homework?" with Sign In / Not Now.
+   timetable. **Built:** the preview itself offers "Also Get Grades and Homework" (Beta) before adding, instead of a question after it.
    **Private:** "Your school shows its timetable only to signed-in users." with Sign In and "Import a Photo Instead".
    **Nothing published:** the same without Sign In as the main choice.
 4. **Sign in:** name or e-mail, password (`.username`, `.password`), Stay signed in, one line on where the data goes. Second factor page. School/child picker.
    What to get: Timetable, Changes, Grades, Homework, Tests and exams.
-5. Settings › School Connection: school, class, account, what is synced, last refresh, Refresh Now, Sign In / Sign Out, Disconnect (keeps the data).
-6. The timetable shows a quiet notice when a refresh changed something; a suspicious answer asks before applying.
+5. Settings › School Connection › EduPage: school, class, groups, account, what is synced (switches), last refresh, Refresh Now (and pull),
+   Sign In / Sign Out (Keep or Delete grades and homework), Choose Groups, Change Class, Remove Connection (Keep or Delete the data).
+6. A suspicious answer asks before applying (the calendar links' alert). **Not built:** a quiet notice in the timetable and a marker on
+   lessons from the school: the timetable design has no place for them yet (no redesign in this step).
+7. Everything behind the sign-in carries a "Beta" badge (SS-2). The sign-in and second-factor pages are covered in the app switcher (S21).
+
+## 5a. Security requirements for EduPage (research `privacy/SECURITY_REQUIREMENTS.md`, state 2027-01-01)
+| # | State | How (code; test) |
+|---|---|---|
+| S1 | met | `EduPageURLSessionWire`: system certificate checks, no trust code, no pinning; validate bans ATS/cleartext exceptions and trust or web-view script code |
+| S2 | met, one exception | `EduPageSchool.owns` before every request and every redirect target (`EduPageClient`); `redirectsGoOnlyToTheSchoolsOwnHost`. Exception: the lookup from a school's own website (§3a) |
+| S3 | met, limit | the system follows no redirect; the client follows only to the school's own host, as GET without body, at most twice (RISKS #135) |
+| S4 | met, one exception | only `EduPageRequest` builders reach the wire, except the lookup's plain GETs (§3a); validate: only `EduPageURLSessionWire` and the DEBUG fixture implement `EduPageWire` |
+| S5 | met | one operation at a time (`EduPageSync.exclusively`, the connect sheet too), 250 ms between requests, 15 s / 30 s, 8 MB; one automatic sign-in per ended session, none after a refusal or a sign-in without a working session; `deadSessionSignsInAtMostOnce`, `failedAutoSignInIsNotRepeated`, `wrongPasswordSendsOneRequestAndForgetsIt` |
+| S6 | met | `URLSessionConfiguration.tabula`; cookies per `EduPageClient`, in memory; `cookiesStayWithTheirClientAndGoOnlyToTheSchool` |
+| S7 | n/a | no web view for EduPage |
+| S8 | n/a | USOS |
+| S9 | met (device check open) | Keychain `WhenUnlockedThisDeviceOnly`, not synchronised, no access group (`EduPageStore`) |
+| S10 | met | name and password only with "Stay signed in" (off by default; Settings can turn it off, which deletes them); without it the password goes right after the sign-in; `passwordGoesAfterUse`, `keptLogin` |
+| S11 | met | no connection file at launch → every Keychain item of the service goes (`FileAtLaunch`) |
+| S12 | met | `EduPageSecret`; `EduPageWireRequest` prints without query and body; canary tests |
+| S13 | met (device check open) | fixed keys tested; complete protection, excluded from backup |
+| S14 | n/a | calendar links |
+| S15 | met | only `SchoolSnapshot`; `students`/`studentids` never decoded; parent accounts timetable only (SS-3) |
+| S16 | met | nothing in the EduPage code logs; error texts carry no data |
+| S17 | met | no dependency added |
+| S18 | met | no connection data in database, backups, exports; IDs only derived. Imported grades are ordinary data: in iCloud sync and backups like the user's own |
+| S19 | n/a | Android |
+| S20 | n/a | iCloud |
+| S21 | met (device check open) | secure field with `.password`; sign-in and second-factor pages covered when the scene is not active |
+| S22 | met | Sign Out and Remove delete the secrets at once, offline too, and cancel a running operation |
+| S23 | met | Keep or Delete; Delete clears grade and homework texts (planner) and removes the snapshot; the backup before Replace stays (CALENDAR_LINKS §7) |
+| S24, S25 | n/a | Tabula API |
 
 ## 7. Tests
 Fixtures from public answers are cut down and **anonymised** (no real teacher names, person IDs or school names; the repo is public); signed-in ones are written by hand from the shapes in §4.
@@ -188,4 +265,5 @@ Live check by hand only: `Tools/edupage-check` prints counts for a public school
 | # | Question | Built as |
 |---|---|---|
 | SS-1 | Points and marks in one subject | points are left out there and counted; a real solution needs a `scale` field in `Grade` |
-| SS-2 | No EduPage account to test sign-in | sign-in ships marked "Beta" until a volunteer pupil has run the list in `docs/checklists/SCHOOL_SYNC_DEVICE.md` |
+| SS-3 | Parent accounts: where do the child IDs for `switchchild` come from? | timetable only for parents; needs one real parent answer (volunteer list part D) |
+| SS-2 | No EduPage account to test sign-in | sign-in ships marked "Beta" until a volunteer pupil has run `docs/checklists/EDUPAGE_VOLUNTEER_TEST.md` |

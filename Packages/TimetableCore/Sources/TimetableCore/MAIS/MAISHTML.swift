@@ -290,7 +290,9 @@ enum HTML {
         }
         var stack: [Open] = []
         var tables: [[[String]]] = []
-        var isOver = false
+        // A class, not a `var`: the compiler folded a local flag set inside `closeCell` to `false` and called the check dead code.
+        final class Flag { var isSet = false }
+        let isOver = Flag()
         func closeCell() {
             guard let cell = stack.last?.cell else { return }
             // Taken out and put back, so appending does not copy the rows.
@@ -299,7 +301,7 @@ enum HTML {
             open.cell = nil
             open.cells += open.span
             guard open.cells <= maxCells else {
-                isOver = true
+                isOver.isSet = true
                 return
             }
             var cells: [String] = Array(repeating: "", count: open.span)
@@ -339,6 +341,6 @@ enum HTML {
             closeCell()
             tables.append(stack.removeLast().rows)
         }
-        return isOver ? nil : tables
+        return isOver.isSet ? nil : tables
     }
 }

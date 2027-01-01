@@ -26,6 +26,9 @@ struct PhotoImportView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppNavigation.self) private var navigation
     @Environment(CalendarLinkSync.self) private var calendarLinks
+    @Environment(EduPageSync.self) private var edupage
+    /// One EduPage connection per device: with one, EduPage here leads to Settings instead of replacing it (M3).
+    @State private var edupageConnected = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var flow: PhotoImportModel
@@ -41,6 +44,8 @@ struct PhotoImportView: View {
     @State private var path: [Page]
     /// "Keep Up to Date" of a calendar link (CALENDAR_LINKS.md §2): off by default, on when opened from School Connection.
     @State private var keepUpToDate: Bool
+    /// The EduPage sheet (SCHOOL_SYNC §6.1); only with a database (not in onboarding: the sync writes into one).
+    @State private var connectingEduPage = false
 
     private enum Page: Hashable { case calendarLink }
 
@@ -94,6 +99,21 @@ struct PhotoImportView: View {
                 if failed { flow.problemKey = "import.error.camera" }
             }
             .ignoresSafeArea()
+        }
+        .alert(Text("edupage.import.connected.title"), isPresented: $edupageConnected) {
+            Button {
+                navigation.selectedTab = .settings
+                dismiss()
+            } label: { Text("edupage.import.connected.open") }
+            Button(role: .cancel) { } label: { Text("editor.common.cancel") }
+        } message: {
+            Text("edupage.import.connected.message")
+        }
+        .sheet(isPresented: $connectingEduPage) {
+            EduPageConnectView { result in
+                connectingEduPage = false
+                if result == .connected { finish(imported: true) }   // "Photo instead" comes back to these choices
+            }
         }
         .photosPicker(isPresented: $choosingPhoto, selection: $photoItem, matching: .images)
         .onChange(of: photoItem) { _, item in
@@ -156,7 +176,10 @@ struct PhotoImportView: View {
         switch flow.stage {
         case .capture:
             ImportCaptureChoices(scan: scan, choosePhoto: { choosingPhoto = true }, chooseFile: { chooseFile(calendar: false) },
-                                 chooseCalendar: { chooseFile(calendar: true) }, enterLink: { path = [.calendarLink] }) {
+                                 chooseCalendar: { chooseFile(calendar: true) }, enterLink: { path = [.calendarLink] },
+                                 connectEduPage: model.database == nil ? nil : {
+                                     if edupage.connection == nil { connectingEduPage = true } else { edupageConnected = true }
+                                 }) {
                 #if DEBUG
                 ImportSampleSection { start(.image($0)) }
                 #endif
@@ -222,6 +245,8 @@ private struct ImportCaptureChoices<Extra: View>: View {
     let chooseFile: () -> Void
     let chooseCalendar: () -> Void
     let enterLink: () -> Void
+    /// `nil` hides the School System section.
+    let connectEduPage: (() -> Void)?
     @ViewBuilder let extra: Extra
     @State private var aiStatus = AppleIntelligenceStatus.current
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -229,7 +254,7 @@ private struct ImportCaptureChoices<Extra: View>: View {
     var body: some View {
         Form {
             // At accessibility sizes the sources come first: the intro alone would fill the screen.
-            if typeSize.isAccessibilitySize { sources; calendar; intro } else { intro; sources; calendar }
+            if typeSize.isAccessibilitySize { sources; school; calendar; intro } else { intro; sources; school; calendar }
             extra
         }
     }
@@ -255,6 +280,20 @@ private struct ImportCaptureChoices<Extra: View>: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
             .listRowBackground(Color.clear)
+        }
+    }
+
+    @ViewBuilder private var school: some View {
+        if let connectEduPage {
+            Section {
+                Button(action: connectEduPage) {
+                    Label { Text("edupage.name") } icon: { Image(systemName: "graduationcap") }
+                }
+            } header: {
+                Text("import.school.header")
+            } footer: {
+                Text("import.school.footer")
+            }
         }
     }
 

@@ -26,6 +26,8 @@ final class AppServices {
     let sampleContent: SampleContentController
     /// Calendar links that refresh by themselves (CALENDAR_LINKS.md); seed runs keep it in memory.
     let calendarLinks: CalendarLinkSync
+    /// The EduPage connection (SCHOOL_SYNC.md); seed runs keep it in memory and talk to the made-up fixture school.
+    let edupage: EduPageSync
     #if TABULA_CLOUDKIT
     /// iCloud sync (Phase 6 S1); `nil` for seed runs. Only in paid builds (TABULA_CLOUDKIT, RISKS #34).
     let cloudSync: CloudSyncController?
@@ -45,8 +47,14 @@ final class AppServices {
         sampleContent = SampleContentController(localStore: environment.onboardingStore)
         if case .seed = environment.dataSource {
             calendarLinks = CalendarLinkSync(model: model, store: .inMemory)
+            #if DEBUG
+            edupage = EduPageSync(model: model, store: .inMemory, wire: EduPageFixtureWire())
+            #else
+            edupage = EduPageSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
+            #endif
         } else {
             calendarLinks = CalendarLinkSync(model: model, store: .live)
+            edupage = EduPageSync(model: model, store: .live, wire: EduPageURLSessionWire())
         }
         self.reminders = reminders
         notificationDelegate = NotificationResponseDelegate { action, delivered in

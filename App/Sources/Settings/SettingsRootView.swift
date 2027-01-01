@@ -25,6 +25,7 @@ struct SettingsRootView: View {
     @Environment(AppModel.self) private var model
     @Environment(LiveActivityController.self) private var liveActivities
     @Environment(CalendarLinkSync.self) private var calendarLinks
+    @Environment(EduPageSync.self) private var edupage
     @Environment(\.openURL) private var openURL
     @State private var addingTimetable = false
     @State private var importing = false
@@ -227,7 +228,7 @@ struct SettingsRootView: View {
             }
             NavigationLink { SettingsSchoolConnectionView() } label: {
                 LabeledContent {
-                    if let host = calendarLinks.connection?.host { Text(verbatim: host) }
+                    if let host = edupage.connection?.school.host ?? calendarLinks.connection?.host { Text(verbatim: host) }
                 } label: {
                     SettingsRowLabel("settings.schoolConnection.title", symbol: "link", color: .blue)
                 }

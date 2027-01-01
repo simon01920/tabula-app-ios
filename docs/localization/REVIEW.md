@@ -352,3 +352,13 @@ ja "奇数週/偶数週", zh "单周/双周"); "university system" stays generic
   as written in every language; only the sentence around them is translated. Hungarian Neptun steps drop the English names.
 - "Keychain" uses Apple's names: sk "kľúčenka", cs "klíčenka", pl "pęk kluczy", hu "kulcskarika", ro "breloc de chei",
   de "Schlüsselbund", fr "trousseau", uk "в’язка ключів", sr "привезак кључева", ja "キーチェーン", zh "钥匙串" (check on a device).
+
+### EduPage connection, app layer (2027-01-01)
+88 new keys (`edupage.*` screens, `edupage.problem.*`, `edupage.error.unreachable`, `import.school.header`, `import.school.footer`),
+model-authored for 11 languages (`sr-Latn` derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC.md` §6.
+- Slovak and Czech use "vy" and avoid past tenses that mark the user's gender (`edupage.settings.account` = "Prihlásený účet" /
+  "Přihlášený účet", a noun phrase); check that this reads naturally.
+- `edupage.school.prompt` (the field placeholder) is a made-up lower-case example per language ("mojaskola", "mojeskola", …), never a
+  real school.
+- "Beta" (`edupage.beta`) is a badge: keep it one short word.
+- Longest buttons to check on a device: `edupage.photoInstead`, `edupage.preview.signIn` (Slovak and German first).

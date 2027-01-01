@@ -100,6 +100,7 @@ public enum DynamicL10nKeys {
         keys += ModificationReason.allCases.map(\.l10nKey)
         keys += ImportL10n.allKeys   // Phase 9: photo import questions, fields, reasons, notices
         keys += EduPageError.allCases.map(\.l10nKey) + SchoolSyncError.allCases.map(\.l10nKey)   // SCHOOL_SYNC errors
+        keys += EduPageConnection.Problem.allCases.map(\.l10nKey) + EduPageFlow.Part.allCases.map(\.l10nKey)
         keys += CalendarLinkGuide.allL10nKeys + CalendarLinkProblem.allCases.map(\.l10nKey) + ICSSchoolCalendar.allL10nKeys   // CALENDAR_LINKS
         return Array(Set(keys)).sorted()
     }
