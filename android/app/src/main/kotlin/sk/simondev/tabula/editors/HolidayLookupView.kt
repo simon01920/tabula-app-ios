@@ -28,7 +28,7 @@ import sk.simondev.tabula.core.holidays.HolidayRequest
 import sk.simondev.tabula.core.imports.ImportText
 import sk.simondev.tabula.core.model.BreakKind
 import sk.simondev.tabula.design.*
-import sk.simondev.tabula.environment.HttpsFetch
+import sk.simondev.tabula.logic.network.HttpsFetch
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.logic.editors.HolidayLookupModel
 import sk.simondev.tabula.logic.editors.TermsDraft

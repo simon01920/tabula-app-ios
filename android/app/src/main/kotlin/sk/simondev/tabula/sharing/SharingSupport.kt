@@ -9,7 +9,7 @@ import com.google.zxing.qrcode.encoder.Encoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import sk.simondev.tabula.core.share.ShortCode
-import sk.simondev.tabula.environment.readAtMost
+import sk.simondev.tabula.logic.network.readAtMost
 import sk.simondev.tabula.logic.network.TabulaConnection
 import sk.simondev.tabula.logic.sharing.ShareService
 import sk.simondev.tabula.logic.sharing.ShareServiceException

@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.calendar.DateInterval
-import sk.simondev.tabula.environment.readAtMost
+import sk.simondev.tabula.logic.network.readAtMost
 import sk.simondev.tabula.logic.widgets.WidgetFamilyKind
 import sk.simondev.tabula.reminders.DeliveryTiming
 import sk.simondev.tabula.reminders.SilenceState

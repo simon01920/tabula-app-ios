@@ -23,8 +23,8 @@ import sk.simondev.tabula.core.imports.ICSLink
 import sk.simondev.tabula.core.imports.ICSLinkProblem
 import sk.simondev.tabula.core.support.LocalizedText
 import sk.simondev.tabula.design.*
-import sk.simondev.tabula.environment.HttpsFetch
-import sk.simondev.tabula.environment.readAtMost
+import sk.simondev.tabula.logic.network.HttpsFetch
+import sk.simondev.tabula.logic.network.readAtMost
 import sk.simondev.tabula.logic.sharing.ShareImportSummary
 import sk.simondev.tabula.sharing.ResolvedShare
 import sk.simondev.tabula.sharing.clipboardText

@@ -1,0 +1,422 @@
+package sk.simondev.tabula.logic.schoolsync
+
+import kotlinx.coroutines.*
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Test
+import sk.simondev.tabula.core.*
+import sk.simondev.tabula.core.Fixture.date
+import sk.simondev.tabula.core.calendar.CalendarContext
+import sk.simondev.tabula.core.calendar.LocalDate
+import sk.simondev.tabula.core.calendar.Weekday
+import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schoolsync.*
+import sk.simondev.tabula.core.sync.DiskFileSystem
+import sk.simondev.tabula.core.sync.HybridLogicalClock
+import sk.simondev.tabula.core.sync.RepositoryFileSystem
+import sk.simondev.tabula.core.sync.latestTimestamp
+import sk.simondev.tabula.logic.network.HttpsFetch
+import sk.simondev.tabula.logic.samples.*
+import sk.simondev.tabula.logic.state.DatabaseMutation
+import sk.simondev.tabula.logic.state.MutationError
+import java.io.File
+import java.io.IOException
+import java.nio.file.Files
+import java.time.Instant
+import java.time.ZoneId
+
+/** CALENDAR_LINKS §2, §3, §6, §7 on a phone: store, order of writes, kills, one operation at a time. Feeds and links are invented. */
+class CalendarLinkSyncTests {
+    private val link = "https://feeds.example.edu/cal/CANARY-link-1.ics?key=CANARY-key-1"
+    private val folder = Files.createTempDirectory("tabula-links").toFile()
+    private val directory = File(folder, "calendar-link")
+    private val keys = MemoryKeys()
+    private val zone = ZoneId.of("Europe/Bratislava")
+    private val monday = date("2027-01-11")
+
+    @AfterEach fun clean() { folder.deleteRecursively() }
+
+    /** The process was killed here. */
+    private class Killed : Error()
+
+    /** Notes every file that arrives under its name; [killAt]: the process dies when this one should. */
+    private inner class Disk(val killAt: String? = null, val failAt: String? = null) : RepositoryFileSystem by DiskFileSystem() {
+        override fun replaceItem(at: File, withItemAt: File) {
+            if (at.name == killAt) throw Killed()
+            if (at.name == failAt) throw IOException("full")
+            DiskFileSystem().replaceItem(at, withItemAt)
+            events += at.name
+        }
+    }
+
+    private val events = ArrayList<String>()
+    /** The database as it is on disk: what survives a kill. */
+    private var disk: TabulaDatabase = SampleScenarios.secondary().database
+
+    private inner class Phone(files: RepositoryFileSystem = Disk(), val killAtFlush: Boolean = false) : SchoolSyncHost {
+        override var database: TabulaDatabase? = disk
+        override var isReadOnly = false
+        override var now: Instant = CalendarContext(zone, Weekday.monday).date(monday, Fixture.time("07:00"))
+        override val today: LocalDate get() = CalendarContext(zone, Weekday.monday).localDate(now)
+        override var timeZone: ZoneId = zone
+        override val languages = listOf("sk")
+        override var isAppActive = true
+        var flushes = true
+        var backsUp = true
+        override suspend fun load() {}
+        override fun apply(mutation: DatabaseMutation): CalendarLinkApply {
+            if (isReadOnly) return CalendarLinkApply.refused
+            val clock = HybridLogicalClock(0x5Cu).also { it.receive(database!!.latestTimestamp, now) }
+            database = try { mutation.apply(database!!, clock, now).database } catch (error: MutationError) { return error.schoolSyncResult }
+            events += "apply"
+            return CalendarLinkApply.applied
+        }
+        override suspend fun flush(): Boolean {
+            if (killAtFlush) throw Killed()
+            if (flushes) { disk = database!!; events += "database" }
+            return flushes
+        }
+        override suspend fun backUp(label: String): Boolean { events += "backup $label"; return backsUp }
+
+        /** What the university's server answers; every request is noted with its `If-None-Match`. */
+        var answer: suspend (String) -> HttpsFetch.Answer = { HttpsFetch.Answer(304, ByteArray(0), null, null) }
+        val requests = ArrayList<Pair<String, String?>>()
+        val store = SchoolConnectionStore(directory, CalendarLinkConnection, keys, files)
+        val sync = CalendarLinkSync(this, store, CoroutineScope(SupervisorJob() + Dispatchers.Unconfined), Dispatchers.Unconfined, Dispatchers.Unconfined) { link, etag, _ ->
+            requests += link to etag
+            answer(link)
+        }
+
+        fun serves(vararg events: String, etag: String? = null) { answer = { HttpsFetch.Answer(200, calendar(*events), etag, null) } }
+        fun hours(hours: Long) { now = now.plusSeconds(hours * 3600) }
+        fun connect(vararg events: String, replacing: EntityID<Timetable>? = null, link: String = this@CalendarLinkSyncTests.link) = runBlocking {
+            val result = CalendarLinkFeed.snapshot(
+                CalendarLinkFeed.read(calendar(*events), languages), CalendarLinkConnection.scope(link)!!, "Feed", null, timeZone, today, database = database,
+            )
+            sync.connect(link, result.snapshot, result.plannerPrevious, null, replacing)
+        }
+        fun refresh(manual: Boolean = true) = runBlocking { sync.refresh(manual) }
+        fun remove(deleteLessons: Boolean) = runBlocking { sync.remove(deleteLessons) }
+        /** "weekday start subject" of the connection's lessons. */
+        val lessons: List<String> get() = database!!.let { db ->
+            val id = SchoolSyncPlanner.timetableID("ics", CalendarLinkConnection.scope(link)!!)
+            db.lessons.filter { !it.isDeleted && it.timetableID == id }.map { lesson -> db.subjects.first { it.id == lesson.subjectID }.name }.sorted()
+        }
+    }
+
+    private fun calendar(vararg events: String): ByteArray =
+        (listOf("BEGIN:VCALENDAR", "VERSION:2.0", "X-WR-TIMEZONE:Europe/Bratislava") + events + listOf("END:VCALENDAR", "")).joinToString("\r\n").toByteArray()
+    private fun weekly(name: String, day: Int, count: Int = 6) =
+        "BEGIN:VEVENT\r\nUID:$name\r\nSUMMARY:$name\r\nDTSTART:202701${day}T080000\r\nDTEND:202701${day}T093000\r\nRRULE:FREQ=WEEKLY;COUNT=$count\r\nEND:VEVENT"
+    private val algebra = weekly("Algebra", 11)
+    private val physics = weekly("Fyzika", 12)
+    private val chemistry = weekly("Chémia", 13)
+    private val biology = weekly("Biológia", 14)
+
+    private fun files() = directory.listFiles().orEmpty().map { it.name }.sorted()
+    private fun killed(body: () -> Unit) = expect(runCatching(body).exceptionOrNull() is Killed)
+
+    // Connect
+
+    @Test fun connectingWritesTheLinkThenTheDatabaseThenTheConnectionAndLeaksNothing() {
+        val phone = Phone()
+        phone.connect(algebra, physics) shouldBe null
+        events shouldBe listOf("link.secret", "apply", "database", "connection.json")
+        phone.lessons shouldBe listOf("Algebra", "Fyzika")
+        files() shouldBe listOf("connection.json", "link.secret")
+        for (file in directory.listFiles()!!) expect("CANARY" !in String(file.readBytes(), Charsets.ISO_8859_1), file.name)
+        val stored = String(disk.encoded())
+        val scope = CalendarLinkConnection.scope(link)!!
+        expect("CANARY" !in stored && scope !in stored && "CANARY" !in phone.sync.connection.value.toString())
+        phone.store.secret("link") shouldBe link
+
+        // The next start.
+        val next = Phone()
+        next.refresh() shouldBe null
+        next.requests shouldBe listOf<Pair<String, String?>>(link to null)
+        next.sync.connection.value?.host shouldBe "feeds.example.edu"
+        // One link per phone.
+        next.connect(algebra, link = "https://other.example.edu/b.ics") shouldBe "share.preview.error.apply"
+        next.store.secret("link") shouldBe link
+    }
+
+    @Test fun replacingCopiesFirstAndWithoutACopyNothingIsReplaced() {
+        val target = disk.timetables.first { !it.isDeleted }.id
+        val phone = Phone()
+        phone.backsUp = false
+        phone.connect(algebra, replacing = target) shouldBe "settings.backup.error.copyFailed"
+        expect(phone.database === disk && files().isEmpty() && phone.sync.connection.value == null)
+        events.clear()
+        phone.backsUp = true
+        phone.connect(algebra, replacing = target) shouldBe null
+        events shouldBe listOf("link.secret", "backup calendar-link", "apply", "database", "connection.json")
+        expect(phone.database!!.timetables.first { it.id == target }.isDeleted)
+    }
+
+    @Test fun whatCannotBeKeptIsSaidAndLeavesNoLinkBehind() {
+        Phone(Disk(failAt = "link.secret")).run {
+            connect(algebra) shouldBe "calendarLink.error.keychain"
+            expect(lessons.isEmpty() && files().isEmpty())
+        }
+        Phone().run {
+            isReadOnly = true
+            connect(algebra) shouldBe "share.preview.error.apply"
+            expect(files().isEmpty())
+        }
+        for (phone in listOf(Phone(Disk(failAt = "connection.json")), Phone().also { it.flushes = false })) {
+            phone.connect(algebra) shouldBe "calendarLink.error.save"
+            expect(phone.sync.connection.value == null && files().isEmpty())
+        }
+        keys.key() shouldBe null
+    }
+
+    @Test fun aKillWhileConnectingLeavesNoLinkAndASecondTryDoublesNothing() {
+        killed { Phone(killAtFlush = true).connect(algebra, physics) }   // the database never reached the disk
+        files() shouldBe listOf("link.secret")
+        Phone().run {
+            refresh() shouldBe null
+            expect(requests.isEmpty() && lessons.isEmpty() && files().isEmpty() && keys.key() == null)
+        }
+        killed { Phone(Disk(killAt = "connection.json")).connect(algebra, physics) }   // the lessons did
+        Phone().run {
+            refresh(manual = false) shouldBe null
+            expect(sync.connection.value == null && files().isEmpty())
+            lessons shouldBe listOf("Algebra", "Fyzika")
+            connect(algebra, physics) shouldBe null
+            lessons shouldBe listOf("Algebra", "Fyzika")
+        }
+    }
+
+    // Refresh
+
+    @Test fun aRefreshBringsChangesAndSendsTheValidatorsNextTime() {
+        val phone = Phone()
+        phone.connect(algebra, physics, chemistry)
+        events.clear()
+        phone.serves(algebra, physics, biology, etag = "\"v2\"")
+        phone.refresh() shouldBe null
+        phone.lessons shouldBe listOf("Algebra", "Biológia", "Fyzika")
+        events shouldBe listOf("apply", "database", "connection.json")   // database first
+        phone.refresh()
+        phone.requests shouldBe listOf<Pair<String, String?>>(link to null, link to "\"v2\"")
+
+        // Not due: nothing is sent; six hours later, or with a clock that was set back, it is.
+        phone.refresh(manual = false)
+        phone.requests.size shouldBe 2
+        phone.hours(7)
+        phone.refresh(manual = false)
+        phone.requests.size shouldBe 3
+        phone.hours(-48)
+        phone.refresh(manual = false)
+        phone.requests.size shouldBe 4
+        expect(!CalendarLinkPolicy.isDue(phone.sync.connection.value!!, phone.now))
+    }
+
+    @Test fun aKillBetweenDatabaseAndConnectionOnlyRepeatsTheRefresh() {
+        Phone().connect(algebra, physics, chemistry)
+        killed { Phone(Disk(killAt = "connection.json")).run { serves(algebra, physics, biology); refresh() } }
+        Phone().run {
+            lessons shouldBe listOf("Algebra", "Biológia", "Fyzika")
+            serves(algebra, physics, biology)
+            refresh() shouldBe null
+            lessons shouldBe listOf("Algebra", "Biológia", "Fyzika")
+            sync.connection.value?.previous?.subjects?.map { it.name }?.sorted() shouldBe listOf("Algebra", "Biológia", "Fyzika")
+        }
+        killed { Phone(killAtFlush = true).run { serves(algebra, physics, chemistry); refresh() } }
+        Phone().lessons shouldBe listOf("Algebra", "Biológia", "Fyzika")
+    }
+
+    @Test fun anUnsavedDatabaseIsNotNamedAsApplied() {
+        val phone = Phone()
+        phone.connect(algebra, physics, chemistry)
+        phone.flushes = false
+        phone.serves(algebra, physics, biology)
+        phone.refresh() shouldBe CalendarLinkProblem.refused.l10nKey
+        (Phone().store.load() as SchoolConnectionStore.Loaded.Connection).connection.previous!!.subjects.map { it.name }.sorted() shouldBe listOf("Algebra", "Chémia", "Fyzika")
+    }
+
+    @Test fun floatingTimesStayInTheConnectionsZone() {
+        val phone = Phone()
+        phone.connect(algebra, physics)
+        val before = phone.database
+        phone.timeZone = ZoneId.of("America/New_York")
+        phone.serves(algebra, physics)
+        phone.refresh() shouldBe null
+        phone.database!!.lessons.map { it.slot } shouldBe before!!.lessons.map { it.slot }
+    }
+
+    @Test fun failuresPauseAfterThreeAndTheBackgroundIsNoFailure() {
+        val phone = Phone()
+        phone.connect(algebra)
+        phone.answer = { throw IOException("offline") }
+        phone.isAppActive = false
+        phone.hours(7)
+        phone.refresh(manual = false) shouldBe null
+        phone.sync.connection.value?.failures shouldBe 0
+
+        phone.isAppActive = true
+        for (failures in 1..3) {
+            phone.refresh() shouldBe "calendarLink.problem.download"
+            phone.sync.connection.value?.failures shouldBe failures
+        }
+        phone.hours(1000)
+        val sent = phone.requests.size
+        phone.refresh(manual = false)
+        phone.requests.size shouldBe sent   // paused, also after a restart
+        Phone().run { hours(1000); refresh(manual = false); expect(requests.isEmpty()) }
+        phone.serves(algebra)
+        phone.refresh() shouldBe null
+        expect(phone.sync.connection.value!!.let { it.failures == 0 && it.problem == null })
+    }
+
+    @Test fun aGoneLinkALoginPageAndALargeFileKeepTheLessons() {
+        val phone = Phone()
+        phone.connect(algebra)
+        fun refreshed(status: Int, body: String = ""): String? { phone.answer = { HttpsFetch.Answer(status, body.toByteArray(), null, null) }; return phone.refresh() }
+        refreshed(200, "<html>Sign in</html>") shouldBe "calendarLink.problem.unreadable"
+        refreshed(302) shouldBe "calendarLink.problem.download"   // to http: never followed
+        phone.answer = { throw HttpsFetch.TooLarge() }
+        phone.refresh() shouldBe "calendarLink.problem.tooLarge"
+        refreshed(410) shouldBe "calendarLink.problem.linkGone"
+        phone.lessons shouldBe listOf("Algebra")
+        expect(phone.sync.connection.value!!.isPaused)
+
+        // Replace Link: one that does not work changes nothing; one that does keeps the IDs.
+        val new = "https://new.example.edu/CANARY-2.ics"
+        runBlocking { phone.sync.replaceLink(new) } shouldBe "calendarLink.problem.linkGone"
+        phone.store.secret("link") shouldBe link
+        phone.serves(algebra, physics)
+        runBlocking { phone.sync.replaceLink(new) } shouldBe null
+        phone.store.secret("link") shouldBe new
+        phone.lessons shouldBe listOf("Algebra", "Fyzika")
+        expect(phone.sync.connection.value!!.let { it.host == "new.example.edu" && !it.isPaused && it.scope == CalendarLinkConnection.scope(link) })
+    }
+
+    @Test fun anEmptyCalendarChangesNothingAndAMuchSmallerOneAsks() {
+        val phone = Phone()
+        phone.connect(algebra, physics, chemistry, biology)
+        phone.serves()
+        phone.refresh() shouldBe null
+        phone.lessons.size shouldBe 4
+
+        phone.serves(algebra)
+        phone.hours(7)
+        phone.refresh(manual = false) shouldBe null
+        expect(phone.sync.pending.value != null && phone.lessons.size == 4)
+        phone.sync.dismissPending()
+        phone.refresh(manual = false)
+        phone.requests.size shouldBe 2   // Not Now: not asked again at once
+        phone.hours(7)
+        phone.refresh(manual = false)
+        expect(phone.sync.pending.value != null)
+        runBlocking { phone.sync.applyPending() } shouldBe null
+        phone.lessons shouldBe listOf("Algebra")
+        expect(phone.sync.pending.value == null && Phone().lessons == listOf("Algebra"))
+        runBlocking { phone.sync.applyPending() } shouldBe "share.preview.error.apply"   // never silent
+
+        // A later good answer makes the question out of date.
+        phone.serves(algebra, physics, chemistry, biology); phone.refresh()
+        phone.serves(algebra); phone.refresh()
+        phone.serves(algebra, physics, chemistry, biology); phone.refresh()
+        phone.sync.pending.value shouldBe null
+    }
+
+    @Test fun aDeletedTimetableIsNotBroughtBack() {
+        val phone = Phone()
+        phone.connect(algebra)
+        val id = phone.sync.connection.value!!.timetableID
+        phone.apply(DatabaseMutation.delete(id))
+        phone.serves(algebra, physics)
+        phone.refresh() shouldBe "calendarLink.problem.timetableDeleted"
+        expect(phone.database!!.timetables.first { it.id == id }.isDeleted)
+        phone.remove(deleteLessons = true) shouldBe null
+        files() shouldBe emptyList()
+    }
+
+    // One at a time, remove
+
+    @Test fun operationsRunOneAfterAnotherAndRemoveCutsTheRequest() = runBlocking<Unit> {
+        val phone = Phone()
+        phone.connect(algebra)
+        val gate = CompletableDeferred<Unit>()
+        phone.answer = { gate.await(); HttpsFetch.Answer(200, calendar(algebra, physics), null, null) }
+        val first = async(Dispatchers.Unconfined) { phone.sync.refresh(true) }
+        phone.sync.refresh(false) shouldBe null   // an automatic one never queues
+        val second = async(Dispatchers.Unconfined) { phone.sync.refresh(true) }
+        expect(phone.sync.isRefreshing.value && phone.requests.size == 1)
+        gate.complete(Unit)
+        first.await(); second.await()
+        expect(!phone.sync.isRefreshing.value && phone.requests.size == 2 && phone.lessons == listOf("Algebra", "Fyzika"))
+
+        // The server never answers; another operation waits as well.
+        phone.answer = { awaitCancellation() }
+        val stuck = async(Dispatchers.Unconfined) { phone.sync.refresh(true) }
+        val waiting = async(Dispatchers.Unconfined) { phone.sync.replaceLink("https://new.example.edu/b.ics") }
+        withTimeout(2000) { phone.sync.remove(deleteLessons = false) } shouldBe null
+        expect(stuck.await() == null && waiting.await() == "calendarLink.problem.download")
+        expect(phone.sync.connection.value == null && files().isEmpty() && keys.key() == null)
+        phone.lessons shouldBe listOf("Algebra", "Fyzika")   // Keep Lessons
+        phone.sync.applyPending() shouldBe "share.preview.error.apply"
+    }
+
+    @Test fun aScreenThatClosesDoesNotStopAnOperation() = runBlocking<Unit> {
+        val phone = Phone()
+        phone.connect(algebra)
+        val gate = CompletableDeferred<Unit>()
+        phone.answer = { gate.await(); HttpsFetch.Answer(200, calendar(algebra, physics), null, null) }
+        val screen = launch(Dispatchers.Unconfined) { phone.sync.refresh(true) }
+        screen.cancelAndJoin()
+        gate.complete(Unit)
+        phone.sync.remove(deleteLessons = false)
+        phone.lessons shouldBe listOf("Algebra", "Fyzika")
+    }
+
+    @Test fun deletingLessonsForgetsOnlyWhenItWorked() {
+        val phone = Phone()
+        phone.connect(algebra, physics)
+        phone.isReadOnly = true
+        phone.remove(deleteLessons = true) shouldBe "share.preview.error.apply"
+        expect(phone.sync.connection.value != null && phone.store.secret("link") == link)
+        phone.isReadOnly = false
+        phone.remove(deleteLessons = true) shouldBe null
+        expect(phone.lessons.isEmpty() && files().isEmpty() && !directory.exists())
+        disk.lessons.count { !it.isDeleted } shouldBe SampleScenarios.secondary().database.lessons.count { !it.isDeleted }   // the user's own stay
+        phone.remove(deleteLessons = true) shouldBe null   // already gone
+    }
+
+    // Store
+
+    @Test fun aSecretOpensOnlyWithItsKeyAndName() {
+        val store = SchoolConnectionStore(directory, CalendarLinkConnection, keys)
+        expect(store.saveSecret(link, "link") && store.saveSecret("CANARY-password", "password"))
+        val first = File(directory, "link.secret").readBytes()
+        store.saveSecret(link, "link")
+        expect(!first.contentEquals(File(directory, "link.secret").readBytes()))   // a new IV each time
+        // Swapped or changed files, and another phone.
+        File(directory, "password.secret").copyTo(File(directory, "link.secret"), overwrite = true)
+        store.secret("link") shouldBe null
+        store.secret("password") shouldBe "CANARY-password"
+        SchoolConnectionStore(directory, CalendarLinkConnection, MemoryKeys().also { it.create() }).secret("password") shouldBe null
+        SchoolConnectionStore(directory, CalendarLinkConnection, MemoryKeys()).secret("password") shouldBe null
+        File(directory, "password.secret").writeBytes(ByteArray(3))
+        store.secret("password") shouldBe null
+        store.secret("nothing") shouldBe null
+    }
+
+    @Test fun aLostKeyAsksForANewLinkAndADamagedFileIsForgotten() {
+        Phone().connect(algebra)
+        keys.delete()
+        Phone().run {
+            hours(7)
+            refresh(manual = false) shouldBe "calendarLink.problem.linkGone"
+            expect(requests.isEmpty() && lessons == listOf("Algebra"))
+            serves(algebra)
+            runBlocking { sync.replaceLink(link) } shouldBe null
+            store.secret("link") shouldBe link
+        }
+        File(directory, "connection.json").writeText("{\"scope\":1")
+        Phone().run {
+            refresh() shouldBe null
+            expect(sync.connection.value == null && files().isEmpty() && keys.key() == null)
+        }
+    }
+}
