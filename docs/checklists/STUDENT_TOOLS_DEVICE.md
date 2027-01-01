@@ -96,3 +96,20 @@ per-app language (Slovak; German for long strings; Japanese for CJK).
 - [ ] Q7 (TestFlight) With Tabula allowed in that Focus: "Exams Only" lets an exam reminder through and holds a homework reminder;
       "No Reminders" holds both; Focus off: both arrive. Force-quit Tabula first and repeat once.
 - [ ] Q8 AX5, German, Japanese, VoiceOver (each step is read once, in order), dark mode.
+
+## K. Credits (STUDENT_TOOLS §7; routes `grades@university`, `grades.subject@university`, `grades.subject-editor@university`)
+- [ ] K1 Empty: the secondary seed (no credits) shows no card, no credit-weighted average, no credits on rows or the subject page.
+- [ ] K2 Normal (university seed): "Credit-weighted average" under the average, footer "In the overall average every subject counts the same.", card "Credits earned 9 of 25" with a bar about a third
+      full, footer "Subjects without credits are left out." (PS has none). Rows: "6 credits" and, for PROG and AP, a seal with "Earned".
+- [ ] K3 Subject editor: the Credits section is after the defaults; "Earned" appears only once a number is typed; "7,5" and "7.5"
+      both save; "61" shows the error footer and Save is disabled; emptying the field removes credits and the switch.
+- [ ] K4 Subject page (PROG): the credits row opens the subject editor; a subject without credits has no row.
+- [ ] K5 Delete all grades of the university timetable: the Grades page still shows the card.
+- [ ] K6 Long text / German (ECTS-Punkte, "Nach ECTS gewichteter Schnitt") and Slovak/Czech/Polish plural forms (1, 2, 5 credits),
+      Japanese (単位) and Chinese (学分): nothing clipped, the card value wraps under its label at AX5.
+- [ ] K7 Dynamic Type XXL/AX5, dark mode: the bar and the seal stay readable; the meaning never rests on colour.
+- [ ] K8 VoiceOver: the card is one element ("Credits earned, 9 of 25"); a row reads "…, 6 credits, Earned"; the credits row on the
+      subject page reads its hint.
+- [ ] K9 MAIS (needs a real account): after a refresh the student's own subjects have the university's credits; a course with "B" is
+      earned, "FX" and no result are not, a passed course without a letter is earned. Change one number by hand, refresh: it stays.
+- [ ] K10 Sign Out with Delete: the credits the sync wrote are gone, a typed one stays; connecting again fills them again.

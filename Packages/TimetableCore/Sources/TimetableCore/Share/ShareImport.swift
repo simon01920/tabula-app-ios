@@ -152,6 +152,7 @@ public enum ShareImport {
                                     symbol: shared.symbol, defaultRoom: shared.defaultRoom,
                                     defaultBuilding: shared.defaultBuilding, defaultTeacher: shared.defaultTeacher,
                                     notes: shared.notes, sortIndex: shared.sortIndex))
+            subjects[subjects.count - 1].creditsHundredths = shared.creditsHundredths
         }
 
         var terms: [Term] = []

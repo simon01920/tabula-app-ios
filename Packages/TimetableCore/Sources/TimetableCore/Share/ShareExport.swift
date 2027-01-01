@@ -153,6 +153,7 @@ public enum ShareExport {
             let sharedSubjects = subjects.map { subject in
                 var shared = sanitizer.subject(subject)
                 shared.sortIndex = subjectRanks[subject.id]
+                shared.creditsHundredths = subject.credits?.hundredths
                 return shared
             }
             let sharedTerms = terms.map { ShareTerm(name: sanitizer.name($0.name), range: $0.range) }

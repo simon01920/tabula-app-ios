@@ -248,6 +248,9 @@ struct MAISAppTests {
                                                confirmed: true, today: today), to: database)
         #expect(apart.grades.filter { !$0.isDeleted && $0.subjectID == algebra }.isEmpty)
         #expect(MAISSubjectChoice.initial(matches: chosen, skipped: [], scope: part.scope)["code:KM/ALG1/24"] == .new)
+        // The matched subject was deleted: the page shows Add as New, and Save stores exactly that.
+        let gone = MAISSubjectChoice.initial(matches: ["code:KM/ALG1/24": algebra], skipped: [], scope: part.scope, own: [])
+        #expect(gone["code:KM/ALG1/24"] == .new && MAISSubjectChoice.matches(gone, scope: part.scope)["code:KM/ALG1/24"] != algebra)
         #expect(MAISSubjectChoice.ownSubjects(in: apart, timetable: own, school: read.snapshot.subjects, scope: part.scope).map(\.id) == [algebra])
 
         // A part switched off is not read: nothing of it changes.

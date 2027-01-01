@@ -204,9 +204,12 @@ public enum MAISSubjectChoice: Hashable, Sendable {
     }
 
     /// The page's start: the matches kept (or planned), the skipped subjects.
-    public static func initial(matches: [String: Subject.ID], skipped: Set<String>, scope: String) -> [String: MAISSubjectChoice] {
+    /// `own`: the subjects the page offers; a match to one that is gone (deleted) is Add as New, so Save keeps what is shown.
+    public static func initial(matches: [String: Subject.ID], skipped: Set<String>, scope: String,
+                               own: [Subject]? = nil) -> [String: MAISSubjectChoice] {
+        let live = own.map { Set($0.map(\.id)) }
         var result = Dictionary(uniqueKeysWithValues: matches.map { external, subject in
-            (external, subject == made(external, scope: scope) ? MAISSubjectChoice.new : .mine(subject))
+            (external, subject == made(external, scope: scope) || live?.contains(subject) == false ? MAISSubjectChoice.new : .mine(subject))
         })
         for external in skipped { result[external] = .skip }
         return result

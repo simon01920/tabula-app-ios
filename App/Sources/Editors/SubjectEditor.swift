@@ -48,7 +48,7 @@ struct SubjectEditorView: View {
         guard let database = model.database else { return nil }
         if let subjectID {
             guard let subject = database.subjects.first(where: { $0.id == subjectID && !$0.isDeleted }) else { return nil }
-            return SubjectDraft(subject: subject)
+            return SubjectDraft(subject: subject, formatter: model.formatter)
         }
         guard let timetable = timetableID.flatMap({ id in model.timetables.first { $0.id == id } }) ?? model.activeTimetable
         else { return nil }
@@ -110,6 +110,7 @@ private struct SubjectFormContent: View {
         colorSection
         symbolSection
         defaultsSection
+        creditsSection
         if !draft.isNew { deleteSection }
     }
 
@@ -292,6 +293,21 @@ private struct SubjectFormContent: View {
             Text("editor.subject.defaults")
         } footer: {
             Text("editor.subject.defaults.footer")
+        }
+    }
+
+    // MARK: Credits (STUDENT_TOOLS §7: university courses; empty for everyone else)
+
+    private var creditsSection: some View {
+        Section {
+            LabeledTextField(titleKey: "editor.subject.credits", text: $draft.creditsText)
+                .keyboardType(.decimalPad)
+            if draft.hasCredits {
+                Toggle(isOn: $draft.creditsEarned) { Text("editor.subject.credits.earned") }
+                    .frame(minHeight: 44)
+            }
+        } footer: {
+            Text(LocalizedStringKey(draft.issues.contains(.badCredits) ? "editor.subject.issue.badCredits" : "editor.subject.credits.footer"))
         }
     }
 

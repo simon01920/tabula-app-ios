@@ -104,6 +104,8 @@ grades@secondary
 grades.subject@secondary
 grades.editor@secondary
 grades@university
+grades.subject@university
+grades.subject-editor@university
 exams.detail@university
 exams.plan-revision@secondary
 exams.plan-revision@university

@@ -249,7 +249,7 @@ extension ShareTimeStructure: Codable {
 // MARK: - Subjects and bell schedules
 
 extension ShareSubject: Codable {
-    enum CodingKeys: String, CodingKey { case n, sn, c, ck, cl, se, si, r, bd, te, no, o }
+    enum CodingKeys: String, CodingKey { case n, sn, c, ck, cl, se, si, r, bd, te, no, o, cr }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -273,6 +273,7 @@ extension ShareSubject: Codable {
         defaultTeacher = try c.decodeIfPresent(String.self, forKey: .te)
         notes = try c.decodeIfPresent(String.self, forKey: .no)
         sortIndex = try c.decodeIfPresent(Int.self, forKey: .o)
+        creditsHundredths = try c.decodeIfPresent(Int.self, forKey: .cr)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -295,6 +296,7 @@ extension ShareSubject: Codable {
         try c.encodeIfPresent(defaultTeacher, forKey: .te)
         try c.encodeIfPresent(notes, forKey: .no)
         try c.encodeIfPresent(sortIndex, forKey: .o)
+        try c.encodeIfPresent(creditsHundredths, forKey: .cr)
     }
 }
 

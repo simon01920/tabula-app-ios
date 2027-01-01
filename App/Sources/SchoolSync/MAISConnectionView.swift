@@ -270,7 +270,8 @@ private struct MAISSubjectsSettings: View {
             }
         }
         .navigationTitle(Text("mais.subjects.title"))
-        .onAppear { if let part = sync.connection.student { choices = MAISSubjectChoice.initial(matches: part.matches, skipped: part.skipped, scope: part.scope) } }
+        .onAppear { if let part = sync.connection.student { choices = MAISSubjectChoice.initial(matches: part.matches, skipped: part.skipped, scope: part.scope,
+                                                                                                                    own: ownSubjects(part)) } }
         .mainAction("editor.common.save", isWorking: sync.isRefreshing) {
             Task {
                 guard let scope = sync.connection.student?.scope else { return }

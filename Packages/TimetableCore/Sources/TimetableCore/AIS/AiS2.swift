@@ -315,9 +315,21 @@ public enum AiS2 {
             }
             subjects[subject.externalID] = subjects[subject.externalID] ?? subject
             let semester = item.text("kodSemesterSK", "kodSemester", "semester", report: &report)
-            guard let (key, _) = item.first(["hodnotenieKod", "znamka", "grade"]) else { continue }
-            guard let letter = item.text(key, report: &report).flatMap(AISLetterGrade.init(text:)) else { report.add(item.path + "." + key); continue }
-            guard let credits = item.number("kredit", "kredity", "credits", report: &report), (0...60).contains(credits) else {
+            let credits = item.number("kredit", "kredity", "credits", report: &report)
+            let text = item.first(["hodnotenieKod", "znamka", "grade"]).flatMap { item.text($0.key, report: &report) }
+            let letter = text.flatMap(AISLetterGrade.init(text:))
+            let completed = letter == nil && text.map { ["z", "zapocitane", "absolvoval"].contains(ImportText.fold($0)) } == true
+            // Credits of every subject, also without a grade (STUDENT_TOOLS §7): earned by A…E or a completion, not by FX or
+            // nothing yet; a subject repeated in the same sheet is earned once a row earned it.
+            if let hundredths = credits.flatMap({ (0...60).contains($0) ? Int(($0 * 100).rounded()) : nil }) {
+                let earned = completed || (letter.map { $0 != .fx } ?? false)
+                if subjects[subject.externalID]?.credits.map({ earned && !$0.earned }) ?? true {
+                    subjects[subject.externalID]?.credits = SubjectCredits(hundredths: hundredths, earned: earned)
+                }
+            }
+            guard let key = item.first(["hodnotenieKod", "znamka", "grade"])?.key, !completed else { continue }
+            guard let letter else { report.add(item.path + "." + key); continue }
+            guard let credits, (0...60).contains(credits) else {
                 report.add(item.path + ".kredit"); continue
             }
             guard let date = item.text("hodnotenieDatum", report: &report).flatMap(AISDates.date) else { report.add(item.path + ".hodnotenieDatum"); continue }

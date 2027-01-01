@@ -160,6 +160,9 @@ struct ShareValidator {
         if let order = subject.sortIndex, !(0..<ShareLimits.maxSubjects).contains(order) {
             throw .invalidValue(path: "\(path).o")
         }
+        if let credits = subject.creditsHundredths, !SubjectCredits.range.contains(credits) {
+            throw .invalidValue(path: "\(path).cr")
+        }
     }
 
     private mutating func checkSchedule(_ schedule: ShareBellSchedule, _ index: Int) throws(ShareError) {

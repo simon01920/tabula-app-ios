@@ -138,7 +138,9 @@ keyed `"1"`…`"7"`, `w` omitted when empty) or `{"k":"f","m":90}` (free form, d
 `n` name · `sn` short name? · `c` colour · colour name: `ck` palette colour key (known keys only; an unknown but
 well-formed key is a warning and dropped on import) **or** `cl` literal text · symbol: `se` emoji **or** `si` SF Symbol
 name (`a–z 0–9 .`) · `r` default room? · `bd` default building? · `te` default teacher? · `no` notes? · `o` display order?
-(`ShareSubject.sortIndex`; optional key added within `v` = 1 in Phase 4 C1, P3-2 approved 2026-10-16; D2D-8).
+(`ShareSubject.sortIndex`; optional key added within `v` = 1 in Phase 4 C1, P3-2 approved 2026-10-16; D2D-8). · `cr` credits × 100?
+(`ShareSubject.creditsHundredths`, 0…6000 else `invalidValue(s[i].cr)`; optional key added within `v` = 1 on 2027-01-01, older apps
+ignore it; whether the credits are earned is never shared; STUDENT_TOOLS §7).
 
 `o` is the **dense rank** of the source subject's `Subject.sortIndex` among the exported subjects that have one: equal
 indices share a rank, gaps are closed, subjects without an index have no `o`. Range `0 ..< maxSubjects` (200), else
