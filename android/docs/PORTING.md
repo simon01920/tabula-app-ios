@@ -352,6 +352,23 @@ covers the own timetable and the signed-in MAIS pages too, with random rounds (`
 - The disabled prominent button is light grey with a dark grey label (`Color.onFill`) in the whole app, not the system's white on near-white.
 - Screenshot routes: the iOS ids (`edupage.school` … `edupage.problem-parts`), plus `edupage.sign-in-stay`, `.second-factor-code`, `.settings`, `.question`.
 
+### MAIS (`logic.schoolsync.MAIS*`, `app/…/schoolsync/MAIS*`)
+**The sign-in page (S7).** One file, `MAISSignInWebView.kt`, may use a WebView and the cookie store; `privacyCheck` refuses them anywhere else, and everywhere
+what would reach into a page or ignore a certificate (`addJavascriptInterface`, `evaluateJavascript`, `javascript:`, `onReceivedSslError`, …).
+- Opens: only https on exactly the student host (`MAISSignInPolicy.allows`, no port, no user). Every request is asked about before it goes
+  (`shouldInterceptRequest`, pictures and scripts too; the login page seen loads everything from its own host), every page change again
+  (`shouldOverrideUrlLoading`, redirects included). A tapped link elsewhere says so in one line, a sign-in that goes elsewhere is `otherSignInSite`.
+- There is no second window (such a link is judged like any other), no download, file chooser, location, camera, file or `content:` access; other schemes
+  are ignored. JavaScript runs (MAIS needs it), none of it ours. No debugging in release builds. Certificate errors: WebView's own "cancel"; the page then
+  says "cannot reach" with Try Again. The address line above the page is ours.
+- Cookies: Android has one cookie store per app, and it gives names and values for an address, nothing else. Nothing in Tabula uses it but this page, so it is
+  emptied completely: before the page opens, after every way out (proved, "No", Cancel, back, a crash of the page), once more two seconds later (an answer
+  still on its way), and at the next start when a marker file says that the process died in between. Cache, storage, history and form data go with it.
+- The session cookie is asked for with the exact student address (host and path fit then). Two more questions to the local store, which send nothing, tell the
+  rest: a cookie that a made-up subdomain would get too has a `Domain`, one that plain http would get is not `Secure`; both are refused, and so are two
+  different values. What is taken is proved by one GET of `home.mais` with our own client, which follows no redirect and sends the cookie only to that host.
+- The whole sheet has `FLAG_SECURE` (not in seed runs).
+
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
   sits on the bottom bar's material, as on the share import page; on iOS it floats over the list.
