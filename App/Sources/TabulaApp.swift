@@ -42,6 +42,7 @@ struct TabulaRootApp: App {
         let reminders = services.reminders
         let liveActivities = services.liveActivities
         let calendarLinks = services.calendarLinks
+        let edupage = services.edupage
         WindowGroup {
             AppRootView(launchRoute: launchRoute)
                 .environment(services.model)
@@ -50,7 +51,9 @@ struct TabulaRootApp: App {
                 .environment(services.liveActivities)
                 .environment(services.sampleContent)
                 .environment(services.calendarLinks)
+                .environment(services.edupage)
                 .modifier(CalendarLinkPendingQuestion(sync: services.calendarLinks, model: services.model))
+                .modifier(CalendarLinkPendingQuestion(sync: services.edupage, model: services.model))
                 #if TABULA_CLOUDKIT
                 .environment(services.cloudSync)
                 .modifier(FirstSyncAlert(cloudSync: services.cloudSync))
@@ -60,6 +63,7 @@ struct TabulaRootApp: App {
                 .task {
                     await services.model.load()
                     await services.calendarLinks.refresh(manual: false)
+                    await services.edupage.refresh(manual: false)   // the same rules (SCHOOL_SYNC §5)
                 }
                 #if DEBUG
                 .task { ScreenshotOrientation.apply() }   // `-TabulaOrientation` (CI screenshots only)
@@ -94,7 +98,10 @@ struct TabulaRootApp: App {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 services.model.sceneDidBecomeActive()
-                Task { await services.calendarLinks.refresh(manual: false) }
+                Task {
+                    await services.calendarLinks.refresh(manual: false)
+                    await services.edupage.refresh(manual: false)
+                }
             } else {
                 if phase == .background {
                     services.model.sceneDidEnterBackground()
@@ -113,6 +120,7 @@ struct TabulaRootApp: App {
             await reminders.backgroundRefresh()
             await liveActivities.backgroundRefresh()
             await calendarLinks.backgroundRefresh()   // only when due; skipped while locked (Keychain item unreadable)
+            await edupage.backgroundRefresh()         // the same; a locked device cannot read the connection file
         }
     }
 }

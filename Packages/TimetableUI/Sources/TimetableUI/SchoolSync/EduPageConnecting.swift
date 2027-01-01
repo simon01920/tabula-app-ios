@@ -40,7 +40,10 @@ public struct EduPageConnecting: Sendable {
 
     /// A parent account: which child's grades a page holds cannot be checked yet (the child list is not known), so only the
     /// timetable is read (S15: another child's data is never stored).
-    public var isParent: Bool {
+    public var isParent: Bool { Self.isParent(account) }
+
+    /// EduPage names a parent account "Rodic…" (SCHOOL_SYNC §4).
+    public static func isParent(_ account: EduPageAccount?) -> Bool {
         guard let role = account?.role.lowercased() else { return false }
         return role.contains("rodic") || role.contains("parent")
     }

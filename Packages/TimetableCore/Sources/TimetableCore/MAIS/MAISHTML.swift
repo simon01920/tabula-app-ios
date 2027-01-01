@@ -289,14 +289,14 @@ enum HTML {
             var cells = 0
         }
         var stack: [Open] = []
-        // `nil` once a table is too large (a flag captured by `closeCell` made the compiler call the check dead code).
-        var tables: [[[String]]]? = []
+        var tables: [[[String]]] = []
+        var isOver = false
         func closeCell() {
             guard let cell = stack.last?.cell else { return }
             stack[stack.count - 1].cell = nil
             stack[stack.count - 1].cells += stack[stack.count - 1].span
             guard stack[stack.count - 1].cells <= maxCells else {
-                tables = nil
+                isOver = true
                 return
             }
             if stack[stack.count - 1].rows.isEmpty { stack[stack.count - 1].rows.append([]) }
@@ -313,7 +313,7 @@ enum HTML {
                     stack.append(Open())
                 case ("table", true):
                     closeCell()
-                    if let done = stack.popLast() { tables?.append(done.rows) }
+                    if let done = stack.popLast() { tables.append(done.rows) }
                 case ("tr", false) where !stack.isEmpty:
                     closeCell()
                     stack[stack.count - 1].rows.append([])
@@ -333,8 +333,8 @@ enum HTML {
         }
         while !stack.isEmpty {
             closeCell()
-            tables?.append(stack.removeLast().rows)
+            tables.append(stack.removeLast().rows)
         }
-        return tables
+        return isOver ? nil : tables
     }
 }

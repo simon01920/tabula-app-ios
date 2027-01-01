@@ -1,0 +1,154 @@
+// Launch routes of the EduPage connection (SCHOOL_SYNC §6), all DEBUG and network-free: the made-up school of
+// `EduPageFixtureWire` drives the real steps to the state each screenshot shows.
+//   edupage.school          the school field                 edupage.not-found      school field + "no such school"
+//   edupage.offline         school field + "cannot reach"    edupage.private        "shows its timetable only to signed-in users"
+//   edupage.nothing         nothing published                edupage.classes        the class list
+//   edupage.groups          groups per division              edupage.week           which week of the cycle this is
+//   edupage.preview         counts, Add as New / Replace     edupage.sign-in        name, password, Stay signed in
+//   edupage.wrong-password  sign-in + "password not correct" edupage.captcha        sign-in + "sign in once on EduPage"
+//   edupage.second-factor   confirm in the EduPage app / code edupage.accounts      several schools or children
+//   edupage.parts           what to get (Beta)               edupage.preview-signed-in  preview with grades and homework
+//   edupage.connected       Settings › School Connection › EduPage, signed in
+//   edupage.connected-public  the same, published timetable only
+//   edupage.problem-session / -groups / -private / -paused   the connected screen with that problem
+// Add entries here only; see Routing/RouteRegistry.swift.
+import SwiftUI
+import TimetableCore
+import TimetableUI
+
+enum EduPageRoutes: RouteProvider {
+    @MainActor static var routes: [AppRoute] {
+        #if DEBUG
+        EduPageScenario.allCases.map { scenario in
+            AppRoute("edupage." + scenario.rawValue, scenario.isConnected ? .tabRoot(.settings) : .sheet(over: .settings)) {
+                EduPageScenarioView(scenario: scenario)
+            }
+        }
+        #else
+        []
+        #endif
+    }
+}
+
+#if DEBUG
+enum EduPageScenario: String, CaseIterable {
+    case school, notFound = "not-found", offline, `private`, nothing, classes, groups, week, preview
+    case signIn = "sign-in", wrongPassword = "wrong-password", captcha, secondFactor = "second-factor", accounts, parts
+    case previewSignedIn = "preview-signed-in"
+    case connected, connectedPublic = "connected-public"
+    case problemSession = "problem-session", problemGroups = "problem-groups", problemPrivate = "problem-private"
+    case problemPaused = "problem-paused"
+
+    var isConnected: Bool { rawValue.hasPrefix("connected") || rawValue.hasPrefix("problem") }
+
+    var mode: EduPageFixtureWire.Mode {
+        switch self {
+        case .notFound: .notFound
+        case .offline: .offline
+        case .private: .privateSchool
+        case .nothing: .nothingPublished
+        case .week: .noDatedWeeks
+        case .wrongPassword: .wrongPassword
+        case .captcha: .captcha
+        case .secondFactor: .secondFactor
+        case .accounts: .twoAccounts
+        default: .published
+        }
+    }
+}
+
+private struct EduPageScenarioView: View {
+    let scenario: EduPageScenario
+    @Environment(EduPageSync.self) private var sync
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var ready = false
+
+    var body: some View {
+        if scenario.isConnected {
+            NavigationStack { EduPageConnectionView() }
+                .task { await seedConnection() }
+        } else {
+            EduPageConnectView(start: scenario == .signIn || scenario == .wrongPassword || scenario == .captcha ? .signInFirst : .new,
+                               wire: EduPageFixtureWire(mode: scenario.mode), script: script) { _ in dismiss() }
+        }
+    }
+
+    /// Drives the sheet like a user would, up to the screen of the scenario.
+    private var script: @MainActor (EduPageConnectModel) async -> Void {
+        let scenario = scenario
+        return { @MainActor connect in
+            let today = connect.today
+            @MainActor func school() async {
+                connect.steps.flow.schoolInput = EduPageFixtureWire.school
+                await connect.run(from: nil) { try await $0.openSchool(today: today) }.value
+            }
+            @MainActor func signIn(_ from: EduPageFlow.Step?) async {
+                connect.name = "alex"
+                await connect.run(from: from) { try await $0.signIn(name: "alex", password: EduPageSecret("fixture")) }.value
+            }
+            @MainActor func groups() async {
+                await school()
+                connect.change(from: .chooseClass) { $0.chooseClass("c1") }
+                for division in connect.steps.flow.divisions { connect.steps.flow.setGroup(division.groups[0].id, in: division) }
+            }
+            switch scenario {
+            case .school: break
+            case .notFound, .offline, .private, .nothing, .classes: await school()
+            case .groups: await groups()
+            case .week, .preview:
+                await groups()
+                await connect.run(from: .chooseGroups) { try await $0.confirmGroups(today: today) }.value
+            case .signIn: connect.steps.flow.schoolInput = EduPageFixtureWire.school
+            case .wrongPassword, .captcha:
+                connect.steps.flow.schoolInput = EduPageFixtureWire.school
+                await signIn(nil)
+            case .secondFactor, .accounts, .parts:
+                await school()
+                connect.change(from: .chooseClass) { $0.startSignIn() }
+                await signIn(.signIn)
+            case .previewSignedIn:
+                await school()
+                connect.change(from: .chooseClass) { $0.startSignIn() }
+                await signIn(.signIn)
+                await connect.run(from: .chooseParts) { try await $0.confirmParts(today: today) }.value
+                connect.change(from: .chooseClass) { $0.chooseClass("c2") }
+            default: break
+            }
+        }
+    }
+
+    /// A connection to the made-up school applied into the seed timetable, then the scenario's problem.
+    private func seedConnection() async {
+        guard !ready else { return }
+        ready = true
+        var steps = EduPageConnecting(wire: EduPageFixtureWire(delay: .zero), pause: .zero)
+        steps.flow.schoolInput = EduPageFixtureWire.school
+        let signedIn = scenario != .connectedPublic
+        if signedIn {
+            try? await steps.signIn(name: "alex", password: EduPageSecret("fixture"))
+            try? await steps.confirmParts(today: model.today)
+        } else {
+            try? await steps.openSchool(today: model.today)
+        }
+        steps.flow.chooseClass("c1")
+        for division in steps.flow.divisions { steps.flow.setGroup(division.groups[0].id, in: division) }
+        try? await steps.confirmGroups(today: model.today)
+        guard let preview = try? await steps.preview(today: model.today), let school = steps.flow.school,
+              let selection = steps.flow.selection else { return }
+        _ = await sync.connect(.init(school: school, selection: selection, account: steps.account, parts: steps.flow.parts,
+                                     snapshot: preview.snapshot, session: await steps.session, login: nil, staySignedIn: false),
+                               replacing: nil)
+        guard var connection = sync.connection else { return }
+        switch scenario {
+        case .problemSession: connection.failed(.sessionExpired, at: model.now)
+        case .problemGroups: connection.failed(.groupsChanged, at: model.now)
+        case .problemPrivate: connection.failed(.schoolPrivate, at: model.now)
+        case .problemPaused:
+            for _ in 0..<CalendarLinkPolicy.maxFailures { connection.failed(.unreachable, at: model.now) }
+        default: return
+        }
+        sync.seedForScreenshots(connection)
+    }
+}
+#endif

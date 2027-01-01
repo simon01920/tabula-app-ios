@@ -23,9 +23,8 @@ public struct EduPageConnection: Codable, Hashable, Sendable {
 
         public var l10nKey: String {
             switch self {
-            case .schoolPrivate, .nothingPublished, .passwordRefused: "edupage.problem." + rawValue
+            case .schoolPrivate, .nothingPublished, .passwordRefused, .refused: "edupage.problem." + rawValue
             case .timetableDeleted: SchoolSyncError.timetableDeleted.l10nKey
-            case .refused: CalendarLinkProblem.refused.l10nKey
             default: EduPageError(rawValue: rawValue)?.l10nKey ?? EduPageError.unreadable.l10nKey
             }
         }

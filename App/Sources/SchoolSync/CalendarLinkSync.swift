@@ -258,3 +258,9 @@ final class CalendarLinkSync {
         }
     }
 }
+
+// In the class's own file: the Sendable part of the conformance must be declared here.
+extension CalendarLinkSync: PendingSchoolAnswer {
+    var hasPending: Bool { pending != nil }
+    var pendingTitleKey: String { "calendarLink.suspicious.title" }
+}

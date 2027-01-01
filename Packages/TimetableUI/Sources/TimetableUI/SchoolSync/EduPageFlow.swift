@@ -29,7 +29,10 @@ public struct EduPageFlow: Sendable {
         case chooseParts
     }
 
-    public enum Part: String, Codable, Hashable, Sendable, CaseIterable { case timetable, changes, grades, homework, exams }
+    public enum Part: String, Codable, Hashable, Sendable, CaseIterable {
+        case timetable, changes, grades, homework, exams
+        public var l10nKey: String { "edupage.part." + rawValue }
+    }
 
     public private(set) var step: Step = .school
     /// The field before ".edupage.org".

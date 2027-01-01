@@ -1,0 +1,845 @@
+// The EduPage connect sheet (SCHOOL_SYNC §3, §4, §6): school → published: class → groups → week → preview → Add or Replace;
+// private / nothing published: why, Sign In or a photo instead; sign-in: name and password → second factor → account → what to
+// get. One page per `EduPageFlow.Step`, pushed as the flow moves on; Back goes to an earlier page and works from there.
+// Standard Form controls (Liquid Glass from the system). Field rule: a row with nothing to show is absent.
+// Owner's rule: a published timetable needs no sign-in; grades and homework are an opt-in sign-in, marked Beta.
+// S10/S21: the password field is cleared after every try and the password never reaches a store unless "Stay signed in" is on;
+// the sign-in and second-factor pages are covered whenever the scene is not active (app switcher).
+// HIG: entering-data.md (text content types, no surprise autofill), sheets.md, privacy.md (say where data goes), loading.md,
+// toggles.md. APIs: TextField(_:text:prompt:), SecureField(_:text:prompt:), View.textContentType(_:) (.username, .password,
+//   .oneTimeCode), View.textInputAutocapitalization(_:), View.autocorrectionDisabled(_:), View.keyboardType(_:), View.onSubmit(_:),
+//   View.searchable(text:prompt:), NavigationStack(path:root:), View.navigationDestination(for:destination:),
+//   Environment(\.scenePhase), View.task(id:_:), ContentUnavailableView(_:systemImage:description:).
+import SwiftUI
+import TimetableCore
+import TimetableUI
+
+/// How the sheet ends.
+enum EduPageFinish { case connected, cancelled, photoInstead }
+
+/// The sheet's state: the pure steps plus what the pages type. One operation at a time; Back or Cancel stops it.
+@MainActor
+@Observable
+final class EduPageConnectModel {
+    enum Start {
+        case new
+        /// "My school needs sign-in" straight away (the school field sits on the sign-in page).
+        case signInFirst
+        /// Sign In on a connection (grades, a private school, a dead session): the class and groups stay chosen.
+        case signIn(EduPageConnection)
+        /// Change Class: the class list again.
+        case changeClass(EduPageConnection, session: EduPageSecret?)
+        /// Groups gone, or Change Groups: the class stays, the groups are asked again.
+        case groups(EduPageConnection, session: EduPageSecret?)
+    }
+
+    var steps: EduPageConnecting
+    var path: [EduPageFlow.Step] = []
+    let root: EduPageFlow.Step
+    private(set) var isWorking = false
+    var problemKey: String?
+    var preview: EduPageConnecting.Preview?
+    var name = ""
+    var password = ""
+    var staySignedIn = false
+    var code = ""
+    var emailCodeSent = false
+    let today: LocalDate
+    @ObservationIgnored private var task: Task<Void, Never>?
+
+    init(wire: any EduPageWire, today: LocalDate, start: Start) {
+        self.today = today
+        switch start {
+        case .new:
+            steps = EduPageConnecting(wire: wire)
+            root = .school
+        case .signInFirst:
+            root = .signIn
+            steps = EduPageConnecting(wire: wire)
+            steps.flow.startSignIn()
+        case .signIn(let connection):
+            steps = EduPageConnecting(wire: wire, flow: EduPageFlow(resuming: connection.school, selection: connection.selection,
+                                                                    parts: connection.parts))
+            root = .signIn
+            steps.flow.startSignIn()
+        case .changeClass(let connection, let session):
+            steps = EduPageConnecting(wire: wire, flow: EduPageFlow(resuming: connection.school, selection: nil, parts: connection.parts),
+                                      session: session, account: connection.account)
+            root = .school
+        case .groups(let connection, let session):
+            var selection = connection.selection
+            selection.groups = [:]
+            steps = EduPageConnecting(wire: wire, flow: EduPageFlow(resuming: connection.school, selection: selection, parts: connection.parts),
+                                      session: session, account: connection.account)
+            root = .school
+        }
+    }
+
+    /// Runs one step from `page` (`nil` = the first page) and shows the page the flow reaches.
+    @discardableResult
+    func run(from page: EduPageFlow.Step?, _ operation: @escaping @MainActor (inout EduPageConnecting) async throws -> Void) -> Task<Void, Never> {
+        task?.cancel()
+        isWorking = true
+        problemKey = nil
+        let task = Task { @MainActor in
+            var copy = steps
+            do {
+                try await operation(&copy)
+            } catch {
+                if !Task.isCancelled { isWorking = false }
+                return   // cancelled: nothing changes
+            }
+            guard !Task.isCancelled else { return }
+            steps = copy
+            isWorking = false
+            if let key = copy.error?.l10nKey { problemKey = key }
+            advance(from: page)
+        }
+        self.task = task
+        return task
+    }
+
+    /// A step without a request (choosing a class).
+    func change(from page: EduPageFlow.Step?, _ change: (inout EduPageFlow) -> Void) {
+        change(&steps.flow)
+        problemKey = steps.flow.error?.l10nKey
+        advance(from: page)
+    }
+
+    private func advance(from page: EduPageFlow.Step?) {
+        let reached = steps.flow.step
+        let kept = page.flatMap { page in path.firstIndex(of: page).map { Array(path.prefix(through: $0)) } } ?? []
+        path = reached == (page ?? root) ? kept : kept + [reached]
+    }
+
+    func cancel() {
+        task?.cancel()
+        task = nil
+        isWorking = false
+        password = ""
+    }
+
+    var isSignInStep: Bool {
+        switch steps.flow.step {
+        case .signIn, .secondFactor: true
+        default: false
+        }
+    }
+}
+
+struct EduPageConnectView: View {
+    let onFinish: (EduPageFinish) -> Void
+    @Environment(EduPageSync.self) private var sync
+    @Environment(AppModel.self) private var appModel
+    @State private var model: EduPageConnectModel?
+    private let start: EduPageConnectModel.Start
+    private let wire: (any EduPageWire)?
+    private let script: (@MainActor (EduPageConnectModel) async -> Void)?
+
+    /// `wire` and `script` (DEBUG routes): the fixture school, and the taps that bring the sheet to a screenshot's state.
+    init(start: EduPageConnectModel.Start = .new, wire: (any EduPageWire)? = nil, script: (@MainActor (EduPageConnectModel) async -> Void)? = nil,
+         onFinish: @escaping (EduPageFinish) -> Void) {
+        self.start = start
+        self.wire = wire
+        self.script = script
+        self.onFinish = onFinish
+    }
+
+    var body: some View {
+        Group {
+            if let model {
+                EduPageConnectStack(model: model, onFinish: onFinish)
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            guard model == nil else { return }
+            let made = EduPageConnectModel(wire: wire ?? sync.wire, today: appModel.today, start: start)
+            model = made
+            switch start {
+            case .groups, .changeClass: await made.run(from: nil) { try await $0.readTimetable(today: made.today) }.value
+            case .new, .signInFirst, .signIn: break
+            }
+            await script?(made)
+        }
+    }
+}
+
+private struct EduPageConnectStack: View {
+    @Bindable var model: EduPageConnectModel
+    let onFinish: (EduPageFinish) -> Void
+
+    var body: some View {
+        NavigationStack(path: $model.path) {
+            EduPagePage(step: model.root, model: model, onFinish: onFinish)
+                .navigationDestination(for: EduPageFlow.Step.self) { EduPagePage(step: $0, model: model, onFinish: onFinish) }
+        }
+        .interactiveDismissDisabled(model.isWorking)
+        .alert(Text("import.error.title"), isPresented: Binding(get: { model.problemKey != nil }, set: { if !$0 { model.problemKey = nil } })) {
+            Button { } label: { Text("editor.warnings.ok") }
+        } message: {
+            if let key = model.problemKey { Text(LocalizedStringKey(key)) }
+        }
+        .onDisappear { model.cancel() }
+    }
+}
+
+/// One page of the sheet, with the shared toolbar.
+private struct EduPagePage: View {
+    let step: EduPageFlow.Step
+    @Bindable var model: EduPageConnectModel
+    let onFinish: (EduPageFinish) -> Void
+
+    var body: some View {
+        content
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { model.cancel(); onFinish(.cancelled) } label: { Text("editor.common.cancel") }
+                }
+            }
+    }
+
+    private var page: EduPageFlow.Step? { step == model.root ? nil : step }
+
+    @ViewBuilder private var content: some View {
+        switch step {
+        case .school: EduPageSchoolPage(model: model, page: page)
+        case .signInRequired: EduPageClosedPage(model: model, page: page, isPrivate: true, onFinish: onFinish)
+        case .nothingPublished: EduPageClosedPage(model: model, page: page, isPrivate: false, onFinish: onFinish)
+        case .chooseClass: EduPageClassPage(model: model, page: page)
+        case .chooseGroups: EduPageGroupsPage(model: model, page: page)
+        case .chooseWeek: EduPageWeekPage(model: model, page: page)
+        case .preview: EduPagePreviewPage(model: model, page: page, onFinish: onFinish)
+        case .signIn: EduPageSignInPage(model: model, page: page).privacyCover()
+        case .secondFactor(let factor): EduPageSecondFactorPage(model: model, page: page, factor: factor).privacyCover()
+        case .chooseAccount: EduPageAccountPage(model: model, page: page)
+        case .chooseParts: EduPagePartsPage(model: model, page: page)
+        }
+    }
+}
+
+// MARK: - School
+
+private struct EduPageSchoolPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+    @State private var country = Country.slovakia
+    @FocusState private var focused: Bool
+    @Environment(AppModel.self) private var app
+
+    enum Country: String, CaseIterable { case slovakia = "SK", czechia = "CZ" }
+
+    var body: some View {
+        Form {
+            Section {
+                Picker(selection: $country) {
+                    ForEach(Country.allCases, id: \.self) { country in
+                        Text(verbatim: app.formatter.locale.localizedString(forRegionCode: country.rawValue) ?? country.rawValue).tag(country)
+                    }
+                } label: {
+                    Text("edupage.school.country")
+                }
+                Text("edupage.school.otherCountries").foregroundStyle(.secondary)
+            }
+            Section {
+                HStack(spacing: 2) {
+                    TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .keyboardType(.URL)
+                        .textContentType(.URL)
+                        .submitLabel(.continue)
+                        .focused($focused)
+                        .onSubmit(next)
+                    Text(verbatim: ".edupage.org").foregroundStyle(.secondary).accessibilityHidden(true)
+                }
+                Button(action: next) {
+                    LabeledContent {
+                        if model.isWorking { ProgressView() }
+                    } label: {
+                        Text("edupage.continue")
+                    }
+                }
+                .disabled(model.isWorking || model.steps.flow.schoolInput.trimmingCharacters(in: .whitespaces).isEmpty)
+            } header: {
+                Text("edupage.school.header")
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("edupage.school.footer")
+                    Text("edupage.notAffiliated")
+                }
+            }
+            Section {
+                Button { model.change(from: page) { $0.startSignIn() } } label: {
+                    Label { Text("edupage.school.signIn") } icon: { Image(systemName: "person.badge.key") }
+                }
+            } footer: {
+                Text("edupage.school.signIn.footer")
+            }
+        }
+        .navigationTitle(Text(verbatim: "EduPage"))
+        .onAppear { if model.steps.flow.schoolInput.isEmpty { focused = true } }
+    }
+
+    private func next() {
+        focused = false
+        model.run(from: page) { [today = model.today] in try await $0.openSchool(today: today) }
+    }
+}
+
+// MARK: - Private or nothing published
+
+private struct EduPageClosedPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+    let isPrivate: Bool
+    let onFinish: (EduPageFinish) -> Void
+
+    var body: some View {
+        Form {
+            Section {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(isPrivate ? "edupage.private.title" : "edupage.nothing.title")
+                        .font(.title3.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(isPrivate ? "edupage.private.message" : "edupage.nothing.message")
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.vertical, 4)
+            }
+            Section {
+                if isPrivate { signIn }
+                Button { onFinish(.photoInstead) } label: {
+                    Label { Text("edupage.photoInstead") } icon: { Image(systemName: "doc.viewfinder") }
+                }
+                if !isPrivate { signIn }
+            } footer: {
+                if isPrivate { Text("edupage.signIn.beta.footer") }
+            }
+        }
+        .navigationTitle(Text(verbatim: model.steps.flow.school?.host ?? "EduPage"))
+    }
+
+    private var signIn: some View {
+        Button { model.change(from: page) { $0.startSignIn() } } label: {
+            Label { EduPageBetaLabel("edupage.signIn.button") } icon: { Image(systemName: "person.badge.key") }
+        }
+    }
+}
+
+// MARK: - Class, groups, week
+
+private struct EduPageClassPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+
+    var body: some View {
+        List(model.steps.flow.classes, id: \.id) { schoolClass in
+            Button { model.change(from: page) { $0.chooseClass(schoolClass.id) } } label: {
+                Text(verbatim: schoolClass.name).foregroundStyle(Color.primary)
+            }
+        }
+        .overlay {
+            if model.steps.flow.classes.isEmpty {
+                ContentUnavailableView.search(text: model.steps.flow.classSearch)
+            }
+        }
+        .searchable(text: $model.steps.flow.classSearch, prompt: Text("edupage.class.search"))
+        .navigationTitle(Text("edupage.class.title"))
+    }
+}
+
+private struct EduPageGroupsPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+
+    var body: some View {
+        Form {
+            ForEach(Array(model.steps.flow.divisions.enumerated()), id: \.offset) { _, division in
+                Section {
+                    Picker(selection: Binding(get: { model.steps.flow.group(in: division) },
+                                              set: { model.steps.flow.setGroup($0, in: division) })) {
+                        Text("edupage.groups.none").tag(String?.none)
+                        ForEach(division.groups, id: \.id) { Text(verbatim: $0.name).tag(Optional($0.id)) }
+                    } label: {
+                        Text(verbatim: division.groups.map(\.name).joined(separator: " / "))
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                } header: {
+                    Text(verbatim: division.groups.map(\.name).joined(separator: " / "))
+                }
+            }
+            if let terms = model.steps.flow.base?.terms, terms.count > 1 {
+                Section {
+                    Picker(selection: Binding(get: { model.steps.flow.selection?.term ?? model.steps.flow.base?.defaultTerm(today: model.today) ?? 0 },
+                                              set: { model.steps.flow.setTerm($0) })) {
+                        ForEach(Array(terms.enumerated()), id: \.offset) { Text(verbatim: $0.element.name).tag($0.offset) }
+                    } label: {
+                        Text("edupage.groups.term")
+                    }
+                }
+            }
+            Section {
+                Button {
+                    model.run(from: page) { [today = model.today] in try await $0.confirmGroups(today: today) }
+                } label: {
+                    LabeledContent {
+                        if model.isWorking { ProgressView() }
+                    } label: {
+                        Text("edupage.continue")
+                    }
+                }
+                .disabled(model.isWorking)
+            } footer: {
+                Text("edupage.groups.footer")
+            }
+        }
+        .navigationTitle(Text(verbatim: model.steps.flow.selection?.className ?? ""))
+    }
+}
+
+private struct EduPageWeekPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+    @State private var week = 1
+
+    var body: some View {
+        Form {
+            Section {
+                Picker(selection: $week) {
+                    ForEach(Array(model.steps.flow.weekNames.enumerated()), id: \.offset) { Text(verbatim: $0.element).tag($0.offset + 1) }
+                } label: {
+                    Text("edupage.week.question")
+                }
+                .pickerStyle(.inline)
+            } header: {
+                Text("edupage.week.question")
+            } footer: {
+                Text("edupage.week.footer")
+            }
+            Section {
+                Button { model.change(from: page) { [today = model.today, week] in $0.chooseWeek(week, containing: today) } } label: {
+                    Text("edupage.continue")
+                }
+            }
+        }
+        .navigationTitle(Text("edupage.week.title"))
+    }
+}
+
+// MARK: - Preview
+
+private struct EduPagePreviewPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+    let onFinish: (EduPageFinish) -> Void
+    @Environment(AppModel.self) private var app
+    @Environment(EduPageSync.self) private var sync
+    @State private var confirmingReplace = false
+    @State private var isConnecting = false
+
+    private var snapshot: SchoolSnapshot? { model.preview?.snapshot }
+    private var replaceTarget: Timetable? {
+        // Replacing the connection's own timetable is a plain refresh: Add does that.
+        guard let active = app.activeTimetable, let snapshot,
+              active.id != SchoolSyncPlanner.timetableID(source: snapshot.source, scope: snapshot.scope) else { return nil }
+        return active
+    }
+
+    private var canAdd: Bool {
+        guard let database = app.database else { return false }
+        if let snapshot, database.timetables.contains(where: {
+            !$0.isDeleted && $0.id == SchoolSyncPlanner.timetableID(source: snapshot.source, scope: snapshot.scope)
+        }) { return true }
+        return TimetableManagement.canAdd(to: database, limit: app.entitlements.limit(.maxTimetables))
+    }
+
+    var body: some View {
+        Form {
+            if let preview = model.preview { summary(preview) }
+            if !model.steps.isSignedIn {
+                Section {
+                    Button { model.change(from: page) { $0.startSignIn() } } label: {
+                        Label { EduPageBetaLabel("edupage.preview.signIn") } icon: { Image(systemName: "person.badge.key") }
+                    }
+                } footer: {
+                    Text("edupage.preview.signIn.footer")
+                }
+            }
+        }
+        .overlay { if model.preview == nil && model.isWorking { ProgressView().controlSize(.large) } }
+        .safeAreaInset(edge: .bottom) { actions }
+        .navigationTitle(Text("edupage.preview.title"))
+        .task {
+            guard model.preview == nil else { return }
+            model.run(from: page) { [model] in model.preview = try await $0.preview(today: model.today) }
+        }
+        .alert(Text(verbatim: replaceText("share.preview.replace.title")), isPresented: $confirmingReplace) {
+            Button(role: .destructive) { connect(replacing: replaceTarget?.id) } label: { Text("share.preview.replace.confirm") }
+            Button(role: .cancel) { } label: { Text("editor.common.cancel") }
+        } message: {
+            Text(verbatim: replaceMessage)
+        }
+    }
+
+    @ViewBuilder private func summary(_ preview: EduPageConnecting.Preview) -> some View {
+        let snapshot = preview.snapshot
+        Section {
+            Text(verbatim: snapshot.name)
+                .font(.title2.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            if let host = model.steps.flow.school?.host {
+                LabeledContent { Text(verbatim: host) } label: { Text("calendarLink.connect.from") }
+            }
+            let groups = model.steps.flow.selection?.groups.values.sorted() ?? []
+            if !groups.isEmpty {
+                LabeledContent { Text(verbatim: groups.joined(separator: ", ")) } label: { Text("edupage.groups.title") }
+            }
+            row("share.preview.lessons", snapshot.timetable?.lessons.count, symbol: .time)
+            row("edupage.preview.changes", snapshot.changes?.items.count, symbol: .changed)
+            row("edupage.preview.grades", snapshot.grades?.items.count, symbol: .grade)
+            row("share.preview.tasks", snapshot.tasks?.items.count, symbol: .task)
+            row("share.preview.exams", snapshot.exams?.items.count, symbol: .exam)
+        } footer: {
+            Text("edupage.preview.footer")
+        }
+        let leftOut = preview.leftOut.unplaced + preview.leftOut.unsupportedWeeks + preview.leftOut.unreadableChanges + preview.leftOutSignedIn
+        if leftOut > 0 {
+            Section {
+                Label { Text(verbatim: count("edupage.preview.leftOut", leftOut)) } icon: { Image(AppSymbol.info) }
+            } header: {
+                Text("share.preview.attention")
+            }
+        }
+        if !snapshot.subjects.isEmpty {
+            Section {
+                ForEach(snapshot.subjects, id: \.externalID) { Text(verbatim: $0.name) }
+            } header: {
+                Text(verbatim: count("share.preview.subjects", snapshot.subjects.count))
+            }
+        }
+    }
+
+    @ViewBuilder private func row(_ key: String, _ value: Int?, symbol: AppSymbol) -> some View {
+        if let value, value > 0 {
+            Label { Text(verbatim: count(key, value)) } icon: { Image(symbol) }
+        }
+    }
+
+    private var actions: some View {
+        VStack(spacing: 10) {
+            Button { connect(replacing: nil) } label: {
+                Text("share.preview.add")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .onInkLabel()
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(snapshot == nil || !canAdd || app.isReadOnly || isConnecting)
+            if let target = replaceTarget {
+                Button(role: .destructive) { confirmingReplace = true } label: {
+                    Text(verbatim: app.renderer.format(key: "share.preview.replace", arguments: [.text(target.name)]))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .disabled(snapshot == nil || app.isReadOnly || isConnecting)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(.bar)
+    }
+
+    private func connect(replacing: Timetable.ID?) {
+        guard !isConnecting, let snapshot, let school = model.steps.flow.school, let selection = model.steps.flow.selection else { return }
+        isConnecting = true
+        Task {
+            var steps = model.steps
+            let login = steps.takeLogin()
+            model.steps = steps
+            let result = EduPageSync.Connected(school: school, selection: selection, account: steps.account, parts: steps.flow.parts,
+                                               snapshot: snapshot, session: await steps.session, login: login,
+                                               staySignedIn: model.staySignedIn)
+            if let key = await sync.connect(result, replacing: replacing) {
+                model.problemKey = key
+                isConnecting = false
+            } else {
+                onFinish(.connected)
+            }
+        }
+    }
+
+    private func count(_ key: String, _ value: Int) -> String {
+        app.renderer.format(key: key, arguments: [.integer(Int64(value))])
+    }
+
+    private var replaceMessage: String {
+        let message = replaceText("share.preview.replace.message")
+        guard let id = replaceTarget?.id, let database = app.database, let snapshot else { return message }
+        let impact = DatabaseMutation.schoolSyncReplaceImpact(snapshot, replacing: id, in: database)
+        return ([message]
+            + (impact.absences == 0 ? [] : [count("share.preview.replace.absences", impact.absences)])
+            + (impact.grades == 0 ? [] : [count("share.preview.replace.grades", impact.grades)])).joined(separator: "\n\n")
+    }
+
+    private func replaceText(_ key: String) -> String {
+        app.renderer.format(key: key, arguments: [.text(replaceTarget?.name ?? "")])
+    }
+}
+
+// MARK: - Sign-in
+
+private struct EduPageSignInPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+    @FocusState private var field: Field?
+
+    enum Field { case school, name, password }
+
+    var body: some View {
+        Form {
+            if model.steps.flow.school == nil {
+                Section {
+                    HStack(spacing: 2) {
+                        TextField(text: $model.steps.flow.schoolInput, prompt: Text("edupage.school.prompt")) { Text("edupage.school.field") }
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .keyboardType(.URL)
+                            .focused($field, equals: .school)
+                        Text(verbatim: ".edupage.org").foregroundStyle(.secondary).accessibilityHidden(true)
+                    }
+                } header: {
+                    Text("edupage.school.header")
+                }
+            }
+            Section {
+                TextField(text: $model.name, prompt: Text("edupage.signIn.name.prompt")) { Text("edupage.signIn.name") }
+                    .textContentType(.username)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .focused($field, equals: .name)
+                    .submitLabel(.next)
+                    .onSubmit { field = .password }
+                SecureField(text: $model.password, prompt: Text("edupage.signIn.password")) { Text("edupage.signIn.password") }
+                    .textContentType(.password)
+                    .focused($field, equals: .password)
+                    .submitLabel(.go)
+                    .onSubmit(signIn)
+                Toggle(isOn: $model.staySignedIn) { Text("edupage.signIn.stay") }
+            } header: {
+                EduPageBetaLabel(verbatim: model.steps.flow.school?.host ?? "EduPage")
+            } footer: {
+                Text(model.staySignedIn ? "edupage.signIn.stay.footer" : "edupage.signIn.footer")
+            }
+            Section {
+                Button(action: signIn) {
+                    LabeledContent {
+                        if model.isWorking { ProgressView() }
+                    } label: {
+                        Text("edupage.signIn.button")
+                    }
+                }
+                .disabled(model.isWorking || model.name.isEmpty || model.password.isEmpty)
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("edupage.signIn.beta.footer")
+                    Text("edupage.notAffiliated")
+                }
+            }
+        }
+        .navigationTitle(Text("edupage.signIn.title"))
+        .onAppear { field = model.steps.flow.school == nil ? .school : .name }
+    }
+
+    private func signIn() {
+        guard !model.isWorking, !model.name.isEmpty, !model.password.isEmpty else { return }
+        let name = model.name.trimmingCharacters(in: .whitespaces), password = EduPageSecret(model.password)
+        model.password = ""   // S10: the field never keeps it
+        field = nil
+        model.run(from: page) { try await $0.signIn(name: name, password: password) }
+    }
+}
+
+private struct EduPageSecondFactorPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+    let factor: EduPageSignIn.SecondFactor
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        Form {
+            if !factor.deviceNames.isEmpty {
+                Section {
+                    Label {
+                        Text(verbatim: app.renderer.format(key: "edupage.twoFactor.app", arguments: [.text(app.formatter.list(factor.deviceNames))]))
+                            .fixedSize(horizontal: false, vertical: true)
+                    } icon: {
+                        if model.isWorking && !model.emailCodeSent { ProgressView() } else { Image(systemName: "iphone") }
+                    }
+                } footer: {
+                    Text("edupage.twoFactor.app.footer")
+                }
+            }
+            Section {
+                if model.emailCodeSent {
+                    TextField(text: $model.code, prompt: Text(verbatim: "123456")) { Text("edupage.twoFactor.code") }
+                        .textContentType(.oneTimeCode)
+                        .keyboardType(.numberPad)
+                    Button {
+                        let code = model.code
+                        model.code = ""
+                        model.run(from: page) { try await $0.confirm(code: code) }
+                    } label: {
+                        Text("edupage.twoFactor.confirm")
+                    }
+                    .disabled(model.code.isEmpty || model.isWorking)
+                } else {
+                    Button {
+                        model.run(from: page) { [model] in
+                            if try await $0.sendEmailCode() != nil {
+                                model.problemKey = "edupage.twoFactor.wait"   // EduPage asks to wait: the user taps again later
+                            } else {
+                                model.emailCodeSent = true
+                            }
+                        }
+                    } label: {
+                        Text("edupage.twoFactor.email")
+                    }
+                    .disabled(model.isWorking && model.emailCodeSent)
+                }
+            } footer: {
+                if let email = factor.email {
+                    Text(verbatim: app.renderer.format(key: "edupage.twoFactor.email.footer", arguments: [.text(email)]))
+                }
+            }
+        }
+        .navigationTitle(Text("edupage.twoFactor.title"))
+        .task(id: factor) {
+            // Waits for the confirmation in the EduPage app while this page is open (every 3 s, at most 5 minutes).
+            guard !factor.deviceNames.isEmpty, !model.emailCodeSent else { return }
+            await model.run(from: page) { try await $0.waitForConfirmation() }.value
+        }
+    }
+}
+
+private struct EduPageAccountPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+
+    var body: some View {
+        List(model.steps.flow.accounts, id: \.self) { account in
+            Button {
+                model.run(from: page) { try await $0.chooseAccount(account) }
+            } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: [account.firstName, account.lastName].filter { !$0.isEmpty }.joined(separator: " "))
+                        .foregroundStyle(Color.primary)
+                    Text(verbatim: account.school.host).font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+            .disabled(model.isWorking)
+        }
+        .navigationTitle(Text("edupage.account.title"))
+    }
+}
+
+private struct EduPagePartsPage: View {
+    @Bindable var model: EduPageConnectModel
+    let page: EduPageFlow.Step?
+
+    var body: some View {
+        Form {
+            Section {
+                EduPagePartToggles(parts: $model.steps.flow.parts, signedIn: true, isParent: model.steps.isParent)
+            } header: {
+                EduPageBetaLabel("edupage.parts.title")
+            } footer: {
+                Text(model.steps.isParent ? "edupage.parts.parent.footer" : "edupage.parts.footer")
+            }
+            Section {
+                Button {
+                    model.run(from: page) { [today = model.today] in try await $0.confirmParts(today: today) }
+                } label: {
+                    LabeledContent {
+                        if model.isWorking { ProgressView() }
+                    } label: {
+                        Text("edupage.continue")
+                    }
+                }
+                .disabled(model.isWorking)
+            }
+        }
+        .navigationTitle(Text("edupage.parts.title"))
+    }
+}
+
+// MARK: - Shared pieces
+
+/// Timetable (always), Changes, Grades, Homework, Tests and exams; the signed-in ones only with an account (parents: not yet).
+struct EduPagePartToggles: View {
+    @Binding var parts: Set<EduPageFlow.Part>
+    let signedIn: Bool
+    let isParent: Bool
+
+    var body: some View {
+        ForEach(EduPageFlow.Part.allCases, id: \.self) { part in
+            Toggle(isOn: Binding(get: { part == .timetable || parts.contains(part) },
+                                 set: { on in if on { parts.insert(part) } else { parts.remove(part) } })) {
+                Label { Text(LocalizedStringKey(part.l10nKey)) } icon: { Image(Self.symbol(part)) }
+            }
+            .disabled(part == .timetable || (Self.needsSignIn(part) && (!signedIn || isParent)))
+        }
+    }
+
+    static func needsSignIn(_ part: EduPageFlow.Part) -> Bool { part == .grades || part == .homework || part == .exams }
+
+    static func symbol(_ part: EduPageFlow.Part) -> AppSymbol {
+        switch part {
+        case .timetable: .time
+        case .changes: .changed
+        case .grades: .grade
+        case .homework: .task
+        case .exams: .exam
+        }
+    }
+}
+
+/// A title with the small "Beta" mark: everything behind the sign-in has never met a real account (SCHOOL_SYNC SS-2).
+struct EduPageBetaLabel: View {
+    private let title: Text
+
+    init(_ key: LocalizedStringKey) { title = Text(key) }
+    init(verbatim: String) { title = Text(verbatim: verbatim) }
+
+    var body: some View {
+        HStack(spacing: 6) {
+            title
+            Text("edupage.beta")
+                .font(.caption2.weight(.semibold))
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Capsule().fill(Color.secondary.opacity(0.18)))
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+private struct PrivacyCover: ViewModifier {
+    @Environment(\.scenePhase) private var phase
+
+    func body(content: Content) -> some View {
+        content.overlay {
+            if phase != .active { Rectangle().fill(.background).ignoresSafeArea() }
+        }
+    }
+}
+
+extension View {
+    /// S21: hidden in the app switcher while the scene is not active.
+    func privacyCover() -> some View { modifier(PrivacyCover()) }
+}

@@ -656,6 +656,29 @@ if env_example.is_file():
 else:
     fail(".env.example missing")
 
+# --- transport security (research privacy/SECURITY_REQUIREMENTS S1, S4, S7; SCHOOL_SYNC §5) ---------------------------------
+# Only HTTPS with the system's normal certificate checks: no ATS exception in a plist, no cleartext on Android, no custom trust
+# or pinning code, no script bridge into a web view. EduPage bytes go only through the two EduPageWire types.
+SKIP = {".build", ".git", "node_modules", "DerivedData", "build"}
+def sources(*patterns):
+    for pattern in patterns:
+        for p in ROOT.rglob(pattern):
+            if not SKIP.intersection(p.relative_to(ROOT).parts):
+                yield p
+BANNED_CONFIG = ["NSAppTransportSecurity", "NSAllowsArbitraryLoads", "NSExceptionDomains", "cleartextTrafficPermitted=\"true\""]
+BANNED_CODE = ["SecTrustEvaluate", "serverTrust", "URLAuthenticationChallenge", "evaluateJavaScript", "WKScriptMessageHandler",
+               "addJavascriptInterface", "TrustManager", "HostnameVerifier"]
+hits = [f"{p.relative_to(ROOT)}: {word}" for p in sources("*.plist", "*.xml", "*.xcconfig", "*.yml") if p.is_file()
+        for word in BANNED_CONFIG if word in p.read_text(errors="ignore")]
+hits += [f"{p.relative_to(ROOT)}: {word}" for p in sources("*.swift", "*.kt", "*.java") if p.is_file()
+         for word in BANNED_CODE if word in p.read_text(errors="ignore")]
+check(not hits, "S1/S7: no ATS or cleartext exception, no trust or web-view script code", f"S1/S7 banned transport code: {hits}")
+wires = sorted(p.relative_to(ROOT).as_posix() for p in sources("*.swift") if p.is_file()
+               and re.search(r"(struct|class|actor)\s+\w+\s*:\s*[^{]*\bEduPageWire\b", p.read_text(errors="ignore"))
+               and "/Tests/" not in p.as_posix())
+check(wires == ["App/Sources/SchoolSync/EduPageURLSessionWire.swift", "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/EduPageFixtureWire.swift"],
+      "S4: EduPage requests leave only through EduPageURLSessionWire (and the DEBUG fixture)", f"S4: unexpected EduPageWire types: {wires}")
+
 # --- workflow ---------------------------------------------------------------------------------------------
 wf = yaml.safe_load((ROOT / ".github/workflows/ios.yml").read_text())
 ok("ios.yml parses; jobs: " + ", ".join(wf["jobs"]))
