@@ -1395,7 +1395,7 @@
     <string name="mais_signOut_keep" formatted="false">"Ponechať známky a termíny skúšok"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula zabudne prihlásenie v tomto zariadení. Známky a termíny skúšok z MAIS môžu zostať, bez aktualizácií, alebo sa zmažú. Vaše predmety zostanú."</string>
     <string name="mais_signOut_title" formatted="false">"Odhlásiť sa z MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula uchováva prihlásenie len v kľúčenke tohto zariadenia. Keď ho MAIS ukončí, prihlásite sa znova."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula uchováva prihlásenie zašifrované len v tomto zariadení. Keď ho MAIS ukončí, prihlásite sa znova."</string>
     <string name="mais_stay_off_footer" formatted="false">"Vypnuté: po zavretí Tabuly sa prihlásite znova."</string>
     <string name="mais_step_faculty" formatted="false">"Fakulta"</string>
     <string name="mais_step_groups" formatted="false">"Skupiny"</string>

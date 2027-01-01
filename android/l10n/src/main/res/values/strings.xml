@@ -1295,7 +1295,7 @@
     <string name="mais_signOut_keep" formatted="false">"Keep Grades and Exam Dates"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula forgets the sign-in on this device. Grades and exam dates from MAIS can stay, no longer updated, or be deleted. Your subjects stay."</string>
     <string name="mais_signOut_title" formatted="false">"Sign out of MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula keeps the sign-in in the keychain of this device only. When MAIS ends it, you sign in again."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula keeps the sign-in encrypted on this device only. When MAIS ends it, you sign in again."</string>
     <string name="mais_stay_off_footer" formatted="false">"Off: you sign in again after Tabula is closed."</string>
     <string name="mais_step_faculty" formatted="false">"Faculty"</string>
     <string name="mais_step_groups" formatted="false">"Groups"</string>

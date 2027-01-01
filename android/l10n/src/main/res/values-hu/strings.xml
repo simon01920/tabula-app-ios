@@ -1295,7 +1295,7 @@
     <string name="mais_signOut_keep" formatted="false">"Jegyek és vizsgaidőpontok megtartása"</string>
     <string name="mais_signOut_message" formatted="false">"A Tabula elfelejti a bejelentkezést ezen az eszközön. A MAIS-ból származó jegyek és vizsgaidőpontok megmaradhatnak frissítés nélkül, vagy törölhetők. A tantárgyaid megmaradnak."</string>
     <string name="mais_signOut_title" formatted="false">"Kijelentkezel a MAIS-ból?"</string>
-    <string name="mais_stay_footer" formatted="false">"A Tabula a bejelentkezést csak ennek az eszköznek a kulcstartójában őrzi. Ha a MAIS lezárja, újra be kell jelentkezned."</string>
+    <string name="mais_stay_footer" formatted="false">"A Tabula a bejelentkezést titkosítva, csak ezen az eszközön őrzi. Ha a MAIS lezárja, újra be kell jelentkezned."</string>
     <string name="mais_stay_off_footer" formatted="false">"Kikapcsolva: a Tabula bezárása után újra be kell jelentkezned."</string>
     <string name="mais_step_faculty" formatted="false">"Kar"</string>
     <string name="mais_step_groups" formatted="false">"Csoportok"</string>

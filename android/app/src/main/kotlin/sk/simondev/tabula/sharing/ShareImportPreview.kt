@@ -132,13 +132,13 @@ fun AddOrReplaceBar(target: Timetable?, canAdd: Boolean, isReady: Boolean, add: 
 
 /** The question before "Replace “…”", plus a full sentence when recorded [absences] or [grades] go with the replaced timetable. */
 @Composable
-fun ReplaceTimetableAlert(name: String, isPresented: Boolean, onDismiss: () -> Unit, absences: Int, grades: Int, replace: () -> Unit) {
+fun ReplaceTimetableAlert(name: String, isPresented: Boolean, onDismiss: () -> Unit, absences: Int, grades: Int, more: String? = null, replace: () -> Unit) {
     val renderer = appModel.renderer
     Alert(
         renderer.format("share.preview.replace.title", name), isPresented, onDismiss,
         listOfNotNull(
             renderer.format("share.preview.replace.message", name), if (absences > 0) renderer.format("share.preview.replace.absences", absences) else null,
-            if (grades > 0) renderer.format("share.preview.replace.grades", grades) else null,
+            if (grades > 0) renderer.format("share.preview.replace.grades", grades) else null, more,
         ).joinToString("\n\n"),
         listOf(
             AlertAction(l10n("share.preview.replace.confirm"), AlertAction.Role.Destructive, onClick = replace),

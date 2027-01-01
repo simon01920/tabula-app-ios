@@ -85,7 +85,7 @@ private fun route(id: String, view: @Composable (Context) -> Unit) = AppRoute(id
 private fun connection(state: String, view: @Composable (Context) -> Unit) =
     AppRoute("settings.school-connection-$state", RoutePlacement.TabRoot(AppTab.settings)) { view(LocalContext.current) }
 
-val debugRoutes: List<AppRoute> = eduPageRoutes + listOf(
+val debugRoutes: List<AppRoute> = eduPageRoutes + maisRoutes + listOf(
     AppRoute("export.preview", RoutePlacement.Sheet(AppTab.timetable)) { ExportPreviewRoute() },
     route("import.processing") { context -> PhotoImportView(initial = { ImportFixtures.model(context, Stage.Processing, ImportStep.finding) }) },
     route("import.review") { context -> PhotoImportView(initial = { ImportFixtures.model(context, Stage.Review, startsAtGrid = true) }) },

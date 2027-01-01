@@ -1395,7 +1395,7 @@
     <string name="mais_signOut_keep" formatted="false">"Zachowaj oceny i terminy egzaminów"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula zapomni logowanie na tym urządzeniu. Oceny i terminy egzaminów z MAIS mogą zostać, bez aktualizacji, albo zostać usunięte. Twoje przedmioty zostają."</string>
     <string name="mais_signOut_title" formatted="false">"Wylogować z MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula przechowuje logowanie tylko w pęku kluczy tego urządzenia. Gdy MAIS je zakończy, zalogujesz się ponownie."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula przechowuje logowanie zaszyfrowane tylko na tym urządzeniu. Gdy MAIS je zakończy, zalogujesz się ponownie."</string>
     <string name="mais_stay_off_footer" formatted="false">"Wyłączone: po zamknięciu Tabuli zalogujesz się ponownie."</string>
     <string name="mais_step_faculty" formatted="false">"Wydział"</string>
     <string name="mais_step_groups" formatted="false">"Grupy"</string>

@@ -1345,7 +1345,7 @@
     <string name="mais_signOut_keep" formatted="false">"Păstrează notele și datele de examen"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula uită autentificarea pe acest dispozitiv. Notele și datele de examen din MAIS pot rămâne, fără actualizări, sau pot fi șterse. Materiile tale rămân."</string>
     <string name="mais_signOut_title" formatted="false">"Te deconectezi din MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula păstrează autentificarea doar în breloc (Keychain) pe acest dispozitiv. Când MAIS o încheie, te autentifici din nou."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula păstrează autentificarea criptată doar pe acest dispozitiv. Când MAIS o încheie, te autentifici din nou."</string>
     <string name="mais_stay_off_footer" formatted="false">"Dezactivat: te autentifici din nou după ce Tabula este închisă."</string>
     <string name="mais_step_faculty" formatted="false">"Facultate"</string>
     <string name="mais_step_groups" formatted="false">"Grupe"</string>

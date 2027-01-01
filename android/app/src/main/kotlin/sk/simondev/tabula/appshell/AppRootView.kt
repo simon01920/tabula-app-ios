@@ -88,6 +88,10 @@ fun AppRootView(launchRoute: LaunchRoute) {
             val pending by edupage.pending.collectAsStateWithLifecycle()
             MuchSmallerAnswerAlert(l10n("edupage.suspicious.title"), pending != null, edupage::dismissPending) { edupage.applyPending() }
         }
+        LocalServices.current.mais.let { mais ->
+            val pending by mais.pending.collectAsStateWithLifecycle()
+            MuchSmallerAnswerAlert(l10n("mais.suspicious.title"), pending != null, mais::dismissPending) { mais.applyPending() }
+        }
     }
 }
 

@@ -1245,7 +1245,7 @@
     <string name="mais_signOut_keep" formatted="false">"保留成绩和考试安排"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula 会忘记此设备上的登录状态。来自 MAIS 的成绩和考试安排可以保留（不再更新），也可以删除。你的科目会保留。"</string>
     <string name="mais_signOut_title" formatted="false">"退出 MAIS 登录？"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula 只在此设备的钥匙串中保留登录状态。MAIS 结束登录后，你需要重新登录。"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula 只在此设备上加密保存登录状态。MAIS 结束登录后，你需要重新登录。"</string>
     <string name="mais_stay_off_footer" formatted="false">"关闭：关闭 Tabula 后需要重新登录。"</string>
     <string name="mais_step_faculty" formatted="false">"学院"</string>
     <string name="mais_step_groups" formatted="false">"小组"</string>

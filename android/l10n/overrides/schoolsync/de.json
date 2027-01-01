@@ -5,5 +5,6 @@
   "calendarLink.guide.ismu.note": "Dieses System lehnt Anfragen, die nicht von einem Webbrowser kommen, eventuell ab. Wenn Tabula den Link nicht laden kann, öffne ihn im Browser, sichere die Datei und importiere sie mit „Kalenderdatei (.ics)“.",
   "import.calendar.link.footer": "Suche auf der Website deiner Schule nach einem iCal-, ICS- oder Abo-Link. Ein einmaliger Import behält den Link nicht; mit „Aktuell halten“ bleibt er auf diesem Gerät.",
   "settings.about.privacy.online": "Wenn du Ferien suchst, fragt Tabula die Termine bei zwei öffentlichen Diensten ab und sendet nur Land, Sprache und Zeitraum. Ein Kalenderlink wird nur geöffnet, wenn du ihn eingibst oder aktuell hältst; ein behaltener Link bleibt auf diesem Gerät, nie in Backups.",
-  "edupage.signIn.stay.footer": "Tabula speichert deinen Namen und dein Passwort nur verschlüsselt auf diesem Gerät, um dich erneut anzumelden, wenn EduPage dich abmeldet. Sie werden nie anderswohin gesendet."
+  "edupage.signIn.stay.footer": "Tabula speichert deinen Namen und dein Passwort nur verschlüsselt auf diesem Gerät, um dich erneut anzumelden, wenn EduPage dich abmeldet. Sie werden nie anderswohin gesendet.",
+  "mais.stay.footer": "Tabula behält die Anmeldung verschlüsselt nur auf diesem Gerät. Beendet MAIS sie, meldest du dich erneut an."
 }

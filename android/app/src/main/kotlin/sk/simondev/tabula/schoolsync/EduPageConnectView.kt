@@ -94,7 +94,7 @@ fun EduPageConnectView(
 
 /** S21: no screenshot, no screen recording and an empty card in the list of recent apps. Seed runs are made for screenshots. */
 @Composable
-private fun HiddenFromScreenshots() {
+internal fun HiddenFromScreenshots() {
     if (appModel.environment.seed != null) return
     val window = LocalActivity.current?.window ?: return
     DisposableEffect(window) {
@@ -441,7 +441,7 @@ private fun PartsPage(model: EduPageConnectModel, page: Step?, bar: Bar) {
 
 /** The one main action of a page, in the bottom bar (above the keyboard when it is open); a spinner shows inside while the step runs. */
 @Composable
-private fun MainAction(title: String, isWorking: Boolean, isEnabled: Boolean = true, action: () -> Unit) = Box(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+internal fun MainAction(title: String, isWorking: Boolean, isEnabled: Boolean = true, action: () -> Unit) = Box(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
     Button(action, Modifier.fillMaxWidth().heightIn(min = 50.dp), ButtonStyle.BorderedProminent, enabled = isEnabled && !isWorking) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (isWorking) ProgressView()

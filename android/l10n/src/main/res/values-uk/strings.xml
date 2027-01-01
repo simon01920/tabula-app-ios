@@ -1395,7 +1395,7 @@
     <string name="mais_signOut_keep" formatted="false">"Залишити оцінки й терміни іспитів"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula забуде вхід на цьому пристрої. Оцінки й терміни іспитів з MAIS можуть залишитися, без оновлень, або бути видалені. Ваші предмети залишаються."</string>
     <string name="mais_signOut_title" formatted="false">"Вийти з MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula зберігає вхід лише в в’язці ключів цього пристрою. Коли MAIS його завершить, ви входите знову."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula зберігає вхід зашифрованим лише на цьому пристрої. Коли MAIS його завершить, ви входите знову."</string>
     <string name="mais_stay_off_footer" formatted="false">"Вимкнено: після закриття Tabula ви входите знову."</string>
     <string name="mais_step_faculty" formatted="false">"Факультет"</string>
     <string name="mais_step_groups" formatted="false">"Групи"</string>

@@ -1295,7 +1295,7 @@
     <string name="mais_signOut_keep" formatted="false">"Garder notes et dates d’examen"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula oublie la connexion sur cet appareil. Les notes et dates d’examen de MAIS peuvent rester, sans mise à jour, ou être supprimées. Vos matières restent."</string>
     <string name="mais_signOut_title" formatted="false">"Se déconnecter de MAIS ?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula garde la connexion uniquement dans le trousseau de cet appareil. Quand MAIS y met fin, vous vous reconnectez."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula garde la connexion chiffrée uniquement sur cet appareil. Quand MAIS y met fin, vous vous reconnectez."</string>
     <string name="mais_stay_off_footer" formatted="false">"Désactivé : vous vous reconnectez après la fermeture de Tabula."</string>
     <string name="mais_step_faculty" formatted="false">"Faculté"</string>
     <string name="mais_step_groups" formatted="false">"Groupes"</string>

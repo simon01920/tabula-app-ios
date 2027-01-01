@@ -161,6 +161,9 @@ fun CalendarLinkGuideView() {
     val found = remember(isSearching, chosen, query) {
         (if (isSearching) CalendarLinkGuide.Country.entries else listOf(chosen)).map { it to CalendarLinkGuide.universities(it, query) }.filter { it.second.isNotEmpty() }
     }
+    // Universities Tabula connects to itself: the row opens that connection with the university chosen.
+    val direct = remember(isSearching, chosen, query) { (if (isSearching) CalendarLinkGuide.Country.entries else listOf(chosen)).flatMap { CalendarLinkGuide.connectors(it, query) } }
+    val directHeader = l10n("mais.guide.header")
     fun name(of: CalendarLinkGuide.Country) = Locale.Builder().setRegion(of.regionCode).build().getDisplayCountry(locale)
     val prompt = l10n("calendarLink.guide.search")
     val countryLabel = l10n("holidays.country")
@@ -175,6 +178,9 @@ fun CalendarLinkGuideView() {
                     ) { name(it) }
                 }
             }
+            rows(direct, { "mais|" + it.university.id }, header = directHeader) { connector ->
+                NavigationLink({ MAISConnectionView(connector.university) }) { UniversityRow(connector.university) }
+            }
             for ((group, universities) in found) rows(universities, { it.id }, header = if (isSearching) name(group) else null) { university ->
                 NavigationLink({ CalendarLinkGuideDetail(university.guide) }) {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -183,7 +189,7 @@ fun CalendarLinkGuideView() {
                     }
                 }
             }
-            if (found.isEmpty()) item("none") { NoSearchResults(query) }
+            if (found.isEmpty() && direct.isEmpty()) item("none") { NoSearchResults(query) }
         }
     }
 }
@@ -232,6 +238,7 @@ fun SettingsSchoolConnectionView() {
     var confirmingRemove by remember { mutableStateOf(false) }
     var problemKey by remember { mutableStateOf<String?>(null) }
     val edupage by LocalServices.current.edupage.connection.collectAsStateWithLifecycle()
+    val mais by LocalServices.current.mais.connection.collectAsStateWithLifecycle()
     var connectingEduPage by remember { mutableStateOf(false) }
     var importingPhoto by remember { mutableStateOf(false) }
     fun remove(deleteLessons: Boolean) { scope.launch { problemKey = sync.remove(deleteLessons) } }
@@ -248,6 +255,9 @@ fun SettingsSchoolConnectionView() {
                     else NavigationLink({ EduPageConnectionView() }) {
                         LabeledContent({ Label(school.school.host, "graduationcap") }) { Text(school.selection.className, color = Color.secondary) }
                     }
+                }
+                Section(l10n("mais.name"), if (mais.isEmpty) l10n("mais.settings.empty.footer") else null) {
+                    NavigationLink({ MAISConnectionView() }) { Label(mais.university?.name ?: l10n("mais.settings.connect"), "building.columns") }
                 }
                 Section(l10n("import.calendar.link"), l10n(if (current == null) "calendarLink.settings.empty.footer" else "calendarLink.settings.footer")) {
                     if (current != null) ConnectionRows(current, { scope.launch { refresh() } }, { replacingLink = true }) { confirmingRemove = true }
@@ -296,14 +306,23 @@ private fun ConnectionRows(connection: CalendarLinkConnection, onRefresh: () -> 
 /** Last Updated, what is wrong, paused, Refresh Now: the same for every connector. */
 @Composable
 internal fun ConnectionStateRows(lastSuccess: Instant?, problemKey: String?, failures: Int, isRefreshing: Boolean, onRefresh: () -> Unit) {
-    val model = appModel
-    if (lastSuccess != null) {
-        val day = model.formatter.contextualDate(model.calendarContext.localDate(of = lastSuccess), model.today)
-        LabeledContent(l10n("calendarLink.settings.updated"), model.renderer.format("calendarLink.settings.updatedAt", day, model.formatter.time(lastSuccess)))
-    }
+    LastUpdated(lastSuccess)
     if (problemKey != null) Label(l10n(problemKey), AppSymbol.warning, iconColor = Color.correction)
     if (failures >= CalendarLinkPolicy.maxFailures) Label(l10n("calendarLink.settings.paused"), AppSymbol.info)
-    val canRefresh = !isRefreshing && !model.isReadOnly
+    RefreshRow(isRefreshing, onRefresh)
+}
+
+@Composable
+internal fun LastUpdated(at: Instant?) {
+    val model = appModel
+    if (at == null) return
+    val day = model.formatter.contextualDate(model.calendarContext.localDate(of = at), model.today)
+    LabeledContent(l10n("calendarLink.settings.updated"), model.renderer.format("calendarLink.settings.updatedAt", day, model.formatter.time(at)))
+}
+
+@Composable
+internal fun RefreshRow(isRefreshing: Boolean, onRefresh: () -> Unit) {
+    val canRefresh = !isRefreshing && !appModel.isReadOnly
     TapRow(onRefresh, enabled = canRefresh) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
             Label(l10n("calendarLink.settings.refresh"), "arrow.clockwise", Modifier.weight(1f), color = if (canRefresh) Color.ink else Color.tertiary)

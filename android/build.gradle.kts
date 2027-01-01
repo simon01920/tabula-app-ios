@@ -49,12 +49,21 @@ abstract class PrivacyCheck : DefaultTask() {
             "openConnection|openStream\\(|URLConnection|\\w*Socket(Channel)?\\b|java\\.net\\.(URL\\b|http|\\*)|javax\\.net|okhttp|ktor|WebView|DownloadManager|" +
                 "HttpResponseCache|Cookie(Manager|Handler)|ANDROID_ID|android_id",
         )
+        // The sign-in page of a university (SECURITY_REQUIREMENTS S7): one file may show web pages, and nothing of ours may reach into them.
+        val webPages = Regex("WebView|CookieManager")
+        val reachesIn = Regex(
+            "addJavascriptInterface|evaluateJavascript|[jJ]ava[sS]cript:|addWebMessageListener|postWebMessage|createWebMessageChannel|WebViewCompat|DocumentStart|" +
+                "onReceivedSslError|SslErrorHandler|onReceivedHttpAuthRequest|onReceivedClientCertRequest|setWebContentsDebuggingEnabled|WebChromeClient|DownloadListener|" +
+                "load(Data|DataWithBaseURL)\\(|saveWebArchive|allowFileAccess\\w*\\s*=\\s*true|allowContentAccess\\s*=\\s*true|ThirdPartyCookies",
+        )
         // Texts and characters are kept, so that "https://" does not start a comment; a comment becomes its line breaks.
         val tokens = Regex("\"\"\"[\\s\\S]*?\"\"\"|\"(\\\\.|[^\"\\\\\\n])*\"|'(\\\\.|[^'\\\\\\n])+'|//[^\\n]*|/\\*[\\s\\S]*?\\*/")
         for (file in sources) if (!file.invariantSeparatorsPath.endsWith("/logic/src/main/kotlin/sk/simondev/tabula/logic/network/TabulaConnection.kt")) {
             val code = tokens.replace(file.readText()) { token -> if (token.value.startsWith("/")) token.value.filter { it == '\n' } else token.value }
             code.lines().forEachIndexed { index, line ->
-                if (forbidden.containsMatchIn(line)) problems += "${file.name}:${index + 1} goes round TabulaConnection or reads a device ID: ${line.trim()}"
+                val isSignInPage = file.name == "MAISSignInWebView.kt"
+                if (reachesIn.containsMatchIn(line)) problems += "${file.name}:${index + 1} reaches into a web page or weakens it: ${line.trim()}"
+                if (forbidden.containsMatchIn(if (isSignInPage) webPages.replace(line, "") else line)) problems += "${file.name}:${index + 1} goes round TabulaConnection or reads a device ID: ${line.trim()}"
             }
         }
         if (problems.isNotEmpty()) throw GradleException("privacyCheck (${manifest.get().asFile}):\n" + problems.joinToString("\n"))

@@ -1245,7 +1245,7 @@
     <string name="mais_signOut_keep" formatted="false">"成績と試験日程を残す"</string>
     <string name="mais_signOut_message" formatted="false">"Tabulaはこのデバイスのサインイン情報を削除します。MAISの成績と試験日程は、更新されない状態で残すか、削除できます。科目は残ります。"</string>
     <string name="mais_signOut_title" formatted="false">"MAISからサインアウトしますか？"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabulaはサインイン情報をこのデバイスのキーチェーンにのみ保持します。MAIS側で終了した場合は、もう一度サインインしてください。"</string>
+    <string name="mais_stay_footer" formatted="false">"Tabulaはサインイン情報を暗号化してこのデバイスにのみ保持します。MAIS側で終了した場合は、もう一度サインインしてください。"</string>
     <string name="mais_stay_off_footer" formatted="false">"オフ：Tabulaを閉じたあとは、もう一度サインインします。"</string>
     <string name="mais_step_faculty" formatted="false">"学部"</string>
     <string name="mais_step_groups" formatted="false">"グループ"</string>

@@ -1345,7 +1345,7 @@
     <string name="mais_signOut_keep" formatted="false">"Zadrži ocene i rokove za ispite"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula zaboravlja prijavu na ovom uređaju. Ocene i rokovi za ispite iz MAIS-a mogu ostati, bez ažuriranja, ili biti obrisani. Vaši predmeti ostaju."</string>
     <string name="mais_signOut_title" formatted="false">"Odjaviti se iz MAIS-a?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula čuva prijavu samo u privezku ključeva ovog uređaja. Kada je MAIS okonča, prijavljujete se ponovo."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula čuva prijavu šifrovanu samo na ovom uređaju. Kada je MAIS okonča, prijavljujete se ponovo."</string>
     <string name="mais_stay_off_footer" formatted="false">"Isključeno: nakon zatvaranja Tabula prijavljujete se ponovo."</string>
     <string name="mais_step_faculty" formatted="false">"Fakultet"</string>
     <string name="mais_step_groups" formatted="false">"Grupe"</string>

@@ -15,6 +15,7 @@ android.permission.USE_FULL_SCREEN_INTENT
 android.permission.VIBRATE
 android.permission.WAKE_LOCK
 android.support.FILE_PROVIDER_PATHS
+android.webkit.WebView.MetricsOptOut
 androidx.camera.core.impl.MetadataHolderService
 androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER
 androidx.core.content.FileProvider

@@ -5,5 +5,6 @@
   "calendarLink.guide.ismu.note": "Ten system może odrzucać żądania, które nie pochodzą z przeglądarki. Jeśli Tabula nie wczyta linku, otwórz go w przeglądarce, zapisz plik i zaimportuj go przez Plik kalendarza (.ics).",
   "import.calendar.link.footer": "Poszukaj na stronie szkoły linku iCal, ICS lub linku subskrypcji. Jednorazowy import nie zachowuje linku; z opcją Aktualizuj na bieżąco zostaje on na tym urządzeniu.",
   "settings.about.privacy.online": "Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz lub aktualizujesz na bieżąco; zachowany link zostaje na tym urządzeniu, nigdy w kopiach zapasowych.",
-  "edupage.signIn.stay.footer": "Tabula przechowuje Twoją nazwę użytkownika i hasło wyłącznie na tym urządzeniu, w postaci zaszyfrowanej, aby zalogować Cię ponownie, gdy EduPage Cię wyloguje. Nigdy nie są wysyłane nigdzie indziej."
+  "edupage.signIn.stay.footer": "Tabula przechowuje Twoją nazwę użytkownika i hasło wyłącznie na tym urządzeniu, w postaci zaszyfrowanej, aby zalogować Cię ponownie, gdy EduPage Cię wyloguje. Nigdy nie są wysyłane nigdzie indziej.",
+  "mais.stay.footer": "Tabula przechowuje logowanie zaszyfrowane tylko na tym urządzeniu. Gdy MAIS je zakończy, zalogujesz się ponownie."
 }

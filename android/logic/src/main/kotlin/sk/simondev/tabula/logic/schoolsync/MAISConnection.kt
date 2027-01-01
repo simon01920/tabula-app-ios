@@ -22,6 +22,8 @@ import sk.simondev.tabula.core.sync.TabulaSHA256
  */
 data class MAISConnection(val timetable: TimetablePart? = null, val student: StudentPart? = null) : JSONEncodable {
     val isEmpty: Boolean get() = timetable == null && student == null
+    /** The one to name in Settings. */
+    val university: MAISUniversity? get() = timetable?.university ?: student?.university
 
     /** When a part refreshes by itself: as calendar links and EduPage (CALENDAR_LINKS §3, SCHOOL_SYNC §5). */
     data class Status(val lastSuccess: Instant?, val lastAttempt: Instant? = lastSuccess, val failures: Int = 0, val problem: MAISProblem? = null) : JSONEncodable {

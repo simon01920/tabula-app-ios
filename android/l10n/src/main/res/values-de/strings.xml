@@ -1295,7 +1295,7 @@
     <string name="mais_signOut_keep" formatted="false">"Noten und Prüfungstermine behalten"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula vergisst die Anmeldung auf diesem Gerät. Noten und Prüfungstermine aus MAIS können bleiben, ohne Aktualisierung, oder gelöscht werden. Deine Fächer bleiben."</string>
     <string name="mais_signOut_title" formatted="false">"Von MAIS abmelden?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula behält die Anmeldung nur im Schlüsselbund dieses Geräts. Beendet MAIS sie, meldest du dich erneut an."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula behält die Anmeldung verschlüsselt nur auf diesem Gerät. Beendet MAIS sie, meldest du dich erneut an."</string>
     <string name="mais_stay_off_footer" formatted="false">"Aus: Nach dem Schließen von Tabula meldest du dich erneut an."</string>
     <string name="mais_step_faculty" formatted="false">"Fakultät"</string>
     <string name="mais_step_groups" formatted="false">"Gruppen"</string>

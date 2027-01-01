@@ -21,6 +21,9 @@ import sk.simondev.tabula.logic.schoolsync.EduPageConnection
 import sk.simondev.tabula.logic.schoolsync.EduPageFixtureWire
 import sk.simondev.tabula.logic.schoolsync.EduPageHttpsWire
 import sk.simondev.tabula.logic.schoolsync.EduPageSync
+import sk.simondev.tabula.logic.schoolsync.MAISConnection
+import sk.simondev.tabula.logic.schoolsync.MAISFixtureWire
+import sk.simondev.tabula.logic.schoolsync.MAISSync
 import sk.simondev.tabula.logic.schoolsync.MemoryKeys
 import sk.simondev.tabula.logic.schoolsync.SchoolConnectionStore
 import sk.simondev.tabula.logic.schoolsync.SchoolSyncHost
@@ -93,6 +96,12 @@ private fun scope() = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediat
 
 fun calendarLinkSync(context: Context, model: AppModel, isAppActive: () -> Boolean) =
     CalendarLinkSync(ModelHost(model, isAppActive), store(context, model, "calendar-link", CalendarLinkConnection), scope())
+
+/** Seed runs (debug builds only) talk to the made-up university, never to a real one. */
+fun maisSync(context: Context, model: AppModel, isAppActive: () -> Boolean) = MAISSync(
+    ModelHost(model, isAppActive), store(context, model, "mais", MAISConnection), scope(),
+    if (BuildConfig.DEBUG && model.environment.seed != null) MAISFixtureWire(model.today) else EduPageHttpsWire(),   // the same bytes-only wire (S3)
+)
 
 /** Seed runs (debug builds only) talk to the made-up school, never to a real one. */
 fun eduPageSync(context: Context, model: AppModel, isAppActive: () -> Boolean) = EduPageSync(
