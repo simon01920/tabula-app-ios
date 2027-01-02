@@ -379,3 +379,9 @@ the rest come next time). Slovak "many" (`Ďalšej %lld známky…`) is only use
 (`sr-Latn` derived), all `needs_review`. Slovak and Czech first (polite, gender-neutral: "termíny skúšok, ktoré máte zapísané").
 Polish and Romanian keep bracketed endings ("zapisany(-a)", "înscris(ă)"); rephrase if the reviewer prefers. Longest in de, pl, ro,
 uk, sr: `mais.signOut.message`, `mais.how.signIn`, `mais.error.save` and the Sign Out dialog buttons.
+
+### Slovak and Czech pass over the school connection texts (2027-01-02)
+Values only, state stays `needs_review`: 71 Slovak and 68 Czech string units in `edupage.*`, `mais.*`, `ais.*`, `calendarLink.*`,
+`schoolSync.*`, `import.calendar.single.*` and `share.preview.exams` / `share.preview.replace.message` rewritten by the model for
+natural wording, one term per thing and gender-neutral "vy" sentences. Terms: `docs/localization/GLOSSARY_SCHOOL.md`.
+Still model-authored, not native-checked: the owner reviews Slovak first.

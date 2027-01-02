@@ -7022,7 +7022,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlaste se správným účtem nebo připojte nové studium jako nový rozvrh."
+            "value" : "Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlaste se správným účtem nebo propojte nové studium jako nový rozvrh."
           }
         },
         "de" : {
@@ -7070,7 +7070,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toto prihlásenie patrí inej osobe alebo inému štúdiu, než má toto prepojenie. Nič sa neimportovalo. Prihláste sa správnym účtom alebo pripojte nové štúdium ako nový rozvrh."
+            "value" : "Toto prihlásenie patrí inej osobe alebo inému štúdiu, než má toto prepojenie. Nič sa neimportovalo. Prihláste sa správnym účtom alebo prepojte nové štúdium ako nový rozvrh."
           }
         },
         "sr" : {
@@ -7106,7 +7106,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beta: Tabula vznikla podle toho, jak tyto systémy podle dostupných informací odpovídají. Když odpověď nedokáže přečíst, nic nezmění a nabídne hlášení jen s názvy polí."
+            "value" : "Beta: Tabula vychází z toho, co je známo o odpovědích těchto systémů. Když odpověď nedokáže přečíst, nic nezmění a nabídne hlášení jen s názvy polí."
           }
         },
         "de" : {
@@ -7154,7 +7154,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beta: Tabula vznikla podľa toho, ako tieto systémy podľa dostupných informácií odpovedajú. Keď odpoveď nevie prečítať, nič nezmení a ponúkne hlásenie iba s názvami polí."
+            "value" : "Beta: Tabula vychádza z toho, čo je známe o odpovediach týchto systémov. Keď odpoveď nevie prečítať, nič nezmení a ponúkne hlásenie iba s názvami polí."
           }
         },
         "sr" : {
@@ -7274,7 +7274,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula jen čte: nikdy vás nepřihlásí na zkoušku ani neodhlásí a nic neodesílá. Univerzity se ptá nejvýš 40krát za minutu a rozvrh čte nejvýš jednou za 15 minut."
+            "value" : "Tabula jen čte: nikdy vás nepřihlásí na zkoušku ani z ní neodhlásí a nic neodesílá. Univerzity se ptá nejvýš 40krát za minutu a rozvrh čte nejvýš jednou za 15 minut."
           }
         },
         "de" : {
@@ -7322,7 +7322,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula iba číta: nikdy vás neprihlási na skúšku ani neodhlási a nič neodosiela. Univerzity sa pýta najviac 40-krát za minútu a rozvrh číta najviac raz za 15 minút."
+            "value" : "Tabula iba číta: nikdy vás neprihlási na skúšku ani z nej neodhlási a nič neodosiela. Univerzity sa pýta najviac 40-krát za minútu a rozvrh číta najviac raz za 15 minút."
           }
         },
         "sr" : {
@@ -7358,7 +7358,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přihlašujete se na vlastní stránce univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen za běhu aplikace, nebo se zapnutým Zapamatovat přihlášení v klíčence tohoto iPhonu."
+            "value" : "Přihlašujete se přímo na stránce své univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen po dobu běhu aplikace nebo se zapnutou volbou Zapamatovat přihlášení v klíčence tohoto iPhonu."
           }
         },
         "de" : {
@@ -7406,7 +7406,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prihlasujete sa na stránke svojej univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová iba počas behu aplikácie alebo so zapnutým Zapamätať prihlásenie v kľúčenke tohto iPhonu."
+            "value" : "Prihlasujete sa priamo na stránke svojej univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová, len kým je Tabula spustená, alebo so zapnutou voľbou Zapamätať prihlásenie v kľúčenke tohto iPhonu."
           }
         },
         "sr" : {
@@ -7610,7 +7610,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Připojit nové studium"
+            "value" : "Propojit nové studium"
           }
         },
         "de" : {
@@ -7658,7 +7658,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pripojiť nové štúdium"
+            "value" : "Prepojiť nové štúdium"
           }
         },
         "sr" : {
@@ -8117,25 +8117,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld známky bez kreditů vynechány"
+                  "value" : "Vynechají se %lld známky bez kreditů"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld známky bez kreditů vynecháno"
+                  "value" : "Vynechá se %lld známky bez kreditů"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld známka bez kreditů vynechána"
+                  "value" : "Vynechá se %lld známka bez kreditů"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld známek bez kreditů vynecháno"
+                  "value" : "Vynechá se %lld známek bez kreditů"
                 }
               }
             }
@@ -8285,25 +8285,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld známky bez kreditov vynechané"
+                  "value" : "Vynechajú sa %lld známky bez kreditov"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld známky bez kreditov vynechanej"
+                  "value" : "Vynechá sa %lld známky bez kreditov"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld známka bez kreditov vynechaná"
+                  "value" : "Vynechá sa %lld známka bez kreditov"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld známok bez kreditov vynechaných"
+                  "value" : "Vynechá sa %lld známok bez kreditov"
                 }
               }
             }
@@ -9080,7 +9080,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Připojit vaši univerzitu"
+            "value" : "Propojit univerzitu"
           }
         },
         "de" : {
@@ -9128,7 +9128,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pripojiť univerzitu"
+            "value" : "Prepojiť univerzitu"
           }
         },
         "sr" : {
@@ -9500,7 +9500,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odhlásit a smazat hodiny, známky a termíny zkoušek"
+            "value" : "Odhlásit se a smazat hodiny, známky a termíny zkoušek"
           }
         },
         "de" : {
@@ -9548,7 +9548,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odhlásiť a vymazať hodiny, známky a termíny skúšok"
+            "value" : "Odhlásiť sa a vymazať hodiny, známky a termíny skúšok"
           }
         },
         "sr" : {
@@ -9584,7 +9584,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odhlásit a vše ponechat"
+            "value" : "Odhlásit se a vše ponechat"
           }
         },
         "de" : {
@@ -9632,7 +9632,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odhlásiť a všetko ponechať"
+            "value" : "Odhlásiť sa a všetko ponechať"
           }
         },
         "sr" : {
@@ -10340,7 +10340,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Není to jisté? Podívejte se do rozvrhu své univerzity. V novém semestru se Tabula zeptá znovu."
+            "value" : "Nevíte to přesně? Podívejte se do rozvrhu své univerzity. V novém semestru se Tabula zeptá znovu."
           }
         },
         "de" : {
@@ -10388,7 +10388,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nie ste si istí? Pozrite si rozvrh svojej univerzity. V novom semestri sa Tabula spýta znova."
+            "value" : "Neviete to presne? Pozrite si rozvrh svojej univerzity. V novom semestri sa Tabula spýta znova."
           }
         },
         "sr" : {
@@ -10508,7 +10508,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Některé hodiny jsou jen v lichých, nebo jen v sudých týdnech. Který týden je lichý?"
+            "value" : "Některé hodiny jsou jen v lichých nebo jen v sudých týdnech. Který týden je lichý?"
           }
         },
         "de" : {
@@ -17612,7 +17612,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stránka pomocníka"
+            "value" : "Stránka pomoci"
           }
         },
         "sr" : {
@@ -19573,6 +19573,258 @@
         }
       }
     },
+    "calendarLink.guide.uz.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Plan zajęć UZ (University of Zielona Góra).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete plan.uz.zgora.pl, zvolte „Plan grup“ a najděte svou skupinu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne plan.uz.zgora.pl, wähle „Plan grup“ und suche deine Gruppe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open plan.uz.zgora.pl, choose “Plan grup” and find your group."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez plan.uz.zgora.pl, choisissez « Plan grup » et trouvez votre groupe."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a plan.uz.zgora.pl oldalt, válaszd a „Plan grup” részt, és keresd meg a csoportodat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "plan.uz.zgora.pl を開き、「Plan grup」を選んで自分のグループを探します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz plan.uz.zgora.pl, wybierz „Plan grup” i znajdź swoją grupę."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide plan.uz.zgora.pl, alege „Plan grup” și găsește-ți grupa."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte plan.uz.zgora.pl, vyberte „Plan grup“ a nájdite svoju skupinu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите plan.uz.zgora.pl, изаберите „Plan grup” и пронађите своју групу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite plan.uz.zgora.pl, izaberite „Plan grup” i pronađite svoju grupu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте plan.uz.zgora.pl, виберіть «Plan grup» і знайдіть свою групу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开 plan.uz.zgora.pl，选择“Plan grup”，找到你的小组。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.uz.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Plan zajęć UZ (University of Zielona Góra).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete rozvrh své skupiny a klepněte na „Pobierz dane“."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne den Plan deiner Gruppe und tippe auf „Pobierz dane“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open your group's timetable and tap “Pobierz dane”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez le planning de votre groupe et touchez « Pobierz dane »."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a csoportod órarendjét, és koppints a „Pobierz dane” gombra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "グループの時間割を開き、「Pobierz dane」をタップします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz plan swojej grupy i stuknij „Pobierz dane”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide orarul grupei tale și atinge „Pobierz dane”."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte rozvrh svojej skupiny a ťuknite na „Pobierz dane“."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите распоред своје групе и додирните „Pobierz dane”."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite raspored svoje grupe i dodirnite „Pobierz dane”."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте розклад своєї групи й торкніться «Pobierz dane»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开你所在小组的课表，轻点“Pobierz dane”。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.uz.step3" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Plan zajęć UZ (University of Zielona Góra).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedle „Google (ICS)“ klepněte na ikonu kopírování."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tippe neben „Google (ICS)“ auf das Symbol zum Kopieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next to “Google (ICS)” tap the copy icon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À côté de « Google (ICS) », touchez l’icône de copie."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A „Google (ICS)” mellett koppints a másolás ikonra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「Google (ICS)」の横にあるコピーのアイコンをタップします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obok „Google (ICS)” stuknij ikonę kopiowania."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lângă „Google (ICS)” atinge pictograma de copiere."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedľa „Google (ICS)“ ťuknite na ikonu kopírovania."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поред „Google (ICS)” додирните икону за копирање."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pored „Google (ICS)” dodirnite ikonu za kopiranje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поруч із «Google (ICS)» торкніться значка копіювання."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在“Google (ICS)”旁边，轻点复制图标。"
+          }
+        }
+      }
+    },
     "calendarLink.keep.footer" : {
       "comment" : "Calendar link preview: footer under the Keep Up to Date switch (the app also runs on iPad: say device).",
       "extractionState" : "manual",
@@ -19580,7 +19832,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula si tento odkaz ponechá v tomto zařízení a kontroluje v něm změny. Vaše vlastní úpravy, úkoly a docházka zůstanou."
+            "value" : "Tabula si tento odkaz uloží v tomto zařízení a bude v něm sledovat změny. Vaše vlastní úpravy, domácí úkoly a docházka zůstanou."
           }
         },
         "de" : {
@@ -19628,7 +19880,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula si tento odkaz ponechá v tomto zariadení a kontroluje v ňom zmeny. Vaše vlastné úpravy, úlohy a dochádzka zostanú."
+            "value" : "Tabula si tento odkaz uloží v tomto zariadení a bude v ňom sledovať zmeny. Vaše vlastné úpravy, domáce úlohy a dochádzka zostanú."
           }
         },
         "sr" : {
@@ -20000,7 +20252,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh tohoto odkazu byl smazán. Odstraňte propojení a pak odkaz přidejte znovu."
+            "value" : "Rozvrh, který tento odkaz aktualizoval, byl smazán. Odstraňte propojení a pak odkaz přidejte znovu."
           }
         },
         "de" : {
@@ -20048,7 +20300,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh tohto odkazu bol vymazaný. Odstráňte prepojenie a potom odkaz pridajte znova."
+            "value" : "Rozvrh, ktorý tento odkaz aktualizoval, bol vymazaný. Odstráňte prepojenie a potom odkaz pridajte znova."
           }
         },
         "sr" : {
@@ -20756,7 +21008,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula odkaz zkontroluje, když otevřete aplikaci, a občas i na pozadí. Vaše vlastní úpravy, úkoly a docházka zůstanou."
+            "value" : "Tabula odkaz zkontroluje, když otevřete aplikaci, a občas i na pozadí. Vaše vlastní úpravy, domácí úkoly a docházka zůstanou."
           }
         },
         "de" : {
@@ -20804,7 +21056,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula odkaz skontroluje, keď otvoríte aplikáciu, a občas aj na pozadí. Vaše vlastné úpravy, úlohy a dochádzka zostanú."
+            "value" : "Tabula odkaz skontroluje, keď otvoríte aplikáciu, a občas aj na pozadí. Vaše vlastné úpravy, domáce úlohy a dochádzka zostanú."
           }
         },
         "sr" : {
@@ -20840,7 +21092,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Automatické aktualizace jsou po třech neúspěšných pokusech pozastavené. Klepněte na Obnovit teď a zkuste to znovu."
+            "value" : "Automatické aktualizace jsou po třech neúspěšných pokusech pozastavené. Klepněte na Obnovit nyní a zkuste to znovu."
           }
         },
         "de" : {
@@ -20924,7 +21176,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Obnovit teď"
+            "value" : "Obnovit nyní"
           }
         },
         "de" : {
@@ -55616,7 +55868,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage chce další ověření. Jednou se přihlaste na stránce EduPage své školy a pak to zkuste znovu."
+            "value" : "EduPage vyžaduje další ověření. Přihlaste se jednou na stránce EduPage své školy a pak to zkuste znovu."
           }
         },
         "de" : {
@@ -55664,7 +55916,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage chce ďalšie overenie. Raz sa prihláste na stránke EduPage vašej školy a potom to skúste znova."
+            "value" : "EduPage vyžaduje ďalšie overenie. Prihláste sa raz na stránke EduPage svojej školy a potom to skúste znova."
           }
         },
         "sr" : {
@@ -56036,7 +56288,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh byl přidán, ale Tabula nedokázala uložit propojení, proto se nebude aktualizovat. Připojte se znovu v části Nastavení › Propojení se školou."
+            "value" : "Rozvrh byl přidán, ale Tabula nedokázala uložit propojení, proto se nebude aktualizovat. Propojení vytvořte znovu v části Nastavení › Propojení se školou."
           }
         },
         "de" : {
@@ -56084,7 +56336,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh bol pridaný, ale Tabula nedokázala uložiť prepojenie, preto sa nebude aktualizovať. Pripojte sa znova v časti Nastavenia › Prepojenie so školou."
+            "value" : "Rozvrh bol pridaný, ale Tabula nedokázala uložiť prepojenie, preto sa nebude aktualizovať. Prepojenie vytvorte znova v časti Nastavenia › Prepojenie so školou."
           }
         },
         "sr" : {
@@ -57380,7 +57632,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula udržuje jedno propojení s EduPage. Třídu změníte nebo propojení odeberete v části Nastavení › Propojení se školou."
+            "value" : "Tabula může mít jen jedno propojení s EduPage. Třídu změníte nebo propojení odstraníte v části Nastavení › Propojení se školou."
           }
         },
         "de" : {
@@ -57428,7 +57680,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula udržiava jedno prepojenie s EduPage. Triedu zmeníte alebo prepojenie odstránite v časti Nastavenia › Prepojenie so školou."
+            "value" : "Tabula môže mať len jedno prepojenie s EduPage. Triedu zmeníte alebo prepojenie odstránite v časti Nastavenia › Prepojenie so školou."
           }
         },
         "sr" : {
@@ -57548,7 +57800,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Již připojeno k EduPage"
+            "value" : "Propojení s EduPage už existuje"
           }
         },
         "de" : {
@@ -57596,7 +57848,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Už pripojené k EduPage"
+            "value" : "Prepojenie s EduPage už existuje"
           }
         },
         "sr" : {
@@ -57680,7 +57932,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Skontrolujte adresu a klepnutím pokračujte."
+            "value" : "Skontrolujte adresu a ťuknutím pokračujte."
           }
         },
         "sr" : {
@@ -58808,7 +59060,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nic jiného se nenačítá. Známky, domácí úkoly a testy přicházejí přímo ze školy do tohoto zařízení a Tabula je nikam neposílá."
+            "value" : "Nic jiného se nenačítá. Známky, domácí úkoly a písemky přicházejí přímo ze školy do tohoto zařízení a Tabula je nikam neposílá."
           }
         },
         "de" : {
@@ -58856,7 +59108,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nič iné sa nenačítava. Známky, domáce úlohy a testy prichádzajú priamo zo školy do tohto zariadenia a Tabula ich nikam neposiela."
+            "value" : "Nič iné sa nenačítava. Známky, domáce úlohy a písomky prichádzajú priamo zo školy do tohto zariadenia a Tabula ich nikam neposiela."
           }
         },
         "sr" : {
@@ -58892,7 +59144,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "S rodičovským účtem Tabula zatím získá jen rozvrh: zatím neumí ověřit, zda známky a domácí úkoly patří správnému dítěti."
+            "value" : "S rodičovským účtem Tabula zatím získá jen rozvrh: ještě neumí ověřit, zda známky a domácí úkoly patří správnému dítěti."
           }
         },
         "de" : {
@@ -58940,7 +59192,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "S rodičovským účtom Tabula zatiaľ získa iba rozvrh: zatiaľ nevie overiť, či známky a domáce úlohy patria správnemu dieťaťu."
+            "value" : "S rodičovským účtom Tabula zatiaľ získa iba rozvrh: ešte nevie overiť, či známky a domáce úlohy patria správnemu dieťaťu."
           }
         },
         "sr" : {
@@ -59108,7 +59360,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Namiesto toho importovať fotku"
+            "value" : "Radšej importovať fotku"
           }
         },
         "sr" : {
@@ -59438,7 +59690,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula aktualizuje tento rozvrh z EduPage při otevření aplikace. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co bylo upraveno ručně, použije se verze školy."
+            "value" : "Tabula aktualizuje tento rozvrh z EduPage při otevření aplikace. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co jste upravili, použije se verze školy."
           }
         },
         "de" : {
@@ -59486,7 +59738,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula aktualizuje tento rozvrh z EduPage pri otvorení aplikácie. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo bolo upravené ručne, použije sa verzia školy."
+            "value" : "Tabula aktualizuje tento rozvrh z EduPage pri otvorení aplikácie. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo ste upravili, použije sa verzia školy."
           }
         },
         "sr" : {
@@ -60614,7 +60866,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše škola už nezveřejňuje rozvrh v EduPage. Vaše hodiny zůstanou, jaké jsou. Odeberte propojení nebo to zkuste později."
+            "value" : "Vaše škola už nezveřejňuje rozvrh v EduPage. Vaše hodiny zůstanou tak, jak jsou. Odstraňte propojení nebo to zkuste později."
           }
         },
         "de" : {
@@ -60662,7 +60914,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaša škola už nezverejňuje rozvrh v EduPage. Vaše hodiny zostanú, aké sú. Odstráňte prepojenie alebo to skúste neskôr."
+            "value" : "Vaša škola už nezverejňuje rozvrh v EduPage. Vaše hodiny zostanú tak, ako sú. Odstráňte prepojenie alebo to skúste neskôr."
           }
         },
         "sr" : {
@@ -60698,7 +60950,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage nepřijal uložené heslo, proto Tabula přestala přihlašovat automaticky. Přihlaste se znovu."
+            "value" : "EduPage nepřijal uložené heslo, proto vás Tabula už nepřihlašuje automaticky. Přihlaste se znovu."
           }
         },
         "de" : {
@@ -60746,7 +60998,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage neprijal uložené heslo, preto Tabula prestala prihlasovať automaticky. Prihláste sa znova."
+            "value" : "EduPage neprijal uložené heslo, preto vás Tabula už neprihlasuje automaticky. Prihláste sa znova."
           }
         },
         "sr" : {
@@ -60866,7 +61118,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vaše škola už nezobrazuje rozvrh bez přihlášení. Přihlaste se do EduPage nebo odeberte propojení."
+            "value" : "Vaše škola už nezobrazuje rozvrh bez přihlášení. Přihlaste se do EduPage nebo odstraňte propojení."
           }
         },
         "de" : {
@@ -61118,7 +61370,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hodiny, známky a domácí úkoly z EduPage mohou zůstat jako vaše vlastní, bez dalších aktualizací, nebo se mohou smazat. Vaše vlastní položky zůstanou."
+            "value" : "Hodiny, známky a domácí úkoly z EduPage mohou zůstat jako vaše vlastní, bez dalších aktualizací, nebo se mohou smazat. Co jste přidali sami, zůstane."
           }
         },
         "de" : {
@@ -61166,7 +61418,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hodiny, známky a domáce úlohy z EduPage môžu zostať ako vaše vlastné, bez ďalších aktualizácií, alebo sa môžu vymazať. Vaše vlastné položky zostanú."
+            "value" : "Hodiny, známky a domáce úlohy z EduPage môžu zostať ako vaše vlastné, bez ďalších aktualizácií, alebo sa môžu vymazať. Čo ste pridali sami, zostane."
           }
         },
         "sr" : {
@@ -61202,7 +61454,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odebrat propojení s EduPage?"
+            "value" : "Odstranit propojení s EduPage?"
           }
         },
         "de" : {
@@ -62006,7 +62258,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Funguje to aj vtedy, keď má vaša škola vlastnú webovú stránku. Adresu nájdete v paneli s adresou prehliadača, v aplikácii EduPage alebo na webe školy."
+            "value" : "Funguje to aj vtedy, keď má vaša škola vlastnú webovú stránku. Adresu nájdete v adresnom riadku prehliadača, v aplikácii EduPage alebo na webe školy."
           }
         },
         "sr" : {
@@ -62210,7 +62462,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Připojit EduPage"
+            "value" : "Propojit s EduPage"
           }
         },
         "de" : {
@@ -62258,7 +62510,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pripojiť EduPage"
+            "value" : "Prepojiť s EduPage"
           }
         },
         "sr" : {
@@ -62294,7 +62546,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vyberte školu a třídu jednou a Tabula bude udržovat váš rozvrh i jeho změny aktuální."
+            "value" : "Jednou vyberte školu a třídu a Tabula bude váš rozvrh i jeho změny udržovat aktuální."
           }
         },
         "de" : {
@@ -62342,7 +62594,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vyberte školu a triedu raz a Tabula bude udržiavať váš rozvrh a jeho zmeny aktuálne."
+            "value" : "Raz vyberte školu a triedu a Tabula bude váš rozvrh aj jeho zmeny udržiavať aktuálne."
           }
         },
         "sr" : {
@@ -62378,7 +62630,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula kontroluje EduPage při otevření aplikace a občas i na pozadí. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co bylo upraveno ručně, použije se verze školy."
+            "value" : "Tabula kontroluje EduPage při otevření aplikace a občas i na pozadí. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co jste upravili, použije se verze školy."
           }
         },
         "de" : {
@@ -62426,7 +62678,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula kontroluje EduPage pri otvorení aplikácie a občas aj na pozadí. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo bolo upravené ručne, použije sa verzia školy."
+            "value" : "Tabula kontroluje EduPage pri otvorení aplikácie a občas aj na pozadí. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo ste upravili, použije sa verzia školy."
           }
         },
         "sr" : {
@@ -64862,7 +65114,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "EduPage vás žiada chvíľu počkať, kým pošle kód. Skúste to znova o minútu."
+            "value" : "EduPage žiada, aby ste pred odoslaním kódu chvíľu počkali. Skúste to znova o minútu."
           }
         },
         "sr" : {
@@ -92789,25 +93041,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld zkoušky tam už jsou a vynechají se."
+                  "value" : "%lld zkoušky už v rozvrhu jsou a vynechají se."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld zkoušky tam už je a vynechá se."
+                  "value" : "%lld zkoušky už v rozvrhu je a vynechá se."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld zkouška tam už je a vynechá se."
+                  "value" : "%lld zkouška už v rozvrhu je a vynechá se."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld zkoušek tam už je a vynechá se."
+                  "value" : "%lld zkoušek už v rozvrhu je a vynechá se."
                 }
               }
             }
@@ -92957,25 +93209,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld skúšky tam už sú a vynechajú sa."
+                  "value" : "%lld skúšky už v rozvrhu sú a vynechajú sa."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld skúšky tam už je a vynechá sa."
+                  "value" : "%lld skúšky už v rozvrhu je a vynechá sa."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld skúška tam už je a vynechá sa."
+                  "value" : "%lld skúška už v rozvrhu je a vynechá sa."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld skúšok tam už je a vynechá sa."
+                  "value" : "%lld skúšok už v rozvrhu je a vynechá sa."
                 }
               }
             }
@@ -93710,7 +93962,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Události, které se neopakují každý týden, a události, jejichž název zní jako zkouška. U každé vyberte, zda je to zkouška, jednorázová hodina, nebo ji vynecháte. Názvy se slovy jako „zkouška“ jsou navrženy jako zkoušky, pokud se konají nejvýše dvakrát."
+            "value" : "Události, které se neopakují každý týden, a události, jejichž název zní jako zkouška. U každé vyberte: zkouška, jednorázová hodina nebo vynechat. Události se slovy jako „zkouška“ v názvu se navrhnou jako zkoušky, pokud se konají nejvýše dvakrát."
           }
         },
         "de" : {
@@ -93758,7 +94010,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Udalosti, ktoré sa neopakujú každý týždeň, a udalosti, ktorých názov znie ako skúška. Pri každej vyberte, či je to skúška, jednorazová hodina, alebo ju vynecháte. Názvy so slovami ako „skúška“ sú navrhnuté ako skúšky, ak sa konajú najviac dvakrát."
+            "value" : "Udalosti, ktoré sa neopakujú každý týždeň, a udalosti, ktorých názov znie ako skúška. Pri každej vyberte: skúška, jednorazová hodina alebo vynechať. Udalosti so slovami ako „skúška“ v názve sa navrhnú ako skúšky, ak sa konajú najviac dvakrát."
           }
         },
         "sr" : {
@@ -107402,7 +107654,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ne, přihlásit znovu"
+            "value" : "Ne, přihlásit se znovu"
           }
         },
         "de" : {
@@ -107450,7 +107702,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nie, prihlásiť znova"
+            "value" : "Nie, prihlásiť sa znova"
           }
         },
         "sr" : {
@@ -108242,7 +108494,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nedokázala uchovat přihlášení v tomto zařízení, proto zapamatování přihlášení zůstává vypnuté."
+            "value" : "Tabula nedokázala uchovat přihlášení v tomto zařízení, proto volba Zapamatovat přihlášení zůstává vypnutá."
           }
         },
         "de" : {
@@ -108290,7 +108542,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nedokázala uchovať prihlásenie v tomto zariadení, preto zapamätanie prihlásenia zostáva vypnuté."
+            "value" : "Tabula nedokázala uchovať prihlásenie v tomto zariadení, preto voľba Zapamätať prihlásenie zostáva vypnutá."
           }
         },
         "sr" : {
@@ -108746,7 +108998,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na stránce není vidět, že je vaše, proto ji Tabula nečetla. Pokud se vaše jméno v MAIS změnilo, odhlaste se s možností Smazat a připojte se znovu."
+            "value" : "Na stránce není vidět, že je vaše, proto ji Tabula nečetla. Pokud se vaše jméno v MAIS změnilo, odhlaste se volbou Smazat známky a termíny zkoušek a MAIS propojte znovu."
           }
         },
         "de" : {
@@ -108794,7 +109046,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na stránke nie je vidieť, že je vaša, preto ju Tabula nečítala. Ak sa vaše meno v MAIS zmenilo, odhláste sa s možnosťou Zmazať a pripojte sa znova."
+            "value" : "Na stránke nie je vidieť, že je vaša, preto ju Tabula nečítala. Ak sa vaše meno v MAIS zmenilo, odhláste sa s voľbou Vymazať známky a termíny skúšok a MAIS prepojte znova."
           }
         },
         "sr" : {
@@ -108998,7 +109250,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Data se přidala, ale Tabula nedokázala uložit propojení, proto se nebudou aktualizovat. Připojte se znovu v části Nastavení › Propojení se školou."
+            "value" : "Data se přidala, ale Tabula nedokázala uložit propojení, proto se nebudou aktualizovat. Propojení vytvořte znovu v části Nastavení › Propojení se školou."
           }
         },
         "de" : {
@@ -109046,7 +109298,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Údaje sa pridali, ale Tabula nedokázala uložiť prepojenie, preto sa nebudú aktualizovať. Pripojte sa znova v časti Nastavenia › Prepojenie so školou."
+            "value" : "Údaje sa pridali, ale Tabula nedokázala uložiť prepojenie, preto sa nebudú aktualizovať. Prepojenie vytvorte znova v časti Nastavenia › Prepojenie so školou."
           }
         },
         "sr" : {
@@ -109502,7 +109754,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Připojit přímo"
+            "value" : "Přímé propojení"
           }
         },
         "de" : {
@@ -109550,7 +109802,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pripojiť priamo"
+            "value" : "Priame prepojenie"
           }
         },
         "sr" : {
@@ -109586,7 +109838,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pokud vaše univerzita rozvrh zveřejňuje, přihlášení není potřeba. Tabula komunikuje jen s vaší univerzitou a nic nikam neposílá."
+            "value" : "Pokud vaše univerzita rozvrh zveřejňuje, přihlášení není potřeba. Tabula komunikuje jen s vaší univerzitou a nic jinam neposílá."
           }
         },
         "de" : {
@@ -109754,7 +110006,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přihlašujete se na stránce MAIS vaší univerzity. Tabula vaše heslo nevidí ani neukládá; v tomto zařízení uchovává jen přihlášení."
+            "value" : "Přihlašujete se na stránce MAIS své univerzity. Tabula vaše heslo nevidí ani neukládá; v tomto zařízení uchovává jen přihlášení."
           }
         },
         "de" : {
@@ -109802,7 +110054,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prihlasujete sa na stránke MAIS vašej univerzity. Tabula vaše heslo nevidí ani neukladá; v tomto zariadení uchováva len prihlásenie."
+            "value" : "Prihlasujete sa na stránke MAIS svojej univerzity. Tabula vaše heslo nevidí ani neukladá; v tomto zariadení uchováva len prihlásenie."
           }
         },
         "sr" : {
@@ -109838,7 +110090,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pokračovat v rozvrhu „%@“"
+            "value" : "Synchronizovat dál do „%@“"
           }
         },
         "de" : {
@@ -109886,7 +110138,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pokračovať v rozvrhu „%@“"
+            "value" : "Synchronizovať ďalej do „%@“"
           }
         },
         "sr" : {
@@ -110006,7 +110258,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nesouvisí s ITernal ani MAIS."
+            "value" : "Tabula nijak nesouvisí s ITernal ani s MAIS."
           }
         },
         "de" : {
@@ -110054,7 +110306,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nesúvisí s ITernal ani MAIS."
+            "value" : "Tabula nijako nesúvisí s ITernal ani s MAIS."
           }
         },
         "sr" : {
@@ -110267,7 +110519,7 @@
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld riadka sa nedalo prečítať a bolo vynechaných."
+                  "value" : "%lld riadka sa nedalo prečítať a vynechalo sa."
                 }
               },
               "one" : {
@@ -110393,7 +110645,7 @@
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Další %lld známky se načte při příští aktualizaci."
+                  "value" : "Další známky (%lld) se načtou při příští aktualizaci."
                 }
               },
               "one" : {
@@ -110561,7 +110813,7 @@
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Ďalšej %lld známky sa načíta pri najbližšej aktualizácii."
+                  "value" : "Ďalšie známky (%lld) sa načítajú pri najbližšej aktualizácii."
                 }
               },
               "one" : {
@@ -112064,7 +112316,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přihlášení této univerzity je na jiné stránce, kterou Tabula zatím neotevírá."
+            "value" : "Tato univerzita používá přihlášení na jiném webu, který Tabula zatím neotevírá."
           }
         },
         "de" : {
@@ -112112,7 +112364,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prihlásenie tejto univerzity je na inej stránke, ktorú Tabula zatiaľ neotvára."
+            "value" : "Táto univerzita používa prihlásenie na inej stránke, ktorú Tabula zatiaľ neotvára."
           }
         },
         "sr" : {
@@ -112232,7 +112484,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jen pro čtení: Tabula vás nikdy nepřihlásí na zkoušku ani neodhlásí."
+            "value" : "Jen pro čtení: Tabula vás nikdy nepřihlásí na zkoušku ani z ní neodhlásí."
           }
         },
         "de" : {
@@ -112280,7 +112532,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Len na čítanie: Tabula vás nikdy neprihlási na skúšku ani neodhlási."
+            "value" : "Len na čítanie: Tabula vás nikdy neprihlási na skúšku ani z nej neodhlási."
           }
         },
         "sr" : {
@@ -112364,7 +112616,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zmazať hodiny z MAIS"
+            "value" : "Vymazať hodiny z MAIS"
           }
         },
         "sr" : {
@@ -112400,7 +112652,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hodiny z MAIS mohou zůstat jako vaše vlastní, bez aktualizací, nebo se smažou. Co jste přidali sami, zůstane."
+            "value" : "Hodiny z MAIS mohou zůstat jako vaše vlastní, bez dalších aktualizací, nebo se mohou smazat. Co jste přidali sami, zůstane."
           }
         },
         "de" : {
@@ -112448,7 +112700,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hodiny z MAIS môžu zostať ako vaše vlastné, bez aktualizácií, alebo sa zmažú. Čo ste pridali sami, zostane."
+            "value" : "Hodiny z MAIS môžu zostať ako vaše vlastné, bez ďalších aktualizácií, alebo sa môžu vymazať. Čo ste pridali sami, zostane."
           }
         },
         "sr" : {
@@ -112484,7 +112736,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odebrat propojení rozvrhu?"
+            "value" : "Odstranit propojení rozvrhu?"
           }
         },
         "de" : {
@@ -112568,7 +112820,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Do tohoto rozvrhu jdou vaše známky a termíny zkoušek z MAIS. Po nahrazení otevřete Nastavení › MAIS: pokračujte v novém rozvrhu, nebo se odhlaste a připojte se znovu."
+            "value" : "Do tohoto rozvrhu se ukládají vaše známky a termíny zkoušek z MAIS. Po nahrazení otevřete Nastavení › MAIS: synchronizujte dál do nového rozvrhu nebo se odhlaste a MAIS propojte znovu."
           }
         },
         "de" : {
@@ -112616,7 +112868,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Do tohto rozvrhu idú vaše známky a termíny skúšok z MAIS. Po nahradení otvorte Nastavenia › MAIS: pokračujte v novom rozvrhu alebo sa odhláste a pripojte sa znova."
+            "value" : "Do tohto rozvrhu sa ukladajú vaše známky a termíny skúšok z MAIS. Po nahradení otvorte Nastavenia › MAIS: synchronizujte ďalej do nového rozvrhu alebo sa odhláste a MAIS prepojte znova."
           }
         },
         "sr" : {
@@ -112652,7 +112904,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Připojit MAIS"
+            "value" : "Propojit s MAIS"
           }
         },
         "de" : {
@@ -112700,7 +112952,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pripojiť MAIS"
+            "value" : "Prepojiť s MAIS"
           }
         },
         "sr" : {
@@ -113204,7 +113456,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zmazať známky a termíny skúšok"
+            "value" : "Vymazať známky a termíny skúšok"
           }
         },
         "sr" : {
@@ -113324,7 +113576,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zapomene přihlášení v tomto zařízení. Známky a termíny zkoušek z MAIS mohou zůstat, bez aktualizací, nebo se smažou. Vaše předměty zůstanou."
+            "value" : "Tabula zapomene přihlášení v tomto zařízení. Známky a termíny zkoušek z MAIS mohou zůstat bez dalších aktualizací nebo se mohou smazat. Vaše předměty zůstanou."
           }
         },
         "de" : {
@@ -113372,7 +113624,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zabudne prihlásenie v tomto zariadení. Známky a termíny skúšok z MAIS môžu zostať, bez aktualizácií, alebo sa zmažú. Vaše predmety zostanú."
+            "value" : "Tabula zabudne prihlásenie v tomto zariadení. Známky a termíny skúšok z MAIS môžu zostať bez ďalších aktualizácií alebo sa môžu vymazať. Vaše predmety zostanú."
           }
         },
         "sr" : {
@@ -114164,7 +114416,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chcete-li použít jiný rozvrh, odhlaste se a připojte se znovu."
+            "value" : "Chcete-li použít jiný rozvrh, odhlaste se a MAIS propojte znovu."
           }
         },
         "de" : {
@@ -114212,7 +114464,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ak chcete použiť iný rozvrh, odhláste sa a pripojte sa znova."
+            "value" : "Ak chcete použiť iný rozvrh, odhláste sa a MAIS prepojte znova."
           }
         },
         "sr" : {
@@ -114464,7 +114716,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Skontrolujte každý; klepnutím ho zmeníte."
+            "value" : "Skontrolujte každý; ťuknutím ho zmeníte."
           }
         },
         "sr" : {
@@ -114632,7 +114884,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ktorý je to z vašich predmetov?"
+            "value" : "Ktorý z vašich predmetov to je?"
           }
         },
         "sr" : {
@@ -114920,7 +115172,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vybírá se jednou. Vaše předměty zůstanou, jak jsou."
+            "value" : "Vybírá se jednou. Vaše předměty zůstanou tak, jak jsou."
           }
         },
         "de" : {
@@ -114968,7 +115220,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vyberá sa raz. Vaše predmety zostanú, ako sú."
+            "value" : "Vyberá sa raz. Vaše predmety zostanú tak, ako sú."
           }
         },
         "sr" : {
@@ -115172,7 +115424,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Připojit rozvrh"
+            "value" : "Propojit rozvrh"
           }
         },
         "de" : {
@@ -115220,7 +115472,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pripojiť rozvrh"
+            "value" : "Prepojiť rozvrh"
           }
         },
         "sr" : {
@@ -147890,7 +148142,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Známky a termíny z tohoto propojení jsou v jiném rozvrhu. Synchronizujte je dál tam nebo propojení odstraňte i s daty a připojte ho znovu."
+            "value" : "Známky a zkoušky z tohoto propojení jsou v jiném rozvrhu. Synchronizujte je dál tam nebo propojení odstraňte i s daty a vytvořte ho znovu."
           }
         },
         "de" : {
@@ -147938,7 +148190,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Známky a termíny z tohto prepojenia sú v inom rozvrhu. Synchronizujte ich ďalej tam alebo prepojenie odstráňte aj s údajmi a pripojte ho znova."
+            "value" : "Známky a skúšky z tohto prepojenia sú v inom rozvrhu. Synchronizujte ich ďalej tam alebo prepojenie odstráňte aj s údajmi a vytvorte ho znova."
           }
         },
         "sr" : {
@@ -148058,7 +148310,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tato škola posílá i vlastní rozvrh, proto nemůže jít do vašeho rozvrhu. Připojte ji jako nový rozvrh."
+            "value" : "Tato škola posílá i vlastní rozvrh, proto nemůže jít do vašeho rozvrhu. Propojte ji jako nový rozvrh."
           }
         },
         "de" : {
@@ -148106,7 +148358,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Táto škola posiela aj vlastný rozvrh, preto sa nedá pridať do vášho rozvrhu. Pripojte ju ako nový rozvrh."
+            "value" : "Táto škola posiela aj vlastný rozvrh, preto sa nedá pridať do vášho rozvrhu. Prepojte ju ako nový rozvrh."
           }
         },
         "sr" : {
@@ -148142,7 +148394,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola poslala mnohem méně než minule nebo je většina údajů nová, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte údaje ve své škole."
+            "value" : "Škola poslala mnohem méně než minule nebo je většina údajů nová, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte údaje v systému své školy."
           }
         },
         "de" : {
@@ -148190,7 +148442,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola poslala oveľa menej ako minule alebo je väčšina údajov nová, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje vo svojej škole."
+            "value" : "Škola poslala oveľa menej ako minule alebo je väčšina údajov nová, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje v systéme svojej školy."
           }
         },
         "sr" : {
@@ -148226,7 +148478,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh tohoto propojení se školou byl smazán. Pokud ho chcete zpět, připojte se znovu."
+            "value" : "Rozvrh tohoto propojení se školou byl smazán. Pokud ho chcete zpět, vytvořte propojení znovu."
           }
         },
         "de" : {
@@ -148274,7 +148526,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh tohto prepojenia so školou bol vymazaný. Ak ho chcete späť, pripojte sa znova."
+            "value" : "Rozvrh tohto prepojenia so školou bol vymazaný. Ak ho chcete späť, vytvorte prepojenie znova."
           }
         },
         "sr" : {
@@ -170027,25 +170279,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld písemky"
+                  "value" : "%lld zkoušky"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld písemky"
+                  "value" : "%lld zkoušky"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld písemka"
+                  "value" : "%lld zkouška"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld písemek"
+                  "value" : "%lld zkoušek"
                 }
               }
             }
@@ -170195,25 +170447,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld písomky"
+                  "value" : "%lld skúšky"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld písomky"
+                  "value" : "%lld skúšky"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld písomka"
+                  "value" : "%lld skúška"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld písomiek"
+                  "value" : "%lld skúšok"
                 }
               }
             }
@@ -171452,7 +171704,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh „%@“ se odstraní i s hodinami, předměty a rozvrhy zvonění. Jeho úkoly a písemky zůstanou. Nejdřív se uloží kopie vašich dat do Nastavení › Záloha."
+            "value" : "Rozvrh „%@“ se odstraní i s hodinami, předměty a rozvrhy zvonění. Jeho úkoly a zkoušky zůstanou. Nejdřív se uloží kopie vašich dat do Nastavení › Záloha."
           }
         },
         "de" : {
@@ -171500,7 +171752,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rozvrh „%@“ sa odstráni aj s hodinami, predmetmi a rozvrhmi zvonenia. Jeho úlohy a písomky zostanú. Najprv sa uloží kópia vašich údajov do Nastavenia › Záloha."
+            "value" : "Rozvrh „%@“ sa odstráni aj s hodinami, predmetmi a rozvrhmi zvonenia. Jeho úlohy a skúšky zostanú. Najprv sa uloží kópia vašich údajov do Nastavenia › Záloha."
           }
         },
         "sr" : {

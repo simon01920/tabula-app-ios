@@ -93,8 +93,13 @@ found one). Only what the research files document; nothing guessed. Other countr
 | CZ | IS MU family (11 universities) | Informační systém › Kalendář › Nastavení synchronizace (cz-unis.md) | none found |
 | CZ | ČVUT FIT | timetable.fit.cvut.cz/new › calendar icon (cz-unis.md) | timetable.fit.cvut.cz/new |
 | PL | USOS (USOSweb) | Mój USOSweb › Plan zajęć › eksportuj (pl-unis.md) | none found |
+| PL | Plan zajęć UZ (University of Zielona Góra, group calendar) | plan.uz.zgora.pl › Plan grup › the group › Pobierz dane › Google (ICS), copy icon (pl-unis.md, saved pages) | plan.uz.zgora.pl |
 | HU | Neptun | Naptár › Naptár kezelése › Feliratkozási link másolása; English: Calendar › Download calendar › Copy subscription link; old web: Oktatás › Órarend › Naptár Export (hu.md) | vendor docs |
 MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own connections in School Connection.
+- Not in the guide (research 2027-01-02): file-only exports (VUT Studis, ČVUT KOS outside FIT, VŠCHT, MAIS public timetables: the normal calendar file import);
+  WAT and ZUT (public group calendars only through third-party sites, no official menu path); Ukraine (ПС-Розклад `timetable_export.cgi`
+  has an iCal format but no student menu path, and its iCal has traps: no UID, invented times); CEVRO (IS MU, no V mark); more Neptun
+  universities (names not in the research).
 - USOS: the steps are confirmed at PANS Chełm (its guide) and Vistula (usos-widget); the other USOS members are listed because they run
   USOSweb, and the note says the menu is "usually" the same.
 - SIS and IS MU: a note says the system may refuse requests that do not come from a browser, and to import the file from Safari instead
