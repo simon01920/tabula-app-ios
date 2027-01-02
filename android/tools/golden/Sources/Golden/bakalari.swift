@@ -137,7 +137,7 @@ private let locations = [
     "https:x", "https:/bakaweb/x", "https:///bakaweb/x", "javascript:login", "javascript:x", "mailto:login@x", "x:y", "a/b:c", "\\\\evil.example\\x", "/\\evil.example/x", "\\x", " /bakaweb/x", "/bakaweb/x ", "/bakaweb/\nx", "/bakaweb/x\r\nSet-Cookie: a=b", "/bakaweb/x\u{0}", "//", "///x", "//:x", "//[::1]/x", "https://[", "/bakaweb//x",
     "/api/v1/municipality/Vzorov", "https://sluzby.bakalari.cz/x", "//sluzby.bakalari.cz/%4cogin", "LOGİN", "/bakaweb/lo%67in", "/bakaweb/log%69n%", "https://skola.example/x?y#z", "https://skola.example/#", "https://skola.example/?",
     " x:y", "x y:z", "1x:y", ":x", "á:b", "x%3Ay", "./x:y", "//skola.example/a/../b", "//zs-vzorov.example:4443/bakaweb/a/./b", "//skola.example", "//skola.example?x", "x?a[b]=\\|\"%zz%41á/?:@", "x/[a]/(b)!$&'*+,;=:@~", "https://ｓkola.example/x", "//ｓkola.example/x",
-    "https://sk%6Fla.example/x", "https://skola.example:/x", "https://skola.example:0443/x", "https://skola.example:99999999999999999999/x", "https://škola.example/login", "https://%4cogin.example/", "https://xn--login-.example/", "https://skola.example/x#", "x//..//y", "x/..", "x/.", "x/...", "..a/.b",
+    "https://sk%6Fla.example/x", "https://skola.example:/x", "https://skola.example:0443/x", "https://skola.example:99999999999999999999/x", "https://škola.example/login", "https://%4cogin.example/", "https://xn--login-.example/", "https://xn--a.example/", "https://xn--a.example/login", "//xn--a.example/", "https://XN--zzzzzzzz.example/", "https://skola.example/x#", "x//..//y", "x/..", "x/.", "x/...", "..a/.b",
     "/..", "/.", "/a/b/../../../c/./", "https://a b.example/", "https://a|b.example/login", "https://skola.example:x/", "https://[zz]/", "https://[::1/", "https://::1/", "https://a@login.example@x.example/", "https://login.example@x.example/",
 ]
 
@@ -302,7 +302,7 @@ func writeBakalari(to file: URL, count: Int = 100, seed: UInt64 = 1) throws {
     }
     for (kind, text) in hostilePages { page(kind, Data(text.utf8)) }
     // Bytes that are no UTF-8.
-    for bytes: [UInt8] in [[0xFF], [0xC3], [0xC3, 0x28], [0xED, 0xA0, 0x80], [0xF0, 0x9F], [0xF0, 0x9F, 0x41], [0xE2, 0x82], [0xC0, 0xAF], [0xF8, 0x88, 0x80, 0x80, 0x80], [0xF4, 0x90, 0x80, 0x80], [0xE0, 0x80, 0x80], [0x80, 0x80]] {
+    for bytes: [UInt8] in [[0xFF], [0xC3], [0xC3, 0x28], [0xED, 0xA0, 0x80], [0xED, 0xA0], [0xED, 0xBF, 0xBF, 0x80], [0xED, 0x9F], [0xED], [0xED, 0xED, 0xA0], [0xF0, 0x9F], [0xF0, 0x9F, 0x41], [0xE2, 0x82], [0xC0, 0xAF], [0xF8, 0x88, 0x80, 0x80, 0x80], [0xF4, 0x90, 0x80, 0x80], [0xE0, 0x80, 0x80], [0x80, 0x80]] {
         page("-", Data("<select id=\"selectedClass\"><option value=\"a\" selected>x".utf8) + Data(bytes) + Data("y</option></select>".utf8))
     }
     for name in ["permanent.html", "actual.html", "next.html", "class-list.html", "sign-in.html", "holiday-permanent.html"] {

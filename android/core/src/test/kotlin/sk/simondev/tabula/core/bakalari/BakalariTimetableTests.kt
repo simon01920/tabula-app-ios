@@ -9,7 +9,6 @@ import sk.simondev.tabula.core.bakalari.BakalariTimetable.WeekAnchor
 import sk.simondev.tabula.core.bakalari.BakalariTimetable.WeekDetection
 import sk.simondev.tabula.core.calendar.*
 import sk.simondev.tabula.core.model.*
-import sk.simondev.tabula.core.schedule.OccurrenceStatus
 import sk.simondev.tabula.core.schedule.RotationResolver
 import sk.simondev.tabula.core.schedule.ScheduleResolver
 import sk.simondev.tabula.core.schoolsync.*
@@ -240,7 +239,7 @@ class BakalariTimetableTests {
         var resolver = ScheduleResolver.of(db, id, context)!!
         fun entries(day: String) = resolver.day(date(day)).entries
         fun names(day: String, cancelled: Boolean = false) =
-            entries(day).filter { (it.status == OccurrenceStatus.cancelled) == cancelled }.map { "${it.startTime} ${it.subject.name}" }
+            entries(day).filter { (it.status == ResolvedLesson.Status.cancelled) == cancelled }.map { "${it.startTime} ${it.subject.name}" }
         names("2027-01-11") shouldBe listOf("08:00 Český jazyk a literatura", "08:55 Matematika", "10:00 Anglický jazyk", "10:55 Chemie")
         names("2027-01-12", cancelled = true) shouldBe listOf("08:55 Dějepis")
         entries("2027-01-12").first { it.subject.name == "Matematika" }.room shouldBe "U14"

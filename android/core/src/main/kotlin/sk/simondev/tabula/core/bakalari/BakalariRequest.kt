@@ -92,7 +92,8 @@ data class BakalariSchool private constructor(
             if ("://" !in text) text = "https://$text"
             val parts = BakalariURL.parse(text) ?: throw BakalariError.InvalidAddress
             if (!parts.isHttps) throw if (parts.scheme?.lowercase() == "http") BakalariError.NotSecure else BakalariError.InvalidAddress
-            val host = parts.host?.lowercase()
+            // An international name is decoded and so refused as odd characters; one that cannot be decoded is refused too, as in Swift.
+            val host = parts.host?.lowercase()?.takeIf { name -> name.split('.').none { it.startsWith("xn--") } }
             if (parts.hasUser || host == null || !isPublicHost(host) || parts.port != null && parts.port !in 1..65535) throw BakalariError.InvalidAddress
             var folder = parts.path
             // A copied page address keeps only the web app's folder (cut at the first page name).
@@ -285,8 +286,8 @@ internal class BakalariURL private constructor(
             var host = server.substring(0, hostEnd)
             if (!host.startsWith('[')) {
                 if (!host.all { it >= '\u0080' || isUnreserved(it) || it in "!$&'()*+,;=%" }) return null
-                // Without a scheme Foundation does not know that it is a host name of the web, and compares it as written.
-                if (scheme != null && host.any { it >= '\u0080' }) host = asciiHost(host) ?: return null
+                // Without a scheme Foundation does not know that it is a host name of the web, and only percent-encodes it.
+                if (host.any { it >= '\u0080' }) host = if (scheme == null) encoded(host, "") else asciiHost(host) ?: return null
             }
             val name = decode(host).let { if (it.contains("xn--", ignoreCase = true)) IDN.toUnicode(it) else it }
             return BakalariURL(

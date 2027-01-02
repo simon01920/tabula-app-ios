@@ -54,7 +54,10 @@ data class BakalariPage(
          */
         fun read(answer: ByteArray, kind: BakalariWeekKind? = null, today: LocalDate): BakalariPage {
             if (answer.size > maxBytes) throw BakalariError.TooLarge
-            val page = answer.decodeToString()
+            // A surrogate in UTF-8 (0xED, then 0xA0 or more) is three broken bytes in Swift, one in Java.
+            val bytes = answer.copyOf()
+            for (index in 0 until bytes.size - 1) if (bytes[index] == 0xED.toByte() && bytes[index + 1] in -0x60..-0x41) bytes[index] = -1
+            val page = bytes.decodeToString()
             if (hasPasswordField(page)) throw BakalariError.SignInRequired
             val json = embeddedJSON(page, after = "const timetableData =")
             val selectID = find(page, "id=\"selectedClass\"")
