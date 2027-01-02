@@ -382,7 +382,8 @@ private fun Dialog(isPresented: Boolean, onDismiss: () -> Unit, title: String, m
                             val sorted = if (!stacked && actions.size == 2) actions.sortedBy { it.role != AlertAction.Role.Cancel } else actions.sortedBy { it.role == AlertAction.Role.Cancel }
                             sorted.forEach { DialogButton(it, m, prominent = !stacked && it.role == AlertAction.Role.Default && (actions.size == 1 || cancel != null && actions.count { a -> a.role == AlertAction.Role.Default } == 1)) { run(it) } }
                         }
-                        if (!stacked && actions.size == 2 && !AdaptiveLayout.isStacked) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { buttons(Modifier.weight(1f)) }
+                        // shortcut: a long title is told by its letters (half the alert holds about two lines of 12), measure the text when other fonts come.
+                        if (!stacked && actions.size == 2 && !AdaptiveLayout.isStacked && actions.none { it.title.length > 24 }) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { buttons(Modifier.weight(1f)) }
                         else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { buttons(Modifier.fillMaxWidth()) }
                     }
                 }

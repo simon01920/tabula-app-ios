@@ -115,7 +115,7 @@ private fun ConfirmPage(model: AISConnectModel, bar: SheetBar) =
                 for (study in model.steps.studies) CheckRow(study.id == model.chosen, { model.choose(study.id) }) {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         study.name?.let { Text(it) }
-                        Text(AISConnection.masked(study.id), font = if (study.name == null) Font.body else Font.footnote, color = if (study.name == null) Color.primary else Color.secondary)
+                        Text(AISConnection.masked(study.id), font = if (study.name == null) Font.body else Font.footnote, color = if (study.name == null) Color.primary else Color.pencil)
                     }
                 }
                 ButtonRow(l10n("mais.confirm.no"), model::signInAgain)
