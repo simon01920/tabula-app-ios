@@ -59,14 +59,21 @@ public struct BakalariConnection: Codable, Hashable, Sendable {
         status = Status(at: date)
     }
 
-    public var scope: String { BakalariTimetable.scope(school: school, className: selection.className) }
+    public var scope: String { BakalariTimetable.scope(school: school, classID: selection.classID) }
     public var timetableID: Timetable.ID { SchoolSyncPlanner.timetableID(source: Self.source, scope: scope) }
 
     /// A refresh that did not arrive. `false` = nothing recorded ("unreachable" while the app is not in front is iOS suspending it).
     /// An empty week is the school's holidays, not a failure: it is shown and tried again in 6 hours, never pausing (the
     /// connection would otherwise stop for the rest of the holidays).
+    /// An open class question stays until it is answered or a refresh reads the stored class again: a failed (manual) refresh
+    /// only notes the attempt; the caller shows the failure beside the question.
     @discardableResult
     public mutating func recordFailure(_ problem: Problem, appActive: Bool, at date: Date) -> Bool {
+        if status.problem == .classChanged {
+            guard problem != .unreachable || appActive else { return false }
+            status.lastAttempt = date
+            return true
+        }
         if problem == .empty {
             status.asked(at: date)
             status.problem = .empty

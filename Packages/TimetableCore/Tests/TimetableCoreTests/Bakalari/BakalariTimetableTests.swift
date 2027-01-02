@@ -82,7 +82,7 @@ struct BakalariTimetableTests {
         #expect(timetable.cycleLabels == ["L", "S"])
         let (snapshot, leftOut) = try timetable.snapshot(school: Self.school, selection: Self.a1, today: Self.today)
         #expect(leftOut.total == 0)
-        #expect(snapshot.source == "bakalari" && snapshot.scope == "bakalari.gymnazium-vzorove.example/|class:2.A" && snapshot.name == "2.A")
+        #expect(snapshot.source == "bakalari" && snapshot.scope == "bakalari.gymnazium-vzorove.example/|classID:ZB" && snapshot.name == "2.A")
         #expect(snapshot.changes == nil)
         let tt = try #require(snapshot.timetable)
         #expect(tt.days == Weekday.workweek && tt.periods.map(\.externalID) == ["0", "1", "2", "3", "4", "5", "6", "8"])

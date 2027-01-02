@@ -13,8 +13,8 @@ public struct BakalariTimetable: Hashable, Sendable {
         public var subjects: [String]
     }
 
-    /// What the user chose. The class by name (the connection's scope) and by Bakaláři's ID (for the address; refresh the ID with
-    /// `BakalariPage.classID(named:)` when a page shows another class); per division (`Division.key`) the chosen group's name, a
+    /// What the user chose. The class by Bakaláři's ID (the address and the connection's scope) and by name (what the page must
+    /// show; another name is asked, never switched silently); per division (`Division.key`) the chosen group's name, a
     /// division not named = none of its groups; which week of the cycle the week containing `weekAnchor.date` is, and `weekShift`, a
     /// correction found later (it moves the lessons from today on, never the cycle, so past weeks stay).
     public struct Selection: Codable, Hashable, Sendable {
@@ -97,7 +97,7 @@ public struct BakalariTimetable: Hashable, Sendable {
         self.week = week
         className = page.selectedClassName
         let atoms = week.days.flatMap(\.atoms)
-        cycleLabels = Set(atoms.flatMap(\.cycles)).sorted { $0.compare($1, options: .numeric) == .orderedAscending }
+        cycleLabels = Set(atoms.flatMap(\.cycles)).sorted(by: BakalariFinder.byName)
         groups = Set(atoms.flatMap(\.groups))
         // Groups of single-group lessons at the same time of a day are one split.
         var parent = Dictionary(uniqueKeysWithValues: groups.map { ($0, $0) })
@@ -113,14 +113,17 @@ public struct BakalariTimetable: Hashable, Sendable {
             }
         }
         divisions = Dictionary(grouping: groups, by: root).values.filter { $0.count > 1 }.map { members in
-            let names = members.sorted { $0.compare($1, options: .numeric) == .orderedAscending }
+            let names = members.sorted(by: BakalariFinder.byName)
             let subjects = Set(atoms.filter { !Set($0.groups).isDisjoint(with: members) }.compactMap(\.subject)).sorted()
             return Division(key: names.joined(separator: "|"), groups: names, subjects: subjects)
-        }.sorted { $0.key.compare($1.key, options: .numeric) == .orderedAscending }
+        }.sorted { BakalariFinder.byName($0.key, $1.key) }
     }
 
-    /// The scope of a class connection: school address and class name (part of every ID; class IDs may change).
-    public static func scope(school: BakalariSchool, className: String) -> String { school.key + "|class:" + className }
+    /// The scope of a class connection (part of every derived ID): the school's address and Bakaláři's class ID, never the class
+    /// name. A class the school renames keeps its timetable; another class ID is always another timetable, so two classes can never
+    /// share one (a name passed on to another class at a new school year would otherwise replace the first class's lessons).
+    /// `host[:port]/folder/|classID:<class ID>`; Android builds the same string.
+    public static func scope(school: BakalariSchool, classID: String) -> String { school.key + "|classID:" + classID }
 
     // MARK: Choices
 
@@ -183,7 +186,7 @@ public struct BakalariTimetable: Hashable, Sendable {
             lessons = Array(lessons.prefix(ShareLimits.maxLessons))
         }
         var snapshot = SchoolSnapshot(
-            source: "bakalari", scope: Self.scope(school: school, className: selection.className), name: selection.className,
+            source: "bakalari", scope: Self.scope(school: school, classID: selection.classID), name: selection.className,
             subjects: subjects(Set(lessons.map(\.subjectID)), weeks: weeks),
             timetable: SchoolTimetable(periods: week.periods.map { SchoolPeriod(externalID: $0.caption, label: $0.caption, start: $0.start, end: $0.end) },
                                        days: Set(week.days.map(\.weekday)), weekCycle: cycle, lessons: lessons))
@@ -200,7 +203,7 @@ public struct BakalariTimetable: Hashable, Sendable {
         for atom in ([week] + weeks).flatMap(\.days).flatMap(\.atoms) {
             if let name = atom.subject, short[name] == nil, let abbrev = atom.subjectShort, abbrev != name { short[name] = abbrev }
         }
-        return names.sorted { $0.compare($1, options: .numeric) == .orderedAscending }
+        return names.sorted(by: BakalariFinder.byName)
             .map { SchoolSubject(externalID: $0, name: $0, shortName: short[$0]) }
     }
 

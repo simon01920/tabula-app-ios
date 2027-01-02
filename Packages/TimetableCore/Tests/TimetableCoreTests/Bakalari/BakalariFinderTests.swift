@@ -31,7 +31,10 @@ struct BakalariFinderTests {
                     "https://skola.example/../etc/", "https://skola.example/%2e%2e/", "https://-skola.example/", "https://skola..example/",
                     "javascript:alert(1)", String(repeating: "a", count: 400) + ".example", "https://0177.0.0.1/", "https://010.1.2.3/",
                     "https://skola.local/", "https://bakalari.lan/", "https://x.internal/", "https://router.home.arpa/",
-                    "https://home.arpa/", "https://nas.localdomain/", "https://localhost.localdomain/"] {
+                    "https://home.arpa/", "https://nas.localdomain/", "https://localhost.localdomain/",
+                    // A port whose digits do not parse is not "no port"; punycode names are not supported (same on Darwin and Linux).
+                    "https://skola.example:99999999999999999999/", "https://skola.example:4443999999999999999999/bakaweb/",
+                    "https://xn--kola-9na.example/", "https://bakalari.xn--skola-abc.example/"] {
             #expect(throws: BakalariError.self, "\(bad)") { try BakalariSchool(address: bad) }
         }
         // Before every request and for redirects: https, exactly this host and port, inside the folder.
@@ -54,6 +57,17 @@ struct BakalariFinderTests {
         for stored in [#"{"host":"localhost","path":"/"}"#, #"{"host":"skola.example","path":"/../"}"#, #"{"host":"skola.example","port":0,"path":"/"}"#] {
             #expect(throws: DecodingError.self, "\(stored)") { try JSONDecoder().decode(BakalariSchool.self, from: Data(stored.utf8)) }
         }
+    }
+
+    /// Names that compare equal numerically ("1", "01") keep one order whatever order a Set hands them in: split keys, cycle weeks
+    /// and lesson IDs never change between app starts (a changed key would be a false `groupsChanged`).
+    @Test func nameOrderHasNoTies() {
+        let expected = ["01", "1", "2", "A1", "A01", "A2", "A10", "L", "S"].sorted(by: BakalariFinder.byName)
+        #expect(Array(expected.prefix(3)) == ["01", "1", "2"] && expected.firstIndex(of: "A01")! < expected.firstIndex(of: "A1")!)
+        #expect(expected.firstIndex(of: "A2")! < expected.firstIndex(of: "A10")!)
+        for _ in 0..<500 { #expect(expected.shuffled().sorted(by: BakalariFinder.byName) == expected) }
+        #expect(["1", "01"].sorted(by: BakalariFinder.byName) == ["01", "1"] && ["01", "1"].sorted(by: BakalariFinder.byName) == ["01", "1"])
+        #expect(!BakalariFinder.byName("1", "1"))
     }
 
     @Test func requestsAreGETsToTheAllowedHostsOnly() throws {

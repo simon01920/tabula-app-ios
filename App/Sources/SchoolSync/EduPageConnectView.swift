@@ -530,6 +530,7 @@ private struct EduPageWeekPage: View {
                     Text("edupage.week.question")
                 }
                 .pickerStyle(.inline)
+                .labelsHidden()   // the header already asks; an inline picker's label is drawn as an extra row
             } header: {
                 Text("edupage.week.question")
             } footer: {
