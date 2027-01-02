@@ -180,6 +180,22 @@ class MAISAppTests {
         expect(MAISFixtureWire.session !in cookie().toString())
     }
 
+    /** What a sign-in page may load from other hosts: what a page is made of, as in a browser; never another page, a frame or something that is sent. */
+    @Test fun theSignInPageLoadsOnlyItsPartsFromOtherHosts() {
+        fun blocks(url: String, isAllowed: Boolean = false, main: Boolean = false, method: String = "GET", vararg headers: Pair<String, String>) =
+            MAISSignInPolicy.blocks(url, isAllowed, main, method, headers.toMap())
+        val cdn = "https://cdn.example/a.css"
+        listOf(
+            blocks("https://mais.demo-univerzita.example/x", isAllowed = true, main = true, method = "POST"), blocks(cdn), blocks(cdn, headers = arrayOf("Accept" to "text/css,*/*;q=0.1")),
+            blocks(cdn, headers = arrayOf("Accept" to "*/*")), blocks("data:image/png;base64,x"), blocks("blob:https://cdn.example/1"),
+        ).filter { it } shouldBe emptyList()
+        listOf(
+            blocks(cdn, main = true), blocks("http://cdn.example/a.css"), blocks(cdn, method = "POST"), blocks(cdn, method = "PUT"), blocks(cdn, method = "OPTIONS"),
+            blocks(cdn, headers = arrayOf("accept" to "TEXT/HTML,application/xhtml+xml")), blocks("ftp://cdn.example/a"), blocks("file:///etc/hosts"), blocks("content://x"),
+            blocks("data:text/html,x", main = true), blocks(""),
+        ).filter { !it } shouldBe emptyList()
+    }
+
     /** Android's cookie store only answers "name=value; …" for an address (RFC 6265 rules). What the policy learns from it, without a request. */
     @Test fun whatTheCookieStoreDoesNotSayIsFoundOut() {
         class Stored(val value: String, val domain: String = "", val path: String = "/student", val isSecure: Boolean = true, val name: String = "JSESSIONID")

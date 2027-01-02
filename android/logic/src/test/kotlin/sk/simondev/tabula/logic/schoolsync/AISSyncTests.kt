@@ -14,6 +14,7 @@ import sk.simondev.tabula.core.*
 import sk.simondev.tabula.core.edupage.EduPageSecret
 import sk.simondev.tabula.core.schedule.credits
 import sk.simondev.tabula.core.model.*
+import sk.simondev.tabula.core.schoolsync.CalendarLinkApply
 import sk.simondev.tabula.core.schoolsync.SchoolSyncPlanner
 import sk.simondev.tabula.core.sync.RepositoryFileSystem
 import sk.simondev.tabula.logic.editors.TimetableManagement
@@ -51,11 +52,14 @@ class AISSyncTests {
         val store = SchoolConnectionStore(kit.directory, AISConnection, kit.keys, files)
         val sync = AISSync(
             this, store, CoroutineScope(SupervisorJob() + Dispatchers.Unconfined), { id -> AISFixtureWire.ais2.takeIf { it.id == id } }, Dispatchers.Unconfined, Dispatchers.Unconfined,
-        ) { AISClient(it, wire, { maxOf(clock, now).also { later -> clock = later } }, { pause -> clock += pause.toJavaDuration() }) }
+        ) { university, pacer -> AISClient(university, wire, pacer, { maxOf(clock, now).also { later -> clock = later } }, { pause -> clock += pause.toJavaDuration() }) }
         val connection get() = sync.connection.value!!
+        /** The next changes are refused. */
+        var refusals = 0
+        override fun apply(mutation: DatabaseMutation) = if (refusals-- > 0) CalendarLinkApply.refused else super.apply(mutation)
 
         suspend fun sheet(parts: Set<AISPart> = all, stays: Boolean = true, into: EntityID<Timetable>? = null, replacing: EntityID<Timetable>? = null, weeks: AISWeeks? = null): AISSync.Connected {
-            val steps = AISConnecting(sync.client(AISFixtureWire.ais2))
+            val steps = AISConnecting(sync.sheetClient(AISFixtureWire.ais2))
             steps.signedIn(listOf(MAISSignInPolicy.Cookie("JSESSIONID", goodSession, AISFixtureWire.ais2.host, "/", isSecure = true))) shouldBe true
             if (steps.chosen == null) steps.chosen = steps.studies[0].id
             steps.read(parts, today)
@@ -196,18 +200,52 @@ class AISSyncTests {
         }
     }
 
-    /** The sheet's session goes with the sheet; the connection's own comes back. */
-    @Test fun aSheetThatEndsLeavesNoSessionBehind() = runBlocking<Unit> {
+    /**
+     * A refresh between two steps of the sheet keeps the connection's session, and the sheet keeps its own: nobody's timetable comes with another's sign-in.
+     * The pacing stays one for both.
+     */
+    @Test fun theSheetAndARefreshNeverShareASession() = runBlocking<Unit> {
         val phone = Phone()
-        phone.sheet(setOf(AISPart.grades))
-        val client = phone.sync.client(AISFixtureWire.ais2)
-        expect(client.cookie != null)
-        phone.sync.sheetEnded()
-        client.cookie shouldBe null
         phone.connect()
-        client.use(EduPageSecret("CANARY-other"))
-        phone.sync.sheetEnded()
-        client.cookie?.value shouldBe cookie
+        val other = "CANARY-other"
+        phone.special = { request ->
+            if (other !in request.cookie.orEmpty()) null else AISFixtureWire(phone.today, Mode.newStudy, Duration.ZERO).send(
+                EduPageWireRequest(request.url, request.method, request.headers + ("Cookie" to "JSESSIONID=${AISFixtureWire.ais2Session}"), request.body), AISClient.maxBytes,
+            )
+        }
+        val steps = AISConnecting(phone.sync.sheetClient(AISFixtureWire.ais2))
+        steps.signedIn(listOf(MAISSignInPolicy.Cookie("JSESSIONID", other, AISFixtureWire.ais2.host, "/", isSecure = true))) shouldBe true
+        phone.wire.requests.clear()
+        phone.sync.refresh(manual = true) shouldBe null
+        expect(phone.wire.requests.isNotEmpty() && phone.wire.requests.none { other in it.cookie.orEmpty() })
+        phone.wire.requests.clear()
+        steps.read(setOf(AISPart.grades), phone.today)
+        phone.wire.requests.map { it.cookie } shouldBe listOf("JSESSIONID=$other")
+        steps.session?.value shouldBe other
+        failsWith(AISFailure(AISProblem.tooSoon)) { runBlocking { steps.read(setOf(AISPart.timetable), phone.today) } }   // the refresh read it just now
+        phone.store.secret("session") shouldBe cookie
+    }
+
+    /** A sign-in that failed leaves no session in the connection's client. */
+    @Test fun aFailedSignInLeavesNoSession() = runBlocking<Unit> {
+        val phone = Phone()
+        phone.connect()
+        phone.goodSession = "CANARY-session-2"
+        phone.sync.refresh(manual = true)
+        phone.mode = Mode.unavailable
+        phone.sync.signedInAgain(EduPageSecret("CANARY-session-2")) shouldBe "ais.error.unavailable"
+        expect(phone.sync.client(AISFixtureWire.ais2).cookie == null && !phone.sync.hasSession.value)
+    }
+
+    /** Delete in two steps: when the grades step is refused, the lessons are still there, and Delete can be tried again. */
+    @Test fun aRefusedGradesStepDeletesNoLessons() {
+        val phone = Phone()
+        phone.connect()
+        phone.refusals = 1
+        phone.signOut(deleteData = true) shouldBe "share.preview.error.apply"
+        expect(phone.lessons.size == 4 && phone.grades.size == 1 && phone.sync.connection.value != null)
+        phone.signOut(deleteData = true) shouldBe null
+        expect(phone.lessons.isEmpty() && phone.grades.isEmpty() && phone.sync.connection.value == null)
     }
 
     // Sign in again, another person

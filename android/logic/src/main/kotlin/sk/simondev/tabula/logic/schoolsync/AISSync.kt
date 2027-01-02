@@ -9,7 +9,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.job
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -33,11 +32,11 @@ import sk.simondev.tabula.logic.state.DatabaseMutation
  * wants it is deleted at the next start. Every function that returns text returns the catalog key of what went wrong, or null.
  */
 class AISSync(
-    private val host: SchoolSyncHost, private val store: SchoolConnectionStore<AISConnection>, private val scope: CoroutineScope,
+    private val host: SchoolSyncHost, private val store: SchoolConnectionStore<AISConnection>, scope: CoroutineScope,
     /** The university of a connection file: only from the app's own list (S2); debug builds add the made-up ones. */
     val known: (id: String) -> AISUniversity? = AISUniversity::named,
     private val io: CoroutineDispatcher = Dispatchers.IO, private val work: CoroutineDispatcher = Dispatchers.Default,
-    private val makeClient: (AISUniversity) -> AISClient,
+    private val makeClient: (AISUniversity, AISPacer) -> AISClient,
 ) {
     /** What the connect sheet hands over after its preview. */
     class Connected(
@@ -63,7 +62,9 @@ class AISSync(
     private val hasSessionFlow = MutableStateFlow(false)
     private val saving = Mutex()
     private var isLoaded = false
-    /** One client per university for the app's run: its pacing spans the connect sheet and every refresh. */
+    /** One pacing per university for the app's run: it spans the connect sheet and every refresh. */
+    private val pacers = HashMap<String, AISPacer>()
+    /** The connection's client per university: its session and token (memory only). */
     private val clients = HashMap<String, AISClient>()
     /** The session without "Stay signed in" (S10): memory only, gone when the app ends. */
     private var memorySession: EduPageSecret? = null
@@ -77,7 +78,10 @@ class AISSync(
     val elsewhere: StateFlow<EntityID<Timetable>?> = elsewhereFlow
     val hasSession: StateFlow<Boolean> = hasSessionFlow
 
-    fun client(university: AISUniversity): AISClient = clients.getOrPut(university.id) { makeClient(university) }
+    private fun pacer(university: AISUniversity) = pacers.getOrPut(university.id, ::AISPacer)
+    internal fun client(university: AISUniversity): AISClient = clients.getOrPut(university.id) { makeClient(university, pacer(university)) }
+    /** A connect sheet's own: a refresh meanwhile never touches its session, nor the sheet the connection's. */
+    fun sheetClient(university: AISUniversity): AISClient = makeClient(university, pacer(university))
 
     /** Reads the connection file once it can be read. */
     private suspend fun load() {
@@ -130,14 +134,6 @@ class AISSync(
 
     /** The connect sheet's requests: one operation with refreshes and the rest, never two at once. They stop with their caller; null when Sign Out cut them. */
     suspend fun <T : Any> steps(body: suspend () -> T): T? = operations.steps { withContext(work) { body() } }
-
-    /** The connect sheet is gone: a session it did not connect with goes (S6). */
-    fun sheetEnded() {
-        scope.launch {
-            val current = try { session() } catch (_: IOException) { null }
-            for ((id, client) in clients) client.use(current.takeIf { id == connectionFlow.value?.universityID })
-        }
-    }
 
     // Connect
 
@@ -196,8 +192,12 @@ class AISSync(
         val client = client(university)
         client.use(session)
         val today = host.today
-        val outcome = operations.steps { withContext(work) { attempt { AISRefresh.read(start, client, today) } } } ?: return null
-        return operations.run { if (sheet.isActive) arrived(start, university, outcome, session, isSigningIn = true) else null }
+        try {
+            val outcome = operations.steps { withContext(work) { attempt { AISRefresh.read(start, client, today) } } } ?: return null
+            return operations.run { if (sheet.isActive) arrived(start, university, outcome, session, isSigningIn = true) else null }
+        } finally {
+            if (!hasSessionFlow.value) client.use(null)   // failed or cancelled (S6)
+        }
     }
 
     // Refresh
@@ -408,11 +408,11 @@ class AISSync(
             val connection = connectionFlow.value ?: return@run null
             if (deleteData) {
                 // Grades first: then the lessons' subjects are used by nothing any more and go too.
-                val results = listOfNotNull(
-                    connection.student?.run { previous?.let { applyInto(it, MAISConnection.StudentPart.emptied(it), into, matches, emptySet(), confirmed = true).result } },
-                    connection.timetable?.let { host.apply(DatabaseMutation.deleteSchoolData(it, host.today)) },
-                )
-                if (!results.all(CalendarLinkPolicy::mayForget)) return@run "share.preview.error.apply"
+                // One after the other: a refused step leaves the next one undone.
+                val grades = connection.student?.run { previous?.let { applyInto(it, MAISConnection.StudentPart.emptied(it), into, matches, emptySet(), confirmed = true).result } }
+                if (grades != null && !CalendarLinkPolicy.mayForget(grades)) return@run "share.preview.error.apply"
+                val lessons = connection.timetable?.let { host.apply(DatabaseMutation.deleteSchoolData(it, host.today)) }
+                if (lessons != null && !CalendarLinkPolicy.mayForget(lessons)) return@run "share.preview.error.apply"
                 if (!host.flush()) return@run "school.delete.error.save"
             }
             pendingFlow.value = null

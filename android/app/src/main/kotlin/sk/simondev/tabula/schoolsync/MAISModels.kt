@@ -147,7 +147,7 @@ class MAISStudentModel(
     /** Another number is another web view, with everything of the one before deleted (signed out). */
     var webView by mutableIntStateOf(0)
         private set
-    /** The sign-in page could not be loaded: Try Again takes its place. */
+    /** The sign-in page could not be loaded, or went to another site: Try Again takes its place. */
     var hasFailed by mutableStateOf(false)
         private set
     var staySignedIn by mutableStateOf(false)
@@ -228,7 +228,8 @@ class MAISStudentModel(
     /** The sign-in page went to another site ([isGone]: and is lost). */
     fun refused(decision: MAISSignInPolicy.Navigation, isGone: Boolean) {
         val key = if (decision == MAISSignInPolicy.Navigation.signInElsewhere) MAISProblem.otherSignInSite.l10nKey else "mais.signIn.elsewhere"
-        if (isGone) startAgain(key) else problemKey = key
+        problemKey = key
+        if (isGone) hasFailed = true   // a new page opens only when the student asks for it, so nothing can go round in circles
     }
 
     fun pageFailed() {

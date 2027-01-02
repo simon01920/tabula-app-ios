@@ -108,15 +108,18 @@ class AISAnswers(
     override fun toString(): String = "AISAnswers(…)"
 }
 
+/** One university's pacing, shared by everyone who asks it: the connection and the connect sheet. */
+class AISPacer { @Volatile internal var pacing = AISPacing() }
+
 /**
  * One university's conversation: its session and pacing (in memory, S6), the core's requests and nothing else. One caller at a time sends ([AISSync] runs one
  * operation at a time); [use] may come from another thread.
  */
 class AISClient(
-    val university: AISUniversity, private val wire: EduPageWire, private val now: () -> Instant = Instant::now,
+    val university: AISUniversity, private val wire: EduPageWire, private val pacer: AISPacer = AISPacer(), private val now: () -> Instant = Instant::now,
     private val sleep: suspend (Duration) -> Unit = { delay(it) },
 ) {
-    @Volatile private var pacing = AISPacing()
+    private var pacing by pacer::pacing
     /** The session cookie (`JSESSIONID` or `UISAuth`). */
     @Volatile var cookie: EduPageSecret? = null
         private set

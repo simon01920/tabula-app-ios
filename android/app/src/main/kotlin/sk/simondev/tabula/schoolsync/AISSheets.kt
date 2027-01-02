@@ -40,14 +40,9 @@ fun AISConnectSheet(university: AISUniversity, again: Boolean, client: AISClient
     val app = appModel
     val sync = LocalServices.current.ais
     val scope = rememberCoroutineScope()
-    val model = remember { AISConnectModel(sync, client ?: sync.client(university), app.today, again, scope) }
+    val model = remember { AISConnectModel(sync, client ?: sync.sheetClient(university), app.today, again, scope) }
     LaunchedEffect(model) { model.script() }
-    DisposableEffect(model) {
-        onDispose {
-            model.cancel()
-            sync.sheetEnded()
-        }
-    }
+    DisposableEffect(model) { onDispose(model::cancel) }
     HiddenFromScreenshots()   // every page: the sign-in, the number, the grades
     val cancel = {
         model.cancel()

@@ -193,10 +193,10 @@ private class Client(private val site: SignInSite, private val events: () -> Sig
         return decision != Navigation.allow
     }
 
-    /** Every request before it goes (a form that is sent, pictures, scripts), on another thread: nothing leaves for another host. */
+    /** Every request before it goes (a form that is sent, frames, pictures, scripts), on another thread. */
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
         val url = request.url.toString()
-        if (site.allows(url) || request.url.scheme in listOf("data", "blob")) return null
+        if (!MAISSignInPolicy.blocks(url, site.allows(url), request.isForMainFrame, request.method, request.requestHeaders.orEmpty())) return null
         if (request.isForMainFrame) view.post { lostPage(url) }
         return WebResourceResponse("text/plain", "utf-8", 403, "Refused", emptyMap(), ByteArrayInputStream(ByteArray(0)))
     }

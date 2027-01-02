@@ -161,9 +161,9 @@ class AISConnectModel(private val sync: AISSync, client: AISClient, val today: L
         webView += 1
     }
 
-    /** The sign-in page went to another site ([isGone]: and is lost, so a new one opens). */
+    /** The sign-in page went to another site. [isGone]: and is lost; a new one opens only when the student asks for it, so nothing can go round in circles. */
     fun refused(decision: MAISSignInPolicy.Navigation, isGone: Boolean) {
-        if (isGone) signInAgain()
+        if (isGone) return stop(AISFailure(AISProblem.otherSignInSite))
         reportFields = emptyList()
         problemKey = if (decision == MAISSignInPolicy.Navigation.signInElsewhere) AISProblem.otherSignInSite.l10nKey else "mais.signIn.elsewhere"
     }

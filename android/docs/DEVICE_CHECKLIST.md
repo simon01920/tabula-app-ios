@@ -111,8 +111,8 @@ same on Android, and in addition:
 ## L. School connection: AIS (AiS2, UIS)
 Never tried with a real university. Sign in only with your own account. Steps, and what a volunteer sends back (nothing personal): `docs/checklists/AIS_DEVICE.md`
 (iPhone); the same on Android, and in addition:
-- [ ] L1 Sign-in page: the address line shows your university, or its listed sign-in host; the page looks complete (a missing picture or a button that does nothing:
-  note the university). Another host: one message, and nothing opens.
+- [ ] L1 Sign-in page: the address line shows your university, or its listed sign-in host; the page looks complete and its button works (pictures and styles from
+  other hosts load; if something is missing, note the university). Another host: one message, and nothing opens.
 - [ ] L2 A wrong password: the university says so, Tabula asks nothing. Signed in: "Is this you?" with the last three digits.
 - [ ] L3 Cancel during the spinner, close Tabula from recent apps on the sign-in page: the next time the page asks for the name again.
 - [ ] L4 A message that the answer cannot be read: open the Report, read all of it, share it. It has only the university and field names.

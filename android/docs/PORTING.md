@@ -355,8 +355,13 @@ covers the own timetable, credits (corrected matches, typed values, totals and a
 **The sign-in page (S7), shared with AIS.** One file, `SchoolSignInWebView.kt`, may use a WebView and the cookie store; `privacyCheck` refuses them anywhere else, and everywhere
 what would reach into a page or ignore a certificate (`addJavascriptInterface`, `evaluateJavascript`, `javascript:`, `proceed(`, …).
 - Opens: only https on exactly the student host (`MAISSignInPolicy.allows`, no port, no user). Every request is asked about before it goes
-  (`shouldInterceptRequest`, pictures and scripts too; the login page seen loads everything from its own host), every page change again
-  (`shouldOverrideUrlLoading`, redirects included). A tapped link elsewhere says so in one line, a sign-in that goes elsewhere is `otherSignInSite`.
+  (`shouldInterceptRequest`), every page change again (`shouldOverrideUrlLoading`, redirects included).
+- From other hosts the page gets only what it is made of, as in a browser (`MAISSignInPolicy.blocks`; decided 2027-01-02, MAIS and AIS): styles, scripts, pictures over
+  https, and `data:`/`blob:`. Blocked: another page, a frame (`Accept: text/html`), anything but GET, http and every other scheme, service workers. Third-party cookies
+  are off (Android's default; `privacyCheck` refuses the call that turns them on).
+  Accepted risks: the other host sees the phone's IP address and the page's address (Referer); a script from a broken-into host runs in the page and could read
+  what is typed, as in a browser.
+  A tapped link elsewhere says so in one line, a sign-in that goes elsewhere is `otherSignInSite`.
 - There is no second window (such a link is judged like any other), no download, file chooser, location, camera, file or `content:` access; other schemes
   are ignored. JavaScript runs (MAIS needs it), none of it ours. No debugging in release builds. Certificate errors: always "cancel"; the page then
   says "cannot reach" with Try Again. The address line above the page is ours.
@@ -393,8 +398,10 @@ the connection and says `school.delete.error.save` (EduPage and calendar links t
 SCHOOL_SYNC_AIS §6 is the description; here is what is Android's own. The shell is MAIS's: `AISSync` follows `MAISSync` with one sign-in for both parts,
 `SignInFrame`, `SignInSite`, `SubjectsSettings`, `MAISSubjectRows` and the store are shared.
 - **Sign-in page.** `SignInSite.of(university, shouldCheck)`: the university's host and the sign-in hosts the core lists. `AISSignInGate` decides which finished page
-  is checked; WebView may report one page as finished twice, so a finish without a start does not count. Everything a page loads from a host that is not listed is
-  blocked, pictures and scripts too (iOS blocks only pages). If a university's page needs such a host, it must be listed in the core; volunteers' tests will show it.
+  is checked; WebView may report one page as finished twice, so a finish without a start does not count. A page that went
+  to a host that is not listed is gone: the problem stays there until Sign In Again, nothing loads by itself (MAIS: Try Again).
+- **Sessions.** The connection and each connect sheet have their own `AISClient`, so a refresh between two steps never changes whose sign-in a step uses; they share the
+  university's `AISPacer` (iOS shares one client).
 - **Cookie.** The store tells no `Domain`. The session cookie is asked for with the address the reads use; one that a made-up neighbour (`tabula-check.<parent>`)
   would get too belongs to a parent domain and is refused. `Domain` = the host itself is accepted, as on iOS.
 - **Storage.** `noBackupFilesDir/ais`: `connection.json` (iOS keys) and, only with Stay Signed In, `session.secret` (key `tabula.ais`). `AISAuth` is never stored. Order

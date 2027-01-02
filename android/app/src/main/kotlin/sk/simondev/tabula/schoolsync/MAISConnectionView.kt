@@ -50,7 +50,7 @@ fun MAISConnectionView(chosen: MAISUniversity? = null) {
     var problemKey by remember { mutableStateOf<String?>(null) }
     fun run(operation: suspend () -> String?) { scope.launch { problemKey = operation() } }
 
-    LaunchedEffect(connection.student?.status?.problem) { sync.locateElsewhere() }
+    LaunchedEffect(connection.student?.status?.problem, appModel.database == null) { sync.locateElsewhere() }
     val connected = listOfNotNull(connection.timetable?.university, connection.student?.university)
     val university = picked ?: connected.firstOrNull()
     // The university picker is shown while one part is free; then the name is not repeated in the sections.

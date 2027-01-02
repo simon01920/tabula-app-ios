@@ -30,7 +30,7 @@ import sk.simondev.tabula.schoolsync.aisReport
 /** Its clock moves only with its own pauses, so the pacing takes no time. */
 private fun client(university: AISUniversity, today: LocalDate, mode: Mode = Mode.normal): AISClient {
     var now = Instant.EPOCH
-    return AISClient(university, AISFixtureWire(today, mode, Duration.ZERO), { now }, { now += it.toJavaDuration() })
+    return AISClient(university, AISFixtureWire(today, mode, Duration.ZERO), now = { now }, sleep = { now += it.toJavaDuration() })
 }
 
 private fun sheet(id: String, mode: Mode = Mode.normal, university: AISUniversity = AISFixtureWire.ais2, script: suspend AISConnectModel.() -> Unit = {}) =

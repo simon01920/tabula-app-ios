@@ -109,7 +109,7 @@ fun aisSync(context: Context, model: AppModel, isAppActive: () -> Boolean): AISS
     return AISSync(
         ModelHost(model, isAppActive), store(context, model, "ais", AISConnection), scope(),
         { id -> (if (isSeed) listOf(AISFixtureWire.ais2, AISFixtureWire.uis).firstOrNull { it.id == id } else null) ?: AISUniversity.named(id) },
-    ) { AISClient(it, wire) }
+    ) { university, pacer -> AISClient(university, wire, pacer) }
 }
 
 /** Seed runs (debug builds only) talk to the made-up university, never to a real one. */

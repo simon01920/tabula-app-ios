@@ -40,7 +40,7 @@ class AISAppTests {
     }
 
     private fun wire(mode: AISFixtureWire.Mode = AISFixtureWire.Mode.normal): FakeWire = AISFixtureWire(today, mode, Duration.ZERO).let { made -> FakeWire { made.send(it, AISClient.maxBytes) } }
-    private fun client(university: AISUniversity, wire: EduPageWire = wire(), clock: FakeClock = FakeClock()) = AISClient(university, wire, { clock.now }, clock::sleep)
+    private fun client(university: AISUniversity, wire: EduPageWire = wire(), clock: FakeClock = FakeClock()) = AISClient(university, wire, now = { clock.now }, sleep = clock::sleep)
     private suspend fun signedIn(university: AISUniversity, wire: EduPageWire = wire(), clock: FakeClock = FakeClock()) =
         AISConnecting(client(university, wire, clock)).also { it.signedIn(listOf(AISFixtureWire.cookie(university))) shouldBe true }
     private fun connection(staySignedIn: Boolean = false, student: AISConnection.StudentPart? = null) =

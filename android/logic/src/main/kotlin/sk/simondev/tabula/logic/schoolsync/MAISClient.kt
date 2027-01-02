@@ -130,6 +130,20 @@ object MAISSignInPolicy {
         return if (isLinkTap) Navigation.linkElsewhere else Navigation.signInElsewhere
     }
 
+    /**
+     * A request of the page before it goes ([isAllowed]: to a listed host). From other hosts the page gets what it is made of, as in a browser (styles, scripts,
+     * pictures over https); never a page of theirs, a frame, or something that is sent there.
+     */
+    fun blocks(url: String, isAllowed: Boolean, isMainFrame: Boolean, method: String, headers: Map<String, String>): Boolean = when {
+        isAllowed -> false
+        isMainFrame -> true
+        else -> when (url.substringBefore(':').lowercase()) {
+            "data", "blob" -> false
+            "https" -> method != "GET" || headers.any { (name, value) -> name.equals("Accept", ignoreCase = true) && "text/html" in value.lowercase() }
+            else -> true
+        }
+    }
+
     /** A page the web view finished loading after which the cookie is worth a try: the student pages, not the sign-in page. */
     fun mayBeSignedIn(url: String?, university: MAISUniversity): Boolean {
         if (!allows(url, university)) return false
