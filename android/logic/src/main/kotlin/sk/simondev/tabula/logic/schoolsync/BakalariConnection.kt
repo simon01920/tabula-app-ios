@@ -62,7 +62,7 @@ data class BakalariConnection(
         }
     }
 
-    val scope: String get() = BakalariTimetable.scope(school, selection.scopeClass)
+    val scope: String get() = BakalariTimetable.scope(school, selection.classID)
     val timetableID: EntityID<Timetable> get() = SchoolSyncPlanner.timetableID(source, scope)
 
     /**

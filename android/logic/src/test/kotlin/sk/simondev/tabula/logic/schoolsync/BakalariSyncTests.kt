@@ -61,10 +61,11 @@ class BakalariSyncTests {
             }
         }
 
-        private val all get() = database!!.lessons.filter { !it.isDeleted && it.timetableID == timetableID }
+        /** All lessons of the first connection's timetable. */
+        val ownLessons get() = database!!.lessons.filter { !it.isDeleted && it.timetableID == timetableID }
         var timetableID: EntityID<Timetable> = bakalariConnected().timetableID
         /** The lessons of today's timetable. */
-        val lessons: Int get() = all.count { (it.validity as? LessonValidity.Range)?.range?.contains(today) != false }
+        val lessons: Int get() = ownLessons.count { (it.validity as? LessonValidity.Range)?.range?.contains(today) != false }
     }
 
     // Connect
@@ -198,15 +199,25 @@ class BakalariSyncTests {
 
         val timetables = phone.database!!.timetables.count { !it.isDeleted }
         val lessons = phone.lessons
-        val steps = BakalariConnecting(phone.wire, bakalariSchool, "Gymnázium", phone.connection.selection, asksClass = true)
-        steps.resume(phone.today)
+        // The user's note on a lesson.
+        val noted = phone.ownLessons.first().id
+        phone.database = phone.database!!.run { copy(lessons = this.lessons.map { if (it.id == noted) it.copy(notes = "my note") else it }) }
+        val steps = BakalariConnecting(phone.wire, bakalariSchool, "Gymnázium", phone.connection.selection)
+        steps.resume(phone.today, classID = "ZB")
         phone.sync.connect(phone.sheet(steps = steps), null) shouldBe null
         expect(phone.connection.selection.className == "3.A" && phone.connection.timetableID == before.timetableID && phone.connection.status.problem == null)
         expect(phone.lessons == lessons && phone.database!!.timetables.count { !it.isDeleted } == timetables)
         phone.sync.refresh(manual = true) shouldBe null
-        // The other suggestion is another class: a timetable of its own, the old one stays as it is.
+        phone.ownLessons.first { it.id == noted }.notes shouldBe "my note"
+        // The other suggestion is another class, though it has the old name: a new timetable, the first one is not touched.
+        fun first() = phone.ownLessons to phone.database!!.timetables.first { it.id == before.timetableID }
+        val untouched = first()
         phone.sync.connect(phone.sheet("ZC"), null) shouldBe null
-        expect(phone.connection.selection.className == "2.A" && phone.database!!.timetables.count { !it.isDeleted } == timetables)
+        expect(phone.connection.selection.className == "2.A" && phone.connection.timetableID != before.timetableID)
+        phone.database!!.timetables.count { !it.isDeleted } shouldBe timetables + 1
+        first() shouldBe untouched
+        phone.sync.refresh(manual = true) shouldBe null
+        first() shouldBe untouched
     }
 
     @Test fun aMuchSmallerAnswerAsksAndOnlyThatAnswerIsApplied() = runBlocking<Unit> {

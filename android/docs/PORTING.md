@@ -425,8 +425,9 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
   a text that is no valid address. Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first
   spelling is kept. `toString` of a page, a lesson and the timetable holds no names.
 - **Ahead of Swift main** (a Swift follow-up of 2027-01-02 brings the same; then put the cases into the golden file and run it again): a port whose digits do not parse is refused,
-  `xn--…` is no public host, names equal as numbers ("1", "01") have one order in the finder too, and `Selection.scopeName`: when the user answers "Which class are you in now?" with
-  the class of the same ID, timetable, groups and lesson IDs stay and only the name is new. The stored key is the one Swift plans.
+  `xn--…` is no public host, names equal as numbers ("1", "01") have one order in the finder too,
+  and the scope is `<school key>|class:<class ID>` (decided for both apps 2027-01-02): the same ID under a new name stays one timetable with its groups and lesson IDs, another ID is
+  always another timetable, also when that class now has the old name. The golden selections use the name as ID, so the file fits both scopes.
 - **Transport.** `BakalariWire` takes only a `BakalariRequest`, which only the builders and `following(Outcome.Redirect)` make, so nothing else can be sent (S4). `privacyCheck` refuses
   another wire, a wire that takes an address, and Bakaláři code that reaches another transport. `BakalariClient` asks `owns` right before every request, lets Java's stricter `URI` read
   the address too (unreadable, or another host: `Unreadable`, not sent), and follows at most two redirects, those the core's `outcome` allows.

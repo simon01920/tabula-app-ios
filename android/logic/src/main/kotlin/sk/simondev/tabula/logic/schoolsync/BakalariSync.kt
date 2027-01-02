@@ -83,7 +83,7 @@ class BakalariSync(
         return operations.run {
             load()
             val before = connectionFlow.value
-            val scope = BakalariTimetable.scope(result.school, result.selection.scopeClass)
+            val scope = BakalariTimetable.scope(result.school, result.selection.classID)
             val previous = if (before?.scope == scope) before.previous else previousForConnecting(null, result.snapshot, host.database, host.today)
             val mutation = BakalariConnection.connectMutation(previous, result.snapshot, replacing, host.today) { host.backUp(backupLabel) }
                 ?: return@run "settings.backup.error.copyFailed"

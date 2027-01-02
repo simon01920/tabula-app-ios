@@ -30,29 +30,23 @@ class BakalariTimetable(permanent: BakalariPage) {
     )
 
     /**
-     * What the user chose. The class by name (the connection's scope) and by Bakaláři's ID (for the address; refresh the ID with
-     * `BakalariPage.classID(named)` when a page shows another class); per division (`Division.key`) the chosen group's name, a division not
+     * What the user chose. The class by Bakaláři's ID (for the address and the connection's scope) and by name (to show, and to notice that the
+     * ID shows another class); per division (`Division.key`) the chosen group's name, a division not
      * named = none of its groups; which week of the cycle the week containing `weekAnchor.date` is, and [weekShift], a correction found
-     * later (it moves the lessons from today on, never the cycle, so past weeks stay). [scopeName]: the class name the connection was made
-     * with, when the class later got another name and the user confirmed that it is the same one (same ID): the scope, the timetable and every
-     * derived ID stay; null = [className].
+     * later (it moves the lessons from today on, never the cycle, so past weeks stay).
      */
     data class Selection(
         val classID: String, val className: String, val groups: Map<String, String> = emptyMap(), val weekAnchor: WeekAnchor? = null, val weekShift: Int? = null,
-        val scopeName: String? = null,
     ) : JSONEncodable {
-        /** The name in the connection's scope. */
-        val scopeClass: String get() = scopeName ?: className
-
         override fun toJSON() = jsonObject(
-            "classID" to classID, "className" to className, "groups" to groups, "weekAnchor" to weekAnchor, "weekShift" to weekShift, "scopeName" to scopeName,
+            "classID" to classID, "className" to className, "groups" to groups, "weekAnchor" to weekAnchor, "weekShift" to weekShift,
         )
 
         companion object : JSONDecodable<Selection> {
             /** A stored selection is range-checked like the address: a shift outside −6…6 is dropped (it is found again). */
             override fun fromJSON(json: JSONValue) = Selection(
                 json.need("classID", Decode.string), json.need("className", Decode.string), json.opt("groups", Decode.map(Decode.string)).orEmpty(),
-                json.opt("weekAnchor", WeekAnchor), json.opt("weekShift", Decode.long)?.takeIf { it in -6..6 }?.toInt(), json.opt("scopeName", Decode.string),
+                json.opt("weekAnchor", WeekAnchor), json.opt("weekShift", Decode.long)?.takeIf { it in -6..6 }?.toInt(),
             )
         }
     }
@@ -191,7 +185,7 @@ class BakalariTimetable(permanent: BakalariPage) {
             lessons = lessons.take(ShareLimits.maxLessons)
         }
         val snapshot = SchoolSnapshot(
-            "bakalari", scope(school, selection.scopeClass), selection.className, subjects(lessons.map { it.subjectID }, weeks),
+            "bakalari", scope(school, selection.classID), selection.className, subjects(lessons.map { it.subjectID }, weeks),
             SchoolTimetable(week.periods.map { SchoolPeriod(it.caption, it.caption, it.start, it.end) }, week.days.mapTo(HashSet()) { it.weekday }, cycle, lessons),
         )
         if (weeks.isEmpty()) return SnapshotResult(snapshot, leftOut)
@@ -419,7 +413,10 @@ class BakalariTimetable(permanent: BakalariPage) {
 
         private val byName = BakalariFinder.byName
 
-        /** The scope of a class connection: school address and class name (part of every ID; class IDs may change). */
-        fun scope(school: BakalariSchool, className: String): String = "${school.key}|class:$className"
+        /**
+         * The scope of a class connection: school address and class ID (part of every derived ID). The same ID under a new name stays one timetable; another
+         * ID is always another one, also when that class now has the old name.
+         */
+        fun scope(school: BakalariSchool, classID: String): String = "${school.key}|class:$classID"
     }
 }

@@ -44,15 +44,17 @@ class BakalariTimetableTests {
         "${change.date} ${change.kind} ${change.lessonID ?: "-"} s:${change.subjectID ?: "-"} t:${change.teacher ?: "-"} " +
             "r:${change.room ?: "-"} p:${change.periodID ?: "-"} n:${change.note ?: "-"}"
 
-    /** The same class under another name, confirmed by the user: timetable and lesson IDs stay, only the shown name is new. */
+    /** The same class ID under another name: timetable and lesson IDs stay, only the shown name is new. Another ID is another scope, whatever its name. */
     @Test fun aRenamedClassKeepsItsScope() {
         val page = BakalariPage.read(text("permanent.html").replace("2.A", "3.A").toByteArray(), BakalariWeekKind.permanent, today)
-        val renamed = a1.copy(className = "3.A", scopeName = "2.A")
+        val renamed = a1.copy(className = "3.A")
         val before = permanent().snapshot(school, a1, today = today).snapshot
         val after = BakalariTimetable(page).snapshot(school, renamed, today = today).snapshot
         expect(after.scope == before.scope && after.name == "3.A" && after.timetable == before.timetable)
         Fixture.roundTrip(Selection, renamed) shouldBe renamed
-        expect("scopeName" !in Fixture.json(a1) && a1.scopeClass == "2.A")
+        // A file written with the key of an earlier build still loads.
+        Fixture.decode(Selection, Fixture.json(a1).dropLast(1) + ",\"scopeName\":\"1.A\"}") shouldBe a1
+        expect(BakalariTimetable.scope(school, "ZC") != before.scope && permanent().snapshot(school, a1.copy(classID = "ZC"), today = today).snapshot.scope != before.scope)
     }
 
     // Page
@@ -100,7 +102,7 @@ class BakalariTimetableTests {
         timetable.cycleLabels shouldBe listOf("L", "S")
         val (snapshot, leftOut) = timetable.snapshot(school, a1, today = today)
         leftOut.total shouldBe 0
-        expect(snapshot.source == "bakalari" && snapshot.scope == "bakalari.gymnazium-vzorove.example/|class:2.A" && snapshot.name == "2.A")
+        expect(snapshot.source == "bakalari" && snapshot.scope == "bakalari.gymnazium-vzorove.example/|class:ZB" && snapshot.name == "2.A")
         snapshot.changes shouldBe null
         val tt = snapshot.timetable!!
         expect(tt.days == Weekday.workweek && tt.periods.map { it.externalID } == listOf("0", "1", "2", "3", "4", "5", "6", "8"))

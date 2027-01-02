@@ -137,10 +137,7 @@ class BakalariConnectModel(private val sync: BakalariSync, wire: BakalariWire, v
     }
 
     private companion object {
-        /** [BakalariConnection.Problem.classChanged]: picking the class of the same ID is the answer that it is still the user's. */
-        fun steps(wire: BakalariWire, connection: BakalariConnection, keepsClass: Boolean) = BakalariConnecting(
-            wire, connection.school, connection.schoolName, connection.selection.takeIf { keepsClass }, connection.selection,
-            asksClass = connection.status.problem == BakalariConnection.Problem.classChanged,
-        )
+        fun steps(wire: BakalariWire, connection: BakalariConnection, keepsClass: Boolean) =
+            BakalariConnecting(wire, connection.school, connection.schoolName, connection.selection.takeIf { keepsClass })
     }
 }

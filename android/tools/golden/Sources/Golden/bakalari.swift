@@ -50,7 +50,8 @@ private func lines(_ timetable: BakalariTimetable, className: String, dated: [Ba
     let school = try BakalariSchool(address: schools[1])
     var out = [line("T", timetable.className, timetable.cycleLabels)] + timetable.divisions.map { line("G", $0.key, $0.groups, $0.subjects) }
     for pick in 0..<3 {
-        var selection = BakalariTimetable.Selection(classID: "ZB", className: className)
+        // The ID is the name here: Kotlin makes the scope from the ID, Swift main still from the name (it follows); so both give the same text.
+        var selection = BakalariTimetable.Selection(classID: className, className: className)
         for division in timetable.divisions where pick < 2 { selection.groups[division.key] = division.groups[min(pick, division.groups.count - 1)] }
         out.append(line(timetable.detectWeek(dated, selection: selection)))
         // The second choice starts one week off, so the refresh finds a shift; the third has no anchor.
@@ -277,7 +278,7 @@ func writeBakalari(to file: URL, count: Int = 100, seed: UInt64 = 1) throws {
     }
     for more in ["", #","groups":{"A1|A2":"A1"}"#, #","groups":null"#, #","groups":[]"#, #","weekShift":6"#, #","weekShift":-6"#, #","weekShift":7"#, #","weekShift":-7"#, #","weekShift":9223372036854775807"#, #","weekShift":"1""#, #","weekShift":1.5"#,
                  #","weekAnchor":{"date":"2027-01-11","week":2}"#, #","weekAnchor":{"date":"2027-01-11","week":-9223372036854775808,"isoWeekParityOffset":9223372036854775807}"#, #","weekAnchor":{"date":"x","week":2}"#, #","weekAnchor":{"week":2}"#] {
-        let stored = #"{"classID":"ZB","className":"2.A""# + more + "}"
+        let stored = #"{"classID":"2.A","className":"2.A""# + more + "}"   // ID = name, as above
         sections["selection|" + stored] = read {
             let selection = try JSONDecoder().decode(BakalariTimetable.Selection.self, from: Data(stored.utf8))
             let page = try BakalariPage(answer: Data(text("permanent.html").utf8), kind: .permanent, today: LocalDate("2027-01-11")!)

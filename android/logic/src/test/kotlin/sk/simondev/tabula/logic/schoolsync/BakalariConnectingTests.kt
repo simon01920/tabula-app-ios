@@ -221,39 +221,24 @@ class BakalariConnectingTests {
     }
 
     /**
-     * The answer "still the class with my ID", now under another name: timetable, groups and lesson IDs stay, only the name is new, also later. (Another class
-     * is a new timetable: `BakalariSyncTests`.)
+     * The class of the same ID under another name: timetable, groups and lesson IDs stay, only the name is new, also at the next refresh. (Another class is a new
+     * timetable: `BakalariSyncTests`.)
      */
     @Test fun theSameClassUnderANewNameKeepsItsTimetable() = runBlocking<Unit> {
         fun renamed(text: ByteArray) = String(text).replace("2.A", "3.A").replace("2.B", "2.A").toByteArray()
         val files = mapOf("/Timetable/Public" to "class-list.html", "Permanent" to "permanent.html", "Actual" to "actual.html", "Next" to "next.html")
         fun wire() = BakalariFakeWire.school { path -> files.entries.first { path.endsWith(it.key) || "/${it.key}/" in path }.let { page(renamed(bakalariFixture(it.value))) } }
         val connection = bakalariConnected().askClass(asked(bakalariConnected(), wire()), Instant.EPOCH)
-        suspend fun chosen(classID: String, asksClass: Boolean) =
-            BakalariConnecting(wire(), school, "Gymnázium", null, connection.selection, asksClass).apply {
-                resume(today)
-                chooseClass(classID, today)
-            }
-        // From the suggestion, and from "Choose Another Class".
-        val answer = BakalariConnecting(wire(), school, "Gymnázium", connection.selection, connection.selection, asksClass = true)
-        answer.resume(today, classID = "ZB")
-        for (steps in listOf(answer, chosen("ZB", asksClass = true), answer.copy())) {
-            steps.confirmGroups()
-            steps.step shouldBe Step.Preview
-            steps.selection!!.run { expect(className == "3.A" && groups == connection.selection.groups, groups) }
-            val snapshot = steps.preview(today).snapshot
-            expect(snapshot.scope == connection.scope && snapshot.name == "3.A", snapshot.scope)
-            snapshot.timetable!!.lessons shouldBe connection.previous!!.timetable!!.lessons
-        }
-        // The next refresh, and choosing the groups again, go on with both names.
-        val kept = connection.copy(selection = answer.selection!!)
-        expect(kept.scope == connection.scope && Fixture.roundTrip(BakalariConnection, kept) == kept)
-        BakalariRefresh.run(kept, wire(), today).let { expect(it.snapshot.scope == connection.scope && it.selection.scopeName == "2.A") }
-        val groups = BakalariConnecting(wire(), school, "Gymnázium", kept.selection)
-        groups.resume(today)
-        groups.selection!!.scopeName shouldBe "2.A"
-        // Without the question, Change Class to the new name is a timetable of its own.
-        chosen("ZB", asksClass = false).selection!!.run { expect(scopeName == null && scopeClass == "3.A") }
+        val steps = BakalariConnecting(wire(), school, "Gymnázium", connection.selection)
+        steps.resume(today, classID = "ZB")
+        steps.confirmGroups()
+        steps.step shouldBe Step.Preview
+        steps.selection!!.run { expect(className == "3.A" && groups == connection.selection.groups, groups) }
+        val snapshot = steps.preview(today).snapshot
+        expect(snapshot.scope == connection.scope && snapshot.name == "3.A", snapshot.scope)
+        snapshot.timetable!!.lessons shouldBe connection.previous!!.timetable!!.lessons
+        val kept = connection.copy(selection = steps.selection!!)
+        BakalariRefresh.run(kept, wire(), today).snapshot.scope shouldBe connection.scope
     }
 
     /** App-layer safety rules at the level where they are testable (BakalariSync calls exactly these). */

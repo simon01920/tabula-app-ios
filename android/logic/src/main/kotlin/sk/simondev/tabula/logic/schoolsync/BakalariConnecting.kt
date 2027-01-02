@@ -28,13 +28,10 @@ class BakalariClassChanged(val suggestions: List<SchoolClass>) : Exception("clas
  * alternating weeks → preview, and the reading of a refresh, on top of the core and [BakalariClient] (the transport rules). A public page: there is no
  * password anywhere here. The functions change this object; a caller that may be cancelled works on a [copy] and keeps it only when the step ended.
  *
- * With a [school]: Choose Groups ([selection]: its class stays, the groups are asked again) or Change Class (no [selection]). [connected]: what the
- * connection has chosen; its own class goes on in its own timetable. [asksClass]: "Which class are you in now?" is open, so the class of the same ID is the
- * answer "still that one" also under another name: timetable, groups and lesson IDs stay, only the name is new.
+ * With a [school]: Choose Groups or the answer to the class question ([selection]: what the connection has chosen) or Change Class (no [selection]).
  */
 class BakalariConnecting(
-    private val wire: BakalariWire, school: BakalariSchool? = null, name: String? = null, selection: Selection? = null, private val connected: Selection? = selection,
-    private val asksClass: Boolean = false,
+    private val wire: BakalariWire, school: BakalariSchool? = null, name: String? = null, selection: Selection? = null,
 ) {
     sealed interface Step {
         data object Town : Step
@@ -81,7 +78,7 @@ class BakalariConnecting(
     var selection: Selection? = selection
         private set
 
-    fun copy(): BakalariConnecting = BakalariConnecting(wire, school, schoolName, selection, connected, asksClass).also {
+    fun copy(): BakalariConnecting = BakalariConnecting(wire, school, schoolName, selection).also {
         it.step = step
         it.error = error
         it.towns = towns
@@ -167,11 +164,10 @@ class BakalariConnecting(
         }
         timetable = read.timetable
         dated = read.dated
-        fun isNamed(other: Selection) = BakalariPage.isSameName(other.className, name)
-        val own = connected?.takeIf { it.classID == id && (asksClass || isNamed(it)) }
+        // The same ID (also under a new name) or the same name (also under a new ID): the groups chosen before stay when they still exist.
         val keys = read.timetable.divisions.mapTo(HashSet()) { it.key }
-        val groups = (before?.takeIf(::isNamed) ?: own?.takeIf { asksClass })?.groups.orEmpty().filterKeys { it in keys }
-        selection = Selection(id, name, groups, scopeName = own?.scopeClass?.takeIf { !BakalariPage.isSameName(it, name) })
+        val groups = before?.takeIf { it.classID == id || BakalariPage.isSameName(it.className, name) }?.groups.orEmpty().filterKeys { it in keys }
+        selection = Selection(id, name, groups)
         if (read.timetable.divisions.isEmpty()) afterGroups() else step = Step.ChooseGroups
     }
 
