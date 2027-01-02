@@ -86,7 +86,7 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"奇数週または偶数週だけの授業があります。どの週が奇数週か選んでください。"</string>
     <string name="ais_error_wrongPerson" formatted="false">"この接続とは別の学生、または別の課程でサインインしています。何も取り込んでいません。正しいアカウントでサインインするか、新しい課程を新しい時間割として接続してください。"</string>
     <string name="ais_how_beta" formatted="false">"ベータ版：Tabulaはこれらのシステムの既知の応答に基づいて作られています。回答を読めない場合は何も変更せず、項目名だけの報告を提案します。"</string>
-    <string name="ais_how_kept" formatted="false">"このデバイスにのみ保存：大学、学籍番号、選択内容、最後の回答。"</string>
+    <string name="ais_how_kept" formatted="false">"このデバイスにのみ保存：大学、学籍またはプログラムの番号、選択内容、最後の回答。"</string>
     <string name="ais_how_readOnly" formatted="false">"Tabulaは読み取るだけです。試験の登録や取り消しは一切せず、何も送信しません。大学への問い合わせは1分に最大40回、時間割の読み込みは最短15分ごとです。"</string>
     <string name="ais_how_signIn" formatted="false">"大学のページでサインインします。Tabulaがパスワードを見ることはありません。サインインはTabulaの実行中だけ、または「サインインしたままにする」がオンのときはこのデバイスに暗号化して保持されます。"</string>
     <string name="ais_into_this" formatted="false">"この時間割"</string>
@@ -233,6 +233,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"USOSwebにサインインし、「Mój USOSweb」を開きます。"</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"「Plan zajęć」を開き、「eksportuj」をタップします。"</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"リンクをコピーします。"</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"plan.uz.zgora.pl を開き、「Plan grup」を選んで自分のグループを探します。"</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"グループの時間割を開き、「Pobierz dane」をタップします。"</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"「Google (ICS)」の横にあるコピーのアイコンをタップします。"</string>
     <string name="calendarLink_keep_footer" formatted="false">"Tabulaはこのリンクをこのデバイスに保存し、変更を確認します。自分で加えた変更、課題、出欠はそのまま残ります。"</string>
     <string name="calendarLink_keep_toggle" formatted="false">"最新の状態に保つ"</string>
     <string name="calendarLink_problem_download" formatted="false">"カレンダーを読み込めませんでした。"</string>

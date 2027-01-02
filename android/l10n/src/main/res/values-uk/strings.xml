@@ -101,9 +101,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Деякі заняття бувають лише в непарні або парні тижні. Виберіть, який тиждень непарний."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Ви увійшли як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійдіть з правильним обліковим записом або підключіть нове навчання як новий розклад."</string>
     <string name="ais_how_beta" formatted="false">"Бета: Tabula створено за відомим способом, у який ці системи відповідають. Якщо відповідь не вдається прочитати, нічого не змінюється, а Tabula пропонує повідомлення лише з назвами полів."</string>
-    <string name="ais_how_kept" formatted="false">"Зберігається лише на цьому пристрої: університет, твій номер студента, твої вибори й остання відповідь."</string>
+    <string name="ais_how_kept" formatted="false">"Зберігається лише на цьому пристрої: університет, ваш номер навчання або номер студента, ваші вибори й остання відповідь."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula лише читає: ніколи не записує на іспит і не виписує та нічого не надсилає. Вона звертається до університету щонайбільше 40 разів на хвилину й читає розклад щонайбільше раз на 15 хвилин."</string>
-    <string name="ais_how_signIn" formatted="false">"Ти входиш на сторінці свого університету; Tabula ніколи не бачить твого пароля. Вхід зберігається лише поки працює Tabula або, з опцією «Залишатися в системі», зашифрованим на цьому пристрої."</string>
+    <string name="ais_how_signIn" formatted="false">"Ви входите на сторінці свого університету; Tabula ніколи не бачить вашого пароля. Вхід зберігається лише поки працює Tabula або, з опцією «Залишатися в системі», зашифрованим на цьому пристрої."</string>
     <string name="ais_into_this" formatted="false">"Цей розклад"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Під’єднати нове навчання"</string>
@@ -251,6 +251,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"Увійдіть у USOSweb і відкрийте «Mój USOSweb»."</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"Відкрийте «Plan zajęć» і торкніться «eksportuj»."</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"Скопіюйте посилання."</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"Відкрийте plan.uz.zgora.pl, виберіть «Plan grup» і знайдіть свою групу."</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"Відкрийте розклад своєї групи й торкніться «Pobierz dane»."</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"Поруч із «Google (ICS)» торкніться значка копіювання."</string>
     <string name="calendarLink_keep_footer" formatted="false">"Tabula зберігає це посилання на цьому пристрої і перевіряє зміни. Ваші власні зміни, завдання й відвідування залишаться."</string>
     <string name="calendarLink_keep_toggle" formatted="false">"Оновлювати автоматично"</string>
     <string name="calendarLink_problem_download" formatted="false">"Не вдалося завантажити календар."</string>

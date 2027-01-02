@@ -91,7 +91,7 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Some lessons take place only in odd or even weeks. Choose which week is odd."</string>
     <string name="ais_error_wrongPerson" formatted="false">"You are signed in as another student or to another study than this connection. Nothing was imported. Sign in with the right account, or connect the new study as a new timetable."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula was built from how these systems are known to answer. When it cannot read an answer, it changes nothing and offers a report with field names only."</string>
-    <string name="ais_how_kept" formatted="false">"Kept only on this device: the university, your student number, your choices and the last answer."</string>
+    <string name="ais_how_kept" formatted="false">"Kept only on this device: the university, your study or student number, your choices and the last answer."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula only reads: it never signs you up for an exam or off one and sends nothing. It asks your university at most 40 times a minute and reads the timetable at most every 15 minutes."</string>
     <string name="ais_how_signIn" formatted="false">"You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or encrypted on this device with “Stay Signed In”."</string>
     <string name="ais_into_this" formatted="false">"This Timetable"</string>
@@ -239,6 +239,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"Sign in to USOSweb and open “Mój USOSweb”."</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"Open “Plan zajęć” and tap “eksportuj”."</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"Copy the link."</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"Open plan.uz.zgora.pl, choose “Plan grup” and find your group."</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"Open your group's timetable and tap “Pobierz dane”."</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"Next to “Google (ICS)” tap the copy icon."</string>
     <string name="calendarLink_keep_footer" formatted="false">"Tabula keeps this link on this device and checks it for changes. Your own changes, homework and attendance stay."</string>
     <string name="calendarLink_keep_toggle" formatted="false">"Keep Up to Date"</string>
     <string name="calendarLink_problem_download" formatted="false">"The calendar could not be loaded."</string>

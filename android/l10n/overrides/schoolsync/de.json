@@ -8,5 +8,5 @@
   "edupage.signIn.stay.footer": "Tabula speichert deinen Namen und dein Passwort nur verschlüsselt auf diesem Gerät, um dich erneut anzumelden, wenn EduPage dich abmeldet. Sie werden nie anderswohin gesendet.",
   "mais.stay.footer": "Tabula behält die Anmeldung verschlüsselt nur auf diesem Gerät. Wenn sie endet, meldest du dich erneut an.",
   "ais.how.signIn": "Du meldest dich auf der Seite deiner Universität an; Tabula sieht dein Passwort nie. Die Anmeldung bleibt nur, solange Tabula läuft, oder mit „Angemeldet bleiben“ verschlüsselt auf diesem Gerät.",
-  "ais.how.kept": "Nur auf diesem Gerät gespeichert: die Universität, deine Matrikelnummer, deine Auswahl und die letzte Antwort."
+  "ais.how.kept": "Nur auf diesem Gerät gespeichert: die Universität, deine Studien- oder Matrikelnummer, deine Auswahl und die letzte Antwort."
 }

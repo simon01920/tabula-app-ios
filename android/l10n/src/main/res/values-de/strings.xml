@@ -91,7 +91,7 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Einige Lehrveranstaltungen finden nur in ungeraden oder geraden Wochen statt. Wähle, welche Woche ungerade ist."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Du bist als andere Person oder in einem anderen Studium angemeldet als bei dieser Verbindung. Es wurde nichts importiert. Melde dich mit dem richtigen Konto an oder verbinde das neue Studium als neuen Stundenplan."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula wurde danach gebaut, wie diese Systeme bekanntermaßen antworten. Kann es eine Antwort nicht lesen, ändert es nichts und bietet eine Meldung nur mit Feldnamen an."</string>
-    <string name="ais_how_kept" formatted="false">"Nur auf diesem Gerät gespeichert: die Universität, deine Matrikelnummer, deine Auswahl und die letzte Antwort."</string>
+    <string name="ais_how_kept" formatted="false">"Nur auf diesem Gerät gespeichert: die Universität, deine Studien- oder Matrikelnummer, deine Auswahl und die letzte Antwort."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula liest nur: Es meldet dich nie zu einer Prüfung an oder ab und sendet nichts. Es fragt deine Universität höchstens 40-mal pro Minute und liest den Stundenplan höchstens alle 15 Minuten."</string>
     <string name="ais_how_signIn" formatted="false">"Du meldest dich auf der Seite deiner Universität an; Tabula sieht dein Passwort nie. Die Anmeldung bleibt nur, solange Tabula läuft, oder mit „Angemeldet bleiben“ verschlüsselt auf diesem Gerät."</string>
     <string name="ais_into_this" formatted="false">"Dieser Stundenplan"</string>
@@ -239,6 +239,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"Melde dich bei USOSweb an und öffne „Mój USOSweb“."</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"Öffne „Plan zajęć“ und tippe auf „eksportuj“."</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"Kopiere den Link."</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"Öffne plan.uz.zgora.pl, wähle „Plan grup“ und suche deine Gruppe."</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"Öffne den Plan deiner Gruppe und tippe auf „Pobierz dane“."</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"Tippe neben „Google (ICS)“ auf das Symbol zum Kopieren."</string>
     <string name="calendarLink_keep_footer" formatted="false">"Tabula behält diesen Link auf diesem Gerät und prüft ihn auf Änderungen. Deine eigenen Änderungen, Hausaufgaben und Anwesenheiten bleiben."</string>
     <string name="calendarLink_keep_toggle" formatted="false">"Aktuell halten"</string>
     <string name="calendarLink_problem_download" formatted="false">"Der Kalender konnte nicht geladen werden."</string>

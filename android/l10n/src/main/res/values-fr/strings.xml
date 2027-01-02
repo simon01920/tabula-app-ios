@@ -91,9 +91,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Certains cours n’ont lieu que les semaines impaires ou paires. Choisissez quelle semaine est impaire."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Vous êtes connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connectez-vous avec le bon compte ou ajoutez le nouveau cursus comme nouvel emploi du temps."</string>
     <string name="ais_how_beta" formatted="false">"Bêta : Tabula a été conçu d’après la façon connue dont ces systèmes répondent. S’il ne peut pas lire une réponse, il ne change rien et propose un signalement avec seulement les noms des champs."</string>
-    <string name="ais_how_kept" formatted="false">"Gardé seulement sur cet appareil : l’université, ton numéro d’étudiant, tes choix et la dernière réponse."</string>
+    <string name="ais_how_kept" formatted="false">"Gardé seulement sur cet appareil : l’université, votre numéro de cursus ou d’étudiant, vos choix et la dernière réponse."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula ne fait que lire : il ne vous inscrit ni ne vous désinscrit jamais d’un examen et n’envoie rien. Il interroge votre université au plus 40 fois par minute et lit l’emploi du temps au plus toutes les 15 minutes."</string>
-    <string name="ais_how_signIn" formatted="false">"Tu te connectes sur la page de ton université ; Tabula ne voit jamais ton mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou chiffrée sur cet appareil avec « Rester connecté »."</string>
+    <string name="ais_how_signIn" formatted="false">"Vous vous connectez sur la page de votre université ; Tabula ne voit jamais votre mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou chiffrée sur cet appareil avec « Rester connecté »."</string>
     <string name="ais_into_this" formatted="false">"Cet emploi du temps"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Connecter le nouveau cursus"</string>
@@ -239,6 +239,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"Connectez-vous à USOSweb et ouvrez « Mój USOSweb »."</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"Ouvrez « Plan zajęć » et touchez « eksportuj »."</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"Copiez le lien."</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"Ouvrez plan.uz.zgora.pl, choisissez « Plan grup » et trouvez votre groupe."</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"Ouvrez le planning de votre groupe et touchez « Pobierz dane »."</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"À côté de « Google (ICS) », touchez l’icône de copie."</string>
     <string name="calendarLink_keep_footer" formatted="false">"Tabula garde ce lien sur cet appareil et y vérifie les changements. Vos propres modifications, devoirs et présences restent."</string>
     <string name="calendarLink_keep_toggle" formatted="false">"Tenir à jour"</string>
     <string name="calendarLink_problem_download" formatted="false">"Le calendrier n’a pas pu être chargé."</string>

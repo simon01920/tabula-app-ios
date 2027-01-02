@@ -96,7 +96,7 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Unele ore au loc doar în săptămânile impare sau pare. Alege care săptămână este impară."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Ești conectat ca alt student sau la alt program de studii decât această conexiune. Nu s-a importat nimic. Conectează-te cu contul corect sau adaugă noul program ca orar nou."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula a fost construită după modul cunoscut în care răspund aceste sisteme. Când nu poate citi un răspuns, nu schimbă nimic și oferă un raport doar cu numele câmpurilor."</string>
-    <string name="ais_how_kept" formatted="false">"Păstrat doar pe acest dispozitiv: universitatea, numărul tău de student, alegerile tale și ultimul răspuns."</string>
+    <string name="ais_how_kept" formatted="false">"Păstrat doar pe acest dispozitiv: universitatea, numărul tău de studiu sau de student, alegerile tale și ultimul răspuns."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula doar citește: nu te înscrie și nu te retrage niciodată de la un examen și nu trimite nimic. Întreabă universitatea de cel mult 40 de ori pe minut și citește orarul cel mult o dată la 15 minute."</string>
     <string name="ais_how_signIn" formatted="false">"Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu „Păstrează autentificarea”, criptată pe acest dispozitiv."</string>
     <string name="ais_into_this" formatted="false">"Acest orar"</string>
@@ -245,6 +245,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"Conectează-te la USOSweb și deschide „Mój USOSweb”."</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"Deschide „Plan zajęć” și atinge „eksportuj”."</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"Copiază linkul."</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"Deschide plan.uz.zgora.pl, alege „Plan grup” și găsește-ți grupa."</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"Deschide orarul grupei tale și atinge „Pobierz dane”."</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"Lângă „Google (ICS)” atinge pictograma de copiere."</string>
     <string name="calendarLink_keep_footer" formatted="false">"Tabula păstrează acest link pe acest dispozitiv și verifică modificările. Modificările tale, temele și prezențele rămân."</string>
     <string name="calendarLink_keep_toggle" formatted="false">"Ține la zi"</string>
     <string name="calendarLink_problem_download" formatted="false">"Calendarul nu a putut fi încărcat."</string>

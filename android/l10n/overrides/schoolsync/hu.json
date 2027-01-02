@@ -8,5 +8,5 @@
   "edupage.signIn.stay.footer": "A Tabula a neved és a jelszavad csak ezen az eszközön, titkosítva tárolja, hogy újra bejelentkeztessen, ha az EduPage kijelentkeztet. Máshová soha nem kerülnek elküldésre.",
   "mais.stay.footer": "A Tabula a bejelentkezést titkosítva, csak ezen az eszközön őrzi. Ha lejár, újra be kell jelentkezned.",
   "ais.how.signIn": "Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a „Bejelentkezve maradás” beállítással titkosítva ezen az eszközön.",
-  "ais.how.kept": "Csak ezen az eszközön tárolva: az egyetem, a hallgatói azonosítód, a választásaid és az utolsó válasz."
+  "ais.how.kept": "Csak ezen az eszközön tárolva: az egyetem, a képzési vagy hallgatói azonosítód, a választásaid és az utolsó válasz."
 }

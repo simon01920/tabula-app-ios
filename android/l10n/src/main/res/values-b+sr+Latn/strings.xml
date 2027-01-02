@@ -96,9 +96,9 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Neki časovi se održavaju samo neparnim ili parnim nedeljama. Izaberite koja nedelja je neparna."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Prijavljeni ste kao drugi student ili na druge studije nego što ima ova veza. Ništa nije uvezeno. Prijavite se pravim nalogom ili povežite nove studije kao novi raspored."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula je napravljena prema poznatom načinu na koji ovi sistemi odgovaraju. Kad ne može da pročita odgovor, ništa ne menja i nudi prijavu samo sa nazivima polja."</string>
-    <string name="ais_how_kept" formatted="false">"Čuva se samo na ovom uređaju: univerzitet, tvoj broj indeksa, tvoji izbori i poslednji odgovor."</string>
+    <string name="ais_how_kept" formatted="false">"Čuva se samo na ovom uređaju: univerzitet, vaš broj studija ili broj indeksa, vaši izbori i poslednji odgovor."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula samo čita: nikad vas ne prijavljuje na ispit niti odjavljuje i ništa ne šalje. Pita univerzitet najviše 40 puta u minuti i čita raspored najviše na 15 minuta."</string>
-    <string name="ais_how_signIn" formatted="false">"Prijavljuješ se na stranici svog univerziteta; Tabula nikad ne vidi tvoju lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom „Zadrži prijavu“ šifrovana na ovom uređaju."</string>
+    <string name="ais_how_signIn" formatted="false">"Prijavljujete se na stranici svog univerziteta; Tabula nikad ne vidi vašu lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom „Zadrži prijavu“ šifrovana na ovom uređaju."</string>
     <string name="ais_into_this" formatted="false">"Ovaj raspored"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Poveži nove studije"</string>
@@ -245,6 +245,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"Prijavite se u USOSweb i otvorite „Mój USOSweb”."</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"Otvorite „Plan zajęć” i dodirnite „eksportuj”."</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"Kopirajte link."</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"Otvorite plan.uz.zgora.pl, izaberite „Plan grup” i pronađite svoju grupu."</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"Otvorite raspored svoje grupe i dodirnite „Pobierz dane”."</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"Pored „Google (ICS)” dodirnite ikonu za kopiranje."</string>
     <string name="calendarLink_keep_footer" formatted="false">"Tabula čuva ovaj link na ovom uređaju i proverava izmene. Vaše izmene, domaći zadaci i prisustva ostaju."</string>
     <string name="calendarLink_keep_toggle" formatted="false">"Ažuriraj automatski"</string>
     <string name="calendarLink_problem_download" formatted="false">"Kalendar nije mogao da se učita."</string>

@@ -353,6 +353,9 @@ object L10nTable {
         m["calendarLink.guide.usos.step1"] = R.string.calendarLink_guide_usos_step1
         m["calendarLink.guide.usos.step2"] = R.string.calendarLink_guide_usos_step2
         m["calendarLink.guide.usos.step3"] = R.string.calendarLink_guide_usos_step3
+        m["calendarLink.guide.uz.step1"] = R.string.calendarLink_guide_uz_step1
+        m["calendarLink.guide.uz.step2"] = R.string.calendarLink_guide_uz_step2
+        m["calendarLink.guide.uz.step3"] = R.string.calendarLink_guide_uz_step3
         m["calendarLink.keep.footer"] = R.string.calendarLink_keep_footer
         m["calendarLink.keep.toggle"] = R.string.calendarLink_keep_toggle
         m["calendarLink.problem.download"] = R.string.calendarLink_problem_download
@@ -532,11 +535,11 @@ object L10nTable {
         m["editor.lesson.conflicts.footer"] = R.string.editor_lesson_conflicts_footer
         m["editor.lesson.day"] = R.string.editor_lesson_day
         m["editor.lesson.delete"] = R.string.editor_lesson_delete
+    }
+    private fun part1(m: MutableMap<String, Int>) {
         m["editor.lesson.delete.note"] = R.string.editor_lesson_delete_note
         m["editor.lesson.delete.title"] = R.string.editor_lesson_delete_title
         m["editor.lesson.issue.emptyRange"] = R.string.editor_lesson_issue_emptyRange
-    }
-    private fun part1(m: MutableMap<String, Int>) {
         m["editor.lesson.issue.noCycleWeeks"] = R.string.editor_lesson_issue_noCycleWeeks
         m["editor.lesson.issue.noSubject"] = R.string.editor_lesson_issue_noSubject
         m["editor.lesson.issue.noTerms"] = R.string.editor_lesson_issue_noTerms
@@ -934,11 +937,11 @@ object L10nTable {
         m["exams.revision.empty"] = R.string.exams_revision_empty
         m["exams.revision.footer"] = R.string.exams_revision_footer
         m["exams.revision.freePeriods"] = R.string.exams_revision_freePeriods
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["exams.revision.latestEnd"] = R.string.exams_revision_latestEnd
         m["exams.revision.length"] = R.string.exams_revision_length
         m["exams.revision.minutes"] = R.plurals.exams_revision_minutes
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["exams.revision.noTime"] = R.string.exams_revision_noTime
         m["exams.revision.plan"] = R.string.exams_revision_plan
         m["exams.revision.preview"] = R.string.exams_revision_preview
@@ -1336,11 +1339,11 @@ object L10nTable {
         m["mais.part.exams"] = R.string.mais_part_exams
         m["mais.part.grades"] = R.string.mais_part_grades
         m["mais.preview.add"] = R.string.mais_preview_add
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["mais.preview.exams"] = R.plurals.mais_preview_exams
         m["mais.preview.newSubjects"] = R.plurals.mais_preview_newSubjects
         m["mais.problem.otherSignInSite"] = R.string.mais_problem_otherSignInSite
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["mais.problem.refused"] = R.string.mais_problem_refused
         m["mais.readOnly"] = R.string.mais_readOnly
         m["mais.remove.delete"] = R.string.mais_remove_delete
@@ -1738,11 +1741,11 @@ object L10nTable {
         m["settings.absences.period"] = R.string.settings_absences_period
         m["settings.absences.period.currentTerm"] = R.string.settings_absences_period_currentTerm
         m["settings.absences.period.custom"] = R.string.settings_absences_period_custom
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["settings.absences.period.from"] = R.string.settings_absences_period_from
         m["settings.absences.period.schoolYear"] = R.string.settings_absences_period_schoolYear
         m["settings.absences.period.to"] = R.string.settings_absences_period_to
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["settings.absences.summary.courses"] = R.string.settings_absences_summary_courses
         m["settings.absences.summary.overall"] = R.string.settings_absences_summary_overall
         m["settings.absences.title"] = R.string.settings_absences_title
@@ -2140,11 +2143,11 @@ object L10nTable {
         m["tasks.quickAdd.due.tomorrow"] = R.string.tasks_quickAdd_due_tomorrow
         m["tasks.repeat.every.daily"] = R.plurals.tasks_repeat_every_daily
         m["tasks.repeat.every.monthly"] = R.plurals.tasks_repeat_every_monthly
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.repeat.every.weekly"] = R.plurals.tasks_repeat_every_weekly
         m["tasks.repeat.every1.daily"] = R.string.tasks_repeat_every1_daily
         m["tasks.repeat.every1.monthly"] = R.string.tasks_repeat_every1_monthly
-    }
-    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.repeat.every1.weekly"] = R.string.tasks_repeat_every1_weekly
         m["tasks.repeat.summary.everyWeeksOn"] = R.plurals.tasks_repeat_summary_everyWeeksOn
         m["tasks.repeat.summary.weeklyOn"] = R.string.tasks_repeat_summary_weeklyOn

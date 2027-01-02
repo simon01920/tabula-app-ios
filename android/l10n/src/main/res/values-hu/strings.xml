@@ -91,7 +91,7 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Egyes órák csak páratlan vagy páros heteken vannak. Válaszd ki, melyik hét páratlan."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Egy másik hallgatóként vagy egy másik képzésbe vagy bejelentkezve, mint ami ehhez a kapcsolathoz tartozik. Semmi sem lett importálva. Jelentkezz be a megfelelő fiókkal, vagy kapcsold az új képzést új órarendként."</string>
     <string name="ais_how_beta" formatted="false">"Béta: a Tabula aszerint készült, ahogy ezek a rendszerek ismereteink szerint válaszolnak. Ha egy választ nem tud elolvasni, semmit sem változtat, és csak mezőneveket tartalmazó jelentést kínál."</string>
-    <string name="ais_how_kept" formatted="false">"Csak ezen az eszközön tárolva: az egyetem, a hallgatói azonosítód, a választásaid és az utolsó válasz."</string>
+    <string name="ais_how_kept" formatted="false">"Csak ezen az eszközön tárolva: az egyetem, a képzési vagy hallgatói azonosítód, a választásaid és az utolsó válasz."</string>
     <string name="ais_how_readOnly" formatted="false">"A Tabula csak olvas: sosem jelentkeztet vizsgára vagy le róla, és semmit sem küld. Percenként legfeljebb 40-szer kérdezi az egyetemet, és legfeljebb 15 percenként olvassa az órarendet."</string>
     <string name="ais_how_signIn" formatted="false">"Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a „Bejelentkezve maradás” beállítással titkosítva ezen az eszközön."</string>
     <string name="ais_into_this" formatted="false">"Ez az órarend"</string>
@@ -239,6 +239,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"Jelentkezz be az USOSwebbe, és nyisd meg a „Mój USOSweb” részt."</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"Nyisd meg a „Plan zajęć” részt, és koppints az „eksportuj” gombra."</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"Másold ki a hivatkozást."</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"Nyisd meg a plan.uz.zgora.pl oldalt, válaszd a „Plan grup” részt, és keresd meg a csoportodat."</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"Nyisd meg a csoportod órarendjét, és koppints a „Pobierz dane” gombra."</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"A „Google (ICS)” mellett koppints a másolás ikonra."</string>
     <string name="calendarLink_keep_footer" formatted="false">"A Tabula megtartja ezt a hivatkozást ezen az eszközön, és figyeli a változásokat. A saját módosításaid, feladataid és jelenléteid megmaradnak."</string>
     <string name="calendarLink_keep_toggle" formatted="false">"Naprakészen tartás"</string>
     <string name="calendarLink_problem_download" formatted="false">"A naptárt nem sikerült betölteni."</string>

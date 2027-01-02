@@ -101,7 +101,7 @@
     <string name="ais_error_weekParityNeeded" formatted="false">"Niektóre zajęcia odbywają się tylko w tygodnie nieparzyste lub parzyste. Wybierz, który tydzień jest nieparzysty."</string>
     <string name="ais_error_wrongPerson" formatted="false">"Zalogowano Cię jako innego studenta lub do innych studiów niż w tym połączeniu. Nic nie zostało zaimportowane. Zaloguj się właściwym kontem albo połącz nowe studia jako nowy plan."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula powstała na podstawie znanego sposobu odpowiadania tych systemów. Gdy nie umie odczytać odpowiedzi, niczego nie zmienia i proponuje zgłoszenie tylko z nazwami pól."</string>
-    <string name="ais_how_kept" formatted="false">"Przechowywane tylko na tym urządzeniu: uczelnia, Twój numer studenta, Twoje wybory i ostatnia odpowiedź."</string>
+    <string name="ais_how_kept" formatted="false">"Przechowywane tylko na tym urządzeniu: uczelnia, Twój numer studiów lub numer studenta, Twoje wybory i ostatnia odpowiedź."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula tylko czyta: nigdy nie zapisuje Cię na egzamin ani nie wypisuje i niczego nie wysyła. Pyta uczelnię najwyżej 40 razy na minutę i czyta plan najwyżej co 15 minut."</string>
     <string name="ais_how_signIn" formatted="false">"Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją „Zachowaj logowanie”, zaszyfrowane na tym urządzeniu."</string>
     <string name="ais_into_this" formatted="false">"Ten plan"</string>
@@ -251,6 +251,9 @@
     <string name="calendarLink_guide_usos_step1" formatted="false">"Zaloguj się do USOSweb i otwórz „Mój USOSweb”."</string>
     <string name="calendarLink_guide_usos_step2" formatted="false">"Otwórz „Plan zajęć” i stuknij „eksportuj”."</string>
     <string name="calendarLink_guide_usos_step3" formatted="false">"Skopiuj link."</string>
+    <string name="calendarLink_guide_uz_step1" formatted="false">"Otwórz plan.uz.zgora.pl, wybierz „Plan grup” i znajdź swoją grupę."</string>
+    <string name="calendarLink_guide_uz_step2" formatted="false">"Otwórz plan swojej grupy i stuknij „Pobierz dane”."</string>
+    <string name="calendarLink_guide_uz_step3" formatted="false">"Obok „Google (ICS)” stuknij ikonę kopiowania."</string>
     <string name="calendarLink_keep_footer" formatted="false">"Tabula zachowa ten link na tym urządzeniu i będzie sprawdzać zmiany. Twoje własne zmiany, zadania i obecności zostaną."</string>
     <string name="calendarLink_keep_toggle" formatted="false">"Aktualizuj na bieżąco"</string>
     <string name="calendarLink_problem_download" formatted="false">"Nie udało się wczytać kalendarza."</string>

@@ -8,5 +8,5 @@
   "edupage.signIn.stay.footer": "Tabula păstrează numele și parola doar pe acest dispozitiv, criptate, ca să te autentifice din nou când EduPage te deconectează. Nu sunt trimise niciodată în altă parte.",
   "mais.stay.footer": "Tabula păstrează autentificarea criptată doar pe acest dispozitiv. Când se încheie, te autentifici din nou.",
   "ais.how.signIn": "Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu „Păstrează autentificarea”, criptată pe acest dispozitiv.",
-  "ais.how.kept": "Păstrat doar pe acest dispozitiv: universitatea, numărul tău de student, alegerile tale și ultimul răspuns."
+  "ais.how.kept": "Păstrat doar pe acest dispozitiv: universitatea, numărul tău de studiu sau de student, alegerile tale și ultimul răspuns."
 }
