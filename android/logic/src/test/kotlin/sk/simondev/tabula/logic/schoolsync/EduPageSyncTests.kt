@@ -203,7 +203,7 @@ class EduPageSyncTests {
             expect(!connection.staySignedIn && kit.files() == listOf("connection.json", "session.secret"))
             remove(deleteLessons = true)
         }
-        Phone().run { flushes = false; connect() shouldBe "edupage.error.save"; expect(sync.connection.value == null) }
+        Phone().run { flushes = false; connect() shouldBe "edupage.error.flush"; expect(sync.connection.value == null) }
         Phone().run { isReadOnly = true; connect() shouldBe "share.preview.error.apply" }
         Phone(kit.Files(failAt = "connection.json")).connect() shouldBe "edupage.error.save"
     }
@@ -213,7 +213,7 @@ class EduPageSyncTests {
         val phone = Phone()
         val sheet = phone.sheet(signsIn = true)
         phone.flushes = false
-        phone.sync.connect(sheet, null) shouldBe "edupage.error.save"
+        phone.sync.connect(sheet, null) shouldBe "edupage.error.flush"
         phone.flushes = true
         phone.sync.connect(sheet, null) shouldBe null
         expect(phone.connection.staySignedIn && phone.store.secret("password") == "CANARY-password")

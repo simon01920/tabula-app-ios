@@ -392,7 +392,7 @@ class MAISSyncTests {
         }
         phone.refresh() shouldBe null
         expect(phone.sync.pending.value is MAISSync.Pending.OfTimetable && phone.lessons == 5)
-        phone.timetable.status shouldBe MAISConnection.Status(connected, lastAttempt = phone.now)
+        phone.timetable.status shouldBe MAISStatus(connected, lastAttempt = phone.now)
     }
 
     private val EduPageWireRequest.isGrades get() = route == "/student/mojePredmetyStudia.mais" && method == "GET"

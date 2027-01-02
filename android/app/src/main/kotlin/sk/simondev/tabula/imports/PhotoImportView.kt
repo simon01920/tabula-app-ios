@@ -21,6 +21,7 @@ import sk.simondev.tabula.environment.LocalServices
 import sk.simondev.tabula.environment.appModel
 import sk.simondev.tabula.environment.appNavigation
 import sk.simondev.tabula.routing.AppTab
+import sk.simondev.tabula.schoolsync.BakalariConnectView
 import sk.simondev.tabula.schoolsync.CalendarLinkConnectView
 import sk.simondev.tabula.schoolsync.EduPageConnectView
 import sk.simondev.tabula.schoolsync.EduPageFinish
@@ -50,6 +51,10 @@ fun PhotoImportView(
     var connectingEduPage by remember { mutableStateOf(false) }
     /** One EduPage connection per phone: with one, EduPage here leads to Settings instead of replacing it. */
     var hasEduPage by remember { mutableStateOf(false) }
+    /** One Bakaláři connection per phone, as EduPage. */
+    val bakalari = LocalServices.current.bakalari
+    var connectingBakalari by remember { mutableStateOf(false) }
+    var hasBakalari by remember { mutableStateOf(false) }
     DisposableEffect(flow) { onDispose(flow::close) }
 
     val defaultName = l10n("import.review.defaultName")
@@ -103,6 +108,7 @@ fun PhotoImportView(
                         { chooseCalendar.launch(arrayOf("text/calendar", "*/*")) }, { isEnteringLink = true },
                         // Only with a database (not in onboarding): the sync writes into one.
                         if (model.database == null) null else ({ if (edupage.connection.value == null) connectingEduPage = true else hasEduPage = true }),
+                        if (model.database == null) null else ({ if (bakalari.connection.value == null) connectingBakalari = true else hasBakalari = true }),
                     ) { extra(::start) }
                 }
                 if (flow.isOpeningFile && !isEnteringLink) Box(Modifier.fillMaxSize(), Alignment.Center) { ProgressView(size = ControlSize.Large) }
@@ -129,8 +135,14 @@ fun PhotoImportView(
             if (result == EduPageFinish.connected) finish(true)   // "Photo instead" comes back to these choices
         }
     }
-    Alert(
-        l10n("edupage.import.connected.title"), hasEduPage, { hasEduPage = false }, l10n("edupage.import.connected.message"),
+    Sheet(connectingBakalari, { connectingBakalari = false }) {
+        BakalariConnectView { result ->
+            connectingBakalari = false
+            if (result == EduPageFinish.connected) finish(true)   // "Import instead" comes back to these choices
+        }
+    }
+    @Composable fun ConnectedAlert(title: String, message: String, isPresented: Boolean, onDismiss: () -> Unit) = Alert(
+        title, isPresented, onDismiss, message,
         listOf(
             AlertAction(l10n("edupage.import.connected.open")) {
                 navigation.selectedTab = AppTab.settings
@@ -139,6 +151,8 @@ fun PhotoImportView(
             AlertAction(l10n("editor.common.cancel"), AlertAction.Role.Cancel),
         ),
     )
+    ConnectedAlert(l10n("edupage.import.connected.title"), l10n("edupage.import.connected.message"), hasEduPage) { hasEduPage = false }
+    ConnectedAlert(l10n("bakalari.import.connected.title"), l10n("bakalari.import.connected.message"), hasBakalari) { hasBakalari = false }
     CameraDeniedAlert(cameraDenied, { cameraDenied = false }, l10n("import.camera.denied"))
 }
 
@@ -146,7 +160,7 @@ fun PhotoImportView(
 @Composable
 private fun ImportCaptureChoices(
     takePhoto: (() -> Unit)?, choosePhoto: () -> Unit, chooseFile: () -> Unit, chooseCalendar: () -> Unit, enterLink: () -> Unit,
-    connectEduPage: (() -> Unit)?, extra: @Composable () -> Unit,
+    connectEduPage: (() -> Unit)?, connectBakalari: (() -> Unit)?, extra: @Composable () -> Unit,
 ) = Form {
     // At accessibility sizes the sources come first: the intro alone would fill the screen.
     if (!AdaptiveLayout.isStacked) Intro()
@@ -162,6 +176,7 @@ private fun ImportCaptureChoices(
     }
     if (connectEduPage != null) Section(l10n("import.school.header"), l10n("import.school.footer")) {
         ButtonRow(l10n("edupage.name"), connectEduPage, icon = "graduationcap")
+        if (connectBakalari != null) ButtonRow(l10n("bakalari.name"), connectBakalari, icon = "graduationcap")
     }
     Section(l10n("import.calendar.header"), l10n("import.calendar.footer")) {
         ButtonRow(l10n("import.calendar.file"), chooseCalendar, icon = "calendar")

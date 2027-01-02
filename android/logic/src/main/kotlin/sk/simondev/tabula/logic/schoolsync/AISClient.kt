@@ -21,7 +21,7 @@ import sk.simondev.tabula.logic.network.HttpsFetch
 // secret store only with Stay Signed In. Nothing here logs.
 
 /** Why an AIS step or refresh did not arrive: the core's `AISError`s, plus what only the app sees. */
-enum class AISProblem {
+enum class AISProblem : SchoolRefreshProblem {
     notAllowed, sessionExpired, unavailable, unexpectedAnswer, weekParityNeeded, wrongPerson,
     /** Offline, a timeout, a dead connection. */
     unreachable,
@@ -47,7 +47,7 @@ enum class AISProblem {
         }
 
     /** Automatic refresh stops: only the user can fix these (S5: an ended session is never tried again by itself). */
-    val pausesRefresh: Boolean
+    override val pausesRefresh: Boolean
         get() = this in setOf(notAllowed, sessionExpired, weekParityNeeded, wrongPerson, timetableDeleted, connectedElsewhere, otherSignInSite)
 }
 

@@ -50,34 +50,10 @@ data class AISConnection(
     val timetable: SchoolSnapshot?,
     /** Grades and exam dates; null when they were not connected. */
     val student: StudentPart?,
-    val status: Status,
+    val status: AISStatus,
     /** Names of the fields of the last answer Tabula could not read (the Report; never values). */
     val reportFields: List<String> = emptyList(),
 ) : JSONEncodable {
-    /** When it refreshes by itself: the rules and keys of `MAISConnection.Status`. */
-    data class Status(val lastSuccess: Instant?, val lastAttempt: Instant? = lastSuccess, val failures: Int = 0, val problem: AISProblem? = null) : JSONEncodable {
-        val isPaused: Boolean get() = problem?.pausesRefresh == true || failures >= CalendarLinkPolicy.maxFailures
-
-        fun isDue(now: Instant): Boolean = !isPaused && CalendarLinkPolicy.isDue(lastSuccess, lastAttempt, failures, now)
-
-        /** Null = nothing to record: "unreachable" while the app was not in front is Android cutting the network, not a failure. */
-        fun failed(problem: AISProblem, at: Instant, isAppActive: Boolean = true): Status? =
-            if (problem == AISProblem.unreachable && !isAppActive) null
-            else copy(lastAttempt = at, problem = problem, failures = if (problem.pausesRefresh) failures else failures + 1)
-
-        /** The school answered, so the session works, but the answer is much smaller and the user is asked: no success, but an old problem and its failures go. */
-        fun asked(at: Instant): Status = copy(lastAttempt = at, failures = 0, problem = null)
-
-        override fun toJSON() = jsonObject("lastSuccess" to lastSuccess, "lastAttempt" to lastAttempt, "failures" to failures, "problem" to problem)
-
-        companion object : JSONDecodable<Status> {
-            override fun fromJSON(json: JSONValue) = Status(
-                json.opt("lastSuccess", Decode.instant), json.opt("lastAttempt", Decode.instant), json.need("failures", Decode.int),
-                json.opt("problem", Decode.enumeration<AISProblem>()),
-            )
-        }
-    }
-
     /** Grades and exam dates into a timetable: the student's choices, as `MAISConnection.StudentPart` keeps them. */
     data class StudentPart(
         val into: EntityID<Timetable>, val matches: Map<String, EntityID<Subject>>, val skipped: Set<String>, val previous: SchoolSnapshot?,
@@ -121,7 +97,7 @@ data class AISConnection(
         override fun fromJSON(json: JSONValue) = AISConnection(
             json.need("universityID", Decode.string), json.need("person", Decode.string), json.opt("studyName", Decode.string), json.need("name", Decode.string),
             json.need("staySignedIn", Decode.bool), json.need("parts", Decode.set(Decode.enumeration<AISPart>())), json.opt("weeks", AISWeeks),
-            json.opt("timetable", SchoolSnapshot), json.opt("student", StudentPart), json.need("status", Status), json.need("reportFields", Decode.list(Decode.string)),
+            json.opt("timetable", SchoolSnapshot), json.opt("student", StudentPart), json.need("status", SchoolRefreshStatus.json(Decode.enumeration<AISProblem>())), json.need("reportFields", Decode.list(Decode.string)),
         )
 
         /** Grades and exam dates are their own scope: they may go into another timetable than the lessons. */

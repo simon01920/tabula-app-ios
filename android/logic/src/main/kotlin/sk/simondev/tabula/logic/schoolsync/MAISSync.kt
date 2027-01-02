@@ -29,7 +29,6 @@ import sk.simondev.tabula.core.schoolsync.SchoolSyncPlan
 import sk.simondev.tabula.core.schoolsync.SchoolSyncPlanner
 import sk.simondev.tabula.core.support.LocalizedText
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.Part
-import sk.simondev.tabula.logic.schoolsync.MAISConnection.Status
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.StudentPart
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.TimetablePart
 import sk.simondev.tabula.logic.state.DatabaseMutation
@@ -164,7 +163,7 @@ class MAISSync(
             val known = previousForConnecting(result.plannerPrevious, result.snapshot, host.database, host.today)
             if (applyTimetable(known, result.snapshot, replacing, confirmed = true) != CalendarLinkApply.applied) return@run MAISProblem.refused.l10nKey
             if (!host.flush()) return@run "mais.error.save"
-            val part = TimetablePart(result.university, result.choice, result.labels, result.name, result.snapshot.keepingUnread(result.plannerPrevious), Status(host.now))
+            val part = TimetablePart(result.university, result.choice, result.labels, result.name, result.snapshot.keepingUnread(result.plannerPrevious), MAISStatus(host.now))
             if (pendingFlow.value is Pending.OfTimetable) pendingFlow.value = null
             if (!persist(connectionFlow.value.copy(timetable = part))) return@run "mais.error.save"
             // The grades' timetable was replaced: a refresh finds where they are now, for Keep Syncing There.
@@ -186,7 +185,7 @@ class MAISSync(
             val isStored = keep(result.session, result.staySignedIn)
             val part = StudentPart(
                 result.university, result.owner, result.parts, result.staySignedIn && isStored, result.into, result.matches, result.skipped, result.snapshot,
-                Status(host.now),
+                MAISStatus(host.now),
             ).applied(applied.plan!!)
             if (pendingFlow.value is Pending.OfStudent) pendingFlow.value = null
             if (!persist(connectionFlow.value.copy(student = part))) return@run "mais.error.save"
@@ -232,7 +231,7 @@ class MAISSync(
         Outcome.Failed(MAISProblem.pageChanged)
     }
 
-    private fun mayRefresh(status: Status, manual: Boolean) = host.database != null && !host.isReadOnly && (manual || status.isDue(host.now))
+    private fun mayRefresh(status: MAISStatus, manual: Boolean) = host.database != null && !host.isReadOnly && (manual || status.isDue(host.now))
 
     private suspend fun refreshTimetable(manual: Boolean): String? {
         load()
@@ -253,7 +252,7 @@ class MAISSync(
         return when (applyTimetable(result.plannerPrevious, result.snapshot, null, confirmed = false)) {
             CalendarLinkApply.applied -> {
                 if (!host.flush()) return MAISProblem.refused.l10nKey   // the next refresh repeats it
-                persist(start.copy(previous = result.snapshot.keepingUnread(result.plannerPrevious), status = Status(host.now)))
+                persist(start.copy(previous = result.snapshot.keepingUnread(result.plannerPrevious), status = MAISStatus(host.now)))
                 null
             }
             CalendarLinkApply.suspicious -> {
@@ -308,7 +307,7 @@ class MAISSync(
         return when (applied.result) {
             CalendarLinkApply.applied -> {
                 if (!host.flush()) return MAISProblem.refused.l10nKey
-                persist(now.copy(previous = result.snapshot.keepingUnread(now.previous), status = Status(host.now)).applied(applied.plan!!))
+                persist(now.copy(previous = result.snapshot.keepingUnread(now.previous), status = MAISStatus(host.now)).applied(applied.plan!!))
                 null
             }
             CalendarLinkApply.suspicious -> {
@@ -338,13 +337,13 @@ class MAISSync(
                     val part = connectionFlow.value.timetable ?: return@run "share.preview.error.apply"
                     val result = applyTimetable(asked.previous, asked.snapshot, null, confirmed = true)
                     if (result != CalendarLinkApply.applied || !host.flush()) return@run MAISProblem.refused.l10nKey
-                    persist(part.copy(previous = asked.snapshot.keepingUnread(asked.previous), status = Status(host.now)))
+                    persist(part.copy(previous = asked.snapshot.keepingUnread(asked.previous), status = MAISStatus(host.now)))
                 }
                 is Pending.OfStudent -> {
                     val part = connectionFlow.value.student ?: return@run "share.preview.error.apply"
                     val applied = applyInto(part.previous, asked.snapshot, part.into, part.matches, part.corrected, confirmed = true)
                     if (applied.result != CalendarLinkApply.applied || !host.flush()) return@run applied.problem.l10nKey
-                    persist(part.copy(previous = asked.snapshot.keepingUnread(part.previous), status = Status(host.now)).applied(applied.plan!!))
+                    persist(part.copy(previous = asked.snapshot.keepingUnread(part.previous), status = MAISStatus(host.now)).applied(applied.plan!!))
                 }
             }
             null

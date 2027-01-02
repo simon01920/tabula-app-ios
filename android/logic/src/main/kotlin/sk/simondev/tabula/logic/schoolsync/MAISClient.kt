@@ -19,7 +19,7 @@ import sk.simondev.tabula.logic.network.HttpsFetch
 // core's `MAISTimetableFlow` and `MAISStudentFlow` (the student one checks every request with `MAISStudentAccess.check`). Nothing here logs.
 
 /** Why a MAIS step or refresh did not arrive: the core's `MAISError`s, plus what only the app sees. */
-enum class MAISProblem {
+enum class MAISProblem : SchoolRefreshProblem {
     noTimetable, emptyAnswer, pageChanged, nothingOffered, choiceGone, groupNeeded, emptyTimetable, notACalendar, damaged, tooLarge, unavailable, notAllowed,
     sessionExpired, maintenance, notYourData, notSupportedYet,
     /** Offline, a timeout, a dead connection. */
@@ -42,7 +42,7 @@ enum class MAISProblem {
         }
 
     /** Automatic refresh stops: only the user can fix these (S5: an ended session is never tried again by itself). */
-    val pausesRefresh: Boolean
+    override val pausesRefresh: Boolean
         get() = this in setOf(
             sessionExpired, notYourData, choiceGone, groupNeeded, noTimetable, timetableDeleted, notSupportedYet, notAllowed, otherSignInSite, connectedElsewhere,
         )

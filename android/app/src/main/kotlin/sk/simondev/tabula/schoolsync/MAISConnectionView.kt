@@ -27,6 +27,7 @@ import sk.simondev.tabula.logic.schoolsync.MAISConnection
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.StudentPart
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.TimetablePart
 import sk.simondev.tabula.logic.schoolsync.MAISProblem
+import sk.simondev.tabula.logic.schoolsync.MAISStatus
 import sk.simondev.tabula.logic.schoolsync.MAISSubjectChoice
 import sk.simondev.tabula.logic.theme.AppSymbol
 
@@ -184,7 +185,7 @@ private fun StudentSection(
 }
 
 @Composable
-private fun ProblemRows(status: MAISConnection.Status) {
+private fun ProblemRows(status: MAISStatus) {
     status.problem?.let { Label(l10n(it.l10nKey), AppSymbol.warning, iconColor = Color.correction) }
     if (status.failures >= CalendarLinkPolicy.maxFailures) Label(l10n("calendarLink.settings.paused"), AppSymbol.info)
 }

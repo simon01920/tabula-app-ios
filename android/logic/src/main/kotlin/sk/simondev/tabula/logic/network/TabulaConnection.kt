@@ -10,10 +10,15 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.atomic.AtomicBoolean
+import javax.net.ssl.SSLHandshakeException
+import javax.net.ssl.SSLPeerUnverifiedException
 import kotlin.time.Duration
 
 /** The only place that opens a network connection; the build's privacy check refuses any other. */
 object TabulaConnection {
+    /** The system did not accept the server's certificate, or no secure connection came about. Names nothing. */
+    class NotTrusted : IOException("not trusted")
+
     /**
      * An https connection without cache and device details. No cookies: they need a `CookieHandler`, and nothing installs one.
      * Redirects stay on https, because `HttpURLConnection` never follows one to another protocol.
@@ -43,6 +48,9 @@ object TabulaConnection {
                 val answer = exchange(connection)
                 if (isCut.get()) throw IOException("timeout")   // a cut connection can look like the end of the answer
                 answer
+            } catch (error: IOException) {
+                // A connection cut by [total] may fail in any way, also in the middle of the handshake.
+                throw if (isCut.get()) IOException("timeout") else if (error is SSLHandshakeException || error is SSLPeerUnverifiedException) NotTrusted() else error
             } catch (error: RuntimeException) {   // Android throws some for strange servers; no message, it could name the address
                 throw if (error is CancellationException) error else IOException(error.javaClass.simpleName)
             } finally {

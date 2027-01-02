@@ -23,6 +23,28 @@ abstract class PrivacyCheck : DefaultTask() {
     @get:InputFile @get:Optional abstract val backupRules: RegularFileProperty
     @get:InputFiles abstract val sources: ConfigurableFileCollection
 
+    /**
+     * Bakaláři (SCHOOL_SYNC_BAKALARI §5a S4): its requests leave only through `BakalariHttpsWire` (and the made-up school of debug builds), which takes
+     * nothing but a `BakalariRequest`. Refused: any other wire, one that takes an address, and Bakaláři code that reaches another transport.
+     */
+    private fun bakalariProblems(name: String, code: String): List<String> {
+        val problems = ArrayList<String>()
+        // Without what stands in parentheses, a ": BakalariWire" after a class or object is a supertype, never a parameter.
+        var outline = code
+        do { val before = outline; outline = Regex("\\([^()]*\\)").replace(before, "") } while (outline != before)
+        val wire = Regex("\\b(class|object)\\b[^{}=]*:[^{}=]*\\bBakalariWire\\b|(?<!interface )\\bBakalariWire\\s*\\{|\\btypealias\\b[^\\n]*\\bBakalariWire\\b|\\bBakalariWire\\s+as\\b")
+        if (name !in setOf("BakalariHttpsWire.kt", "BakalariFixtureWire.kt") && wire.containsMatchIn(outline)) problems += "$name: another BakalariWire"
+        if (name == "BakalariClient.kt") {
+            val body = Regex("interface BakalariWire \\{([^}]*)\\}").find(code)?.groupValues?.get(1)?.trim()
+            if (body != "suspend fun send(request: BakalariRequest): BakalariAnswer") problems += "$name: BakalariWire may take only a BakalariRequest, not: $body"
+        }
+        if (name == "BakalariHttpsWire.kt" && Regex("\\bTabulaConnection\\.(use|open)\\b").findAll(code).count() != 1) problems += "$name: one place sends"
+        if (name.startsWith("Bakalari") && name != "BakalariHttpsWire.kt") {
+            Regex("TabulaConnection\\.(use|open)|HttpsFetch\\.get|EduPage\\w*(Wire|Client)|InetAddress").findAll(code).mapTo(problems) { "$name: ${it.value} is another transport" }
+        }
+        return problems
+    }
+
     @TaskAction fun check() {
         val problems = ArrayList<String>()
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(manifest.get().asFile)
@@ -65,6 +87,7 @@ abstract class PrivacyCheck : DefaultTask() {
                 if (reachesIn.containsMatchIn(line)) problems += "${file.name}:${index + 1} reaches into a web page or weakens it: ${line.trim()}"
                 if (forbidden.containsMatchIn(if (isSignInPage) webPages.replace(line, "") else line)) problems += "${file.name}:${index + 1} goes round TabulaConnection or reads a device ID: ${line.trim()}"
             }
+            problems += bakalariProblems(file.name, code)
         }
         if (problems.isNotEmpty()) throw GradleException("privacyCheck (${manifest.get().asFile}):\n" + problems.joinToString("\n"))
     }

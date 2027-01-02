@@ -148,7 +148,7 @@ private fun SchoolField(model: EduPageConnectModel, focus: FocusRequester, actio
 )
 
 /** No capitals, corrections or suggestions. */
-private fun plainKeyboard(type: KeyboardType, action: ImeAction) = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, type, action)
+internal fun plainKeyboard(type: KeyboardType, action: ImeAction) = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, type, action)
 
 /**
  * What the lookup from a school's website found: one or several EduPage names to confirm with a tap, or none (ask the school, or a photo). Nothing goes to

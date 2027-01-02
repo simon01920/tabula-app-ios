@@ -113,7 +113,7 @@ class EduPageSync(
             val mutation = if (retiring == null) DatabaseMutation.applySchoolSync(previous, result.snapshot, replacing, confirmed = true, today = host.today)
             else DatabaseMutation.applySchoolSync(previous, result.snapshot, retiring, replacing, confirmed = true, today = host.today)
             if (host.apply(mutation) != CalendarLinkApply.applied) return@run "share.preview.error.apply"
-            if (!host.flush()) return@run "edupage.error.save"
+            if (!host.flush()) return@run "edupage.error.flush"
             val stays = withContext(io) { keepSecrets(result, account, before?.staySignedIn ?: false) } ?: return@run "edupage.error.keychain"
             connectionFlow.value = EduPageConnection(
                 result.school, result.selection, account, result.parts, stays, result.snapshot.keepingUnread(previous), host.now,

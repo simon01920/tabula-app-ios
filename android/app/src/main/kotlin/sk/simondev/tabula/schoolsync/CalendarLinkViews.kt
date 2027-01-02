@@ -183,6 +183,7 @@ fun CalendarLinkGuideView() {
                     when (connector) {
                         is CalendarLinkGuide.Connector.OfMAIS -> MAISConnectionView(connector.university)
                         is CalendarLinkGuide.Connector.OfAIS -> AISConnectionView(connector.university)
+                        CalendarLinkGuide.Connector.Bakalari -> BakalariConnectionView()
                     }
                 }) { UniversityRow(connector.name, connector.offerKey) }
             }
@@ -246,7 +247,9 @@ fun SettingsSchoolConnectionView() {
     val mais by LocalServices.current.mais.connection.collectAsStateWithLifecycle()
     val aisSync = LocalServices.current.ais
     val ais by aisSync.connection.collectAsStateWithLifecycle()
+    val bakalari by LocalServices.current.bakalari.connection.collectAsStateWithLifecycle()
     var connectingEduPage by remember { mutableStateOf(false) }
+    var connectingBakalari by remember { mutableStateOf(false) }
     var importingPhoto by remember { mutableStateOf(false) }
     fun remove(deleteLessons: Boolean) { scope.launch { problemKey = sync.remove(deleteLessons) } }
     suspend fun refresh() { problemKey = sync.refresh(manual = true) }
@@ -261,6 +264,13 @@ fun SettingsSchoolConnectionView() {
                     if (school == null) ButtonRow(l10n("edupage.settings.connect"), { connectingEduPage = true }, icon = "graduationcap", enabled = canConnect)
                     else NavigationLink({ EduPageConnectionView() }) {
                         LabeledContent({ Label(school.school.host, "graduationcap") }) { Text(school.selection.className, color = Color.secondary) }
+                    }
+                }
+                Section(l10n("bakalari.name"), if (bakalari == null) l10n("bakalari.settings.empty.footer") else null) {
+                    val connected = bakalari
+                    if (connected == null) ButtonRow(l10n("bakalari.settings.connect"), { connectingBakalari = true }, icon = "graduationcap", enabled = canConnect)
+                    else NavigationLink({ BakalariConnectionView() }) {
+                        LabeledContent({ Label(connected.schoolName, "graduationcap") }) { Text(connected.selection.className, color = Color.secondary) }
                     }
                 }
                 Section(l10n("mais.name"), if (mais.isEmpty) l10n("mais.settings.empty.footer") else null) {
@@ -283,6 +293,12 @@ fun SettingsSchoolConnectionView() {
             connectingEduPage = false
         }
     }
+    Sheet(connectingBakalari, { connectingBakalari = false }) {
+        BakalariConnectView { finish ->
+            importingPhoto = finish == EduPageFinish.photoInstead
+            connectingBakalari = false
+        }
+    }
     Sheet(importingPhoto, { importingPhoto = false }) { PhotoImportView() }
     Sheet(adding, { adding = false }) { PhotoImportView(enteringLink = true, keepsUpToDate = true) }
     Sheet(replacingLink, { replacingLink = false }) { CalendarLinkReplaceSheet() }
@@ -299,6 +315,7 @@ fun SettingsSchoolConnectionView() {
         adding = false
         replacingLink = false
         connectingEduPage = false
+        connectingBakalari = false
         importingPhoto = false
     }
 }

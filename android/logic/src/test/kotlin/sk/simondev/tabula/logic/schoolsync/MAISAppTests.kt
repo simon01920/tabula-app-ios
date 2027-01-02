@@ -17,7 +17,6 @@ import sk.simondev.tabula.core.support.TabulaJSON
 import sk.simondev.tabula.core.theme.ColorValue
 import sk.simondev.tabula.logic.EnglishCatalog
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.Part
-import sk.simondev.tabula.logic.schoolsync.MAISConnection.Status
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.StudentPart
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.TimetablePart
 import sk.simondev.tabula.logic.schoolsync.MAISTimetableConnecting.Page
@@ -73,7 +72,7 @@ class MAISAppTests {
     private suspend fun read(wire: EduPageWire = wire(), owner: String = MAISFixtureWire.owner, session: EduPageSecret? = EduPageSecret(MAISFixtureWire.session)) =
         MAISRefresh.student(demo, owner, null, wire, session, today, none)
     private fun student(parts: Set<Part> = Part.entries.toSet(), skipped: Set<String> = emptySet(), matches: Map<String, EntityID<Subject>> = emptyMap(), previous: SchoolSnapshot? = null) =
-        StudentPart(demo, MAISFixtureWire.owner, parts, staySignedIn = false, own, matches, skipped, previous, Status(now))
+        StudentPart(demo, MAISFixtureWire.owner, parts, staySignedIn = false, own, matches, skipped, previous, MAISStatus(now))
 
     private val TabulaDatabase.liveGrades get() = grades.filter { !it.isDeleted }
 
@@ -119,7 +118,7 @@ class MAISAppTests {
         val steps = walk()
         steps.fileGroups = setOf("1. skupina")
         val first = steps.preview("X", today)
-        val part = TimetablePart(demo, steps.choice, emptyList(), "X", first.snapshot, Status(now))
+        val part = TimetablePart(demo, steps.choice, emptyList(), "X", first.snapshot, MAISStatus(now))
         val recording = recording()
         suspend fun refresh(part: TimetablePart, wire: EduPageWire = wire()) = MAISRefresh.timetable(part, wire, today, null, none)
         refresh(part, recording).snapshot.timetable?.lessons?.map { it.externalID }?.sorted() shouldBe first.snapshot.timetable?.lessons?.map { it.externalID }?.sorted()
@@ -304,7 +303,7 @@ class MAISAppTests {
     @Test fun theConnectionFileHoldsNoSessionAndKeepsItsKeys() = runBlocking {
         val student = student(parts = setOf(Part.grades))
         val connection = MAISConnection(
-            TimetablePart(demo, MAISChoice("1", "105"), listOf("FPV"), "X", null, Status(now)),
+            TimetablePart(demo, MAISChoice("1", "105"), listOf("FPV"), "X", null, MAISStatus(now)),
             student.copy(staySignedIn = true, status = student.status.failed(MAISProblem.sessionExpired, now)!!),
         )
         Fixture.roundTrip(MAISConnection, connection) shouldBe connection
@@ -324,7 +323,7 @@ class MAISAppTests {
     private fun recording(respond: suspend (EduPageWireRequest) -> EduPageAnswer) = FakeWire(respond)
 
     @Test fun problemsPauseOnlyWhatTheUserMustFix() {
-        val start = Status(Instant.EPOCH)
+        val start = MAISStatus(Instant.EPOCH)
         val later = Instant.EPOCH.plusSeconds(7 * 3600)
         start.isDue(later) shouldBe true
         start.failed(MAISProblem.unreachable, later, isAppActive = false) shouldBe null
@@ -341,7 +340,7 @@ class MAISAppTests {
         val all = CalendarLinkGuide.connectors(CalendarLinkGuide.Country.sk)
         fun offer(id: String) = all.firstOrNull { it.id == "mais|$id" }?.offerKey
         listOf("dti", "tuke", "aos", "vsbm").map(::offer) shouldBe listOf("mais.offer.grades", "mais.offer.both", "mais.offer.timetable", null)   // vsbm: neither a portal nor a sign-in page is known
-        CalendarLinkGuide.connectors(CalendarLinkGuide.Country.cz) shouldBe emptyList()
+        CalendarLinkGuide.connectors(CalendarLinkGuide.Country.cz) shouldBe listOf(CalendarLinkGuide.Connector.Bakalari)   // Czechia: only Bakaláři (schools)
         CalendarLinkGuide.connectors(CalendarLinkGuide.Country.sk, "dti").map { it.id } shouldBe listOf("mais|dti")
         CalendarLinkGuide.connectors(CalendarLinkGuide.Country.sk, "mais") shouldBe all.filterIsInstance<CalendarLinkGuide.Connector.OfMAIS>()
     }

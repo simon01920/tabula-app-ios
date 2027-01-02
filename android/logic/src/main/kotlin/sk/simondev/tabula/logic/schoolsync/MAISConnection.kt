@@ -25,32 +25,6 @@ data class MAISConnection(val timetable: TimetablePart? = null, val student: Stu
     /** The one to name in Settings. */
     val university: MAISUniversity? get() = timetable?.university ?: student?.university
 
-    /** When a part refreshes by itself: as calendar links and EduPage (CALENDAR_LINKS §3, SCHOOL_SYNC §5). */
-    data class Status(val lastSuccess: Instant?, val lastAttempt: Instant? = lastSuccess, val failures: Int = 0, val problem: MAISProblem? = null) : JSONEncodable {
-        /** Automatic refresh has stopped; a manual refresh still runs. */
-        val isPaused: Boolean get() = problem?.pausesRefresh == true || failures >= CalendarLinkPolicy.maxFailures
-
-        /** After 6 hours, 1 h / 3 h after failures, never after three failures in a row or a problem only the user can fix. */
-        fun isDue(now: Instant): Boolean = !isPaused && CalendarLinkPolicy.isDue(lastSuccess, lastAttempt, failures, now)
-
-        /** Null = nothing to record: "unreachable" while the app was not in front is Android cutting the network, not a failure. */
-        fun failed(problem: MAISProblem, at: Instant, isAppActive: Boolean = true): Status? =
-            if (problem == MAISProblem.unreachable && !isAppActive) null
-            else copy(lastAttempt = at, problem = problem, failures = if (problem.pausesRefresh) failures else failures + 1)
-
-        /** The school answered, so the session works, but the answer is much smaller and the user is asked: no success, but an old problem and its failures go. */
-        fun asked(at: Instant): Status = copy(lastAttempt = at, failures = 0, problem = null)
-
-        override fun toJSON() = jsonObject("lastSuccess" to lastSuccess, "lastAttempt" to lastAttempt, "failures" to failures, "problem" to problem)
-
-        companion object : JSONDecodable<Status> {
-            override fun fromJSON(json: JSONValue) = Status(
-                json.opt("lastSuccess", Decode.instant), json.opt("lastAttempt", Decode.instant), json.need("failures", Decode.int),
-                json.opt("problem", Decode.enumeration<MAISProblem>()),
-            )
-        }
-    }
-
     /** A: the public timetable of one choice (faculty, term, programme, year, groups). */
     data class TimetablePart(
         val university: MAISUniversity, val choice: MAISChoice,
@@ -59,7 +33,7 @@ data class MAISConnection(val timetable: TimetablePart? = null, val student: Stu
         val name: String,
         /** The snapshot applied last, as `keepingUnread` made it. */
         val previous: SchoolSnapshot?,
-        val status: Status,
+        val status: MAISStatus,
     ) : JSONEncodable {
         val scope: String get() = choice.scope(university, timetableKey)
         val timetableID: EntityID<Timetable> get() = SchoolSyncPlanner.timetableID(source, scope)
@@ -71,7 +45,7 @@ data class MAISConnection(val timetable: TimetablePart? = null, val student: Stu
         companion object : JSONDecodable<TimetablePart> {
             override fun fromJSON(json: JSONValue) = TimetablePart(
                 json.need("university", MAISUniversity), json.need("choice", MAISChoice), json.need("labels", Decode.list(Decode.string)), json.need("name", Decode.string),
-                json.opt("previous", SchoolSnapshot), json.need("status", Status),
+                json.opt("previous", SchoolSnapshot), json.need("status", SchoolRefreshStatus.json(Decode.enumeration<MAISProblem>())),
             )
         }
     }
@@ -96,7 +70,7 @@ data class MAISConnection(val timetable: TimetablePart? = null, val student: Stu
         /** School subjects the student skipped: their grades and exams are left out. */
         val skipped: Set<String>,
         val previous: SchoolSnapshot?,
-        val status: Status,
+        val status: MAISStatus,
         /** School subjects that got a subject of their own at the last refresh ("Which of your subjects is this?"). */
         val unmatched: List<SchoolSubject> = emptyList(),
         /**
@@ -129,7 +103,7 @@ data class MAISConnection(val timetable: TimetablePart? = null, val student: Stu
             override fun fromJSON(json: JSONValue) = StudentPart(
                 json.need("university", MAISUniversity), json.need("owner", Decode.string), json.need("parts", Decode.set(Decode.enumeration<Part>())),
                 json.need("staySignedIn", Decode.bool), json.need("into", EntityID.json()), json.need("matches", Decode.map(EntityID.json())),
-                json.need("skipped", Decode.set(Decode.string)), json.opt("previous", SchoolSnapshot), json.need("status", Status),
+                json.need("skipped", Decode.set(Decode.string)), json.opt("previous", SchoolSnapshot), json.need("status", SchoolRefreshStatus.json(Decode.enumeration<MAISProblem>())),
                 json.need("unmatched", Decode.list(SchoolSubject)), json.need("corrected", Decode.set(Decode.string)),
             )
 

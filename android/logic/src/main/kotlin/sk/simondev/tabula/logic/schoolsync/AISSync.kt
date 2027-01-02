@@ -19,7 +19,6 @@ import sk.simondev.tabula.core.model.EntityID
 import sk.simondev.tabula.core.model.Subject
 import sk.simondev.tabula.core.model.Timetable
 import sk.simondev.tabula.core.schoolsync.*
-import sk.simondev.tabula.logic.schoolsync.AISConnection.Status
 import sk.simondev.tabula.logic.schoolsync.AISConnection.StudentPart
 import sk.simondev.tabula.logic.state.DatabaseMutation
 
@@ -173,7 +172,7 @@ class AISSync(
             pendingFlow.value = null
             val connection = AISConnection(
                 result.university.id, result.study.id, result.study.name, result.name, result.staySignedIn && isStored, result.parts, result.weeks, timetable, student,
-                Status(host.now),
+                AISStatus(host.now),
             )
             if (!persist(connection)) return@run "mais.error.save"
             problem ?: if (isStored) null else "mais.error.keychain"
@@ -293,7 +292,7 @@ class AISSync(
         persist(
             updated.copy(
                 parts = latest.parts,
-                status = if (problem != null) now.status.failed(problem, host.now)!! else if (pendingFlow.value != null) now.status.asked(host.now) else Status(host.now),
+                status = if (problem != null) now.status.failed(problem, host.now)!! else if (pendingFlow.value != null) now.status.asked(host.now) else AISStatus(host.now),
                 reportFields = if (problem == null && pendingFlow.value == null) emptyList() else now.reportFields,
             ),
         )
@@ -337,7 +336,7 @@ class AISSync(
                     connection.copy(student = part.copy(previous = asked.snapshot.keepingUnread(part.previous)).applied(applied.plan!!))
                 }
             }
-            persist(updated.copy(status = Status(host.now)))
+            persist(updated.copy(status = AISStatus(host.now)))
             null
         }
     }

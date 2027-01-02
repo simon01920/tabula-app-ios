@@ -54,7 +54,8 @@ data class CalendarLinkGuide private constructor(
 
     /**
      * A university Tabula connects to itself (no calendar link needed): listed by name beside the guides; its row opens that connection with the university
-     * chosen: MAIS, and AiS2 and UIS (one "AIS" connection; the student never picks the product).
+     * chosen: MAIS, and AiS2 and UIS (one "AIS" connection; the student never picks the product). Bakaláři is one row for every Czech school on it
+     * (the school is chosen in its own sheet).
      */
     sealed interface Connector {
         val id: String
@@ -73,6 +74,12 @@ data class CalendarLinkGuide private constructor(
             override val name get() = university.name
             override val offerKey get() = offerKey(university)
         }
+
+        data object Bakalari : Connector {
+            override val id get() = "bakalari"
+            override val name get() = "Bakaláři"
+            override val offerKey get() = "bakalari.offer"
+        }
     }
 
     companion object {
@@ -81,7 +88,7 @@ data class CalendarLinkGuide private constructor(
 
         fun offerKey(university: AISUniversity): String = if (university.product == AISProduct.uis) "ais.offer.uis" else "ais.offer.ais2"
 
-        val offerKeys: List<String> = listOf("mais.offer.grades", "mais.offer.both", "mais.offer.timetable", "ais.offer.uis", "ais.offer.ais2")
+        val offerKeys: List<String> = listOf("mais.offer.grades", "mais.offer.both", "mais.offer.timetable", "ais.offer.uis", "ais.offer.ais2", Connector.Bakalari.offerKey)
 
         /** The universities of [country] by name; with a [query] those with every word of it in their name, abbreviation or system (case and accents ignored). */
         fun universities(country: Country, query: String = ""): List<University> {
@@ -100,10 +107,13 @@ data class CalendarLinkGuide private constructor(
         fun connectors(country: Country, query: String = ""): List<Connector> {
             val words = ImportText.fold(query).parts(' ')
             val names = Collator.getInstance(Locale.forLanguageTag("sk")).apply { strength = Collator.SECONDARY }
-            if (country != Country.sk) return emptyList()
-            // Every AiS2 and UIS university, also those whose address did not answer when checked (their page says so).
-            val all = MAISUniversity.all.filter { it.student != null || it.hasPublicTimetable }.map { Connector.OfMAIS(it) to " MAIS" } +
-                AISUniversity.all.map { Connector.OfAIS(it) to " AIS" }
+            val all = when (country) {
+                // Every AiS2 and UIS university, also those whose address did not answer when checked (their page says so).
+                Country.sk -> MAISUniversity.all.filter { it.student != null || it.hasPublicTimetable }.map { Connector.OfMAIS(it) to " MAIS" } +
+                    AISUniversity.all.map { Connector.OfAIS(it) to " AIS" }
+                Country.cz -> listOf(Connector.Bakalari to " skola school")
+                else -> emptyList()
+            }
             return all.filter { (connector, system) -> ImportText.fold(connector.name + system).let { text -> words.all { it in text } } }.map { it.first }
                 .sortedWith { a, b -> names.compare(a.name, b.name) }
         }

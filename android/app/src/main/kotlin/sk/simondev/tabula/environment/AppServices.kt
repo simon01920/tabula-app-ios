@@ -14,6 +14,7 @@ import sk.simondev.tabula.reminders.ReplanReason
 import sk.simondev.tabula.routing.AppNavigation
 import sk.simondev.tabula.schoolsync.SignInPageData
 import sk.simondev.tabula.schoolsync.aisSync
+import sk.simondev.tabula.schoolsync.bakalariSync
 import sk.simondev.tabula.schoolsync.calendarLinkSync
 import sk.simondev.tabula.schoolsync.eduPageSync
 import sk.simondev.tabula.schoolsync.maisSync
@@ -39,6 +40,7 @@ class AppServices(context: Context, val environment: AppEnvironment) {
     val edupage = eduPageSync(context, model) { liveActivities.isAppActive }
     val mais = maisSync(context, model) { liveActivities.isAppActive }
     val ais = aisSync(context, model) { liveActivities.isAppActive }
+    val bakalari = bakalariSync(context, model) { liveActivities.isAppActive }
     /** What a university's sign-in page leaves on the phone; a process killed inside it is tidied up now. */
     val signInPage = SignInPageData(context).also { it.tidyUp() }
     val intents = AppIntentHost(model, reminders, widgets, liveActivities)
@@ -63,6 +65,7 @@ class AppServices(context: Context, val environment: AppEnvironment) {
         edupage.refresh(manual = false)
         mais.refresh(manual = false)
         ais.refresh(manual = false)
+        bakalari.refresh(manual = false)
     }
 
     /** The reminders' background wake-up: first they, then the school connections, and what those changed. */

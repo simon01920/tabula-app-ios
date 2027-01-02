@@ -1,5 +1,6 @@
 package sk.simondev.tabula.logic.formatting
 
+import sk.simondev.tabula.core.bakalari.BakalariError
 import sk.simondev.tabula.core.edupage.EduPageError
 import sk.simondev.tabula.core.mais.MAISL10n
 import sk.simondev.tabula.core.model.*
@@ -19,6 +20,8 @@ import sk.simondev.tabula.logic.grades.GradesModel
 import sk.simondev.tabula.logic.reminders.ReminderKindList
 import sk.simondev.tabula.logic.reminders.ReminderRuleDefaults
 import sk.simondev.tabula.logic.reminders.ReminderUIKeys
+import sk.simondev.tabula.logic.schoolsync.BakalariConnecting
+import sk.simondev.tabula.logic.schoolsync.BakalariConnection
 import sk.simondev.tabula.logic.schoolsync.CalendarLinkGuide
 import sk.simondev.tabula.logic.schoolsync.EduPageConnection
 import sk.simondev.tabula.logic.schoolsync.EduPageFlow
@@ -103,6 +106,8 @@ object DynamicL10nKeys {
             CalendarLinkGuide.allL10nKeys, CalendarLinkProblem.entries.map { it.l10nKey }, ICSSchoolCalendar.allL10nKeys, // CALENDAR_LINKS
             MAISL10n.allKeys, MAISProblem.entries.map { it.l10nKey }, MAISConnection.Part.entries.map { it.l10nKey }, // SCHOOL_SYNC_MAIS
             AISProblem.entries.map { it.l10nKey }, AISPart.entries.map { it.l10nKey }, CalendarLinkGuide.offerKeys, // SCHOOL_SYNC_AIS
+            BakalariError.allCases.map { it.l10nKey }, BakalariConnection.Problem.entries.map { it.l10nKey }, // SCHOOL_SYNC_BAKALARI
+            BakalariConnecting.closing.map(BakalariConnecting::problemTitleKey),
             listOf(StoreProblem.Unrecoverable, StoreProblem.NewerVersion(0), StoreProblem.Other("")).flatMap { listOf(it.titleKey, it.messageKey) },
         ).flatten().distinct().sorted()
 

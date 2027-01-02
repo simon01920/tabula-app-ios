@@ -44,7 +44,7 @@ class AISAppTests {
     private suspend fun signedIn(university: AISUniversity, wire: EduPageWire = wire(), clock: FakeClock = FakeClock()) =
         AISConnecting(client(university, wire, clock)).also { it.signedIn(listOf(AISFixtureWire.cookie(university))) shouldBe true }
     private fun connection(staySignedIn: Boolean = false, student: AISConnection.StudentPart? = null) =
-        AISConnection(ais2.id, AISFixtureWire.study, null, "x", staySignedIn, all, null, SchoolSnapshot("ais2", "s", "x"), student, AISConnection.Status(now))
+        AISConnection(ais2.id, AISFixtureWire.study, null, "x", staySignedIn, all, null, SchoolSnapshot("ais2", "s", "x"), student, AISStatus(now))
     private fun fails(problem: AISProblem, fields: List<String> = emptyList(), body: suspend () -> Unit) = failsWith(AISFailure(problem, fields)) { runBlocking { body() } }
     private val FakeWire.paths get() = routes.map { it.substringBefore('?') }
 
@@ -299,7 +299,7 @@ class AISAppTests {
 
     @Test fun problemsPauseOnlyWhatTheUserMustFix() {
         val later = Instant.EPOCH.plusSeconds(7 * 3600)
-        val start = AISConnection.Status(Instant.EPOCH)
+        val start = AISStatus(Instant.EPOCH)
         start.isDue(later) shouldBe true
         start.failed(AISProblem.unreachable, later, isAppActive = false) shouldBe null
         val once = start.failed(AISProblem.unexpectedAnswer, later)!!
@@ -307,7 +307,7 @@ class AISAppTests {
         val wrong = once.failed(AISProblem.wrongPerson, later)!!
         wrong.isPaused shouldBe true
         // Signed in again, a much smaller answer: the question is asked, the old problem goes, it is no success.
-        wrong.asked(later.plusSeconds(60)) shouldBe AISConnection.Status(lastSuccess = Instant.EPOCH, lastAttempt = later.plusSeconds(60))
+        wrong.asked(later.plusSeconds(60)) shouldBe AISStatus(lastSuccess = Instant.EPOCH, lastAttempt = later.plusSeconds(60))
         AISFailure.of(AISError.UnexpectedAnswer(listOf("a"))) shouldBe AISFailure(AISProblem.unexpectedAnswer, listOf("a"))
         for (error in listOf(AISError.NotAllowed, AISError.SessionExpired, AISError.Unavailable, AISError.WeekParityNeeded, AISError.WrongPerson))
             AISFailure.of(error).problem.l10nKey shouldBe error.l10nKey

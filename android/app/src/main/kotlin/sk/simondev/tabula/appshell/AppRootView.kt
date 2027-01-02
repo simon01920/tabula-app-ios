@@ -96,6 +96,10 @@ fun AppRootView(launchRoute: LaunchRoute) {
             val pending by ais.pending.collectAsStateWithLifecycle()
             MuchSmallerAnswerAlert(l10n("ais.suspicious.title"), pending != null, ais::dismissPending) { ais.applyPending() }
         }
+        LocalServices.current.bakalari.let { bakalari ->
+            val pending by bakalari.pending.collectAsStateWithLifecycle()
+            MuchSmallerAnswerAlert(l10n("bakalari.suspicious.title"), pending != null, bakalari::dismissPending) { bakalari.applyPending() }
+        }
     }
 }
 

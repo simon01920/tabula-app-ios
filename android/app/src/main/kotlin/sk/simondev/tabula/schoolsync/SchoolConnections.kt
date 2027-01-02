@@ -16,6 +16,10 @@ import sk.simondev.tabula.core.schoolsync.CalendarLinkConnection
 import sk.simondev.tabula.core.support.JSONDecodable
 import sk.simondev.tabula.core.support.JSONEncodable
 import sk.simondev.tabula.core.sync.BackupArchive
+import sk.simondev.tabula.logic.schoolsync.BakalariConnection
+import sk.simondev.tabula.logic.schoolsync.BakalariFixtureWire
+import sk.simondev.tabula.logic.schoolsync.BakalariHttpsWire
+import sk.simondev.tabula.logic.schoolsync.BakalariSync
 import sk.simondev.tabula.logic.schoolsync.CalendarLinkSync
 import sk.simondev.tabula.logic.schoolsync.EduPageConnection
 import sk.simondev.tabula.logic.schoolsync.EduPageFixtureWire
@@ -116,6 +120,12 @@ fun aisSync(context: Context, model: AppModel, isAppActive: () -> Boolean): AISS
 fun maisSync(context: Context, model: AppModel, isAppActive: () -> Boolean) = MAISSync(
     ModelHost(model, isAppActive), store(context, model, "mais", MAISConnection), scope(),
     if (BuildConfig.DEBUG && model.environment.seed != null) MAISFixtureWire(model.today) else EduPageHttpsWire(),   // the same bytes-only wire (S3)
+)
+
+/** Seed runs (debug builds only) talk to the made-up school, never to a real one. */
+fun bakalariSync(context: Context, model: AppModel, isAppActive: () -> Boolean) = BakalariSync(
+    ModelHost(model, isAppActive), store(context, model, "bakalari", BakalariConnection), scope(),
+    if (BuildConfig.DEBUG && model.environment.seed != null) BakalariFixtureWire(model.today) else BakalariHttpsWire(),   // its own GET-only wire (S4)
 )
 
 /** Seed runs (debug builds only) talk to the made-up school, never to a real one. */
