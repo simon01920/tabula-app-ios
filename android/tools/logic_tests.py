@@ -86,6 +86,14 @@ MERGED = {
  "WidgetSnapshotBuilderTests": {"WidgetSnapshotBuilderTests.secondaryOnATuesdayCoversTodayTomorrowAndTheNextSchoolDay": "roomsFollowTheFieldRuleAndChangesAreFlagged"},
  "WidgetTimelinePlannerTests": {"WidgetTimelinePlannerTests.gapBetweenLessonsAfterTheLastLessonAndMidnight": "gapBetweenLessonsAndAfterTheLastLesson"},
  "NowNextPresentationTests": {"NowNextPresentationTests.countdownCarriesAUnitAndIsMinutesOnlyFromAnHour": "countdownCarriesAUnitAndStaysLiveUnderAnHour anHourOrMoreIsMinutesOnlyWithNoSeconds", "NowNextPresentationTests.afterSchoolNamesTomorrowAndMidnightDropsIt": "lockScreenTextIsTimeFirstWithShortNames"},
+ "AISAppTests": {"AISSyncTests.signOutWorksOfflineAndDeletesWhatTheUniversityBrought": "signOutWithDeleteLeavesNoSubjectOfTheUniversity"},
+ "EduPageReviewTests": {"EduPageRefreshTests.refreshProblems": "dnsFailureOnRefreshIsUnreachable", "EduPageRefreshTests.whatIsRecorded": "syncDecisions"},
+ "EduPagePortFindingsTests": {"SchoolDeleteTests.untouchedLessonsGoCompletely": "deleteTakesEveryLessonTheSchoolBrought", "SchoolDeleteTests.aLessonWithANoteEndsYesterday": "deleteKeepsThePastOfTouchedLessons", "SchoolDeleteTests.aTouchedLessonThatHasNotStartedGoes": "deleteTakesATouchedLessonThatHasNotStarted", "SchoolDeleteTests.connectingAgainAfterDeleteBringsEverythingBack": "connectingAgainAfterDeleteWithATouchedLesson", "SchoolDeleteTests.oneLessonDeletedByHandStaysDeleted": "aHandDeletedLessonNeverComesBack keepWithTouchedRunningLessonsIsNoDelete", "SchoolDeleteTests.anOwnDayChangeKeepsOnlyThePast": "deleteTakesTheUsersFutureChangesOfAnEndingLesson", "SchoolDeleteTests.connectingAgainKeepsTheUsersGrades": "connectingAgainKeepsTheUsersGrade"},
+ "EduPagePortConnectTests": {"EduPageSyncTests.changeClassBringsEachGradeOnceAndKeepsTheSavedSignIn": "signingInWithoutStayDeletesTheSavedPassword", "EduPageSyncTests.changingTheClassWithoutTheSessionDoesNotSignOut": "changeClassWithoutAReadableSessionKeepsTheSignIn", "EduPageSyncTests.afterOneFailedAutomaticSignInTheUserIsAsked": "changeClassKeepsTheStopOfTheAutomaticSignIn"},
+ "EduPagePortSignInOnceTests": {"EduPageSyncTests.anUnansweredSignInIsNotRepeated": "aSignInWithoutAnAnswerIsNotRepeated", "EduPageSyncTests.aSessionThatCannotBeKeptStopsTheAutomaticSignIn": "aFreshSessionThatCannotBeKeptStopsTheAutomaticSignIn", "EduPageSyncTests.aRefreshWritesTheDatabaseFirstAndRepeatsAfterAKill": "theAttemptIsWrittenBeforeTheSignIn"},
+ "EduPagePortFailedReadTests": {"EduPageSyncTests.anAnswerLostAfterTheSignInDoesNotSignInAgain": "aFailedReadAfterTheSignInSendsThePasswordOnce"},
+ "EduPageSiteLookupTests": {"EduPageSiteLookupTests.homePageRedirectsStayOnTheSite": "homePageRedirects", "EduPageSiteLookupTests.hostilePagesAreBounded": "hostilePagesAreFastAndBounded", "EduPageSiteLookupTests.fromTheHomePage": "unconfirmedNameIsMarked"},
+ "CreditsConnectionTests": {"OwnTimetableConnectionTests.creditsOnlySubjectComesBackOnConnectingAgain": "comesBackOnConnectingAgain"},
 }
 NOT_APPLICABLE = {
  "StrandedStoreMigrationTests": "moves an old store into the iOS App Group; Android has one store",
@@ -105,18 +113,18 @@ NOT_APPLICABLE = {
 # Files whose open cases belong to the reminders / widgets / intents port.
 CORE_B = ("ReminderAdapter", "ReminderQAFix", "Widget", "Watch", "LiveActivity", "IntentB3", "ShareFlow", "ImportReview", "ExportPlan")
 
-def parse(path, suite, marker, name):
+def parse(path, suite, name):
     current, waiting, found = None, False, []
     for line in open(path, encoding="utf-8"):
         m = re.match(suite, line)
         if m: current = m.group(1)
-        waiting = waiting or marker in line
+        waiting = waiting or re.search(r"@(Parameterized)?Test\b", line) is not None
         m = re.search(name, line) if waiting else None
         if m: found.append((current, m.group(1))); waiting = False
     return found
 
 def main():
-    kotlin = {f"{c}.{n}" for f in glob.glob(KOTLIN + "**/*.kt", recursive=True) for c, n in parse(f, r"(?:internal |private )*class (\w+)", "@Test", r"fun (\w+)")}
+    kotlin = {f"{c}.{n}" for f in glob.glob(KOTLIN + "**/*.kt", recursive=True) for c, n in parse(f, r"(?:internal |private )*class (\w+)", r"fun (\w+)")}
     names = collections.defaultdict(list)
     for test in sorted(kotlin): names[test.split(".")[1]].append(test)
     merged = {f"{suite}.{case}": target for suite, targets in MERGED.items() for target, cases in targets.items() for case in cases.split()}
@@ -125,7 +133,7 @@ def main():
     for path in sorted(glob.glob(SWIFT + "*.swift")):
         file = os.path.basename(path)[:-6]
         rows += [f"\n## {file}\n", "| Swift | Kotlin |", "|---|---|"]
-        for suite, case in parse(path, r"(?:@\w+(?:\([^)]*\))? )*(?:final |private )*(?:struct|class) (\w+)", "@Test", r"func (\w+)"):
+        for suite, case in parse(path, r"(?:@\w+(?:\([^)]*\))? )*(?:final |private )*(?:struct|class) (\w+)", r"func (\w+)"):
             test = f"{suite}.{case}"
             reason = NOT_APPLICABLE.get(test) or NOT_APPLICABLE.get(suite)
             if reason: kind, text = "not applicable", f"not applicable: {reason}"

@@ -164,8 +164,7 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - Calendar import: the reader has the same work limit as iOS but does not look at coroutine cancellation (`:core` has no coroutines).
 - Reminders carry their kind (`ReminderUserInfo.target`, `filterCriteria`) as on iOS, but nothing reads it: Android has no Focus filter.
 - Package names: `TimetableCore/Import` is `core.imports` and `TimetableUI/Import` is `logic.imports` (`import` is a Kotlin keyword).
-- Import: recognised text is normalised to NFC first, so results equal Swift's canonical string equality. A period header with an
-  unreadable start but a readable end ("25:00-8:45") is handled; the Swift engine crashes on it (`ImportBellInference.printedLengths`).
+- Import: recognised text is normalised to NFC first, so results equal Swift's canonical string equality.
 - Calendar import (`ICS*.kt`): names and rooms are stored in NFC (Swift keeps the file's form of an accent). `TZID=EST`, `MST`, `HST`, `PST`, `CST`,
   `IST` get a named zone with Foundation's offset, because `java.time` does not know them; "BST" stays unknown (Bangladesh or Britain),
   with the "unknown time zone" notice. A link's host follows the "Web links" rule below.
@@ -248,10 +247,9 @@ Haze (Apache-2.0): real-time glass. Shapes and fonts, not code: Lucide symbols (
 - iOS only: `CloudFailure` (CloudKit's error codes); Drive has its own errors. Texts Android never shows are in `LEFT_OUT` of the converter.
 
 ## Open points from the wording pass (owner: whoever ports the screen)
-- `health.backgroundRefresh.*` means background battery use: read it from `ActivityManager.isBackgroundRestricted` and
-  battery optimisation. `health.hiddenApp.*` means force-stopped or in the locked private space.
-- `settings.language.footer`, `onboarding.language.hint`: done (the row is hidden on Android 12). `reminders.permission.why`: Android 12 has no permission prompt; do not show the pre-explainer there.
-- `settings.import.model.*`: no downloadable model on Android; show the same honest disabled state as iOS.
+- Done: `health.backgroundRefresh.*` (background battery use, `ActivityManager.isBackgroundRestricted`), `health.hiddenApp.*` (force-stopped or in the locked
+  private space), `settings.language.footer` and `onboarding.language.hint` (row hidden on Android 12), `reminders.permission.why` (never on Android 12, which
+  has no permission prompt), `settings.import.model.*` (the same honest disabled state as iOS).
 - Android system terms were written from memory: a native speaker should check them.
 - Needs review in all 12 languages (machine translation, 2027-01-01): `import.calendar.link.footer`, `settings.about.privacy.online`, `system.noResults`, `system.noResults.hint`.
 - Needs review in all 12 languages (machine translation, 2026-12-31): `settings.about.privacy.body`, `settings.backup.footer` (from iOS),
@@ -345,11 +343,8 @@ covers the own timetable, credits (corrected matches, typed values, totals and a
 - Differences from iOS:
   - A name that does not resolve is "cannot reach the school", never "no such school": Android says the same when it is offline, and EduPage answers 404 for
     unknown schools.
-  - Steps stop when the user goes back or types another address (iOS lets them end). After an error the sheet stays on its page. Another address typed
-    after a school was opened also counts for Sign In; on iOS the sign-in still goes to the school opened before.
-  - Signing in again without "Stay signed in" deletes an older saved password, and an add that failed can be repeated without losing the switch. The
-    stop of the automatic sign-in survives Change Class.
-  - A wait asked by EduPage before the e-mail code does not stop the waiting for the app's confirmation; a failed request does not show the code field.
+  - Steps stop when the user goes back or types another address (iOS lets them end). After an error the sheet stays on its page.
+  - A failed request for the e-mail code does not show the code field (iOS shows it beside the error).
   - Signing out clears an open question about a much smaller answer.
   - A locked phone, a lost key and a damaged file: as for calendar links. A lost key is an ended session: the published timetable goes on.
   - The sign-in and second-factor pages have `FLAG_SECURE` (not in seed runs, which are made for screenshots).
