@@ -106,7 +106,9 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
       the school no longer lists it). One the database has never had there is added late. The one exception is the freed return
       below. A change the school moves from a past day to another day under the same ID is a new change (`<externalID>|again`, the
       next generation each time): the past day keeps its own, the new day gets the new one, and only that one follows the school
-      from then on. One it moves from a coming day into the past moves there (added late on the past day, gone from the coming one).
+      from then on. One it moves from a coming day into the past moves there (added late on the past day, gone from the coming one);
+      one moved off a past day and back leaves the past day as it is and removes the coming day's generation. The stored change is
+      found by the date of the item in hand: the answer's for a write, the last answer's for a removal.
       A change on a lesson with several generations (`…|again`) goes to the generation that runs on the change's day (a late change
       of a past day to the old one, a coming one to the newest).
     - *Grades, tasks and exams* have no frozen past (they are dated in the past by nature): the rules below apply on both sides alike.
@@ -124,7 +126,8 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     is removed (also when another device wrote it) and one not yet stored is not added; once the own change is removed, the school's
     comes in again (a school change tombstoned while the own one lived comes back; one the user deleted before or after stays
     deleted). On a past day nothing is removed: an own change and a school change already stored there both stay (the resolver
-    replays them in order), and a late school change is not added while an own one is on its lesson and day. The freed return also
+    replays them in order), and a late school change is not added while an own one is on its lesson and day; if the school moved
+    it there from a coming day, the coming day's goes (the school no longer lists it there). The freed return also
     happens on a past day: an own change the user removed before the day passed, refreshed only after it, brings the school's
     change back (what a refresh on time would have done).
   - First sync (`previous == nil`) on a database that already has the entities (another device did it) updates nothing but missing ones.
