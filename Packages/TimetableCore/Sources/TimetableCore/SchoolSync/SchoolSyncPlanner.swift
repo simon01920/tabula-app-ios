@@ -297,7 +297,9 @@ public enum SchoolSyncPlanner {
                     if adopted { upserts.append(edited); count.changed += 1 }
                     continue
                 }
-                let before = old[externalID(item)]
+                // The last answer counts for this entity only when it names this entity (a change moved off a past day has one
+                // generation per day): otherwise the entity was not in the last answer, and its tombstone is the sync's, not the user's.
+                let before = old[externalID(item)].flatMap { (resolve($0, false) ?? id(idKind, externalID($0))) == entityID ? $0 : nil }
                 if before == nil, mode == .refresh, !existing.isDeleted, let known = remembered[externalID(item)] {
                     // Left the answer and came back: merged against the school's last version of it, as if it were in `previous`.
                     update(known, item, &edited)

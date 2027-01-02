@@ -108,7 +108,9 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
       next generation each time): the past day keeps its own, the new day gets the new one, and only that one follows the school
       from then on. One it moves from a coming day into the past moves there (added late on the past day, gone from the coming one);
       one moved off a past day and back leaves the past day as it is and removes the coming day's generation. The stored change is
-      found by the date of the item in hand: the answer's for a write, the last answer's for a removal.
+      found by the date of the item in hand: the answer's for a write, the last answer's for a removal. "In the last answer" (so
+      a tombstone is the user's) holds for a generation only when the last answer names that generation: one the sync removed
+      when the school moved the change back comes again when the school moves it there again.
       A change on a lesson with several generations (`…|again`) goes to the generation that runs on the change's day (a late change
       of a past day to the old one, a coming one to the newest).
     - *Grades, tasks and exams* have no frozen past (they are dated in the past by nature): the rules below apply on both sides alike.

@@ -693,4 +693,54 @@ struct PlannerPastPreviousTests {
         #expect(db.overrides.first { $0.id == Self.overrideID("x1") }?.change == .cancelLesson(c1))
         #expect(db.overrides.first { $0.id == Self.overrideID("x2") }?.change == .cancelLesson(c3))
     }
+
+    static let threeWeeks = LocalDateRange(start: Fixture.date("2027-01-11"), end: Fixture.date("2027-01-31"))
+
+    static func cancelling(_ items: [SchoolChange], in range: LocalDateRange) -> SchoolSnapshot {
+        T.snapshot(T.base, subjects: Array(T.subjects.prefix(4)), changes: SchoolPart(items: items, range: range))
+    }
+
+    /// Tuesday 12 January's cancellation (past on the 13th) moves to Tuesday 19th, back to the 12th, and to the 19th again: the
+    /// 19th gets it each time (the sync removed `x1|again` when it moved back; that is no deletion by the user).
+    @Test func aChangeMovedBackAndForthAThirdTimeArrives() throws {
+        var clock = TestClock()
+        let on12 = Self.cancelling([Self.cancel("x1", "2027-01-12", "c3")], in: Self.threeWeeks)
+        let on19 = Self.cancelling([Self.cancel("x1", "2027-01-19", "c3")], in: Self.threeWeeks)
+        var db = try Self.apply(nil, on12, T.empty, today: "2027-01-04", clock: &clock)
+        db = try Self.apply(on12, on19, db, today: "2027-01-13", clock: &clock)
+        db = try Self.apply(on19, on12, db, today: "2027-01-13", clock: &clock)
+        #expect(db.overrides.first { $0.id == Self.overrideID("x1|again") }?.isDeleted == true)
+        db = try Self.apply(on12, on19, db, today: "2027-01-13", clock: &clock)
+        #expect(db.overrides.first { $0.id == Self.overrideID("x1|again") }.map { ($0.date, $0.isDeleted) } ?? (Fixture.date("2000-01-01"), true)
+                == (Fixture.date("2027-01-19"), false))
+        #expect(db.overrides.first { $0.id == Self.overrideID("x1") }.map { ($0.date, $0.isDeleted) } ?? (Fixture.date("2000-01-01"), true)
+                == (Fixture.date("2027-01-12"), false))
+    }
+
+    /// The user deletes the 19th's cancellation by hand while the school keeps listing it: it stays deleted.
+    @Test func aMovedChangeTheUserDeletedStaysDeletedWhileTheSchoolListsIt() throws {
+        var clock = TestClock()
+        let on12 = Self.cancelling([Self.cancel("x1", "2027-01-12", "c3")], in: Self.threeWeeks)
+        let on19 = Self.cancelling([Self.cancel("x1", "2027-01-19", "c3")], in: Self.threeWeeks)
+        var db = try Self.apply(nil, on12, T.empty, today: "2027-01-04", clock: &clock)
+        db = try Self.apply(on12, on19, db, today: "2027-01-13", clock: &clock)
+        try Self.edit(&db.overrides, Self.overrideID("x1|again"), clock: &clock) { $0.meta.isDeleted = true }
+        db = try Self.apply(on19, on19, db, today: "2027-01-14", clock: &clock)
+        #expect(db.overrides.first { $0.id == Self.overrideID("x1|again") }?.isDeleted == true)
+    }
+
+    /// The school removes the 19th's cancellation and lists it again later: it comes back (the sync removed it, not the user).
+    @Test func aMovedChangeTheSchoolRemovedComesBackWhenListedAgain() throws {
+        var clock = TestClock()
+        let on12 = Self.cancelling([Self.cancel("x1", "2027-01-12", "c3")], in: Self.threeWeeks)
+        let on19 = Self.cancelling([Self.cancel("x1", "2027-01-19", "c3")], in: Self.threeWeeks)
+        let none = Self.cancelling([], in: Self.threeWeeks)
+        var db = try Self.apply(nil, on12, T.empty, today: "2027-01-04", clock: &clock)
+        db = try Self.apply(on12, on19, db, today: "2027-01-13", clock: &clock)
+        db = try T.apply(SchoolSyncPlanner.plan(previous: on19, current: none, database: db, timetableID: T.timetableID(none), confirmed: true,
+                                                today: Fixture.date("2027-01-13")), to: db, clock: &clock)
+        #expect(db.overrides.first { $0.id == Self.overrideID("x1|again") }?.isDeleted == true)
+        db = try Self.apply(none, on19, db, today: "2027-01-14", clock: &clock)
+        #expect(db.overrides.first { $0.id == Self.overrideID("x1|again") }?.isDeleted == false)
+    }
 }
