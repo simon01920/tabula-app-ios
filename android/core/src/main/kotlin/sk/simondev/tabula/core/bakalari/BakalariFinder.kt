@@ -2,6 +2,7 @@ package sk.simondev.tabula.core.bakalari
 
 import sk.simondev.tabula.core.imports.ICSExpansion
 import sk.simondev.tabula.core.imports.ImportText
+import sk.simondev.tabula.core.schoolsync.SchoolURL
 import sk.simondev.tabula.core.support.*
 
 /**
@@ -47,7 +48,7 @@ object BakalariFinder {
 
     /** True only for an https address on the finder's host, without user, port or fragment. */
     fun owns(url: String): Boolean {
-        val parts = BakalariURL.parse(url) ?: return false
+        val parts = SchoolURL.parse(url) ?: return false
         return parts.isHttps && parts.host?.lowercase() == host && parts.port == null && !parts.hasUser && parts.fragment == null
     }
 

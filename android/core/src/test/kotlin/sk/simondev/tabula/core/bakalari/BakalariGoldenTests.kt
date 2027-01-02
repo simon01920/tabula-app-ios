@@ -132,7 +132,7 @@ class BakalariGoldenTests {
         val parts = input.split('|', limit = if (kind == "outcome") 3 else 2)
         when (kind) {
             "address" -> read { listOf(line("K", BakalariSchool.of(input).key)) }
-            "host" -> listOf(flag(BakalariSchool.isPublicHost(input)))
+            "host" -> listOf(flag(SchoolAddress.isPublicHost(input)))
             "owns" -> listOf(flag(BakalariSchool.of(parts[0]).owns(parts[1])) + flag(BakalariFinder.owns(parts[1])))
             "outcome" -> {
                 val request = if (parts[0].isEmpty()) BakalariRequest.towns else BakalariRequest.timetable(BakalariSchool.of(parts[0]), BakalariWeekKind.permanent, "ZB")

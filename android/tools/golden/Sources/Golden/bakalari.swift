@@ -239,7 +239,7 @@ private func lines(_ trio: [Data], today: LocalDate, isFull: Bool) -> [String] {
 func writeBakalari(to file: URL, count: Int = 100, seed: UInt64 = 1) throws {
     var sections: [String: [String]] = [:]
     for address in addresses { sections["address|" + address] = read { [line("K", try BakalariSchool(address: address).key)] } }
-    for host in hosts { sections["host|" + host] = [BakalariSchool.isPublicHost(host) ? "1" : "0"] }
+    for host in hosts { sections["host|" + host] = [SchoolAddress.isPublicHost(host) ? "1" : "0"] }
     for base in schools {
         let school = try BakalariSchool(address: base)
         for target in Set(targets("https://" + school.key) + others) {

@@ -4,6 +4,7 @@ import sk.simondev.tabula.core.calendar.*
 import sk.simondev.tabula.core.imports.ICSExpansion
 import sk.simondev.tabula.core.imports.ImportText
 import sk.simondev.tabula.core.imports.swiftInt
+import sk.simondev.tabula.core.schoolsync.SchoolHTML
 import sk.simondev.tabula.core.share.ShareLimits
 import sk.simondev.tabula.core.support.*
 
@@ -63,36 +64,36 @@ data class BakalariPage(
             val page = bytes.decodeToString()
             if (hasPasswordField(page)) throw BakalariError.SignInRequired
             val json = embeddedJSON(page, after = "const timetableData =")
-            val selectID = find(page, "id=\"selectedClass\"")
+            val selectID = SchoolHTML.find(page, "id=\"selectedClass\"")
             if (selectID < 0) throw if (json == null) BakalariError.Unreadable else BakalariError.NotPublished
             val start = selectID + "id=\"selectedClass\"".length
-            val end = find(page, "</select>", start).let { if (it < 0) page.length else it }
+            val end = SchoolHTML.find(page, "</select>", start).let { if (it < 0) page.length else it }
             val classes = ArrayList<SchoolClass>()
             var selected: String? = null
-            var index = find(page, "<option", start, end)
+            var index = SchoolHTML.find(page, "<option", start, end)
             while (index >= 0) {
                 if (classes.size >= maxClasses) throw BakalariError.TooLarge
                 val tagStart = index + "<option".length
-                val tagEnd = find(page, ">", tagStart, end)
+                val tagEnd = SchoolHTML.find(page, ">", tagStart, end)
                 if (tagEnd < 0) throw BakalariError.Unreadable
-                val textEnd = find(page, "</option>", tagEnd, end).let { if (it < 0) end else it }
+                val textEnd = SchoolHTML.find(page, "</option>", tagEnd, end).let { if (it < 0) end else it }
                 val tag = page.substring(tagStart, tagEnd)
                 val name = ICSExpansion.cleanAsWritten(htmlText(page.substring(tagEnd + 1, textEnd)))
                 val id = attribute(tag, "value")?.let(::htmlText)
                 if (id != null && BakalariRequest.isClassID(id) && name.isNotEmpty()) {
                     classes += SchoolClass(id, name)
-                    if (find(tag, "selected") >= 0) selected = id
+                    if (SchoolHTML.find(tag, "selected") >= 0) selected = id
                 }
-                index = find(page, "<option", textEnd, end)
+                index = SchoolHTML.find(page, "<option", textEnd, end)
             }
             val offered = HashSet<BakalariWeekKind>()
             val marker = "name=\"options\""
-            index = find(page, marker)
+            index = SchoolHTML.find(page, marker)
             while (index >= 0) {
-                val tagEnd = find(page, ">", index + marker.length).let { if (it < 0) page.length else it }
+                val tagEnd = SchoolHTML.find(page, ">", index + marker.length).let { if (it < 0) page.length else it }
                 val value = attribute(page.substring(index + marker.length, tagEnd), "value")
                 BakalariWeekKind.entries.firstOrNull { it.rawValue == value }?.let { offered += it }
-                index = find(page, marker, tagEnd)
+                index = SchoolHTML.find(page, marker, tagEnd)
             }
             val list = BakalariPage(classes, selected, offered.ifEmpty { null }, null)
             if (kind == null) return if (classes.isEmpty()) throw BakalariError.NotPublished else list
@@ -102,40 +103,6 @@ data class BakalariPage(
         }
 
         // HTML
-
-        /**
-         * Where [needle] (ASCII) starts in [text] between [from] and [until], or -1. As in Swift, a last character that carries a combining
-         * mark is another character, so `">" + "´"` closes no tag. A single character (`firstIndex(of:)` there) is another
-         * one also when a sign before it takes it to itself; longer texts (`range(of:)`) do not look at that.
-         */
-        private fun find(text: String, needle: String, from: Int = 0, until: Int = text.length): Int {
-            var index = text.indexOf(needle, from)
-            while (index >= 0) {
-                val end = index + needle.length
-                if (end > until) return -1
-                if ((index == from || needle.length > 1 || !extends(text, index)) && (end == until || !extends(text, end))) return index
-                index = text.indexOf(needle, index + 1)
-            }
-            return -1
-        }
-
-        /**
-         * The scalar at [index] belongs to the character before it, as Swift's `Character` joins them. shortcut: the pairs that can meet a tag,
-         * a reference or a comma (accents, joiners, emoji, signs that take the next one to themselves), not the whole Unicode table.
-         */
-        internal fun extends(text: String, index: Int): Boolean {
-            if (index >= text.length) return false
-            if (index > 0 && text[index - 1] >= '\u0600' && !text[index].isISOControl() && text.codePointBefore(index) in prepended) return true
-            if (text[index] < '\u0300') return false
-            val scalar = text.codePointAt(index)
-            return isExtending(scalar) || scalar == 0x200C || scalar in 0xFF9E..0xFF9F ||
-                scalar in 0x1F3FB..0x1F3FF || scalar in 0xE0020..0xE007F
-        }
-
-        /** Grapheme_Cluster_Break=Prepend: Arabic number signs and the like. */
-        private val prepended = (0x0600..0x0605) + (0x11A84..0x11A89) + setOf(
-            0x06DD, 0x070F, 0x0890, 0x0891, 0x08E2, 0x0D4E, 0x110BD, 0x110CD, 0x111C2, 0x111C3, 0x113D1, 0x1193F, 0x11941, 0x11A3A, 0x11D46, 0x11F02,
-        )
 
         /** `type="password"`, `type='password'` or `type=password`, any case and spacing: a sign-in page. One pass over the page. */
         internal fun hasPasswordField(page: String): Boolean {
@@ -159,71 +126,21 @@ data class BakalariPage(
 
         /** The value of `name="…"` inside a tag. */
         private fun attribute(tag: String, name: String): String? {
-            val start = find(tag, "$name=\"")
+            val start = SchoolHTML.find(tag, "$name=\"")
             if (start < 0) return null
             val from = start + name.length + 2
-            return tag.substring(from, find(tag, "\"", from).let { if (it < 0) tag.length else it })
+            return tag.substring(from, SchoolHTML.find(tag, "\"", from).let { if (it < 0) tag.length else it })
         }
 
-        private val named = mapOf("amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'", "nbsp" to " ")
-        private val hexadecimal = Regex("[+-]?[0-9A-Fa-f]+")
-
-        /** Text with its tags removed and character references ("&#225;", "&amp;") turned into characters. */
-        internal fun htmlText(html: String): String {
-            val out = StringBuilder(html.length)
-            var index = 0
-            while (index < html.length) {
-                val c = html[index]
-                if ((c == '<' || c == '&') && !extends(html, index) && !extends(html, index + 1)) {
-                    if (c == '<') {
-                        // A "<" that never closes ends the text: one pass, never a search per "<".
-                        val end = find(html, ">", index)
-                        if (end < 0) break
-                        out.append(' ')
-                        index = end + 1
-                        continue
-                    }
-                    val end = referenceEnd(html, index)
-                    val text = if (end < 0) null else reference(html.substring(index + 1, end))
-                    if (text != null) {
-                        out.append(text)
-                        index = end + 1
-                        continue
-                    }
-                }
-                out.append(c)
-                index += 1
-            }
-            return out.toString()
-        }
-
-        /** The ";" (or the Greek question mark, its canonical equal) among the 12 characters from [start] on, or -1. */
-        private fun referenceEnd(html: String, start: Int): Int {
-            var count = 0
-            var index = start
-            while (index < html.length) {
-                if (!extends(html, index) && !(html[index] == '\n' && html[index - 1] == '\r')) count += 1
-                if (count > 12) return -1
-                if ((html[index] == ';' || html[index] == '\u037E') && !extends(html, index) && !extends(html, index + 1)) return index
-                index += Character.charCount(html.codePointAt(index))
-            }
-            return -1
-        }
-
-        private fun reference(name: String): String? {
-            if (!name.startsWith("#")) return named[name]
-            val digits = name.drop(1)
-            val value = if (digits.startsWith("x", ignoreCase = true)) digits.drop(1).takeIf(hexadecimal::matches)?.toLong(16) else digits.swiftInt()
-            if (value == null || value !in 0..0x10FFFF || value in 0xD800..0xDFFF) return null
-            return String(Character.toChars(value.toInt()))
-        }
+        /** Text with its tags removed and character references turned into characters ([SchoolHTML.text]). */
+        internal fun htmlText(html: String): String = SchoolHTML.text(html)
 
         /**
          * The JSON object after [after], cut by balanced brackets outside strings (never by searching for "};", which may be in a value); null
          * when it never closes or nests deeper than `TabulaJSON.maxNestingDepth`.
          */
         internal fun embeddedJSON(page: String, after: String): ByteArray? {
-            val found = find(page, after)
+            val found = SchoolHTML.find(page, after)
             if (found < 0) return null
             var start = found + after.length
             while (start < page.length && page[start] in " \t\n\r") start += 1
@@ -390,7 +307,7 @@ data class BakalariWeek(
             val parts = ArrayList<String>()
             var start = 0
             for (index in text.indices) {
-                if (text[index] != ',' && text[index] != '<' || BakalariPage.extends(text, index) || BakalariPage.extends(text, index + 1)) continue
+                if (text[index] != ',' && text[index] != '<' || SchoolHTML.extends(text, index) || SchoolHTML.extends(text, index + 1)) continue
                 parts += text.substring(start, index)
                 start = if (text[index] == ',') index + 1 else index
             }
