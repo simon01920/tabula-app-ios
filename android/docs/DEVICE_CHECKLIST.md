@@ -126,6 +126,21 @@ Never tried with a real university. Sign in only with your own account. Steps, a
 - [ ] L7 Sign Out with Delete: lessons, grades, exam dates and the subjects that came with them are gone; your own stay. Sign in again: everything is back.
 - [ ] L8 TalkBack: the problem is read first, then its button; each study, subject and switch has a name. Largest text and dark mode on every page.
 
+## M. School connection: Bakaláři
+No sign-in. Every state also exists without a network in a debug build (`bakalari.*`, PORTING.md). Steps and the expected texts: `docs/checklists/BAKALARI_DEVICE.md` (iPhone), its
+part 2 is for a volunteer with a Czech school; the same on Android, and in addition:
+- [ ] M1 Connect with a real school: town, school, class, groups, preview, Add as New. **Never tried with a real school or the real finder.**
+- [ ] M2 A school with a port in its address ("…:4443/bakaweb/") and one typed by its address work too.
+- [ ] M3 Flight mode and a Wi-Fi without internet: "did not answer" within seconds, then Try Again; Cancel works at once, also while the spinner turns.
+- [ ] M4 A school whose certificate has expired: the text about the certificate, and no way to go on. A name that leads into your own network (a home router's name): "not a Bakaláři
+  school address".
+- [ ] M5 On mobile data (often IPv6 only), and with a VPN or private DNS on: the towns load.
+- [ ] M6 Leave the app closed overnight, open it: "Last Updated" is new. In the holidays: "empty right now", the lessons stay, and after the holidays it goes on by itself.
+- [ ] M7 `bakalari.class-changed`: 3.A (the same class under its new name) goes on in the same timetable; 2.A opens a new one; Cancel changes nothing; Choose Groups is off until then.
+- [ ] M8 Import › School System › Bakaláři with a connection: "Already Connected", Open Settings. Find Your University › Czechia › Bakaláři opens the page with Connect.
+- [ ] M9 Remove in flight mode: Keep and Delete, as J14.
+- [ ] M10 TalkBack: a town is read with its number of schools, groups say which one is chosen, the heading of "No Public Timetable" is a heading. Largest text and dark mode on every page.
+
 ## E. Watch (Wear OS)
 - [ ] E1 Install the watch app on a watch paired with the phone. Open the phone app: the timetable appears on the watch within a minute. **Never tried: this needs a real pair.**
 - [ ] E2 Change a lesson on the phone with the watch app closed: the complication and the tile follow.

@@ -306,7 +306,7 @@ covers the own timetable, credits (corrected matches, typed values, totals and a
 ### Calendar links that refresh (`logic.schoolsync.CalendarLinkSync`, `app/…/schoolsync`)
 - For every connector: `SchoolConnectionStore<C>` (connection file and named secrets), `ConnectionOperations` (one at a time; a leaving operation cuts the
   running request; `steps` for a connect sheet, which stop with their caller), `SchoolSyncHost` (what the app gives), `CalendarLinkPolicy.isDue`,
-  `TabulaConnection.use` (time limit, cancelling) and for the screens `ConnectionStateRows`, `AddOrReplaceBar`, `ReplaceTimetableAlert`,
+  `TabulaConnection.use` (time limit, cancelling) and for the screens `ConnectionStateRows`, `SchoolRefreshStatus` (MAIS, AIS, Bakaláři), `AddOrReplaceBar`, `ReplaceTimetableAlert`,
   `MuchSmallerAnswerAlert`. Tests: `SchoolPhoneKit` (kills between writes, full disk). `HttpsFetch.get` follows redirects to other hosts: never for a
   request with a password or cookie.
 - Delete Lessons / Delete Data, for every connector (`deleteSchoolData`; decided for both apps 2027-01-01): what the school brought goes, past weeks and
@@ -415,19 +415,32 @@ SCHOOL_SYNC_AIS §6 is the description; here is what is Android's own. The shell
   message; an ended session also offers Sign In beside another problem. `mais.stay.footer` names no system, because both connections show it.
 - Screenshot routes: the iOS ids, plus `ais.page-unconfirmed`, `.sign-in-stopped`, `.settings`, `.signed-out`.
 
-### Bakaláři (`core.bakalari`): the core only
-Ported: `BakalariFinder`, `BakalariPage`, `BakalariRequest`, `BakalariTimetable` and the strings. **Not ported yet:** the wire, connecting, refreshing, the store and the
-screens; they come once the iPhone layer is on main (SCHOOL_SYNC_BAKALARI §4, and §5a S2: the transport must refuse a name that resolves to a private address).
-- Tests: every Swift `@Test` of `TimetableCoreTests/Bakalari` under the same name (compared by name; `logic_tests.py` covers only TimetableUI). The fixtures are read from
-  the Swift test folder, there is no second copy. `BakalariGoldenTests` compares `android/golden/bakalari.json` (`run.sh bakalari`) line by line: addresses, redirects, requests,
-  damaged pages, snapshots and plans over the change of year, both clock changes and a leap day, and random classes (`run.sh bakalari <n> <seed> <file>`, then `TABULA_BAKALARI=<file>`).
-  Gradle does not see golden files: after a new one run `:core:test --rerun`, else the old result is shown again.
-- `BakalariURL` reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for a text that is no
-  valid address. Send only `BakalariRequest.url` or the address of `Outcome.Redirect`, never a raw `Location` header.
-- Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first spelling is kept.
-- `isPublicHost` also refuses `home.arpa` itself and `.localdomain`. Swift does so from commit 14798d09 on; until that is on main those names are not in the golden table.
-- Names that differ only in leading zeros ("1", "01") have a fixed order here. In Swift their order can change from one start to the next.
-- `toString` of a page, a lesson and the timetable holds no names.
+### Bakaláři (`core.bakalari`, `logic.schoolsync.Bakalari*`, `app/…/schoolsync/Bakalari*`)
+SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No sign-in, no secret.
+- **Core tests:** every Swift `@Test` of `TimetableCoreTests/Bakalari` under the same name (compared by name; `logic_tests.py` covers only TimetableUI). The fixtures are read
+  from the Swift test folder, there is no second copy. `BakalariGoldenTests` compares `android/golden/bakalari.json` (`run.sh bakalari`) line by line: addresses, redirects,
+  requests, damaged pages, snapshots and plans over the change of year, both clock changes and a leap day, and random classes (`run.sh bakalari <n> <seed> <file>`, then
+  `TABULA_BAKALARI=<file>` and `--rerun`: Gradle sees new golden files and Swift fixtures, but not a changed variable).
+- **Core differences:** `BakalariURL` reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for
+  a text that is no valid address. Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first
+  spelling is kept. `toString` of a page, a lesson and the timetable holds no names.
+- **Ahead of Swift main** (a Swift follow-up of 2027-01-02 brings the same; then put the cases into the golden file and run it again): a port whose digits do not parse is refused,
+  `xn--…` is no public host, names equal as numbers ("1", "01") have one order in the finder too, and `Selection.scopeName`: when the user answers "Which class are you in now?" with
+  the class of the same ID, timetable, groups and lesson IDs stay and only the name is new. The stored key is the one Swift plans.
+- **Transport.** `BakalariWire` takes only a `BakalariRequest`, which only the builders and `following(Outcome.Redirect)` make, so nothing else can be sent (S4). `privacyCheck` refuses
+  another wire, a wire that takes an address, and Bakaláři code that reaches another transport. `BakalariClient` asks `owns` right before every request, lets Java's stricter `URI` read
+  the address too (unreadable, or another host: `Unreadable`, not sent), and follows at most two redirects, those the core's `outcome` allows.
+  `BakalariHttpsWire`: 15 s to connect and to read, 30 s in all, no redirect, no cookies, no cache, 2 MB / 4 MB; a refused certificate is `TabulaConnection.NotTrusted`.
+- **Resolved addresses (S2).** Before sending, `InetAddress.getAllByName`, at most 5 s. Failed, empty or late: nothing is sent. One private, loopback, link-local, unique-local, carrier-grade
+  NAT, multicast or reserved address among the found ones, also inside `64:ff9b::/96` or a mapped IPv6 address, refuses the request.
+  Not covered: `HttpsURLConnection` asks for the name again (Android usually answers from its cache of a few seconds), so a name that changes its answer in between (DNS rebinding) is not
+  caught; the server would still need a valid certificate for that public name. A proxy or VPN resolves on its own side. NAT64 networks with a prefix of their own are not recognised.
+  A lookup cannot be stopped: after Cancel it ends by itself and holds nothing.
+- **Storage.** `noBackupFilesDir/bakalari/connection.json` (iOS keys). Order of writes: database, then the file.
+- **Differences from iOS:** after an error the sheet stays on its page (iOS can jump to the page of an older step); a search typed while the towns load stays; "Import a Photo or Calendar
+  File" opens the import from the connection page too (iOS only closes the sheet); Choose Groups is off while the class is in question, because only its answer may choose a class; the Settings row
+  names the school when Bakaláři is the only connection; the symbol is EduPage's `graduationcap`; cancelling and the alert above every sheet as for EduPage.
+- Screenshot routes: the iOS ids, plus `bakalari.offline`, `.sign-in-needed`, `.empty`, `.settings`, `.question`.
 
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
