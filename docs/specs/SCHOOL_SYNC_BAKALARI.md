@@ -1,9 +1,9 @@
-# SCHOOL_SYNC_BAKALARI: the public timetable of Czech schools on Bakaláři (core)
+# SCHOOL_SYNC_BAKALARI: the public timetable of Czech schools on Bakaláři
 
 Base and rules: `SCHOOL_SYNC.md` (§2 sync base, §5 privacy). Research: `school_timetable-research/cz-schools.md` (outside the repo).
-State 2027-01-02: **core only** (`TimetableCore/Bakalari/`), Linux-tested with invented fixtures. No screens, no transport, and
-nothing here has run against a real school: the shapes come from public pages saved on 2026-12-31 (web version 2.3). Android copies
-this core (§8).
+State 2027-01-02: core (`TimetableCore/Bakalari/`) and the iPhone layer (§4a: transport, connect sheet, connection page, refresh),
+Linux-tested with invented fixtures and built for iOS. **Nothing has run against a real school or on a phone**: the shapes come from
+public pages saved on 2026-12-31 (web version 2.3). Android copies the core (§8); the Android screens are not built.
 
 ## 1. What is read, and from where
 | Read | Request (GET only) | Host |
@@ -57,7 +57,8 @@ used (`School.school()`), so one bad row never hides the others.
 - **Dates**: "d.m." has no year: the date nearest to today (Actual) or to today + 7 (Next), at most 14 days away, and its day name
   must match; otherwise `unreadable`. A week across New Year (28.12. … 1.1.) works.
 - **An empty permanent week is `empty`** (seen in the Christmas week at one of four schools): try later, never delete.
-- A page of another class than the selection is `classNotFound`; the app then looks the class up by name (`classID(named:)`).
+- A page of another class than the selection is `classNotFound`. The app never switches the class by itself (§4a: it asks
+  "Which class are you in now?").
   A class page whose class list marks **no** option as selected is `unreadable`: a page that cannot be tied to the asked class is
   never used (a wrong class would replace the user's lessons).
 - Class IDs (from the page and in a stored selection) are only `A-Z a-z 0-9 _ -`, 1…64 characters: an option with another value is
@@ -69,7 +70,7 @@ used (`School.school()`), so one bad row never hides the others.
   that is over at the school is skipped; west of it one finished school day more is read. Dates are placed within ±14 days, so the
   week found never depends on the zone.
 
-## 4. API for the app layer (transport and screens are not built)
+## 4. API for the app layer
 1. `BakalariRequest.towns` → `BakalariFinder.towns(answer:)`; `BakalariRequest.schools(inTown:)` → `BakalariFinder.schools(answer:)`;
    `BakalariFinder.search(_:in:text:)`; `School.school()` or `BakalariSchool(address:)` for a typed address.
 2. `BakalariRequest.classList(school)` → `BakalariPage(answer:today:)` → `classes`, `offeredWeeks`.
@@ -84,6 +85,58 @@ the finder; follow at most twice, as a GET) or `.failure(error)`. Redirects: a t
 `signInRequired`; another host, or the same host outside the web app's folder, = `moved` and is never followed. A TLS failure (expired or untrusted certificate) is `.certificate`:
 system trust only, never weakened. Transport limits as EduPage: one request at a time, 15 s, 4 MB a page, 2 MB from the finder,
 nothing logged.
+
+## 4a. The iPhone layer (built 2027-01-02, not yet run on a device)
+**Transport** (`App/.../BakalariURLSessionWire.swift`, rules in `TimetableUI/.../BakalariClient.swift`, Linux-tested):
+- The wire protocol takes only a `BakalariRequest` (no URL parameter); validate's S4 check allows exactly the URLSession wire and the
+  DEBUG fixture. It sends a GET with the request's headers, ephemeral session, no cookie store, `httpShouldHandleCookies = false`, no
+  URL cache, `User-Agent: Tabula` and nothing else identifying; the shared `.tabula` session as EduPage: a request stops after 15 s
+  without data and after 30 s in all; a refresh is 3–4 requests (permanent, this week, next week, the class list when the class
+  ID is gone), each after a lookup of at most 5 s; one request at a time (callers await each, the sync runs one operation at a time); receiving stops
+  at `request.maxBytes` (2 MB finder, 4 MB page) and the client refuses a larger body again.
+- No redirect is followed by the system. `BakalariClient` checks `owns` before every request, follows a 3xx only when `outcome` says
+  `.redirect`, as the GET `BakalariRequest.following(_:)` builds, at most twice (a third is `unreadable`).
+- TLS: the system's trust evaluation only. `serverCertificate*`, `clientCertificate*` and `secureConnectionFailed` are `.certificate`.
+- Resolved addresses (§5a S2): before each request the host is resolved with getaddrinfo(3), at most 5 s. A lookup that fails,
+  times out or finds nothing sends nothing (`unreachable`); Cancel and the time limit end the wait at once (a lookup still blocked
+  in the system holds no operation). Any private, loopback, link-local,
+  CGNAT, multicast or reserved IPv4 address, IPv6 loopback, link-local, site-local, unique-local or multicast address, or such an
+  IPv4 inside IPv6 (mapped, compatible, NAT64 `64:ff9b::/96`) refuses the request as `invalidAddress` (`isPublicAddress`, tested).
+  **Not covered**: URLSession resolves the name again itself, so a name that answers differently a moment later (DNS rebinding) is
+  not caught; TLS still refuses such a server unless it has a valid certificate for that public name. A system proxy or VPN resolves
+  on its own side. `URLSessionTaskTransactionMetrics.remoteAddress` would show the address after the fact, but Apple's docs do not
+  say when its callback arrives relative to the answer, so it is not relied on.
+- Nothing is logged; errors carry no data.
+
+**Connect** (`BakalariConnecting`, sheet `BakalariConnectView`): town (finder list, search ignoring case and accents) → the town's
+schools, or "Type the School's Address" → class list → groups (one picker per split, None allowed; skipped without splits) → the week
+question only when the user's lessons alternate and this and next week do not say which week is which → preview (lessons, changes,
+lessons per weekday, subjects, left out) → Add as New / Replace (backup first, as EduPage). Cancel on every page stops the running
+request. Not published, sign-in needed, empty and too large get a page of their own with "Import a Photo or Calendar File"; other
+errors are an alert on the page. A finder row with an http or unusable address says so and leaves the others.
+
+**Connection** (`BakalariConnection`, file `Application Support/Bakalari/connection.json`, complete protection, no backup, no
+Keychain: nothing secret): school, its finder name, the selection, the last applied snapshot and the shared `SchoolRefreshStatus`.
+Refresh on opening the app, on activation and in the background task, with EduPage's rules (6 h; 1 h / 3 h after failures; paused
+after three). Pausing problems: invalid address, not secure, moved, sign-in needed, not published, class not found, groups changed,
+class changed, timetable deleted. **An empty week (holidays) is not a failure**: it is shown and tried again after 6 h, never pausing (else the
+connection would stop for the rest of the holidays). A refresh reads the same three pages. **Tabula never switches the class by itself**: when the stored class ID
+now shows another class name (a), or the ID is gone while the school still lists its classes (b), the refresh applies nothing and
+pauses with "Which class are you in now?" (`classChanged`, recorded with the shared `asked`; `BakalariClassChanged`). It offers the
+class the old ID now shows (a) and the class that now carries the old name when exactly one does, plus "Choose Another Class". Only
+the user's answer changes the stored class: it opens the connect sheet at that class (groups, preview, Add), with the ordinary
+apply rules. A new class name is a new scope, so its timetable is a new one (or Replace), as Change Class.
+**Change Class** (and that answer) leaves the old class's timetable as it is, as EduPage does: an ordinary timetable, no longer
+connected and never updated again; Remove and its Delete reach only the current connection's lessons. A much smaller answer
+asks Apply Anyway (the shared question).
+One Bakaláři connection per device, as EduPage: with one, the import screen's Bakaláři row points to Settings. It lives beside an
+EduPage, MAIS or AIS connection: each brings a timetable of its own (a Bakaláři class is never written into another connection's
+timetable, so `connectedElsewhere`, which guards grades going into the user's own timetable, does not arise here).
+Settings › School Connection › Bakaláři: school, class, groups, last update, the problem, Refresh Now (and pull), Choose Groups,
+Change Class, Remove (Keep Lessons / Delete Lessons from Bakaláři). Entries: that section, Find Your University › Czechia ›
+Connect Directly, and the import screen's School System section (beside EduPage).
+Screenshot routes (DEBUG, `-TabulaSeed`, invented school of `BakalariFixtureWire`): `bakalari.town`, `.school`, `.address`,
+`.class`, `.groups`, `.week`, `.preview`, `.not-published`, `.connected`, `.problem`, `.class-changed`. Device checklist: `BAKALARI_DEVICE.md`.
 
 ## 5. Errors and notices (catalog keys, 13 languages: English plus 12, needs_review)
 | Key | When |
@@ -106,9 +159,9 @@ nothing logged.
 | # | How (code; test) |
 |---|---|
 | S1 | TLS is the system's; an expired certificate is an error value, never an exception (`BakalariError.certificate`) |
-| S2 | `BakalariSchool.owns` (https, exactly the host and port, inside the folder, no user or fragment, no `.`/`..` segment and no segment with `%2e`, `%2f`, `%5c` or a backslash) and `BakalariFinder.owns` before every request and redirect; hosts must be public (no `localhost`, `.local`, `.lan`, `.internal`, `.home.arpa`, loopback, private or link-local IPv4, octets with a leading zero, no IPv6 literal); `schoolAddresses`. **The core cannot see what a DNS name resolves to: the app's transport must refuse a connection whose resolved address is private, loopback or link-local** (requirement for the app layer) |
+| S2 | `BakalariSchool.owns` (https, exactly the host and port, inside the folder, no user or fragment, no `.`/`..` segment and no segment with `%2e`, `%2f`, `%5c` or a backslash) and `BakalariFinder.owns` before every request and redirect; hosts must be public (no `localhost`, `.local`, `.lan`, `.internal`, `.home.arpa`, loopback, private or link-local IPv4, octets with a leading zero, no IPv6 literal); `schoolAddresses`. The core cannot see what a DNS name resolves to: the iPhone transport resolves the host first (5 s limit), sends nothing after a failed or empty lookup, and refuses a private, loopback or link-local address (§4a; DNS rebinding is not covered) |
 | S3 | the core follows nothing; `outcome` allows only redirects inside the school's folder or the finder; `statusAndRedirects` |
-| S4 | only `BakalariRequest` builders (GET, fixed paths, escaped segments); `requestsAreGETsToTheAllowedHostsOnly`. The app's wire type must join validate's wire check when it is built |
+| S4 | only `BakalariRequest` builders (GET, fixed paths, escaped segments); `requestsAreGETsToTheAllowedHostsOnly`; the iPhone wire takes only a `BakalariRequest` and is in validate's wire check |
 | caps | 4 MB page, 2 MB finder, 20 000 finder rows, 2 000 classes, 2 000 lessons a week, 7 days, 200 hours read and 40 kept as periods (empty or repeated captions dropped), nesting 64; one pass over the page (no search per tag); `capsOnSizeRowsAndText`, `hostilePagesStayLinear` |
 | input | class IDs `[A-Za-z0-9_-]{1,64}` at the decoder and the builder; sign-in page = `type=password` in any quoting, case and spacing; stored values re-checked (§3) |
 | S15, S16 | only `SchoolSnapshot` fields leave the decoder (`onlyWhatTheSnapshotNamesIsKept`); nothing logged; errors carry no data |

@@ -37,7 +37,8 @@ Orchestrator: Opus 5.6, from 2027-01-02 Fable 5.2 (owner's model change).
 - **Share by code does not work yet:** the share Worker is not deployed (`/v1/share` answers 404).
 - **Translations** of all new texts are `needs_review`; only Slovak was read by the orchestrator.
 - **Help pages:** pictures only in Slovak and Czech. **Privacy policy:** draft, three placeholders, not published.
-- **USOS (Poland), Bakaláři, Škola OnLine, IS/STAG, Ukrainian systems:** researched, not built.
+- **Bakaláři (public timetable, Czech schools):** core and iPhone screens built 2027-01-02 (`SCHOOL_SYNC_BAKALARI.md` §4a), not yet run on a phone or a real school.
+- **USOS (Poland), Škola OnLine, IS/STAG, Ukrainian systems:** researched, not built.
 - Open risks: RISKS #155–#164.
 
 ## Decisions needed

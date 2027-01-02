@@ -106,7 +106,7 @@ public struct BakalariSchool: Codable, Hashable, Sendable {
     }
 
     /// A DNS name of at least two labels, or a public IPv4 address in plain form; never "localhost", a local-network name (.local,
-    /// .lan, .internal, .home.arpa), a private, loopback or link-local address, or octets with a leading zero (read as octal by some
+    /// .lan, .internal, .localdomain, home.arpa and below it), a private, loopback or link-local address, or octets with a leading zero (read as octal by some
     /// resolvers). A name that *resolves* to a private address cannot be seen here: the transport refuses it (spec §5a).
     /// (A finder answer must not make the phone talk to the user's own network.)
     static func isPublicHost(_ host: String) -> Bool {
@@ -116,7 +116,8 @@ public struct BakalariSchool: Codable, Hashable, Sendable {
                 && label.first != "-" && label.last != "-"
         }) else { return false }
         guard labels.last!.allSatisfy(\.isNumber) else {
-            return ![".localhost", ".local", ".lan", ".internal", ".home.arpa"].contains(where: host.hasSuffix)
+            return host != "home.arpa"
+                && ![".localhost", ".local", ".lan", ".internal", ".home.arpa", ".localdomain"].contains(where: host.hasSuffix)
         }
         guard !labels.contains(where: { $0.count > 1 && $0.hasPrefix("0") }) else { return false }
         let octets = labels.compactMap { Int($0) }
@@ -212,6 +213,16 @@ public struct BakalariRequest: Hashable, Sendable, CustomStringConvertible {
         case 408, 429, 500..<600: return .failure(.unreachable)
         default: return .failure(.unreadable)
         }
+    }
+
+    /// The largest answer this request may have (the transport stops receiving there): 2 MB from the finder, 4 MB a page.
+    public var maxBytes: Int { school == nil ? BakalariFinder.maxBytes : BakalariPage.maxBytes }
+
+    /// The GET to a redirect target that `outcome` allowed (`.redirect`): the same headers, only inside the same school folder or
+    /// the finder, else `nil`. The only way a transport gets a second request from an answer (S3, S4).
+    public func following(_ target: URL) -> BakalariRequest? {
+        guard school?.owns(target) ?? BakalariFinder.owns(target) else { return nil }
+        return BakalariRequest(url: target, headers: headers, school: school)
     }
 
     /// Percent-encoding of a path segment: everything but RFC 3986 unreserved characters.

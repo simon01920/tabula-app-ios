@@ -12,6 +12,11 @@ public struct BakalariPage: Hashable, Sendable {
         public var id: String
         /// "3.A": what the connection is known by.
         public var name: String
+
+        public init(id: String, name: String) {
+            self.id = id
+            self.name = name
+        }
     }
 
     public var classes: [SchoolClass]

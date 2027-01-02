@@ -298,7 +298,8 @@ debug_screen = (ROOT / "App/Sources/Debug/DebugScreen.swift").read_text(encoding
 area_block = re.search(r"enum DebugArea[^{]*\{(.*?)\n\}", debug_screen, re.S)
 for rid in re.findall(r'case \w+ = "([^"]+)"', area_block.group(1) if area_block else ""):
     route_ids.append((rid, "App/Sources/Debug/DebugScreen.swift"))
-for name, enum in (("EduPageRoutes", "EduPageScenario"), ("MAISRoutes", "MAISScenario"), ("AISRoutes", "AISScenario")):
+for name, enum in (("EduPageRoutes", "EduPageScenario"), ("MAISRoutes", "MAISScenario"), ("AISRoutes", "AISScenario"),
+                   ("BakalariRoutes", "BakalariScenario")):
     scenario_routes = (ROOT / f"App/Sources/SchoolSync/{name}.swift").read_text(encoding="utf-8")
     scenario_block = re.search(r"enum " + enum + r"[^{]*\{(.*?)\n\}", scenario_routes, re.S)
     for rid in re.findall(r'case `?\w+`? = "([^"]+)"', scenario_block.group(1) if scenario_block else ""):
@@ -685,6 +686,22 @@ check(wires == ["App/Sources/SchoolSync/EduPageURLSessionWire.swift", "Packages/
                 "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/EduPageFixtureWire.swift",
                 "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/MAISFixtureWire.swift"],
       "S4: EduPage, MAIS and AIS requests leave only through EduPageURLSessionWire (and the DEBUG fixtures)", f"S4: unexpected EduPageWire types: {wires}")
+# Bakaláři (SCHOOL_SYNC_BAKALARI §5a S4): its own wire type sends only a BakalariRequest. Fails on any other conforming type
+# (extensions included), a protocol requirement other than send(BakalariRequest) (no URL, URLRequest or String address), and
+# Bakaláři code reaching the other transports.
+def uncommented(p):
+    return "\n".join(re.sub(r"//.*", "", ln) for ln in p.read_text(errors="ignore").splitlines())
+bk_wires = sorted(p.relative_to(ROOT).as_posix() for p in sources("*.swift") if p.is_file() and "/Tests/" not in p.as_posix()
+                  and re.search(r"\b(struct|class|actor|enum|extension)\s+[\w.]+\s*:\s*[^{]*\bBakalariWire\b", uncommented(p)))
+bk_body = re.search(r"protocol BakalariWire[^{]*\{(.*?)\n\}", uncommented(ROOT / "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/BakalariClient.swift"), re.S)
+bk_requirements = [ln.strip() for ln in (bk_body.group(1) if bk_body else "").splitlines() if ln.strip()]
+bk_bypass = sorted(f"{p.relative_to(ROOT).as_posix()}: {word}" for p in sources("Bakalari*.swift") if p.is_file() and "/Tests/" not in p.as_posix()
+                   for word in ("EduPageURLSessionWire", "HTTPSFetch", "EduPageClient", "URLSession.shared", ".data(from:", ".data(for:")
+                   if word in uncommented(p))
+check(bk_wires == ["App/Sources/SchoolSync/BakalariURLSessionWire.swift", "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/BakalariFixtureWire.swift"]
+      and bk_requirements == ["func send(_ request: BakalariRequest) async throws -> BakalariAnswer"] and not bk_bypass,
+      "S4: Bakaláři requests leave only through BakalariURLSessionWire (and the DEBUG fixture), which takes only a BakalariRequest",
+      f"S4: unexpected BakalariWire types {bk_wires}, requirements {bk_requirements} or other transports {bk_bypass}")
 
 # --- workflow ---------------------------------------------------------------------------------------------
 wf = yaml.safe_load((ROOT / ".github/workflows/ios.yml").read_text())

@@ -312,7 +312,7 @@ struct MAISAppTests {
         #expect(all.contains { $0.universityID == "dti" && !$0.hasPublicTimetable && $0.offerKey == "mais.offer.grades" })
         #expect(all.contains { $0.universityID == "tuke" && $0.hasPublicTimetable })
         #expect(!all.contains { $0.universityID == "vsbm" })   // neither a portal nor a sign-in page is known
-        #expect(CalendarLinkGuide.connectors(in: .cz).isEmpty)
+        #expect(CalendarLinkGuide.connectors(in: .cz).map(\.system) == [.bakalari])   // Czechia: only Bakaláři (schools)
         #expect(CalendarLinkGuide.connectors(in: .sk, matching: "dti").map(\.universityID) == ["dti"])
         #expect(all.first { $0.universityID == "aos" }?.offerKey == "mais.offer.timetable")
     }

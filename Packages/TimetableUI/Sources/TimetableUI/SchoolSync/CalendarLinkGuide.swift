@@ -68,8 +68,9 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
 
     /// A university Tabula connects to itself (no calendar link needed): listed by name beside the guides; its row opens that
     /// connection with the university chosen: MAIS, and AiS2 and UIS (one "AIS" connection, the student never picks the product).
+    /// Bakaláři is one row for every Czech school on it (the school is chosen in its own sheet).
     public struct Connector: Hashable, Sendable, Identifiable {
-        public enum System: String, Sendable { case mais, ais }
+        public enum System: String, Sendable { case mais, ais, bakalari }
         public let system: System
         /// The university's ID in its system's list (`MAISUniversity.id`, `AISUniversity.id`).
         public let universityID: String
@@ -82,6 +83,7 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
 
         /// What it offers, in one short line.
         public var offerKey: String {
+            if system == .bakalari { return "bakalari.offer" }
             if system == .ais { return AISUniversity.named(universityID)?.product == .uis ? "ais.offer.uis" : "ais.offer.ais2" }
             return hasPublicTimetable ? (hasSignIn ? "mais.offer.both" : "mais.offer.timetable") : "mais.offer.grades"
         }
@@ -100,8 +102,10 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
         let ais = AISUniversity.all.map {
             Connector(system: .ais, universityID: $0.id, name: $0.name, country: .sk, hasPublicTimetable: false, hasSignIn: true)
         }
-        return (mais + ais).filter { connector in
-            let text = fold(connector.name + (connector.system == .mais ? " MAIS" : " AIS"))
+        let bakalari = Connector(system: .bakalari, universityID: "", name: "Bakaláři", country: .cz, hasPublicTimetable: true, hasSignIn: false)
+        return (mais + ais + [bakalari]).filter { connector in
+            let system: [Connector.System: String] = [.mais: " MAIS", .ais: " AIS", .bakalari: " skola school"]
+            let text = fold(connector.name + (system[connector.system] ?? ""))
             return connector.country == country && words.allSatisfy { text.contains($0) }
         }
             .sorted { $0.name.compare($1.name, options: .caseInsensitive, locale: Locale(identifier: "sk")) == .orderedAscending }

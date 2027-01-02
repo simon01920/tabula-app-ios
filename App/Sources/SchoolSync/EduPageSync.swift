@@ -102,7 +102,7 @@ final class EduPageSync {
         guard CalendarLinkSync.result(of: model.apply(mutation)) == .applied else {
             return "share.preview.error.apply"
         }
-        guard await model.flushForSync() else { return "edupage.error.save" }
+        guard await model.flushForSync() else { return "edupage.error.flush" }
         // A sign-in in this sheet brings its name and password: kept only with "Stay signed in" (S10); without it an older saved
         // password goes. Change Class and the groups question bring none and leave the saved ones (and the stop of the automatic
         // sign-in) alone. The decisions: `EduPageConnection.connected`.
