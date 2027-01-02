@@ -94,6 +94,13 @@ struct RozkladTimetableTests {
                                   LocalizedText(key: "rozklad.notice.borrowedTimes", args: [.integer(1)]),
                                   LocalizedText(key: "rozklad.notice.leftOut", args: [.integer(1)])])
         #expect(RozkladTimetable.groupTexts(try RozkladDecodeTests.lessons()) == ["Збірна група КН-21, КН-22", "підгр. 1", "підгр. 2"])
+        // Texts equal up to case or leading zeros keep one order, whatever the Set gives.
+        var tied = try RozkladDecodeTests.lessons()
+        for (index, text) in ["підгр. 1", "Підгр. 1", "підгр. 01", "підгр. 2"].enumerated() where index < tied.lessons.count { tied.lessons[index].group = text }
+        for _ in 0..<100 {
+            tied.lessons.shuffle()
+            #expect(RozkladTimetable.groupTexts(tied).filter { $0.contains("гр. ") } == ["Підгр. 1", "підгр. 01", "підгр. 1", "підгр. 2"])
+        }
         // The user hides the other subgroup.
         let own = try Self.snapshot(try RozkladDecodeTests.lessons(), selection: .init(groupID: "-1021", groupName: "КН-21", hiddenGroups: ["підгр. 2"]))
         #expect(own.1.hidden == 2 && !own.0.timetable!.lessons.contains { $0.groups == "підгр. 2" })

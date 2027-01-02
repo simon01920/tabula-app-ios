@@ -129157,6 +129157,342 @@
         }
       }
     },
+    "optivum.address.field" : {
+      "comment" : "Optivum connect: label and header of the field for the address of the school's timetable page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa rozvrhu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresse des Plans"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan Address"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresse du planning"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az órarend címe"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割のアドレス"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adres planu"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa orarului"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa rozvrhu"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Адреса распореда"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa rasporeda"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Адреса розкладу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课表地址"
+          }
+        }
+      }
+    },
+    "optivum.address.footer" : {
+      "comment" : "Optivum connect: footer under the address field. Keep /plan/, index.html and https as written.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete stránku s rozvrhem své školy v Safari a zkopírujte její adresu z řádku s adresou (často končí na /plan/ nebo index.html). Fungují jen zabezpečené adresy (https)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne die Stundenplanseite deiner Schule in Safari und kopiere ihre Adresse aus der Adressleiste (sie endet oft auf /plan/ oder index.html). Nur sichere Adressen (https) funktionieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open your school's timetable page in Safari and copy its address from the address bar (it often ends in /plan/ or index.html). Only secure (https) addresses work."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez la page d’emploi du temps de votre école dans Safari et copiez son adresse depuis la barre d’adresse (elle se termine souvent par /plan/ ou index.html). Seules les adresses sécurisées (https) fonctionnent."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg az iskolád órarendoldalát a Safariban, és másold ki a címét a címsorból (gyakran /plan/ vagy index.html a vége). Csak biztonságos (https) címek működnek."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割ページを Safari で開き、アドレスバーからアドレスをコピーしてください（多くは /plan/ または index.html で終わります）。安全な（https）アドレスのみ使用できます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz stronę z planem lekcji swojej szkoły w Safari i skopiuj jej adres z paska adresu (często kończy się na /plan/ lub index.html). Działają tylko bezpieczne adresy (https)."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide pagina cu orarul școlii tale în Safari și copiază adresa din bara de adrese (deseori se termină cu /plan/ sau index.html). Funcționează doar adresele securizate (https)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte stránku s rozvrhom svojej školy v Safari a skopírujte jej adresu z riadka s adresou (často končí na /plan/ alebo index.html). Fungujú len zabezpečené adresy (https)."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите страницу са распоредом своје школе у Safari-ју и копирајте њену адресу из траке за адресу (често се завршава са /plan/ или index.html). Раде само безбедне адресе (https)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite stranicu sa rasporedom svoje škole u Safari-ju i kopirajte njenu adresu iz trake za adresu (često se završava sa /plan/ ili index.html). Rade samo bezbedne adrese (https)."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте сторінку з розкладом своєї школи в Safari і скопіюйте її адресу з адресного рядка (часто вона закінчується на /plan/ або index.html). Працюють лише захищені адреси (https)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在 Safari 中打开你学校的课表页面，并从地址栏复制其地址（通常以 /plan/ 或 index.html 结尾）。只支持安全的（https）地址。"
+          }
+        }
+      }
+    },
+    "optivum.address.prompt" : {
+      "comment" : "Optivum connect: example in the empty address field. An invented address: keep it unchanged in every language.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "school.example/plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "school.example/plan"
+          }
+        }
+      }
+    },
+    "optivum.eduPage.message" : {
+      "comment" : "Optivum connect: text under \"This School Uses EduPage\"; a button below opens the EduPage connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato adresa patří EduPage. Propojte se raději s EduPage: Tabula tak dostane i změny, které škola zadá."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Adresse gehört zu EduPage. Verbinde dich stattdessen mit EduPage: Dann erhält Tabula auch die Änderungen der Schule."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This address belongs to EduPage. Connect with EduPage instead: Tabula then also gets the school's changes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette adresse appartient à EduPage. Connectez-vous plutôt avec EduPage : Tabula reçoit alors aussi les changements de l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a cím az EduPage-hez tartozik. Kapcsolódj inkább az EduPage-en keresztül: így a Tabula az iskola változásait is megkapja."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このアドレスは EduPage のものです。代わりに EduPage と連携してください。そうすると、学校による変更も Tabula に届きます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten adres należy do EduPage. Połącz się zamiast tego z EduPage: wtedy Tabula otrzyma też zmiany wprowadzane przez szkołę."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această adresă aparține EduPage. Conectează-te mai bine prin EduPage: astfel Tabula primește și modificările școlii."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto adresa patrí EduPage. Prepojte sa radšej s EduPage: Tabula tak dostane aj zmeny, ktoré škola zadá."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ова адреса припада EduPage-у. Радије се повежите преко EduPage-а: тада Tabula добија и измене школе."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova adresa pripada EduPage-u. Radije se povežite preko EduPage-a: tada Tabula dobija i izmene škole."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця адреса належить EduPage. Краще підключіться через EduPage: тоді Tabula отримуватиме й зміни від школи."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此地址属于 EduPage。请改为通过 EduPage 连接：这样 Tabula 也能收到学校的变更。"
+          }
+        }
+      }
+    },
     "optivum.error.certificate" : {
       "comment" : "Optivum: the TLS certificate of the school's website failed the system check.",
       "extractionState" : "manual",
@@ -129405,6 +129741,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "学校课表目前没有任何课程，这常发生在两个课表版本之间。请稍后重试；你的课程保持不变。"
+          }
+        }
+      }
+    },
+    "optivum.error.flush" : {
+      "comment" : "Optivum connect: the database could not be written to the device.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla uložit rozvrh v tomto zařízení a propojení se nevytvořilo. Uvolněte místo v úložišti a zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula konnte den Stundenplan auf diesem Gerät nicht speichern, und die Verbindung wurde nicht hergestellt. Gib etwas Speicherplatz frei und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not save the timetable on this device, and the connection was not made. Free up some storage, then try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a pas pu enregistrer l’emploi du temps sur cet appareil, et la connexion n’a pas été créée. Libérez de l’espace, puis réessayez."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem tudta menteni az órarendet ezen az eszközön, és a kapcsolat nem jött létre. Szabadíts fel egy kis tárhelyet, majd próbáld újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula はこのデバイスに時間割を保存できず、接続は作成されませんでした。空き容量を増やしてから、もう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie mogła zapisać planu na tym urządzeniu i połączenie nie zostało utworzone. Zwolnij trochę miejsca i spróbuj ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu a putut salva orarul pe acest dispozitiv, iar conexiunea nu a fost creată. Eliberează puțin spațiu, apoi încearcă din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla uložiť rozvrh v tomto zariadení a prepojenie sa nevytvorilo. Uvoľnite miesto v úložisku a skúste to znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није могла да сачува распоред на овом уређају и веза није направљена. Ослободите мало простора, па покушајте поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije mogla da sačuva raspored na ovom uređaju i veza nije napravljena. Oslobodite malo prostora, pa pokušajte ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не вдалося зберегти розклад на цьому пристрої, тож підключення не створено. Звільніть трохи місця й спробуйте ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 无法在此设备上保存课表，连接未建立。请释放一些存储空间后重试。"
           }
         }
       }
@@ -129997,6 +130417,90 @@
         }
       }
     },
+    "optivum.error.save" : {
+      "comment" : "Optivum connect: the lessons were added but the connection file could not be written.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh byl přidán, ale Tabula zatím nedokázala uložit propojení v tomto zařízení. Aktualizuje dál a zkusí ho uložit znovu; pokud po restartu aplikace propojení chybí, vytvořte ho znovu v části Nastavení › Propojení se školou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Stundenplan wurde hinzugefügt, aber Tabula konnte die Verbindung auf diesem Gerät noch nicht speichern. Es aktualisiert weiter und versucht erneut zu speichern; fehlt die Verbindung nach einem Neustart der App, verbinde dich erneut in Einstellungen › Schulverbindung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timetable was added, but Tabula could not save the connection on this device yet. It keeps updating and tries to save again; if the connection is gone after the app restarts, connect again in Settings › School Connection."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps a été ajouté, mais Tabula n’a pas encore pu enregistrer la connexion sur cet appareil. Il continue les mises à jour et réessaie d’enregistrer ; si la connexion a disparu après le redémarrage de l’app, reconnectez-vous dans Réglages › Connexion à l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az órarend bekerült, de a Tabula még nem tudta menteni a kapcsolatot ezen az eszközön. Továbbra is frissít, és újra megpróbálja menteni; ha az alkalmazás újraindítása után nincs meg a kapcsolat, kapcsolódj újra itt: Beállítások › Iskolai kapcsolat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割は追加されましたが、Tabula はこのデバイスにまだ接続を保存できていません。更新は続き、もう一度保存を試みます。アプリの再起動後に接続がなくなっていたら、設定 › 学校との連携でもう一度接続してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan został dodany, ale Tabula nie mogła jeszcze zapisać połączenia na tym urządzeniu. Nadal go aktualizuje i spróbuje zapisać ponownie; jeśli po ponownym uruchomieniu aplikacji połączenia nie ma, połącz się ponownie w Ustawienia › Połączenie ze szkołą."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul a fost adăugat, dar Tabula nu a putut salva încă conexiunea pe acest dispozitiv. Continuă actualizările și încearcă din nou să o salveze; dacă după repornirea aplicației conexiunea lipsește, conectează-te din nou în Setări › Conexiune cu școala."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh bol pridaný, ale Tabula zatiaľ nedokázala uložiť prepojenie v tomto zariadení. Aktualizuje ďalej a skúsi ho uložiť znova; ak po reštarte aplikácie prepojenie chýba, vytvorte ho znova v časti Nastavenia › Prepojenie so školou."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред је додат, али Tabula још није могла да сачува везу на овом уређају. Наставља да ажурира и поново покушава да сачува; ако веза нестане после поновног покретања апликације, поново се повежите у Подешавања › Веза са школом."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored je dodat, ali Tabula još nije mogla da sačuva vezu na ovom uređaju. Nastavlja da ažurira i ponovo pokušava da sačuva; ako veza nestane posle ponovnog pokretanja aplikacije, ponovo se povežite u Podešavanja › Veza sa školom."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад додано, але Tabula поки що не вдалося зберегти підключення на цьому пристрої. Оновлення тривають, і Tabula спробує зберегти його ще раз; якщо після перезапуску застосунку підключення немає, підключіться знову в Параметри › Підключення до закладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课表已添加，但 Tabula 暂时无法在此设备上保存连接。它会继续更新并再次尝试保存；如果 App 重新启动后连接不见了，请在“设置 › 学校连接”中重新连接。"
+          }
+        }
+      }
+    },
     "optivum.error.tooLarge" : {
       "comment" : "Optivum: the page is over a size, row or cell limit.",
       "extractionState" : "manual",
@@ -130249,6 +130753,594 @@
         }
       }
     },
+    "optivum.groups.answerAll" : {
+      "comment" : "Optivum groups page footer while a divided subject has no answer yet (None counts as an answer).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chcete-li pokračovat, vyberte odpověď u každého předmětu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wähle für jedes Fach eine Antwort, um fortzufahren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose an answer for every subject to continue."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez une réponse pour chaque matière pour continuer."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A folytatáshoz minden tantárgynál válassz egy választ."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "続けるには、すべての教科で回答を選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aby kontynuować, wybierz odpowiedź dla każdego przedmiotu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pentru a continua, alege un răspuns la fiecare materie."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ak chcete pokračovať, vyberte odpoveď pri každom predmete."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Да бисте наставили, изаберите одговор за сваки предмет."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da biste nastavili, izaberite odgovor za svaki predmet."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Щоб продовжити, виберіть відповідь для кожного предмета."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请为每门课程选择一个答案后继续。"
+          }
+        }
+      }
+    },
+    "optivum.groupsQuestion.title" : {
+      "comment" : "Optivum connection page: header of the question shown when the plan's groups changed (nothing was written).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vyberte své skupiny znovu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wähle deine Gruppen erneut"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Your Groups Again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez à nouveau vos groupes"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Válaszd ki újra a csoportjaidat"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "グループを選び直してください"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybierz ponownie swoje grupy"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alege din nou grupele"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vyberte svoje skupiny znova"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поново изаберите своје групе"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ponovo izaberite svoje grupe"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Виберіть свої групи знову"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重新选择你的分组"
+          }
+        }
+      }
+    },
+    "optivum.howItWorks.privacy" : {
+      "comment" : "Optivum How It Works: what is sent and kept.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nepotřebujete účet ani heslo. Tabula se obrací jen na web vaší školy, neposílá žádné jméno ani identifikátor a to, co načte, uchovává v tomto zařízení."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du brauchst kein Konto und kein Passwort. Tabula fragt nur die Website deiner Schule, sendet keinen Namen und keine Kennung und speichert das Gelesene auf diesem Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account or password is needed. Tabula asks only your school's own website, sends no name or identifier, and keeps what it reads on this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun compte ni mot de passe n’est nécessaire. Tabula interroge uniquement le site de votre école, n’envoie aucun nom ni identifiant et conserve ce qu’il lit sur cet appareil."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nincs szükség fiókra vagy jelszóra. A Tabula csak az iskolád saját honlapját kérdezi, nem küld nevet vagy azonosítót, és amit beolvas, ezen az eszközön tárolja."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アカウントやパスワードは不要です。Tabula は学校のウェブサイトにのみ問い合わせ、名前や識別子は送信せず、読み込んだ内容はこのデバイスに保存します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie potrzebujesz konta ani hasła. Tabula łączy się tylko ze stroną Twojej szkoły, nie wysyła żadnego imienia ani identyfikatora, a to, co odczyta, przechowuje na tym urządzeniu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu ai nevoie de cont sau parolă. Tabula întreabă doar site-ul școlii tale, nu trimite niciun nume sau identificator și păstrează pe acest dispozitiv ce citește."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nepotrebujete účet ani heslo. Tabula sa obracia len na web vašej školy, neposiela žiadne meno ani identifikátor a to, čo načíta, uchováva v tomto zariadení."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Није потребан налог ни лозинка. Tabula пита само сајт ваше школе, не шаље никакво име ни идентификатор и оно што прочита чува на овом уређају."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nije potreban nalog ni lozinka. Tabula pita samo sajt vaše škole, ne šalje nikakvo ime ni identifikator i ono što pročita čuva na ovom uređaju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Обліковий запис чи пароль не потрібні. Tabula звертається лише до сайту вашої школи, не надсилає жодного імені чи ідентифікатора і зберігає прочитане на цьому пристрої."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无需账户或密码。Tabula 只访问你学校自己的网站，不发送任何姓名或标识符，读取的内容保存在此设备上。"
+          }
+        }
+      }
+    },
+    "optivum.howItWorks.where" : {
+      "comment" : "Optivum How It Works: where the data comes from. Keep \"Plan lekcji Optivum\" (the program's Polish name).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čte rozvrh, který vaše škola zveřejňuje na svém webu programem Plan lekcji Optivum: seznam tříd a týdenní rozvrh vaší třídy. Suplování na těchto stránkách není."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula liest den Stundenplan, den deine Schule mit Plan lekcji Optivum auf ihrer Website veröffentlicht: die Liste der Klassen und den Wochenplan deiner Klasse. Vertretungen stehen nicht auf diesen Seiten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula reads the timetable your school publishes on its website with Plan lekcji Optivum: the list of classes and your class's weekly plan. Substitutions are not on these pages."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula lit l’emploi du temps que votre école publie sur son site avec Plan lekcji Optivum : la liste des classes et le planning hebdomadaire de votre classe. Les remplacements ne figurent pas sur ces pages."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula azt az órarendet olvassa be, amelyet az iskolád a Plan lekcji Optivum programmal tesz közzé a honlapján: az osztályok listáját és az osztályod heti órarendjét. A helyettesítések nincsenek ezeken az oldalakon."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は、学校が Plan lekcji Optivum を使ってウェブサイトに公開している時間割（クラスの一覧と、あなたのクラスの週の時間割）を読み込みます。代講の情報はこれらのページにはありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula odczytuje plan lekcji, który Twoja szkoła publikuje na swojej stronie za pomocą programu Plan lekcji Optivum: listę oddziałów i tygodniowy plan Twojej klasy. Zastępstw na tych stronach nie ma."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula citește orarul pe care școala ta îl publică pe site cu Plan lekcji Optivum: lista claselor și orarul săptămânal al clasei tale. Suplinirile nu apar pe aceste pagini."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula číta rozvrh, ktorý vaša škola zverejňuje na svojom webe programom Plan lekcji Optivum: zoznam tried a týždenný rozvrh vašej triedy. Suplovania na týchto stránkach nie sú."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula чита распоред који ваша школа објављује на свом сајту програмом Plan lekcji Optivum: списак одељења и недељни распоред вашег одељења. Замене нису на овим страницама."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čita raspored koji vaša škola objavljuje na svom sajtu programom Plan lekcji Optivum: spisak odeljenja i nedeljni raspored vašeg odeljenja. Zamene nisu na ovim stranicama."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula читає розклад, який ваша школа публікує на своєму сайті програмою Plan lekcji Optivum: список класів і тижневий розклад вашого класу. Замін на цих сторінках немає."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 读取你的学校用 Plan lekcji Optivum 在其网站上发布的课表：班级列表和你所在班级的每周课表。这些页面上没有代课信息。"
+          }
+        }
+      }
+    },
+    "optivum.import.connected.message" : {
+      "comment" : "Import screen: message with an existing Optivum connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula uchovává jedno propojení s Optivum. Jinou třídu vyberete nebo propojení odstraníte v části Nastavení › Propojení se školou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula behält eine Optivum-Verbindung. Eine andere Klasse wählst du oder die Verbindung entfernst du unter Einstellungen › Schulverbindung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula keeps one Optivum connection. Choose another class or remove the connection in Settings › School Connection."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula conserve une seule connexion Optivum. Choisissez une autre classe ou supprimez la connexion dans Réglages › Connexion à l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula egy Optivum-kapcsolatot tart meg. Másik osztályt választani vagy a kapcsolatot eltávolítani itt tudsz: Beállítások › Iskolai kapcsolat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula が保持する Optivum との接続は1つです。別のクラスを選ぶか接続を削除するには、設定 › 学校との連携を開いてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula przechowuje jedno połączenie z Optivum. Aby wybrać inną klasę lub usunąć połączenie, przejdź do: Ustawienia › Połączenie ze szkołą."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula păstrează o singură conexiune Optivum. Alegi altă clasă sau elimini conexiunea în Setări › Conexiune cu școala."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula uchováva jedno prepojenie s Optivum. Inú triedu si vyberiete alebo prepojenie odstránite v časti Nastavenia › Prepojenie so školou."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula чува једну везу са Optivum-ом. Друго одељење бирате или везу уклањате у Подешавања › Веза са школом."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čuva jednu vezu sa Optivum-om. Drugo odeljenje birate ili vezu uklanjate u Podešavanja › Veza sa školom."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula зберігає одне підключення до Optivum. Вибрати інший клас або видалити підключення можна в Параметри › Підключення до закладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 只保留一个 Optivum 连接。要选择其他班级或移除连接，请前往“设置 › 学校连接”。"
+          }
+        }
+      }
+    },
+    "optivum.import.connected.title" : {
+      "comment" : "Import screen: Optivum tapped while a connection exists.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Už propojeno s rozvrhem Optivum"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bereits mit einem Optivum-Plan verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already Connected to an Optivum Plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déjà connecté à un planning Optivum"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Már kapcsolódva egy Optivum-órarendhez"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "すでに Optivum の時間割と連携しています"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Już połączono z planem Optivum"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deja conectat la un orar Optivum"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Už prepojené s rozvrhom Optivum"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Већ сте повезани са Optivum распоредом"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Već ste povezani sa Optivum rasporedom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад Optivum уже підключено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已连接到 Optivum 课表"
+          }
+        }
+      }
+    },
+    "optivum.name" : {
+      "comment" : "Optivum (VULCAN's timetable program, Polish schools): section and screen title. Keep the name as it is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optivum"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum"
+          }
+        }
+      }
+    },
     "optivum.notAffiliated" : {
       "comment" : "Optivum: shown once where the connection is made. Keep \"VULCAN\" in capitals and \"Optivum\".",
       "extractionState" : "manual",
@@ -130329,6 +131421,174 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tabula 与 Optivum 的开发商 VULCAN 没有任何关联。"
+          }
+        }
+      }
+    },
+    "optivum.offer" : {
+      "comment" : "Find Your School › Poland: one line under the Optivum row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veřejné rozvrhy polských škol, bez přihlášení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffentliche Stundenpläne polnischer Schulen, ohne Anmeldung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public timetables of Polish schools, no sign-in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Emplois du temps publics des écoles polonaises, sans connexion"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lengyel iskolák nyilvános órarendjei, bejelentkezés nélkül"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ポーランドの学校の公開時間割（サインイン不要）"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publiczne plany lekcji polskich szkół, bez logowania"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orare publice ale școlilor poloneze, fără autentificare"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verejné rozvrhy poľských škôl, bez prihlásenia"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Јавни распореди пољских школа, без пријављивања"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Javni rasporedi poljskih škola, bez prijavljivanja"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Публічні розклади польських шкіл, без входу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "波兰学校的公开课表，无需登录"
+          }
+        }
+      }
+    },
+    "optivum.preview.footer" : {
+      "comment" : "Optivum preview: footer under the summary.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula aktualizuje tento rozvrh z rozvrhu školy při otevření aplikace. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula aktualisiert diesen Stundenplan aus dem Plan der Schule, wenn du die App öffnest. Deine Notizen, Hausaufgaben und Anwesenheiten bleiben, und eine gelöschte Stunde bleibt gelöscht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula updates this timetable from the school's plan when you open the app. Your notes, homework and attendance stay, and a lesson you delete stays deleted."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula met à jour cet emploi du temps depuis le planning de l’école quand vous ouvrez l’app. Vos notes, devoirs et présences restent, et un cours supprimé reste supprimé."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula az alkalmazás megnyitásakor frissíti ezt az órarendet az iskola órarendjéből. A jegyzeteid, a házi feladataid és a jelenléted megmaradnak, a törölt óra pedig törölve marad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリを開くと、Tabula はこの時間割を学校の時間割から更新します。メモ、宿題、出欠はそのまま残り、削除した授業は削除されたままです。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula aktualizuje ten plan z planu szkoły przy otwarciu aplikacji. Twoje notatki, zadania domowe i frekwencja zostają, a usunięta lekcja pozostaje usunięta."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula actualizează acest orar din orarul școlii când deschizi aplicația. Notițele, temele și prezența rămân, iar o oră ștearsă rămâne ștearsă."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula aktualizuje tento rozvrh z rozvrhu školy pri otvorení aplikácie. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ажурира овај распоред из распореда школе када отворите апликацију. Ваше белешке, домаћи задаци и присуство остају, а обрисан час остаје обрисан."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ažurira ovaj raspored iz rasporeda škole kada otvorite aplikaciju. Vaše beleške, domaći zadaci i prisustvo ostaju, a obrisan čas ostaje obrisan."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula оновлює цей розклад із розкладу школи, коли ви відкриваєте застосунок. Ваші нотатки, домашні завдання та відвідуваність залишаються, а видалений урок залишається видаленим."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开 App 时，Tabula 会根据学校的课表更新此课表。你的笔记、作业和出勤记录会保留，删除的课程保持删除。"
           }
         }
       }
@@ -131005,6 +132265,90 @@
         }
       }
     },
+    "optivum.preview.startsLater" : {
+      "comment" : "Optivum preview and connection page: the plan's \"valid from\" date (%@, formatted by the app) is after today; its lessons are shown from now anyway.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento rozvrh platí od %@. Tabula ho zobrazuje už nyní."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Plan beginnt am %@. Tabula zeigt ihn schon jetzt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This plan starts on %@. Tabula shows it from now."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce planning commence le %@. Tabula l’affiche dès maintenant."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ennek az órarendnek a kezdete: %@. A Tabula már most ezt mutatja."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この時間割は %@ から始まります。Tabula では今から表示しています。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten plan obowiązuje od %@. Tabula pokazuje go już teraz."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest orar începe pe %@. Tabula îl afișează de acum."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento rozvrh platí od %@. Tabula ho zobrazuje už teraz."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај распоред почиње %@. Tabula га приказује већ сада."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj raspored počinje %@. Tabula ga prikazuje već sada."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цей розклад починається %@. Tabula показує його вже зараз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此课表从 %@ 开始。Tabula 从现在起显示它。"
+          }
+        }
+      }
+    },
     "optivum.preview.validFrom" : {
       "comment" : "Optivum preview: the plan's own \"valid from\" date, formatted by the app (%@ = date). It can be wrong; it is only shown.",
       "extractionState" : "manual",
@@ -131085,6 +132429,1266 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "课表显示其自 %@ 起生效。"
+          }
+        }
+      }
+    },
+    "optivum.problem.notApplied" : {
+      "comment" : "Optivum: the plan was read but the change could not be saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy se nepodařilo uložit do vašeho rozvrhu. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Plan der Schule konnte nicht in deinen Stundenplan übernommen werden. Nichts wurde geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's plan could not be saved into your timetable. Nothing was changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le planning de l’école n’a pas pu être enregistré dans votre emploi du temps. Rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola órarendjét nem sikerült menteni az órarendedbe. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割をあなたの時間割に保存できませんでした。何も変更されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się zapisać planu szkoły w Twoim planie lekcji. Nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul școlii nu a putut fi salvat în orarul tău. Nu s-a schimbat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy sa nepodarilo uložiť do vášho rozvrhu. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред школе није могао да се сачува у ваш распоред. Ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored škole nije mogao da se sačuva u vaš raspored. Ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдалося зберегти розклад школи у вашому розкладі. Нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法将学校的课表保存到你的课表中。未做任何更改。"
+          }
+        }
+      }
+    },
+    "optivum.problem.title.eduPage" : {
+      "comment" : "Heading of the page shown when the typed address is an EduPage school's.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato škola používá EduPage"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Schule nutzt EduPage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This School Uses EduPage"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette école utilise EduPage"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az iskola az EduPage-et használja"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この学校は EduPage を使っています"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta szkoła korzysta z EduPage"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această școală folosește EduPage"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto škola používa EduPage"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ова школа користи EduPage"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova škola koristi EduPage"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця школа використовує EduPage"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这所学校使用 EduPage"
+          }
+        }
+      }
+    },
+    "optivum.problem.title.notOptivum" : {
+      "comment" : "Heading of the page shown when the address is a web page but not a timetable made with Optivum.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nejde o rozvrh Optivum"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein Optivum-Plan"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not an Optivum Plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas un planning Optivum"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez nem Optivum-órarend"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum の時間割ではありません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To nie jest plan Optivum"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu este un orar Optivum"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie je to rozvrh Optivum"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ово није Optivum распоред"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovo nije Optivum raspored"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Це не розклад Optivum"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不是 Optivum 课表"
+          }
+        }
+      }
+    },
+    "optivum.problem.title.notPublished" : {
+      "comment" : "Heading of the page shown when there is no Optivum plan at the address (404, or no classes).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na této adrese není rozvrh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein Plan unter dieser Adresse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Plan at This Address"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun planning à cette adresse"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ezen a címen nincs órarend"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このアドレスに時間割がありません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pod tym adresem nie ma planu"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niciun orar la această adresă"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na tejto adrese nie je rozvrh"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "На овој адреси нема распореда"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na ovoj adresi nema rasporeda"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "За цією адресою немає розкладу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此地址没有课表"
+          }
+        }
+      }
+    },
+    "optivum.problem.title.notSecure" : {
+      "comment" : "Heading of the page shown when the plan's address is http, not https.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa není zabezpečená"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine sichere Adresse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not a Secure Address"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresse non sécurisée"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A cím nem biztonságos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "安全なアドレスではありません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adres nie jest bezpieczny"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa nu este securizată"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa nie je zabezpečená"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Адреса није безбедна"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa nije bezbedna"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Незахищена адреса"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "地址不安全"
+          }
+        }
+      }
+    },
+    "optivum.problem.title.tooLarge" : {
+      "comment" : "Heading of the page shown when the plan's page is larger than allowed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Příliš velké na načtení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zu groß zum Lesen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too Large to Read"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trop volumineux à lire"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Túl nagy a beolvasáshoz"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大きすぎて読み込めません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za duże do odczytania"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prea mare pentru a fi citit"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Príliš veľké na načítanie"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Превелико за читање"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preveliko za čitanje"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Завеликий для читання"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "太大，无法读取"
+          }
+        }
+      }
+    },
+    "optivum.question.footer" : {
+      "comment" : "Optivum connection page: footer of the class or groups question.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy se změnil tak, že rozhodnout můžete jen vy. Nic se nezměnilo; automatické aktualizace čekají na váš výběr."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Plan der Schule hat sich so geändert, dass nur du entscheiden kannst. Nichts wurde geändert; automatische Aktualisierungen warten auf deine Wahl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's plan changed in a way only you can answer. Nothing was changed; automatic updates wait for your choice."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le planning de l’école a changé d’une manière que vous seul pouvez trancher. Rien n’a été modifié ; les mises à jour automatiques attendent votre choix."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola órarendje úgy változott, hogy csak te tudsz dönteni. Semmi sem változott; az automatikus frissítések a választásodra várnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割が、あなたにしか判断できない形で変わりました。何も変更されていません。自動更新はあなたの選択を待っています。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan szkoły zmienił się w sposób, o którym musisz zdecydować Ty. Nic nie zostało zmienione; automatyczne aktualizacje czekają na Twój wybór."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul școlii s-a schimbat într-un fel pe care doar tu îl poți decide. Nu s-a schimbat nimic; actualizările automate așteaptă alegerea ta."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy sa zmenil tak, že rozhodnúť môžete len vy. Nič sa nezmenilo; automatické aktualizácie čakajú na váš výber."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред школе се променио тако да само ви можете да одлучите. Ништа није промењено; аутоматска ажурирања чекају ваш избор."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored škole se promenio tako da samo vi možete da odlučite. Ništa nije promenjeno; automatska ažuriranja čekaju vaš izbor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад школи змінився так, що вирішити можете лише ви. Нічого не змінено; автоматичні оновлення чекають на ваш вибір."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校的课表发生了只有你才能决定的变化。未做任何更改；自动更新会等待你的选择。"
+          }
+        }
+      }
+    },
+    "optivum.remove.delete" : {
+      "comment" : "Optivum Remove Connection: destructive button that also deletes the lessons that came from the plan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Smazat hodiny z rozvrhu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stunden aus dem Plan löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Lessons from the Plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer les cours du planning"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az órarend óráinak törlése"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割からの授業を削除"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuń lekcje z planu"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Șterge orele din orar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vymazať hodiny z rozvrhu"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Обриши часове из распореда"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obriši časove iz rasporeda"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видалити уроки з розкладу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "删除来自课表的课程"
+          }
+        }
+      }
+    },
+    "optivum.remove.message" : {
+      "comment" : "Optivum: message of the Remove Connection choice (Keep Lessons / Delete).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hodiny z rozvrhu školy mohou zůstat jako vaše vlastní, bez dalších aktualizací, nebo se mohou smazat. Co jste přidali sami, zůstane."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Stunden aus dem Plan der Schule können als deine eigenen bleiben, ohne weitere Aktualisierung, oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The lessons from the school's plan can stay as your own, no longer updated, or be deleted. What you added yourself stays."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les cours du planning de l’école peuvent rester comme les vôtres, sans mises à jour, ou être supprimés. Ce que vous avez ajouté vous-même reste."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola órarendjéből kapott órák megmaradhatnak a sajátjaidként, további frissítés nélkül, vagy törölhetők. Amit te adtál hozzá, megmarad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割からの授業は、更新されないあなた自身の授業として残すか、削除できます。自分で追加したものは残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lekcje z planu szkoły mogą zostać jako Twoje własne, bez dalszych aktualizacji, albo zostać usunięte. To, co dodajesz samodzielnie, zostaje."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orele din orarul școlii pot rămâne ca ale tale, fără actualizări, sau pot fi șterse. Ce ai adăugat tu rămâne."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hodiny z rozvrhu školy môžu zostať ako vaše vlastné, bez ďalších aktualizácií, alebo sa môžu vymazať. Čo ste pridali sami, zostane."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Часови из распореда школе могу да остану као ваши, без даљих ажурирања, или да се обришу. Оно што сте сами додали остаје."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Časovi iz rasporeda škole mogu da ostanu kao vaši, bez daljih ažuriranja, ili da se obrišu. Ono što ste sami dodali ostaje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уроки з розкладу школи можуть залишитися вашими, без подальших оновлень, або бути видалені. Те, що ви додали самі, залишиться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "来自学校课表的课程可以保留为你自己的课程（不再更新），也可以删除。你自己添加的内容会保留。"
+          }
+        }
+      }
+    },
+    "optivum.remove.title" : {
+      "comment" : "Optivum: title of the Remove Connection choice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstranit propojení s Optivum?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Optivum-Verbindung entfernen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the Optivum connection?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer la connexion Optivum ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eltávolítod az Optivum-kapcsolatot?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum との連携を削除しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usunąć połączenie z Optivum?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimini conexiunea Optivum?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstrániť prepojenie s Optivum?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уклонити везу са Optivum-ом?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukloniti vezu sa Optivum-om?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видалити підключення до Optivum?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "要移除 Optivum 连接吗？"
+          }
+        }
+      }
+    },
+    "optivum.settings.connect" : {
+      "comment" : "Settings › School Connection: button that opens the Optivum connect sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Propojit s rozvrhem Optivum"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit einem Optivum-Plan verbinden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect to an Optivum Plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se connecter à un planning Optivum"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kapcsolódás Optivum-órarendhez"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optivum の時間割と連携"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Połącz z planem Optivum"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectează-te la un orar Optivum"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prepojiť s rozvrhom Optivum"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Повежите се са Optivum распоредом"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Povežite se sa Optivum rasporedom"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підключити розклад Optivum"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "连接 Optivum 课表"
+          }
+        }
+      }
+    },
+    "optivum.settings.empty.footer" : {
+      "comment" : "Settings › School Connection: footer of the Optivum section without a connection. Keep \"Plan lekcji Optivum\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pro polské školy, které zveřejňují rozvrh programem Plan lekcji Optivum: vložte adresu rozvrhu, jednou vyberte svou třídu a Tabula bude váš rozvrh aktualizovat. Bez přihlášení."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Für polnische Schulen, die ihren Stundenplan mit Plan lekcji Optivum veröffentlichen: Füge die Adresse des Plans ein und wähle einmal deine Klasse, dann hält Tabula deinen Stundenplan aktuell. Ohne Anmeldung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For Polish schools that publish their timetable with Plan lekcji Optivum: paste the plan's address and choose your class once, and Tabula keeps your timetable up to date. No sign-in."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pour les écoles polonaises qui publient leur emploi du temps avec Plan lekcji Optivum : collez l’adresse du planning et choisissez votre classe une fois, et Tabula tient votre emploi du temps à jour. Sans connexion."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olyan lengyel iskoláknak, amelyek a Plan lekcji Optivum programmal teszik közzé az órarendjüket: illeszd be az órarend címét, válaszd ki egyszer az osztályodat, és a Tabula naprakészen tartja az órarendedet. Bejelentkezés nélkül."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan lekcji Optivum で時間割を公開しているポーランドの学校向けです。時間割のアドレスを貼り付けてクラスを一度選ぶと、Tabula が時間割を最新の状態に保ちます。サインイン不要です。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dla polskich szkół, które publikują plan w programie Plan lekcji Optivum: wklej adres planu i raz wybierz swoją klasę, a Tabula będzie aktualizować Twój plan. Bez logowania."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pentru școlile poloneze care își publică orarul cu Plan lekcji Optivum: lipește adresa orarului și alege-ți clasa o dată, iar Tabula îți ține orarul la zi. Fără autentificare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pre poľské školy, ktoré zverejňujú rozvrh programom Plan lekcji Optivum: vložte adresu rozvrhu, raz vyberte svoju triedu a Tabula bude váš rozvrh aktualizovať. Bez prihlásenia."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "За пољске школе које објављују распоред програмом Plan lekcji Optivum: налепите адресу распореда и једном изаберите своје одељење, а Tabula ће ажурирати ваш распоред. Без пријављивања."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za poljske škole koje objavljuju raspored programom Plan lekcji Optivum: nalepite adresu rasporeda i jednom izaberite svoje odeljenje, a Tabula će ažurirati vaš raspored. Bez prijavljivanja."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для польських шкіл, які публікують розклад програмою Plan lekcji Optivum: вставте адресу розкладу й один раз виберіть свій клас, і Tabula оновлюватиме ваш розклад. Без входу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "适用于用 Plan lekcji Optivum 发布课表的波兰学校：粘贴课表地址并选择一次你的班级，Tabula 就会让你的课表保持最新。无需登录。"
+          }
+        }
+      }
+    },
+    "optivum.settings.footer" : {
+      "comment" : "Settings › School Connection › Optivum: footer under the connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula kontroluje rozvrh školy při otevření aplikace a občas i na pozadí. Vaše poznámky, domácí úkoly a docházka zůstávají."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula prüft den Plan der Schule, wenn du die App öffnest, und ab und zu im Hintergrund. Deine Notizen, Hausaufgaben und Anwesenheiten bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula checks the school's plan when you open the app, and now and then in the background. Your notes, homework and attendance stay."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula vérifie le planning de l’école quand vous ouvrez l’app, et de temps en temps en arrière-plan. Vos notes, devoirs et présences restent."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula az alkalmazás megnyitásakor, és időnként a háttérben is ellenőrzi az iskola órarendjét. A jegyzeteid, a házi feladataid és a jelenléted megmaradnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は、アプリを開いたときや、ときどきバックグラウンドで学校の時間割を確認します。メモ、宿題、出欠はそのまま残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula sprawdza plan szkoły przy otwarciu aplikacji, a od czasu do czasu także w tle. Twoje notatki, zadania domowe i frekwencja zostają."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula verifică orarul școlii când deschizi aplicația și, din când în când, în fundal. Notițele, temele și prezența rămân."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula kontroluje rozvrh školy pri otvorení aplikácie a občas aj na pozadí. Vaše poznámky, domáce úlohy a dochádzka zostávajú."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula проверава распоред школе када отворите апликацију и повремено у позадини. Ваше белешке, домаћи задаци и присуство остају."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula proverava raspored škole kada otvorite aplikaciju i povremeno u pozadini. Vaše beleške, domaći zadaci i prisustvo ostaju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula перевіряє розклад школи, коли ви відкриваєте застосунок, а також час від часу у фоновому режимі. Ваші нотатки, домашні завдання та відвідуваність залишаються."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开 App 时以及不时在后台，Tabula 会检查学校的课表。你的笔记、作业和出勤记录会保留。"
+          }
+        }
+      }
+    },
+    "optivum.settings.newPlan" : {
+      "comment" : "Optivum connection page: the last refresh read another plan version (other \"valid from\" or generation date).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola zveřejnila novou verzi rozvrhu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Schule hat eine neue Fassung des Plans veröffentlicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school published a new version of the plan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’école a publié une nouvelle version du planning."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola közzétette az órarend új változatát."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校が新しい版の時間割を公開しました。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła opublikowała nową wersję planu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala a publicat o versiune nouă a orarului."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola zverejnila novú verziu rozvrhu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа је објавила нову верзију распореда."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola je objavila novu verziju rasporeda."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа опублікувала нову версію розкладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校发布了新版课表。"
+          }
+        }
+      }
+    },
+    "optivum.suspicious.title" : {
+      "comment" : "Optivum: title of the question about a much smaller plan (the message is shared).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použít nový rozvrh ze stránky školy?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den neuen Stundenplan aus dem Plan der Schule übernehmen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply the new timetable from the school's plan?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appliquer le nouvel emploi du temps du planning de l’école ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alkalmazod az iskola órarendjéből érkezett új órarendet?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割からの新しい時間割を適用しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zastosować nowy plan ze strony szkoły?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplici noul orar din orarul școlii?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použiť nový rozvrh zo stránky školy?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Применити нови распоред из распореда школе?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Primeniti novi raspored iz rasporeda škole?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосувати новий розклад зі сторінки школи?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "要应用来自学校课表的新课表吗？"
           }
         }
       }

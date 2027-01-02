@@ -130,7 +130,9 @@ public struct OptivumClassPage: Hashable, Sendable {
         try endRow(at: tableEnd)
 
         // Header: "Nr", "Godz", then the days.
-        guard let header = rawRows.first(where: { $0.contains { $0.tag == "th" } }) else { throw .unreadable }
+        // Every cell of the header must be a known heading, so a lesson cell in it is `unreadable`, never dropped.
+        guard let headerIndex = rawRows.firstIndex(where: { $0.contains { $0.tag == "th" } }) else { throw .unreadable }
+        let header = rawRows[headerIndex]
         var days: [Weekday] = []
         for th in header {
             let text = ImportText.fold(html.text(th.content))
@@ -143,10 +145,13 @@ public struct OptivumClassPage: Hashable, Sendable {
 
         var rows: [Row] = [], cells: [Cell] = [], unreadable = 0, lessonCount = 0
         var busy = [Int](repeating: 0, count: days.count) // rows still covered by a merged cell above, per day
-        for raw in rawRows where !raw.contains(where: { $0.tag == "th" }) {
+        // Every row but the header is read, also one with a `th` in it (a period label written as `th`): its lessons count.
+        for (position, raw) in rawRows.enumerated() where position != headerIndex {
             let label = raw.first { $0.kind == "nr" }.map { html.text($0.content) } ?? ""
             let times = raw.first { $0.kind == "g" }.map { html.text($0.content).split(separator: "-", omittingEmptySubsequences: false) }
             let start = times.flatMap { $0.count == 2 ? Self.time($0[0]) : nil }, end = times.flatMap { $0.count == 2 ? Self.time($0[1]) : nil }
+            // A later row with a `th` is read only when its times give the period; else its lessons make the page `unreadable`.
+            let known = !raw.contains { $0.tag == "th" } || (start.map { start in end.map { start < $0 } ?? false } ?? false)
             let rowIndex = rows.count
             rows.append(Row(label: label, start: start, end: end))
             var column = 0
@@ -154,6 +159,7 @@ public struct OptivumClassPage: Hashable, Sendable {
                 while column < days.count, busy[column] > 0 { column += 1 }
                 guard column < days.count else { throw .unreadable }
                 let lessons = try Self.lessons(html, raw.content, unreadable: &unreadable)
+                guard lessons.isEmpty || known else { throw .unreadable }
                 for covered in column..<min(column + raw.columns, days.count) {
                     busy[covered] = raw.rows
                     guard !lessons.isEmpty else { continue }

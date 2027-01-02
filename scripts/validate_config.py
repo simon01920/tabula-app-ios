@@ -686,13 +686,14 @@ check(wires == ["App/Sources/SchoolSync/EduPageURLSessionWire.swift", "Packages/
                 "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/EduPageFixtureWire.swift",
                 "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/MAISFixtureWire.swift"],
       "S4: EduPage, MAIS and AIS requests leave only through EduPageURLSessionWire (and the DEBUG fixtures)", f"S4: unexpected EduPageWire types: {wires}")
-# Bakaláři (SCHOOL_SYNC_BAKALARI §5a S4) and ПС-Розклад (SCHOOL_SYNC_ROZKLAD §5a S4): each has its own wire type that sends
+# Bakaláři (SCHOOL_SYNC_BAKALARI §5a S4), ПС-Розклад (SCHOOL_SYNC_ROZKLAD §5a S4) and Optivum (SCHOOL_SYNC_OPTIVUM §5a S4): each has its own wire type that sends
 # only its core's request. Fails on any other conforming type (extensions included), a protocol requirement other than
 # send(<Request>) (no URL, URLRequest or String address), the system's code reaching the other transports, and the shared
-# PublicHTTPSGet (which takes a URL) called from anywhere but the two URLSession wires.
+# PublicHTTPSGet (which takes a URL) called from anywhere but the three URLSession wires.
 def uncommented(p):
     return "\n".join(re.sub(r"//.*", "", ln) for ln in p.read_text(errors="ignore").splitlines())
-for system, reply, client in (("Bakalari", "BakalariAnswer", "BakalariClient"), ("Rozklad", "RozkladReply", "RozkladClient")):
+for system, reply, client in (("Bakalari", "BakalariAnswer", "BakalariClient"), ("Rozklad", "RozkladReply", "RozkladClient"),
+                              ("Optivum", "OptivumReply", "OptivumClient")):
     wire_file = f"App/Sources/SchoolSync/{system}URLSessionWire.swift"
     found = sorted(p.relative_to(ROOT).as_posix() for p in sources("*.swift") if p.is_file() and "/Tests/" not in p.as_posix()
                    and re.search(r"\b(struct|class|actor|enum|extension)\s+[\w.]+\s*:\s*[^{]*\b" + system + r"Wire\b", uncommented(p)))
@@ -713,8 +714,9 @@ for system, reply, client in (("Bakalari", "BakalariAnswer", "BakalariClient"), 
           f"S4: unexpected {system}Wire types {found}, requirements {requirements} or other transports {bypass}")
 get_callers = sorted(p.relative_to(ROOT).as_posix() for p in sources("*.swift") if p.is_file() and p.name != "PublicHTTPSGet.swift"
                      and re.search(r"\bPublicHTTPSGet\b", uncommented(p)))
-check(get_callers == ["App/Sources/SchoolSync/BakalariURLSessionWire.swift", "App/Sources/SchoolSync/RozkladURLSessionWire.swift"],
-      "S4: the shared PublicHTTPSGet is called only by the Bakaláři and ПС-Розклад wires",
+check(get_callers == ["App/Sources/SchoolSync/BakalariURLSessionWire.swift", "App/Sources/SchoolSync/OptivumURLSessionWire.swift",
+                      "App/Sources/SchoolSync/RozkladURLSessionWire.swift"],
+      "S4: the shared PublicHTTPSGet is called only by the Bakaláři, ПС-Розклад and Optivum wires",
       f"S4: PublicHTTPSGet used by {get_callers}")
 
 # --- workflow ---------------------------------------------------------------------------------------------

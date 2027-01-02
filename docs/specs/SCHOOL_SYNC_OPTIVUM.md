@@ -1,8 +1,8 @@
-# SCHOOL_SYNC_OPTIVUM: the public plan pages of Polish schools made with Optivum (core)
+# SCHOOL_SYNC_OPTIVUM: the public plan pages of Polish schools made with Optivum
 
 Base and rules: `SCHOOL_SYNC.md` (§2 sync base, §5 privacy). Research: `school_timetable-research/pl-schools.md` (outside the repo).
-State 2027-01-02: **core only** (`TimetableCore/Optivum/`), Linux-tested with invented fixtures. No screens, no transport, and
-nothing here has run against a real school: the shapes come from public pages of 8 schools saved on 2026-12-31. Android copies this
+State 2027-01-02: core (`TimetableCore/Optivum/`) and the iPhone layer (§4a), Linux-tested with invented fixtures. Nothing here has
+run on a device or against a real school: the shapes come from public pages of 8 schools saved on 2026-12-31. Android copies the
 core (§8).
 
 VULCAN's timetable program "Plan lekcji Optivum" exports plain HTML that the school puts on its own website (often `/plan/`). It is
@@ -38,12 +38,23 @@ public: no sign-in, no API, no vendor service. Tabula is not connected with VULC
   teacher (usually a code), `.s` = room, each as `<a>` or `<span>`. Group marks: "-1/2" inside the subject span, or "-2/4", "-r"
   right after it; `span.p` starting with "#" = a code of a group across classes. A cell with none of these spans is one plain-text
   lesson, kept as written. `colspan`/`rowspan` are honoured (at most 7 days, 60 rows); a missing `</td>` ends at the next cell.
+  The header is the first row with a `th`; every cell of it must be "Nr", "Godz" or a day, so a lesson cell there is `unreadable`.
+  **A later row with a `th`** (a period label written as `th`, a repeated heading) is read like any row when its `td.g` times can be
+  read (start before end); if they cannot and the row has a lesson, the page is `unreadable`: nothing is written, never a plan with
+  lessons silently missing (`lessonsInARowWithAHeadingCellAreRead`). A merged lesson reaching into such a row keeps the rows' own
+  times when it goes on into a period, and is counted (`unplaced`) when it ends there (`aMergedLessonOverARepeatedHeaderRow`). The time cell is split at "-" as a Character: a "-" joined to a
+  combining mark or after a prepend sign is not a split point (`aDashJoinedToAMarkDoesNotSplitTheTimes`).
+- **Name order**: divisions, the groups of a division and the snapshot's subjects are sorted numerically ("2" before "10"), names
+  equal that way ("wf 1"/"wf 01") by plain `<` (`BakalariFinder.byName`): a Set's order is random per process, and subject order
+  gives a new subject its colour and place (`namesEqualAsNumbersKeepOneOrder`).
 - **Dates**: "Obowiązuje od: 1.02.2027 r." / "3 lutego 2027" and "wygenerowano 29.01.2027" after the table, up to the next tag
   (`validFrom`, `validityText`, `generated`). "Obowiązuje od" can be years wrong (one school showed a date about twenty years before the
   plan was generated): **shown, never used to date lessons** (§3).
 - **Encoding**: UTF-8 (all saved pages). A page that is not valid UTF-8 is read as ISO-8859-2 or Windows-1250 when the first 2 KB
-  of the page name that charset (decoded with Foundation's `.isoLatin2` / `.windowsCP1250`; the Android port needs its own
-  tables or `Charset`); otherwise `unreadable` (never wrong letters).
+  of the page name that charset, decoded by the core's own two 128-entry tables (`OptivumHTML.latin2`, `.windows1250`), equal to
+  Android's byte for byte: Foundation's decoders differ between Linux and Darwin. The five bytes Windows-1250 leaves undefined
+  (0x81, 0x83, 0x88, 0x90, 0x98) become U+0081 … U+0098, as Python's codecs and Android read them; no upper byte gives markup or an
+  ASCII letter (`ownEncodingTablesMatchTheStandards`). Otherwise `unreadable` (never wrong letters).
 
 ## 2. Finding the school
 Not built here. The research suggests the national school list (`api.dane.gov.pl` dataset 839, "Adres www") and the student pasting
@@ -76,7 +87,7 @@ the plan's link; an address on `edupage.org` goes to the EduPage import. The cor
 - Stored values are checked again when read: `OptivumSchool` like a typed address, `Entry` (number 1…99999, name ≤ 400 bytes),
   `Selection` (name 1…400 bytes, at most 200 group choices).
 
-## 4. API for the app layer (transport and screens are not built)
+## 4. API for the app layer
 1. `OptivumSchool(address:)` from what the user typed.
 2. `OptivumRequest.list(school)` → `OptivumClassList(answer:)` → `classes` (pick one). If the list is `notPublished` or 404, the app
    may try `OptivumRequest.index(school)` → `OptivumClassList(answer:)` (an export with the list on its start page).
@@ -89,6 +100,51 @@ a plan at the host root only to `index.html`, `lista.html` or `plany/[ons]N.html
 `request.following(url)`, which gives the GET or `nil`) or `.failure(error)`: another host or outside the folder = `moved`, 401/403 = `refused`, 404/410 =
 `notPublished`, 408/429/5xx = `unreachable`. A TLS failure is `.certificate` (system trust only, never weakened; 2 of 3 http plan
 hosts tried had no valid certificate). Transport limits as Bakaláři: one request at a time, 15 s, `request.maxBytes` (2 MB) a page, nothing logged.
+
+## 4a. The iPhone layer (built 2027-01-02, not yet run on a device)
+**Transport** (`App/.../OptivumURLSessionWire.swift` over the shared `App/.../PublicHTTPSGet.swift`; rules in
+`TimetableUI/.../OptivumClient.swift`, Linux-tested): the wire protocol takes only an `OptivumRequest` (no URL parameter); validate's
+S4 check allows exactly the URLSession wire and the DEBUG fixture, and the shared GET may be called only by the Bakaláři, ПС-Розклад
+and Optivum wires (a planted caller fails the check). GET with the request's headers, ephemeral session, no cookie store or cache,
+`User-Agent: Tabula`, nothing else identifying; 15 s without data, 30 s in all; receiving stops at `request.maxBytes` (2 MB) and the
+client refuses a larger body again. `owns` before every request; a 3xx is followed only when `outcome` says `.redirect`, through
+`following`, at most twice. System TLS only (TLS failures = `certificate`). The host is resolved first and any private, loopback,
+link-local or otherwise non-public address refuses the request (`invalidAddress`, shared `PublicAddress`). One request at a time;
+nothing logged. Not covered: DNS rebinding between the lookup and URLSession's own (RISKS 186).
+
+**Connect** (`OptivumConnecting`, sheet `OptivumConnectView`): the plan's address, typed or pasted (help: open the school's timetable
+page in Safari and copy its address) → an EduPage address (`*.edupage.org`, whatever the scheme, checked before the https rule)
+goes, without a request, to a page "This School Uses EduPage" with Connect EduPage (the EduPage sheet opens next with that school
+filled in) → the class list (`lista.html`; on 404 or no class the start page,
+§4), searchable → one question per divided subject (its marks as written, or None = ""; Continue only when every subject has an
+answer; answers still valid stay when the same class is chosen again) → preview: lessons per weekday, the plan's "valid from" and
+generation date as information, the notices (`sharedPeriod`: alternating weeks are not known from the page, check those periods;
+`leftOut`), subjects → Add as New / Replace (backup first, `DatabaseMutation.connecting`, then `applySchoolSync`). Not Optivum,
+http only, no plan and too large get a page of their own with "Import a Photo or Calendar File"; other errors are an alert.
+
+**Connection** (`OptivumConnection`, file `Application Support/Optivum/connection.json`, complete protection, no backup, no
+Keychain; re-checked when read): the plan's folder, the selection (class name, a group answer per subject), the last applied
+snapshot, the plan's dates (`Plan`), `isNewPlan` (the last applied plan had another "valid from" or generation date: shown on the
+connection page) and the shared `SchoolRefreshStatus` (6 h; 1 h / 3 h after failures; paused after three; the plan changes rarely,
+the shared rhythm is kept). Every refresh reads the list, looks the class up **by name** (`entry(named:)`), reads its page and plans
+against the file's connection:
+- `classNotFound` (gone, listed twice, or the page names another class) and `groupsChanged` (a newly divided subject, a vanished
+  group, a changed `#` code) are **questions**: nothing written, automatic refresh paused, the connection page asks (Change Class;
+  Choose Groups); a failed refresh never replaces a question, only another question does.
+- `empty` (a plan between versions): shown, tried again in 6 h, never counted or pausing. Not Optivum, unreadable, too large,
+  offline: a problem, nothing written. Pausing problems: invalid address, not secure, moved, refused (401/403), not published,
+  class not found, groups changed, timetable deleted.
+- A much smaller answer: the shared question "Apply the new timetable from the school's plan?" with Apply Anyway
+  (`SchoolPendingAnswer`); a newer answer or a question withdraws it.
+One Optivum connection per device beside the others, each in its own timetable; Change Class leaves the old class's timetable as
+an ordinary one. Remove: Keep Lessons / Delete Lessons from the Plan. A plan whose "valid from" lies in the future is applied now
+(OPT-4: the date can be wrong; the planner starts new lessons today, the days before keep the old plan), and the preview and the
+connection page say so: "This plan starts on … Tabula shows it from now." (`Plan.startsLater(than:)`, only when `validFrom` is
+after today). Entries: Settings › School Connection (below ПС-Розклад), Find
+Your School › Poland (a connector row "Optivum"; Polish schools on EduPage keep the EduPage connection as their first choice, and an
+EduPage address typed here is sent there), the import screen's School System section. Screenshot routes (DEBUG, `-TabulaSeed`,
+`OptivumFixtureWire`): `optivum.address`, `.class`, `.groups`, `.preview`, `.not-optivum`, `.connected`, `.groups-changed`. Device
+checklist: `docs/checklists/OPTIVUM_DEVICE.md` (developer part and a Polish part for a volunteer).
 
 ## 5. Errors and notices (catalog keys, 13 languages: English plus 12, needs_review)
 | Key | When |
@@ -123,7 +179,7 @@ Every error that ends the connection offers the photo or calendar-file import.
 | S17 | no dependency |
 
 ## 6. Not built (facts)
-- Screens, transport, finding the school (§2).
+- Finding the school in a list (§2): the student pastes the plan's address.
 - Teacher and room plans (`n`, `s` pages), substitutions (no common format: Excel-like HTML, WordPress posts, PDF).
 - Grades, homework, exams, absences: not on these pages. Vulcan's e-register (eduVULCAN) forbids other software in its terms and
   is not built.

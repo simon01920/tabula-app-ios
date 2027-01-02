@@ -69,9 +69,10 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
     /// A university Tabula connects to itself (no calendar link needed): listed by name beside the guides; its row opens that
     /// connection with the university chosen: MAIS, and AiS2 and UIS (one "AIS" connection, the student never picks the product).
     /// Bakaláři is one row for every Czech school on it (the school is chosen in its own sheet); ПС-Розклад one row for every
-    /// Ukrainian university on it (its address is typed in its own sheet).
+    /// Ukrainian university on it (its address is typed in its own sheet); Optivum one row for every Polish school that publishes
+    /// its plan with it (the plan's address is typed in its own sheet; a school on EduPage uses the EduPage connection instead).
     public struct Connector: Hashable, Sendable, Identifiable {
-        public enum System: String, Sendable { case mais, ais, bakalari, rozklad }
+        public enum System: String, Sendable { case mais, ais, bakalari, rozklad, optivum }
         public let system: System
         /// The university's ID in its system's list (`MAISUniversity.id`, `AISUniversity.id`).
         public let universityID: String
@@ -86,6 +87,7 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
         public var offerKey: String {
             if system == .bakalari { return "bakalari.offer" }
             if system == .rozklad { return "rozklad.offer" }
+            if system == .optivum { return "optivum.offer" }
             if system == .ais { return AISUniversity.named(universityID)?.product == .uis ? "ais.offer.uis" : "ais.offer.ais2" }
             return hasPublicTimetable ? (hasSignIn ? "mais.offer.both" : "mais.offer.timetable") : "mais.offer.grades"
         }
@@ -106,9 +108,11 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
         }
         let bakalari = Connector(system: .bakalari, universityID: "", name: "Bakaláři", country: .cz, hasPublicTimetable: true, hasSignIn: false)
         let rozklad = Connector(system: .rozklad, universityID: "", name: "ПС-Розклад", country: .ua, hasPublicTimetable: true, hasSignIn: false)
-        return (mais + ais + [bakalari, rozklad]).filter { connector in
+        let optivum = Connector(system: .optivum, universityID: "", name: "Optivum", country: .pl, hasPublicTimetable: true, hasSignIn: false)
+        return (mais + ais + [bakalari, rozklad, optivum]).filter { connector in
             let system: [Connector.System: String] = [.mais: " MAIS", .ais: " AIS", .bakalari: " skola school",
-                                                       .rozklad: " PS-Rozklad rozklad університет university"]
+                                                       .rozklad: " PS-Rozklad rozklad університет university",
+                                                       .optivum: " VULCAN plan lekcji szkola school"]
             let text = fold(connector.name + (system[connector.system] ?? ""))
             return connector.country == country && words.allSatisfy { text.contains($0) }
         }
