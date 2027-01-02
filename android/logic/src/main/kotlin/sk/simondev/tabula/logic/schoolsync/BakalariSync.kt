@@ -122,7 +122,10 @@ class BakalariSync(
                     waiting.withdraw()
                     persist(start.askClass(outcome.suggestions, host.now))
                 }
-                is Outcome.Failed -> start.recordFailure(outcome.problem, host.isAppActive, host.now)?.let { persist(it) }
+                is Outcome.Failed -> start.recordFailure(outcome.problem, host.isAppActive, host.now)?.let {
+                    persist(it)
+                    outcome.problem.l10nKey   // what went wrong now, also while the class question stays
+                }
                 is Outcome.Arrived -> {
                     waiting.withdraw()   // a newer answer: an unanswered question must never be applied over it
                     apply(outcome.result, start, confirmed = false)

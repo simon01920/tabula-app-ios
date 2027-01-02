@@ -220,6 +220,26 @@ class BakalariSyncTests {
         first() shouldBe untouched
     }
 
+    /** A refresh that fails meanwhile says so, but the question and its suggestions stay; a class that can be read again ends it. */
+    @Test fun aFailedRefreshKeepsTheClassQuestion() {
+        val phone = Phone()
+        phone.connect()
+        phone.newSchoolYear()
+        phone.refresh() shouldBe "bakalari.problem.classChanged"
+        val asked = phone.connection
+        phone.special = { null }
+        for ((mode, key) in listOf(
+            BakalariFixtureWire.Mode.offline to "unreachable", BakalariFixtureWire.Mode.empty to "empty", BakalariFixtureWire.Mode.notPublished to "notPublished",
+        )) repeat(3) {
+            phone.mode = mode
+            phone.refresh() shouldBe "bakalari.error.$key"
+            phone.connection.run { expect(status.problem == Problem.classChanged && classSuggestions == asked.classSuggestions && status.failures == 0 && status.isPaused) }
+        }
+        phone.mode = BakalariFixtureWire.Mode.published
+        phone.refresh() shouldBe null
+        phone.connection.run { expect(status.problem == null && classSuggestions == null && !status.isPaused) }
+    }
+
     @Test fun aMuchSmallerAnswerAsksAndOnlyThatAnswerIsApplied() = runBlocking<Unit> {
         val phone = Phone()
         phone.connect()

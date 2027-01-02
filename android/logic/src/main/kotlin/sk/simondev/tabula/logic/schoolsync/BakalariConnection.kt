@@ -68,10 +68,13 @@ data class BakalariConnection(
     /**
      * A refresh that did not arrive. Null = nothing to record ("unreachable" while the app is not in front is Android cutting the network). An empty week is
      * the school's holidays, not a failure: it is shown and tried again in 6 hours, never pausing (the connection would otherwise stop for the rest of
-     * the holidays).
+     * the holidays). An open class question stays whatever fails meanwhile: only the answer or a class that can be read again ends it.
      */
-    fun recordFailure(problem: Problem, isAppActive: Boolean, at: Instant): BakalariConnection? =
-        (if (problem == Problem.empty) status.asked(at).copy(problem = problem) else status.failed(problem, at, isAppActive))?.let { copy(status = it) }
+    fun recordFailure(problem: Problem, isAppActive: Boolean, at: Instant): BakalariConnection? = when {
+        status.problem == Problem.classChanged -> copy(status = status.copy(lastAttempt = at))
+        problem == Problem.empty -> copy(status = status.asked(at).copy(problem = problem))
+        else -> status.failed(problem, at, isAppActive)?.let { copy(status = it) }
+    }
 
     /** The refresh found the class changed: nothing is applied, automatic refresh waits for the answer. */
     fun askClass(suggestions: List<SchoolClass>, at: Instant): BakalariConnection =
@@ -85,9 +88,9 @@ data class BakalariConnection(
         when (applied) {
             CalendarLinkApply.applied ->
                 copy(status = SchoolRefreshStatus(at), classSuggestions = null, previous = result.snapshot.keepingUnread(previous), selection = result.selection)
-            CalendarLinkApply.suspicious -> copy(status = status.asked(at))
-            CalendarLinkApply.timetableDeleted -> copy(status = status.failed(Problem.timetableDeleted, at)!!)
-            CalendarLinkApply.refused -> copy(status = status.failed(Problem.refused, at)!!)
+            CalendarLinkApply.suspicious -> copy(status = status.asked(at), classSuggestions = null)
+            CalendarLinkApply.timetableDeleted -> copy(status = status.failed(Problem.timetableDeleted, at)!!, classSuggestions = null)
+            CalendarLinkApply.refused -> copy(status = status.failed(Problem.refused, at)!!, classSuggestions = null)
         },
         asksUser = applied == CalendarLinkApply.suspicious,
     )
