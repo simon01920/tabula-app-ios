@@ -1212,6 +1212,43 @@
         <item quantity="one">"%1$d udalosť sa opakuje spôsobom, ktorý nie je podporovaný, napríklad mesačne. Importoval sa iba jej prvý termín."</item>
         <item quantity="other">"%1$d udalostí sa opakuje spôsobom, ktorý nie je podporovaný, napríklad mesačne. Importovali sa iba ich prvé termíny."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Pridať skúšky do „%1$s“"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="few">"%1$d skúšky tam už sú a vynechajú sa."</item>
+        <item quantity="many">"%1$d skúšky tam už je a vynechá sa."</item>
+        <item quantity="one">"%1$d skúška tam už je a vynechá sa."</item>
+        <item quantity="other">"%1$d skúšok tam už je a vynechá sa."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Skúška"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Vynechať"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Jednorazová hodina"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Nastaviť pre všetky"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="few">"%1$d skúšky"</item>
+        <item quantity="many">"%1$d skúšky"</item>
+        <item quantity="one">"%1$d skúška"</item>
+        <item quantity="other">"%1$d skúšok"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Udalosti, ktoré sa neopakujú každý týždeň, a udalosti, ktorých názov znie ako skúška. Pri každej vyberte, či je to skúška, jednorazová hodina, alebo ju vynecháte. Názvy so slovami ako „skúška“ sú navrhnuté ako skúšky, ak sa konajú najviac dvakrát."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Navrhnuté ako skúšky"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Navrhnuté ako jednorazové hodiny"</string>
+    <string name="import_calendar_single_header" formatted="false">"Jednorazové udalosti"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="few">"%1$d jednorazové udalosti sa vynechajú."</item>
+        <item quantity="many">"%1$d jednorazovej udalosti sa vynechá."</item>
+        <item quantity="one">"%1$d jednorazová udalosť sa vynechá."</item>
+        <item quantity="other">"%1$d jednorazových udalostí sa vynechá."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"Sú tu skúšky, ale žiadne hodiny, preto sa skúšky pridajú do „%1$s“. Nič iné sa v ňom nezmení."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="few">"Zobraziť všetky (%1$d)"</item>
+        <item quantity="many">"Zobraziť všetky (%1$d)"</item>
+        <item quantity="one">"Zobraziť všetky (%1$d)"</item>
+        <item quantity="other">"Zobraziť všetky (%1$d)"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · celý deň"</string>
     <string name="import_camera_denied" formatted="false">"Povoľte Tabule prístup k fotoaparátu v Nastaveniach alebo namiesto toho vyberte fotku či súbor."</string>
     <string name="import_capture_ai" formatted="false">"Používa AI na tomto zariadení"</string>
     <string name="import_capture_camera" formatted="false">"Odfotiť"</string>

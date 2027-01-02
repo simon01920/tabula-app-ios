@@ -1212,6 +1212,43 @@
         <item quantity="one">"%1$d wydarzenie powtarza się w nieobsługiwany sposób, np. co miesiąc. Zaimportowano tylko jego pierwszy termin."</item>
         <item quantity="other">"%1$d wydarzenia powtarza się w nieobsługiwany sposób, np. co miesiąc. Zaimportowano tylko pierwsze terminy."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Dodaj egzaminy do „%1$s”"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="few">"%1$d egzaminy już tam są i zostaną pominięte."</item>
+        <item quantity="many">"%1$d egzaminów już tam jest i zostanie pominiętych."</item>
+        <item quantity="one">"%1$d egzamin już tam jest i zostanie pominięty."</item>
+        <item quantity="other">"%1$d egzaminu już tam jest i zostanie pominięte."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Egzamin"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Pomiń"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Pojedyncze zajęcia"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Ustaw dla wszystkich"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="few">"%1$d egzaminy"</item>
+        <item quantity="many">"%1$d egzaminów"</item>
+        <item quantity="one">"%1$d egzamin"</item>
+        <item quantity="other">"%1$d egzaminu"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Wydarzenia, które nie powtarzają się co tydzień, oraz te, których nazwa brzmi jak egzamin. Dla każdego wybierz: egzamin, pojedyncze zajęcia lub pominięcie. Nazwy ze słowami takimi jak „egzamin” są proponowane jako egzaminy, jeśli odbywają się najwyżej dwa razy."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Proponowane jako egzaminy"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Proponowane jako pojedyncze zajęcia"</string>
+    <string name="import_calendar_single_header" formatted="false">"Wydarzenia jednorazowe"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="few">"%1$d wydarzenia jednorazowe zostaną pominięte."</item>
+        <item quantity="many">"%1$d wydarzeń jednorazowych zostanie pominiętych."</item>
+        <item quantity="one">"%1$d wydarzenie jednorazowe zostanie pominięte."</item>
+        <item quantity="other">"%1$d wydarzenia jednorazowego zostanie pominięte."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"Są egzaminy, ale nie ma zajęć, więc egzaminy zostaną dodane do „%1$s”. Nic innego się w nim nie zmieni."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="few">"Pokaż wszystkie (%1$d)"</item>
+        <item quantity="many">"Pokaż wszystkie (%1$d)"</item>
+        <item quantity="one">"Pokaż wszystkie (%1$d)"</item>
+        <item quantity="other">"Pokaż wszystkie (%1$d)"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · cały dzień"</string>
     <string name="import_camera_denied" formatted="false">"Zezwól Tabuli na dostęp do aparatu w Ustawieniach albo wybierz zdjęcie lub plik."</string>
     <string name="import_capture_ai" formatted="false">"Używa AI na tym urządzeniu"</string>
     <string name="import_capture_camera" formatted="false">"Zrób zdjęcie"</string>

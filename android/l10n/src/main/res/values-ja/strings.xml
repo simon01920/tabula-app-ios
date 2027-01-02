@@ -1089,6 +1089,31 @@
     <plurals name="import_calendar_notice_unsupportedRepeat">
         <item quantity="other">"%1$d件の予定は、毎月など対応していない繰り返し方です。最初の日付だけを読み込みました。"</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"「%1$s」に試験を追加"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="other">"%1$d件の試験はすでにあるため、スキップします。"</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"試験"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"除外"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"単発の授業"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"すべてに設定"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="other">"試験%1$d件"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"毎週繰り返されない予定と、名前が試験のような予定です。それぞれ試験、単発の授業、除外から選んでください。「試験」などの語を含む名前は、2回以内なら試験として提案されます。"</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"試験として提案"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"単発の授業として提案"</string>
+    <string name="import_calendar_single_header" formatted="false">"1回だけの予定"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="other">"1回だけの予定%1$d件を除外します。"</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"試験はありますが授業はないため、試験を「%1$s」に追加します。ほかは変わりません。"</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s、%2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="other">"すべて表示（%1$d件）"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s・%2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s・終日"</string>
     <string name="import_camera_denied" formatted="false">"「設定」でTabulaにカメラへのアクセスを許可するか、代わりに写真やファイルを選んでください。"</string>
     <string name="import_capture_ai" formatted="false">"このデバイス上のAIを使用"</string>
     <string name="import_capture_camera" formatted="false">"写真を撮る"</string>

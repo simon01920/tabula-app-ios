@@ -1130,6 +1130,35 @@
         <item quantity="one">"%1$d event repeats in a way that is not supported, for example monthly. Only its first date was imported."</item>
         <item quantity="other">"%1$d events repeat in a way that is not supported, for example monthly. Only their first dates were imported."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Add Exams to “%1$s”"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="one">"%1$d exam is already there and is skipped."</item>
+        <item quantity="other">"%1$d exams are already there and are skipped."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Exam"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Leave Out"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Single Lesson"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Choose for All"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="one">"%1$d exam"</item>
+        <item quantity="other">"%1$d exams"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Events that do not repeat every week, and events whose name sounds like an exam. Choose for each: an exam, a single lesson, or leave it out. Names with words such as “exam” are suggested as exams when they take place at most twice."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Suggested as Exams"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Suggested as Single Lessons"</string>
+    <string name="import_calendar_single_header" formatted="false">"One-Time Events"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="one">"%1$d one-time event will be left out."</item>
+        <item quantity="other">"%1$d one-time events will be left out."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"There are exams but no lessons, so the exams are added to “%1$s”. Nothing else in it changes."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="one">"Show All %1$d"</item>
+        <item quantity="other">"Show All %1$d"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · All Day"</string>
     <string name="import_camera_denied" formatted="false">"Allow camera access for Tabula in Settings, or choose a photo or file instead."</string>
     <string name="import_capture_ai" formatted="false">"Uses AI on this device"</string>
     <string name="import_capture_camera" formatted="false">"Take Photo"</string>

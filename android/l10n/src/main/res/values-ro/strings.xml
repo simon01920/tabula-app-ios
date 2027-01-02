@@ -1171,6 +1171,39 @@
         <item quantity="one">"%1$d eveniment se repetă într-un mod neacceptat, de exemplu lunar. S-a importat doar prima lui dată."</item>
         <item quantity="other">"%1$d de evenimente se repetă într-un mod neacceptat, de exemplu lunar. S-au importat doar primele lor date."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Adaugă examenele în „%1$s”"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="few">"%1$d examene există deja și sunt omise."</item>
+        <item quantity="one">"%1$d examen există deja și este omis."</item>
+        <item quantity="other">"%1$d de examene există deja și sunt omise."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Examen"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Omite"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Oră unică"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Alege pentru toate"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="few">"%1$d examene"</item>
+        <item quantity="one">"%1$d examen"</item>
+        <item quantity="other">"%1$d de examene"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Evenimentele care nu se repetă în fiecare săptămână și cele al căror nume sună a examen. Alege pentru fiecare: examen, oră unică sau omite. Numele cu cuvinte precum „examen” sunt propuse ca examene dacă au loc de cel mult două ori."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Propuse ca examene"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Propuse ca ore unice"</string>
+    <string name="import_calendar_single_header" formatted="false">"Evenimente unice"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="few">"%1$d evenimente unice vor fi omise."</item>
+        <item quantity="one">"%1$d eveniment unic va fi omis."</item>
+        <item quantity="other">"%1$d de evenimente unice vor fi omise."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"Există examene, dar nu și ore, așa că examenele se adaugă în „%1$s”. Altceva nu se schimbă."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="few">"Afișează toate (%1$d)"</item>
+        <item quantity="one">"Afișează toate (%1$d)"</item>
+        <item quantity="other">"Afișează toate (%1$d)"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · toată ziua"</string>
     <string name="import_camera_denied" formatted="false">"Permite accesul Tabula la cameră în Setări sau alege în schimb o fotografie ori un fișier."</string>
     <string name="import_capture_ai" formatted="false">"Folosește AI pe acest dispozitiv"</string>
     <string name="import_capture_camera" formatted="false">"Fă o fotografie"</string>

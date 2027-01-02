@@ -1130,6 +1130,35 @@
         <item quantity="one">"%1$d Termin wiederholt sich auf eine nicht unterstützte Weise, zum Beispiel monatlich. Nur sein erstes Datum wurde importiert."</item>
         <item quantity="other">"%1$d Termine wiederholen sich auf eine nicht unterstützte Weise, zum Beispiel monatlich. Nur ihre ersten Daten wurden importiert."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Prüfungen zu „%1$s“ hinzufügen"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="one">"%1$d Prüfung ist schon da und wird übersprungen."</item>
+        <item quantity="other">"%1$d Prüfungen sind schon da und werden übersprungen."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Prüfung"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Weglassen"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Einzelne Stunde"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Für alle festlegen"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="one">"%1$d Prüfung"</item>
+        <item quantity="other">"%1$d Prüfungen"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Termine, die sich nicht jede Woche wiederholen, und Termine, deren Name nach einer Prüfung klingt. Wähle für jeden: Prüfung, einzelne Stunde oder weglassen. Namen mit Wörtern wie „Prüfung“ sind als Prüfung vorgeschlagen, wenn sie höchstens zweimal stattfinden."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Als Prüfung vorgeschlagen"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Als einzelne Stunde vorgeschlagen"</string>
+    <string name="import_calendar_single_header" formatted="false">"Einmalige Termine"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="one">"%1$d einmaliger Termin wird weggelassen."</item>
+        <item quantity="other">"%1$d einmalige Termine werden weggelassen."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"Es gibt Prüfungen, aber keine Stunden, daher werden die Prüfungen zu „%1$s“ hinzugefügt. Sonst ändert sich dort nichts."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="one">"Alle %1$d anzeigen"</item>
+        <item quantity="other">"Alle %1$d anzeigen"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · ganztägig"</string>
     <string name="import_camera_denied" formatted="false">"Erlaube Tabula in den Einstellungen den Kamerazugriff oder wähle stattdessen ein Foto oder eine Datei."</string>
     <string name="import_capture_ai" formatted="false">"Nutzt KI auf diesem Gerät"</string>
     <string name="import_capture_camera" formatted="false">"Foto aufnehmen"</string>

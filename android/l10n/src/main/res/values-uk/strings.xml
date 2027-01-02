@@ -1212,6 +1212,43 @@
         <item quantity="one">"%1$d подія повторюється непідтримуваним способом, наприклад щомісяця. Імпортовано лише її першу дату."</item>
         <item quantity="other">"%1$d події повторюється непідтримуваним способом, наприклад щомісяця. Імпортовано лише перші дати."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Додати іспити до «%1$s»"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="few">"%1$d іспити вже є, їх пропущено."</item>
+        <item quantity="many">"%1$d іспитів уже є, їх пропущено."</item>
+        <item quantity="one">"%1$d іспит уже є, його пропущено."</item>
+        <item quantity="other">"%1$d іспиту вже є, їх пропущено."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Іспит"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Пропустити"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Окреме заняття"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Вибрати для всіх"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="few">"%1$d іспити"</item>
+        <item quantity="many">"%1$d іспитів"</item>
+        <item quantity="one">"%1$d іспит"</item>
+        <item quantity="other">"%1$d іспиту"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Події, що не повторюються щотижня, і події, назва яких схожа на іспит. Для кожної виберіть: іспит, окреме заняття або пропустити. Назви зі словами на кшталт «іспит» запропоновано як іспити, якщо вони відбуваються щонайбільше двічі."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Запропоновано як іспити"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Запропоновано як окремі заняття"</string>
+    <string name="import_calendar_single_header" formatted="false">"Одноразові події"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="few">"%1$d одноразові події буде пропущено."</item>
+        <item quantity="many">"%1$d одноразових подій буде пропущено."</item>
+        <item quantity="one">"%1$d одноразову подію буде пропущено."</item>
+        <item quantity="other">"%1$d одноразової події буде пропущено."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"Є іспити, але немає занять, тому іспити буде додано до «%1$s». Більше нічого в ньому не зміниться."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="few">"Показати всі (%1$d)"</item>
+        <item quantity="many">"Показати всі (%1$d)"</item>
+        <item quantity="one">"Показати всі (%1$d)"</item>
+        <item quantity="other">"Показати всі (%1$d)"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · увесь день"</string>
     <string name="import_camera_denied" formatted="false">"Дозвольте Tabula доступ до камери в Налаштуваннях або виберіть фото чи файл."</string>
     <string name="import_capture_ai" formatted="false">"Використовує ШІ на цьому пристрої"</string>
     <string name="import_capture_camera" formatted="false">"Зробити фото"</string>

@@ -1171,6 +1171,39 @@
         <item quantity="one">"%1$d događaj se ponavlja na nepodržan način, na primer mesečno. Uvezen je samo njegov prvi datum."</item>
         <item quantity="other">"%1$d događaja se ponavlja na nepodržan način, na primer mesečno. Uvezeni su samo njihovi prvi datumi."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Dodaj ispite u „%1$s“"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="few">"%1$d ispita već postoje i preskaču se."</item>
+        <item quantity="one">"%1$d ispit već postoji i preskače se."</item>
+        <item quantity="other">"%1$d ispita već postoji i preskače se."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Ispit"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Izostavi"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Pojedinačni čas"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Izaberi za sve"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="few">"%1$d ispita"</item>
+        <item quantity="one">"%1$d ispit"</item>
+        <item quantity="other">"%1$d ispita"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Događaji koji se ne ponavljaju svake nedelje i događaji čiji naziv zvuči kao ispit. Za svaki izaberite: ispit, pojedinačni čas ili izostavi. Nazivi sa rečima kao što je „ispit“ predloženi su kao ispiti ako se održavaju najviše dva puta."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Predloženo kao ispiti"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Predloženo kao pojedinačni časovi"</string>
+    <string name="import_calendar_single_header" formatted="false">"Jednokratni događaji"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="few">"%1$d jednokratna događaja će biti izostavljena."</item>
+        <item quantity="one">"%1$d jednokratni događaj će biti izostavljen."</item>
+        <item quantity="other">"%1$d jednokratnih događaja će biti izostavljeno."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"Postoje ispiti, ali nema časova, pa se ispiti dodaju u „%1$s“. Ništa drugo se u njemu ne menja."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="few">"Prikaži sve (%1$d)"</item>
+        <item quantity="one">"Prikaži sve (%1$d)"</item>
+        <item quantity="other">"Prikaži sve (%1$d)"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · ceo dan"</string>
     <string name="import_camera_denied" formatted="false">"Dozvolite Tabuli pristup kameri u Podešavanjima ili umesto toga izaberite fotografiju ili fajl."</string>
     <string name="import_capture_ai" formatted="false">"Koristi AI na ovom uređaju"</string>
     <string name="import_capture_camera" formatted="false">"Napravi fotografiju"</string>

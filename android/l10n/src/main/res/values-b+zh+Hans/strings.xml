@@ -1089,6 +1089,31 @@
     <plurals name="import_calendar_notice_unsupportedRepeat">
         <item quantity="other">"%1$d 个日程的重复方式不受支持（例如每月重复），仅导入了首次日期。"</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"将考试添加到“%1$s”"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="other">"已有 %1$d 场考试，将跳过。"</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"考试"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"略过"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"单次课程"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"全部设为"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="other">"%1$d 场考试"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"不是每周重复的日程，以及名称像考试的日程。请为每个选择：考试、单次课程或略过。名称中含有“考试”等词且最多发生两次的会被建议为考试。"</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"建议为考试"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"建议为单次课程"</string>
+    <string name="import_calendar_single_header" formatted="false">"一次性日程"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="other">"将略过 %1$d 个一次性日程。"</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"有考试但没有课程，因此考试会添加到“%1$s”。其中其他内容不变。"</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s，%2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="other">"显示全部（%1$d 个）"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · 全天"</string>
     <string name="import_camera_denied" formatted="false">"请在“设置”中允许 Tabula 访问相机，或改为选择照片或文件。"</string>
     <string name="import_capture_ai" formatted="false">"使用这台设备上的 AI"</string>
     <string name="import_capture_camera" formatted="false">"拍照"</string>

@@ -53,6 +53,10 @@ object L10nTable {
         "import.calendar.notice.overMidnight" to 0,
         "import.calendar.notice.unreadable" to 0,
         "import.calendar.notice.unsupportedRepeat" to 0,
+        "import.calendar.single.alreadyThere" to 0,
+        "import.calendar.single.examCount" to 0,
+        "import.calendar.single.leftOut" to 0,
+        "import.calendar.single.showAll" to 0,
         "import.edit.applyToIdentical" to 0,
         "import.question.appliesTo" to 0,
         "import.review.count.lessons" to 0,
@@ -1139,6 +1143,23 @@ object L10nTable {
         m["import.calendar.notice.unknownTimeZone"] = R.string.import_calendar_notice_unknownTimeZone
         m["import.calendar.notice.unreadable"] = R.plurals.import_calendar_notice_unreadable
         m["import.calendar.notice.unsupportedRepeat"] = R.plurals.import_calendar_notice_unsupportedRepeat
+        m["import.calendar.single.addExams"] = R.string.import_calendar_single_addExams
+        m["import.calendar.single.alreadyThere"] = R.plurals.import_calendar_single_alreadyThere
+        m["import.calendar.single.choice.exam"] = R.string.import_calendar_single_choice_exam
+        m["import.calendar.single.choice.leaveOut"] = R.string.import_calendar_single_choice_leaveOut
+        m["import.calendar.single.choice.lesson"] = R.string.import_calendar_single_choice_lesson
+        m["import.calendar.single.chooseAll"] = R.string.import_calendar_single_chooseAll
+        m["import.calendar.single.examCount"] = R.plurals.import_calendar_single_examCount
+        m["import.calendar.single.footer"] = R.string.import_calendar_single_footer
+        m["import.calendar.single.group.exam"] = R.string.import_calendar_single_group_exam
+        m["import.calendar.single.group.lesson"] = R.string.import_calendar_single_group_lesson
+        m["import.calendar.single.header"] = R.string.import_calendar_single_header
+        m["import.calendar.single.leftOut"] = R.plurals.import_calendar_single_leftOut
+        m["import.calendar.single.onlyExams"] = R.string.import_calendar_single_onlyExams
+        m["import.calendar.single.row"] = R.string.import_calendar_single_row
+        m["import.calendar.single.showAll"] = R.plurals.import_calendar_single_showAll
+        m["import.calendar.single.when"] = R.string.import_calendar_single_when
+        m["import.calendar.single.whenAllDay"] = R.string.import_calendar_single_whenAllDay
         m["import.camera.denied"] = R.string.import_camera_denied
         m["import.capture.ai"] = R.string.import_capture_ai
         m["import.capture.camera"] = R.string.import_capture_camera
@@ -1318,6 +1339,8 @@ object L10nTable {
         m["mais.preview.exams"] = R.plurals.mais_preview_exams
         m["mais.preview.newSubjects"] = R.plurals.mais_preview_newSubjects
         m["mais.problem.otherSignInSite"] = R.string.mais_problem_otherSignInSite
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["mais.problem.refused"] = R.string.mais_problem_refused
         m["mais.readOnly"] = R.string.mais_readOnly
         m["mais.remove.delete"] = R.string.mais_remove_delete
@@ -1335,8 +1358,6 @@ object L10nTable {
         m["mais.signOut.message"] = R.string.mais_signOut_message
         m["mais.signOut.title"] = R.string.mais_signOut_title
         m["mais.stay.footer"] = R.string.mais_stay_footer
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["mais.stay.off.footer"] = R.string.mais_stay_off_footer
         m["mais.step.faculty"] = R.string.mais_step_faculty
         m["mais.step.groups"] = R.string.mais_step_groups
@@ -1720,6 +1741,8 @@ object L10nTable {
         m["settings.absences.period.from"] = R.string.settings_absences_period_from
         m["settings.absences.period.schoolYear"] = R.string.settings_absences_period_schoolYear
         m["settings.absences.period.to"] = R.string.settings_absences_period_to
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["settings.absences.summary.courses"] = R.string.settings_absences_summary_courses
         m["settings.absences.summary.overall"] = R.string.settings_absences_summary_overall
         m["settings.absences.title"] = R.string.settings_absences_title
@@ -1737,8 +1760,6 @@ object L10nTable {
         m["settings.backup.error.notBackup"] = R.string.settings_backup_error_notBackup
         m["settings.backup.error.title"] = R.string.settings_backup_error_title
         m["settings.backup.error.unreadable"] = R.string.settings_backup_error_unreadable
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["settings.backup.export"] = R.string.settings_backup_export
         m["settings.backup.export.failedRetry"] = R.string.settings_backup_export_failedRetry
         m["settings.backup.export.retry"] = R.string.settings_backup_export_retry
@@ -2122,6 +2143,8 @@ object L10nTable {
         m["tasks.repeat.every.weekly"] = R.plurals.tasks_repeat_every_weekly
         m["tasks.repeat.every1.daily"] = R.string.tasks_repeat_every1_daily
         m["tasks.repeat.every1.monthly"] = R.string.tasks_repeat_every1_monthly
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.repeat.every1.weekly"] = R.string.tasks_repeat_every1_weekly
         m["tasks.repeat.summary.everyWeeksOn"] = R.plurals.tasks_repeat_summary_everyWeeksOn
         m["tasks.repeat.summary.weeklyOn"] = R.string.tasks_repeat_summary_weeklyOn
@@ -2139,8 +2162,6 @@ object L10nTable {
         m["tasks.sort.priority"] = R.string.tasks_sort_priority
         m["tasks.sort.title"] = R.string.tasks_sort_title
         m["tasks.split.placeholder"] = R.string.tasks_split_placeholder
-    }
-    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.subject.none"] = R.string.tasks_subject_none
         m["tasks.title"] = R.string.tasks_title
         m["tasks.toast.completed"] = R.string.tasks_toast_completed

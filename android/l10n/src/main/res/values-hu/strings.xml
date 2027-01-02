@@ -1130,6 +1130,35 @@
         <item quantity="one">"%1$d esemény nem támogatott módon ismétlődik, például havonta. Csak az első időpontja lett importálva."</item>
         <item quantity="other">"%1$d esemény nem támogatott módon ismétlődik, például havonta. Csak az első időpontjuk lett importálva."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Vizsgák hozzáadása ehhez: „%1$s”"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="one">"%1$d vizsga már szerepel benne, ezeket kihagyjuk."</item>
+        <item quantity="other">"%1$d vizsga már szerepel benne, ezeket kihagyjuk."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Vizsga"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Kihagyás"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Egyszeri óra"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Beállítás mindegyikre"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="one">"%1$d vizsga"</item>
+        <item quantity="other">"%1$d vizsga"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Azok az események, amelyek nem ismétlődnek hetente, és amelyeknek a neve vizsgára utal. Mindegyiknél válaszd ki: vizsga, egyszeri óra vagy kihagyás. A „vizsga” és hasonló szavakat tartalmazó neveket vizsgaként javasoljuk, ha legfeljebb kétszer fordulnak elő."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Vizsgaként javasolt"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Egyszeri óraként javasolt"</string>
+    <string name="import_calendar_single_header" formatted="false">"Egyszeri események"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="one">"%1$d egyszeri esemény kimarad."</item>
+        <item quantity="other">"%1$d egyszeri esemény kimarad."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"Vizsgák vannak, órák nincsenek, ezért a vizsgák ide kerülnek: „%1$s”. Más nem változik benne."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="one">"Összes megjelenítése (%1$d)"</item>
+        <item quantity="other">"Összes megjelenítése (%1$d)"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · egész nap"</string>
     <string name="import_camera_denied" formatted="false">"Engedélyezd a Tabulának a kamerát a Beállításokban, vagy válassz inkább fotót vagy fájlt."</string>
     <string name="import_capture_ai" formatted="false">"MI-t használ ezen az eszközön"</string>
     <string name="import_capture_camera" formatted="false">"Fotó készítése"</string>

@@ -2,6 +2,7 @@ package sk.simondev.tabula.logic.sharing
 
 import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.calendar.LocalTime
+import sk.simondev.tabula.core.imports.calendarExams
 import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.presets.ProfilePreset
 import sk.simondev.tabula.core.schedule.ConflictDetector
@@ -217,6 +218,16 @@ data class ShareImportSummary(
             )
         }
     }
+}
+
+/**
+ * A calendar result with exams and no lessons into the existing timetable [to] (STUDENT_TOOLS.md §4.1): the exams get that timetable's
+ * subjects ([calendarExams]), ones already there are skipped; nothing else changes. One mutation, so one step. A deleted or missing
+ * timetable → [MutationError.NotFound] (the model refuses a read-only store itself).
+ */
+fun DatabaseMutation.Companion.addCalendarExams(exams: List<ShareExam>, to: EntityID<Timetable>) = DatabaseMutation(label = "add calendar exams") { database, clock, now ->
+    if (database.timetables.none { it.id == to && !it.isDeleted }) throw MutationError.NotFound(EntityType.timetable, to.uuid)
+    database.copy(exams = database.exams + calendarExams(exams, to, database, SystemIDGenerator(), clock, now).exams)
 }
 
 /**

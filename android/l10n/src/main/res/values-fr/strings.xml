@@ -1130,6 +1130,35 @@
         <item quantity="one">"%1$d événement se répète d’une façon non prise en charge, par exemple chaque mois. Seule sa première date a été importée."</item>
         <item quantity="other">"%1$d événements se répètent d’une façon non prise en charge, par exemple chaque mois. Seules leurs premières dates ont été importées."</item>
     </plurals>
+    <string name="import_calendar_single_addExams" formatted="false">"Ajouter les examens à « %1$s »"</string>
+    <plurals name="import_calendar_single_alreadyThere">
+        <item quantity="one">"%1$d examen y est déjà et est ignoré."</item>
+        <item quantity="other">"%1$d examens y sont déjà et sont ignorés."</item>
+    </plurals>
+    <string name="import_calendar_single_choice_exam" formatted="false">"Examen"</string>
+    <string name="import_calendar_single_choice_leaveOut" formatted="false">"Ignorer"</string>
+    <string name="import_calendar_single_choice_lesson" formatted="false">"Cours unique"</string>
+    <string name="import_calendar_single_chooseAll" formatted="false">"Choisir pour tous"</string>
+    <plurals name="import_calendar_single_examCount">
+        <item quantity="one">"%1$d examen"</item>
+        <item quantity="other">"%1$d examens"</item>
+    </plurals>
+    <string name="import_calendar_single_footer" formatted="false">"Les événements qui ne se répètent pas chaque semaine, et ceux dont le nom évoque un examen. Pour chacun, choisissez : examen, cours unique ou ignorer. Les noms contenant des mots comme « examen » sont proposés comme examens s’ils ont lieu au plus deux fois."</string>
+    <string name="import_calendar_single_group_exam" formatted="false">"Proposés comme examens"</string>
+    <string name="import_calendar_single_group_lesson" formatted="false">"Proposés comme cours uniques"</string>
+    <string name="import_calendar_single_header" formatted="false">"Événements ponctuels"</string>
+    <plurals name="import_calendar_single_leftOut">
+        <item quantity="one">"%1$d événement ponctuel sera ignoré."</item>
+        <item quantity="other">"%1$d événements ponctuels seront ignorés."</item>
+    </plurals>
+    <string name="import_calendar_single_onlyExams" formatted="false">"Il y a des examens mais aucun cours : les examens sont ajoutés à « %1$s ». Rien d’autre n’y change."</string>
+    <string name="import_calendar_single_row" formatted="false">"%1$s, %2$s"</string>
+    <plurals name="import_calendar_single_showAll">
+        <item quantity="one">"Afficher les %1$d"</item>
+        <item quantity="other">"Afficher les %1$d"</item>
+    </plurals>
+    <string name="import_calendar_single_when" formatted="false">"%1$s · %2$s"</string>
+    <string name="import_calendar_single_whenAllDay" formatted="false">"%1$s · toute la journée"</string>
     <string name="import_camera_denied" formatted="false">"Autorisez Tabula à utiliser l’appareil photo dans les Paramètres, ou choisissez plutôt une photo ou un fichier."</string>
     <string name="import_capture_ai" formatted="false">"Utilise l’IA sur cet appareil"</string>
     <string name="import_capture_camera" formatted="false">"Prendre une photo"</string>
