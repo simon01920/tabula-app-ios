@@ -94,7 +94,7 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 - RFC 5545 reader: folding, escapes, `DTSTART/DTEND/DURATION`, `TZID` (IANA, common Windows names, VTIMEZONE
   `X-LIC-LOCATION`; unknown → the timetable's zone + notice), UTC, floating, `RRULE` DAILY/WEEKLY (INTERVAL, BYDAY, UNTIL, COUNT,
   WKST), `RDATE`, `EXDATE`, `RECURRENCE-ID` replacements, `STATUS:CANCELLED`. Other frequencies: the first occurrence only + notice.
-  All-day events are left out and counted. Limits: 5 MB, 20 000 occurrences, 200 000 lines; over → typed error. Period: one year
+  All-day events are left out and counted (except one-day exam days, §4.1). Limits: 5 MB, 20 000 occurrences, 200 000 lines; over → typed error. Period: one year
   before today to two years after it (a rule without an end needs a last date); what lies outside is left out + notice. A cut-off
   or wrongly nested file is an error, never half a timetable. Hostile input never crashes or hangs.
 - Times become wall-clock times of the timetable's zone. A `TZID` with another offset is converted + notice.
@@ -106,11 +106,45 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
   **Invariant (property-tested): the imported timetable resolves to exactly the occurrences of the file in the period.** The
   description (teacher) is not read. An event over midnight
   is left out + counted. Colours from the classic palette.
-- Then the existing `ShareImportPreview` (Add as New / Replace with backup). Nothing is saved before it.
+- Then the existing `ShareImportPreview` (Add as New / Replace with backup), with the one-time events of §4.1. Nothing is saved before it.
 - UI: `ImportCaptureChoices` gets a section "Calendar" with "Calendar File (.ics)" and "Calendar Link", so every import entry has
   it. Link sheet: paste field, `webcal://` and `http://` become `https://`, same transport rules as §1 with 5 MB; the link may be private: never
   logged. A link with a user name or password is refused. A one-time import does not keep the link; the preview's **Keep Up to Date** switch
   (off by default) keeps it in the Keychain and refreshes the timetable (CALENDAR_LINKS.md). Footer: says both.
+
+### 4.1 One-time events: "Pick in the preview" (owner decision 2026-12-31) — `Import/ICSSingleEvents.swift`
+Nothing from a calendar file is filed as an exam unless the student saw it in the preview and left it as Exam.
+- **Single event** (`ICSImportResult.singles`): an occurrence (after repeats, exceptions and time zones, in the timetable's wall
+  clock) whose slot — weekday, start, end, subject, type, room — has no other date in the file; or any occurrence whose event's
+  SUMMARY or CATEGORIES suggests an exam (`ICSSchoolText.suggestedExamKind`), even when its slot has other dates (a weekly
+  "Quiz" is offered date by date). Two events with the same occurrence are one (exam when any of them says so; the first such
+  event's kind). Plus **exam days**: an all-day event that suggests an exam, lasts one day (no end, DTEND the next day or
+  DURATION P1D), does not repeat (no RRULE, RDATE, EXRULE) and lies in the period; each (date, title, type, room) once. Every
+  other all-day event stays left out and counted (`allDay`; exam days are not counted). Over midnight: left out and counted as
+  before. Order: date, all-day first, start, end, title, type, room.
+- **Suggestion**: Exam when `suggestedExamKind` names a kind, else Single Lesson. `suggestedExamKind` = the link sync's own list
+  (`examKind`), then extra words that only suggest: sk/cs zápočet, písemka; pl kolokwium, sprawdzian, zaliczenie, kartkówka; hu
+  zárthelyi, dolgozat; de Klausur, Klassenarbeit; en examination; fr partiel, interro; ro colocviu; uk іспит, екзамен, залік,
+  контрольна, тест; sr испит/ispit, колоквијум/kolokvijum, контролни/kontrolni; ja 試験, テスト, 小テスト, 中間試験; zh 考试/考試,
+  测验, 小测, 期中考试, 期末. Whole words after `ImportText.fold`; the ja/zh ones as substrings. First kind in the order quiz,
+  midterm, test, oral, written, final wins.
+- **Choices** (`ICSSingleChoice`): Exam / Single Lesson / Leave Out; an exam day offers only Exam / Leave Out (the Exam model
+  allows a date without a time: `start`/`end` `nil`). `payload(choices:)`: the lessons are built (`ICSTimetable`) from the
+  occurrences that stay lessons, so the invariant holds for them; **all Single Lesson = `payload`, byte for byte** (pinned by a
+  digest of 120 generated calendars recorded before this feature). No lesson left: a timetable without lessons (name and times
+  of `payload`) when an exam was chosen, else `noLessons`. Exam → `ShareExam`: title = event title, kind = suggestion or
+  Written, date, start, end, room; subject = the timetable subject whose folded words appear as consecutive words of the folded
+  title (most words wins, then payload order), else none — an exam never adds a subject. Over 1,000 exams → `tooLarge`.
+- **Preview**: section "One-Time Events" under the summary, hidden when there are none: "Choose for All" (more than one event),
+  one row per event (title; date · time or "All Day"; a menu with the choice), the first 20 then "Show All N", a footer that
+  explains it. The summary counts lessons and exams of the chosen result and "N … will be left out". Choices that cannot be
+  imported show the reason and turn the buttons off. Each row is one VoiceOver element, the choice its value (adjustable, plus
+  one action per choice). Free/Pro unchanged (exams are free; the import is gated as before).
+- **Calendar link differs**: a refreshing link (CALENDAR_LINKS.md §4) keeps its automatic rule (`ICSEventInfo.standard`: an exam
+  when SUMMARY or CATEGORIES has a word of `examKind`, no preview per event); the extra suggestion words and exam days are the
+  one-time import's only.
+- Debug: route `import.calendar-exams` (fixture `StudentToolsFixtures.examCalendar`). Tests: `ICSSingleEventsTests` (core),
+  `CalendarSingleChoicesTests` (TimetableUI).
 
 ## 5. Grades (credits: §7) — `TimetableCore/Model/Grade.swift`, `Schedule/GradeAverage.swift`
 - `Grade: SyncEntity` (`EntityType.grade`, root key `grades`): `timetableID`, `subjectID`, `title` (may be empty),
@@ -154,7 +188,7 @@ through the catalog. Android ports the finished Swift 1:1 (`android/docs/PORTING
 
 ## Screenshot routes
 `holidays.lookup` (DEBUG fixture, no network), `settings.quiet`, `exams.plan-revision`, `exams.detail` (seed exam with a plan),
-`import.capture`, `import.calendar-link`, `import.calendar-preview` (DEBUG fixture), `grades`, `grades.subject`, `grades.editor`,
+`import.capture`, `import.calendar-link`, `import.calendar-preview` (DEBUG fixture), `import.calendar-exams` (DEBUG fixture, §4.1), `grades`, `grades.subject`, `grades.editor`,
 `widgets.gallery-lock` or the existing gallery for the Lock Screen widget. The secondary and university seeds get grades and one planned exam.
 
 ## Not built

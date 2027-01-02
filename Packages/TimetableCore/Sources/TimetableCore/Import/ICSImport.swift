@@ -63,6 +63,11 @@ public struct ICSImportResult: Hashable, Sendable {
     /// Every lesson of the file, ascending by date and time.
     public var occurrences: [ICSOccurrence]
     public var notices: [ICSImportNotice]
+    /// One-time events (STUDENT_TOOLS.md §4.1), ascending by date and time (all-day first); apply a choice per event with
+    /// `payload(choices:)`. Timed ones are also in `occurrences` and `payload`.
+    public var singles: [ICSSingleEvent] = []
+    /// The break name `payload` was made with, for `payload(choices:)`.
+    var breakName = ""
 }
 
 public enum ICSImport {
@@ -84,7 +89,7 @@ public enum ICSImport {
     public static func result(from data: Data, timeZone: TimeZone, today: LocalDate, languages: [String], name: String,
                               breakName: String) throws(ICSImportError) -> ICSImportResult {
         let file = try ICSReader.read(data)
-        var expansion = ICSExpansion(file: file, timeZone: timeZone, period: period(today: today), languages: languages)
+        var expansion = ICSExpansion(file: file, timeZone: timeZone, period: period(today: today), languages: languages, findsExams: true)
         try expansion.run()
         guard !expansion.occurrences.isEmpty else { throw .noLessons }
         let occurrences = expansion.occurrences.sorted {
@@ -99,7 +104,9 @@ public enum ICSImport {
             if case .tooMany = error { throw .tooLarge }
             throw .damaged
         }
-        return ICSImportResult(payload: payload, occurrences: occurrences, notices: expansion.notices)
+        return ICSImportResult(payload: payload, occurrences: occurrences, notices: expansion.notices,
+                               singles: ICSImportResult.singles(occurrences, examKinds: expansion.examKinds, examDays: expansion.examDays),
+                               breakName: breakName)
     }
 }
 

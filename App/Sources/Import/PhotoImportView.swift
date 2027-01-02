@@ -203,8 +203,7 @@ struct PhotoImportView: View {
                 if canKeep, keepUpToDate, let link = calendar.link {
                     CalendarLinkConnectView(link: link, name: calendar.resolved.summary.name, keepUpToDate: $keepUpToDate, onFinish: finish)
                 } else {
-                    ShareImportPreview(resolved: calendar.resolved, notices: calendar.notices, keepUpToDate: canKeep ? $keepUpToDate : nil,
-                                       profile: profile, onFinish: finish)
+                    CalendarImportPreview(calendar: calendar, keepUpToDate: canKeep ? $keepUpToDate : nil, profile: profile, onFinish: finish)
                 }
             }
         }

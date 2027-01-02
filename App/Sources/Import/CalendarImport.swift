@@ -41,9 +41,19 @@ struct CalendarImport: Sendable {
         let calendar: ICSSchoolCalendar
     }
 
+    /// Every event as a lesson (today's import): the name, and the preview when the file has no one-time events.
     let resolved: ResolvedShare
     let notices: [LocalizedText]
     var link: Link?
+    /// What was read, for the one-time events (STUDENT_TOOLS.md §4.1).
+    let result: ICSImportResult
+    let context: CalendarContext
+
+    /// The timetable with the student's choice per one-time event (`result.singles`).
+    func resolved(choices: [ICSSingleChoice]) throws -> ResolvedShare {
+        let payload = try result.payload(choices: choices)
+        return payload == result.payload ? resolved : ResolvedShare(payload: payload, summary: try ShareImportSummary(payload: payload, context: context))
+    }
 
     /// Loads and reads `source`, off the main actor.
     @concurrent
@@ -75,7 +85,7 @@ struct CalendarImport: Sendable {
                                           breakName: options.breakName)
         return CalendarImport(resolved: ResolvedShare(payload: result.payload,
                                                       summary: try ShareImportSummary(payload: result.payload, context: options.context)),
-                              notices: result.notices.map(\.text))
+                              notices: result.notices.map(\.text), result: result, context: options.context)
     }
 
     /// A file picked in Files: one byte over the limit is enough to be refused as too large.

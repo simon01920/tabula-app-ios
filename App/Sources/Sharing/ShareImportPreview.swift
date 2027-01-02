@@ -18,6 +18,10 @@ struct ShareImportPreview: View {
     var notices: [LocalizedText] = []
     /// A calendar link's "Keep Up to Date" switch (CALENDAR_LINKS.md §2); `nil` = not offered.
     var keepUpToDate: Binding<Bool>? = nil
+    /// A calendar file's one-time events (STUDENT_TOOLS.md §4.1); `nil` = none, no section.
+    var singles: Binding<CalendarSingleChoices>? = nil
+    /// Catalog key of why the current choices cannot be imported (the buttons are off); `nil` = they can.
+    var blockedKey: String? = nil
     let profile: UserProfile?
     /// Called after a successful import (`true`) — the caller closes the sheet.
     let onFinish: (Bool) -> Void
@@ -59,10 +63,18 @@ struct ShareImportPreview: View {
                 if summary.includesTasks, summary.examCount > 0 {
                     Label { Text(verbatim: count("share.preview.exams", summary.examCount)) } icon: { Image(AppSymbol.exam) }
                 }
+                if let leftOut = singles?.wrappedValue.count(of: .leaveOut), leftOut > 0 {
+                    Label { Text(verbatim: count("import.calendar.single.leftOut", leftOut)) } icon: { Image(systemName: "minus.circle") }
+                }
             }
 
-            if summary.conflictCount > 0 || !summary.warnings.isEmpty || !notices.isEmpty {
+            if let singles { CalendarSinglesSection(choices: singles) }
+
+            if summary.conflictCount > 0 || !summary.warnings.isEmpty || !notices.isEmpty || blockedKey != nil {
                 Section {
+                    if let blockedKey {
+                        Label { Text(LocalizedStringKey(blockedKey)) } icon: { Image(AppSymbol.warning).foregroundStyle(Color.correction) }
+                    }
                     if summary.conflictCount > 0 {
                         Label {
                             Text(verbatim: count("share.preview.conflicts", summary.conflictCount))
@@ -124,14 +136,14 @@ struct ShareImportPreview: View {
                     .onInkLabel()
             }
             .buttonStyle(.borderedProminent)
-            .disabled(!canAdd || model.isReadOnly || isImporting)
+            .disabled(!canAdd || model.isReadOnly || isImporting || blockedKey != nil)
             if let target = replaceTarget {
                 Button(role: .destructive) { confirmingReplace = true } label: {
                     Text(verbatim: model.renderer.format(key: "share.preview.replace", arguments: [.text(target.name)]))
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.bordered)
-                .disabled(model.isReadOnly || isImporting)
+                .disabled(model.isReadOnly || isImporting || blockedKey != nil)
             }
             if !canAdd, let target = replaceTarget {
                 Text(verbatim: model.renderer.format(key: "share.preview.freeLimit", arguments: [.text(target.name)]))
@@ -149,7 +161,7 @@ struct ShareImportPreview: View {
     // MARK: Import
 
     private func importShared(replacing: Timetable.ID?) {
-        guard !isImporting else { return }   // B4: a second tap must not add a second copy
+        guard !isImporting, blockedKey == nil else { return }   // B4: a second tap must not add a second copy
         isImporting = true
         if replacing != nil {
             // The automatic copy comes first; no copy → nothing is replaced (same rule as Settings › Backup).
