@@ -8,6 +8,7 @@ import sk.simondev.tabula.core.schedule.withCredits
 import sk.simondev.tabula.core.support.JSONEncodable
 import sk.simondev.tabula.core.support.TextValue
 import sk.simondev.tabula.core.schoolsync.SchoolSubjectMatch.Companion.mostThenSmallest
+import sk.simondev.tabula.core.sync.SyncJSON
 import sk.simondev.tabula.core.theme.PalettePack
 
 /** Why a school answer is not applied. */
@@ -40,7 +41,14 @@ internal fun <E : SyncEntity> byID(entities: List<E>): HashMap<EntityID<*>, E> {
 /** What a sync changes, by kind, for the preview and the quiet notice. */
 enum class SchoolSyncKind { subjects, lessons, changes, grades, tasks, exams }
 
-data class SchoolSyncCount(val added: Int = 0, val changed: Int = 0, val removed: Int = 0) {
+data class SchoolSyncCount(
+    val added: Int = 0, val changed: Int = 0, val removed: Int = 0,
+    /**
+     * Stored items back in the answer after this device's last one missed them, with a field the school has otherwise that was kept as stored
+     * (written since the sync made it: maybe by the student). Not a change: [isEmpty] ignores it.
+     */
+    val kept: Int = 0,
+) {
     val isEmpty: Boolean get() = added == 0 && changed == 0 && removed == 0
 }
 
@@ -106,7 +114,7 @@ object SchoolSyncPlanner {
         confirmed: Boolean = false, today: LocalDate? = null,
     ): SchoolSyncPlan {
         val last = previous?.takeIf { it.source == current.source && it.scope == current.scope }
-        if (!confirmed) check(last, current)
+        if (!confirmed) check(last, current, today)
         val stored = database.timetables.firstOrNull { it.id == timetableID }
         if (last != null && stored?.isDeleted == true) throw SchoolSyncError.TimetableDeleted
         val mode = if (last != null) Mode.refresh else if (stored?.isDeleted != false) Mode.connect else Mode.attach
@@ -199,9 +207,10 @@ object SchoolSyncPlanner {
 
     /**
      * Throws when a part that was read lost much of what it had: fewer than half are left, or more than half are gone (a
-     * renumbering, an empty page, a broken answer). Only items inside the range that was read count.
+     * renumbering, an empty page, a broken answer). Only items inside the range that was read count, and no lesson of the frozen
+     * past ([today], else the window start): a refresh does not read those.
      */
-    internal fun check(previous: SchoolSnapshot?, current: SchoolSnapshot) {
+    internal fun check(previous: SchoolSnapshot?, current: SchoolSnapshot, today: LocalDate? = null) {
         fun <Item> shrunk(old: List<Item>, new: List<Item>, key: (Item) -> String, inRange: (Item) -> Boolean): Boolean {
             val before = old.filter(inRange)
             if (before.isEmpty()) return false
@@ -219,7 +228,8 @@ object SchoolSyncPlanner {
             val old = previous?.timetable?.lessons.orEmpty()
             if (timetable.lessons.isEmpty()) throw if (old.isEmpty()) SchoolSyncError.NoLessons else SchoolSyncError.SuspiciousAnswer
             val isShrunk = shrunk(old, timetable.lessons, SchoolLesson::externalID) { lesson ->
-                timetable.range == null || lesson.validity?.overlaps(timetable.range) ?: true
+                isUpcoming(lesson.validity?.end, today ?: timetable.range?.start) &&
+                    (timetable.range == null || lesson.validity?.overlaps(timetable.range) ?: true)
             }
             if (isShrunk) throw SchoolSyncError.SuspiciousAnswer
         }
@@ -237,6 +247,9 @@ object SchoolSyncPlanner {
     internal fun credits(stored: SubjectCredits?, written: SubjectCredits?, school: SubjectCredits?): SubjectCredits? = school?.takeIf {
         stored != school && (stored == null || stored == written || (written == null && stored.hundredths == school.hundredths))
     }
+
+    /** False for an item that ends (or falls) before [border]: on a refresh it lies in the frozen past. */
+    private fun isUpcoming(end: LocalDate?, border: LocalDate?): Boolean = border == null || end == null || end >= border
 
     private enum class Mode { connect, attach, refresh }
 
@@ -294,13 +307,16 @@ object SchoolSyncPlanner {
             resolve: (String, Boolean) -> EntityID<E> = { external, _ -> id(idKind, external) },
             /** The item in this timetable when it is one left without a timetable, else null. */
             adopt: (E, Item) -> E? = { _, _ -> null },
+            departed: List<Item>? = null, follows: Set<String> = emptySet(),
         ): Merge<E> where Item : JSONEncodable {
             if (current == null) return Merge(emptyList(), emptyList(), SchoolSyncCount())
             val byID = byID(stored)
             val old = HashMap<String, Item>()
             for (item in previous?.items.orEmpty()) old.putIfAbsent(externalID(item), item)
+            val remembered = departed.orEmpty().associateBy(externalID)
             var added = 0
             var changed = 0
+            var kept = 0
             val upserts = ArrayList<E>()
             val deletes = ArrayList<EntityID<E>>()
             val seen = HashSet<String>()
@@ -319,7 +335,21 @@ object SchoolSyncPlanner {
                     if (adopted != null) { upserts += adopted; changed += 1 }
                     return@forEachIndexed
                 }
-                val edited = update(before, item, adopted ?: existing)
+                val base = adopted ?: existing
+                val edited = if (before != null || mode != Mode.refresh || existing.isDeleted) {
+                    update(before, item, base)
+                } else {
+                    // Left the answer and came back: merged against the school's last version of it, as if it were in `previous`.
+                    remembered[external]?.let { update(it, item, base) } ?: run {
+                        // Stored and live, but no record of it (another device wrote it, or a snapshot from before 2027-01-02): a field nobody
+                        // wrote since the sync created it follows the school; one written since (by the student, or by a school change: not to
+                        // be told apart) stays, and the item is counted as kept. [follows]: fields that follow anyway.
+                        val decided = update(item, item, base) // only what the student decided in this run (a corrected match)
+                        val (written, hasKept) = keepWritten(existing, decided, school = update(null, item, decided), follows)
+                        if (hasKept) kept += 1
+                        written
+                    }
+                }
                 if (existing.isDeleted) {
                     // In this device's last answer and deleted since: the user (or another device) deleted it, and that stays.
                     // Only an item new at the school (not in `previous`) comes back.
@@ -340,7 +370,25 @@ object SchoolSyncPlanner {
                 seen += external
                 deletes += entityID
             }
-            return Merge(upserts, deletes, SchoolSyncCount(added, changed, deletes.size))
+            return Merge(upserts, deletes, SchoolSyncCount(added, changed, deletes.size, kept))
+        }
+
+        /**
+         * [edited] with each field [school] has differently from [stored] that nobody wrote since the entity was created (its field clock is still
+         * `createdAt`: the sync made it with the school's value), and the keys in [follows] (fields the planner keeps in step itself). True when a
+         * field the school has differently was kept as stored.
+         */
+        private fun <E : SyncEntity> keepWritten(stored: E, edited: E, school: E, follows: Set<String>): Pair<E, Boolean> {
+            val had = SyncJSON.record(stored)
+            val wanted = SyncJSON.record(school)
+            val result = SyncJSON.record(edited).toMutableMap()
+            var kept = false
+            for (key in had.keys + wanted.keys) {
+                if (key == "meta" || wanted[key] == had[key] || result[key] != had[key]) continue
+                val value = wanted[key]
+                if (key !in follows && stored.meta.clock(key) != stored.meta.createdAt) kept = true else if (value == null) result -= key else result[key] = value
+            }
+            return SyncJSON.decode<E>(result, stored.entityType) to kept
         }
 
         // Timetable and bell schedule
@@ -430,6 +478,7 @@ object SchoolSyncPlanner {
                         shortName = if (old == null || old.shortName != new.shortName) new.shortName else subject.shortName,
                     )
                 },
+                departed = previous?.departed?.subjects,
             )
             count(SchoolSyncKind.subjects, result.count)
             plan = plan.copy(subjects = result.upserts)
@@ -453,10 +502,12 @@ object SchoolSyncPlanner {
             for (subject in current.subjects) if (byID[id<Subject>("subject", subject.externalID)]?.isDeleted == false) used += subject.externalID
             val old = HashMap<String, SchoolSubject>()
             for (subject in previous?.subjects.orEmpty()) old.putIfAbsent(subject.externalID, subject)
+            val remembered = previous?.departed?.subjects.orEmpty().associateBy { it.externalID }
             val colors = PalettePack.classic.colors
             val subjects = ArrayList<Subject>()
             val unmatched = ArrayList<SchoolSubject>()
             var added = 0
+            var keptCount = 0
             var next = (database.subjects.filter { it.timetableID == timetableID && !it.isDeleted }.mapNotNull { it.sortIndex }.maxOrNull() ?: -1) + 1
             val seen = HashSet<String>()
             for (item in current.subjects) {
@@ -481,19 +532,25 @@ object SchoolSyncPlanner {
                 if (stored.isDeleted && !revives) continue
                 unmatched += item
                 if (mode == Mode.attach && !revives) continue
-                val before = old[item.externalID]
-                val edited = stored.copy(
+                // Like every returning item (SCHOOL_SYNC §2): against the last answer, else the remembered version, else per field.
+                val before = old[item.externalID] ?: remembered[item.externalID]
+                var edited = stored.copy(
                     meta = stored.meta.copy(isDeleted = false),
                     name = if (before != null && before.name != item.name) item.name else stored.name,
                     shortName = if (before != null && before.shortName != item.shortName) item.shortName else stored.shortName,
                 )
+                if (before == null && !stored.isDeleted && mode == Mode.refresh) {
+                    val (written, hasKept) = keepWritten(stored, edited, school = edited.copy(name = item.name, shortName = item.shortName), emptySet())
+                    edited = written
+                    if (hasKept) keptCount += 1
+                }
                 if (edited != stored) subjects += edited
             }
             val kept = unmatched.mapTo(HashSet()) { id<Subject>("subject", it.externalID) }
             // In any live timetable (the rows of deleted ones are not in `database` here): unused, it goes (`unusedSubjects`).
             pendingSubjectDeletes = match.derived.filter { it !in kept && byID[it]?.isDeleted == false }.sorted()
             plan = plan.copy(subjects = subjects, unmatchedSubjects = unmatched)
-            count(SchoolSyncKind.subjects, SchoolSyncCount(added, subjects.size - added, pendingSubjectDeletes.size))
+            count(SchoolSyncKind.subjects, SchoolSyncCount(added, subjects.size - added, pendingSubjectDeletes.size, keptCount))
         }
 
         /** A period slot or a time slot: exactly one form, else null. */
@@ -566,6 +623,20 @@ object SchoolSyncPlanner {
             }
         }
 
+        /**
+         * The generation of lesson [external] that runs [on] a date (a change of a past day belongs to the lesson of that day), else the newest one.
+         */
+        private fun lessonID(external: String, on: LocalDate, known: Map<EntityID<*>, Lesson>): EntityID<Lesson> {
+            var key = external
+            while (true) {
+                val candidate: EntityID<Lesson> = id("lesson", key)
+                val lesson = known[candidate] ?: return lessonID(external, revive = false, known)
+                val validity = lesson.validity
+                if (validity !is LessonValidity.Range || on in validity.range) return candidate
+                key += "|again"
+            }
+        }
+
         private fun knownLessons(): Map<EntityID<*>, Lesson> = byID(database.lessons).also { known -> for (lesson in plan.lessons) known[lesson.id] = lesson }
 
         /**
@@ -604,14 +675,16 @@ object SchoolSyncPlanner {
             val live = liveSubjects()
             val stored = knownLessons()
             val gapped = gaps(stored)
+            // On a refresh a lesson that lies wholly before today takes no part, on both sides: the past is frozen, so it is neither
+            // added, rewritten nor removed (and gives its notes to nobody). One the school moves into the future now is read.
             val border = if (mode == Mode.refresh) frozenBefore else null
-            // On a refresh a lesson that lies wholly before today is not read at all: the past is frozen, so it neither adds those
-            // days nor rewrites a lesson that has none (that one leaves like any removed lesson).
-            val readable = current.timetable?.let { timetable ->
-                SchoolPart(timetable.lessons.filter { border == null || it.validity == null || it.validity.end >= border })
+            val readable = current.timetable?.let { timetable -> SchoolPart(timetable.lessons.filter { isUpcoming(it.validity?.end, border) }) }
+            val read = readable?.items.orEmpty().mapTo(HashSet()) { it.externalID }
+            val before = previous?.timetable?.let { timetable ->
+                SchoolPart(timetable.lessons.filter { isUpcoming(it.validity?.end, border) || it.externalID in read })
             }
             val result = merge(
-                "lesson", previous?.timetable?.let { SchoolPart(it.lessons) }, readable, SchoolLesson::externalID, { null }, database.lessons,
+                "lesson", before, readable, SchoolLesson::externalID, { null }, database.lessons,
                 make = { item, _ ->
                     val subjectID: EntityID<Subject> = id("subject", item.subjectID)
                     val slot = slot(item)
@@ -642,6 +715,8 @@ object SchoolSyncPlanner {
                     )
                 },
                 resolve = { external, revive -> lessonID(external, revive, stored, force = external in gapped.external) },
+                departed = previous?.departed?.lessons,
+                follows = setOf("validity"), // without a record: dates follow the school (the frozen-past rules keep the past)
             )
             var (added, changed, removed) = result.count
             val upserts = result.upserts.toMutableList()
@@ -695,7 +770,7 @@ object SchoolSyncPlanner {
                 val lesson = upserts[index]
                 upserts[index] = lesson.copy(notes = lesson.notes ?: old.notes, bringList = lesson.bringList.ifEmpty { old.bringList })
             }
-            count(SchoolSyncKind.lessons, SchoolSyncCount(added, changed, removed))
+            count(SchoolSyncKind.lessons, SchoolSyncCount(added, changed, removed, result.count.kept))
             // A lesson whose subject the user deleted stays deleted.
             plan = plan.copy(lessons = upserts.filter { it.subjectID in live }, deletedLessons = deletes)
         }
@@ -703,15 +778,38 @@ object SchoolSyncPlanner {
         // Changes
 
         fun changes() {
-            val currentPart = current.changes ?: return
+            val answer = current.changes ?: return
             val known = knownLessons()
             val liveLessons = database.lessons.filter { !it.isDeleted }.mapTo(HashSet()) { it.id }
             plan.lessons.mapTo(liveLessons) { it.id }
             liveLessons -= plan.deletedLessons.toSet()
             val live = liveSubjects()
-            fun changeID(item: SchoolChange): EntityID<ScheduleOverride> = id("change", item.externalID)
-            fun lessonKey(item: SchoolChange): String? = item.lessonID?.let { "${item.date}|${lessonID(it, revive = false, known)}" }
-            val ours = (previous?.changes?.items.orEmpty() + currentPart.items).mapTo(HashSet(), ::changeID)
+            val border = if (mode == Mode.refresh) frozenBefore else null
+            val storedByID = byID(database.overrides)
+            val all = previous?.changes?.items.orEmpty() + answer.items
+            val dateOf = all.associate { it.externalID to it.date } // the answer's date wins
+            /** The entity of a school change. One the school moved away from a day now past is a new one (`…|again`): the past day keeps its own, frozen. */
+            fun changeID(external: String): EntityID<ScheduleOverride> {
+                var key = external
+                while (true) {
+                    val candidate: EntityID<ScheduleOverride> = id("change", key)
+                    val stored = storedByID[candidate]
+                    if (border == null || stored == null || stored.date >= border || stored.date == (dateOf[external] ?: stored.date)) return candidate
+                    key += "|again"
+                }
+            }
+            fun lessonKey(item: SchoolChange): String? = item.lessonID?.let { "${item.date}|${lessonID(it, on = item.date, known)}" }
+            // Every generation of a school change is the school's, never the user's own.
+            val ours = HashSet<EntityID<ScheduleOverride>>()
+            for (item in all) {
+                var key = item.externalID
+                while (true) {
+                    val candidate: EntityID<ScheduleOverride> = id("change", key)
+                    ours += candidate
+                    if (candidate !in storedByID) break
+                    key += "|again"
+                }
+            }
             val handLessons = HashSet<String>()
             val handDays = HashSet<LocalDate>()
             // Removed own changes ("date|lesson", "date|" for a day) → when each one lived (created … deleted).
@@ -733,15 +831,14 @@ object SchoolSyncPlanner {
                     handLessons += key
                 }
             }
-            val storedByID = byID(database.overrides)
             // A school change tombstoned while an own change was on its lesson and day (this sync removed it) comes back once that
-            // own change is gone: merged as new. One the user deleted before or after stays deleted.
+            // own change is gone: merged as new, also on a past day. One the user deleted before or after stays deleted.
             fun freed(item: SchoolChange): Boolean {
-                val stored = storedByID[changeID(item)]?.takeIf { it.isDeleted } ?: return false
+                val stored = storedByID[changeID(item.externalID)]?.takeIf { it.isDeleted } ?: return false
                 return listOfNotNull("${item.date}|", lessonKey(item)).any { key -> removed[key]?.any { stored.meta.updatedAt in it } == true }
             }
             fun change(item: SchoolChange): OverrideChange? {
-                val lessonID = item.lessonID?.let { lessonID(it, revive = false, known) }
+                val lessonID = item.lessonID?.let { lessonID(it, on = item.date, known) }
                 val subjectID: EntityID<Subject>? = item.subjectID?.let { id("subject", it) }
                 if (subjectID != null && subjectID !in live) return null
                 val slot = slot(item.periodID, item.span, item.start, item.end)
@@ -760,23 +857,37 @@ object SchoolSyncPlanner {
                 }
             }
             fun isBlocked(item: SchoolChange) = item.date in handDays || lessonKey(item)?.let { it in handLessons } == true
+            // On a refresh a change dated before today that is already in the database on that day (seen before, here or on another device)
+            // is left exactly as it is: never rewritten, brought back (unless freed) or removed. One never seen there is added late, so the
+            // history stays complete (one the school moved there from a coming day moves with it). Of the last answer, only changes the
+            // answer still reads (or from today on) may go.
+            val currentPart = answer.copy(
+                items = answer.items.filter { isUpcoming(it.date, border) || storedByID[changeID(it.externalID)]?.date != it.date || freed(it) },
+            )
+            val read = currentPart.items.mapTo(HashSet()) { it.externalID }
             val kept = currentPart.items.filter { !isBlocked(it) && change(it) != null }
             val freedIDs = kept.filter(::freed).mapTo(HashSet()) { it.externalID }
             val result = merge(
-                "change", previous?.changes?.let { part -> part.copy(items = part.items.filter { it.externalID !in freedIDs }) },
+                "change",
+                previous?.changes?.let { part ->
+                    part.copy(items = part.items.filter { it.externalID !in freedIDs && (isUpcoming(it.date, border) || it.externalID in read) })
+                },
                 currentPart.copy(items = kept), SchoolChange::externalID, SchoolChange::date, database.overrides,
-                make = { item, _ -> ScheduleOverride(changeID(item), created, timetableID, item.date, change(item)!!) },
+                make = { item, _ -> ScheduleOverride(changeID(item.externalID), created, timetableID, item.date, change(item)!!) },
                 update = { old, new, override ->
                     val made = if (old != new) change(new) else null
                     if (made != null) override.copy(date = new.date, change = made) else override
                 },
+                resolve = { external, _ -> changeID(external) },
+                departed = previous?.departed?.changes,
             )
             // Also a school change that is still in the answer gives way to an own one (another device may have written it after the
-            // own change was made, or the own change is newer than this device's last answer).
+            // own change was made, or the own change is newer than this device's last answer). Not on a past day: there nothing is
+            // removed (both stay; the resolver replays them in order).
             val deletes = LinkedHashSet(result.deletes)
             for (item in currentPart.items) {
-                val changeID = changeID(item)
-                if (isBlocked(item) && storedByID[changeID]?.isDeleted == false) deletes += changeID
+                val changeID = changeID(item.externalID)
+                if (isBlocked(item) && isUpcoming(item.date, border) && storedByID[changeID]?.isDeleted == false) deletes += changeID
             }
             count(SchoolSyncKind.changes, result.count.copy(removed = deletes.size))
             plan = plan.copy(overrides = result.upserts, deletedOverrides = deletes.toList())
@@ -806,6 +917,7 @@ object SchoolSyncPlanner {
                         else Grade(stored.id, stored.meta, stored.timetableID, stored.subjectID, item.title, item.valueHundredths, item.weightHundredths, item.date),
                     )
                 },
+                departed = previous?.departed?.grades,
             )
             count(SchoolSyncKind.grades, result.count)
             plan = plan.copy(grades = result.upserts.filter { it.subjectID in live }, deletedGrades = result.deletes)
@@ -857,6 +969,7 @@ object SchoolSyncPlanner {
                 adopt = { task, item ->
                     if (match == null || task.timetableID != null) null else task.copy(timetableID = timetableID, subjectID = subject(item.subjectID, live))
                 },
+                departed = previous?.departed?.tasks,
             )
             count(SchoolSyncKind.tasks, result.count)
             plan = plan.copy(tasks = result.upserts, deletedTasks = result.deletes)
@@ -884,6 +997,7 @@ object SchoolSyncPlanner {
                 adopt = { exam, item ->
                     if (match == null || exam.timetableID != null) null else exam.copy(timetableID = timetableID, subjectID = subject(item.subjectID, live))
                 },
+                departed = previous?.departed?.exams,
             )
             count(SchoolSyncKind.exams, result.count)
             plan = plan.copy(exams = result.upserts, deletedExams = result.deletes)

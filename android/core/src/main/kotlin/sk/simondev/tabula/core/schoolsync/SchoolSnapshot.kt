@@ -28,6 +28,11 @@ data class SchoolSnapshot(
     val exams: SchoolPart<SchoolExam>? = null,
     /** Format of this value (the device-local connection file stores it). */
     val version: Int = currentVersion,
+    /**
+     * The school's last version of items that left the answer ([keepingUnread] fills it). Only a baseline for the planner when such an item comes
+     * back: never applied, counted or shown. null in snapshots saved before 2027-01-02 (the fallback then).
+     */
+    val departed: SchoolDeparted? = null,
 ) : JSONEncodable {
     /**
      * **Store this as the next `previous`, never the bare answer.** This answer with what it did not read taken from [previous] (same source and
@@ -58,7 +63,8 @@ data class SchoolSnapshot(
         val credits = HashMap<String, SubjectCredits>()
         for (subject in previous.subjects) subject.credits?.let { credits.putIfAbsent(subject.externalID, it) }
         val whole = result.addingSubjects(previous.subjects.filter { it.externalID in used })
-        return whole.copy(subjects = whole.subjects.map { if (it.credits == null) it.copy(credits = credits[it.externalID]) else it })
+        val kept = whole.copy(subjects = whole.subjects.map { if (it.credits == null) it.copy(credits = credits[it.externalID]) else it })
+        return kept.copy(departed = SchoolDeparted.of(previous, now = kept))
     }
 
     /** Adds subjects not in the list yet (by `externalID`), e.g. those of grades read after the timetable. */
@@ -72,7 +78,7 @@ data class SchoolSnapshot(
 
     override fun toJSON() = jsonObject(
         "version" to version, "source" to source, "scope" to scope, "name" to name, "subjects" to subjects, "timetable" to timetable,
-        "changes" to changes, "grades" to grades, "tasks" to tasks, "exams" to exams,
+        "changes" to changes, "grades" to grades, "tasks" to tasks, "exams" to exams, "departed" to departed,
     )
 
     companion object : JSONDecodable<SchoolSnapshot> {
@@ -83,6 +89,72 @@ data class SchoolSnapshot(
             json.need("subjects", Decode.list(SchoolSubject)), json.opt("timetable", SchoolTimetable),
             json.opt("changes", SchoolPart.json(SchoolChange)), json.opt("grades", SchoolPart.json(SchoolGrade)),
             json.opt("tasks", SchoolPart.json(SchoolTask)), json.opt("exams", SchoolPart.json(SchoolExam)), json.need("version", Decode.int),
+            json.opt("departed", SchoolDeparted),
+        )
+    }
+}
+
+/**
+ * Per part, the school's last version of items that left the answer, newest departure last (SCHOOL_SYNC §2, "An item that comes back"). When one
+ * returns, the planner merges against it as if it were in `previous`: a field follows the school exactly when the school changed it. Bounded: a
+ * record whose own date lies more than [maxAgeDays] before the lower median of the dates its part knows goes, and at most [maxPerPart] stay (the
+ * earliest departures go first). Kept in the device-local connection file only. A lesson that left a window feed and started before the window is
+ * remembered cut like the planner cut it (to the day before the window): that end is the sync's, so it follows the school when the lesson returns.
+ */
+data class SchoolDeparted(
+    val subjects: List<SchoolSubject> = emptyList(),
+    val lessons: List<SchoolLesson> = emptyList(),
+    val changes: List<SchoolChange> = emptyList(),
+    val grades: List<SchoolGrade> = emptyList(),
+    val tasks: List<SchoolTask> = emptyList(),
+    val exams: List<SchoolExam> = emptyList(),
+) : JSONEncodable {
+    override fun toString(): String = "SchoolDeparted(${subjects.size} subjects, ${lessons.size} lessons)"
+
+    override fun toJSON() = jsonObject(
+        "subjects" to subjects, "lessons" to lessons, "changes" to changes, "grades" to grades, "tasks" to tasks, "exams" to exams,
+    )
+
+    companion object : JSONDecodable<SchoolDeparted> {
+        const val maxAgeDays = 400
+        const val maxPerPart = 2000
+
+        /** What [now] (the next `previous`) no longer has of [previous] and its remembered records; null when nothing. */
+        internal fun of(previous: SchoolSnapshot, now: SchoolSnapshot): SchoolDeparted? {
+            fun <Item> remember(kept: List<Item>?, left: List<Item>?, present: List<Item>?, id: (Item) -> String, date: (Item) -> LocalDate?): List<Item> {
+                val here = present.orEmpty().mapTo(HashSet(), id)
+                val seen = HashSet<String>()
+                // The latest version of each, at its latest departure; one back in the answer is no longer remembered.
+                val list = (kept.orEmpty() + left.orEmpty()).asReversed().filter { id(it) !in here && seen.add(id(it)) }.asReversed()
+                // The reference is the lower median of the dates the part knows (answer and records), not the newest: one item dated 2100 or 1970
+                // moves it by one rank at most, so it cannot make the other records go (the snapshot carries no clock).
+                val dates = (present.orEmpty() + list).mapNotNull(date).sorted()
+                val limit = if (dates.isEmpty()) null else dates[(dates.size - 1) / 2].adding(days = -maxAgeDays)
+                return list.filter { item -> limit == null || date(item)?.let { it >= limit } ?: true }.takeLast(maxPerPart)
+            }
+            val old = previous.departed
+            // The planner's window rule (SchoolSyncPlanner `lessons()`): a lesson that left the window and started before it ends the day before the
+            // window; remembered so, that cut is not taken for the school's dates when the lesson comes back.
+            val window = now.timetable?.range
+            val left = previous.timetable?.lessons?.map { lesson ->
+                val had = lesson.validity
+                if (window == null || had == null || had.start >= window.start || had.end < window.start) lesson
+                else lesson.copy(validity = LocalDateRange(had.start, window.start.adding(days = -1)))
+            }
+            return SchoolDeparted(
+                remember(old?.subjects, previous.subjects, now.subjects, { it.externalID }, { null }),
+                remember(old?.lessons, left, now.timetable?.lessons, { it.externalID }, { it.validity?.end }),
+                remember(old?.changes, previous.changes?.items, now.changes?.items, { it.externalID }, { it.date }),
+                remember(old?.grades, previous.grades?.items, now.grades?.items, { it.externalID }, { it.date }),
+                remember(old?.tasks, previous.tasks?.items, now.tasks?.items, { it.externalID }, { it.due }),
+                remember(old?.exams, previous.exams?.items, now.exams?.items, { it.externalID }, { it.date }),
+            ).takeIf { it != SchoolDeparted() }
+        }
+
+        override fun fromJSON(json: JSONValue) = SchoolDeparted(
+            json.need("subjects", Decode.list(SchoolSubject)), json.need("lessons", Decode.list(SchoolLesson)),
+            json.need("changes", Decode.list(SchoolChange)), json.need("grades", Decode.list(SchoolGrade)),
+            json.need("tasks", Decode.list(SchoolTask)), json.need("exams", Decode.list(SchoolExam)),
         )
     }
 }
