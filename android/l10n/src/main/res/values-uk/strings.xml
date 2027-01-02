@@ -92,14 +92,14 @@
     <string name="absences_summary_ownAllowance" formatted="false">"Власний ліміт для цього предмета"</string>
     <string name="absences_summary_remove" formatted="false">"Видалити"</string>
     <string name="ais_confirm_footer" formatted="false">"Показано лише останні цифри."</string>
-    <string name="ais_confirm_question" formatted="false">"Твій номер студента"</string>
-    <string name="ais_confirm_studies" formatted="false">"Вибери навчання"</string>
-    <string name="ais_error_notAllowed" formatted="false">"Tabula читає з твого університету лише фіксований список сторінок. Цього запиту в ньому немає, тому нічого не надіслано."</string>
-    <string name="ais_error_sessionExpired" formatted="false">"Твій вхід до університетської системи завершився. Увійди ще раз."</string>
-    <string name="ais_error_unavailable" formatted="false">"Система твого університету зараз не відповідає. Спробуй пізніше."</string>
-    <string name="ais_error_unexpectedAnswer" formatted="false">"Система твого університету відповіла так, як Tabula ще не знає. Нічого не змінено."</string>
-    <string name="ais_error_weekParityNeeded" formatted="false">"Деякі заняття бувають лише в непарні або парні тижні. Вибери, який тиждень непарний."</string>
-    <string name="ais_error_wrongPerson" formatted="false">"Ти увійшов як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійди з правильним обліковим записом або підключи нове навчання як новий розклад."</string>
+    <string name="ais_confirm_question" formatted="false">"Ваш номер студента"</string>
+    <string name="ais_confirm_studies" formatted="false">"Виберіть навчання"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula читає з вашого університету лише фіксований список сторінок. Цього запиту в ньому немає, тому нічого не надіслано."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Ваш вхід до університетської системи завершився. Увійдіть ще раз."</string>
+    <string name="ais_error_unavailable" formatted="false">"Система вашого університету зараз не відповідає. Спробуйте пізніше."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Система вашого університету відповіла так, як Tabula ще не знає. Нічого не змінено."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Деякі заняття бувають лише в непарні або парні тижні. Виберіть, який тиждень непарний."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Ви увійшли як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійдіть з правильним обліковим записом або підключіть нове навчання як новий розклад."</string>
     <string name="ais_how_beta" formatted="false">"Бета: Tabula створено за відомим способом, у який ці системи відповідають. Якщо відповідь не вдається прочитати, нічого не змінюється, а Tabula пропонує повідомлення лише з назвами полів."</string>
     <string name="ais_how_kept" formatted="false">"Зберігається лише на цьому пристрої: університет, твій номер студента, твої вибори й остання відповідь."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula лише читає: ніколи не записує на іспит і не виписує та нічого не надсилає. Вона звертається до університету щонайбільше 40 разів на хвилину й читає розклад щонайбільше раз на 15 хвилин."</string>
@@ -107,7 +107,7 @@
     <string name="ais_into_this" formatted="false">"Цей розклад"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Під’єднати нове навчання"</string>
-    <string name="ais_notAffiliated" formatted="false">"Tabula не пов’язана з твоїм університетом чи з авторами AiS2 і UIS."</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula не пов’язана з вашим університетом чи з авторами AiS2 і UIS."</string>
     <string name="ais_offer_ais2" formatted="false">"Розклад, оцінки та дати іспитів"</string>
     <string name="ais_offer_uis" formatted="false">"Розклад"</string>
     <string name="ais_part_timetable" formatted="false">"Розклад"</string>
@@ -118,30 +118,30 @@
         <item quantity="one">"Пропущено %1$d оцінку без кредитів"</item>
         <item quantity="other">"Пропущено %1$d оцінки без кредитів"</item>
     </plurals>
-    <string name="ais_preview_uncertain" formatted="false">"Деякі заняття можуть бути не твоїми: відповідь містила поля, яких Tabula ще не знає. Перевір їх після додавання."</string>
+    <string name="ais_preview_uncertain" formatted="false">"Деякі заняття можуть бути не вашими: відповідь містила поля, яких Tabula ще не знає. Перевірте їх після додавання."</string>
     <string name="ais_problem_otherSignInSite" formatted="false">"Університет надсилає вхід на інший сайт, який Tabula поки не відкриває. Туди нічого не надіслано."</string>
     <string name="ais_problem_tooLarge" formatted="false">"Відповідь університету була завелика. Нічого не змінено."</string>
-    <string name="ais_problem_tooSoon" formatted="false">"Розклад прочитано кілька хвилин тому. Спробуй знову через 15 хвилин."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"Розклад прочитано кілька хвилин тому. Спробуйте знову через 15 хвилин."</string>
     <string name="ais_report_button" formatted="false">"Повідомити (без особистих даних)"</string>
-    <string name="ais_report_message" formatted="false">"Це весь вміст повідомлення: університет і назви полів, які Tabula не змогла прочитати. Жодних імен, номерів, оцінок чи паролів. Нічого не надсилається, доки ти ним не поділишся."</string>
+    <string name="ais_report_message" formatted="false">"Це весь вміст повідомлення: університет і назви полів, які Tabula не змогла прочитати. Жодних імен, номерів, оцінок чи паролів. Нічого не надсилається, доки ви ним не поділитеся."</string>
     <string name="ais_report_share" formatted="false">"Поділитися"</string>
     <string name="ais_report_title" formatted="false">"Повідомлення"</string>
     <string name="ais_settings_connect" formatted="false">"Під’єднати університет"</string>
-    <string name="ais_settings_empty_footer" formatted="false">"Твій розклад, а в деяких університетах і оцінки та дати іспитів, після входу на сторінці університету."</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Ваш розклад, а в деяких університетах і оцінки та дати іспитів, після входу на сторінці університету."</string>
     <string name="ais_signIn_again" formatted="false">"Увійти знову"</string>
     <string name="ais_signIn_button" formatted="false">"Увійти"</string>
-    <string name="ais_signIn_needed" formatted="false">"Увійди, щоб розклад залишався актуальним."</string>
+    <string name="ais_signIn_needed" formatted="false">"Увійдіть, щоб розклад залишався актуальним."</string>
     <string name="ais_signOut_delete" formatted="false">"Вийти й видалити заняття, оцінки та дати іспитів"</string>
     <string name="ais_signOut_keep" formatted="false">"Вийти й усе залишити"</string>
-    <string name="ais_signOut_message" formatted="false">"Залиш те, що вже є в розкладах, або видали те, що прийшло з університету. Твої власні предмети й нотатки залишаться."</string>
+    <string name="ais_signOut_message" formatted="false">"Залиште те, що вже є в розкладах, або видаліть те, що прийшло з університету. Ваші власні предмети й нотатки залишаться."</string>
     <string name="ais_signOut_title" formatted="false">"Вийти з університету?"</string>
     <string name="ais_suspicious_title" formatted="false">"Застосувати нові дані з університету?"</string>
-    <string name="ais_title" formatted="false">"Твій університет"</string>
+    <string name="ais_title" formatted="false">"Ваш університет"</string>
     <string name="ais_uis_later" formatted="false">"Лише читання. Оцінки та дати іспитів у цьому університеті поки недоступні."</string>
     <string name="ais_unconfirmed" formatted="false">"Адреса цього університету не відповіла під час перевірки. Вхід може ще не працювати."</string>
     <string name="ais_weeks_answer" formatted="false">"Вибрати непарний тиждень"</string>
     <string name="ais_weeks_calendar" formatted="false">"Непарні номери календарних тижнів"</string>
-    <string name="ais_weeks_footer" formatted="false">"Не впевнений? Подивися розклад університету. У новому семестрі Tabula запитає знову."</string>
+    <string name="ais_weeks_footer" formatted="false">"Не впевнені? Подивіться розклад університету. У новому семестрі Tabula запитає знову."</string>
     <string name="ais_weeks_next" formatted="false">"Наступний тиждень непарний"</string>
     <string name="ais_weeks_question" formatted="false">"Деякі заняття бувають лише в непарні або лише в парні тижні. Який тиждень непарний?"</string>
     <string name="ais_weeks_this" formatted="false">"Цей тиждень непарний"</string>

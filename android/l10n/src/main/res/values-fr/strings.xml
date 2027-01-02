@@ -82,22 +82,22 @@
     <string name="absences_summary_ownAllowance" formatted="false">"Limite propre à ce cours"</string>
     <string name="absences_summary_remove" formatted="false">"Retirer"</string>
     <string name="ais_confirm_footer" formatted="false">"Seuls les derniers chiffres sont affichés."</string>
-    <string name="ais_confirm_question" formatted="false">"Ton numéro d’étudiant"</string>
-    <string name="ais_confirm_studies" formatted="false">"Choisis ton cursus"</string>
-    <string name="ais_error_notAllowed" formatted="false">"Tabula ne lit qu’une liste fixe de pages de ton université. Cette requête n’y figure pas, donc rien n’a été envoyé."</string>
-    <string name="ais_error_sessionExpired" formatted="false">"Ta connexion au système de l’université a expiré. Reconnecte-toi."</string>
-    <string name="ais_error_unavailable" formatted="false">"Le système de ton université ne répond pas pour le moment. Réessaie plus tard."</string>
-    <string name="ais_error_unexpectedAnswer" formatted="false">"Le système de ton université a répondu d’une manière que Tabula ne connaît pas encore. Rien n’a été modifié."</string>
-    <string name="ais_error_weekParityNeeded" formatted="false">"Certains cours n’ont lieu que les semaines impaires ou paires. Choisis quelle semaine est impaire."</string>
-    <string name="ais_error_wrongPerson" formatted="false">"Tu es connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connecte-toi avec le bon compte ou ajoute le nouveau cursus comme nouvel emploi du temps."</string>
+    <string name="ais_confirm_question" formatted="false">"Votre numéro d’étudiant"</string>
+    <string name="ais_confirm_studies" formatted="false">"Choisissez votre cursus"</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula ne lit qu’une liste fixe de pages de votre université. Cette requête n’y figure pas, donc rien n’a été envoyé."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Votre connexion au système de l’université a expiré. Reconnectez-vous."</string>
+    <string name="ais_error_unavailable" formatted="false">"Le système de votre université ne répond pas pour le moment. Réessayez plus tard."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Le système de votre université a répondu d’une manière que Tabula ne connaît pas encore. Rien n’a été modifié."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Certains cours n’ont lieu que les semaines impaires ou paires. Choisissez quelle semaine est impaire."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Vous êtes connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connectez-vous avec le bon compte ou ajoutez le nouveau cursus comme nouvel emploi du temps."</string>
     <string name="ais_how_beta" formatted="false">"Bêta : Tabula a été conçu d’après la façon connue dont ces systèmes répondent. S’il ne peut pas lire une réponse, il ne change rien et propose un signalement avec seulement les noms des champs."</string>
     <string name="ais_how_kept" formatted="false">"Gardé seulement sur cet appareil : l’université, ton numéro d’étudiant, tes choix et la dernière réponse."</string>
-    <string name="ais_how_readOnly" formatted="false">"Tabula ne fait que lire : il ne t’inscrit ni ne te désinscrit jamais d’un examen et n’envoie rien. Il interroge ton université au plus 40 fois par minute et lit l’emploi du temps au plus toutes les 15 minutes."</string>
+    <string name="ais_how_readOnly" formatted="false">"Tabula ne fait que lire : il ne vous inscrit ni ne vous désinscrit jamais d’un examen et n’envoie rien. Il interroge votre université au plus 40 fois par minute et lit l’emploi du temps au plus toutes les 15 minutes."</string>
     <string name="ais_how_signIn" formatted="false">"Tu te connectes sur la page de ton université ; Tabula ne voit jamais ton mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou chiffrée sur cet appareil avec « Rester connecté »."</string>
     <string name="ais_into_this" formatted="false">"Cet emploi du temps"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Connecter le nouveau cursus"</string>
-    <string name="ais_notAffiliated" formatted="false">"Tabula n’est affilié ni à ton université ni aux créateurs d’AiS2 et d’UIS."</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula n’est affilié ni à votre université ni aux créateurs d’AiS2 et d’UIS."</string>
     <string name="ais_offer_ais2" formatted="false">"Emploi du temps, notes et dates d’examen"</string>
     <string name="ais_offer_uis" formatted="false">"Emploi du temps"</string>
     <string name="ais_part_timetable" formatted="false">"Emploi du temps"</string>
@@ -106,30 +106,30 @@
         <item quantity="one">"%1$d note sans crédits ignorée"</item>
         <item quantity="other">"%1$d notes sans crédits ignorées"</item>
     </plurals>
-    <string name="ais_preview_uncertain" formatted="false">"Certains cours ne sont peut-être pas les tiens : la réponse contenait des champs que Tabula ne connaît pas encore. Vérifie-les après l’ajout."</string>
-    <string name="ais_problem_otherSignInSite" formatted="false">"Ton université envoie la connexion vers un autre site, que Tabula n’ouvre pas encore. Rien n’y a été envoyé."</string>
+    <string name="ais_preview_uncertain" formatted="false">"Certains cours ne sont peut-être pas les vôtres : la réponse contenait des champs que Tabula ne connaît pas encore. Vérifiez-les après l’ajout."</string>
+    <string name="ais_problem_otherSignInSite" formatted="false">"Votre université envoie la connexion vers un autre site, que Tabula n’ouvre pas encore. Rien n’y a été envoyé."</string>
     <string name="ais_problem_tooLarge" formatted="false">"La réponse de l’université était trop volumineuse. Rien n’a été modifié."</string>
-    <string name="ais_problem_tooSoon" formatted="false">"L’emploi du temps a été lu il y a quelques minutes. Réessaie dans 15 minutes."</string>
+    <string name="ais_problem_tooSoon" formatted="false">"L’emploi du temps a été lu il y a quelques minutes. Réessayez dans 15 minutes."</string>
     <string name="ais_report_button" formatted="false">"Signaler (sans données personnelles)"</string>
-    <string name="ais_report_message" formatted="false">"Voici tout le contenu du signalement : l’université et les noms des champs que Tabula n’a pas pu lire. Aucun nom, numéro, note ni mot de passe. Rien n’est envoyé tant que tu ne le partages pas."</string>
+    <string name="ais_report_message" formatted="false">"Voici tout le contenu du signalement : l’université et les noms des champs que Tabula n’a pas pu lire. Aucun nom, numéro, note ni mot de passe. Rien n’est envoyé tant que vous ne le partagez pas."</string>
     <string name="ais_report_share" formatted="false">"Partager"</string>
     <string name="ais_report_title" formatted="false">"Signalement"</string>
-    <string name="ais_settings_connect" formatted="false">"Connecter ton université"</string>
-    <string name="ais_settings_empty_footer" formatted="false">"Ton emploi du temps et, dans certaines universités, les notes et dates d’examen, après connexion sur la page de ton université."</string>
+    <string name="ais_settings_connect" formatted="false">"Connecter votre université"</string>
+    <string name="ais_settings_empty_footer" formatted="false">"Votre emploi du temps et, dans certaines universités, les notes et dates d’examen, après connexion sur la page de votre université."</string>
     <string name="ais_signIn_again" formatted="false">"Se reconnecter"</string>
     <string name="ais_signIn_button" formatted="false">"Se connecter"</string>
-    <string name="ais_signIn_needed" formatted="false">"Connecte-toi pour garder ton emploi du temps à jour."</string>
+    <string name="ais_signIn_needed" formatted="false">"Connectez-vous pour garder votre emploi du temps à jour."</string>
     <string name="ais_signOut_delete" formatted="false">"Se déconnecter et supprimer cours, notes et dates d’examen"</string>
     <string name="ais_signOut_keep" formatted="false">"Se déconnecter et tout garder"</string>
-    <string name="ais_signOut_message" formatted="false">"Garde ce qui est déjà dans tes emplois du temps, ou supprime ce qui vient de l’université. Tes propres matières et notes restent."</string>
+    <string name="ais_signOut_message" formatted="false">"Gardez ce qui est déjà dans vos emplois du temps, ou supprimez ce qui vient de l’université. Vos propres matières et notes restent."</string>
     <string name="ais_signOut_title" formatted="false">"Se déconnecter de l’université ?"</string>
     <string name="ais_suspicious_title" formatted="false">"Appliquer les nouvelles données de l’université ?"</string>
-    <string name="ais_title" formatted="false">"Ton université"</string>
+    <string name="ais_title" formatted="false">"Votre université"</string>
     <string name="ais_uis_later" formatted="false">"Lecture seule. Les notes et dates d’examen ne sont pas encore disponibles dans cette université."</string>
     <string name="ais_unconfirmed" formatted="false">"L’adresse de cette université n’a pas répondu lors de la vérification. La connexion peut ne pas encore fonctionner."</string>
     <string name="ais_weeks_answer" formatted="false">"Choisir la semaine impaire"</string>
     <string name="ais_weeks_calendar" formatted="false">"Numéros de semaine impairs"</string>
-    <string name="ais_weeks_footer" formatted="false">"Pas sûr ? Regarde l’emploi du temps de ton université. Tabula redemande au nouveau semestre."</string>
+    <string name="ais_weeks_footer" formatted="false">"Pas sûr ? Regardez l’emploi du temps de votre université. Tabula redemande au nouveau semestre."</string>
     <string name="ais_weeks_next" formatted="false">"La semaine prochaine est impaire"</string>
     <string name="ais_weeks_question" formatted="false">"Certains cours ont lieu seulement les semaines impaires ou seulement les semaines paires. Quelle semaine est impaire ?"</string>
     <string name="ais_weeks_this" formatted="false">"Cette semaine est impaire"</string>
@@ -1780,10 +1780,10 @@
         <item quantity="other">"%1$d événements d’autres groupes ont été ignorés."</item>
     </plurals>
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Les notes et examens de cette connexion sont dans un autre emploi du temps. Continuez à les synchroniser là-bas, ou supprimez la connexion avec ses données et reconnectez-la."</string>
-    <string name="schoolSync_error_noLessons" formatted="false">"L’emploi du temps de l’école ne contient aucun cours. Vérifie que tu as choisi la bonne classe, ou applique-le quand même."</string>
+    <string name="schoolSync_error_noLessons" formatted="false">"L’emploi du temps de l’école ne contient aucun cours. Vérifiez que vous avez choisi la bonne classe, ou appliquez-le quand même."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Cet établissement envoie aussi son propre emploi du temps : il ne peut donc pas aller dans le vôtre. Connectez-le comme nouvel emploi du temps."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifie les données de ton école avant de les appliquer quand même."</string>
-    <string name="schoolSync_error_timetableDeleted" formatted="false">"L’emploi du temps de cette connexion à l’école a été supprimé. Reconnecte-toi pour le récupérer."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifiez les données de votre école avant de les appliquer quand même."</string>
+    <string name="schoolSync_error_timetableDeleted" formatted="false">"L’emploi du temps de cette connexion à l’école a été supprimé. Reconnectez-vous pour le récupérer."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula utilise des polices, des symboles et des bibliothèques open source. Leurs mentions de licence figurent ci-dessous."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula n’inclut aucune bibliothèque tierce."</string>
     <string name="settings_about_acknowledgements_holidays" formatted="false">"Les dates de vacances contiennent des informations d’[OpenHolidays](https://www.openholidaysapi.org), mises à disposition sous la licence [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). D’autres jours fériés proviennent de [Nager.Date](https://date.nager.at) (licence MIT)."</string>

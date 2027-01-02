@@ -6452,7 +6452,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ton numéro d’étudiant"
+            "value" : "Votre numéro d’étudiant"
           }
         },
         "hu" : {
@@ -6488,19 +6488,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твој број индекса"
+            "value" : "Ваш број индекса"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoj broj indeksa"
+            "value" : "Vaš broj indeksa"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твій номер студента"
+            "value" : "Ваш номер студента"
           }
         },
         "zh-Hans" : {
@@ -6536,7 +6536,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choisis ton cursus"
+            "value" : "Choisissez votre cursus"
           }
         },
         "hu" : {
@@ -6584,7 +6584,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Вибери навчання"
+            "value" : "Виберіть навчання"
           }
         },
         "zh-Hans" : {
@@ -6602,7 +6602,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula čte z tvé univerzity jen pevný seznam stránek. Tento požadavek v něm není, proto se nic neodeslalo."
+            "value" : "Tabula čte z vaší univerzity jen pevný seznam stránek. Tento požadavek v něm není, proto se nic neodeslalo."
           }
         },
         "de" : {
@@ -6620,7 +6620,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula ne lit qu’une liste fixe de pages de ton université. Cette requête n’y figure pas, donc rien n’a été envoyé."
+            "value" : "Tabula ne lit qu’une liste fixe de pages de votre université. Cette requête n’y figure pas, donc rien n’a été envoyé."
           }
         },
         "hu" : {
@@ -6650,25 +6650,25 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula číta z tvojej univerzity len pevný zoznam stránok. Táto požiadavka v ňom nie je, preto sa nič neodoslalo."
+            "value" : "Tabula číta z vašej univerzity len pevný zoznam stránok. Táto požiadavka v ňom nie je, preto sa nič neodoslalo."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula чита са твог универзитета само утврђен списак страница. Овај захтев није на њему, па ништа није послато."
+            "value" : "Tabula чита са вашег универзитета само утврђен списак страница. Овај захтев није на њему, па ништа није послато."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula čita sa tvog univerziteta samo utvrđen spisak stranica. Ovaj zahtev nije na njemu, pa ništa nije poslato."
+            "value" : "Tabula čita sa vašeg univerziteta samo utvrđen spisak stranica. Ovaj zahtev nije na njemu, pa ništa nije poslato."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula читає з твого університету лише фіксований список сторінок. Цього запиту в ньому немає, тому нічого не надіслано."
+            "value" : "Tabula читає з вашого університету лише фіксований список сторінок. Цього запиту в ньому немає, тому нічого не надіслано."
           }
         },
         "zh-Hans" : {
@@ -6686,7 +6686,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvé přihlášení do univerzitního systému skončilo. Přihlas se znovu."
+            "value" : "Vaše přihlášení do univerzitního systému skončilo. Přihlaste se znovu."
           }
         },
         "de" : {
@@ -6704,7 +6704,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ta connexion au système de l’université a expiré. Reconnecte-toi."
+            "value" : "Votre connexion au système de l’université a expiré. Reconnectez-vous."
           }
         },
         "hu" : {
@@ -6734,25 +6734,25 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoje prihlásenie do univerzitného systému skončilo. Prihlás sa znova."
+            "value" : "Vaše prihlásenie do univerzitného systému skončilo. Prihláste sa znova."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твоја пријава на универзитетски систем је истекла. Пријави се поново."
+            "value" : "Ваша пријава на универзитетски систем је истекла. Пријавите се поново."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoja prijava na univerzitetski sistem je istekla. Prijavi se ponovo."
+            "value" : "Vaša prijava na univerzitetski sistem je istekla. Prijavite se ponovo."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твій вхід до університетської системи завершився. Увійди ще раз."
+            "value" : "Ваш вхід до університетської системи завершився. Увійдіть ще раз."
           }
         },
         "zh-Hans" : {
@@ -6770,7 +6770,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Systém tvé univerzity právě neodpovídá. Zkus to později."
+            "value" : "Systém vaší univerzity právě neodpovídá. Zkuste to později."
           }
         },
         "de" : {
@@ -6788,7 +6788,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le système de ton université ne répond pas pour le moment. Réessaie plus tard."
+            "value" : "Le système de votre université ne répond pas pour le moment. Réessayez plus tard."
           }
         },
         "hu" : {
@@ -6818,25 +6818,25 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Systém tvojej univerzity práve neodpovedá. Skús to neskôr."
+            "value" : "Systém vašej univerzity práve neodpovedá. Skúste to neskôr."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Систем твог универзитета тренутно не одговара. Покушај поново касније."
+            "value" : "Систем вашег универзитета тренутно не одговара. Покушајте поново касније."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sistem tvog univerziteta trenutno ne odgovara. Pokušaj ponovo kasnije."
+            "value" : "Sistem vašeg univerziteta trenutno ne odgovara. Pokušajte ponovo kasnije."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Система твого університету зараз не відповідає. Спробуй пізніше."
+            "value" : "Система вашого університету зараз не відповідає. Спробуйте пізніше."
           }
         },
         "zh-Hans" : {
@@ -6854,7 +6854,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Systém tvé univerzity odpověděl způsobem, který Tabula zatím nezná. Nic se nezměnilo."
+            "value" : "Systém vaší univerzity odpověděl způsobem, který Tabula zatím nezná. Nic se nezměnilo."
           }
         },
         "de" : {
@@ -6872,7 +6872,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le système de ton université a répondu d’une manière que Tabula ne connaît pas encore. Rien n’a été modifié."
+            "value" : "Le système de votre université a répondu d’une manière que Tabula ne connaît pas encore. Rien n’a été modifié."
           }
         },
         "hu" : {
@@ -6902,25 +6902,25 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Systém tvojej univerzity odpovedal spôsobom, ktorý Tabula ešte nepozná. Nič sa nezmenilo."
+            "value" : "Systém vašej univerzity odpovedal spôsobom, ktorý Tabula ešte nepozná. Nič sa nezmenilo."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Систем твог универзитета је одговорио на начин који Tabula још не познаје. Ништа није промењено."
+            "value" : "Систем вашег универзитета је одговорио на начин који Tabula још не познаје. Ништа није промењено."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sistem tvog univerziteta je odgovorio na način koji Tabula još ne poznaje. Ništa nije promenjeno."
+            "value" : "Sistem vašeg univerziteta je odgovorio na način koji Tabula još ne poznaje. Ništa nije promenjeno."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Система твого університету відповіла так, як Tabula ще не знає. Нічого не змінено."
+            "value" : "Система вашого університету відповіла так, як Tabula ще не знає. Нічого не змінено."
           }
         },
         "zh-Hans" : {
@@ -6938,7 +6938,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Některé hodiny jsou jen v lichých nebo sudých týdnech. Vyber, který týden je lichý."
+            "value" : "Některé hodiny jsou jen v lichých nebo sudých týdnech. Vyberte, který týden je lichý."
           }
         },
         "de" : {
@@ -6956,7 +6956,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Certains cours n’ont lieu que les semaines impaires ou paires. Choisis quelle semaine est impaire."
+            "value" : "Certains cours n’ont lieu que les semaines impaires ou paires. Choisissez quelle semaine est impaire."
           }
         },
         "hu" : {
@@ -6986,25 +6986,25 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niektoré hodiny sú len v nepárnych alebo párnych týždňoch. Vyber, ktorý týždeň je nepárny."
+            "value" : "Niektoré hodiny sú len v nepárnych alebo párnych týždňoch. Vyberte, ktorý týždeň je nepárny."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Неки часови се одржавају само непарним или парним недељама. Изабери која недеља је непарна."
+            "value" : "Неки часови се одржавају само непарним или парним недељама. Изаберите која недеља је непарна."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neki časovi se održavaju samo neparnim ili parnim nedeljama. Izaberi koja nedelja je neparna."
+            "value" : "Neki časovi se održavaju samo neparnim ili parnim nedeljama. Izaberite koja nedelja je neparna."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Деякі заняття бувають лише в непарні або парні тижні. Вибери, який тиждень непарний."
+            "value" : "Деякі заняття бувають лише в непарні або парні тижні. Виберіть, який тиждень непарний."
           }
         },
         "zh-Hans" : {
@@ -7022,7 +7022,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem nebo připoj nové studium jako nový rozvrh."
+            "value" : "Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlaste se správným účtem nebo připojte nové studium jako nový rozvrh."
           }
         },
         "de" : {
@@ -7040,7 +7040,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu es connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connecte-toi avec le bon compte ou ajoute le nouveau cursus comme nouvel emploi du temps."
+            "value" : "Vous êtes connecté en tant qu’autre étudiant ou à un autre cursus que celui de cette connexion. Rien n’a été importé. Connectez-vous avec le bon compte ou ajoutez le nouveau cursus comme nouvel emploi du temps."
           }
         },
         "hu" : {
@@ -7070,25 +7070,25 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toto prihlásenie patrí inej osobe alebo inému štúdiu, než má toto prepojenie. Nič sa neimportovalo. Prihlás sa správnym účtom alebo pripoj nové štúdium ako nový rozvrh."
+            "value" : "Toto prihlásenie patrí inej osobe alebo inému štúdiu, než má toto prepojenie. Nič sa neimportovalo. Prihláste sa správnym účtom alebo pripojte nové štúdium ako nový rozvrh."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пријављен си као други студент или на друге студије него што има ова веза. Ништа није увезено. Пријави се правим налогом или повежи нове студије као нови распоред."
+            "value" : "Пријављени сте као други студент или на друге студије него што има ова веза. Ништа није увезено. Пријавите се правим налогом или повежите нове студије као нови распоред."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prijavljen si kao drugi student ili na druge studije nego što ima ova veza. Ništa nije uvezeno. Prijavi se pravim nalogom ili poveži nove studije kao novi raspored."
+            "value" : "Prijavljeni ste kao drugi student ili na druge studije nego što ima ova veza. Ništa nije uvezeno. Prijavite se pravim nalogom ili povežite nove studije kao novi raspored."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ти увійшов як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійди з правильним обліковим записом або підключи нове навчання як новий розклад."
+            "value" : "Ви увійшли як інший студент або до іншого навчання, ніж у цьому підключенні. Нічого не імпортовано. Увійдіть з правильним обліковим записом або підключіть нове навчання як новий розклад."
           }
         },
         "zh-Hans" : {
@@ -7184,85 +7184,85 @@
       }
     },
     "ais.how.kept" : {
-      "comment" : "How It Works (AIS)",
+      "comment" : "How It Works (AIS). AiS2 keeps the study ID, UIS the student number.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jen v tomto iPhonu se uchovává: univerzita, vaše studentské číslo, vaše volby a poslední odpověď."
+            "value" : "Jen v tomto iPhonu se uchovává: univerzita, vaše číslo studia nebo studentské číslo, vaše volby a poslední odpověď."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur auf diesem iPhone gespeichert: die Universität, deine Matrikelnummer, deine Auswahl und die letzte Antwort."
+            "value" : "Nur auf diesem iPhone gespeichert: die Universität, deine Studien- oder Matrikelnummer, deine Auswahl und die letzte Antwort."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kept only on this iPhone: the university, your student number, your choices and the last answer."
+            "value" : "Kept only on this iPhone: the university, your study or student number, your choices and the last answer."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gardé seulement sur cet iPhone : l’université, ton numéro d’étudiant, tes choix et la dernière réponse."
+            "value" : "Gardé seulement sur cet iPhone : l’université, votre numéro de cursus ou d’étudiant, vos choix et la dernière réponse."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Csak ezen az iPhone-on tárolva: az egyetem, a hallgatói azonosítód, a választásaid és az utolsó válasz."
+            "value" : "Csak ezen az iPhone-on tárolva: az egyetem, a képzési vagy hallgatói azonosítód, a választásaid és az utolsó válasz."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このiPhoneにのみ保存：大学、学籍番号、選択内容、最後の回答。"
+            "value" : "このiPhoneにのみ保存：大学、学籍またはプログラムの番号、選択内容、最後の回答。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Przechowywane tylko na tym iPhonie: uczelnia, Twój numer studenta, Twoje wybory i ostatnia odpowiedź."
+            "value" : "Przechowywane tylko na tym iPhonie: uczelnia, Twój numer studiów lub numer studenta, Twoje wybory i ostatnia odpowiedź."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Păstrat doar pe acest iPhone: universitatea, numărul tău de student, alegerile tale și ultimul răspuns."
+            "value" : "Păstrat doar pe acest iPhone: universitatea, numărul tău de studiu sau de student, alegerile tale și ultimul răspuns."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uchováva sa iba v tomto iPhone: univerzita, vaše študentské číslo, vaše voľby a posledná odpoveď."
+            "value" : "Uchováva sa iba v tomto iPhone: univerzita, vaše číslo štúdia alebo študentské číslo, vaše voľby a posledná odpoveď."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Чува се само на овом iPhone-у: универзитет, твој број индекса, твоји избори и последњи одговор."
+            "value" : "Чува се само на овом iPhone-у: универзитет, ваш број студија или број индекса, ваши избори и последњи одговор."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Čuva se samo na ovom iPhone-u: univerzitet, tvoj broj indeksa, tvoji izbori i poslednji odgovor."
+            "value" : "Čuva se samo na ovom iPhone-u: univerzitet, vaš broj studija ili broj indeksa, vaši izbori i poslednji odgovor."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Зберігається лише на цьому iPhone: університет, твій номер студента, твої вибори й остання відповідь."
+            "value" : "Зберігається лише на цьому iPhone: університет, ваш номер навчання або номер студента, ваші вибори й остання відповідь."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "仅保存在此 iPhone 上：大学、你的学号、你的选择和最后一次回复。"
+            "value" : "仅保存在此 iPhone 上：大学、你的学业编号或学号、你的选择和最后一次回复。"
           }
         }
       }
@@ -7292,7 +7292,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula ne fait que lire : il ne t’inscrit ni ne te désinscrit jamais d’un examen et n’envoie rien. Il interroge ton université au plus 40 fois par minute et lit l’emploi du temps au plus toutes les 15 minutes."
+            "value" : "Tabula ne fait que lire : il ne vous inscrit ni ne vous désinscrit jamais d’un examen et n’envoie rien. Il interroge votre université au plus 40 fois par minute et lit l’emploi du temps au plus toutes les 15 minutes."
           }
         },
         "hu" : {
@@ -7328,13 +7328,13 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula само чита: никад те не пријављује на испит нити одјављује и ништа не шаље. Пита универзитет највише 40 пута у минути и чита распоред највише на 15 минута."
+            "value" : "Tabula само чита: никад вас не пријављује на испит нити одјављује и ништа не шаље. Пита универзитет највише 40 пута у минути и чита распоред највише на 15 минута."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula samo čita: nikad te ne prijavljuje na ispit niti odjavljuje i ništa ne šalje. Pita univerzitet najviše 40 puta u minuti i čita raspored najviše na 15 minuta."
+            "value" : "Tabula samo čita: nikad vas ne prijavljuje na ispit niti odjavljuje i ništa ne šalje. Pita univerzitet najviše 40 puta u minuti i čita raspored najviše na 15 minuta."
           }
         },
         "uk" : {
@@ -7358,7 +7358,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přihlašujete se na vlastní stránce univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen za běhu aplikace, nebo se zapnutým Zůstat přihlášen v klíčence tohoto iPhonu."
+            "value" : "Přihlašujete se na vlastní stránce univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen za běhu aplikace, nebo se zapnutým Zapamatovat přihlášení v klíčence tohoto iPhonu."
           }
         },
         "de" : {
@@ -7376,7 +7376,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu te connectes sur la page de ton université ; Tabula ne voit jamais ton mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou dans le trousseau de cet iPhone avec Rester connecté."
+            "value" : "Vous vous connectez sur la page de votre université ; Tabula ne voit jamais votre mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou dans le trousseau de cet iPhone avec Rester connecté."
           }
         },
         "hu" : {
@@ -7388,43 +7388,43 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "大学のページでサインインします。Tabulaがパスワードを見ることはありません。サインインはTabulaの実行中だけ、または「サインインしたまま」がオンのときはこのiPhoneのキーチェーンに保持されます。"
+            "value" : "大学のページでサインインします。Tabulaがパスワードを見ることはありません。サインインはTabulaの実行中だけ、または「サインインしたままにする」がオンのときはこのiPhoneのキーチェーンに保持されます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją Pozostań zalogowany, w pęku kluczy tego iPhone’a."
+            "value" : "Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją Zachowaj logowanie, w pęku kluczy tego iPhone’a."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu Rămâi conectat, în portcheiul acestui iPhone."
+            "value" : "Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu Păstrează autentificarea, în portcheiul acestui iPhone."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prihlasujete sa na vlastnej stránke univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová iba počas behu aplikácie, alebo so zapnutým Zostať prihlásený v kľúčenke tohto iPhonu."
+            "value" : "Prihlasujete sa na stránke svojej univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová iba počas behu aplikácie alebo so zapnutým Zapamätať prihlásenie v kľúčenke tohto iPhonu."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пријављујеш се на страници свог универзитета; Tabula никад не види твоју лозинку. Пријава се чува само док Tabula ради, или са опцијом Остани пријављен у привеску кључева овог iPhone-а."
+            "value" : "Пријављујете се на страници свог универзитета; Tabula никад не види вашу лозинку. Пријава се чува само док Tabula ради, или са опцијом Задржи пријаву у привеску кључева овог iPhone-а."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prijavljuješ se na stranici svog univerziteta; Tabula nikad ne vidi tvoju lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom Ostani prijavljen u privesku ključeva ovog iPhone-a."
+            "value" : "Prijavljujete se na stranici svog univerziteta; Tabula nikad ne vidi vašu lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom Zadrži prijavu u privesku ključeva ovog iPhone-a."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ти входиш на сторінці свого університету; Tabula ніколи не бачить твого пароля. Вхід зберігається лише поки працює Tabula або, з опцією «Залишатися в системі», у зв’язці ключів цього iPhone."
+            "value" : "Ви входите на сторінці свого університету; Tabula ніколи не бачить вашого пароля. Вхід зберігається лише поки працює Tabula або, з опцією «Залишатися в системі», у зв’язці ключів цього iPhone."
           }
         },
         "zh-Hans" : {
@@ -7712,7 +7712,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula n’est affilié ni à ton université ni aux créateurs d’AiS2 et d’UIS."
+            "value" : "Tabula n’est affilié ni à votre université ni aux créateurs d’AiS2 et d’UIS."
           }
         },
         "hu" : {
@@ -7748,19 +7748,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula није повезана са твојим универзитетом ни са ауторима система AiS2 и UIS."
+            "value" : "Tabula није повезана са вашим универзитетом ни са ауторима система AiS2 и UIS."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nije povezana sa tvojim univerzitetom ni sa autorima sistema AiS2 i UIS."
+            "value" : "Tabula nije povezana sa vašim univerzitetom ni sa autorima sistema AiS2 i UIS."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula не пов’язана з твоїм університетом чи з авторами AiS2 і UIS."
+            "value" : "Tabula не пов’язана з вашим університетом чи з авторами AiS2 і UIS."
           }
         },
         "zh-Hans" : {
@@ -8426,7 +8426,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Certains cours ne sont peut-être pas les tiens : la réponse contenait des champs que Tabula ne connaît pas encore. Vérifie-les après l’ajout."
+            "value" : "Certains cours ne sont peut-être pas les vôtres : la réponse contenait des champs que Tabula ne connaît pas encore. Vérifiez-les après l’ajout."
           }
         },
         "hu" : {
@@ -8462,19 +8462,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Неки часови можда нису твоји: одговор је садржао поља која Tabula још не познаје. Провери их после додавања."
+            "value" : "Неки часови можда нису ваши: одговор је садржао поља која Tabula још не познаје. Проверите их после додавања."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neki časovi možda nisu tvoji: odgovor je sadržao polja koja Tabula još ne poznaje. Proveri ih posle dodavanja."
+            "value" : "Neki časovi možda nisu vaši: odgovor je sadržao polja koja Tabula još ne poznaje. Proverite ih posle dodavanja."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Деякі заняття можуть бути не твоїми: відповідь містила поля, яких Tabula ще не знає. Перевір їх після додавання."
+            "value" : "Деякі заняття можуть бути не вашими: відповідь містила поля, яких Tabula ще не знає. Перевірте їх після додавання."
           }
         },
         "zh-Hans" : {
@@ -8510,7 +8510,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ton université envoie la connexion vers un autre site, que Tabula n’ouvre pas encore. Rien n’y a été envoyé."
+            "value" : "Votre université envoie la connexion vers un autre site, que Tabula n’ouvre pas encore. Rien n’y a été envoyé."
           }
         },
         "hu" : {
@@ -8546,13 +8546,13 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твој универзитет шаље пријаву на други сајт, који Tabula још не отвара. Ништа није послато тамо."
+            "value" : "Ваш универзитет шаље пријаву на други сајт, који Tabula још не отвара. Ништа није послато тамо."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoj univerzitet šalje prijavu na drugi sajt, koji Tabula još ne otvara. Ništa nije poslato tamo."
+            "value" : "Vaš univerzitet šalje prijavu na drugi sajt, koji Tabula još ne otvara. Ništa nije poslato tamo."
           }
         },
         "uk" : {
@@ -8678,7 +8678,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’emploi du temps a été lu il y a quelques minutes. Réessaie dans 15 minutes."
+            "value" : "L’emploi du temps a été lu il y a quelques minutes. Réessayez dans 15 minutes."
           }
         },
         "hu" : {
@@ -8714,19 +8714,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Распоред је учитан пре неколико минута. Покушај поново за 15 минута."
+            "value" : "Распоред је учитан пре неколико минута. Покушајте поново за 15 минута."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Raspored je učitan pre nekoliko minuta. Pokušaj ponovo za 15 minuta."
+            "value" : "Raspored je učitan pre nekoliko minuta. Pokušajte ponovo za 15 minuta."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Розклад прочитано кілька хвилин тому. Спробуй знову через 15 хвилин."
+            "value" : "Розклад прочитано кілька хвилин тому. Спробуйте знову через 15 хвилин."
           }
         },
         "zh-Hans" : {
@@ -8846,7 +8846,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voici tout le contenu du signalement : l’université et les noms des champs que Tabula n’a pas pu lire. Aucun nom, numéro, note ni mot de passe. Rien n’est envoyé tant que tu ne le partages pas."
+            "value" : "Voici tout le contenu du signalement : l’université et les noms des champs que Tabula n’a pas pu lire. Aucun nom, numéro, note ni mot de passe. Rien n’est envoyé tant que vous ne le partagez pas."
           }
         },
         "hu" : {
@@ -8882,19 +8882,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ово је цео садржај пријаве: универзитет и називи поља која Tabula није могла да прочита. Без имена, бројева, оцена и лозинки. Ништа се не шаље док је не поделиш."
+            "value" : "Ово је цео садржај пријаве: универзитет и називи поља која Tabula није могла да прочита. Без имена, бројева, оцена и лозинки. Ништа се не шаље док је не поделите."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ovo je ceo sadržaj prijave: univerzitet i nazivi polja koja Tabula nije mogla da pročita. Bez imena, brojeva, ocena i lozinki. Ništa se ne šalje dok je ne podeliš."
+            "value" : "Ovo je ceo sadržaj prijave: univerzitet i nazivi polja koja Tabula nije mogla da pročita. Bez imena, brojeva, ocena i lozinki. Ništa se ne šalje dok je ne podelite."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Це весь вміст повідомлення: університет і назви полів, які Tabula не змогла прочитати. Жодних імен, номерів, оцінок чи паролів. Нічого не надсилається, доки ти ним не поділишся."
+            "value" : "Це весь вміст повідомлення: університет і назви полів, які Tabula не змогла прочитати. Жодних імен, номерів, оцінок чи паролів. Нічого не надсилається, доки ви ним не поділитеся."
           }
         },
         "zh-Hans" : {
@@ -9098,7 +9098,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Connecter ton université"
+            "value" : "Connecter votre université"
           }
         },
         "hu" : {
@@ -9182,7 +9182,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ton emploi du temps et, dans certaines universités, les notes et dates d’examen, après connexion sur la page de ton université."
+            "value" : "Votre emploi du temps et, dans certaines universités, les notes et dates d’examen, après connexion sur la page de votre université."
           }
         },
         "hu" : {
@@ -9218,19 +9218,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твој распоред, а на неким универзитетима и оцене и термини испита, када се пријавиш на страници свог универзитета."
+            "value" : "Ваш распоред, а на неким универзитетима и оцене и термини испита, када се пријавите на страници свог универзитета."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoj raspored, a na nekim univerzitetima i ocene i termini ispita, kada se prijaviš na stranici svog univerziteta."
+            "value" : "Vaš raspored, a na nekim univerzitetima i ocene i termini ispita, kada se prijavite na stranici svog univerziteta."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твій розклад, а в деяких університетах і оцінки та дати іспитів, після входу на сторінці університету."
+            "value" : "Ваш розклад, а в деяких університетах і оцінки та дати іспитів, після входу на сторінці університету."
           }
         },
         "zh-Hans" : {
@@ -9434,7 +9434,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Connecte-toi pour garder ton emploi du temps à jour."
+            "value" : "Connectez-vous pour garder votre emploi du temps à jour."
           }
         },
         "hu" : {
@@ -9470,19 +9470,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пријави се да би распоред остао ажуран."
+            "value" : "Пријавите се да би распоред остао ажуран."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prijavi se da bi raspored ostao ažuran."
+            "value" : "Prijavite se da bi raspored ostao ažuran."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Увійди, щоб розклад залишався актуальним."
+            "value" : "Увійдіть, щоб розклад залишався актуальним."
           }
         },
         "zh-Hans" : {
@@ -9686,7 +9686,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Garde ce qui est déjà dans tes emplois du temps, ou supprime ce qui vient de l’université. Tes propres matières et notes restent."
+            "value" : "Gardez ce qui est déjà dans vos emplois du temps, ou supprimez ce qui vient de l’université. Vos propres matières et notes restent."
           }
         },
         "hu" : {
@@ -9722,19 +9722,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Задржи оно што је већ у твојим распоредима или обриши оно што је стигло са универзитета. Твоји предмети и белешке остају."
+            "value" : "Задржите оно што је већ у вашим распоредима или обришите оно што је стигло са универзитета. Ваши предмети и белешке остају."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zadrži ono što je već u tvojim rasporedima ili obriši ono što je stiglo sa univerziteta. Tvoji predmeti i beleške ostaju."
+            "value" : "Zadržite ono što je već u vašim rasporedima ili obrišite ono što je stiglo sa univerziteta. Vaši predmeti i beleške ostaju."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Залиш те, що вже є в розкладах, або видали те, що прийшло з університету. Твої власні предмети й нотатки залишаться."
+            "value" : "Залиште те, що вже є в розкладах, або видаліть те, що прийшло з університету. Ваші власні предмети й нотатки залишаться."
           }
         },
         "zh-Hans" : {
@@ -9938,7 +9938,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ton université"
+            "value" : "Votre université"
           }
         },
         "hu" : {
@@ -9974,19 +9974,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твој универзитет"
+            "value" : "Ваш универзитет"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoj univerzitet"
+            "value" : "Vaš univerzitet"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Твій університет"
+            "value" : "Ваш університет"
           }
         },
         "zh-Hans" : {
@@ -10358,7 +10358,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pas sûr ? Regarde l’emploi du temps de ton université. Tabula redemande au nouveau semestre."
+            "value" : "Pas sûr ? Regardez l’emploi du temps de votre université. Tabula redemande au nouveau semestre."
           }
         },
         "hu" : {
@@ -10394,19 +10394,19 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ниси сигуран? Погледај распоред универзитета. У новом семестру Tabula ће поново питати."
+            "value" : "Нисте сигурни? Погледајте распоред универзитета. У новом семестру Tabula ће поново питати."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nisi siguran? Pogledaj raspored univerziteta. U novom semestru Tabula će ponovo pitati."
+            "value" : "Niste sigurni? Pogledajte raspored univerziteta. U novom semestru Tabula će ponovo pitati."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Не впевнений? Подивися розклад університету. У новому семестрі Tabula запитає знову."
+            "value" : "Не впевнені? Подивіться розклад університету. У новому семестрі Tabula запитає знову."
           }
         },
         "zh-Hans" : {
@@ -111218,85 +111218,85 @@
       }
     },
     "mais.stay.footer" : {
-      "comment" : "MAIS: footer under Stay Signed In when it is on. MAIS has no stored password, only the sign-in session.",
+      "comment" : "MAIS and AIS: footer under Stay Signed In when it is on. There is no stored password, only the sign-in session.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula uchovává přihlášení jen v klíčence tohoto zařízení. Když ho MAIS ukončí, přihlásíte se znovu."
+            "value" : "Tabula uchovává přihlášení jen v klíčence tohoto zařízení. Když ho univerzitní systém ukončí, přihlásíte se znovu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula behält die Anmeldung nur im Schlüsselbund dieses Geräts. Beendet MAIS sie, meldest du dich erneut an."
+            "value" : "Tabula behält die Anmeldung nur im Schlüsselbund dieses Geräts. Beendet das Universitätssystem sie, meldest du dich erneut an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula keeps the sign-in in the keychain of this device only. When MAIS ends it, you sign in again."
+            "value" : "Tabula keeps the sign-in in the keychain of this device only. When the university system ends it, you sign in again."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula garde la connexion uniquement dans le trousseau de cet appareil. Quand MAIS y met fin, vous vous reconnectez."
+            "value" : "Tabula garde la connexion uniquement dans le trousseau de cet appareil. Quand le système de l’université y met fin, vous vous reconnectez."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Tabula a bejelentkezést csak ennek az eszköznek a kulcstartójában őrzi. Ha a MAIS lezárja, újra be kell jelentkezned."
+            "value" : "A Tabula a bejelentkezést csak ennek az eszköznek a kulcstartójában őrzi. Ha az egyetemi rendszer lezárja, újra be kell jelentkezned."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabulaはサインイン情報をこのデバイスのキーチェーンにのみ保持します。MAIS側で終了した場合は、もう一度サインインしてください。"
+            "value" : "Tabulaはサインイン情報をこのデバイスのキーチェーンにのみ保持します。大学のシステム側で終了した場合は、もう一度サインインしてください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula przechowuje logowanie tylko w pęku kluczy tego urządzenia. Gdy MAIS je zakończy, zalogujesz się ponownie."
+            "value" : "Tabula przechowuje logowanie tylko w pęku kluczy tego urządzenia. Gdy system uczelni je zakończy, zalogujesz się ponownie."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula păstrează autentificarea doar în breloc (Keychain) pe acest dispozitiv. Când MAIS o încheie, te autentifici din nou."
+            "value" : "Tabula păstrează autentificarea doar în breloc (Keychain) pe acest dispozitiv. Când sistemul universității o încheie, te autentifici din nou."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula uchováva prihlásenie len v kľúčenke tohto zariadenia. Keď ho MAIS ukončí, prihlásite sa znova."
+            "value" : "Tabula uchováva prihlásenie len v kľúčenke tohto zariadenia. Keď ho univerzitný systém ukončí, prihlásite sa znova."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula чува пријаву само у привезку кључева овог уређаја. Када је MAIS оконча, пријављујете се поново."
+            "value" : "Tabula чува пријаву само у привезку кључева овог уређаја. Када је универзитетски систем оконча, пријављујете се поново."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula čuva prijavu samo u privezku ključeva ovog uređaja. Kada je MAIS okonča, prijavljujete se ponovo."
+            "value" : "Tabula čuva prijavu samo u privezku ključeva ovog uređaja. Kada je univerzitetski sistem okonča, prijavljujete se ponovo."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula зберігає вхід лише в в’язці ключів цього пристрою. Коли MAIS його завершить, ви входите знову."
+            "value" : "Tabula зберігає вхід лише в в’язці ключів цього пристрою. Коли університетська система його завершить, ви входите знову."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula 只在此设备的钥匙串中保留登录状态。MAIS 结束登录后，你需要重新登录。"
+            "value" : "Tabula 只在此设备的钥匙串中保留登录状态。大学系统结束登录后，你需要重新登录。"
           }
         }
       }
@@ -145724,7 +145724,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’emploi du temps de l’école ne contient aucun cours. Vérifie que tu as choisi la bonne classe, ou applique-le quand même."
+            "value" : "L’emploi du temps de l’école ne contient aucun cours. Vérifiez que vous avez choisi la bonne classe, ou appliquez-le quand même."
           }
         },
         "hu" : {
@@ -145892,7 +145892,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifie les données de ton école avant de les appliquer quand même."
+            "value" : "L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifiez les données de votre école avant de les appliquer quand même."
           }
         },
         "hu" : {
@@ -145976,7 +145976,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’emploi du temps de cette connexion à l’école a été supprimé. Reconnecte-toi pour le récupérer."
+            "value" : "L’emploi du temps de cette connexion à l’école a été supprimé. Reconnectez-vous pour le récupérer."
           }
         },
         "hu" : {

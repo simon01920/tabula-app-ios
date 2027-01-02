@@ -134,10 +134,12 @@ final class AISConnectModel {
             let key = await sync.signedInAgain(session: session)
             guard !Task.isCancelled else { return }
             isWorking = false
-            if let key {
+            let problem = key.map { key in AISProblem.allCases.first { $0.l10nKey == key } ?? .refused }
+            if let key, let problem, problem.needsSignIn || !sync.hasSession {
                 problemKey = key
-                stop(AISFailure(AISProblem.allCases.first { $0.l10nKey == key } ?? .refused))
+                stop(AISFailure(problem))
             } else {
+                // The sign-in worked: the connection's page shows what is left (the odd week, the Report) with its way out.
                 onFinish()
             }
         }

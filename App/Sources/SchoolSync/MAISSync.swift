@@ -224,7 +224,7 @@ final class MAISSync {
                 part.previous = result.snapshot.keepingUnread(from: result.plannerPrevious)
                 part.status.succeeded(at: model.now)
             case .suspicious:
-                part.status.lastAttempt = model.now
+                part.status.asked(at: model.now)
                 pending = Pending(answer: .timetable(snapshot: result.snapshot, previous: result.plannerPrevious))
             case .timetableDeleted: part.status.failed(.timetableDeleted, at: model.now)
             case .refused: part.status.failed(.refused, at: model.now)
@@ -281,7 +281,7 @@ final class MAISSync {
                 part.applied(plan)
                 part.status.succeeded(at: model.now)
             case .suspicious:
-                part.status.lastAttempt = model.now
+                part.status.asked(at: model.now)
                 pending = Pending(answer: .student(snapshot: result.snapshot))
             case .timetableDeleted: part.status.failed(.timetableDeleted, at: model.now)
             case .refused: part.status.failed(Self.problem(raw), at: model.now)

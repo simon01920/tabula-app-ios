@@ -292,6 +292,26 @@ struct AISAppTests {
         #expect(filtered.exams == nil && !filtered.subjects.contains { $0.externalID == "KM/MAT1" })
     }
 
+    /// Sign Out with Delete with lessons and grades in the university's timetable: nothing of the university stays, its subjects too.
+    @Test func signOutWithDeleteLeavesNoSubjectOfTheUniversity() async throws {
+        var steps = try await signedIn(ais2)
+        try await steps.read(Set(AISPart.allCases), today: today)
+        let result = try steps.result(parts: Set(AISPart.allCases), weeks: nil, today: today)
+        let lessons = try #require(result.timetable), grades = try #require(result.student)
+        var connection = AISConnection(university: ais2, person: AISFixtureWire.study, studyName: nil, name: "AIS", staySignedIn: false,
+                                       parts: Set(AISPart.allCases), weeks: nil, timetable: lessons, student: nil, at: Date(timeIntervalSince1970: 0))
+        let timetable = connection.timetableID(ais2)
+        var database = try apply(.applySchoolSync(previous: nil, current: lessons, confirmed: true, today: today), to: ownDatabase().0)
+        let plan = try SchoolSyncPlanner.plan(previous: nil, current: grades, database: database, into: timetable, confirmed: true, today: today)
+        database = try apply(.applySchoolSync(previous: nil, current: grades, into: timetable, matches: plan.subjectMatches, confirmed: true,
+                                              today: today), to: database)
+        #expect(database.grades.contains { !$0.isDeleted && $0.timetableID == timetable })
+        connection.student = AISConnection.StudentPart(into: timetable, matches: plan.subjectMatches, skipped: [], previous: grades)
+        for step in connection.deletions(today: today) { database = try apply(step, to: database) }
+        #expect(!database.grades.contains { !$0.isDeleted } && !database.lessons.contains { !$0.isDeleted })
+        #expect(!database.subjects.contains { !$0.isDeleted && $0.timetableID == timetable })
+    }
+
     @Test func creditsOfEarlierYearsAreCarriedBecauseAiS2ReadsOneYear() async throws {
         var steps = try await signedIn(ais2)
         try await steps.read([.grades], today: today)
@@ -342,7 +362,14 @@ struct AISAppTests {
         #expect(!status.isPaused && status.failures == 1)
         status.failed(.wrongPerson, at: later)
         #expect(status.isPaused)
+        // Signed in again, a much smaller answer: the question is asked, the old problem goes, it is no success.
+        let asked = later.addingTimeInterval(60)
+        status.asked(at: asked)
+        #expect(status.problem == nil && status.failures == 0 && !status.isPaused && status.lastAttempt == asked
+            && status.lastSuccess == Date(timeIntervalSince1970: 0))
         #expect(AISFailure(.unexpectedAnswer(fields: ["a"])) == AISFailure(.unexpectedAnswer, fields: ["a"]))
+        // After a sign-in that worked, only a problem about the sign-in keeps the sheet on Sign In Again.
+        #expect(AISProblem.allCases.filter(\.needsSignIn) == [.sessionExpired, .wrongPerson, .otherSignInSite])
         #expect(AISFailure(AISError.weekParityNeeded).problem == .weekParityNeeded && AISProblem.wrongPerson.l10nKey == AISError.wrongPerson.l10nKey)
         let missing = (AISProblem.allCases.map(\.l10nKey) + AISPart.allCases.map(\.l10nKey)).filter { EnglishCatalog.values[$0] == nil }
         #expect(missing.isEmpty, "\(missing)")

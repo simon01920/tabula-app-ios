@@ -38,6 +38,10 @@ public enum AISProblem: String, Codable, Hashable, Sendable, CaseIterable, Schoo
         [.sessionExpired, .wrongPerson, .weekParityNeeded, .notAllowed, .otherSignInSite, .connectedElsewhere, .timetableDeleted]
             .contains(self)
     }
+
+    /// About the sign-in itself: only signing in (again, or with the right account) fixes it. After a sign-in that worked, the
+    /// other problems are shown on the connection's page with their own way out (the odd week, the Report).
+    public var needsSignIn: Bool { [.sessionExpired, .wrongPerson, .otherSignInSite].contains(self) }
 }
 
 /// A problem, with the names of the fields behind an `unexpectedAnswer` (names, never values) for the Report.

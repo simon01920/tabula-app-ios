@@ -94,12 +94,12 @@
     <string name="ais_confirm_footer" formatted="false">"Zobrazují se jen poslední číslice."</string>
     <string name="ais_confirm_question" formatted="false">"Vaše studentské číslo"</string>
     <string name="ais_confirm_studies" formatted="false">"Vyberte studium"</string>
-    <string name="ais_error_notAllowed" formatted="false">"Tabula čte z tvé univerzity jen pevný seznam stránek. Tento požadavek v něm není, proto se nic neodeslalo."</string>
-    <string name="ais_error_sessionExpired" formatted="false">"Tvé přihlášení do univerzitního systému skončilo. Přihlas se znovu."</string>
-    <string name="ais_error_unavailable" formatted="false">"Systém tvé univerzity právě neodpovídá. Zkus to později."</string>
-    <string name="ais_error_unexpectedAnswer" formatted="false">"Systém tvé univerzity odpověděl způsobem, který Tabula zatím nezná. Nic se nezměnilo."</string>
-    <string name="ais_error_weekParityNeeded" formatted="false">"Některé hodiny jsou jen v lichých nebo sudých týdnech. Vyber, který týden je lichý."</string>
-    <string name="ais_error_wrongPerson" formatted="false">"Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlas se správným účtem nebo připoj nové studium jako nový rozvrh."</string>
+    <string name="ais_error_notAllowed" formatted="false">"Tabula čte z vaší univerzity jen pevný seznam stránek. Tento požadavek v něm není, proto se nic neodeslalo."</string>
+    <string name="ais_error_sessionExpired" formatted="false">"Vaše přihlášení do univerzitního systému skončilo. Přihlaste se znovu."</string>
+    <string name="ais_error_unavailable" formatted="false">"Systém vaší univerzity právě neodpovídá. Zkuste to později."</string>
+    <string name="ais_error_unexpectedAnswer" formatted="false">"Systém vaší univerzity odpověděl způsobem, který Tabula zatím nezná. Nic se nezměnilo."</string>
+    <string name="ais_error_weekParityNeeded" formatted="false">"Některé hodiny jsou jen v lichých nebo sudých týdnech. Vyberte, který týden je lichý."</string>
+    <string name="ais_error_wrongPerson" formatted="false">"Toto přihlášení patří jiné osobě nebo jinému studiu, než má toto propojení. Nic se neimportovalo. Přihlaste se správným účtem nebo připojte nové studium jako nový rozvrh."</string>
     <string name="ais_how_beta" formatted="false">"Beta: Tabula vznikla podle toho, jak tyto systémy podle dostupných informací odpovídají. Když odpověď nedokáže přečíst, nic nezmění a nabídne hlášení jen s názvy polí."</string>
     <string name="ais_how_kept" formatted="false">"Jen v tomto zařízení se uchovává: univerzita, vaše studentské číslo, vaše volby a poslední odpověď."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula jen čte: nikdy vás nepřihlásí na zkoušku ani neodhlásí a nic neodesílá. Univerzity se ptá nejvýš 40krát za minutu a rozvrh čte nejvýš jednou za 15 minut."</string>
