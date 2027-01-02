@@ -16,7 +16,7 @@ private func read(_ body: () throws -> [String]) -> [String] {
     } catch { return ["E|" + (error is DecodingError ? "decoding" : "\(error)")] }
 }
 
-private func compact(_ value: Any) throws -> String {
+func compact(_ value: Any) throws -> String {
     String(decoding: try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys, .withoutEscapingSlashes, .fragmentsAllowed]), as: UTF8.self)
 }
 
@@ -81,7 +81,7 @@ private func moved(_ name: String, from: LocalDate, to: LocalDate) throws -> Dat
     return Data(page.replacingOccurrences(of: "\"Date\":\"~", with: "\"Date\":\"").utf8)
 }
 
-private let addresses = [
+let addresses = [
     "", " ", "skola", "skola.example", "  HTTPS://Skola.Example:443  ", "skola.example:443", "skola.example:0443/x", "skola.example:", "skola.example:/x", "skola.example:0", "skola.example:65535",
     "skola.example:65536", "skola.example:99999999999999999999", "skola.example:4443999999999999999999/bakaweb/", "skola.example:-1", "skola.example:8a", "skola.example:+80", "https:///x", "https://", "https:skola.example", "https:/skola.example", "https//skola.example",
     "http://skola.example", "HTTP://skola.example", "http://u@skola.example", "http://localhost", "http://[", "ftp://skola.example/", "://skola.example", "1https://skola.example", "a b://skola.example",
@@ -109,7 +109,7 @@ private let hosts = [
     "a.b/c", "a.b\\c", "a b.c", "a.٣", "1.2.3.٣",
 ]
 
-private func targets(_ base: String) -> [String] {
+func targets(_ base: String) -> [String] {
     let bare = base.replacingOccurrences(of: "https://", with: "")
     return [
         base, base + "Timetable/Public", base.uppercased() + "x", bare, "//" + bare, "http://" + bare, "https://u@" + bare, "https://@" + bare, "https://u:p@" + bare, "https://:@" + bare, base + "#x", base + "#", base + "?", base + "?x=1&y=/../", base + "?x#y",
@@ -119,7 +119,7 @@ private func targets(_ base: String) -> [String] {
     ]
 }
 
-private let others = [
+let others = [
     "https://skola.example:443/Timetable/Public", "https://skola.example:0443/x", "https://skola.example:/x", "https://skola.example:4443/", "https://skola.example:99999999999999999999/", "https://skola.example", "https://skola.example?x", "https://skola.example.evil.example/",
     "https://skola.example./", "https://sk%6Fla.example/", "https://skola%2Eexample/", "https://skola.example%00/", "https://skola.example%2f.evil.example/", "https://skola.example\\@evil.example/", "https://evil.example\\@skola.example/", "https://skola.example@evil.example/",
     "https://evil.example@skola.example/", "https://škola.example/a~b/", "https://ŠKOLA.example/a~b/", "https://xn--kola-g1a.example/A~B/x", "https://ｓkola.example/", "https://skola。example/", "https://skola．example/", "https://sko\u{AD}la.example/", "https://sko\u{200B}la.example/", "https://ſkola.example/", "https://skola.example\u{301}/", "https://skola.e%78ample%E3%80%82/", "https://%EF%BD%93kola.example/",
@@ -129,7 +129,7 @@ private let others = [
     "ftp://skola.example/", "https://185.12.34.56/x", "https://185.12.34.056/", "https://3104580152/", "wss://skola.example/", "mailto:a@skola.example", "https://sluzby.bakalari.cz/../x",
 ]
 
-private let locations = [
+let locations = [
     "-", "", "/", "?", "?a=b", "#", "#x", "x", "ZB/", "./x", "../x", "..", ".", "../../../x", "../../../../../x", "../../../../../../../x", "/Timetable/Public", "/bakaweb/Login", "/bakaweb/%4cogin", "/bakaweb/x?r=login", "/bakaweb/x#login", "/bakaweb/a/../b", "/bakaweb/../b",
     "/bakaweb/./b/", "/bakaweb/..", "/bakaweb/.", "/bakaweb/%2e%2e/x", "/bakaweb/a%2fb", "/bakaweb/a b", "/bakaweb/á", "/bakaweb/%zz", "/bakaweb/%ff/x", "/bakaweb/%ff/login", "/bakaweb/%4cogin/%ff", "//skola.example/x", "//zs-vzorov.example:4443/bakaweb/x", "//login.example/", "https://login.example/oauth", "https://LOGIN.example",
     "https://u:login@evil.example/", "https://evil.example/", "http://zs-vzorov.example:4443/bakaweb/x", "http://skola.example/x", "HTTPS://Skola.Example/X", "https://skola.example", "https://skola.example/a/../b", "https://skola.example/a/./b", "https://zs-vzorov.example:4443/bakaweb/a/../b",

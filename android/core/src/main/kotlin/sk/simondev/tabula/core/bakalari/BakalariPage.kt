@@ -3,7 +3,6 @@ package sk.simondev.tabula.core.bakalari
 import sk.simondev.tabula.core.calendar.*
 import sk.simondev.tabula.core.imports.ICSExpansion
 import sk.simondev.tabula.core.imports.ImportText
-import sk.simondev.tabula.core.imports.swiftInt
 import sk.simondev.tabula.core.schoolsync.SchoolHTML
 import sk.simondev.tabula.core.share.ShareLimits
 import sk.simondev.tabula.core.support.*
