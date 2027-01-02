@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bakaláři - Rozvrh
+</title>
+    <script>
+        var appRoot = "/";
+        const timetableQuery = '';
+
+        function changeClass() {
+            showTimetable('Class', $('#selectedClass').val());
+        }
+
+        function showTimetable(objectType, objectId) {
+            if (objectId) {
+                var term = $('[name=options]:checked').val();
+                if (!term) {
+                    term = 'Permanent';
+                }
+                var href = appRoot + 'Timetable/Public/' + term + '/' + objectType + '/' + objectId + timetableQuery;
+                window.location.href = href;
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="main">
+                            <div class="bk-timetable-selects row mb-1 mt-1">
+                                    <div class="d-inline-flex m-1 mr-2 position-relative ico32-ovladani-smerovkaDolu">
+                                        <span class="bk-timetable-label pl-0">T&#345;&#237;da</span>
+                                        <select id="selectedClass" class="custom-select" onchange="changeClass()">
+                                            <option></option>
+                                                <option value="ZA"
+                                                        >
+                                                    1.A
+                                                </option>
+                                                <option value="ZB"
+                                                        selected="selected">
+                                                    2.A
+                                                </option>
+                                                <option value="ZC"
+                                                        >
+                                                    2.B
+                                                </option>
+                                                <option value="ZD"
+                                                        >
+                                                    10.A
+                                                </option>
+                                        </select>
+                                    </div>
+                                    <div class="d-inline-flex m-1 mr-2 position-relative ico32-ovladani-smerovkaDolu">
+                                        <span class="bk-timetable-label pl-0">U&#269;itel</span>
+                                        <select id="selectedTeacher" class="custom-select" onchange="changeTeacher()">
+                                            <option></option>
+                                                <option value="T0"
+                                                        >
+                                                    Mgr. Jana Vzorová
+                                                </option>
+                                                <option value="T1"
+                                                        >
+                                                    Mgr. Petr Ukázka
+                                                </option>
+                                                <option value="T2"
+                                                        >
+                                                    Ing. Eva Příkladová
+                                                </option>
+                                                <option value="T3"
+                                                        >
+                                                    PaedDr. Karel Testovací
+                                                </option>
+                                        </select>
+                                    </div>
+                                        <div class="btn-group btn-group-toggle bk-timetable-btngroup" data-toggle="buttons" id="selectedTerm" style="height: 28px;">
+                                                <label class="btn btn-secondary   active
+">
+                                                    <input type="radio" name="options" id="option1" value="Permanent"   checked="checked"
+ onchange="changeTerm()"> St&#225;l&#253;
+                                                    </label>
+                                                <label class="btn btn-secondary 
+">
+                                                    <input type="radio" name="options" id="option2" value="Actual" 
+ onchange="changeTerm()"> Tento t&#253;den
+                                                    </label>
+                                                <label class="btn btn-secondary 
+">
+                                                    <input type="radio" name="options" id="option3" value="Next" 
+ onchange="changeTerm()"> P&#345;&#237;&#353;t&#237; t&#253;den
+                                                    </label>
+                                        </div>
+                            </div>
+    </div>
+    <script>
+    function TimetableViewModel() {
+        var self = this;
+        const timetableData = {"TimetableDataAvailable":false,"SelectedTeacher":null,"ShowTeacherAbsenceReason":false,"Days":[{"Hours":null,"DayAbbrev":"po","Date":"","DayOff":false,"DayOffName":"vánoční prázdniny","PauseGuards":[],"HourGuards":[],"GeneralGuards":[],"Absences":[]},{"Hours":null,"DayAbbrev":"út","Date":"","DayOff":false,"DayOffName":"vánoční prázdniny","PauseGuards":[],"HourGuards":[],"GeneralGuards":[],"Absences":[]},{"Hours":null,"DayAbbrev":"st","Date":"","DayOff":false,"DayOffName":"vánoční prázdniny","PauseGuards":[],"HourGuards":[],"GeneralGuards":[],"Absences":[]},{"Hours":null,"DayAbbrev":"čt","Date":"","DayOff":false,"DayOffName":"vánoční prázdniny","PauseGuards":[],"HourGuards":[],"GeneralGuards":[],"Absences":[]},{"Hours":null,"DayAbbrev":"pá","Date":"","DayOff":false,"DayOffName":"vánoční prázdniny","PauseGuards":[],"HourGuards":[],"GeneralGuards":[],"Absences":[]}],"ShowGroups":true,"ShowRooms":true,"ShowTeachers":true,"Hours":[{"Caption":"0","BeginTime":"7:10","EndTime":"7:55","CssX":"0.00%","CssWidth":"9.80%","StackLevel":0},{"Caption":"1","BeginTime":"8:00","EndTime":"8:45","CssX":"11.10%","CssWidth":"9.80%","StackLevel":0},{"Caption":"2","BeginTime":"8:55","EndTime":"9:40","CssX":"22.20%","CssWidth":"9.80%","StackLevel":0},{"Caption":"3","BeginTime":"10:00","EndTime":"10:45","CssX":"33.30%","CssWidth":"9.80%","StackLevel":0},{"Caption":"4","BeginTime":"10:55","EndTime":"11:40","CssX":"44.40%","CssWidth":"9.80%","StackLevel":0},{"Caption":"5","BeginTime":"11:50","EndTime":"12:35","CssX":"55.50%","CssWidth":"9.80%","StackLevel":0},{"Caption":"6","BeginTime":"12:45","EndTime":"13:30","CssX":"66.60%","CssWidth":"9.80%","StackLevel":0},{"Caption":"7","BeginTime":"13:10","EndTime":"13:55","CssX":"77.70%","CssWidth":"9.80%","StackLevel":0},{"Caption":"8","BeginTime":"14:05","EndTime":"14:50","CssX":"88.80%","CssWidth":"9.80%","StackLevel":0}],"Raster":[{"CssWidth":"0.98%","CssX":"1.96%","Time":"01:05:00","IsFullHour":false},{"CssWidth":"1.09%","CssX":"2.94%","Time":"01:10:00","IsFullHour":false}],"IsTeachingOverviewEnabled":false,"ShowTimeline":false,"UserType":-1,"ShowBakaLogo":true,"IsIFrame":false};
+        self.SetStackLevels(timetableData);
+        self.TimetableData = ko.mapping.fromJS(timetableData);
+    }
+    </script>
+</body>
+</html>

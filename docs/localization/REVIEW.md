@@ -379,3 +379,11 @@ the rest come next time). Slovak "many" (`Ďalšej %lld známky…`) is only use
 (`sr-Latn` derived), all `needs_review`. Slovak and Czech first (polite, gender-neutral: "termíny skúšok, ktoré máte zapísané").
 Polish and Romanian keep bracketed endings ("zapisany(-a)", "înscris(ă)"); rephrase if the reviewer prefers. Longest in de, pl, ro,
 uk, sr: `mais.signOut.message`, `mais.how.signIn`, `mais.error.save` and the Sign Out dialog buttons.
+
+### Bakaláři public timetable, core (2027-01-02)
+14 new keys (`bakalari.error.*`, `bakalari.notAffiliated`, `bakalari.preview.leftOut`), model-authored for 11 languages
+(`sr-Latn` derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_BAKALARI.md` §5.
+- Czech and Slovak use "vy" and "prosím", and no past tense that marks the user's gender. Czech inflects the system's name
+  ("v Bakalářích", "Bakaláři poslali"), as Czech pupils say it; Slovak keeps "v systéme Bakaláři". Check that both read naturally.
+- Keep "BAKALÁŘI software s.r.o." exactly (the vendor's company name) and "https".
+- `bakalari.preview.leftOut` counts lessons ("hodina", "órát", "lekcja"), not items; Czech/Slovak "many" is only used for fractions.
