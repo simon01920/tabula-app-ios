@@ -267,7 +267,7 @@ class EduPageConnecting(
         val client = client ?: return null
         var wait: Int? = null
         attempt { wait = EduPageSignIn.emailCode(client.send(EduPageRequest.twoFactorSendEmail)) }
-        if (error == null && wait == null) emailCodeSent = true
+        if (thrown == null && wait == null) emailCodeSent = true
         return wait
     }
 
