@@ -16,6 +16,7 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
 | Sync base, no school named | `TimetableCore/SchoolSync/` | `SchoolSnapshot`, `SchoolSyncPlanner`: snapshot + database → changes |
 | EduPage format | `TimetableCore/EduPage/` | request values, decoding, → `SchoolSnapshot`. Pure, Linux-tested, no network |
 | Bakaláři format (public timetable, Czech schools) | `TimetableCore/Bakalari/` | finder, pages, → `SchoolSnapshot`; `SCHOOL_SYNC_BAKALARI.md`. Core and iPhone screens (§4a there); not yet run on a device |
+| ПС-Розклад format (public dated timetables, Ukrainian universities) | `TimetableCore/Rozklad/` | group list, dated lessons → one-day lessons of a `SchoolSnapshot`; `SCHOOL_SYNC_ROZKLAD.md`. Core only so far; the app plans only through `RozkladTimetable.plan` |
 | Drafts and texts | `TimetableUI/SchoolSync/` | flow state, notices, `DatabaseMutation.applySchoolSync` |
 | Step logic and transport rules | `TimetableUI/SchoolSync/` | `EduPageClient` (host, redirects, cookies, size, dead session), `EduPageConnecting` (which request follows which answer), `EduPageConnection` (file, policy), `EduPageRefresh`. Pure, Linux-tested with fake answers; `EduPageFixtureWire` = the made-up DEBUG school |
 | Bytes, Keychain, screens | `App/Sources/SchoolSync/` | `EduPageURLSessionWire` (only sends), `EduPageStore`, `EduPageSync`, `EduPageConnectView`, `EduPageConnectionView`, `EduPageRoutes` |

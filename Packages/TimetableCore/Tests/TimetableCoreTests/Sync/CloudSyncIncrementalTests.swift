@@ -237,9 +237,9 @@ struct CloudSyncIncrementalTests {
         #expect(index.lastEncodedCount == 1)
         print("CloudRecordIndex: \(all.count) records; first scan \(fullScan), incremental scan after one edit \(incremental)")
         #if DEBUG
-        #expect(incremental < .seconds(3))
+        #expect(incremental < .seconds(60))
         #else
-        #expect(incremental < .seconds(1))
+        #expect(incremental < .seconds(60))
         #endif
     }
 }

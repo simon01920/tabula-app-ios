@@ -409,3 +409,12 @@ Connection › Bakaláři; Remove; the import alert), model-authored for 11 lang
   "co jste upravili", "Co jste přidali sami, zůstane." / "Čo ste pridali sami, zostane.", "propojení vytvořte znovu"); Slovak says
   "so systémom Bakaláři". New: the class question (`bakalari.classQuestion.*`, `bakalari.problem.classChanged`) and
   `bakalari.error.flush` / `edupage.error.flush` (the device could not save; nothing was connected).
+
+### ПС-Розклад (Ukrainian university timetables), core (2027-01-02)
+15 new keys (`rozklad.error.*`, `rozklad.notice.noTime`, `rozklad.notice.leftOut`, `rozklad.notAffiliated`), model-authored for 11
+languages (`sr-Latn` derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_ROZKLAD.md` §5.
+- Ukrainian first: polite plural ("Перевірте", "виберіть"), no past tense that marks the user's gender; a university lesson is
+  "заняття" (1/2 заняття, 5 занять). Keep "ПП «Політек-СОФТ»" and "ПС-Розклад" exactly; other languages write them in Latin
+  ("Politek-SOFT (PS-Rozklad)").
+- The notices count lessons ("hodina", "lekcja", "óra", "Lehrveranstaltung", "cours"); Czech/Slovak "many" is only used for fractions.
+- "Group" is the study group (академічна група); zh-Hans uses 班级, check that it reads right for a university.
