@@ -412,6 +412,9 @@ private struct Runner {
         case "room":
             lesson.room = "Moja 1"
             mutation = .upsert(lesson)
+        case "link":
+            lesson.link = step["text"] as? String
+            mutation = .upsert(lesson)
         case "delete": mutation = .delete(lesson.id)
         case "change":
             guard case .weekday(let weekday) = lesson.occurrence.day else { return }
@@ -756,7 +759,7 @@ private struct Maker {
 
     /// A school whose answers lose, move and change items week by week: lessons with an end, windows, changes that arrive late or move to another day,
     /// parts not read, edits, a second phone, last answers saved without the remembered records.
-    mutating func returningScenario() throws -> Runner {
+    mutating func returningScenario(hasLinks: Bool = false) throws -> Runner {
         var runner = Runner(isFull: false)
         let first = LocalDate("2027-01-04")!
         var today = first
@@ -773,7 +776,8 @@ private struct Maker {
             return SchoolLesson(externalID: "l\(index)", subjectID: subject(&maker), weekday: weekday, cycleWeeks: hasCycle && maker.chance(2) ? [maker.int(1...2)] : nil,
                                 periodID: hasPeriods ? "\(start)" : nil, start: hasPeriods ? nil : LocalTime(hour: 8 + start, minute: 0), end: hasPeriods ? nil : LocalTime(hour: 9 + start, minute: 0),
                                 validity: one.map { LocalDateRange(start: $0, end: $0) } ?? (maker.chance(3) ? nil : LocalDateRange(start: from, end: from.adding(days: maker.int(0...70)))),
-                                room: maker.chance(4) ? nil : "R\(maker.int(1...3))", teacher: maker.chance(4) ? nil : "T\(maker.int(1...3))")
+                                room: maker.chance(4) ? nil : "R\(maker.int(1...3))", teacher: maker.chance(4) ? nil : "T\(maker.int(1...3))",
+                                link: hasLinks && !maker.chance(3) ? maker.pick(onlineLinks) : nil)
         }
         func change(_ maker: inout Maker, _ index: Int) -> SchoolChange {
             let kind = maker.pick([SchoolChange.Kind.cancel, .cancel, .modify, .add, .cancelDay]), start = maker.int(0...3), isPlaced = kind == .add
@@ -815,7 +819,9 @@ private struct Maker {
             if chance(6) { step["old"] = true }
             try runner.run(step)
             for _ in 0..<int(0...3) {
-                if chance(2) {
+                if hasLinks && chance(2) {
+                    try runner.run(["op": "edit", "phone": phone, "today": today.isoString, "edit": "link", "at": int(0...9)].merging(chance(3) ? [:] : ["text": pick(onlineLinks)]) { $1 })
+                } else if chance(2) {
                     try runner.run(["op": "edit", "phone": phone, "today": today.isoString, "edit": pick(["note", "room", "room", "end", "delete", "change", "change", "unchange", "deleteChange", "tick"]),
                                     "at": int(0...9), "days": pick([0, 0, -7])])
                 } else {
@@ -826,7 +832,7 @@ private struct Maker {
             today = today.adding(days: pick([0, 1, 3, 7, 7, 14]))
             for index in lessons.indices where chance(4) {
                 let new = lesson(&self, index)
-                if chance(2) { lessons[index].room = new.room } else if chance(2) { lessons[index].validity = new.validity } else { lessons[index] = new }
+                if hasLinks && chance(2) { lessons[index].link = new.link } else if chance(2) { lessons[index].room = new.room } else if chance(2) { lessons[index].validity = new.validity } else { lessons[index] = new }
             }
             for index in changes.indices where chance(3) {
                 if chance(2) { changes[index].date = day(&self, -12...12) } else { changes[index] = change(&self, index) }
@@ -1070,6 +1076,9 @@ private func ownCredits() throws -> Runner {
     return runner
 }
 
+/// Links a school could send: two that are kept, and some the check refuses.
+private let onlineLinks = ["https://meet.example/1", "https://meet.example/2", "https://meet.example/2", "HTTPS://Meet.example:8443/x?pwd=1", "http://meet.example/1", "https://a%40b/", "https://u@meet.example/", "javascript:alert(1)", ""]
+
 /// SCHOOL_SYNC §2 case by case: the frozen past, changes around today, and items that come back with ("") and without ("old") a remembered record.
 private func pastAndReturning() throws -> [(String, Runner)] {
     func date(_ text: String) -> LocalDate { LocalDate(text)! }
@@ -1153,6 +1162,24 @@ private func pastAndReturning() throws -> [(String, Runner)] {
             refresh("2027-01-04", answer([weekly], window: span("2027-01-11", "2027-01-24"))),
             refresh("2027-01-04", answer([weekly, term], window: span("2027-01-04", "2027-03-31")), more), edit("2027-01-04", "delete"),
             refresh("2027-01-05", answer([weekly], window: span("2027-01-11", "2027-01-24"))), refresh("2027-01-06", answer([weekly, term], window: span("2027-01-04", "2027-03-31")), more)])
+    }
+    // The school's online link: written, changed, invalid, taken away; the student's own one and the one they cleared; a lesson that moves or returns.
+    let meet = "https://meet.example/1", other = "https://meet.example/2", mine = "https://mine.example/room"
+    func online(_ link: String?, _ second: String? = nil, _ externals: [String] = ["l1", "l2"]) -> SchoolSnapshot {
+        var first = lesson(externals[0], "a", "2027-01-11", "2027-03-29"), next = lesson(externals[1], "b", "2027-01-12", "2027-03-30")
+        (first.link, next.link) = (link, second)
+        return answer([first, next], window: span("2027-01-04", "2027-03-31"))
+    }
+    func gone() -> SchoolSnapshot { answer([lesson("z", "d", "2027-01-13", "2027-01-13")], window: span("2027-01-13", "2027-01-24")) }
+    let own0 = edit("2027-01-04", "link", ["at": 0, "text": mine]), own1 = edit("2027-01-04", "link", ["at": 1, "text": mine])
+    for (name, edits) in [("untouched", []), ("of the student", [own0, own1]), ("cleared", [edit("2027-01-04", "link", ["at": 0]), edit("2027-01-04", "link", ["at": 1])]), ("damaged", [edit("2027-01-04", "link", ["at": 0, "text": "javascript:x"])])] as [(String, [Object])] {
+        try add("Link " + name, [refresh("2027-01-04", online(meet, nil))] + edits + [
+            refresh("2027-01-05", online(meet, nil)), refresh("2027-01-05", online("https://a%40b/", other)), refresh("2027-01-06", online("http://meet.example/1", nil)), refresh("2027-01-06", online(nil, "")), refresh("2027-01-07", online(other, meet)),
+            refresh("2027-01-08", online(other, meet, ["m1", "m2"])), refresh("2027-01-09", online(nil, nil, ["m1", "m2"]))])
+        for more in [[:], ["old": true]] as [Object] {
+            try add("Link " + name + " returning" + (more.isEmpty ? "" : " without records"), [refresh("2027-01-04", online(meet, other))] + edits
+                    + [refresh("2027-01-13", gone()), refresh("2027-01-14", online(meet, meet), more), refresh("2027-01-15", online(other, nil))])
+        }
     }
     // The age limit with a date of 2100 and one of 1970, a part that is not read, and the count limit.
     func graded(_ days: [String]) -> SchoolSnapshot {
@@ -1271,6 +1298,8 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     // Random ones. The returning ones have their own numbers, so the others stay as they were.
     var returning = Maker(rng: SplitMix(state: seed &+ 0x9A57))
     for index in 0..<count * 4 { add("Random returning \(index)", try returning.returningScenario()) }
+    var linked = Maker(rng: SplitMix(state: seed &+ 0x114C))
+    for index in 0..<count * 2 { add("Random links \(index)", try linked.returningScenario(hasLinks: true)) }
     var maker = Maker(rng: SplitMix(state: seed))
     for index in 0..<count {
         add("Random calendar \(index)", try maker.calendarScenario())

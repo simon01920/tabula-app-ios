@@ -468,6 +468,7 @@ class SchoolGoldenTests {
             val mutation = when (kind) {
                 "note" -> DatabaseMutation.upsert(lesson.copy(notes = "moja poznámka", bringList = listOf("ceruzka")))
                 "room" -> DatabaseMutation.upsert(lesson.copy(room = "Moja 1"))
+                "link" -> DatabaseMutation.upsert(lesson.copy(link = step["text"]?.stringValue))
                 "delete" -> DatabaseMutation.delete(lesson.id)
                 "change" -> {
                     val weekday = (lesson.occurrence.day as? DayKey.Weekday)?.weekday ?: return
