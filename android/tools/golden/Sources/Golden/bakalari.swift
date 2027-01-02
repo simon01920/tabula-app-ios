@@ -213,7 +213,8 @@ private struct PageMaker {
                 for _ in 0...int(4) {
                     let index = int(bytes.count)
                     switch int(3) {
-                    case 0: bytes[index] = UInt8(int(256))
+                    // No raw control character: Foundation does not notice one in a text that nobody reads, Kotlin refuses the page (PORTING.md).
+                    case 0: bytes[index] = UInt8(32 + int(224))
                     case 1: bytes.remove(at: index)
                     default: bytes.insert(contentsOf: Array(pick(["\"", "<", "\u{301}", "&#x41;", "{", "]", "\u{600}", "\u{E33}", "\u{102B}"]).utf8), at: index)
                     }

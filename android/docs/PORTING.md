@@ -423,7 +423,8 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
   `TABULA_BAKALARI=<file>` and `--rerun`: Gradle sees new golden files and Swift fixtures, but not a changed variable).
 - **Core differences:** `BakalariURL` reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for
   a text that is no valid address. Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first
-  spelling is kept. `toString` of a page, a lesson and the timetable holds no names.
+  spelling is kept. `toString` of a page, a lesson and the timetable holds no names. A page with a raw control character inside a text that nobody reads is `Unreadable` here;
+  Foundation does not notice it (only damaged pages have one).
 - **Scope:** `<school key>|classID:<class ID>` on both (decided 2027-01-02): the same ID under a new name stays one timetable with its groups and lesson IDs, another ID is
   always another timetable, also when that class now has the old name.
 - **Transport.** `BakalariWire` takes only a `BakalariRequest`, which only the builders and `following(Outcome.Redirect)` make, so nothing else can be sent (S4). `privacyCheck` refuses

@@ -52,6 +52,8 @@ class BakalariHostileTests {
             "null",
         )
         for (bad in unreadable) failsWith(BakalariError.Unreadable) { decode(bad) }
+        // A raw control character is no JSON, also in a field nobody reads (Foundation does not notice it there; refusing writes nothing).
+        failsWith(BakalariError.Unreadable) { decode(ok.replace("\"Days\"", "\"Notice\":\"a\u0007b\",\"Days\"")) }
         // A dated week needs its dates.
         failsWith(BakalariError.Unreadable) { decode(ok, BakalariWeekKind.actual) }
         // No marker at all, or a page that is not Bakaláři's.
