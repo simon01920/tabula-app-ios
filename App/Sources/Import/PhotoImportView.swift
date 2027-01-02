@@ -29,6 +29,10 @@ struct PhotoImportView: View {
     @Environment(EduPageSync.self) private var edupage
     /// One EduPage connection per device: with one, EduPage here leads to Settings instead of replacing it (M3).
     @State private var edupageConnected = false
+    @Environment(BakalariSync.self) private var bakalari
+    /// One Bakaláři connection per device, as EduPage: with one, Bakaláři here leads to Settings.
+    @State private var bakalariConnected = false
+    @State private var connectingBakalari = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var flow: PhotoImportModel
@@ -109,6 +113,21 @@ struct PhotoImportView: View {
         } message: {
             Text("edupage.import.connected.message")
         }
+        .alert(Text("bakalari.import.connected.title"), isPresented: $bakalariConnected) {
+            Button {
+                navigation.selectedTab = .settings
+                dismiss()
+            } label: { Text("edupage.import.connected.open") }
+            Button(role: .cancel) { } label: { Text("editor.common.cancel") }
+        } message: {
+            Text("bakalari.import.connected.message")
+        }
+        .sheet(isPresented: $connectingBakalari) {
+            BakalariConnectView { result in
+                connectingBakalari = false
+                if result == .connected { finish(imported: true) }   // "Import instead" comes back to these choices
+            }
+        }
         .sheet(isPresented: $connectingEduPage) {
             EduPageConnectView { result in
                 connectingEduPage = false
@@ -179,6 +198,9 @@ struct PhotoImportView: View {
                                  chooseCalendar: { chooseFile(calendar: true) }, enterLink: { path = [.calendarLink] },
                                  connectEduPage: model.database == nil ? nil : {
                                      if edupage.connection == nil { connectingEduPage = true } else { edupageConnected = true }
+                                 },
+                                 connectBakalari: model.database == nil ? nil : {
+                                     if bakalari.connection == nil { connectingBakalari = true } else { bakalariConnected = true }
                                  }) {
                 #if DEBUG
                 ImportSampleSection { start(.image($0)) }
@@ -247,6 +269,8 @@ private struct ImportCaptureChoices<Extra: View>: View {
     let enterLink: () -> Void
     /// `nil` hides the School System section.
     let connectEduPage: (() -> Void)?
+    /// Shown with EduPage (both `nil` without a database).
+    let connectBakalari: (() -> Void)?
     @ViewBuilder let extra: Extra
     @State private var aiStatus = AppleIntelligenceStatus.current
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -288,6 +312,11 @@ private struct ImportCaptureChoices<Extra: View>: View {
             Section {
                 Button(action: connectEduPage) {
                     Label { Text("edupage.name") } icon: { Image(systemName: "graduationcap") }
+                }
+                if let connectBakalari {
+                    Button(action: connectBakalari) {
+                        Label { Text("bakalari.name") } icon: { Image(systemName: "graduationcap.circle") }
+                    }
                 }
             } header: {
                 Text("import.school.header")

@@ -30,7 +30,8 @@ struct BakalariFinderTests {
                     "https://[::1]/", "https://1.2.3/", "https://škola.example/", "https://skola.example:99999/", "https://skola.example/a b/",
                     "https://skola.example/../etc/", "https://skola.example/%2e%2e/", "https://-skola.example/", "https://skola..example/",
                     "javascript:alert(1)", String(repeating: "a", count: 400) + ".example", "https://0177.0.0.1/", "https://010.1.2.3/",
-                    "https://skola.local/", "https://bakalari.lan/", "https://x.internal/", "https://router.home.arpa/"] {
+                    "https://skola.local/", "https://bakalari.lan/", "https://x.internal/", "https://router.home.arpa/",
+                    "https://home.arpa/", "https://nas.localdomain/", "https://localhost.localdomain/"] {
             #expect(throws: BakalariError.self, "\(bad)") { try BakalariSchool(address: bad) }
         }
         // Before every request and for redirects: https, exactly this host and port, inside the folder.
@@ -96,6 +97,13 @@ struct BakalariFinderTests {
         #expect(page.outcome(status: 418, location: nil) == .failure(.unreadable))
         #expect(BakalariRequest.towns.outcome(status: 404, location: nil) == .failure(.unreachable))
         #expect(BakalariRequest.towns.outcome(status: 302, location: "https://evil.example/") == .failure(.moved))
+        // A transport gets a second request only for an allowed target, with the same headers and school.
+        let next = try #require(page.following(URL(string: "https://skola.example/bakaweb/Timetable/Public/Permanent/Class/ZB/")!))
+        #expect(next.headers == page.headers && next.school == page.school && page.maxBytes == 4 * 1024 * 1024)
+        #expect(page.following(URL(string: "https://new-skola.example/bakaweb/")!) == nil)
+        #expect(page.following(URL(string: "https://sluzby.bakalari.cz/api/v1/municipality")!) == nil)
+        #expect(BakalariRequest.towns.following(URL(string: "https://evil.example/")!) == nil)
+        #expect(BakalariRequest.towns.maxBytes == 2 * 1024 * 1024)
     }
 
     @Test func finderTownsSchoolsAndSearch() throws {

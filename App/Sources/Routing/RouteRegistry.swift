@@ -32,6 +32,7 @@ enum RouteRegistry {
             EduPageRoutes.self,
             MAISRoutes.self,
             AISRoutes.self,
+            BakalariRoutes.self,
         ]
         #if DEBUG
         list.append(DebugRoutes.self)

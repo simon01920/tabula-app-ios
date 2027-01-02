@@ -16465,6 +16465,510 @@
         }
       }
     },
+    "bakalari.address.field" : {
+      "comment" : "Bakaláři connect sheet: label of the field for the address of the school's Bakaláři page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa v Bakalářích"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři-Adresse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bakaláři Address"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresse Bakaláři"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři-cím"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři のアドレス"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adres w systemie Bakaláři"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa Bakaláři"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa v systéme Bakaláři"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Адреса у систему Bakaláři"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa u sistemu Bakaláři"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Адреса в Bakaláři"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři 地址"
+          }
+        }
+      }
+    },
+    "bakalari.address.footer" : {
+      "comment" : "Bakaláři connect sheet: footer under the address field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete rozvrh školy v Bakalářích v Safari a zkopírujte jeho adresu. Fungují jen zabezpečené adresy (https)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne den Bakaláři-Stundenplan der Schule in Safari und kopiere seine Adresse. Nur sichere Adressen (https) funktionieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the school's Bakaláři timetable in Safari and copy its address. Only secure (https) addresses work."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez l’emploi du temps Bakaláři de l’école dans Safari et copiez son adresse. Seules les adresses sécurisées (https) fonctionnent."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg az iskola Bakaláři-órarendjét a Safariban, és másold ki a címét. Csak biztonságos (https) címek működnek."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の Bakaláři 時間割を Safari で開き、そのアドレスをコピーしてください。安全なアドレス（https）のみ使用できます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz plan lekcji szkoły w systemie Bakaláři w Safari i skopiuj jego adres. Działają tylko bezpieczne adresy (https)."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide orarul școlii în Bakaláři în Safari și copiază-i adresa. Funcționează doar adresele securizate (https)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte rozvrh školy v systéme Bakaláři v Safari a skopírujte jeho adresu. Fungujú len zabezpečené adresy (https)."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите распоред школе у систему Bakaláři у Safari-ју и копирајте његову адресу. Раде само безбедне адресе (https)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite raspored škole u sistemu Bakaláři u Safari-ju i kopirajte njegovu adresu. Rade samo bezbedne adrese (https)."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте розклад школи в Bakaláři в Safari і скопіюйте його адресу. Працюють лише захищені адреси (https)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在 Safari 中打开学校的 Bakaláři 课表并复制其地址。仅支持安全地址（https）。"
+          }
+        }
+      }
+    },
+    "bakalari.address.prompt" : {
+      "comment" : "Bakaláři connect sheet: placeholder in the address field, an invented example address (keep it a web address; you may translate 'school').",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.skola.example"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.schule.example"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bakalari.school.example"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.ecole.example"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.iskola.example"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.school.example"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.szkola.example"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.scoala.example"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.skola.example"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.skola.example"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.skola.example"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.school.example"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "bakalari.school.example"
+          }
+        }
+      }
+    },
+    "bakalari.classQuestion.footer" : {
+      "comment" : "Bakaláři connection page: footer under the class question.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Po výběru se znovu otevře náhled; nic se nezmění, dokud ho nepřidáte."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Wahl öffnet die Vorschau erneut; nichts ändert sich, bis du sie hinzufügst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your choice opens the preview again; nothing changes until you add it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre choix rouvre l’aperçu ; rien ne change tant que vous ne l’ajoutez pas."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A választásod újra megnyitja az előnézetet; semmi sem változik, amíg hozzá nem adod."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "選ぶとプレビューがもう一度開きます。追加するまで何も変わりません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twój wybór ponownie otwiera podgląd; nic się nie zmieni, dopóki go nie dodasz."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alegerea ta deschide din nou previzualizarea; nu se schimbă nimic până nu o adaugi."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Po výbere sa znova otvorí náhľad; nič sa nezmení, kým ho nepridáte."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваш избор поново отвара преглед; ништа се не мења док га не додате."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaš izbor ponovo otvara pregled; ništa se ne menja dok ga ne dodate."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваш вибір знову відкриває попередній перегляд; нічого не зміниться, доки ви його не додасте."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选择后将再次打开预览；在你添加之前不会有任何更改。"
+          }
+        }
+      }
+    },
+    "bakalari.classQuestion.other" : {
+      "comment" : "Bakaláři connection page: opens the school's whole class list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrat jinou třídu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andere Klasse wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Another Class"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisir une autre classe"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Másik osztály választása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "別のクラスを選ぶ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybierz inną klasę"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alege altă clasă"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vybrať inú triedu"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Изабери друго одељење"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izaberi drugo odeljenje"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вибрати інший клас"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选择其他班级"
+          }
+        }
+      }
+    },
+    "bakalari.classQuestion.title" : {
+      "comment" : "Bakaláři connection page: header of the section with the classes to choose after the school's class list changed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do které třídy teď chodíte?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In welcher Klasse bist du jetzt?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which Class Are You In Now?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans quelle classe êtes-vous maintenant ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melyik osztályba jársz most?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "今はどのクラスですか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do której klasy teraz chodzisz?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În ce clasă ești acum?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do ktorej triedy teraz chodíte?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У које одељење сада идете?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U koje odeljenje sada idete?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У якому класі ви зараз?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你现在在哪个班？"
+          }
+        }
+      }
+    },
     "bakalari.error.certificate" : {
       "comment" : "Bakaláři connection error: the school runs its own server and its TLS certificate is expired or not trusted. Tabula never skips this check.",
       "extractionState" : "manual",
@@ -16713,6 +17217,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "学校课表目前为空（假期中常见）。未做任何更改，请稍后再试。"
+          }
+        }
+      }
+    },
+    "bakalari.error.flush" : {
+      "comment" : "Bakaláři connect sheet: Add failed because the database could not be written to the device (full storage).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla rozvrh uložit v tomto zařízení a propojení s Bakaláři nevzniklo. Uvolněte trochu místa a zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula konnte den Stundenplan auf diesem Gerät nicht speichern, und die Verbindung zu Bakaláři wurde nicht hergestellt. Schaffe etwas Speicherplatz frei und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not save the timetable on this device, and the connection to Bakaláři was not made. Free up some storage, then try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a pas pu enregistrer l’emploi du temps sur cet appareil, et la connexion à Bakaláři n’a pas été créée. Libérez un peu d’espace, puis réessayez."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem tudta menteni az órarendet ezen az eszközön, és a Bakaláři-kapcsolat nem jött létre. Szabadíts fel egy kis tárhelyet, majd próbáld újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula はこのデバイスに時間割を保存できなかったため、Bakaláři との接続は作成されませんでした。空き容量を増やしてから、もう一度試してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie mogła zapisać planu lekcji na tym urządzeniu i połączenie z Bakaláři nie zostało utworzone. Zwolnij trochę miejsca i spróbuj ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu a putut salva orarul pe acest dispozitiv, iar conexiunea cu Bakaláři nu a fost creată. Eliberează puțin spațiu, apoi încearcă din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla rozvrh uložiť v tomto zariadení a prepojenie so systémom Bakaláři nevzniklo. Uvoľnite trochu miesta a skúste to znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није могла да сачува распоред на овом уређају и веза са системом Bakaláři није направљена. Ослободите мало простора, па покушајте поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije mogla da sačuva raspored na ovom uređaju i veza sa sistemom Bakaláři nije napravljena. Oslobodite malo prostora, pa pokušajte ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не вдалося зберегти розклад на цьому пристрої, і підключення до Bakaláři не створено. Звільніть трохи місця й повторіть спробу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 无法在此设备上保存课表，未建立与 Bakaláři 的连接。请释放一些存储空间，然后重试。"
           }
         }
       }
@@ -17036,7 +17624,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ova škola ne objavljuje javni raspored odeljenja u sistemu Bakaláři."
+            "value" : "Ova škola ne objavljuje javni raspored odeljenja u sistemu Bakaláři. Umesto toga možete da uvezete raspored iz fotografije ili datoteke kalendara."
           }
         },
         "uk" : {
@@ -17133,6 +17721,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "该校的 Bakaláři 地址不安全（不是 https），因此 Tabula 不会读取。"
+          }
+        }
+      }
+    },
+    "bakalari.error.save" : {
+      "comment" : "Bakaláři connect sheet: the lessons were applied but the connection file could not be written.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh byl přidán, ale Tabula nedokázala uložit propojení, proto se nebude aktualizovat. Propojení vytvořte znovu v části Nastavení › Propojení se školou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Stundenplan wurde hinzugefügt, aber Tabula konnte die Verbindung nicht speichern, daher wird er nicht aktualisiert. Verbinde dich erneut in Einstellungen › Schulverbindung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timetable was added, but Tabula could not save the connection, so it will not be updated. Connect again in Settings › School Connection."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps a été ajouté, mais Tabula n’a pas pu enregistrer la connexion : il ne sera donc pas mis à jour. Reconnectez-vous dans Réglages › Connexion à l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az órarend hozzáadva, de a Tabula nem tudta menteni a kapcsolatot, ezért nem fog frissülni. Kapcsolódj újra itt: Beállítások › Iskolai kapcsolat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割は追加されましたが、Tabula は接続を保存できなかったため、更新されません。設定 › 学校との連携でもう一度接続してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan lekcji został dodany, ale Tabula nie mogła zapisać połączenia, więc nie będzie on aktualizowany. Połącz się ponownie w Ustawienia › Połączenie ze szkołą."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul a fost adăugat, dar Tabula nu a putut salva conexiunea, așa că nu va fi actualizat. Conectează-te din nou în Setări › Conexiune cu școala."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh bol pridaný, ale Tabula nedokázala uložiť prepojenie, preto sa nebude aktualizovať. Prepojenie vytvorte znova v časti Nastavenia › Prepojenie so školou."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред је додат, али Tabula није могла да сачува везу, па се неће ажурирати. Поново се повежите у Подешавања › Веза са школом."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored je dodat, ali Tabula nije mogla da sačuva vezu, pa se neće ažurirati. Ponovo se povežite u Podešavanja › Veza sa školom."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад додано, але Tabula не вдалося зберегти підключення, тому він не оновлюватиметься. Підключіться знову в Параметри › Підключення до закладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课表已添加，但 Tabula 无法保存连接，因此不会更新。请在“设置 › 学校连接”中重新连接。"
           }
         }
       }
@@ -17288,7 +17960,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odgovor škole je veći nego što Tabula prihvata."
+            "value" : "Odgovor škole je veći nego što Tabula prihvata. Umesto toga možete da uvezete raspored iz fotografije ili datoteke kalendara."
           }
         },
         "uk" : {
@@ -17473,6 +18145,510 @@
         }
       }
     },
+    "bakalari.howItWorks.privacy" : {
+      "comment" : "Bakaláři connect sheet › How It Works: where data goes (privacy).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Není potřeba žádný účet ani heslo. Tabula se ptá jen serveru školy a veřejného seznamu škol Bakalářů a neposílá nic o vás."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein Konto und kein Passwort nötig. Tabula fragt nur den Server der Schule und die öffentliche Schulliste von Bakaláři und sendet nichts über dich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account or password is needed. Tabula asks only the school's own server and Bakaláři's public list of schools, and sends nothing about you."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun compte ni mot de passe n’est nécessaire. Tabula interroge seulement le serveur de l’école et la liste publique des écoles de Bakaláři, et n’envoie rien vous concernant."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nincs szükség fiókra vagy jelszóra. A Tabula csak az iskola saját szerverét és a Bakaláři nyilvános iskolalistáját kérdezi, és semmit sem küld rólad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アカウントもパスワードも不要です。Tabula は学校のサーバーと Bakaláři の公開学校一覧だけに問い合わせ、あなたに関する情報は何も送信しません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie potrzeba konta ani hasła. Tabula pyta tylko serwer szkoły i publiczną listę szkół systemu Bakaláři i nie wysyła niczego o Tobie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu este nevoie de cont sau parolă. Tabula întreabă doar serverul școlii și lista publică de școli Bakaláři și nu trimite nimic despre tine."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie je potrebný žiadny účet ani heslo. Tabula sa pýta len servera školy a verejného zoznamu škôl systému Bakaláři a neposiela nič o vás."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Није потребан налог ни лозинка. Tabula пита само сервер школе и јавну листу школа система Bakaláři и не шаље ништа о вама."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nije potreban nalog ni lozinka. Tabula pita samo server škole i javnu listu škola sistema Bakaláři i ne šalje ništa o vama."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Обліковий запис і пароль не потрібні. Tabula звертається лише до сервера школи та загальнодоступного списку шкіл Bakaláři і нічого не надсилає про вас."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无需账户或密码。Tabula 只访问学校自己的服务器和 Bakaláři 的公开学校列表，不会发送任何关于你的信息。"
+          }
+        }
+      }
+    },
+    "bakalari.howItWorks.where" : {
+      "comment" : "Bakaláři connect sheet › How It Works: what is read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čte veřejný rozvrh třídy, který vaše škola zveřejňuje v Bakalářích: stálý rozvrh a změny v tomto a příštím týdnu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula liest den öffentlichen Klassenstundenplan, den deine Schule in Bakaláři veröffentlicht: den festen Stundenplan und die Änderungen dieser und der nächsten Woche."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula reads the public class timetable your school publishes in Bakaláři: the permanent timetable, and the changes of this week and next week."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula lit l’emploi du temps public de la classe que votre école publie dans Bakaláři : l’emploi du temps permanent et les changements de cette semaine et de la suivante."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula az osztály nyilvános órarendjét olvassa, amelyet az iskolád a Bakaláři rendszerben tesz közzé: az állandó órarendet, valamint az e heti és a jövő heti változásokat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は、学校が Bakaláři で公開しているクラスの時間割を読み込みます：通常の時間割と、今週・来週の変更です。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula odczytuje publiczny plan lekcji klasy, który Twoja szkoła publikuje w systemie Bakaláři: stały plan oraz zmiany w tym i przyszłym tygodniu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula citește orarul public al clasei pe care școala ta îl publică în Bakaláři: orarul permanent și schimbările din săptămâna aceasta și din cea viitoare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula číta verejný rozvrh triedy, ktorý vaša škola zverejňuje v systéme Bakaláři: stály rozvrh a zmeny v tomto a budúcom týždni."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula чита јавни распоред одељења који ваша школа објављује у систему Bakaláři: стални распоред и измене за ову и следећу недељу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula čita javni raspored odeljenja koji vaša škola objavljuje u sistemu Bakaláři: stalni raspored i izmene za ovu i sledeću nedelju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula читає загальнодоступний розклад класу, який ваша школа публікує в Bakaláři: постійний розклад і зміни цього та наступного тижня."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 读取你的学校在 Bakaláři 中公开的班级课表：固定课表，以及本周和下周的变动。"
+          }
+        }
+      }
+    },
+    "bakalari.import.connected.message" : {
+      "comment" : "Import screen: alert message when a Bakaláři connection already exists.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula udržuje jedno propojení s Bakaláři. Třídu změníte nebo propojení odstraníte v části Nastavení › Propojení se školou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula behält eine Bakaláři-Verbindung. Ändere die Klasse oder entferne die Verbindung in Einstellungen › Schulverbindung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula keeps one Bakaláři connection. Change the class or remove the connection in Settings › School Connection."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ne gère qu’une seule connexion Bakaláři. Changez de classe ou supprimez la connexion dans Réglages › Connexion à l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula egy Bakaláři-kapcsolatot tart fenn. Az osztályt módosíthatod, vagy a kapcsolatot eltávolíthatod itt: Beállítások › Iskolai kapcsolat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は Bakaláři との接続を1つだけ保持します。クラスの変更や接続の削除は、設定 › 学校との連携で行えます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula obsługuje jedno połączenie z systemem Bakaláři. Zmień klasę lub usuń połączenie w Ustawienia › Połączenie ze szkołą."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula păstrează o singură conexiune Bakaláři. Schimbă clasa sau elimină conexiunea în Setări › Conexiune cu școala."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula udržiava jedno prepojenie so systémom Bakaláři. Triedu zmeníte alebo prepojenie odstránite v časti Nastavenia › Prepojenie so školou."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula држи једну везу са системом Bakaláři. Промените одељење или уклоните везу у Подешавања › Веза са школом."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula drži jednu vezu sa sistemom Bakaláři. Promenite odeljenje ili uklonite vezu u Podešavanja › Veza sa školom."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula підтримує одне підключення до Bakaláři. Змініть клас або вилучіть підключення в Параметри › Підключення до закладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 只保留一个 Bakaláři 连接。请在“设置 › 学校连接”中更改班级或移除连接。"
+          }
+        }
+      }
+    },
+    "bakalari.import.connected.title" : {
+      "comment" : "Import screen: alert title when a Bakaláři connection already exists.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Propojení s Bakaláři už existuje"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bereits mit Bakaláři verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already Connected to Bakaláři"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déjà connecté à Bakaláři"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Már kapcsolódva a Bakaláři rendszerhez"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři に接続済み"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Już połączono z Bakaláři"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deja conectat la Bakaláři"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prepojenie so systémom Bakaláři už existuje"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Већ повезано са системом Bakaláři"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Već povezano sa sistemom Bakaláři"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уже підключено до Bakaláři"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已连接 Bakaláři"
+          }
+        }
+      }
+    },
+    "bakalari.importInstead" : {
+      "comment" : "Bakaláři connect sheet: button on a school that cannot be read (not published, sign-in, empty, too large); opens the photo and calendar-file import.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importovat fotku nebo soubor kalendáře"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto oder Kalenderdatei importieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import a Photo or Calendar File"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importer une photo ou un fichier de calendrier"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fotó vagy naptárfájl importálása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "写真またはカレンダーファイルを読み込む"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importuj zdjęcie lub plik kalendarza"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importă o fotografie sau un fișier de calendar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importovať fotku alebo súbor kalendára"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Увези фотографију или датотеку календара"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uvezi fotografiju ili datoteku kalendara"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Імпортувати фото або файл календаря"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "导入照片或日历文件"
+          }
+        }
+      }
+    },
+    "bakalari.name" : {
+      "comment" : "Name of the Czech school system Bakaláři (a product name: keep it as written). Title of its connection screens and section header in Settings › School Connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bakaláři"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři"
+          }
+        }
+      }
+    },
     "bakalari.notAffiliated" : {
       "comment" : "Bakaláři: one-line note that the app is independent of the vendor. Keep the company name exactly.",
       "extractionState" : "manual",
@@ -17553,6 +18729,174 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tabula 与 BAKALÁŘI software s.r.o. 无任何关联。"
+          }
+        }
+      }
+    },
+    "bakalari.offer" : {
+      "comment" : "Find Your University › Czechia › Connect Directly: subtitle of the Bakaláři row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veřejné rozvrhy českých škol, bez přihlášení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffentliche Stundenpläne tschechischer Schulen, ohne Anmeldung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public timetables of Czech schools, no sign-in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Emplois du temps publics des écoles tchèques, sans connexion"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cseh iskolák nyilvános órarendjei, bejelentkezés nélkül"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "チェコの学校の公開時間割（サインイン不要）"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publiczne plany lekcji czeskich szkół, bez logowania"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orare publice ale școlilor cehe, fără autentificare"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verejné rozvrhy českých škôl, bez prihlásenia"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Јавни распореди чешких школа, без пријаве"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Javni rasporedi čeških škola, bez prijave"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Загальнодоступні розклади чеських шкіл, без входу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "捷克学校的公开课表，无需登录"
+          }
+        }
+      }
+    },
+    "bakalari.preview.footer" : {
+      "comment" : "Bakaláři connect sheet › Preview: footer under the summary.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula aktualizuje tento rozvrh z Bakalářů při otevření aplikace. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co jste upravili, použije se verze školy."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula aktualisiert diesen Stundenplan aus Bakaláři, wenn du die App öffnest. Deine Notizen, Hausaufgaben und Anwesenheiten bleiben, und eine gelöschte Stunde bleibt gelöscht. Ändert die Schule etwas, das du bearbeitet hast, gilt die Fassung der Schule."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula updates this timetable from Bakaláři when you open the app. Your notes, homework and attendance stay, and a lesson you delete stays deleted. When the school changes something you edited, the school's version is used."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula met à jour cet emploi du temps depuis Bakaláři quand vous ouvrez l’app. Vos notes, devoirs et présences restent, et un cours supprimé reste supprimé. Si l’école modifie quelque chose que vous avez modifié, la version de l’école est utilisée."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula az alkalmazás megnyitásakor frissíti ezt az órarendet a Bakaláři rendszerből. A jegyzeteid, a házi feladataid és a jelenléted megmaradnak, a törölt óra pedig törölve marad. Ha az iskola megváltoztat valamit, amit szerkesztettél, az iskola változata érvényes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリを開くと、Tabula はこの時間割を Bakaláři から更新します。メモ、宿題、出欠はそのまま残り、削除した授業は削除されたままです。編集した内容を学校が変更した場合は、学校の内容が使われます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula aktualizuje ten plan z systemu Bakaláři przy otwarciu aplikacji. Twoje notatki, zadania domowe i obecności zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co edytowałeś, używana jest wersja szkoły."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula actualizează acest orar din Bakaláři când deschizi aplicația. Notițele, temele și prezența rămân, iar o oră ștearsă rămâne ștearsă. Când școala schimbă ceva ce ai editat, se folosește versiunea școlii."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula aktualizuje tento rozvrh zo systému Bakaláři pri otvorení aplikácie. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo ste upravili, použije sa verzia školy."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ажурира овај распоред из система Bakaláři када отворите апликацију. Ваше белешке, домаћи задаци и присуство остају, а обрисан час остаје обрисан. Када школа промени нешто што сте изменили, користи се верзија школе."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula ažurira ovaj raspored iz sistema Bakaláři kada otvorite aplikaciju. Vaše beleške, domaći zadaci i prisustvo ostaju, a obrisan čas ostaje obrisan. Kada škola promeni nešto što ste izmenili, koristi se verzija škole."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula оновлює цей розклад із Bakaláři, коли ви відкриваєте застосунок. Ваші нотатки, домашні завдання та відвідуваність залишаються, а видалений урок залишається видаленим. Якщо школа змінить те, що ви редагували, буде використано версію школи."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开 App 时，Tabula 会从 Bakaláři 更新此课表。你的笔记、作业和出勤记录会保留，删除的课程保持删除。若学校更改了你编辑过的内容，将使用学校的版本。"
           }
         }
       }
@@ -17847,6 +19191,1902 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "bakalari.preview.week" : {
+      "comment" : "Bakaláři connect sheet › Preview: header over the weekly lessons per school day (Monday: 6 lessons …).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Každý týden"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jede Woche"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every Week"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chaque semaine"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minden héten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "毎週"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Co tydzień"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "În fiecare săptămână"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Každý týždeň"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сваке недеље"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Svake nedelje"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Щотижня"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每周"
+          }
+        }
+      }
+    },
+    "bakalari.problem.classChanged" : {
+      "comment" : "Bakaláři connection page: the stored class now has another name, or is gone. Automatic updates wait for the answer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seznam tříd školy se změnil (často na začátku školního roku). Tabula nic nezměnila. Do které třídy teď chodíte?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Klassenliste der Schule hat sich geändert (oft zu Beginn eines Schuljahres). Tabula hat nichts geändert. In welcher Klasse bist du jetzt?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's class list has changed (often at the start of a school year). Tabula changed nothing. Which class are you in now?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La liste des classes de l’école a changé (souvent à la rentrée). Tabula n’a rien modifié. Dans quelle classe êtes-vous maintenant ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Megváltozott az iskola osztálylistája (gyakran a tanév elején). A Tabula semmit sem változtatott. Melyik osztályba jársz most?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校のクラス一覧が変わりました（新学年の始めによくあります）。Tabula は何も変更していません。今はどのクラスですか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista klas szkoły się zmieniła (często na początku roku szkolnego). Tabula niczego nie zmieniła. Do której klasy teraz chodzisz?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista de clase a școlii s-a schimbat (adesea la începutul anului școlar). Tabula nu a schimbat nimic. În ce clasă ești acum?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zoznam tried školy sa zmenil (často na začiatku školského roka). Tabula nič nezmenila. Do ktorej triedy teraz chodíte?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Списак одељења школе се променио (често на почетку школске године). Tabula ништа није променила. У које одељење сада идете?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spisak odeljenja škole se promenio (često na početku školske godine). Tabula ništa nije promenila. U koje odeljenje sada idete?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Список класів школи змінився (часто на початку навчального року). Tabula нічого не змінила. У якому класі ви зараз?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校的班级列表已更改（常见于新学年开始时）。Tabula 未做任何更改。你现在在哪个班？"
+          }
+        }
+      }
+    },
+    "bakalari.problem.refused" : {
+      "comment" : "Bakaláři connection: the data was read but the database refused the change.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh z Bakalářů se nepodařilo uložit do vašeho rozvrhu. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Stundenplan aus Bakaláři konnte nicht in deinen Stundenplan gespeichert werden. Es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timetable from Bakaláři could not be saved into your timetable. Nothing was changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps de Bakaláři n’a pas pu être enregistré dans votre emploi du temps. Rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Bakaláři-órarendet nem sikerült menteni az órarendedbe. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři の時間割をあなたの時間割に保存できませんでした。何も変更していません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się zapisać planu z systemu Bakaláři w Twoim planie lekcji. Nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul din Bakaláři nu a putut fi salvat în orarul tău. Nu s-a schimbat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh zo systému Bakaláři sa nepodarilo uložiť do vášho rozvrhu. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред из система Bakaláři није могао да се сачува у ваш распоред. Ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored iz sistema Bakaláři nije mogao da se sačuva u vaš raspored. Ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдалося зберегти розклад із Bakaláři у ваш розклад. Нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法将 Bakaláři 的课表保存到你的课表中。未做任何更改。"
+          }
+        }
+      }
+    },
+    "bakalari.problem.title.empty" : {
+      "comment" : "Bakaláři connect sheet: heading when the class's permanent timetable has no lessons (often in holidays).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh je prázdný"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Stundenplan ist leer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Timetable Is Empty"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps est vide"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az órarend üres"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割が空です"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan lekcji jest pusty"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul este gol"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh je prázdny"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред је празан"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored je prazan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад порожній"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课表为空"
+          }
+        }
+      }
+    },
+    "bakalari.problem.title.notPublished" : {
+      "comment" : "Bakaláři connect sheet: heading when the school publishes no public class timetable.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žádný veřejný rozvrh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein öffentlicher Stundenplan"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Public Timetable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun emploi du temps public"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nincs nyilvános órarend"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "公開時間割がありません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Brak publicznego planu"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niciun orar public"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Žiadny verejný rozvrh"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Нема јавног распореда"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nema javnog rasporeda"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Немає загальнодоступного розкладу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "没有公开课表"
+          }
+        }
+      }
+    },
+    "bakalari.problem.title.signInRequired" : {
+      "comment" : "Bakaláři connect sheet: heading when the school shows its timetable only after sign-in (not supported).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je potřeba přihlášení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anmeldung nötig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-In Needed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connexion nécessaire"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bejelentkezés szükséges"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "サインインが必要です"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wymagane logowanie"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este necesară autentificarea"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je potrebné prihlásenie"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Потребна је пријава"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Potrebna je prijava"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Потрібен вхід"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "需要登录"
+          }
+        }
+      }
+    },
+    "bakalari.problem.title.tooLarge" : {
+      "comment" : "Bakaláři connect sheet: heading when the school's answer is larger than Tabula accepts.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Příliš velké na načtení"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zu groß zum Lesen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too Large to Read"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trop volumineux à lire"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Túl nagy a beolvasáshoz"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "大きすぎて読み込めません"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za duże do odczytania"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prea mare pentru a fi citit"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Príliš veľké na načítanie"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Превелико за читање"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preveliko za čitanje"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Завеликий для читання"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "内容过大，无法读取"
+          }
+        }
+      }
+    },
+    "bakalari.remove.delete" : {
+      "comment" : "Confirmation dialog: destructive button that deletes everything that came from Bakaláři.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Smazat hodiny z Bakalářů"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stunden aus Bakaláři löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Lessons from Bakaláři"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer les cours de Bakaláři"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři-órák törlése"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři の授業を削除"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usuń lekcje z systemu Bakaláři"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Șterge orele din Bakaláři"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vymazať hodiny zo systému Bakaláři"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Обриши часове из система Bakaláři"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obriši časove iz sistema Bakaláři"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Видалити уроки з Bakaláři"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "删除来自 Bakaláři 的课程"
+          }
+        }
+      }
+    },
+    "bakalari.remove.message" : {
+      "comment" : "Confirmation dialog message when removing the Bakaláři connection (Keep Lessons / Delete).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hodiny z Bakalářů mohou zůstat jako vaše vlastní, bez dalších aktualizací, nebo se mohou smazat. Co jste přidali sami, zůstane."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Stunden aus Bakaláři können als deine eigenen bleiben, ohne weitere Aktualisierung, oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The lessons from Bakaláři can stay as your own, no longer updated, or be deleted. What you added yourself stays."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les cours de Bakaláři peuvent rester comme les vôtres, sans mise à jour, ou être supprimés. Ce que vous avez ajouté vous-même reste."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Bakaláři-órák megmaradhatnak a sajátjaidként, további frissítés nélkül, vagy törölhetők. Amit te adtál hozzá, az megmarad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři の授業は、更新されない自分の授業として残すことも、削除することもできます。自分で追加したものは残ります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lekcje z systemu Bakaláři mogą zostać jako Twoje własne, bez dalszych aktualizacji, albo zostać usunięte. To, co dodałeś sam, zostaje."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orele din Bakaláři pot rămâne ale tale, fără actualizări, sau pot fi șterse. Ce ai adăugat tu rămâne."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hodiny zo systému Bakaláři môžu zostať ako vaše vlastné, bez ďalších aktualizácií, alebo sa môžu vymazať. Čo ste pridali sami, zostane."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Часови из система Bakaláři могу да остану као ваши, без даљих ажурирања, или да се обришу. Оно што сте сами додали остаје."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Časovi iz sistema Bakaláři mogu da ostanu kao vaši, bez daljih ažuriranja, ili da se obrišu. Ono što ste sami dodali ostaje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уроки з Bakaláři можуть залишитися вашими, без подальших оновлень, або бути видалені. Те, що ви додали самі, залишиться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "来自 Bakaláři 的课程可以保留为你自己的课程（不再更新），也可以删除。你自己添加的内容会保留。"
+          }
+        }
+      }
+    },
+    "bakalari.remove.title" : {
+      "comment" : "Confirmation dialog title when removing the Bakaláři connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstranit propojení s Bakaláři?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři-Verbindung entfernen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the Bakaláři connection?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer la connexion Bakaláři ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eltávolítod a Bakaláři-kapcsolatot?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři との接続を削除しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usunąć połączenie z Bakaláři?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimini conexiunea cu Bakaláři?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odstrániť prepojenie so systémom Bakaláři?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Уклонити везу са системом Bakaláři?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ukloniti vezu sa sistemom Bakaláři?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вилучити підключення до Bakaláři?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除 Bakaláři 连接？"
+          }
+        }
+      }
+    },
+    "bakalari.school.search" : {
+      "comment" : "Bakaláři connect sheet: search field prompt over the schools of a town.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hledat školu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schule suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Schools"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rechercher une école"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iskola keresése"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校を検索"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szukaj szkoły"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Caută școala"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hľadať školu"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Претражи школе"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretraži škole"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пошук школи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "搜索学校"
+          }
+        }
+      }
+    },
+    "bakalari.school.typeAddress" : {
+      "comment" : "Bakaláři connect sheet: button and page title for a school that is not in the list; the user types the address of its Bakaláři page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zadat adresu školy"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresse der Schule eingeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type the School's Address"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saisir l’adresse de l’école"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iskola címének megadása"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校のアドレスを入力"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wpisz adres szkoły"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Introdu adresa școlii"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zadať adresu školy"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Унеси адресу школе"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unesi adresu škole"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ввести адресу школи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "输入学校地址"
+          }
+        }
+      }
+    },
+    "bakalari.school.typeAddress.footer" : {
+      "comment" : "Bakaláři connect sheet: footer under Type the School's Address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pro školu, která v seznamu není: adresa její stránky s rozvrhem v Bakalářích."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Für eine Schule, die nicht in der Liste ist: die Adresse ihrer Bakaláři-Stundenplanseite."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For a school that is not in the list: the address of its Bakaláři timetable page."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pour une école absente de la liste : l’adresse de sa page d’emploi du temps Bakaláři."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ha az iskola nincs a listában: a Bakaláři-órarendoldalának címe."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一覧にない学校の場合：その学校の Bakaláři 時間割ページのアドレス。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dla szkoły, której nie ma na liście: adres jej strony z planem lekcji w systemie Bakaláři."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pentru o școală care nu este în listă: adresa paginii sale de orar din Bakaláři."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pre školu, ktorá v zozname nie je: adresa jej stránky s rozvrhom v systéme Bakaláři."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "За школу која није на листи: адреса њене странице са распоредом у систему Bakaláři."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za školu koja nije na listi: adresa njene stranice sa rasporedom u sistemu Bakaláři."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для школи, якої немає в списку: адреса її сторінки з розкладом у Bakaláři."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "适用于不在列表中的学校：其 Bakaláři 课表页面的地址。"
+          }
+        }
+      }
+    },
+    "bakalari.settings.connect" : {
+      "comment" : "Settings › School Connection: button that opens the Bakaláři connect sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Propojit s Bakaláři"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit Bakaláři verbinden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect to Bakaláři"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se connecter à Bakaláři"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kapcsolódás a Bakaláři rendszerhez"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři に接続"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Połącz z Bakaláři"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectează-te la Bakaláři"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prepojiť so systémom Bakaláři"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Повежи се са системом Bakaláři"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poveži se sa sistemom Bakaláři"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Підключитися до Bakaláři"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "连接 Bakaláři"
+          }
+        }
+      }
+    },
+    "bakalari.settings.empty.footer" : {
+      "comment" : "Settings › School Connection: footer of the Bakaláři section without a connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pro české školy: jednou vyberte svou školu a třídu a Tabula bude váš rozvrh i jeho změny udržovat aktuální. Přihlášení není potřeba."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Für tschechische Schulen: Wähle einmal deine Schule und Klasse, und Tabula hält deinen Stundenplan und seine Änderungen aktuell. Keine Anmeldung nötig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For Czech schools: choose your school and class once, and Tabula keeps your timetable and its changes up to date. No sign-in needed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pour les écoles tchèques : choisissez une fois votre école et votre classe, et Tabula tient votre emploi du temps et ses changements à jour. Aucune connexion nécessaire."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cseh iskoláknak: egyszer válaszd ki az iskoládat és az osztályodat, és a Tabula naprakészen tartja az órarendedet és a változásait. Bejelentkezés nem kell."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "チェコの学校向け：学校とクラスを一度選ぶだけで、Tabula が時間割とその変更を最新の状態に保ちます。サインインは不要です。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dla czeskich szkół: raz wybierz szkołę i klasę, a Tabula będzie aktualizować Twój plan lekcji i jego zmiany. Logowanie nie jest potrzebne."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pentru școlile cehe: alege o dată școala și clasa, iar Tabula îți păstrează orarul și schimbările la zi. Nu este nevoie de autentificare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pre české školy: raz vyberte svoju školu a triedu a Tabula bude váš rozvrh aj jeho zmeny udržiavať aktuálne. Prihlásenie nie je potrebné."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "За чешке школе: једном изаберите школу и одељење, а Tabula ће ваш распоред и његове измене држати ажурним. Пријава није потребна."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Za češke škole: jednom izaberite školu i odeljenje, a Tabula će vaš raspored i njegove izmene držati ažurnim. Prijava nije potrebna."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Для чеських шкіл: один раз виберіть школу й клас, і Tabula підтримуватиме розклад та його зміни в актуальному стані. Вхід не потрібен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "适用于捷克学校：只需选择一次学校和班级，Tabula 就会让你的课表及其变动保持最新。无需登录。"
+          }
+        }
+      }
+    },
+    "bakalari.settings.footer" : {
+      "comment" : "Settings › School Connection › Bakaláři: footer under the connection rows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula kontroluje Bakaláře při otevření aplikace a občas i na pozadí. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co jste upravili, použije se verze školy."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula prüft Bakaláři, wenn du die App öffnest, und ab und zu im Hintergrund. Deine Notizen, Hausaufgaben und Anwesenheiten bleiben, und eine gelöschte Stunde bleibt gelöscht. Ändert die Schule etwas, das du bearbeitet hast, gilt die Fassung der Schule."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula checks Bakaláři when you open the app, and now and then in the background. Your notes, homework and attendance stay, and a lesson you deleted stays deleted. When the school changes something you edited, the school's version is used."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula consulte Bakaláři quand vous ouvrez l’app, et de temps en temps en arrière-plan. Vos notes, devoirs et présences restent, et un cours supprimé reste supprimé. Si l’école modifie quelque chose que vous avez modifié, la version de l’école est utilisée."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula az alkalmazás megnyitásakor, és időnként a háttérben is ellenőrzi a Bakaláři rendszert. A jegyzeteid, a házi feladataid és a jelenléted megmaradnak, a törölt óra pedig törölve marad. Ha az iskola megváltoztat valamit, amit szerkesztettél, az iskola változata érvényes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula はアプリを開いたときと、ときどきバックグラウンドで Bakaláři を確認します。メモ、宿題、出欠はそのまま残り、削除した授業は削除されたままです。編集した内容を学校が変更した場合は、学校の内容が使われます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula sprawdza system Bakaláři przy otwarciu aplikacji, a czasem także w tle. Twoje notatki, zadania domowe i obecności zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co edytowałeś, używana jest wersja szkoły."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula verifică Bakaláři când deschizi aplicația și, din când în când, în fundal. Notițele, temele și prezența rămân, iar o oră ștearsă rămâne ștearsă. Când școala schimbă ceva ce ai editat, se folosește versiunea școlii."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula kontroluje systém Bakaláři pri otvorení aplikácie a občas aj na pozadí. Vaše poznámky, domáce úlohy a dochádzka zostávajú a vymazaná hodina zostane vymazaná. Ak škola zmení niečo, čo ste upravili, použije sa verzia školy."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula проверава систем Bakaláři када отворите апликацију, а повремено и у позадини. Ваше белешке, домаћи задаци и присуство остају, а обрисан час остаје обрисан. Када школа промени нешто што сте изменили, користи се верзија школе."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula proverava sistem Bakaláři kada otvorite aplikaciju, a povremeno i u pozadini. Vaše beleške, domaći zadaci i prisustvo ostaju, a obrisan čas ostaje obrisan. Kada škola promeni nešto što ste izmenili, koristi se verzija škole."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula перевіряє Bakaláři, коли ви відкриваєте застосунок, і час від часу у фоновому режимі. Ваші нотатки, домашні завдання та відвідуваність залишаються, а видалений урок залишається видаленим. Якщо школа змінить те, що ви редагували, буде використано версію школи."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 会在你打开 App 时检查 Bakaláři，并不时在后台检查。你的笔记、作业和出勤记录会保留，删除的课程保持删除。若学校更改了你编辑过的内容，将使用学校的版本。"
+          }
+        }
+      }
+    },
+    "bakalari.suspicious.title" : {
+      "comment" : "Alert title: a refresh from Bakaláři is much smaller than before; the message is the shared one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použít nový rozvrh z Bakalářů?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neuen Stundenplan aus Bakaláři übernehmen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply the new timetable from Bakaláři?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appliquer le nouvel emploi du temps de Bakaláři ?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alkalmazod az új Bakaláři-órarendet?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři の新しい時間割を適用しますか？"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zastosować nowy plan z systemu Bakaláři?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplici noul orar din Bakaláři?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Použiť nový rozvrh zo systému Bakaláři?"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Применити нови распоред из система Bakaláři?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Primeniti novi raspored iz sistema Bakaláři?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Застосувати новий розклад із Bakaláři?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "应用来自 Bakaláři 的新课表？"
+          }
+        }
+      }
+    },
+    "bakalari.town.header" : {
+      "comment" : "Bakaláři connect sheet: header of the list of towns with schools (from the vendor's public school finder).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obce"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Towns"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Communes"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Települések"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "市町村"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Miejscowości"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Localități"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obce"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Места"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mesta"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Населені пункти"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "城镇"
+          }
+        }
+      }
+    },
+    "bakalari.town.schools" : {
+      "comment" : "Bakaláři connect sheet: how many schools a town has, beside the town name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld školy"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld školy"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld škola"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld škol"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Schule"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Schulen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld school"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld schools"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld écoles"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld école"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld écoles"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld iskola"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld iskola"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld校"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld szkoły"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld szkół"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld szkoła"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld szkoły"
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld școli"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld școală"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de școli"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld školy"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld školy"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld škola"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld škôl"
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld школе"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld школа"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld школа"
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld škole"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld škola"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld škola"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld школи"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld шкіл"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld школа"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld школи"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 所学校"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bakalari.town.search" : {
+      "comment" : "Bakaláři connect sheet: search field prompt over the town list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hledat obec"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ort suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Towns"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rechercher une commune"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Település keresése"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "市町村を検索"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szukaj miejscowości"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Caută localitatea"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hľadať obec"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Претражи места"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pretraži mesta"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Пошук населеного пункту"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "搜索城镇"
           }
         }
       }
@@ -57411,6 +60651,90 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "学校课表中已没有这个班级。请重新选择你的班级。"
+          }
+        }
+      }
+    },
+    "edupage.error.flush" : {
+      "comment" : "EduPage connect sheet: Add failed because the database could not be written to the device (full storage).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla rozvrh uložit v tomto zařízení a propojení s EduPage nevzniklo. Uvolněte trochu místa a zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula konnte den Stundenplan auf diesem Gerät nicht speichern, und die Verbindung zu EduPage wurde nicht hergestellt. Schaffe etwas Speicherplatz frei und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not save the timetable on this device, and the connection to EduPage was not made. Free up some storage, then try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a pas pu enregistrer l’emploi du temps sur cet appareil, et la connexion à EduPage n’a pas été créée. Libérez un peu d’espace, puis réessayez."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem tudta menteni az órarendet ezen az eszközön, és az EduPage-kapcsolat nem jött létre. Szabadíts fel egy kis tárhelyet, majd próbáld újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula はこのデバイスに時間割を保存できなかったため、EduPage との接続は作成されませんでした。空き容量を増やしてから、もう一度試してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie mogła zapisać planu lekcji na tym urządzeniu i połączenie z EduPage nie zostało utworzone. Zwolnij trochę miejsca i spróbuj ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu a putut salva orarul pe acest dispozitiv, iar conexiunea cu EduPage nu a fost creată. Eliberează puțin spațiu, apoi încearcă din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nemohla rozvrh uložiť v tomto zariadení a prepojenie s EduPage nevzniklo. Uvoľnite trochu miesta a skúste to znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није могла да сачува распоред на овом уређају и веза са EduPage-ом није направљена. Ослободите мало простора, па покушајте поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije mogla da sačuva raspored na ovom uređaju i veza sa EduPage-om nije napravljena. Oslobodite malo prostora, pa pokušajte ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не вдалося зберегти розклад на цьому пристрої, і підключення до EduPage не створено. Звільніть трохи місця й повторіть спробу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 无法在此设备上保存课表，未建立与 EduPage 的连接。请释放一些存储空间，然后重试。"
           }
         }
       }
@@ -104960,85 +108284,85 @@
       }
     },
     "import.school.footer" : {
-      "comment" : "Import Timetable: footer of the School System section.",
+      "comment" : "Import screen: footer under the School System section (EduPage and Bakaláři buttons).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pokud vaše škola používá EduPage, může Tabula udržovat váš rozvrh i jeho změny aktuální."
+            "value" : "Pokud vaše škola používá EduPage nebo Bakaláře, může Tabula udržovat váš rozvrh i jeho změny aktuální."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn deine Schule EduPage nutzt, kann Tabula deinen Stundenplan und seine Änderungen aktuell halten."
+            "value" : "Wenn deine Schule EduPage oder Bakaláři nutzt, kann Tabula deinen Stundenplan und seine Änderungen aktuell halten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If your school uses EduPage, Tabula can keep your timetable and its changes up to date."
+            "value" : "If your school uses EduPage or Bakaláři, Tabula can keep your timetable and its changes up to date."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si votre école utilise EduPage, Tabula peut tenir votre emploi du temps et ses modifications à jour."
+            "value" : "Si votre école utilise EduPage ou Bakaláři, Tabula peut tenir votre emploi du temps et ses changements à jour."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ha az iskolád az EduPage-et használja, a Tabula naprakészen tartja az órarendedet és a változásokat."
+            "value" : "Ha az iskolád EduPage-et vagy Bakaláři rendszert használ, a Tabula naprakészen tarthatja az órarendedet és a változásait."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校がEduPageを使っている場合、Tabulaが時間割とその変更を最新の状態に保てます。"
+            "value" : "学校が EduPage または Bakaláři を使っている場合、Tabula は時間割とその変更を最新の状態に保てます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jeśli Twoja szkoła używa EduPage, Tabula może na bieżąco aktualizować Twój plan i jego zmiany."
+            "value" : "Jeśli Twoja szkoła korzysta z EduPage lub Bakaláři, Tabula może aktualizować Twój plan lekcji i jego zmiany."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dacă școala ta folosește EduPage, Tabula îți poate ține orarul și modificările la zi."
+            "value" : "Dacă școala ta folosește EduPage sau Bakaláři, Tabula îți poate păstra orarul și schimbările la zi."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ak vaša škola používa EduPage, Tabula môže udržiavať váš rozvrh a jeho zmeny aktuálne."
+            "value" : "Ak vaša škola používa EduPage alebo Bakaláři, Tabula môže udržiavať váš rozvrh aj jeho zmeny aktuálne."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ако ваша школа користи EduPage, Tabula може држати ваш распоред и његове измене ажурним."
+            "value" : "Ако ваша школа користи EduPage или Bakaláři, Tabula може да држи ваш распоред и његове измене ажурним."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ako vaša škola koristi EduPage, Tabula može držati vaš raspored i njegove izmene ažurnim."
+            "value" : "Ako vaša škola koristi EduPage ili Bakaláři, Tabula može da drži vaš raspored i njegove izmene ažurnim."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Якщо ваш заклад використовує EduPage, Tabula може підтримувати розклад і його зміни актуальними."
+            "value" : "Якщо ваша школа використовує EduPage або Bakaláři, Tabula може підтримувати ваш розклад і його зміни в актуальному стані."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "如果你的学校使用 EduPage，Tabula 可以让你的课程表及其变更保持最新。"
+            "value" : "如果你的学校使用 EduPage 或 Bakaláři，Tabula 可以让你的课表及其变动保持最新。"
           }
         }
       }

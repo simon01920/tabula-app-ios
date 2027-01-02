@@ -45,6 +45,7 @@ struct TabulaRootApp: App {
         let edupage = services.edupage
         let mais = services.mais
         let ais = services.ais
+        let bakalari = services.bakalari
         WindowGroup {
             AppRootView(launchRoute: launchRoute)
                 .environment(services.model)
@@ -56,10 +57,12 @@ struct TabulaRootApp: App {
                 .environment(services.edupage)
                 .environment(services.mais)
                 .environment(services.ais)
+                .environment(services.bakalari)
                 .modifier(CalendarLinkPendingQuestion(sync: services.calendarLinks, model: services.model))
                 .modifier(CalendarLinkPendingQuestion(sync: services.edupage, model: services.model))
                 .modifier(CalendarLinkPendingQuestion(sync: services.mais, model: services.model))
                 .modifier(CalendarLinkPendingQuestion(sync: services.ais, model: services.model))
+                .modifier(CalendarLinkPendingQuestion(sync: services.bakalari, model: services.model))
                 #if TABULA_CLOUDKIT
                 .environment(services.cloudSync)
                 .modifier(FirstSyncAlert(cloudSync: services.cloudSync))
@@ -72,6 +75,7 @@ struct TabulaRootApp: App {
                     await services.edupage.refresh(manual: false)   // the same rules (SCHOOL_SYNC §5)
                     await services.mais.refresh(manual: false)
                     await services.ais.refresh(manual: false)
+                    await services.bakalari.refresh(manual: false)
                 }
                 #if DEBUG
                 .task { ScreenshotOrientation.apply() }   // `-TabulaOrientation` (CI screenshots only)
@@ -111,6 +115,7 @@ struct TabulaRootApp: App {
                     await services.edupage.refresh(manual: false)
                     await services.mais.refresh(manual: false)
                     await services.ais.refresh(manual: false)
+                    await services.bakalari.refresh(manual: false)
                 }
             } else {
                 if phase == .background {
@@ -133,6 +138,7 @@ struct TabulaRootApp: App {
             await edupage.backgroundRefresh()         // the same; a locked device cannot read the connection file
             await mais.backgroundRefresh()
             await ais.backgroundRefresh()
+            await bakalari.backgroundRefresh()
         }
     }
 }

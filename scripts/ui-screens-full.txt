@@ -186,3 +186,14 @@ ais.preview@university@sk
 ais.connected@university@sk
 ais.problem-unreadable@university@sk
 calendar-link.guide@university@sk
+bakalari.town@secondary@cs
+bakalari.school@secondary@cs
+bakalari.address@secondary@cs
+bakalari.class@secondary@cs
+bakalari.groups@secondary@cs
+bakalari.week@secondary@cs
+bakalari.preview@secondary@cs
+bakalari.not-published@secondary@cs
+bakalari.connected@secondary@cs
+bakalari.problem@secondary@cs
+bakalari.class-changed@secondary@cs

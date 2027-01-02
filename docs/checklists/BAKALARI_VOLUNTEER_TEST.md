@@ -1,8 +1,8 @@
 # Bakaláři: test pro dobrovolníka (žák české školy) / volunteer test
 
 Spec: `docs/specs/SCHOOL_SYNC_BAKALARI.md` (open points BK-1 … BK-3). Tabula čte **veřejný rozvrh** školy v Bakalářích bez
-přihlášení. Aplikace zatím nemá obrazovky pro Bakaláře, proto tento test probíhá **jen v prohlížeči**: řekne nám, jak veřejný rozvrh
-vypadá ve školním týdnu. Nic nestahujete, nic neposíláte, nikam se nepřihlašujete.
+přihlášení. Tento test probíhá **jen v prohlížeči**: řekne nám, jak veřejný rozvrh vypadá ve školním týdnu. Test v aplikaci je
+v `BAKALARI_DEVICE.md`, část 2. Nic nestahujete, nic neposíláte, nikam se nepřihlašujete.
 
 **Nic osobního.** Neposílejte název školy, třídy, jména učitelů, snímky obrazovky ani uložené stránky. Na každý bod odpovězte jen
 *ano/ne*, číslem nebo písmenem, které na stránce vidíte. Test dělejte ve školním týdnu (ne o prázdninách).

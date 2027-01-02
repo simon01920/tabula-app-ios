@@ -34,8 +34,9 @@ Everything a reviewer needs is generated into `docs/localization/review/` (see i
 2. Fill the **`corrected`** (and optionally `note`) column in the language's CSV (`<lang>.csv`: key, plural_form, context, english, current, corrected, note; UTF-8 with BOM). Empty = skip, `[ok]` = current text is right, any other text = the correction. Keep format specifiers identical in type and count; translate every plural form on its own row. Excel with `;` separators and files without BOM are fine.
 3. The maintainer runs `python3 scripts/l10n-review-import.py --dry-run <lang>.csv`, then without `--dry-run`. Accepted rows become `translated` (reviewed); rows whose placeholders differ from English, or whose key/plural form does not exist, are rejected and listed. Corrected `sr` rows re-derive `sr-Latn`. The catalog stays in canonical form.
 4. `python3 scripts/l10n-review-export.py` regenerates the folder (also run it whenever strings change); commit catalogs and folder together. Record reviewer, date and scope in the table below.
-5. `bash scripts/validate.sh` must stay green (completeness is a FAIL, not a warning). It runs the round-trip test (`scripts/l10n-review-test.py`) and **warns** (does not fail) when the review folder is stale. Staleness is a **hash** check (`docs/localization/review/SOURCE_HASH` = sha256 of both catalogs + `baseline.json`), not a file-time comparison, because git checkouts reset times.
-6. `baseline.json` records what a reviewer last signed off (written only by the import); the "changed since last review" filter compares against it. Without an entry a row counts as changed until it is `translated`.
+5. Drift check: `python3 scripts/l10n-srlatn-check.py` lists every sr-Latn value that differs from the transliteration of `sr` (`--fix` rewrites them as `needs_review`); `validate.sh` warns when it finds any.
+6. `bash scripts/validate.sh` must stay green (completeness is a FAIL, not a warning). It runs the round-trip test (`scripts/l10n-review-test.py`) and **warns** (does not fail) when the review folder is stale. Staleness is a **hash** check (`docs/localization/review/SOURCE_HASH` = sha256 of both catalogs + `baseline.json`), not a file-time comparison, because git checkouts reset times.
+7. `baseline.json` records what a reviewer last signed off (written only by the import); the "changed since last review" filter compares against it. Without an entry a row counts as changed until it is `translated`.
 
 Row counts (2026-10-16): 1,205 keys (1,200 `Localizable` + 5 `InfoPlist`), 1,391 rows in the HTML; CSV rows per language: sk, cs, pl, uk 1,391; ro 1,329; sr, sr-Latn 1,329; hu, de, fr 1,267; ja, zh-Hans 1,205. All still machine translations until reviewed.
 
@@ -393,3 +394,18 @@ Still model-authored, not native-checked: the owner reviews Slovak first.
   ("v Bakalářích", "Bakaláři poslali"), as Czech pupils say it; Slovak keeps "v systéme Bakaláři". Check that both read naturally.
 - Keep "BAKALÁŘI software s.r.o." exactly (the vendor's company name) and "https".
 - `bakalari.preview.leftOut` counts lessons ("hodina", "órát", "lekcja"), not items; Czech/Slovak "many" is only used for fractions.
+
+### Bakaláři public timetable, iPhone screens (2027-01-02)
+31 new keys (the connect sheet: towns, schools, typed address, How It Works, preview, the "not this way" pages; Settings › School
+Connection › Bakaláři; Remove; the import alert), model-authored for 11 languages (`sr-Latn` derived), all `needs_review`.
+`import.school.footer` now names EduPage and Bakaláři (English changed; all 12 languages rewritten). `sr-Latn` of
+`bakalari.error.notPublished` and `bakalari.error.tooLarge` re-derived: it had kept the text from before the import offer.
+- Glossary terms: "propojení" / "prepojenie", "Propojit s Bakaláři" / "Prepojiť s Bakaláři", "Vymazať" (Slovak delete).
+  Czech inflects the name ("z Bakalářů", "kontroluje Bakaláře"); check "Propojit s Bakaláři" and "Odebrat propojení s Bakaláři"
+  (instrumental "s Bakaláři" is the plural form Czech uses for the system).
+- `bakalari.town.header` is "Obce" in cs/sk (the vendor's finder lists municipalities, towns and villages alike).
+- `bakalari.address.prompt` is an invented example address ending in `.example`; translators changed only "school".
+- 2027-01-02, after the sk/cs read-through on main: Bakaláři sk/cs texts follow `GLOSSARY_SCHOOL.md` ("Odstranit propojení",
+  "co jste upravili", "Co jste přidali sami, zůstane." / "Čo ste pridali sami, zostane.", "propojení vytvořte znovu"); Slovak says
+  "so systémom Bakaláři". New: the class question (`bakalari.classQuestion.*`, `bakalari.problem.classChanged`) and
+  `bakalari.error.flush` / `edupage.error.flush` (the device could not save; nothing was connected).

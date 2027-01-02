@@ -280,6 +280,7 @@ struct CalendarLinkGuideView: View {
         switch connector.system {
         case .mais: MAISConnectionView(chosen: MAISUniversity.all.first { $0.id == connector.universityID })
         case .ais: AISConnectionView(chosen: AISUniversity.named(connector.universityID))
+        case .bakalari: BakalariConnectionView()
         }
     }
 
@@ -337,8 +338,10 @@ struct SettingsSchoolConnectionView: View {
     @Environment(EduPageSync.self) private var edupage
     @Environment(MAISSync.self) private var mais
     @Environment(AISSync.self) private var ais
+    @Environment(BakalariSync.self) private var bakalari
     @State private var adding = false
     @State private var connectingEduPage = false
+    @State private var connectingBakalari = false
     @State private var importingPhoto = false
     /// "Import a Photo Instead" in the EduPage sheet: the photo import opens once that sheet is gone.
     @State private var photoAfterEduPage = false
@@ -367,6 +370,26 @@ struct SettingsSchoolConnectionView: View {
                 Text("edupage.name")
             } footer: {
                 if edupage.connection == nil { Text("edupage.settings.empty.footer") }
+            }
+            Section {
+                if let connection = bakalari.connection {
+                    NavigationLink { BakalariConnectionView() } label: {
+                        LabeledContent {
+                            Text(verbatim: connection.selection.className)
+                        } label: {
+                            Label { Text(verbatim: connection.schoolName) } icon: { Image(systemName: "graduationcap.circle") }
+                        }
+                    }
+                } else {
+                    Button { connectingBakalari = true } label: {
+                        Label { Text("bakalari.settings.connect") } icon: { Image(systemName: "graduationcap.circle") }
+                    }
+                    .disabled(model.isReadOnly || model.database == nil)
+                }
+            } header: {
+                Text("bakalari.name")
+            } footer: {
+                if bakalari.connection == nil { Text("bakalari.settings.empty.footer") }
             }
             Section {
                 NavigationLink { MAISConnectionView() } label: {
@@ -419,6 +442,12 @@ struct SettingsSchoolConnectionView: View {
                 connectingEduPage = false
             }
         }
+        .sheet(isPresented: $connectingBakalari, onDismiss: { if photoAfterEduPage { photoAfterEduPage = false; importingPhoto = true } }) {
+            BakalariConnectView { finish in
+                photoAfterEduPage = finish == .photoInstead
+                connectingBakalari = false
+            }
+        }
         .sheet(isPresented: $importingPhoto) { PhotoImportView() }
         .sheet(isPresented: $replacingLink) { CalendarLinkReplaceSheet() }
         .confirmationDialog(Text("calendarLink.remove.title"), isPresented: $confirmingRemove, titleVisibility: .visible) {
@@ -439,6 +468,7 @@ struct SettingsSchoolConnectionView: View {
             adding = false
             replacingLink = false
             connectingEduPage = false
+            connectingBakalari = false
             importingPhoto = false
         }
     }
