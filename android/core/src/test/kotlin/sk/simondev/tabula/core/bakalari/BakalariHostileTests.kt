@@ -111,6 +111,20 @@ class BakalariHostileTests {
         BakalariPage.htmlText("a &amp; b &#x10FFFF; &#xD800; &bogus; &#99999999999; <") shouldBe "a & b \uDBFF\uDFFF &#xD800; &bogus; &#99999999999; "
     }
 
+    /** Characters that take the next one to themselves, or that join the one before, move the edge of a tag or a group as in Swift (also in the golden file). */
+    @Test fun edgesAreWhereSwiftSeesThem() {
+        fun text(name: String) = BakalariPage.htmlText(name)
+        text("1<b>2") shouldBe "1 2"
+        for (joined in listOf("\u0600", "\u06DD", "\uD804\uDCBD")) text("1$joined<b>2") shouldBe "1$joined<b>2"
+        // Joins the "<" before it, so there is no tag.
+        for (joined in listOf("\u0301", "\u0E33", "\u0EB3")) text("1<${joined}b>2") shouldBe "1<${joined}b>2"
+        for (alone in listOf("\u102B", "\u1038", "\uD805\uDF20")) text("1<${alone}b>2") shouldBe "1 2"
+        fun groups(text: String) = decode(data(listOf(day("po", listOf(atom(groups = text)))))).week!!.days[0].atoms[0].groups
+        groups("A1\\u0600,B2").size shouldBe 1
+        groups("A1,\\u0E33B2").size shouldBe 1
+        groups("A1,\\u102BB2").size shouldBe 2
+    }
+
     /**
      * Work is linear in the answer: the most options allowed followed by thousands of unclosed tags, a page of quotes and brackets, and the
      * largest week allowed in one period, changed in both dated weeks. (No wall-clock assertion, house rule.)

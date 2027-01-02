@@ -78,9 +78,15 @@ inline fun String.partsWhere(isSeparator: (Int) -> Boolean): List<String> {
 
 @PublishedApi
 internal fun isExtending(scalar: Int): Boolean = scalar >= 0x300 && when (Character.getType(scalar).toByte()) {
-    Character.NON_SPACING_MARK, Character.ENCLOSING_MARK, Character.COMBINING_SPACING_MARK -> true
-    else -> scalar == 0x200D
+    Character.NON_SPACING_MARK, Character.ENCLOSING_MARK -> true
+    Character.COMBINING_SPACING_MARK -> scalar !in standingAlone
+    else -> scalar == 0x200D || scalar == 0x0E33 || scalar == 0x0EB3
 }
+
+/** Spacing marks that join nothing (Burmese and others). */
+private val standingAlone = setOf(
+    0x102B, 0x102C, 0x1038, 0x1062, 0x1063, 0x1064, 0x1083, 0x108F, 0x1A61, 0x1A63, 0x1A64, 0xAA7B, 0xAA7D, 0x11720, 0x11721,
+) + (0x1067..0x106D) + (0x1087..0x108C) + (0x109A..0x109C)
 
 /** White space runs (also no-break spaces and line breaks) as one space, trimmed. */
 fun String.collapsed(): String = partsWhere(::isWhitespace).joinToString(" ")

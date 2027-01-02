@@ -34,6 +34,9 @@ class BakalariFinderTests {
             "javascript:alert(1)", "a".repeat(400) + ".example", "https://0177.0.0.1/", "https://010.1.2.3/",
             "https://skola.local/", "https://bakalari.lan/", "https://x.internal/", "https://router.home.arpa/",
             "https://home.arpa/", "https://nas.localdomain/", "https://localhost.localdomain/",
+            // A port whose digits do not parse is not "no port"; international names are not supported.
+            "https://skola.example:99999999999999999999/", "https://skola.example:4443999999999999999999/bakaweb/",
+            "https://xn--kola-9na.example/", "https://bakalari.xn--skola-abc.example/",
         )) expectThrows<BakalariError>(bad) { BakalariSchool.of(bad) }
         // Before every request and for redirects: https, exactly this host and port, inside the folder.
         val school = BakalariSchool.of("https://zs-vzorov.example:4443/bakaweb/")
@@ -54,6 +57,13 @@ class BakalariFinderTests {
         for (stored in listOf("""{"host":"localhost","path":"/"}""", """{"host":"skola.example","path":"/../"}""", """{"host":"skola.example","port":0,"path":"/"}""")) {
             expectThrows<DecodingError>(stored) { Fixture.decode(BakalariSchool, stored) }
         }
+    }
+
+    /** Names that are equal as numbers ("1", "01") keep one order, so split keys, cycle weeks and lesson IDs never change between starts. */
+    @Test fun nameOrderHasNoTies() {
+        val expected = listOf("01", "1", "2", "A1", "A01", "A2", "A10", "L", "S").sortedWith(BakalariFinder.byName)
+        expect(expected.take(3) == listOf("01", "1", "2") && expected.indexOf("A01") < expected.indexOf("A1") && expected.indexOf("A2") < expected.indexOf("A10"))
+        repeat(500) { expected.shuffled().sortedWith(BakalariFinder.byName) shouldBe expected }
     }
 
     @Test fun requestsAreGETsToTheAllowedHostsOnly() {
@@ -97,6 +107,12 @@ class BakalariFinderTests {
         page.fails(418, null, BakalariError.Unreadable)
         BakalariRequest.towns.fails(404, null, BakalariError.Unreachable)
         BakalariRequest.towns.fails(302, "https://evil.example/", BakalariError.Moved)
+        // A transport gets a second request only for an allowed target, with the same headers and school.
+        fun BakalariRequest.to(url: String) = following(BakalariRequest.Outcome.Redirect(url))
+        val next = page.to("https://skola.example/bakaweb/Timetable/Public/Permanent/Class/ZB/")!!
+        expect(next.headers == page.headers && next.school == page.school && page.maxBytes == 4 * 1024 * 1024)
+        expect(page.to("https://new-skola.example/bakaweb/") == null && page.to("https://sluzby.bakalari.cz/api/v1/municipality") == null)
+        expect(BakalariRequest.towns.to("https://evil.example/") == null && BakalariRequest.towns.maxBytes == 2 * 1024 * 1024)
     }
 
     @Test fun finderTownsSchoolsAndSearch() {

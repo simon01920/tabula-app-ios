@@ -44,6 +44,17 @@ class BakalariTimetableTests {
         "${change.date} ${change.kind} ${change.lessonID ?: "-"} s:${change.subjectID ?: "-"} t:${change.teacher ?: "-"} " +
             "r:${change.room ?: "-"} p:${change.periodID ?: "-"} n:${change.note ?: "-"}"
 
+    /** The same class under another name, confirmed by the user: timetable and lesson IDs stay, only the shown name is new. */
+    @Test fun aRenamedClassKeepsItsScope() {
+        val page = BakalariPage.read(text("permanent.html").replace("2.A", "3.A").toByteArray(), BakalariWeekKind.permanent, today)
+        val renamed = a1.copy(className = "3.A", scopeName = "2.A")
+        val before = permanent().snapshot(school, a1, today = today).snapshot
+        val after = BakalariTimetable(page).snapshot(school, renamed, today = today).snapshot
+        expect(after.scope == before.scope && after.name == "3.A" && after.timetable == before.timetable)
+        Fixture.roundTrip(Selection, renamed) shouldBe renamed
+        expect("scopeName" !in Fixture.json(a1) && a1.scopeClass == "2.A")
+    }
+
     // Page
 
     @Test fun classListViewsAndSignIn() {

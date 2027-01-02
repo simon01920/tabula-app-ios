@@ -33,20 +33,26 @@ class BakalariTimetable(permanent: BakalariPage) {
      * What the user chose. The class by name (the connection's scope) and by Bakaláři's ID (for the address; refresh the ID with
      * `BakalariPage.classID(named)` when a page shows another class); per division (`Division.key`) the chosen group's name, a division not
      * named = none of its groups; which week of the cycle the week containing `weekAnchor.date` is, and [weekShift], a correction found
-     * later (it moves the lessons from today on, never the cycle, so past weeks stay).
+     * later (it moves the lessons from today on, never the cycle, so past weeks stay). [scopeName]: the class name the connection was made
+     * with, when the class later got another name and the user confirmed that it is the same one (same ID): the scope, the timetable and every
+     * derived ID stay; null = [className].
      */
     data class Selection(
         val classID: String, val className: String, val groups: Map<String, String> = emptyMap(), val weekAnchor: WeekAnchor? = null, val weekShift: Int? = null,
+        val scopeName: String? = null,
     ) : JSONEncodable {
+        /** The name in the connection's scope. */
+        val scopeClass: String get() = scopeName ?: className
+
         override fun toJSON() = jsonObject(
-            "classID" to classID, "className" to className, "groups" to groups, "weekAnchor" to weekAnchor, "weekShift" to weekShift,
+            "classID" to classID, "className" to className, "groups" to groups, "weekAnchor" to weekAnchor, "weekShift" to weekShift, "scopeName" to scopeName,
         )
 
         companion object : JSONDecodable<Selection> {
             /** A stored selection is range-checked like the address: a shift outside −6…6 is dropped (it is found again). */
             override fun fromJSON(json: JSONValue) = Selection(
                 json.need("classID", Decode.string), json.need("className", Decode.string), json.opt("groups", Decode.map(Decode.string)).orEmpty(),
-                json.opt("weekAnchor", WeekAnchor), json.opt("weekShift", Decode.long)?.takeIf { it in -6..6 }?.toInt(),
+                json.opt("weekAnchor", WeekAnchor), json.opt("weekShift", Decode.long)?.takeIf { it in -6..6 }?.toInt(), json.opt("scopeName", Decode.string),
             )
         }
     }
@@ -185,7 +191,7 @@ class BakalariTimetable(permanent: BakalariPage) {
             lessons = lessons.take(ShareLimits.maxLessons)
         }
         val snapshot = SchoolSnapshot(
-            "bakalari", scope(school, selection.className), selection.className, subjects(lessons.map { it.subjectID }, weeks),
+            "bakalari", scope(school, selection.scopeClass), selection.className, subjects(lessons.map { it.subjectID }, weeks),
             SchoolTimetable(week.periods.map { SchoolPeriod(it.caption, it.caption, it.start, it.end) }, week.days.mapTo(HashSet()) { it.weekday }, cycle, lessons),
         )
         if (weeks.isEmpty()) return SnapshotResult(snapshot, leftOut)
@@ -195,7 +201,7 @@ class BakalariTimetable(permanent: BakalariPage) {
 
     private fun weekCycle(anchor: WeekAnchor, labels: List<String>?): SchoolWeekCycle {
         val length = cycleLabels.size
-        return anchor.isoWeekParityOffset?.let { SchoolWeekCycle(length, labels, isoWeekParityOffset = Math.floorMod(it, length)) }
+        return anchor.isoWeekParityOffset?.let { SchoolWeekCycle(length, labels, isoWeekParityOffset = it.mod(length)) }
             ?: SchoolWeekCycle(length, labels, mondays.startOfWeek(containing = anchor.date), anchor.week.coerceIn(1, length.toLong()).toInt())
     }
 
@@ -405,14 +411,13 @@ class BakalariTimetable(permanent: BakalariPage) {
         val length = cycleLabels.size
         val cycle = RotationScheme.WeekCycle(WeekCycle(length, weekCycle(anchor, null).anchor))
         val rotationWeek = RotationResolver(cycle, Weekday.monday).cycleWeek(on = found.date) ?: return selection
-        return selection.copy(weekShift = Math.floorMod(found.week - rotationWeek, length).takeIf { it != 0 })
+        return selection.copy(weekShift = (found.week - rotationWeek).mod(length).takeIf { it != 0 })
     }
 
     companion object {
         private val mondays = RotationResolver(RotationScheme.None, Weekday.monday)
 
-        /** Numbers as numbers ("2.A" before "10.A"); names equal in that ("1", "01") by their characters, so the order never changes. */
-        private val byName = Comparator<String> { a, b -> compareNumeric(a, b) }.thenByCanonical { it }
+        private val byName = BakalariFinder.byName
 
         /** The scope of a class connection: school address and class name (part of every ID; class IDs may change). */
         fun scope(school: BakalariSchool, className: String): String = "${school.key}|class:$className"

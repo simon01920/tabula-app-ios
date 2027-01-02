@@ -92,9 +92,9 @@ data class BakalariSchool private constructor(
             if ("://" !in text) text = "https://$text"
             val parts = BakalariURL.parse(text) ?: throw BakalariError.InvalidAddress
             if (!parts.isHttps) throw if (parts.scheme?.lowercase() == "http") BakalariError.NotSecure else BakalariError.InvalidAddress
-            // An international name is decoded and so refused as odd characters; one that cannot be decoded is refused too, as in Swift.
-            val host = parts.host?.lowercase()?.takeIf { name -> name.split('.').none { it.startsWith("xn--") } }
-            if (parts.hasUser || host == null || !isPublicHost(host) || parts.port != null && parts.port !in 1..65535) throw BakalariError.InvalidAddress
+            val host = parts.host?.lowercase()
+            // A port too large to parse is never read as "no port".
+            if (parts.hasUser || host == null || !isPublicHost(host) || parts.hasOddPort || parts.port != null && parts.port !in 1..65535) throw BakalariError.InvalidAddress
             var folder = parts.path
             // A copied page address keeps only the web app's folder (cut at the first page name).
             listOf("/timetable", "/login", "/next/", "/dashboard", "/api/").map { folder.indexOf(it, ignoreCase = true) }.filter { it >= 0 }.minOrNull()
@@ -119,13 +119,14 @@ data class BakalariSchool private constructor(
         /**
          * A DNS name of at least two labels, or a public IPv4 address in plain form; never "localhost", a local-network name (.local, .lan,
          * .internal, .localdomain, home.arpa and below it), a private, loopback or link-local address, or octets with a leading zero (read as
-         * octal by some resolvers). A name that *resolves* to a private address cannot be seen here: the transport refuses it (spec §5a). (A
+         * octal by some resolvers) or an international name ("xn--…", which not every parser reads alike). A name that *resolves* to a private address cannot be seen here: the transport refuses it (spec §5a). (A
          * finder answer must not make the phone talk to the user's own network.)
          */
         internal fun isPublicHost(host: String): Boolean {
             val labels = host.split('.')
             val isName = host.length <= 253 && labels.size >= 2 && labels.all { label ->
-                label.length in 1..63 && label.all { it in 'a'..'z' || it in '0'..'9' || it == '-' } && !label.startsWith('-') && !label.endsWith('-')
+                label.length in 1..63 && label.all { it in 'a'..'z' || it in '0'..'9' || it == '-' } && !label.startsWith('-') && !label.endsWith('-') &&
+                    !label.startsWith("xn--")
             }
             if (!isName) return false
             if (!labels.last().all { it in '0'..'9' }) return host != "home.arpa" && localNames.none(host::endsWith)
@@ -179,7 +180,7 @@ data class BakalariRequest private constructor(
                 target == null -> Outcome.Failure(BakalariError.Unreadable)
                 "login" in (target.host.orEmpty() + BakalariURL.decode(target.path)).lowercase() ->
                     Outcome.Failure(if (school == null) BakalariError.Moved else BakalariError.SignInRequired)
-                school?.owns(target.text) ?: BakalariFinder.owns(target.text) -> Outcome.Redirect(target.text)
+                isOwned(target.text) -> Outcome.Redirect(target.text)
                 else -> Outcome.Failure(BakalariError.Moved)
             }
         }
@@ -188,6 +189,23 @@ data class BakalariRequest private constructor(
         408, 429, in 500..599 -> Outcome.Failure(BakalariError.Unreachable)
         else -> Outcome.Failure(BakalariError.Unreadable)
     }
+
+    /** The largest answer this request may have (the transport stops receiving there): 2 MB from the finder, 4 MB a page. */
+    val maxBytes: Int get() = if (school == null) BakalariFinder.maxBytes else BakalariPage.maxBytes
+
+    /** The host it goes to. */
+    val host: String get() = school?.host ?: BakalariFinder.host
+
+    /** The request may be sent (S2): its address belongs to its school, or to the finder. */
+    val isOwned: Boolean get() = isOwned(url)
+
+    private fun isOwned(address: String) = school?.owns(address) ?: BakalariFinder.owns(address)
+
+    /**
+     * The GET to a redirect that [outcome] allowed: the same headers, only inside the same school folder or the finder, else null. The only way a
+     * transport gets a second request from an answer (S3, S4).
+     */
+    fun following(redirect: Outcome.Redirect): BakalariRequest? = if (isOwned(redirect.url)) BakalariRequest(redirect.url, headers, school) else null
 
     override fun toString(): String = BakalariURL.parse(url)!!.let { "GET " + it.host + BakalariURL.decode(it.path).trimEnd('/') }
 
@@ -235,6 +253,8 @@ data class BakalariRequest private constructor(
  */
 internal class BakalariURL private constructor(
     val scheme: String?, private val authority: String?, val hasUser: Boolean, val host: String?, val port: Long?,
+    /** Digits that are no number a port could have ([port] is null, as in Foundation). */
+    val hasOddPort: Boolean,
     /** Percent-encoded. */
     val path: String, private val query: String?, val fragment: String?,
 ) {
@@ -246,9 +266,9 @@ internal class BakalariURL private constructor(
     /** RFC 3986 §5.2.2; dot segments go only from a path without a host of its own, as in Foundation. */
     fun resolved(against: BakalariURL): BakalariURL = when {
         scheme != null -> this
-        authority != null -> BakalariURL(against.scheme, authority, hasUser, host, port, path, query, fragment)
+        authority != null -> BakalariURL(against.scheme, authority, hasUser, host, port, hasOddPort, path, query, fragment)
         else -> BakalariURL(
-            against.scheme, against.authority, against.hasUser, against.host, against.port,
+            against.scheme, against.authority, against.hasUser, against.host, against.port, against.hasOddPort,
             when {
                 path.isEmpty() -> against.path
                 path.startsWith("/") -> withoutDotSegments(path)
@@ -274,7 +294,7 @@ internal class BakalariURL private constructor(
             val hierarchy = beforeFragment.substringBefore('?')
             val query = if ('?' in beforeFragment) encoded(beforeFragment.substringAfter('?'), "/?") else null
             val fragment = if ('#' in rest) encoded(rest.substringAfter('#'), "/?") else null
-            if (!hierarchy.startsWith("//")) return BakalariURL(scheme, null, false, null, null, encoded(hierarchy, "/"), query, fragment)
+            if (!hierarchy.startsWith("//")) return BakalariURL(scheme, null, false, null, null, false, encoded(hierarchy, "/"), query, fragment)
 
             val authority = hierarchy.drop(2).substringBefore('/')
             val path = encoded(hierarchy.substring(2 + authority.length), "/")
@@ -292,7 +312,7 @@ internal class BakalariURL private constructor(
             val name = decode(host).let { if (it.contains("xn--", ignoreCase = true)) IDN.toUnicode(it) else it }
             return BakalariURL(
                 scheme, authority.substring(0, authority.length - server.length) + host + port, '@' in authority, name.ifEmpty { null }, port.drop(1).toLongOrNull(),
-                path, query, fragment,
+                port.length > 1 && port.drop(1).toLongOrNull() == null, path, query, fragment,
             )
         }
 

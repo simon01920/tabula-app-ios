@@ -42,6 +42,9 @@ object BakalariFinder {
         }
     }
 
+    /** Numbers as numbers ("2.A" before "10.A"); names equal in that ("1", "01") by their characters, so the order never changes. */
+    internal val byName = Comparator<String> { a, b -> compareNumeric(a, b) }.thenByCanonical { it }
+
     /** True only for an https address on the finder's host, without user, port or fragment. */
     fun owns(url: String): Boolean {
         val parts = BakalariURL.parse(url) ?: return false
@@ -61,7 +64,7 @@ object BakalariFinder {
         return rows.mapNotNull { (rawName, count) ->
             val name = rawName?.let(ICSExpansion::cleanAsWritten).orEmpty()
             if (name.isEmpty()) null else Town(name, maxOf(count ?: 0, 0))
-        }.sortedWith { a, b -> compareNumeric(a.name, b.name) }
+        }.sortedWith(compareBy(byName) { it.name })
     }
 
     /** The schools of the answer to `BakalariRequest.schools(inTown)`, by name; rows without a name or address are left out. Throws [BakalariError]. */
@@ -75,7 +78,7 @@ object BakalariFinder {
             val address = row.schoolUrl?.trimBlank().orEmpty()
             if (name.isEmpty() || address.isEmpty() || address.toByteArray().size > 300) null
             else School(ICSExpansion.cleanAsWritten(row.id.orEmpty()), name, town, address)
-        }.sortedWith { a, b -> compareNumeric(a.name, b.name) }
+        }.sortedWith(compareBy(byName) { it.name })
     }
 
     /**

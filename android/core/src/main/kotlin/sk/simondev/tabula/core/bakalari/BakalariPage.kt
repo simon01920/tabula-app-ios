@@ -37,12 +37,15 @@ data class BakalariPage(
     val selectedClassName: String? get() = selectedClassID?.let { id -> classes.firstOrNull { it.id == id }?.name }
 
     /** The current ID of a class known by name (IDs may change between school years): ask again with it when it differs. */
-    fun classID(named: String): String? = classes.firstOrNull { nfc(it.name) == nfc(named) }?.id
+    fun classID(named: String): String? = classes.firstOrNull { isSameName(it.name, named) }?.id
 
     /** Without the names on the page. */
     override fun toString(): String = "BakalariPage(${classes.size} classes, ${week?.kind})"
 
     companion object {
+        /** Two spellings of an accent are one name, as in Swift. */
+        fun isSameName(a: String, b: String): Boolean = nfc(a) == nfc(b)
+
         /** A real page is about 160 kB. */
         internal const val maxBytes = 4 * 1024 * 1024
         internal const val maxClasses = 2_000
@@ -102,25 +105,37 @@ data class BakalariPage(
 
         /**
          * Where [needle] (ASCII) starts in [text] between [from] and [until], or -1. As in Swift, a last character that carries a combining
-         * mark is another character, so `">" + "´"` closes no tag.
+         * mark is another character, so `">" + "´"` closes no tag. A single character (`firstIndex(of:)` there) is another
+         * one also when a sign before it takes it to itself; longer texts (`range(of:)`) do not look at that.
          */
         private fun find(text: String, needle: String, from: Int = 0, until: Int = text.length): Int {
             var index = text.indexOf(needle, from)
             while (index >= 0) {
                 val end = index + needle.length
                 if (end > until) return -1
-                if (end == until || !extends(text, end)) return index
+                if ((index == from || needle.length > 1 || !extends(text, index)) && (end == until || !extends(text, end))) return index
                 index = text.indexOf(needle, index + 1)
             }
             return -1
         }
 
-        /** The scalar at [index] belongs to the character before it. shortcut: not the full Unicode table, enough for accents, joiners and emoji. */
+        /**
+         * The scalar at [index] belongs to the character before it, as Swift's `Character` joins them. shortcut: the pairs that can meet a tag,
+         * a reference or a comma (accents, joiners, emoji, signs that take the next one to themselves), not the whole Unicode table.
+         */
         internal fun extends(text: String, index: Int): Boolean {
-            if (index >= text.length || text[index] < '\u0300') return false
+            if (index >= text.length) return false
+            if (index > 0 && text[index - 1] >= '\u0600' && !text[index].isISOControl() && text.codePointBefore(index) in prepended) return true
+            if (text[index] < '\u0300') return false
             val scalar = text.codePointAt(index)
-            return isExtending(scalar) || scalar == 0x200C || scalar in 0xFF9E..0xFF9F || scalar in 0x1F3FB..0x1F3FF || scalar in 0xE0020..0xE007F
+            return isExtending(scalar) || scalar == 0x200C || scalar in 0xFF9E..0xFF9F ||
+                scalar in 0x1F3FB..0x1F3FF || scalar in 0xE0020..0xE007F
         }
+
+        /** Grapheme_Cluster_Break=Prepend: Arabic number signs and the like. */
+        private val prepended = (0x0600..0x0605) + (0x11A84..0x11A89) + setOf(
+            0x06DD, 0x070F, 0x0890, 0x0891, 0x08E2, 0x0D4E, 0x110BD, 0x110CD, 0x111C2, 0x111C3, 0x113D1, 0x1193F, 0x11941, 0x11A3A, 0x11D46, 0x11F02,
+        )
 
         /** `type="password"`, `type='password'` or `type=password`, any case and spacing: a sign-in page. One pass over the page. */
         internal fun hasPasswordField(page: String): Boolean {
@@ -159,7 +174,7 @@ data class BakalariPage(
             var index = 0
             while (index < html.length) {
                 val c = html[index]
-                if ((c == '<' || c == '&') && !extends(html, index + 1)) {
+                if ((c == '<' || c == '&') && !extends(html, index) && !extends(html, index + 1)) {
                     if (c == '<') {
                         // A "<" that never closes ends the text: one pass, never a search per "<".
                         val end = find(html, ">", index)
@@ -189,7 +204,7 @@ data class BakalariPage(
             while (index < html.length) {
                 if (!extends(html, index) && !(html[index] == '\n' && html[index - 1] == '\r')) count += 1
                 if (count > 12) return -1
-                if ((html[index] == ';' || html[index] == '\u037E') && !extends(html, index + 1)) return index
+                if ((html[index] == ';' || html[index] == '\u037E') && !extends(html, index) && !extends(html, index + 1)) return index
                 index += Character.charCount(html.codePointAt(index))
             }
             return -1
@@ -375,7 +390,7 @@ data class BakalariWeek(
             val parts = ArrayList<String>()
             var start = 0
             for (index in text.indices) {
-                if (text[index] != ',' && text[index] != '<' || BakalariPage.extends(text, index + 1)) continue
+                if (text[index] != ',' && text[index] != '<' || BakalariPage.extends(text, index) || BakalariPage.extends(text, index + 1)) continue
                 parts += text.substring(start, index)
                 start = if (text[index] == ',') index + 1 else index
             }

@@ -81,9 +81,10 @@ private func moved(_ name: String, from: LocalDate, to: LocalDate) throws -> Dat
     return Data(page.replacingOccurrences(of: "\"Date\":\"~", with: "\"Date\":\"").utf8)
 }
 
+// Not in the table: a port too large to parse ("skola.example:99999999999999999999"). Kotlin refuses it already, Swift with the follow-up of 2027-01-02.
 private let addresses = [
     "", " ", "skola", "skola.example", "  HTTPS://Skola.Example:443  ", "skola.example:443", "skola.example:0443/x", "skola.example:", "skola.example:/x", "skola.example:0", "skola.example:65535",
-    "skola.example:65536", "skola.example:99999999999999999999", "skola.example:-1", "skola.example:8a", "skola.example:+80", "https:///x", "https://", "https:skola.example", "https:/skola.example", "https//skola.example",
+    "skola.example:65536", "skola.example:-1", "skola.example:8a", "skola.example:+80", "https:///x", "https://", "https:skola.example", "https:/skola.example", "https//skola.example",
     "http://skola.example", "HTTP://skola.example", "http://u@skola.example", "http://localhost", "http://[", "ftp://skola.example/", "://skola.example", "1https://skola.example", "a b://skola.example",
     "https://user:pw@skola.example/", "https://user@skola.example/", "https://@skola.example/", "https://:@skola.example/", "https://a@b@skola.example/", "https://skola.example@evil.example/",
     "https://[::1]/", "https://[::1]:443/", "https://[::ffff:10.0.0.1]/", "https://[fe80::1%25eth0]/", "https://::1/", "https://[skola.example]/", "https://sk%6Fla.example/", "https://127%2E0.0.1/", "https://skola%2Eexample/",
@@ -101,9 +102,9 @@ private let addresses = [
     "https://skola.example/" + String(repeating: "x", count: 300),
 ]
 
-// Not in the table: "home.arpa" itself and ".localdomain". Kotlin refuses them already; Swift does so from 14798d09 on.
+// Not in the table: "xn--…". Kotlin refuses it already, Swift with the follow-up of 2027-01-02.
 private let hosts = [
-    "skola.example", "a.b", "a", "", ".", "a.", ".a", "a..b", "-a.b", "a-.b", "a.-b", "a--b.c", "A.b", "a_b.c", "š.cz", "localhost", "x.localhost", "x.local", "local", "x.lan", "lan.x", "x.internal", "router.home.arpa", "xhome.arpa", "x.arpa",
+    "skola.example", "a.b", "a", "", ".", "a.", ".a", "a..b", "-a.b", "a-.b", "a.-b", "a--b.c", "A.b", "a_b.c", "š.cz", "localhost", "x.localhost", "x.local", "local", "x.lan", "lan.x", "x.internal", "router.home.arpa", "home.arpa", "xhome.arpa", "nas.localdomain", "localhost.localdomain", "localdomain", "xlocaldomain.example", "x.arpa",
     "localhost.example", "xlocal.example", "0.0.0.0", "0.1.2.3", "1.0.0.0", "9.255.255.255", "10.0.0.8", "11.0.0.1", "100.63.0.1", "100.64.0.1", "100.127.0.1", "100.128.0.1", "126.0.0.1", "127.0.0.1", "127.1", "128.0.0.1", "169.253.0.1",
     "169.254.1.1", "169.255.0.1", "172.15.0.1", "172.16.0.1", "172.31.255.255", "172.32.0.1", "185.12.34.56", "192.167.1.1", "192.168.0.1", "192.169.0.1", "223.255.255.255", "224.0.0.1", "255.255.255.255", "256.1.1.1", "1.2.3", "1.2.3.4.5",
     "1.2.3.4", "1.2.3.04", "01.2.3.4", "0177.0.0.1", "010.1.2.3", "1.2.3.00", "1.2.3.0", "0x7f.0.0.1", "0x7f000001", "2130706433", "1.2130706433", "1.2.3.99999999999999999999", "a.1", "a.b.c.1", "1.2.3.x", "1.2.3.4x", "[::1]", "::1", "1.2.3.4:80",
@@ -157,6 +158,9 @@ private let hostilePages: [(String, String)] = [
     ("-", "const timetableData = {\"a\":\"\\\\\"} }"), ("-", "const timetableData = {]"), ("-", "const timetableData = {]}{}"), ("-", "const timetableData =\u{a0}{}"), ("-", "type=password"), ("-", "TYPE\t=\r\n'PassWord"), ("-", "type=\u{a0}password"), ("-", "type=\"\"password"),
     ("-", "type=pa\u{17F}\u{17F}word"), ("-", "typetype=password"), ("-", "type =\" password"), ("-", "<select id=\"selectedClass\"><option value=\"a\">1</option></select><input type=\"password\">"),
     ("-", "<select id=\"selectedClass\"><option value=\"a\" selected>\u{1F3FB}1</option><option value=\"b\">1\u{1F3FB}</option><option value=\"c\">\u{200C}</option><option value=\"d\">3</option>\u{200C}"),
+    // Signs that take the next character to themselves, and marks that join the one before or do not.
+    ("-", "<select id=\"selectedClass\"><option value=\"a\">1\u{600}</option><option value=\"b\">\u{E33}2</option><option value=\"c\">\u{102B}3</option><option value=\"d\">\u{D4E}4</option><option value=\"e\">\u{EB3}5</option><option value=\"f\">\u{1038}6</option>"),
+    ("-", "<select id=\"selectedClass\"><option value=\"a\">\u{110BD}1</option>\u{6DD}<option value=\"b\">2&#65\u{600};&#66\u{102B};\u{600}&#67;</option><option value=\"c\u{600}\">3</option><option value=\"d\">4\u{600}\n</option><option value=\"e\">5</option>"),
 ]
 
 /// Small random pages: a class, its groups and cycles, and this and next week with changes; some are damaged.
@@ -168,7 +172,7 @@ private struct PageMaker {
 
     static let subjects = ["Matematika", "Čeština", "Čes\u{30C}tina".decomposedStringWithCanonicalMapping, "Fyzika", "fyzika", "Zeměpis 2", "Zeměpis 10", "Ž", "Z", "", "  ", "a&amp;b", "x|y", "\u{202E}Lab", "数学", "👩‍🏫", "Café", "Cafe\u{301}"]
     static let times = [("8:00", "8:45"), ("08:55:00", "09:40:00"), ("8:55", "9:40"), ("9:50", "10:35"), ("10:20", "11:05"), ("10:45", "11:30"), ("8:00", "9:40"), ("08:00:00", "8:45"), ("9:00", "8:00"), ("24:00", "25:00"), ("", ""), (" 8:00 ", "8:45")]
-    static let groups = ["", "", "", "A1", "A2", "B1", "B2", "A1<br>B1", "A1, A2", "<b>B2</b>", "č1", "c\u{30C}1", "č2", "&#65;1", "10", "9", ","]
+    static let groups = ["", "", "", "A1", "A2", "B1", "B2", "A1<br>B1", "A1, A2", "<b>B2</b>", "A1\u{600},B2", "A1,\u{E33}B2", "A1,\u{102B}B2", "č1", "c\u{30C}1", "č2", "&#65;1", "10", "9", ","]
 
     mutating func atom(_ cycles: [String]) -> Object {
         let time = pick(chance(12) ? Self.times : Array(Self.times.prefix(5)))
@@ -213,7 +217,7 @@ private struct PageMaker {
                     switch int(3) {
                     case 0: bytes[index] = UInt8(int(256))
                     case 1: bytes.remove(at: index)
-                    default: bytes.insert(contentsOf: Array(pick(["\"", "<", "\u{301}", "&#x41;", "{", "]"]).utf8), at: index)
+                    default: bytes.insert(contentsOf: Array(pick(["\"", "<", "\u{301}", "&#x41;", "{", "]", "\u{600}", "\u{E33}", "\u{102B}"]).utf8), at: index)
                     }
                 }
             }
