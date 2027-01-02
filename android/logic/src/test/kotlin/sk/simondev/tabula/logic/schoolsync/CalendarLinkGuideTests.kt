@@ -12,6 +12,9 @@ class CalendarLinkGuideTests {
     @Test fun searchIgnoresCaseAndAccentsAndNeedsEveryWord() {
         found("palackeho") shouldBe listOf("Univerzita Palackého v Olomouci|UPOL · IS/STAG")
         found("uniwersytet warszawski") shouldBe listOf("Uniwersytet Warszawski|UW · USOS")
+        found("zielonogorski") shouldBe listOf("Uniwersytet Zielonogórski|UZ · Plan zajęć UZ")
+        found("uz plan zajec") shouldBe found("zielonogorski")
+        found("ZIELONOGÓRSKI") shouldBe found("zielonogorski")
         found("ELTE") shouldBe listOf("Eötvös Loránd Tudományegyetem|ELTE · Neptun")
         found("komenskeho fmfi") shouldBe listOf("Univerzita Komenského v Bratislave, FMFI|UK · Candle")
         found("karlova") shouldBe listOf("Univerzita Karlova|UK · SIS")
@@ -31,6 +34,15 @@ class CalendarLinkGuideTests {
             expect(list.isNotEmpty() && list.all { it.guide.country == country } && list.map { it.id }.toSet().size == list.size)
         }
         CalendarLinkGuide.universities(CalendarLinkGuide.Country.hu).first().name shouldBe "Budapesti Corvinus Egyetem"
+    }
+
+    @Test fun zielonaGoraIsAPolishGroupCalendarGuideWithItsOwnSteps() {
+        val guide = CalendarLinkGuide.all.first { it.id == "uz" }
+        expect(guide.country == CalendarLinkGuide.Country.pl && guide.system == "Plan zajęć UZ" && guide.help == "https://plan.uz.zgora.pl/")
+        expect(guide.stepKeys.size == 3 && guide.noteKey == null)
+        CalendarLinkGuide.universities(CalendarLinkGuide.Country.pl, "zielonogorski").map { it.guide.id } shouldBe listOf("uz")
+        CalendarLinkGuide.universities(CalendarLinkGuide.Country.sk, "zielonogorski") shouldBe emptyList()
+        expect(DynamicL10nKeys.allKeys.containsAll(guide.stepKeys))
     }
 
     @Test fun theCountryIsSuggestedFromRegionThenLanguage() {

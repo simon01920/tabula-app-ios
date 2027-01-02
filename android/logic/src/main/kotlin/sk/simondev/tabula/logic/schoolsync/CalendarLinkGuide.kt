@@ -146,6 +146,9 @@ data class CalendarLinkGuide private constructor(
                 "WAT – Wojskowa Akademia Techniczna", "AGH – Akademia Górniczo-Hutnicza", "ZUT – Zachodniopomorski Uniwersytet Technologiczny",
                 "PANS – Państwowa Akademia Nauk Stosowanych w Chełmie", "Vistula – Akademia Finansów i Biznesu Vistula",
             ), stepCount = 3, hasNote = true, help = null),
+            // pl-unis.md (pl-unis-pages/p_uzp, p_uzk): the public page plan.uz.zgora.pl offers a group's calendar as an .ics address
+            // ("Pobierz dane" › "Google (ICS)", with a copy icon). UZ is not a USOS member. A group calendar, no sign-in.
+            CalendarLinkGuide("uz", Country.pl, "Plan zajęć UZ", listOf("UZ – Uniwersytet Zielonogórski"), stepCount = 3, hasNote = false, help = "https://plan.uz.zgora.pl/"),
             // hu.md §3: the vendor's documentation (2026.1 Hungarian, 2026.3 English) and the old web's menu.
             CalendarLinkGuide("neptun", Country.hu, "Neptun", listOf(
                 "ELTE – Eötvös Loránd Tudományegyetem", "BME – Budapesti Műszaki és Gazdaságtudományi Egyetem", "DE – Debreceni Egyetem",
