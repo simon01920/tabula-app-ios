@@ -377,13 +377,14 @@ private fun Dialog(isPresented: Boolean, onDismiss: () -> Unit, title: String, m
                                 Column(Modifier.padding(top = 8.dp).focusRequester(focus).focusGroup(), Arrangement.spacedBy(8.dp)) { fields() }
                             }
                         }
+                        // shortcut: a long title is told by its letters (half the alert holds about two lines of 12), measure the text when other fonts come.
+                        val isRow = !stacked && actions.size == 2 && !AdaptiveLayout.isStacked && actions.none { it.title.length > 24 }
                         val buttons: @Composable (Modifier) -> Unit = { m ->
-                            // Two buttons: Cancel left. Stacked: Cancel last.
-                            val sorted = if (!stacked && actions.size == 2) actions.sortedBy { it.role != AlertAction.Role.Cancel } else actions.sortedBy { it.role == AlertAction.Role.Cancel }
+                            // Side by side: Cancel left. Stacked: Cancel last.
+                            val sorted = if (isRow) actions.sortedBy { it.role != AlertAction.Role.Cancel } else actions.sortedBy { it.role == AlertAction.Role.Cancel }
                             sorted.forEach { DialogButton(it, m, prominent = !stacked && it.role == AlertAction.Role.Default && (actions.size == 1 || cancel != null && actions.count { a -> a.role == AlertAction.Role.Default } == 1)) { run(it) } }
                         }
-                        // shortcut: a long title is told by its letters (half the alert holds about two lines of 12), measure the text when other fonts come.
-                        if (!stacked && actions.size == 2 && !AdaptiveLayout.isStacked && actions.none { it.title.length > 24 }) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { buttons(Modifier.weight(1f)) }
+                        if (isRow) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { buttons(Modifier.weight(1f)) }
                         else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { buttons(Modifier.fillMaxWidth()) }
                     }
                 }
