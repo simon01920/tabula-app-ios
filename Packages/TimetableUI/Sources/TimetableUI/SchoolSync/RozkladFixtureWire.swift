@@ -86,7 +86,8 @@ public struct RozkladFixtureWire: RozkladWire {
                     rows.append(["object": object, "date": Self.text(day), "lesson_number": Self.pairs[pair].0,
                                  "lesson_time": noTime ? "00:00-00:00" : Self.pairs[pair].1, "half": "", "teacher": teacher, "teachers_add": "",
                                  "room": room, "group": group, "title": subject, "type": kind,
-                                 "replacement": cancel ? "Увага! Заняття відмінено!" : "", "reservation": "", "link": ""])
+                                 "replacement": cancel ? "Увага! Заняття відмінено!" : "", "reservation": "",
+                                 "link": subject == "Філософія" ? "https://meet.example/j/0000" : ""])   // invented: shows the Online Lesson row
                 }
             }
             day = day.adding(days: 1)

@@ -531,6 +531,8 @@ private struct Validator {
             }
         }
         checkSlot(lesson.slot, timetable: timetable, owner: me, field: "slot")
+        // Never shown or opened when it fails (OnlineLessonLink.url); a warning, so a damaged link never blocks anything.
+        if lesson.link != nil, OnlineLessonLink.validated(lesson.link) == nil { add(.warning, .invalidValue, me, field: "link") }
         switch lesson.validity {
         case .always:
             break

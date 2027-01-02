@@ -172,6 +172,9 @@ schedules are the same period, mirroring the persisted period-ID convention) · 
 | `no` | notes? |
 | `br` | bring list (omitted when empty) |
 
+`Lesson.link` (the school's online-lesson link, added 2027-01-02) has **no key**: a meeting link can be private (passcodes
+sit in the URL), so share links never carry it, and an imported lesson has none (`OnlineLessonLinkTests.shareLinksNeverCarryIt`).
+
 ### 4.6 `ShareTerm` (`r[i]`), `ShareBreak` (`h[i]`)
 
 Term: `n` name, `a`, `z` (inclusive). Break: `n`, `a`, `z`, `t` kind (`BreakKind`, omitted when `holiday`).

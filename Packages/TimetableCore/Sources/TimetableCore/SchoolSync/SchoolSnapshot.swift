@@ -259,13 +259,17 @@ public struct SchoolLesson: Codable, Hashable, Sendable {
     public var building: String?
     public var teacher: String?
     public var lessonType: LessonType?
+    /// The school's online-lesson link (ПС-Розклад); the planner stores it only through `OnlineLessonLink.validated`. Not part of any ID.
+    public var link: String?
     /// Which part of the class it is for (e.g. sorted group names); not stored, only used to find a lesson that merely moved.
     public var groups: String?
 
     public init(externalID: String, subjectID: String, weekday: Weekday, cycleWeeks: Set<Int>? = nil, periodID: String? = nil, span: Int = 1,
                 start: LocalTime? = nil, end: LocalTime? = nil, validity: LocalDateRange? = nil, room: String? = nil,
-                building: String? = nil, teacher: String? = nil, lessonType: LessonType? = nil, groups: String? = nil) {
+                building: String? = nil, teacher: String? = nil, lessonType: LessonType? = nil, groups: String? = nil,
+                link: String? = nil) {
         self.groups = groups
+        self.link = link
         self.externalID = externalID
         self.subjectID = subjectID
         self.weekday = weekday

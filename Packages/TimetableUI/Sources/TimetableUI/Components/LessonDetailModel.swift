@@ -22,6 +22,8 @@ public struct LessonDetailModel: Equatable, Sendable {
     public var lessonID: Lesson.ID?
     /// The lesson runs only in some cycle weeks (week cycles): their numbers, ascending.
     public var cycleWeeks: [Int]
+    /// The school's online-lesson link of the recurring lesson, when it passes `OnlineLessonLink.validated` (open with `OnlineLessonLink.url`).
+    public var link: String? = nil
 
     /// Builds the detail of `occurrenceID` on `date`, or `nil` when it does not exist (deleted meanwhile).
     public static func make(occurrenceID: OccurrenceID, date: LocalDate, resolver: ScheduleResolver,
@@ -38,8 +40,10 @@ public struct LessonDetailModel: Equatable, Sendable {
         }
         var lessonID: Lesson.ID?
         var cycleWeeks: [Int] = []
+        var link: String?
         if case .lesson(let id) = lesson.source {
             lessonID = id
+            link = OnlineLessonLink.validated(database.lessons.first { $0.id == id }?.link)
             if case .weekCycle = resolver.timetable.rotation,
                let weeks = database.lessons.first(where: { $0.id == id })?.occurrence.cycleWeeks {
                 cycleWeeks = weeks.sorted()
@@ -47,7 +51,7 @@ public struct LessonDetailModel: Equatable, Sendable {
         }
         return LessonDetailModel(lesson: lesson, reasons: reasons,
                                  fields: LessonFieldLines.make(lesson: lesson, visibility: visibility),
-                                 changes: changes, lessonID: lessonID, cycleWeeks: cycleWeeks)
+                                 changes: changes, lessonID: lessonID, cycleWeeks: cycleWeeks, link: link)
     }
 
     /// The regular value of the field a reason is about, respecting the field rule (hidden or empty → `nil`).

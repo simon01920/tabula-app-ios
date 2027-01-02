@@ -72,8 +72,11 @@ public answers of 18 servers saved on 2026-12-31. Android copies the core (§8);
   lesson: the user sees no lesson and the notice.
 - **Rows outside the asked dates** (a server that ignores `begin_date`/`end_date`): not read, counted in `LeftOut.outsideRange`, no
   notice. Rows without a subject or readable date: `LeftOut.unreadable`, notice `rozklad.notice.leftOut`.
-- **Not stored (the snapshot has no field)**: the online link. `RozkladLesson.link` keeps an https link only (ASCII, ≤ 500 bytes), for
-  the app to show; the core never opens it. Storing it as the lesson's note needs a `SchoolLesson.note` and a planner rule (decision).
+- **Online link, stored since 2027-01-02** (owner's approval of `Lesson.link`): `RozkladLesson.link` keeps only what
+  `OnlineLessonLink.validated` accepts (absolute https, printable ASCII, ≤ 500 bytes, a host, no user info; the server text is
+  trimmed first), the snapshot carries it as `SchoolLesson.link`, and the shared planner writes it to `Lesson.link` (SCHOOL_SYNC §2),
+  never into the student's notes. The core never opens or fetches it; the lesson detail shows its host and opens it on a tap. The
+  meeting code in `comment4link` is still never read. Not part of the external ID (a new link is a changed lesson, not a new one).
 - Subgroups and electives: `RozkladTimetable.groupTexts` lists the texts; `Selection.hiddenGroups` leaves the user's other ones out.
 - **Weeks not asked for**: lessons of the stored snapshot from today on that lie outside `range` are copied into the new one, so a
   shorter request never deletes them; the planner's window rule deletes nothing outside `range` either.
@@ -173,7 +176,7 @@ failed / misuse:
 One ПС-Розклад connection per device beside the others, each in its own timetable; Choose Group for another group leaves the old
 group's timetable as an ordinary one (as Bakaláři's Change Class). Remove: Keep Lessons / Delete Lessons from PS-Rozklad.
 Entries: Settings › School Connection, Find Your University › Ukraine (a connector row, no guides), the import screen's School
-System section. Online lesson links stay unstored (§3). Screenshot routes (DEBUG, `-TabulaSeed`, `RozkladFixtureWire`):
+System section. The online lesson link shows as one "Online Lesson" row in the lesson detail (§3). Screenshot routes (DEBUG, `-TabulaSeed`, `RozkladFixtureWire`):
 `rozklad.address`, `.group`, `.subgroups`, `.preview`, `.problem`, `.connected`, `.group-changed`. Device checklist:
 `docs/checklists/ROZKLAD_DEVICE.md` (developer part and a Ukrainian part for a volunteer).
 
@@ -198,7 +201,7 @@ System section. Online lesson links stay unstored (§3). Screenshot routes (DEBU
 | S4 | only `RozkladRequest` builders: fixed parameter names in a fixed order, values are digits, dates or fixed words (escaped anyway); `requestsAreBuiltFromTheAllowListOnly` (`&`, `#`, `%26`, newlines, 13 digits, other digits) |
 | caps | 4 MB an answer, 20 000 groups, 2 000 lessons, names cut to 100 characters (`ShareLimits.maxNameLength`), links ≤ 500 bytes, nesting 64 (checked before decoding), pair numbers 0…20, years 2000…2100; `hostileAnswersStayWithinCaps` (100 000 items, deep nesting, 300 000-character strings, duplicate keys, NaN, cut at every 97th character) |
 | input | stored `RozkladUniversity` and `Selection` re-checked (ID form, clean name, ≤ 500 hidden texts); an answer for another group is never applied |
-| S15, S16 | only `SchoolSnapshot` fields reach the store (`onlyWhatTheSnapshotNamesIsKept`: no link, meeting code or replacement text); errors carry no data |
+| S15, S16 | only `SchoolSnapshot` fields reach the store (`onlyWhatTheSnapshotNamesIsKept`: the https link only, no meeting code or replacement text; `theOnlineLinkReachesItsLesson`); errors carry no data |
 | S17 | no dependency |
 
 ## 6. АСУ МКР and Веб-Розклад (not built; research ua.md §2)

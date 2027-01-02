@@ -219,11 +219,7 @@ public struct RozkladLessons: Hashable, Sendable {
             let replacement = RozkladLesson.clean(item.replacement?.text) ?? ""
             let teachers = [item.teacher, item.teachers_add].compactMap { RozkladLesson.clean($0?.text) }.joined(separator: ", ")
             let number = item.lesson_number?.text.flatMap { Int($0.trimmingCharacters(in: .whitespaces)) }.flatMap { (0...20).contains($0) ? $0 : nil }
-            let link = item.link?.text.map { $0.trimmingCharacters(in: .whitespaces) }.flatMap { text -> String? in
-                guard text.utf8.count <= 500, text.lowercased().hasPrefix("https://"), text.unicodeScalars.allSatisfy({ $0.value > 32 && $0.value < 127 }),
-                      URLComponents(string: text)?.host?.isEmpty == false else { return nil }
-                return text
-            }
+            let link = OnlineLessonLink.validated(item.link?.text?.trimmingCharacters(in: .whitespaces))
             lessons.append(RozkladLesson(
                 date: date, number: number, start: times?.0, end: times?.1, half: RozkladLesson.clean(item.half?.text),
                 subject: RozkladLesson.clean(item.title?.text) ?? RozkladLesson.clean(item.reservation?.text),

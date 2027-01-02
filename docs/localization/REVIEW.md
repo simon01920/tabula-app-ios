@@ -449,3 +449,9 @@ derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_SKOLAONLINE.md` §6.
 - The Beta notice must keep all three parts: built from the vendor's public interface description, not tested with a real
   account, may stop working if the vendor changes its sign-in.
 - Lessons are school lessons ("hodina", "lekcja", "óra", "Stunde", "cours", "урок", "час").
+
+### Online lesson link (2027-01-02)
+1 new key, `timetable.detail.onlineLesson` ("Online Lesson": the lesson detail row with the meeting link a school connection gave),
+model-authored for 11 languages (`sr-Latn` derived), all `needs_review`.
+- sk and cs "Online hodina", uk "Онлайн-заняття" (university lesson). Please check that the word fits a row label
+  next to a web address.

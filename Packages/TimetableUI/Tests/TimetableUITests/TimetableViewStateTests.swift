@@ -332,6 +332,38 @@ struct LessonDetailTests {
                                        resolver: resolver, database: scenario.database, formatter: renderer.formatter) == nil)
     }
 
+    /// The school's link shows only when it passes the core check; a damaged one (another device, a backup) is not shown.
+    @Test func onlineLinkIsShownOnlyWhenValid() throws {
+        let scenario = SampleScenarios.secondary()
+        var db = scenario.database
+        let resolver = try makeResolver(db)
+        let thursday = scenario.overrideDate
+        let math = try #require(resolver.day(thursday).entries.first { $0.subject.shortName == "MAT" && $0.status == .modified })
+        guard case .lesson(let id) = math.source, let index = db.lessons.firstIndex(where: { $0.id == id }) else {
+            Issue.record("no recurring lesson"); return
+        }
+        func link(_ text: String?) throws -> String? {
+            db.lessons[index].link = text
+            return try #require(LessonDetailModel.make(occurrenceID: math.id, date: thursday, resolver: try makeResolver(db),
+                                                       database: db, formatter: renderer.formatter)).link
+        }
+        let shown = try [nil, "javascript:alert(1)", "http://meet.example/a", "https://meet.example/j/1"].map { try link($0) }
+        #expect(shown == [nil, nil, nil, "https://meet.example/j/1"])
+        #expect(OnlineLessonLink.host("https://meet.example/j/1") == "meet.example")
+    }
+
+    /// The editor has no row for the link; saving a lesson keeps it (the draft starts from the stored lesson).
+    @Test func savingInTheEditorKeepsTheLink() throws {
+        let scenario = SampleScenarios.secondary()
+        var lesson = try #require(scenario.database.lessons.first { !$0.isDeleted })
+        lesson.link = "https://meet.example/j/1"
+        let timetable = try #require(scenario.database.timetables.first { $0.id == lesson.timetableID })
+        var draft = LessonDraft(lesson: lesson, timetable: timetable, today: today)
+        draft.notes = "edited"
+        let saved = try #require(draft.makeLesson(in: timetable))
+        #expect(saved.link == "https://meet.example/j/1" && saved.notes == "edited")
+    }
+
     @Test func oneOffLessonHasNoRecurringLesson() throws {
         let scenario = SampleScenarios.secondary()
         let resolver = try makeResolver(scenario.database)
