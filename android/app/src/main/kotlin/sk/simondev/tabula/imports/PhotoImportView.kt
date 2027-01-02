@@ -25,11 +25,10 @@ import sk.simondev.tabula.schoolsync.CalendarLinkConnectView
 import sk.simondev.tabula.schoolsync.EduPageConnectView
 import sk.simondev.tabula.schoolsync.EduPageFinish
 import sk.simondev.tabula.sharing.CameraDeniedAlert
-import sk.simondev.tabula.sharing.ShareImportPreview
 
 /**
  * "Import Timetable" from a photo or PDF (onboarding, the timetables manager, the Timetable menu, Settings › Import):
- * capture → (PDF page) → processing → review → Approve → `ShareImportPreview`; capture → calendar file or link → `ShareImportPreview`, or with Keep Up to
+ * capture → (PDF page) → processing → review → Approve → `ShareImportPreview`; capture → calendar file or link → `CalendarImportPreview`, or with Keep Up to
  * Date `CalendarLinkConnectView` (CALENDAR_LINKS §2). While the review holds edits, a swipe does not close it and a deep link waits. [profile]: the school type chosen in onboarding. [initial], [enteringLink]: a later stage (screenshot routes). [keepsUpToDate]: a link's
  * "Keep Up to Date" starts on (School Connection). [extra]: more capture sections.
  */
@@ -118,9 +117,7 @@ fun PhotoImportView(
                 // Keeping a link needs a database (not in onboarding) and no other link connection; asked once, or the page would change while it closes.
                 val link = remember(calendar) { calendar.link.takeIf { model.database != null && links.connection.value == null } }
                 if (link != null && keepUpToDate) CalendarLinkConnectView(link, calendar.resolved.summary.name, cancel, { keepUpToDate = it }, finish)
-                else ShareImportPreview(
-                    l10n("import.approve.title"), calendar.resolved, profile, cancel, calendar.notices, if (link == null) null else ({ keepUpToDate = it }), finish,
-                )
+                else CalendarImportPreview(calendar, flow, profile, cancel, if (link == null) null else ({ keepUpToDate = it }), finish)
             }
         }
     }

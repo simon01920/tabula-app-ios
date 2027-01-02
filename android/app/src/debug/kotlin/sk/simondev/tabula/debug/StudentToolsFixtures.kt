@@ -33,16 +33,16 @@ fun HolidayLookupRoute(context: Context) {
 }
 
 /**
- * `import.calendar-preview`: the fixture calendar as if it had been picked in Files. With [link] (`calendar-link.keep`) as if it had been loaded from
+ * `import.calendar-preview`, `import.calendar-exams` (with one-time events), `import.calendar-only-exams`: a fixture calendar as if it had been picked in Files. With [link] (`calendar-link.keep`) as if it had been loaded from
  * there, and with [keepsUpToDate] (`calendar-link.connect`) the connection preview.
  */
 @Composable
-fun CalendarPreviewRoute(context: Context, link: String? = null, keepsUpToDate: Boolean = false) {
+fun CalendarPreviewRoute(context: Context, link: String? = null, keepsUpToDate: Boolean = false, fixture: String = "calendar-fixture.ics") {
     val model = appModel
     val options = CalendarImport.Options(
         model.calendarContext, model.today, model.formatter.locale.language, l10n("import.review.defaultName"), l10n("editor.breaks.kind.noSchool"),
     )
-    PhotoImportView(initial = { PhotoImportModel(PhotoImportModel.Stage.Calendar(CalendarImport.parse(context.asset("calendar-fixture.ics"), options, link))) }, keepsUpToDate = keepsUpToDate)
+    PhotoImportView(initial = { PhotoImportModel(PhotoImportModel.Stage.Calendar(CalendarImport.parse(context.asset(fixture), options, link))) }, keepsUpToDate = keepsUpToDate)
 }
 
 /** An invented private address; only its host may ever show. */

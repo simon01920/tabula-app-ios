@@ -99,6 +99,8 @@ val debugRoutes: List<AppRoute> = eduPageRoutes + maisRoutes + aisRoutes + listO
     AppRoute("timetable.grid-long-names", RoutePlacement.TabRoot(AppTab.timetable)) { LongNamesRoute(GridLayoutStyle.daysAsRows) },
     AppRoute("timetable.grid-periods-long-names", RoutePlacement.TabRoot(AppTab.timetable)) { LongNamesRoute(GridLayoutStyle.periodsAsRows) },
     route("import.calendar-preview") { context -> CalendarPreviewRoute(context) },
+    route("import.calendar-exams") { context -> CalendarPreviewRoute(context, fixture = "calendar-exams-fixture.ics") },
+    route("import.calendar-only-exams") { context -> CalendarPreviewRoute(context, fixture = "calendar-only-exams-fixture.ics") },
     route("calendar-link.keep") { context -> CalendarPreviewRoute(context, fixtureLink) },
     route("calendar-link.connect") { context -> CalendarPreviewRoute(context, fixtureLink, keepsUpToDate = true) },
     connection("connected") { context -> SchoolConnectionRoute(context) },

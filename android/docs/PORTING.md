@@ -88,6 +88,8 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `SchoolSyncPlanner.plan(…, into: own)`, `.applySchoolSync(…, into: own)` | `SchoolSyncPlanner.planInto(own, …)`, `applySchoolSyncInto(own, …)`: own names, because Kotlin does not ask for `into` and a call without it would mean the connection's own timetable, or `replacing` (which deletes the student's) |
 | `EduPageFlow`, `CalendarLinkGuide`, `DatabaseMutation.applySchoolSync` | `logic.schoolsync` |
 | `URLError` in `CalendarLinkPolicy` | `CalendarLinkPolicy.TransportError` (`tooLarge`, `cancelled`, `other`): the app maps its exceptions to it |
+| `CalendarSingleChoices` (`mutating`) | returns the new value: `choosing(choice, at)`, `choosingAll(choice, suggested)`, `stepping(at, by)`, `showingAll()` |
+| `ICSImportResult.payload(choices:)`, `.draft`, `.exams(_:into:of:…)`, `.examSubject` | extension functions `payload(choices)`, `draft(choices)`; `calendarExams(shared, into, database, …)`; `ExamSubjects.index` |
 | `FoundationFileSystem`, `databaseURL` | `DiskFileSystem`, `databaseFile` |
 | `FirstSyncChoice.useICloud`, `CloudSyncStatus.iCloudDataDeleted` | `useCloud`, `CloudDataDeleted` |
 
@@ -279,6 +281,10 @@ Differences:
 - `TabulaConnection` (`:logic`) opens every connection: `HttpsFetch`, `ShareServiceClient`, `GoogleDriveTransport`. `InputStream.readNBytes` exists only from Android 13: use `readAtMost`.
 - Calendar file: the file picker shows every file, because many apps and drives name no type for `.ics`. "Paste" is a normal button (Android tells the user
   that the clipboard was read). A spinner covers the page as on iOS; Back stops the download.
+- One-time events (STUDENT_TOOLS §4.1): the rules are iOS's; `ics.json`, `ics-fuzz.json` and `ics-exams-fuzz.json` compare events, suggestions, payloads of several choices
+  and the exams added to a timetable with the Swift engine (`run.sh ics <n> <seed> <file>` with `TABULA_ICS=<file>` for longer rounds). Calendar links keep `examKind`.
+  Differences: a row is one TalkBack element that a double tap opens as a menu, besides the volume keys and the actions; "N exams are already there" is counted
+  once per choice, not again while the sheet closes; the buttons scroll with the list from 150 % text size (iOS: AX1). Routes: `import.calendar-exams`, `import.calendar-only-exams`.
 - `HolidayLookupView` gets `onAdd` instead of a binding to the draft. Country and region search ignores accents with `ImportText.fold`.
 - "Add Homework" has no Lock Screen widget: phones with Android 12 to 16 have no such place. The tile asks to unlock first.
 

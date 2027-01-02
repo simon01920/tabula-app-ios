@@ -19,8 +19,13 @@ import sk.simondev.tabula.core.calendar.CalendarContext
 import sk.simondev.tabula.core.calendar.LocalDate
 import sk.simondev.tabula.core.imports.ICSImport
 import sk.simondev.tabula.core.imports.ICSImportError
+import sk.simondev.tabula.core.imports.ICSImportResult
 import sk.simondev.tabula.core.imports.ICSLink
 import sk.simondev.tabula.core.imports.ICSLinkProblem
+import sk.simondev.tabula.core.imports.ICSSingleChoice
+import sk.simondev.tabula.core.imports.draft
+import sk.simondev.tabula.core.imports.payload
+import sk.simondev.tabula.core.imports.suggestedChoices
 import sk.simondev.tabula.core.schoolsync.CalendarLinkFeed
 import sk.simondev.tabula.core.schoolsync.ICSSchoolCalendar
 import sk.simondev.tabula.core.support.LocalizedText
@@ -39,7 +44,42 @@ import java.io.IOException
  * of the photo import's sheet, so every import entry has it. A link can be private: never logged; a one-time import does not
  * keep it, Keep Up to Date puts it in the encrypted store (CALENDAR_LINKS.md).
  */
-class CalendarImport(val resolved: ResolvedShare, val notices: List<LocalizedText>, val link: Link? = null) {
+class CalendarImport private constructor(
+    /** Every event as a lesson: the name, and the preview when the file has no one-time events. */
+    val resolved: ResolvedShare,
+    /** What was read, for the one-time events (STUDENT_TOOLS.md §4.1). */
+    val result: ICSImportResult,
+    private val context: CalendarContext,
+    val link: Link?,
+) {
+    val notices: List<LocalizedText> = result.notices.map { it.text }
+
+    /** What one set of choices for the one-time events (`result.singles`) gives. */
+    class Preview(
+        val choices: List<ICSSingleChoice>,
+        /** Null = the choices cannot be imported; [problemKey] says why. */
+        val resolved: ResolvedShare?,
+        val problemKey: String?,
+        /** Of the chosen result, also when it cannot be imported. */
+        val lessonCount: Int,
+        val examCount: Int,
+    )
+
+    /** Slow for big files (the summary resolves a scratch timetable): call it off the main thread. */
+    fun preview(choices: List<ICSSingleChoice>): Preview {
+        val draft = result.draft(choices)
+        fun make(resolved: ResolvedShare?, key: String?) = Preview(choices, resolved, key, draft.lessons.size, draft.exams.size)
+        return try {
+            val payload = result.payload(choices)
+            make(if (payload == result.payload) resolved else ResolvedShare(payload, ShareImportSummary.of(payload, context)), null)
+        } catch (error: ICSImportError) {
+            make(null, error.l10nKey)
+        }
+    }
+
+    /** The preview of the suggestions, worked out with the file. */
+    val suggested: Preview = preview(result.suggestedChoices)
+
     /** A link that was read, for "Keep Up to Date" (memory only, while the sheet is open). No data class, see [Source.Link]. */
     class Link(val url: String, val calendar: ICSSchoolCalendar)
 
@@ -77,7 +117,7 @@ class CalendarImport(val resolved: ResolvedShare, val notices: List<LocalizedTex
         /** [link]: where [data] came from. Throws [ICSImportError]. */
         fun parse(data: ByteArray, options: Options, link: String? = null): CalendarImport {
             val result = ICSImport.result(data, options.context.timeZone, options.today, listOf(options.language), options.name, options.breakName)
-            return CalendarImport(ResolvedShare(result.payload, ShareImportSummary.of(result.payload, options.context)), result.notices.map { it.text },
+            return CalendarImport(ResolvedShare(result.payload, ShareImportSummary.of(result.payload, options.context)), result, options.context,
                 link?.let { url -> runCatching { Link(url, CalendarLinkFeed.read(data, listOf(options.language))) }.getOrNull() },
             )
         }

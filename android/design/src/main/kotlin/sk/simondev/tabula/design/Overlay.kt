@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.focusGroup
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalContext
 import androidx.compose.runtime.CompositionLocalProvider
@@ -465,10 +466,13 @@ internal fun AnchoredPanel(
 
 class MenuScope internal constructor(internal val close: () -> Unit)
 
-/** `Menu { items } label: { label }`. The label gets the tap; it shows the pressed state by fading. */
+/** `Menu { items } label: { label }`. The label gets the tap; it shows the pressed state by fading. [state]: whether it is open, for a row that opens it for TalkBack. */
 @Composable
-fun Menu(items: @Composable MenuScope.() -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, label: @Composable () -> Unit) {
-    var open by remember { mutableStateOf(false) }
+fun Menu(
+    items: @Composable MenuScope.() -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, state: MutableState<Boolean> = remember { mutableStateOf(false) },
+    label: @Composable () -> Unit,
+) {
+    var open by state
     val anchor = remember { arrayOf(Rect.Zero) }
     val fade by animateFloatAsState(if (open) .4f else 1f)
     Box(

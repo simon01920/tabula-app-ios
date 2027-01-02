@@ -33,6 +33,11 @@ Everything here was built and tried on emulators only. Tick, or note what you sa
 - [ ] G1 Terms & Holidays › Find Holidays for My Country: Slovakia and your region. Dates match your school; Add, then Save. No lessons on those days.
 - [ ] G2 The same in flight mode: a clear message, nothing lost.
 - [ ] G3 Import › Calendar File with a real file of your university, then Calendar Link. Compare one week with the original.
+- [ ] G3a One-time events, with a real file that has exams: E1 to E14 of `docs/checklists/STUDENT_TOOLS_DEVICE.md` (TalkBack instead of VoiceOver). First: the exams in "One-Time Events" are
+      really exams, subjects are right after the import, and weekly lessons are as before.
+- [ ] G3b A file with only exams: "Add Exams to …" puts them in the open timetable and shows the Exams tab. Import the same file again: "already there", the button is off, nothing doubled.
+- [ ] G3c A calendar link: change a row, switch Keep Up to Date on and off; the choice is still there.
+- [ ] G3d TalkBack: a row is read once with its choice; double tap opens the menu, volume keys and the actions menu change it; an all-day exam never becomes a lesson.
 - [ ] G4 Settings › Reminders › Quiet During Lessons › Do Not Disturb during lessons: allow the access; the phone is silent in the lesson and rings in the break, with the screen off and the app closed.
 - [ ] G5 End Do Not Disturb by hand in a lesson: it stays off, and comes back with the next lesson.
 - [ ] G6 A loud alarm rings during a lesson. Calls follow your own Do Not Disturb settings.

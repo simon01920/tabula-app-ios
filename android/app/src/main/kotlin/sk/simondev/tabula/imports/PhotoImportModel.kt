@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 import sk.simondev.tabula.core.imports.ImportParserOptions
 import sk.simondev.tabula.core.imports.RecognizedTable
 import sk.simondev.tabula.core.imports.TimetableImportParser
+import sk.simondev.tabula.logic.imports.CalendarSingleChoices
 import sk.simondev.tabula.logic.imports.ImportReview
 import sk.simondev.tabula.logic.imports.hasLessonsWithoutDay
 import java.io.File
@@ -60,6 +61,12 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
     var table by mutableStateOf(table)
         private set
     var review by mutableStateOf(review)
+    /**
+     * The student's choice per one-time event of a calendar and the preview made from it; here, not in the preview, so they survive switching
+     * Keep Up to Date on and off (STUDENT_TOOLS.md §4.1).
+     */
+    var calendarChoices by mutableStateOf(CalendarSingleChoices((stage as? Stage.Calendar)?.calendar?.result?.singles.orEmpty()))
+    var calendarPreview by mutableStateOf((stage as? Stage.Calendar)?.calendar?.suggested)
     /** Catalog key of a problem to show (the capture screen stays). */
     var problemKey by mutableStateOf<String?>(null)
     /** A picked file or a calendar is being read or inspected (spinner over the capture choices or the link page). */
@@ -122,6 +129,8 @@ class PhotoImportModel(stage: Stage = Stage.Capture, step: ImportStep = ImportSt
             try {
                 val calendar = CalendarImport.read(context.contentResolver, source, options)
                 isOpeningFile = false
+                calendarChoices = CalendarSingleChoices(calendar.result.singles)
+                calendarPreview = calendar.suggested
                 stage = Stage.Calendar(calendar)
             } catch (problem: CalendarImport.Problem) {
                 failOpening(problem.key)
