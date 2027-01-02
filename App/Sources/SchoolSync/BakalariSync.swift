@@ -66,8 +66,8 @@ final class BakalariSync {
         guard !Task.isCancelled else { return nil }
         guard model.database != nil else { return "share.preview.error.apply" }
         let scope = BakalariTimetable.scope(school: result.school, classID: result.selection.classID)
-        let previous = connection?.scope == scope ? connection?.previous
-            : SchoolSnapshot.previousForConnecting(known: nil, current: result.snapshot, database: model.database, today: model.today)
+        let previous = SchoolSnapshot.previousForConnecting(stored: connection?.scope == scope ? connection?.previous : nil,
+                                                            current: result.snapshot, database: model.database, today: model.today)
         // Replace: the automatic copy comes first; no copy → nothing is replaced (same rule as the share import).
         // Change Class leaves the old class's timetable as it is (its own scope): an ordinary timetable from now on, which Remove
         // does not reach (as EduPage).

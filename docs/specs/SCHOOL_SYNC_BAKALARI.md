@@ -113,7 +113,7 @@ nothing logged.
 schools, or "Type the School's Address" → class list → groups (one picker per split, None allowed; skipped without splits) → the week
 question only when the user's lessons alternate and this and next week do not say which week is which → preview (lessons, changes,
 lessons per weekday, subjects, left out) → Add as New / Replace (backup first, as EduPage). Cancel on every page stops the running
-request. Not published, sign-in needed, empty and too large get a page of their own with "Import a Photo or Calendar File"; other
+request; Add or Replace itself cannot be stopped halfway (Cancel and swipe-down are off while it is written). Not published, sign-in needed, empty and too large get a page of their own with "Import a Photo or Calendar File"; other
 errors are an alert on the page. A finder row with an http or unusable address says so and leaves the others.
 
 **Connection** (`BakalariConnection`, file `Application Support/Bakalari/connection.json`, complete protection, no backup, no

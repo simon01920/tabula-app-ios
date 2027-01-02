@@ -33,6 +33,7 @@ enum RouteRegistry {
             MAISRoutes.self,
             AISRoutes.self,
             BakalariRoutes.self,
+            RozkladRoutes.self,
         ]
         #if DEBUG
         list.append(DebugRoutes.self)

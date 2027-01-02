@@ -1,30 +1,35 @@
-// Where the Bakaláři connection lives: a JSON file in Application Support, complete file protection, excluded from backup, as
-// EduPage's connection file (EduPageStore). A public timetable has no secret, so there is no Keychain item. Seed runs keep it in
-// memory. Nothing here logs.
+// Where the Bakaláři and ПС-Розклад connections live: a JSON file in Application Support (one folder each), complete file
+// protection, excluded from backup, as EduPage's connection file (EduPageStore). A public timetable has no secret, so there is no
+// Keychain item. Seed runs keep it in memory. `load()` reads the file every time (ПС-Розклад plans with the snapshot loaded right
+// before, SCHOOL_SYNC_ROZKLAD §4). Nothing here logs.
 import Foundation
 import TimetableUI
 
-final class BakalariStore: @unchecked Sendable {
-    // @unchecked: `memory` is only touched on the main actor (BakalariSync); the live store has no mutable state.
+typealias BakalariStore = ConnectionFileStore<BakalariConnection>
+typealias RozkladStore = ConnectionFileStore<RozkladConnection>
+
+final class ConnectionFileStore<Connection: Codable & Sendable>: @unchecked Sendable {
+    // @unchecked: `memory` is only touched on the main actor (the syncs); the live store has no mutable state.
     private let directory: URL?
-    private var memory: BakalariConnection?
+    private var memory: Connection?
 
     init(directory: URL?) {
         self.directory = directory
     }
 
-    static var live: BakalariStore {
+    /// `folder`: "Bakalari", "Rozklad".
+    static func live(_ folder: String) -> ConnectionFileStore {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return BakalariStore(directory: support.appendingPathComponent("Bakalari", isDirectory: true))
+        return ConnectionFileStore(directory: support.appendingPathComponent(folder, isDirectory: true))
     }
 
-    static var inMemory: BakalariStore { BakalariStore(directory: nil) }
+    static var inMemory: ConnectionFileStore { ConnectionFileStore(directory: nil) }
 
     private var fileURL: URL? { directory?.appendingPathComponent("connection.json") }
 
     enum Loaded {
         case none
-        case connection(BakalariConnection)
+        case connection(Connection)
         /// Locked device or a damaged file: change nothing.
         case unreadable
     }
@@ -32,13 +37,13 @@ final class BakalariStore: @unchecked Sendable {
     func load() -> Loaded {
         guard let fileURL else { return memory.map(Loaded.connection) ?? .none }
         guard FileManager.default.fileExists(atPath: fileURL.path) else { return .none }
-        guard let data = try? Data(contentsOf: fileURL), let connection = try? JSONDecoder().decode(BakalariConnection.self, from: data) else {
+        guard let data = try? Data(contentsOf: fileURL), let connection = try? JSONDecoder().decode(Connection.self, from: data) else {
             return .unreadable
         }
         return .connection(connection)
     }
 
-    func save(_ connection: BakalariConnection) throws {
+    func save(_ connection: Connection) throws {
         guard let directory, let fileURL else {
             memory = connection
             return

@@ -101,6 +101,11 @@ struct RozkladRequestTests {
         // The same parameters in another order are the same request.
         let reordered = "https://dekanat.example/cgi-bin/timetable_export.cgi?" + query.split(separator: "&").reversed().joined(separator: "&")
         #expect(request.outcome(status: 302, location: reordered) == .redirect(URL(string: reordered)!))
+        // Following keeps what was asked; anything `outcome` refuses gets no request.
+        let next = try #require(request.following(URL(string: reordered)!))
+        #expect(next.url.absoluteString == reordered && next.range == request.range && next.groupID == "-1021" && next.headers == request.headers)
+        #expect(request.following(URL(string: "https://dekanat.example/cgi-bin/timetable_export.cgi?req_type=rozklad")!) == nil)
+        #expect(request.following(URL(string: "https://other.example/cgi-bin/timetable_export.cgi?" + query)!) == nil)
         // Another group, other dates, a parameter more or less, or no query: refused.
         for changed in [query.replacingOccurrences(of: "OBJ_ID=-1021", with: "OBJ_ID=-1022"), query.replacingOccurrences(of: "17.03.2027", with: "01.01.2027"),
                         query + "&dep_name=all", query.replacingOccurrences(of: "&ros_text=separated", with: ""), "req_type=rozklad", ""] {

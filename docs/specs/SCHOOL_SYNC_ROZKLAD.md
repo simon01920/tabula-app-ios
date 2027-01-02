@@ -1,9 +1,9 @@
 # SCHOOL_SYNC_ROZKLAD: public dated timetables of Ukrainian universities on ПС-Розклад (core)
 
 Base and rules: `SCHOOL_SYNC.md` (§2 sync base, §5 privacy). Research: `school_timetable-research/ua.md` (outside the repo).
-State 2027-01-02: **core only** (`TimetableCore/Rozklad/`), Linux-tested with invented fixtures (university "Прикладний
-університет", host `dekanat.example`). No screens, no transport, and nothing here has run against a real server: the shapes come
-from public answers of 18 servers saved on 2026-12-31. Android copies this core (§8).
+State 2027-01-02: core (`TimetableCore/Rozklad/`) and the iPhone layer (§4a), Linux-tested with invented fixtures (university
+"Прикладний університет", host `dekanat.example`). Nothing here has run on a phone or against a real server: the shapes come from
+public answers of 18 servers saved on 2026-12-31. Android copies the core (§8); its app layer is not built.
 
 ## 1. What is read, and from where
 ПС-Розклад (ПП «Політек-СОФТ», "250+ colleges and universities" by its own account) has a documented public export on every server:
@@ -100,7 +100,7 @@ from public answers of 18 servers saved on 2026-12-31. Android copies this core 
   28 March 2027, a time that does not exist, starts at 04:30 summer time by the calendar's rule). Today is Kyiv's day: at 23:59
   Kyiv time a change to today's lesson is written, at 00:01 that lesson is past, whatever zone the phone is in.
 
-## 4. API for the app layer (transport and screens are not built)
+## 4. API for the app layer
 **The app layer uses only the entry point in step 2 to plan**; `RozkladTimetable.snapshot` and `plannerPrevious` are internal, and
 `SchoolSyncPlanner.plan` is never called for this connector directly.
 1. `RozkladUniversity(address:)` (typed) → `RozkladRequest.groupList` → `RozkladGroup.list(answer:)` → `RozkladGroup.search(_:text:)`
@@ -119,6 +119,63 @@ Every answer goes through `request.outcome(status:location:)`. A TLS failure is 
 limits: one request at a time, 15 s, 4 MB (`RozkladAnswer.maxBytes`), at most a few refreshes a day (research: load on request,
 cache), nothing logged. **The core cannot see what a DNS name resolves to: the transport must refuse a connection whose resolved
 address is private, loopback or link-local.** `RozkladTimetable.notAffiliatedKey` is shown once.
+
+## 4a. The iPhone layer (built 2027-01-02, not yet run on a device)
+**Transport** (`App/.../RozkladURLSessionWire.swift` over the shared `App/.../PublicHTTPSGet.swift`; rules in
+`TimetableUI/.../RozkladClient.swift`, Linux-tested):
+- The wire protocol takes only a `RozkladRequest` (no URL parameter); validate's S4 check allows exactly the URLSession wire and the
+  DEBUG fixture, and the shared GET (which takes a URL) may be called only by the Bakaláři and ПС-Розклад wires.
+- GET with the request's headers, ephemeral session, no cookie store, no URL cache, `User-Agent: Tabula`, nothing else identifying;
+  15 s without data, 30 s in all; receiving stops at `RozkladAnswer.maxBytes` (4 MB) and the client refuses a larger body again.
+  One request at a time (callers await each; the sync runs one operation at a time, the connect sheet's steps included). Nothing
+  logged; errors carry no data.
+- No redirect is followed by the system. `RozkladClient` checks `owns` before every request and follows a 3xx only when `outcome`
+  says `.redirect`, as the GET `RozkladRequest.following(_:)` builds (core; the same export, server and parameters), at most twice.
+- TLS: the system's trust only; certificate and secure-connection failures are `.certificate`.
+- Resolved addresses (shared with Bakaláři, `PublicAddress`, tested): before each request the host is resolved (getaddrinfo, at most
+  5 s); a failed, empty or late lookup sends nothing (`unreachable`); any private, loopback, link-local, CGNAT, multicast, reserved
+  or 192.0.0.0/24 IPv4, IPv6 loopback, link-local, site-local, unique-local, multicast or local-use NAT64 (64:ff9b:1::/48)
+  address, or such an IPv4 inside IPv6 (mapped, compatible, NAT64 64:ff9b::/96) refuses the request as `invalidAddress`.
+  **Not covered**: DNS rebinding between the lookup and URLSession's own lookup; a system proxy or VPN resolves on its side.
+
+**Connect** (`RozkladConnecting`, sheet `RozkladConnectView`): the university's address, typed or pasted (help text: copy it from
+the timetable page in Safari) → the group list (search ignoring case and accents, every word; at most 100 rows drawn, a footer
+says only the first 100 are shown; 20 000 groups are never drawn at once) → subgroups, streams and electives to hide, one switch each, only when
+the answer has any (the same group chosen again keeps what was hidden) → preview: lessons from today on per date, cancelled
+lessons, the notices (`leftOut.texts`: no time, borrowed times, unreadable rows), "has no lessons" on a first connect (`noLessons`:
+Add applies anyway), subjects → Add as New / Replace (backup first, `DatabaseMutation.connecting`, shared with Bakaláři). No
+public export, http only and too large get a page of their own with "Import a Photo or Calendar File"; other errors are an alert.
+Cancel stops a running request on every page; while Add or Replace is being written, Cancel and swipe-down are off (it
+cannot be stopped halfway).
+
+**Planning**: only through `RozkladTimetable.plan`. `DatabaseMutation.applyRozklad` plans inside the mutation step against the
+database it is applied to (the shared `syncing` step does the rest: new timetable, Replace, active timetable); holidays write
+nothing. The stored snapshot is read from the connection file right before every plan (`ConnectionFileStore.load()` reads the
+file each time), never a copy kept in memory. A connect uses the file's snapshot for the same group, else the shared
+`previousForConnecting`.
+
+**Connection** (`RozkladConnection`, file `Application Support/Rozklad/connection.json`, complete protection, no backup, no
+Keychain): university, selection (group ID and name, hidden texts), the last applied snapshot, the shared `SchoolRefreshStatus`,
+`renamedTo` and `noLessonsInPeriod`. Refresh on opening the app, on activation and in the background task, with the shared rules
+(6 h; 1 h / 3 h after failures; paused after three). Pausing problems: invalid address, not secure, moved, not published, group
+not found, group renamed, timetable deleted. `RozkladRefresh.decide` (pure) maps an answer to apply / holidays / ask / renamed /
+failed / misuse:
+- **Holidays** (`noLessonsInPeriod`): nothing written, status "No lessons in this period …", counted as an answer (the next
+  refresh in 6 h), never pausing.
+- **Much smaller answer** (`suspiciousAnswer`): the shared question "Apply the new timetable from the university?"; Apply Anyway
+  re-plans the same answer with `confirmed: true` against the file's snapshot of that moment; a newer answer withdraws it
+  (`SchoolPendingAnswer`, shared with Bakaláři).
+- **Group renamed**: nothing applied, automatic refresh waits; the connection page asks "Is This Still Your Group?" with "Use the
+  New Name “…”" (same ID: same scope, same timetable, notes stay) or "Choose Another Group". A failed refresh never replaces the
+  question. **Group not found**: a pausing problem; Choose Group.
+- **Misuse** (`Misuse.requestDoesNotMatch`): a programming error; `assertionFailure` in debug builds, a generic failure text,
+  nothing written or recorded.
+One ПС-Розклад connection per device beside the others, each in its own timetable; Choose Group for another group leaves the old
+group's timetable as an ordinary one (as Bakaláři's Change Class). Remove: Keep Lessons / Delete Lessons from PS-Rozklad.
+Entries: Settings › School Connection, Find Your University › Ukraine (a connector row, no guides), the import screen's School
+System section. Online lesson links stay unstored (§3). Screenshot routes (DEBUG, `-TabulaSeed`, `RozkladFixtureWire`):
+`rozklad.address`, `.group`, `.subgroups`, `.preview`, `.problem`, `.connected`, `.group-changed`. Device checklist:
+`docs/checklists/ROZKLAD_DEVICE.md` (developer part and a Ukrainian part for a volunteer).
 
 ## 5. Errors and notices (catalog keys, 13 languages: English plus 12, needs_review)
 | Key | When |

@@ -30,11 +30,6 @@ public protocol BakalariWire: Sendable {
     func send(_ request: BakalariRequest) async throws -> BakalariAnswer
 }
 
-/// The school's name resolves to a private, loopback or link-local address: nothing was sent (spec §5a).
-public struct BakalariLocalAddress: Error, Sendable {
-    public init() {}
-}
-
 public enum BakalariClient {
     /// The body of the answer to `request`, after at most two allowed redirects. Throws `BakalariError` or `CancellationError`.
     public static func send(_ request: BakalariRequest, wire: any BakalariWire) async throws -> Data {
@@ -75,35 +70,6 @@ public enum BakalariClient {
              .clientCertificateRejected, .clientCertificateRequired, .secureConnectionFailed: return .certificate
         case .appTransportSecurityRequiresSecureConnection: return .notSecure
         default: return .unreachable
-        }
-    }
-
-    /// The wire may send only when the host's lookup found addresses and every one is public. A failed, timed-out or empty lookup
-    /// (`nil` or `[]`) sends nothing: the wire reports it as `URLError(.cannotFindHost)`, read as `unreachable` (spec §5a).
-    public static func mayConnect(resolved: [[UInt8]]?) -> Bool {
-        guard let resolved, !resolved.isEmpty else { return false }
-        return resolved.allSatisfy(isPublicAddress)
-    }
-
-    /// `false` for an address the phone must never talk to for a school: unspecified, loopback, private, carrier-grade NAT,
-    /// link-local, multicast or reserved IPv4; IPv6 loopback, link-local, site-local, unique-local and multicast, and IPv4 inside
-    /// IPv6 (mapped, compatible, NAT64 `64:ff9b::/96`) by the IPv4 rule. `bytes`: 4 (IPv4) or 16 (IPv6) in network order.
-    public static func isPublicAddress(_ bytes: [UInt8]) -> Bool {
-        switch bytes.count {
-        case 4:
-            let (a, b) = (bytes[0], bytes[1])
-            return !(a == 0 || a == 10 || a == 127 || a >= 224 || (a == 169 && b == 254) || (a == 172 && (16...31).contains(b))
-                     || (a == 192 && b == 168) || (a == 100 && (64...127).contains(b)))
-        case 16:
-            let v4 = Array(bytes[12...])
-            if bytes[0..<10].allSatisfy({ $0 == 0 }) && ((bytes[10] == 0xff && bytes[11] == 0xff) || (bytes[10] == 0 && bytes[11] == 0)) {
-                return isPublicAddress(v4)   // ::ffff:a.b.c.d, ::a.b.c.d, and :: / ::1 (0.0.0.x)
-            }
-            if Array(bytes[0..<12]) == [0x00, 0x64, 0xff, 0x9b, 0, 0, 0, 0, 0, 0, 0, 0] { return isPublicAddress(v4) }
-            let (a, b) = (bytes[0], bytes[1])
-            return !(a == 0xff || (a & 0xfe) == 0xfc || (a == 0xfe && (b & 0xc0) == 0x80) || (a == 0xfe && (b & 0xc0) == 0xc0))
-        default:
-            return false
         }
     }
 }

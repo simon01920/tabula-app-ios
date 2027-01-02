@@ -180,4 +180,11 @@ public struct RozkladRequest: Hashable, Sendable, CustomStringConvertible {
         default: return .failure(.unreadable)
         }
     }
+
+    /// The GET to a redirect target that `outcome` allowed (`.redirect`): the same export, server and parameters, else `nil`.
+    /// The only way a transport gets a second request from an answer (S3, S4).
+    public func following(_ target: URL) -> RozkladRequest? {
+        guard university.owns(target), Self.query(target) == Self.query(url) else { return nil }
+        return RozkladRequest(url: target, headers: headers, university: university, range: range, groupID: groupID)
+    }
 }

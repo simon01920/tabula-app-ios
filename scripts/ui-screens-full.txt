@@ -197,3 +197,10 @@ bakalari.not-published@secondary@cs
 bakalari.connected@secondary@cs
 bakalari.problem@secondary@cs
 bakalari.class-changed@secondary@cs
+rozklad.address@university@uk
+rozklad.group@university@uk
+rozklad.subgroups@university@uk
+rozklad.preview@university@uk
+rozklad.problem@university@uk
+rozklad.connected@university@uk
+rozklad.group-changed@university@uk

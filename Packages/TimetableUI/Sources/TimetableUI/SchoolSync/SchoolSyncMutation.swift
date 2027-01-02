@@ -13,18 +13,26 @@ extension DatabaseMutation {
     /// timetable that no longer exists throws `MutationError.notFound`.
     public static func applySchoolSync(previous: SchoolSnapshot?, current: SchoolSnapshot, replacing: Timetable.ID? = nil,
                                        confirmed: Bool = false, today: LocalDate? = nil) -> DatabaseMutation {
-        DatabaseMutation(label: replacing == nil ? "school sync" : "school sync (replace)") { database, clock, now in
-            let id = SchoolSyncPlanner.timetableID(source: current.source, scope: current.scope)
-            let replacing = replacing == id ? nil : replacing
-            let replaced = replacing.flatMap { old in database.timetables.first { $0.id == old && !$0.isDeleted } }
-            if let replacing, replaced == nil { throw MutationError.notFound(.timetable, replacing.uuid) }
-            var plan: SchoolSyncPlan
+        syncing(SchoolSyncPlanner.timetableID(source: current.source, scope: current.scope), replacing: replacing) { database, id in
             do throws(SchoolSyncError) {
-                plan = try SchoolSyncPlanner.plan(previous: previous, current: current, database: database, timetableID: id,
+                return try SchoolSyncPlanner.plan(previous: previous, current: current, database: database, timetableID: id,
                                                   confirmed: confirmed, today: today)
             } catch {
                 throw MutationError.schoolSync(error)
             }
+        }
+    }
+
+    /// The timetable `id` synced with the plan `make` gives for the database it is applied to (`nil`: nothing to write), with
+    /// `replacing` as in `applySchoolSync(previous:current:replacing:confirmed:today:)`. Shared by every connector that brings a
+    /// timetable of its own (ПС-Розклад plans through its own entry point).
+    static func syncing(_ id: Timetable.ID, replacing: Timetable.ID?, label: String = "school sync",
+                        plan make: @escaping @Sendable (TabulaDatabase, Timetable.ID) throws -> SchoolSyncPlan?) -> DatabaseMutation {
+        DatabaseMutation(label: replacing == nil ? label : label + " (replace)") { database, clock, now in
+            let replacing = replacing == id ? nil : replacing
+            let replaced = replacing.flatMap { old in database.timetables.first { $0.id == old && !$0.isDeleted } }
+            if let replacing, replaced == nil { throw MutationError.notFound(.timetable, replacing.uuid) }
+            guard var plan = try make(database, id) else { return }
             let isNew = !database.timetables.contains { $0.id == id && !$0.isDeleted }
             if isNew, let index = plan.timetables.firstIndex(where: { $0.id == id }) {
                 if let replaced {
@@ -256,6 +264,18 @@ extension SchoolSnapshot {
         return LocalDateRange(start: .earliest, end: .latest)
     }
 
+    /// The `previous` of a connect sheet's Add (Bakaláři, EduPage, ПС-Розклад): `stored`, the connection's last applied snapshot,
+    /// when it is of `current`'s scope and its timetable still exists; once the user deleted that timetable, none (the planner
+    /// would refuse with `timetableDeleted`; Add makes it afresh); else the rule below without anything known.
+    public static func previousForConnecting(stored: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase?,
+                                             today: LocalDate) -> SchoolSnapshot? {
+        let timetable = SchoolSyncPlanner.timetableID(source: current.source, scope: current.scope)
+        guard let stored, stored.source == current.source, stored.scope == current.scope else {
+            return previousForConnecting(known: nil, current: current, database: database, today: today)
+        }
+        return database?.timetables.contains { $0.id == timetable && $0.isDeleted } == true ? nil : stored
+    }
+
     /// The planner's `previous` for connecting `current` without a `previous` of this phone (`known`: what a calendar's reader
     /// recognised, else `nil`).
     /// - The timetable is there, but no school lesson is left in it that is untouched or still running (Delete, then connected
@@ -321,5 +341,14 @@ extension TabulaDatabase {
         copy.grades.removeAll { $0.isDeleted && marks[$0.id] != nil }
         copy.exams.removeAll { $0.isDeleted && dates[$0.id] != nil }
         return copy
+    }
+}
+
+extension DatabaseMutation {
+    /// Add as New / Replace of a connect sheet (Bakaláři, ПС-Розклад): with `replacing`, the automatic copy of the database comes
+    /// first, and `writeBackup()` failing stops everything (`nil`: nothing is replaced). Add writes no copy.
+    public static func connecting(replacing: Timetable.ID?, writeBackup: () -> Bool, _ mutation: () -> DatabaseMutation) -> DatabaseMutation? {
+        if replacing != nil, !writeBackup() { return nil }
+        return mutation()
     }
 }

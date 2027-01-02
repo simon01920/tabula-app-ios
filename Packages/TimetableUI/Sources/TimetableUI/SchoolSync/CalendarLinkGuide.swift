@@ -7,12 +7,12 @@ import TimetableCore
 public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
     /// Region codes; the screen names them with `Locale.localizedString(forRegionCode:)`.
     public enum Country: String, CaseIterable, Sendable {
-        case sk = "SK", cz = "CZ", pl = "PL", hu = "HU"
+        case sk = "SK", cz = "CZ", pl = "PL", hu = "HU", ua = "UA"
 
         /// The country shown first: the device's region, else the country of the app's language, else Slovakia.
         public static func suggested(region: String?, language: String?) -> Country {
             region.flatMap { Country(rawValue: $0.uppercased()) }
-                ?? ["sk": .sk, "cs": .cz, "pl": .pl, "hu": .hu][language?.lowercased() ?? ""]
+                ?? ["sk": .sk, "cs": .cz, "pl": .pl, "hu": .hu, "uk": .ua][language?.lowercased() ?? ""]
                 ?? .sk
         }
     }
@@ -68,9 +68,10 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
 
     /// A university Tabula connects to itself (no calendar link needed): listed by name beside the guides; its row opens that
     /// connection with the university chosen: MAIS, and AiS2 and UIS (one "AIS" connection, the student never picks the product).
-    /// Bakaláři is one row for every Czech school on it (the school is chosen in its own sheet).
+    /// Bakaláři is one row for every Czech school on it (the school is chosen in its own sheet); ПС-Розклад one row for every
+    /// Ukrainian university on it (its address is typed in its own sheet).
     public struct Connector: Hashable, Sendable, Identifiable {
-        public enum System: String, Sendable { case mais, ais, bakalari }
+        public enum System: String, Sendable { case mais, ais, bakalari, rozklad }
         public let system: System
         /// The university's ID in its system's list (`MAISUniversity.id`, `AISUniversity.id`).
         public let universityID: String
@@ -84,6 +85,7 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
         /// What it offers, in one short line.
         public var offerKey: String {
             if system == .bakalari { return "bakalari.offer" }
+            if system == .rozklad { return "rozklad.offer" }
             if system == .ais { return AISUniversity.named(universityID)?.product == .uis ? "ais.offer.uis" : "ais.offer.ais2" }
             return hasPublicTimetable ? (hasSignIn ? "mais.offer.both" : "mais.offer.timetable") : "mais.offer.grades"
         }
@@ -103,8 +105,10 @@ public struct CalendarLinkGuide: Hashable, Sendable, Identifiable {
             Connector(system: .ais, universityID: $0.id, name: $0.name, country: .sk, hasPublicTimetable: false, hasSignIn: true)
         }
         let bakalari = Connector(system: .bakalari, universityID: "", name: "Bakaláři", country: .cz, hasPublicTimetable: true, hasSignIn: false)
-        return (mais + ais + [bakalari]).filter { connector in
-            let system: [Connector.System: String] = [.mais: " MAIS", .ais: " AIS", .bakalari: " skola school"]
+        let rozklad = Connector(system: .rozklad, universityID: "", name: "ПС-Розклад", country: .ua, hasPublicTimetable: true, hasSignIn: false)
+        return (mais + ais + [bakalari, rozklad]).filter { connector in
+            let system: [Connector.System: String] = [.mais: " MAIS", .ais: " AIS", .bakalari: " skola school",
+                                                       .rozklad: " PS-Rozklad rozklad університет university"]
             let text = fold(connector.name + (system[connector.system] ?? ""))
             return connector.country == country && words.allSatisfy { text.contains($0) }
         }

@@ -299,7 +299,7 @@ area_block = re.search(r"enum DebugArea[^{]*\{(.*?)\n\}", debug_screen, re.S)
 for rid in re.findall(r'case \w+ = "([^"]+)"', area_block.group(1) if area_block else ""):
     route_ids.append((rid, "App/Sources/Debug/DebugScreen.swift"))
 for name, enum in (("EduPageRoutes", "EduPageScenario"), ("MAISRoutes", "MAISScenario"), ("AISRoutes", "AISScenario"),
-                   ("BakalariRoutes", "BakalariScenario")):
+                   ("BakalariRoutes", "BakalariScenario"), ("RozkladRoutes", "RozkladScenario")):
     scenario_routes = (ROOT / f"App/Sources/SchoolSync/{name}.swift").read_text(encoding="utf-8")
     scenario_block = re.search(r"enum " + enum + r"[^{]*\{(.*?)\n\}", scenario_routes, re.S)
     for rid in re.findall(r'case `?\w+`? = "([^"]+)"', scenario_block.group(1) if scenario_block else ""):
@@ -686,27 +686,36 @@ check(wires == ["App/Sources/SchoolSync/EduPageURLSessionWire.swift", "Packages/
                 "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/EduPageFixtureWire.swift",
                 "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/MAISFixtureWire.swift"],
       "S4: EduPage, MAIS and AIS requests leave only through EduPageURLSessionWire (and the DEBUG fixtures)", f"S4: unexpected EduPageWire types: {wires}")
-# Bakaláři (SCHOOL_SYNC_BAKALARI §5a S4): its own wire type sends only a BakalariRequest. Fails on any other conforming type
-# (extensions included), a protocol requirement other than send(BakalariRequest) (no URL, URLRequest or String address), and
-# Bakaláři code reaching the other transports.
+# Bakaláři (SCHOOL_SYNC_BAKALARI §5a S4) and ПС-Розклад (SCHOOL_SYNC_ROZKLAD §5a S4): each has its own wire type that sends
+# only its core's request. Fails on any other conforming type (extensions included), a protocol requirement other than
+# send(<Request>) (no URL, URLRequest or String address), the system's code reaching the other transports, and the shared
+# PublicHTTPSGet (which takes a URL) called from anywhere but the two URLSession wires.
 def uncommented(p):
     return "\n".join(re.sub(r"//.*", "", ln) for ln in p.read_text(errors="ignore").splitlines())
-bk_wires = sorted(p.relative_to(ROOT).as_posix() for p in sources("*.swift") if p.is_file() and "/Tests/" not in p.as_posix()
-                  and re.search(r"\b(struct|class|actor|enum|extension)\s+[\w.]+\s*:\s*[^{]*\bBakalariWire\b", uncommented(p)))
-bk_body = re.search(r"protocol BakalariWire[^{]*\{(.*?)\n\}", uncommented(ROOT / "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/BakalariClient.swift"), re.S)
-bk_requirements = [ln.strip() for ln in (bk_body.group(1) if bk_body else "").splitlines() if ln.strip()]
-bk_bypass = sorted(f"{p.relative_to(ROOT).as_posix()}: {word}" for p in sources("Bakalari*.swift") if p.is_file() and "/Tests/" not in p.as_posix()
-                   for word in ("EduPageURLSessionWire", "HTTPSFetch", "EduPageClient", "URLSession.shared", ".data(from:", ".data(for:")
-                   if word in uncommented(p))
-# A protocol extension could add a way to send something else; only the one wire file may touch URLSession.
-bk_bypass += sorted(f"{p.relative_to(ROOT).as_posix()}: extension BakalariWire" for p in sources("*.swift") if p.is_file()
-                    and re.search(r"\bextension\s+BakalariWire\b", uncommented(p)))
-bk_bypass += sorted(f"{p.relative_to(ROOT).as_posix()}: URLSession" for p in sources("Bakalari*.swift") if p.is_file()
-                    and "/Tests/" not in p.as_posix() and p.name != "BakalariURLSessionWire.swift" and "URLSession" in uncommented(p))
-check(bk_wires == ["App/Sources/SchoolSync/BakalariURLSessionWire.swift", "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/BakalariFixtureWire.swift"]
-      and bk_requirements == ["func send(_ request: BakalariRequest) async throws -> BakalariAnswer"] and not bk_bypass,
-      "S4: Bakaláři requests leave only through BakalariURLSessionWire (and the DEBUG fixture), which takes only a BakalariRequest",
-      f"S4: unexpected BakalariWire types {bk_wires}, requirements {bk_requirements} or other transports {bk_bypass}")
+for system, reply, client in (("Bakalari", "BakalariAnswer", "BakalariClient"), ("Rozklad", "RozkladReply", "RozkladClient")):
+    wire_file = f"App/Sources/SchoolSync/{system}URLSessionWire.swift"
+    found = sorted(p.relative_to(ROOT).as_posix() for p in sources("*.swift") if p.is_file() and "/Tests/" not in p.as_posix()
+                   and re.search(r"\b(struct|class|actor|enum|extension)\s+[\w.]+\s*:\s*[^{]*\b" + system + r"Wire\b", uncommented(p)))
+    body = re.search(r"protocol " + system + r"Wire[^{]*\{(.*?)\n\}",
+                     uncommented(ROOT / f"Packages/TimetableUI/Sources/TimetableUI/SchoolSync/{client}.swift"), re.S)
+    requirements = [ln.strip() for ln in (body.group(1) if body else "").splitlines() if ln.strip()]
+    bypass = sorted(f"{p.relative_to(ROOT).as_posix()}: {word}" for p in sources(system + "*.swift") if p.is_file() and "/Tests/" not in p.as_posix()
+                    for word in ("EduPageURLSessionWire", "HTTPSFetch", "EduPageClient", "URLSession.shared", ".data(from:", ".data(for:")
+                    if word in uncommented(p))
+    # A protocol extension could add a way to send something else; only the one wire file may touch URLSession.
+    bypass += sorted(f"{p.relative_to(ROOT).as_posix()}: extension {system}Wire" for p in sources("*.swift") if p.is_file()
+                     and re.search(r"\bextension\s+" + system + r"Wire\b", uncommented(p)))
+    bypass += sorted(f"{p.relative_to(ROOT).as_posix()}: URLSession" for p in sources(system + "*.swift") if p.is_file()
+                     and "/Tests/" not in p.as_posix() and p.name != f"{system}URLSessionWire.swift" and "URLSession" in uncommented(p))
+    check(found == [wire_file, f"Packages/TimetableUI/Sources/TimetableUI/SchoolSync/{system}FixtureWire.swift"]
+          and requirements == [f"func send(_ request: {system}Request) async throws -> {reply}"] and not bypass,
+          f"S4: {system} requests leave only through {system}URLSessionWire (and the DEBUG fixture), which takes only a {system}Request",
+          f"S4: unexpected {system}Wire types {found}, requirements {requirements} or other transports {bypass}")
+get_callers = sorted(p.relative_to(ROOT).as_posix() for p in sources("*.swift") if p.is_file() and p.name != "PublicHTTPSGet.swift"
+                     and re.search(r"\bPublicHTTPSGet\b", uncommented(p)))
+check(get_callers == ["App/Sources/SchoolSync/BakalariURLSessionWire.swift", "App/Sources/SchoolSync/RozkladURLSessionWire.swift"],
+      "S4: the shared PublicHTTPSGet is called only by the Bakaláři and ПС-Розклад wires",
+      f"S4: PublicHTTPSGet used by {get_callers}")
 
 # --- workflow ---------------------------------------------------------------------------------------------
 wf = yaml.safe_load((ROOT / ".github/workflows/ios.yml").read_text())

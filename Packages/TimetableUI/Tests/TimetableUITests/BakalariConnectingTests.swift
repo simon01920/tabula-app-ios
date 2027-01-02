@@ -100,17 +100,17 @@ struct BakalariConnectingTests {
 
     @Test func resolvedAddresses() async {
         // A lookup that failed, timed out or found nothing never lets a request out; one local address among public ones neither.
-        #expect(!BakalariClient.mayConnect(resolved: nil) && !BakalariClient.mayConnect(resolved: []))
-        #expect(!BakalariClient.mayConnect(resolved: [[93, 184, 216, 34], [10, 0, 0, 1]]))
-        #expect(BakalariClient.mayConnect(resolved: [[93, 184, 216, 34], [0x20, 0x01, 0x48, 0x60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x88, 0x88]]))
+        #expect(!PublicAddress.mayConnect(resolved: nil) && !PublicAddress.mayConnect(resolved: []))
+        #expect(!PublicAddress.mayConnect(resolved: [[93, 184, 216, 34], [10, 0, 0, 1]]))
+        #expect(PublicAddress.mayConnect(resolved: [[93, 184, 216, 34], [0x20, 0x01, 0x48, 0x60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x88, 0x88]]))
         await #expect(throws: BakalariError.unreachable) {
             try await BakalariClient.send(.towns, wire: FakeWire { _ in throw URLError(.cannotFindHost) })
         }
         for good: [UInt8] in [[93, 184, 216, 34], [1, 1, 1, 1], [172, 32, 0, 1], [100, 128, 0, 1],
                               [0x20, 0x01, 0x48, 0x60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x88, 0x88],
                               [0, 0x64, 0xff, 0x9b, 0, 0, 0, 0, 0, 0, 0, 0, 93, 184, 216, 34],
-                              [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff, 93, 184, 216, 34]] {
-            #expect(BakalariClient.isPublicAddress(good), "\(good)")
+                              [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff, 93, 184, 216, 34], [192, 0, 2, 1], [192, 1, 0, 1]] {
+            #expect(PublicAddress.isPublic(good), "\(good)")
         }
         for bad: [UInt8] in [[127, 0, 0, 1], [10, 1, 2, 3], [192, 168, 0, 10], [172, 16, 0, 1], [169, 254, 1, 1], [100, 64, 0, 1], [0, 0, 0, 0],
                              [224, 0, 0, 1], [255, 255, 255, 255], [1, 2, 3],
@@ -118,8 +118,11 @@ struct BakalariConnectingTests {
                              [0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0xfd, 0x12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
                              [0xfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0xff, 0x02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
                              [0xfe, 0xc0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-                             [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff, 192, 168, 1, 1], [0, 0x64, 0xff, 0x9b, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 1]] {
-            #expect(!BakalariClient.isPublicAddress(bad), "\(bad)")
+                             [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff, 192, 168, 1, 1], [0, 0x64, 0xff, 0x9b, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 1],
+                             // Shared with ПС-Розклад (SCHOOL_SYNC_ROZKLAD §4a): IETF protocol assignments and local-use NAT64.
+                             [192, 0, 0, 8], [192, 0, 0, 170], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff, 192, 0, 0, 1],
+                             [0, 0x64, 0xff, 0x9b, 0, 1, 0, 0, 0, 0, 0, 0, 93, 184, 216, 34]] {
+            #expect(!PublicAddress.isPublic(bad), "\(bad)")
         }
     }
 
@@ -220,6 +223,27 @@ struct BakalariConnectingTests {
         let preview = try steps.preview(today: today)
         return BakalariConnection(school: school, schoolName: "Gymnázium", selection: try #require(steps.selection),
                                   previous: preview.snapshot, at: Date(timeIntervalSince1970: 0))
+    }
+
+    /// The user deleted the class's timetable, then chooses the same class again: the connect plans without `previous` (the
+    /// timetable is made afresh) instead of the planner's `timetableDeleted` (the shared `previousForConnecting(stored:…)`).
+    @Test func deletedTimetableConnectsAgain() async throws {
+        let connection = try await connected()
+        let snapshot = try #require(connection.previous)
+        var db = SampleScenarios.secondary().database
+        var clock = HybridLogicalClock(node: 0x5E)
+        func apply(_ m: DatabaseMutation) throws {
+            clock.receive(db.latestTimestamp, now: SampleScenarios.referenceNow)
+            db = try m.apply(to: db, clock: &clock, now: SampleScenarios.referenceNow)
+        }
+        try apply(.applySchoolSync(previous: nil, current: snapshot, confirmed: true, today: today))
+        #expect(SchoolSnapshot.previousForConnecting(stored: snapshot, current: snapshot, database: db, today: today) == snapshot)
+        try apply(try #require(TimetableManagement.deleteMutation(connection.timetableID, in: db)))
+        #expect(throws: MutationError.self) { try apply(.applySchoolSync(previous: snapshot, current: snapshot, confirmed: true, today: today)) }
+        let previous = SchoolSnapshot.previousForConnecting(stored: snapshot, current: snapshot, database: db, today: today)
+        #expect(previous == nil)
+        try apply(try #require(BakalariConnection.connectMutation(previous: previous, current: snapshot, replacing: nil, today: today) { true }))
+        #expect(db.timetables.contains { $0.id == connection.timetableID && !$0.isDeleted })
     }
 
     @Test func refreshReadsTheSamePages() async throws {

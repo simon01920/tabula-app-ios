@@ -111,15 +111,18 @@ public struct BakalariConnection: Codable, Hashable, Sendable {
 
 /// The much smaller answer waiting for Apply Anyway. A newer answer (or a class question, Remove, a new connect) withdraws it;
 /// Apply takes only the answer the user was asked about, once.
-public struct BakalariPendingAnswer: Sendable {
+public typealias BakalariPendingAnswer = SchoolPendingAnswer<BakalariRefresh.Result>
+
+/// Shared by Bakaláři and ПС-Розклад (`Result`: what Apply Anyway applies).
+public struct SchoolPendingAnswer<Result: Sendable>: Sendable {
     public private(set) var id: UUID?
-    public private(set) var result: BakalariRefresh.Result?
+    public private(set) var result: Result?
 
     public init() {}
 
     public var isWaiting: Bool { id != nil }
 
-    public mutating func ask(_ result: BakalariRefresh.Result) {
+    public mutating func ask(_ result: Result) {
         id = UUID()
         self.result = result
     }
@@ -130,7 +133,7 @@ public struct BakalariPendingAnswer: Sendable {
     }
 
     /// The answer asked about as `asked` (the ID when the user tapped), or `nil` when a newer one came in or none waits.
-    public mutating func take(asked: UUID?) -> BakalariRefresh.Result? {
+    public mutating func take(asked: UUID?) -> Result? {
         guard let id, id == asked, let result else { return nil }
         withdraw()
         return result
@@ -142,8 +145,9 @@ extension BakalariConnection {
     /// database comes first: `writeBackup()` failing stops everything (`nil`: nothing is replaced). Add writes no copy.
     public static func connectMutation(previous: SchoolSnapshot?, current: SchoolSnapshot, replacing: Timetable.ID?, today: LocalDate,
                                        writeBackup: () -> Bool) -> DatabaseMutation? {
-        if replacing != nil, !writeBackup() { return nil }
-        return .applySchoolSync(previous: previous, current: current, replacing: replacing, confirmed: true, today: today)
+        .connecting(replacing: replacing, writeBackup: writeBackup) {
+            .applySchoolSync(previous: previous, current: current, replacing: replacing, confirmed: true, today: today)
+        }
     }
 }
 
