@@ -83,7 +83,8 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `MutationStamper.stamp(old:new:clock:now:)` | `MutationStamper.stamp(old, new, clock, now)`; same for `delete`, `restore` |
 | errors (`BackupArchiveError.notABackup`) | subclasses of a sealed exception: `catch (e: BackupArchiveError.NotABackup)`; payloads are properties |
 | `String.compare(options: .numeric)`, `sorted { a < b }` of school names | `compareNumeric(a, b, ignoreCase)`, `compareCanonical` / `thenByCanonical` (NFC, as `String <`); `compareScalars` stays for what was ported before |
-| `SchoolSnapshot`, `SchoolSyncPlanner`, `ICSSchoolCalendar`, `CalendarLink*` | `core.schoolsync`; `EduPage*` → `core.edupage`, `MAIS*` → `core.mais`, `AiS2`, `UIS`, `AIS*` → `core.ais`; addresses are `String`s |
+| `SchoolSnapshot`, `SchoolSyncPlanner`, `ICSSchoolCalendar`, `CalendarLink*` | `core.schoolsync`; `EduPage*` → `core.edupage`, `MAIS*` → `core.mais`, `AiS2`, `UIS`, `AIS*` → `core.ais`, `Bakalari*` → `core.bakalari`; addresses are `String`s |
+| `BakalariSchool(address:)`, `BakalariPage(answer:kind:today:)`, `BakalariTimetable(permanent:)` | `BakalariSchool.of(…)`, `BakalariPage.read(…)`, `BakalariTimetable(permanent)` (throws); `WeekAnchor.week` and `Town.schoolCount` are `Long` |
 | `connection.record(…)`, `pacing.didStart(…)`, `EduPageFlow` (`mutating`) | return the new value: `Recorded(connection, asksUser)`, the next `AISPacing`, `EduPageFlow.Next(flow, requests)`. `MAISTimetableFlow`, `MAISStudentFlow` and `MAISStudentAccess` are stateful classes |
 | `SchoolSyncPlanner.plan(…, into: own)`, `.applySchoolSync(…, into: own)` | `SchoolSyncPlanner.planInto(own, …)`, `applySchoolSyncInto(own, …)`: own names, because Kotlin does not ask for `into` and a call without it would mean the connection's own timetable, or `replacing` (which deletes the student's) |
 | `EduPageFlow`, `CalendarLinkGuide`, `DatabaseMutation.applySchoolSync` | `logic.schoolsync` |
@@ -286,7 +287,7 @@ Differences:
 - `HolidayLookupView` gets `onAdd` instead of a binding to the draft. Country and region search ignores accents with `ImportText.fold`.
 - "Add Homework" has no Lock Screen widget: phones with Android 12 to 16 have no such place. The tile asks to unlock first.
 
-## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`; `logic.schoolsync`)
+## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`, `bakalari`; `logic.schoolsync`)
 Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte for byte, because backups move between the two.
 `android/golden/school.json` (`run.sh school`) holds snapshots, plans and databases of the Swift engine; `SchoolGoldenTests` runs the same steps. It
 covers the own timetable, credits (corrected matches, typed values, totals and averages) and the signed-in MAIS pages too, with random rounds (`run.sh school <n> <seed> <file>`).
@@ -413,6 +414,19 @@ SCHOOL_SYNC_AIS §6 is the description; here is what is Android's own. The shell
   out); every switch off: no request at all; "Replace" warns about recorded absences and grades; a connection whose grades step failed closes the sheet after the
   message; an ended session also offers Sign In beside another problem. `mais.stay.footer` names no system, because both connections show it.
 - Screenshot routes: the iOS ids, plus `ais.page-unconfirmed`, `.sign-in-stopped`, `.settings`, `.signed-out`.
+
+### Bakaláři (`core.bakalari`): the core only
+Ported: `BakalariFinder`, `BakalariPage`, `BakalariRequest`, `BakalariTimetable` and the strings. **Not ported yet:** the wire, connecting, refreshing, the store and the
+screens; they come once the iPhone layer is on main (SCHOOL_SYNC_BAKALARI §4, and §5a S2: the transport must refuse a name that resolves to a private address).
+- Tests: every Swift `@Test` of `TimetableCoreTests/Bakalari` under the same name (compared by name; `logic_tests.py` covers only TimetableUI). The fixtures are read from
+  the Swift test folder, there is no second copy. `BakalariGoldenTests` compares `android/golden/bakalari.json` (`run.sh bakalari`) line by line: addresses, redirects, requests,
+  damaged pages, snapshots and plans over the change of year, both clock changes and a leap day, and random classes (`run.sh bakalari <n> <seed> <file>`, then `TABULA_BAKALARI=<file>`).
+- `BakalariURL` reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for a text that is no
+  valid address. Send only `BakalariRequest.url` or the address of `Outcome.Redirect`, never a raw `Location` header.
+- Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first spelling is kept.
+- `isPublicHost` also refuses `home.arpa` itself and `.localdomain`. Swift does so from commit 14798d09 on; until that is on main those names are not in the golden table.
+- Names that differ only in leading zeros ("1", "01") have a fixed order here. In Swift their order can change from one start to the next.
+- `toString` of a page, a lesson and the timetable holds no names.
 
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
