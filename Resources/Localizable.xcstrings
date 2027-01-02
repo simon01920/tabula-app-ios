@@ -129157,6 +129157,1938 @@
         }
       }
     },
+    "optivum.error.certificate" : {
+      "comment" : "Optivum: the TLS certificate of the school's website failed the system check.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Webová stránka školy má prošlý nebo nedůvěryhodný bezpečnostní certifikát, takže Tabula nemůže rozvrh bezpečně přečíst. Zkuste to později, nebo importujte rozvrh z fotky či ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Website der Schule hat ein abgelaufenes oder nicht vertrauenswürdiges Sicherheitszertifikat, daher kann Tabula den Plan nicht sicher lesen. Versuche es später erneut oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's website has an expired or untrusted security certificate, so Tabula cannot read the plan safely. Try again later, or import the timetable from a photo or a calendar file."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le site de l’école a un certificat de sécurité expiré ou non fiable, donc Tabula ne peut pas lire l’emploi du temps en toute sécurité. Réessayez plus tard, ou importez l’emploi du temps depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola weboldalának biztonsági tanúsítványa lejárt vagy nem megbízható, ezért a Tabula nem tudja biztonságosan beolvasni az órarendet. Próbáld újra később, vagy importáld az órarendet fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校のウェブサイトのセキュリティ証明書が期限切れか信頼できないため、Tabula は時間割を安全に読み取れません。後でもう一度お試しいただくか、写真やカレンダーファイルから時間割を読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Strona szkoły ma wygasły lub niezaufany certyfikat bezpieczeństwa, więc Tabula nie może bezpiecznie odczytać planu. Spróbuj później albo zaimportuj plan lekcji ze zdjęcia lub z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Site-ul școlii are un certificat de securitate expirat sau nesigur, așa că Tabula nu poate citi orarul în siguranță. Încearcă mai târziu sau importă orarul dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Webová stránka školy má neplatný alebo nedôveryhodný bezpečnostný certifikát, takže Tabula nemôže rozvrh bezpečne prečítať. Skúste to neskôr alebo importujte rozvrh z fotky či zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Веб-сајт школе има истекао или непоуздан безбедносни сертификат, па Tabula не може безбедно да прочита распоред. Покушајте касније или увезите распоред из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veb-sajt škole ima istekao ili nepouzdan bezbednosni sertifikat, pa Tabula ne može bezbedno da pročita raspored. Pokušajte kasnije ili uvezite raspored iz fotografije ili datoteke kalendara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сертифікат безпеки вебсайту школи прострочений або ненадійний, тому Tabula не може безпечно прочитати розклад. Спробуйте пізніше або імпортуйте розклад із фото чи файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校网站的安全证书已过期或不受信任，因此 Tabula 无法安全读取课表。请稍后重试，或从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "optivum.error.classNotFound" : {
+      "comment" : "Optivum: the class (stored by name) is missing from the class list or listed twice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše třída už v rozvrhu školy není, nebo mají její název dvě třídy. Vyberte prosím třídu znovu; nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Klasse ist nicht mehr im Plan der Schule, oder zwei Klassen haben ihren Namen. Wähle deine Klasse erneut; es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your class is not in the school's plan any more, or two classes have its name. Choose your class again; nothing has been changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre classe ne figure plus dans l’emploi du temps de l’école, ou deux classes portent son nom. Choisissez à nouveau votre classe ; rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az osztályod már nincs benne az iskola órarendjében, vagy két osztálynak is ez a neve. Válaszd ki újra az osztályodat; semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "あなたのクラスが学校の時間割にないか、同じ名前のクラスが2つあります。もう一度クラスを選んでください。何も変更されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twojej klasy nie ma już w planie szkoły albo dwie klasy mają tę samą nazwę. Wybierz klasę ponownie; nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clasa ta nu mai este în orarul școlii sau două clase au același nume. Alege din nou clasa; nu s-a modificat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaša trieda už v rozvrhu školy nie je alebo majú jej názov dve triedy. Vyberte, prosím, triedu znova; nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вашег одељења више нема у распореду школе или два одељења имају исти назив. Поново изаберите одељење; ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vašeg odeljenja više nema u rasporedu škole ili dva odeljenja imaju isti naziv. Ponovo izaberite odeljenje; ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вашого класу вже немає в розкладі школи, або два класи мають таку саму назву. Виберіть клас ще раз; нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的班级已不在学校课表中，或有两个班级同名。请重新选择班级；未做任何更改。"
+          }
+        }
+      }
+    },
+    "optivum.error.empty" : {
+      "comment" : "Optivum: the class page has no lessons at all; nothing is deleted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy teď nemá žádné hodiny, často mezi dvěma verzemi rozvrhu. Zkuste to později znovu; vaše hodiny zůstávají tak, jak jsou."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Plan der Schule hat gerade keine Stunden, oft zwischen zwei Planversionen. Versuche es später erneut; deine Stunden bleiben, wie sie sind."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's plan has no lessons right now, often between two plan versions. Try again later; your lessons stay as they are."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps de l’école ne contient aucun cours pour le moment, souvent entre deux versions. Réessayez plus tard ; vos cours restent tels quels."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola órarendjében most nincs egyetlen óra sem, ez gyakran két órarendváltozat között fordul elő. Próbáld újra később; az óráid változatlanok maradnak."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割には現在授業がありません（時間割の版の切り替え時によくあります）。後でもう一度お試しください。登録済みの授業はそのままです。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan szkoły nie ma teraz żadnych lekcji, często między dwiema wersjami planu. Spróbuj ponownie później; Twoje lekcje pozostają bez zmian."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul școlii nu are acum nicio oră, adesea între două versiuni ale orarului. Încearcă din nou mai târziu; orele tale rămân neschimbate."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy teraz nemá žiadne hodiny, často medzi dvoma verziami rozvrhu. Skúste to neskôr znova; vaše hodiny zostávajú tak, ako sú."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред школе тренутно нема ниједан час, често између две верзије распореда. Покушајте поново касније; ваши часови остају какви јесу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored škole trenutno nema nijedan čas, često između dve verzije rasporeda. Pokušajte ponovo kasnije; vaši časovi ostaju kakvi jesu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У розкладі школи зараз немає уроків, часто між двома версіями розкладу. Спробуйте пізніше; ваші уроки залишаються без змін."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校课表目前没有任何课程，这常发生在两个课表版本之间。请稍后重试；你的课程保持不变。"
+          }
+        }
+      }
+    },
+    "optivum.error.groupsChanged" : {
+      "comment" : "Optivum: a chosen group (e.g. 1/2 in a language) is gone from the plan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupina, kterou jste vybrali, už v rozvrhu školy není. Vyberte prosím skupiny znovu; nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine Gruppe, die du gewählt hast, ist nicht mehr im Plan der Schule. Wähle deine Gruppen erneut; es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A group you chose is no longer in the school's plan. Choose your groups again; nothing has been changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un groupe que vous avez choisi ne figure plus dans l’emploi du temps de l’école. Choisissez à nouveau vos groupes ; rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az egyik választott csoportod már nincs benne az iskola órarendjében. Válaszd ki újra a csoportjaidat; semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "選んだグループが学校の時間割にもうありません。もう一度グループを選んでください。何も変更されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybranej przez Ciebie grupy nie ma już w planie szkoły. Wybierz grupy ponownie; nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O grupă pe care ai ales-o nu mai este în orarul școlii. Alege din nou grupele; nu s-a modificat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Skupina, ktorú ste vybrali, už v rozvrhu školy nie je. Vyberte, prosím, skupiny znova; nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Групе коју сте изабрали више нема у распореду школе. Поново изаберите групе; ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grupe koju ste izabrali više nema u rasporedu škole. Ponovo izaberite grupe; ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вибраної вами групи вже немає в розкладі школи. Виберіть групи ще раз; нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你选择的某个分组已不在学校课表中。请重新选择分组；未做任何更改。"
+          }
+        }
+      }
+    },
+    "optivum.error.invalidAddress" : {
+      "comment" : "Optivum (Polish school timetable pages): the typed text is not a usable web address (or points to a local network).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toto není webová adresa, kterou Tabula umí přečíst. Zkopírujte prosím adresu stránky s rozvrhem vaší školy (často končí na /plan/ nebo index.html) a zkuste to znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das ist keine Webadresse, die Tabula lesen kann. Kopiere die Adresse der Stundenplanseite deiner Schule (sie endet oft auf /plan/ oder index.html) und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not a web address Tabula can read. Copy the address of your school's plan page (it often ends in /plan/ or index.html) and try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce n’est pas une adresse web que Tabula peut lire. Copiez l’adresse de la page de l’emploi du temps de votre école (elle se termine souvent par /plan/ ou index.html) et réessayez."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez nem olyan webcím, amelyet a Tabula olvasni tud. Másold ki az iskolád órarendoldalának címét (gyakran /plan/ vagy index.html a vége), és próbáld újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula が読み取れるウェブアドレスではありません。学校の時間割ページのアドレス（多くは /plan/ または index.html で終わります）をコピーして、もう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To nie jest adres strony, który Tabula potrafi odczytać. Skopiuj adres strony z planem lekcji swojej szkoły (często kończy się na /plan/ lub index.html) i spróbuj ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aceasta nu este o adresă web pe care Tabula o poate citi. Copiază adresa paginii cu orarul școlii tale (se termină adesea cu /plan/ sau index.html) și încearcă din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toto nie je webová adresa, ktorú Tabula vie prečítať. Skopírujte, prosím, adresu stránky s rozvrhom vašej školy (často končí na /plan/ alebo index.html) a skúste to znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ово није веб-адреса коју Tabula може да прочита. Копирајте адресу странице са распоредом ваше школе (често се завршава са /plan/ или index.html) и покушајте поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovo nije veb-adresa koju Tabula može da pročita. Kopirajte adresu stranice sa rasporedom vaše škole (često se završava sa /plan/ ili index.html) i pokušajte ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Це не вебадреса, яку Tabula може прочитати. Скопіюйте адресу сторінки з розкладом вашої школи (часто вона закінчується на /plan/ або index.html) і спробуйте ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这不是 Tabula 可以读取的网址。请复制你学校课表页面的地址（通常以 /plan/ 或 index.html 结尾），然后重试。"
+          }
+        }
+      }
+    },
+    "optivum.error.moved" : {
+      "comment" : "Optivum: a redirect to another server or outside the plan's folder; it is not followed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato adresa teď posílá Tabulu mimo rozvrh školy. Otevřete rozvrh školy v prohlížeči a zkopírujte jeho aktuální adresu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Adresse leitet Tabula jetzt vom Plan der Schule weg. Öffne den Plan der Schule im Browser und kopiere seine aktuelle Adresse."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This address now sends Tabula away from the school's plan. Open the school's plan in your browser and copy its current address."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette adresse renvoie maintenant Tabula ailleurs que vers l’emploi du temps de l’école. Ouvrez l’emploi du temps de l’école dans votre navigateur et copiez son adresse actuelle."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez a cím most máshová irányítja a Tabulát, nem az iskola órarendjére. Nyisd meg az iskola órarendjét a böngészőben, és másold ki a mostani címét."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このアドレスは現在、Tabula を学校の時間割以外の場所へ転送しています。ブラウザで学校の時間割を開き、現在のアドレスをコピーしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten adres przekierowuje teraz Tabulę poza plan lekcji szkoły. Otwórz plan szkoły w przeglądarce i skopiuj jego aktualny adres."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această adresă trimite acum Tabula în altă parte decât la orarul școlii. Deschide orarul școlii în browser și copiază adresa lui actuală."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto adresa teraz posiela Tabulu mimo rozvrhu školy. Otvorte rozvrh školy v prehliadači a skopírujte jeho aktuálnu adresu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ова адреса сада шаље Tabula ван распореда школе. Отворите распоред школе у прегледачу и копирајте његову тренутну адресу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova adresa sada šalje Tabula van rasporeda škole. Otvorite raspored škole u pregledaču i kopirajte njegovu trenutnu adresu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця адреса тепер переспрямовує Tabula не на розклад школи. Відкрийте розклад школи в браузері й скопіюйте його поточну адресу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此地址现在会把 Tabula 转到学校课表以外的地方。请在浏览器中打开学校课表，并复制其当前地址。"
+          }
+        }
+      }
+    },
+    "optivum.error.notOptivum" : {
+      "comment" : "Optivum: the page is not an Optivum plan (no Optivum marker). Keep the product name \"Optivum\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato stránka není rozvrh vytvořený v programu Optivum. Zkontrolujte, zda jde o adresu samotného rozvrhu, nebo importujte rozvrh z fotky či ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Seite ist kein mit Optivum erstellter Stundenplan. Prüfe, ob es die Adresse des Plans selbst ist, oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This page is not a timetable made with Optivum. Check that you copied the address of the plan itself, or import the timetable from a photo or a calendar file."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette page n’est pas un emploi du temps créé avec Optivum. Vérifiez qu’il s’agit bien de l’adresse de l’emploi du temps lui-même, ou importez l’emploi du temps depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az oldal nem Optivummal készült órarend. Ellenőrizd, hogy magának az órarendnek a címe-e, vagy importáld az órarendet fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このページは Optivum で作成された時間割ではありません。時間割そのもののアドレスか確認するか、写真やカレンダーファイルから時間割を読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta strona nie jest planem lekcji utworzonym w programie Optivum. Sprawdź, czy to adres samego planu, albo zaimportuj plan lekcji ze zdjęcia lub z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această pagină nu este un orar făcut cu Optivum. Verifică dacă este adresa orarului propriu-zis sau importă orarul dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto stránka nie je rozvrh vytvorený v programe Optivum. Skontrolujte, či ide o adresu samotného rozvrhu, alebo importujte rozvrh z fotky či zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ова страница није распоред направљен у програму Optivum. Проверите да ли је то адреса самог распореда или увезите распоред из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova stranica nije raspored napravljen u programu Optivum. Proverite da li je to adresa samog rasporeda ili uvezite raspored iz fotografije ili datoteke kalendara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця сторінка не є розкладом, створеним в Optivum. Перевірте, чи це адреса самого розкладу, або імпортуйте розклад із фото чи файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此页面不是用 Optivum 制作的课表。请确认这是课表本身的地址，或从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "optivum.error.notPublished" : {
+      "comment" : "Optivum: 404, or an Optivum page without any class.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na této adrese nebyl nalezen rozvrh tříd. Zkontrolujte adresu rozvrhu vaší školy, nebo importujte rozvrh z fotky či ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Unter dieser Adresse wurde kein Klassenplan gefunden. Prüfe die Adresse des Plans deiner Schule oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No class plan was found at this address. Check the address of your school's plan, or import the timetable from a photo or a calendar file."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun emploi du temps de classe n’a été trouvé à cette adresse. Vérifiez l’adresse de l’emploi du temps de votre école, ou importez-le depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ezen a címen nem található osztályórarend. Ellenőrizd az iskolád órarendjének címét, vagy importáld az órarendet fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このアドレスにはクラスの時間割が見つかりませんでした。学校の時間割のアドレスを確認するか、写真やカレンダーファイルから時間割を読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pod tym adresem nie znaleziono planu lekcji klas. Sprawdź adres planu swojej szkoły albo zaimportuj plan lekcji ze zdjęcia lub z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La această adresă nu a fost găsit niciun orar al claselor. Verifică adresa orarului școlii tale sau importă orarul dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na tejto adrese sa nenašiel rozvrh tried. Skontrolujte adresu rozvrhu vašej školy alebo importujte rozvrh z fotky či zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "На овој адреси није пронађен распоред одељења. Проверите адресу распореда ваше школе или увезите распоред из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na ovoj adresi nije pronađen raspored odeljenja. Proverite adresu rasporeda vaše škole ili uvezite raspored iz fotografije ili datoteke kalendara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "За цією адресою не знайдено розкладу класів. Перевірте адресу розкладу вашої школи або імпортуйте розклад із фото чи файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在此地址未找到班级课表。请检查你学校课表的地址，或从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "optivum.error.notSecure" : {
+      "comment" : "Optivum: the plan's address is http, not https. Keep \"http\" and \"https\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento rozvrh je dostupný jen přes http, které není zabezpečené, proto ho Tabula nečte. Požádejte školu o adresu https, nebo importujte rozvrh z fotky či ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Plan ist nur über http erreichbar, das nicht sicher ist, daher liest Tabula ihn nicht. Bitte die Schule um eine https-Adresse oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This plan is only available over http, which is not secure, so Tabula does not read it. Ask the school for an https address, or import the timetable from a photo or a calendar file."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet emploi du temps n’est disponible qu’en http, qui n’est pas sécurisé, donc Tabula ne le lit pas. Demandez une adresse https à l’école, ou importez l’emploi du temps depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az órarend csak http-n érhető el, ami nem biztonságos, ezért a Tabula nem olvassa. Kérj https-címet az iskolától, vagy importáld az órarendet fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この時間割は安全でない http でしか公開されていないため、Tabula は読み取りません。学校に https のアドレスを問い合わせるか、写真やカレンダーファイルから時間割を読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ten plan jest dostępny tylko przez http, które nie jest bezpieczne, dlatego Tabula go nie odczytuje. Poproś szkołę o adres https albo zaimportuj plan lekcji ze zdjęcia lub z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest orar este disponibil doar prin http, care nu este sigur, așa că Tabula nu îl citește. Cere școlii o adresă https sau importă orarul dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento rozvrh je dostupný len cez http, ktoré nie je zabezpečené, preto ho Tabula nečíta. Požiadajte školu o adresu https alebo importujte rozvrh z fotky či zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај распоред је доступан само преко http-а, који није безбедан, па га Tabula не чита. Затражите од школе https адресу или увезите распоред из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj raspored je dostupan samo preko http-a, koji nije bezbedan, pa ga Tabula ne čita. Zatražite od škole https adresu ili uvezite raspored iz fotografije ili datoteke kalendara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цей розклад доступний лише через http, який не є захищеним, тому Tabula його не читає. Попросіть у школи адресу https або імпортуйте розклад із фото чи файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此课表只能通过不安全的 http 访问，因此 Tabula 不会读取。请向学校索取 https 地址，或从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "optivum.error.refused" : {
+      "comment" : "Optivum: the website answered 401 or 403 (it blocks apps or needs a password).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Webová stránka školy požadavek odmítla. Pokud se vám rozvrh v prohlížeči otevře, importujte ho raději z fotky nebo ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Website der Schule hat die Anfrage abgelehnt. Wenn sich der Plan im Browser öffnet, importiere den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's website refused the request. If the plan opens in your browser, import the timetable from a photo or a calendar file instead."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le site de l’école a refusé la demande. Si l’emploi du temps s’ouvre dans votre navigateur, importez-le plutôt depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola weboldala elutasította a kérést. Ha az órarend megnyílik a böngészőben, importáld inkább fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校のウェブサイトがリクエストを拒否しました。ブラウザで時間割が開ける場合は、写真やカレンダーファイルから時間割を読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Strona szkoły odrzuciła zapytanie. Jeśli plan otwiera się w przeglądarce, zaimportuj plan lekcji ze zdjęcia lub z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Site-ul școlii a refuzat cererea. Dacă orarul se deschide în browser, importă-l mai bine dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Webová stránka školy požiadavku odmietla. Ak sa vám rozvrh v prehliadači otvorí, importujte ho radšej z fotky alebo zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Веб-сајт школе је одбио захтев. Ако се распоред отвара у прегледачу, увезите га радије из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veb-sajt škole je odbio zahtev. Ako se raspored otvara u pregledaču, uvezite ga radije iz fotografije ili datoteke kalendara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вебсайт школи відхилив запит. Якщо розклад відкривається в браузері, краще імпортуйте його з фото чи файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校网站拒绝了请求。如果课表能在浏览器中打开，请改为从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "optivum.error.tooLarge" : {
+      "comment" : "Optivum: the page is over a size, row or cell limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy je větší, než Tabula dokáže přečíst. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Plan der Schule ist größer, als Tabula lesen kann. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's plan is larger than Tabula can read. You can import the timetable from a photo or a calendar file instead."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps de l’école est plus volumineux que ce que Tabula peut lire. Vous pouvez plutôt l’importer depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola órarendje nagyobb, mint amit a Tabula be tud olvasni. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割が大きすぎて Tabula では読み取れません。代わりに、写真やカレンダーファイルから時間割を読み込めます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan szkoły jest większy, niż Tabula potrafi odczytać. Możesz zamiast tego zaimportować plan lekcji ze zdjęcia lub z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul școlii este mai mare decât poate citi Tabula. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy je väčší, než dokáže Tabula prečítať. Rozvrh môžete namiesto toho importovať z fotky alebo zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред школе је већи него што Tabula може да прочита. Уместо тога можете да увезете распоред из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored škole je veći nego što Tabula može da pročita. Umesto toga možete da uvezete raspored iz fotografije ili datoteke kalendara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад школи більший, ніж Tabula може прочитати. Натомість можна імпортувати розклад із фото або файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校课表超出了 Tabula 可读取的大小。你可以改为从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "optivum.error.unreachable" : {
+      "comment" : "Optivum: offline, timeout, server error or too many requests.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Webová stránka školy je teď nedostupná. Zkontrolujte připojení a zkuste to později znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Website der Schule ist gerade nicht erreichbar. Prüfe deine Verbindung und versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's website cannot be reached right now. Check your connection and try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le site de l’école est injoignable pour le moment. Vérifiez votre connexion et réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola weboldala most nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "現在、学校のウェブサイトに接続できません。接続を確認して、後でもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie można teraz połączyć się ze stroną szkoły. Sprawdź połączenie z internetem i spróbuj ponownie później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Site-ul școlii nu poate fi accesat acum. Verifică conexiunea și încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Webová stránka školy je teraz nedostupná. Skontrolujte pripojenie a skúste to neskôr znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Веб-сајт школе тренутно није доступан. Проверите везу и покушајте поново касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veb-sajt škole trenutno nije dostupan. Proverite vezu i pokušajte ponovo kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вебсайт школи зараз недоступний. Перевірте з’єднання і спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "目前无法访问学校网站。请检查网络连接，稍后重试。"
+          }
+        }
+      }
+    },
+    "optivum.error.unreadable" : {
+      "comment" : "Optivum: the page does not have the expected layout (changed, cut off, unknown day names).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy se nepodařilo přečíst; možná se změnilo jeho uspořádání. Nic se nezměnilo. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Plan der Schule konnte nicht gelesen werden; vielleicht hat sich sein Aufbau geändert. Es wurde nichts geändert. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's plan could not be read; its layout may have changed. Nothing has been changed. You can import the timetable from a photo or a calendar file instead."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps de l’école n’a pas pu être lu ; sa mise en page a peut-être changé. Rien n’a été modifié. Vous pouvez plutôt importer l’emploi du temps depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola órarendjét nem sikerült beolvasni; lehet, hogy megváltozott a felépítése. Semmi sem változott. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割を読み取れませんでした。レイアウトが変わった可能性があります。何も変更されていません。代わりに、写真やカレンダーファイルから時間割を読み込めます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się odczytać planu szkoły; mógł się zmienić jego układ. Nic nie zostało zmienione. Możesz zamiast tego zaimportować plan lekcji ze zdjęcia lub z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul școlii nu a putut fi citit; poate i s-a schimbat structura. Nu s-a modificat nimic. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy sa nepodarilo prečítať; možno sa zmenilo jeho usporiadanie. Nič sa nezmenilo. Rozvrh môžete namiesto toho importovať z fotky alebo zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред школе није могао да се прочита; можда се променио његов изглед. Ништа није промењено. Уместо тога можете да увезете распоред из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored škole nije mogao da se pročita; možda se promenio njegov izgled. Ništa nije promenjeno. Umesto toga možete da uvezete raspored iz fotografije ili datoteke kalendara."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не вдалося прочитати розклад школи; можливо, змінилася його структура. Нічого не змінено. Натомість можна імпортувати розклад із фото або файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法读取学校课表，其版式可能已更改。未做任何更改。你可以改为从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "optivum.notAffiliated" : {
+      "comment" : "Optivum: shown once where the connection is made. Keep \"VULCAN\" in capitals and \"Optivum\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nijak nesouvisí se společností VULCAN, výrobcem programu Optivum."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula steht in keiner Verbindung zu VULCAN, dem Hersteller von Optivum."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula is not connected with VULCAN, the maker of Optivum."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’est pas liée à VULCAN, l’éditeur d’Optivum."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem áll kapcsolatban a VULCAN céggel, az Optivum készítőjével."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は Optivum の開発元である VULCAN とは関係ありません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie jest powiązana z firmą VULCAN, producentem programu Optivum."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu are legătură cu VULCAN, producătorul Optivum."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nijako nesúvisí so spoločnosťou VULCAN, výrobcom programu Optivum."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није повезана са компанијом VULCAN, произвођачем програма Optivum."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije povezana sa kompanijom VULCAN, proizvođačem programa Optivum."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не пов’язана з VULCAN, розробником Optivum."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 与 Optivum 的开发商 VULCAN 没有任何关联。"
+          }
+        }
+      }
+    },
+    "optivum.preview.generated" : {
+      "comment" : "Optivum preview: the date the plan was generated (%@ = date, formatted by the app).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola vytvořila tento rozvrh %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Schule hat diesen Plan am %@ erstellt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school made this plan on %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’école a créé cet emploi du temps le %@."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola ekkor készítette ezt az órarendet: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校がこの時間割を作成した日：%@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła przygotowała ten plan %@."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala a creat acest orar pe %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola vytvorila tento rozvrh %@."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа је направила овај распоред %@."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola je napravila ovaj raspored %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа створила цей розклад %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校于 %@ 制作了此课表。"
+          }
+        }
+      }
+    },
+    "optivum.preview.leftOut" : {
+      "comment" : "Optivum preview: lessons without a subject or times (plural on arg 1; counts lessons).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny se nepodařilo zařadit, a proto byly vynechány."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny se nepodařilo zařadit, a proto byly vynechány."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodinu se nepodařilo zařadit, a proto byla vynechána."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodin se nepodařilo zařadit, a proto byly vynechány."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunde konnte nicht eingeordnet werden und wurde ausgelassen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunden konnten nicht eingeordnet werden und wurden ausgelassen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lesson could not be placed and was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lessons could not be placed and were left out."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours n’a pas pu être placé et a été ignoré."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours n’ont pas pu être placés et ont été ignorés."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld órát nem sikerült beosztani, ezért kimaradt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld órát nem sikerült beosztani, ezért kimaradtak."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "配置できずに除外した授業：%lld件"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Pominięto %lld lekcje, których nie udało się umieścić."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Pominięto %lld lekcji, których nie udało się umieścić."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Pominięto %lld lekcję, której nie udało się umieścić."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Pominięto %lld lekcji, których nie udało się umieścić."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ore nu au putut fi plasate și au fost omise."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld oră nu a putut fi plasată și a fost omisă."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de ore nu au putut fi plasate și au fost omise."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny sa nepodarilo zaradiť, preto boli vynechané."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny sa nepodarilo zaradiť, preto boli vynechané."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodinu sa nepodarilo zaradiť, preto bola vynechaná."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodín sa nepodarilo zaradiť, preto boli vynechané."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часа нису могла да се распореде и изостављена су."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld час није могао да се распореди и изостављен је."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часова није могло да се распореди и изостављено је."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časa nisu mogla da se rasporede i izostavljena su."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld čas nije mogao da se rasporedi i izostavljen je."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časova nije moglo da se rasporedi i izostavljeno je."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроки не вдалося розмістити, тому їх пропущено."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроків не вдалося розмістити, тому їх пропущено."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld урок не вдалося розмістити, тому його пропущено."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроку не вдалося розмістити, тому їх пропущено."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 节课无法排入，已略过。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "optivum.preview.sharedPeriod" : {
+      "comment" : "Optivum preview: several of the user's lessons in the same period; they are kept (plural on arg 1; counts lessons).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny jsou ve stejném čase jako jiné. Pokud se na vaší škole střídají týdny, zkontrolujte prosím tyto hodiny."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny je ve stejném čase jako jiné. Pokud se na vaší škole střídají týdny, zkontrolujte prosím tyto hodiny."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodina je ve stejném čase jako jiná. Pokud se na vaší škole střídají týdny, zkontrolujte prosím tyto hodiny."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodin je ve stejném čase jako jiné. Pokud se na vaší škole střídají týdny, zkontrolujte prosím tyto hodiny."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunde liegt zur selben Zeit wie eine andere. Wenn deine Schule im Wochenwechsel unterrichtet, prüfe bitte diese Stunden."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunden liegen zur selben Zeit wie andere. Wenn deine Schule im Wochenwechsel unterrichtet, prüfe bitte diese Stunden."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lesson shares a period with another one. If your school alternates weeks, please check these lessons."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lessons share a period with another one. If your school alternates weeks, please check these lessons."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours a lieu en même temps qu’un autre. Si votre école alterne les semaines, vérifiez ces cours."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours ont lieu en même temps que d’autres. Si votre école alterne les semaines, vérifiez ces cours."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld óra ugyanabban az időpontban van, mint egy másik. Ha az iskoládban váltakoznak a hetek, ellenőrizd ezeket az órákat."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld óra ugyanabban az időpontban van, mint más órák. Ha az iskoládban váltakoznak a hetek, ellenőrizd ezeket az órákat."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 件の授業がほかの授業と同じ時限にあります。学校で隔週の時間割がある場合は、これらの授業を確認してください。"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcje są w tej samej godzinie lekcyjnej co inne. Jeśli Twoja szkoła ma tygodnie naprzemienne, sprawdź te lekcje."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcji jest w tej samej godzinie lekcyjnej co inne. Jeśli Twoja szkoła ma tygodnie naprzemienne, sprawdź te lekcje."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcja jest w tej samej godzinie lekcyjnej co inna. Jeśli Twoja szkoła ma tygodnie naprzemienne, sprawdź te lekcje."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcji jest w tej samej godzinie lekcyjnej co inne. Jeśli Twoja szkoła ma tygodnie naprzemienne, sprawdź te lekcje."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ore au loc în același interval cu altele. Dacă școala ta alternează săptămânile, verifică aceste ore."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld oră are loc în același interval cu alta. Dacă școala ta alternează săptămânile, verifică aceste ore."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de ore au loc în același interval cu altele. Dacă școala ta alternează săptămânile, verifică aceste ore."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny sú v rovnakom čase ako iné. Ak sa vo vašej škole striedajú týždne, skontrolujte, prosím, tieto hodiny."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny je v rovnakom čase ako iné. Ak sa vo vašej škole striedajú týždne, skontrolujte, prosím, tieto hodiny."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodina je v rovnakom čase ako iná. Ak sa vo vašej škole striedajú týždne, skontrolujte, prosím, tieto hodiny."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodín je v rovnakom čase ako iné. Ak sa vo vašej škole striedajú týždne, skontrolujte, prosím, tieto hodiny."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часа су у истом термину као други. Ако ваша школа смењује недеље, проверите ове часове."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld час је у истом термину као други. Ако ваша школа смењује недеље, проверите ове часове."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часова је у истом термину као други. Ако ваша школа смењује недеље, проверите ове часове."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časa su u istom terminu kao drugi. Ako vaša škola smenjuje nedelje, proverite ove časove."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld čas je u istom terminu kao drugi. Ako vaša škola smenjuje nedelje, proverite ove časove."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časova je u istom terminu kao drugi. Ako vaša škola smenjuje nedelje, proverite ove časove."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроки збігаються за часом з іншими. Якщо у вашій школі тижні чергуються, перевірте ці уроки."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроків збігаються за часом з іншими. Якщо у вашій школі тижні чергуються, перевірте ці уроки."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld урок збігається за часом з іншим. Якщо у вашій школі тижні чергуються, перевірте ці уроки."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроку збігаються за часом з іншими. Якщо у вашій школі тижні чергуються, перевірте ці уроки."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 节课与其他课程在同一节次。如果你的学校实行单双周，请检查这些课程。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "optivum.preview.validFrom" : {
+      "comment" : "Optivum preview: the plan's own \"valid from\" date, formatted by the app (%@ = date). It can be wrong; it is only shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh uvádí, že platí od %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laut eigener Angabe gilt der Plan ab %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The plan says it is valid from %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps indique qu’il est valable à partir du %@."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az órarend szerint ettől érvényes: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "時間割によると、%@ から有効です。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan podaje, że obowiązuje od %@."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conform orarului, este valabil de la %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh uvádza, že platí od %@."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У распореду пише да важи од %@."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U rasporedu piše da važi od %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У розкладі зазначено, що він чинний з %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "课表显示其自 %@ 起生效。"
+          }
+        }
+      }
+    },
     "palette.classic.color.blue" : {
       "comment" : "Accessibility name of a subject colour in the 'classic' palette (VoiceOver).",
       "extractionState" : "manual",

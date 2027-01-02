@@ -54,7 +54,7 @@ public struct RozkladUniversity: Codable, Hashable, Sendable {
         if !text.contains("://") { text = "https://" + text }
         guard let parts = URLComponents(string: text), let scheme = parts.scheme?.lowercased() else { throw .invalidAddress }
         guard scheme == "https" else { throw scheme == "http" ? .notSecure : .invalidAddress }
-        guard parts.user == nil, parts.password == nil, let host = parts.host?.lowercased(), BakalariSchool.isPublicHost(host) else {
+        guard parts.user == nil, parts.password == nil, let host = parts.host?.lowercased(), SchoolAddress.isPublicHost(host) else {
             throw .invalidAddress
         }
         if let port = parts.port, !(1...65535).contains(port) { throw .invalidAddress }

@@ -418,3 +418,14 @@ languages (`sr-Latn` derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_R
   ("Politek-SOFT (PS-Rozklad)").
 - The notices count lessons ("hodina", "lekcja", "óra", "Lehrveranstaltung", "cours"); Czech/Slovak "many" is only used for fractions.
 - "Group" is the study group (академічна група); zh-Hans uses 班级, check that it reads right for a university.
+
+### Optivum public plan (Polish schools), core (2027-01-02)
+18 new keys (`optivum.error.*`, `optivum.notAffiliated`, `optivum.preview.*`), model-authored for 11 languages (`sr-Latn`
+derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_OPTIVUM.md` §5.
+- Polish first: it is the language of the users. It follows the app's Polish form ("Wybierz", "spróbuj", "Twoje"); "godzina
+  lekcyjna" for a period. Check that "tygodnie naprzemienne" is what pupils call alternating weeks.
+- Czech and Slovak use "vy" and "prosím"; "ste vybrali" / "jste vybrali" is plural, so it does not mark the user's gender.
+- Keep "VULCAN" in capitals, "Optivum", "http", "https", "/plan/" and "index.html" exactly.
+- `optivum.preview.leftOut` reuses the Bakaláři wording (same English). `optivum.preview.sharedPeriod` counts lessons and is
+  always at least 2 in practice.
+- `validFrom` and `generated` take a date formatted by the app; Hungarian avoids a suffix on the date ("kezdete: %@").

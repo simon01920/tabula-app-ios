@@ -46,32 +46,18 @@ public struct BakalariSchool: Codable, Hashable, Sendable {
     /// Reads a finder `schoolUrl` or what the user typed ("skola.example/bakaweb", a copied timetable or login address). http is
     /// `notSecure`; a user, a password, a local or private address, or odd characters are `invalidAddress`.
     public init(address: String) throws(BakalariError) {
-        var text = address.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, text.utf8.count <= 300, text.unicodeScalars.allSatisfy({ $0.isASCII && $0.value > 32 }) else {
-            throw .invalidAddress
-        }
-        if !text.contains("://") { text = "https://" + text }
-        guard let parts = URLComponents(string: text), let scheme = parts.scheme?.lowercased() else { throw .invalidAddress }
-        guard scheme == "https" else { throw scheme == "http" ? .notSecure : .invalidAddress }
-        guard parts.user == nil, parts.password == nil, let host = parts.host?.lowercased(), Self.isPublicHost(host) else {
-            throw .invalidAddress
-        }
-        // Digits that do not parse (too large) are no port at all for URLComponents: refused, never read as "no port".
-        if parts.rangeOfPort != nil, parts.port == nil { throw .invalidAddress }
-        if let port = parts.port, !(1...65535).contains(port) { throw .invalidAddress }
-        var folder = parts.percentEncodedPath
+        let parts: (host: String, port: Int?, path: String)
+        do { parts = try SchoolAddress.parse(address) } catch { throw error == .notSecure ? .notSecure : .invalidAddress }
+        var folder = parts.path
         // A copied page address keeps only the web app's folder (cut at the first page name).
         if let cut = ["/timetable", "/login", "/next/", "/dashboard", "/api/"]
             .compactMap({ folder.range(of: $0, options: .caseInsensitive)?.lowerBound }).min() {
             folder = String(folder[..<cut]) + "/"
         }
-        if !folder.hasPrefix("/") { folder = "/" + folder }
-        if !folder.hasSuffix("/") { folder += "/" }
-        guard folder.utf8.count <= 120, folder.utf8.allSatisfy({ Self.isUnreserved($0) || $0 == 47 }), !folder.contains("//"),
-              !folder.split(separator: "/").contains(where: { $0 == "." || $0 == ".." }) else { throw .invalidAddress }
-        self.host = host
-        self.port = parts.port == 443 ? nil : parts.port
-        self.path = folder
+        guard let folder = SchoolAddress.folder(folder) else { throw .invalidAddress }
+        host = parts.host
+        port = parts.port
+        path = folder
     }
 
     enum CodingKeys: String, CodingKey { case host, port, path }
@@ -95,43 +81,7 @@ public struct BakalariSchool: Codable, Hashable, Sendable {
 
     /// `true` only for an https address on exactly this host and port, inside the web app's folder, without user, password or
     /// fragment: the check before every request and for a redirect target (S2, S3).
-    public func owns(_ url: URL) -> Bool {
-        guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return false }
-        return parts.scheme?.lowercased() == "https" && parts.host?.lowercased() == host && (parts.port == 443 ? nil : parts.port) == port
-            && parts.user == nil && parts.password == nil && parts.fragment == nil
-            && parts.percentEncodedPath.lowercased().hasPrefix(path.lowercased())
-            && !parts.percentEncodedPath.split(separator: "/").contains { segment in
-                let lower = segment.lowercased()
-                return segment == ".." || segment == "." || lower.contains("%2e") || lower.contains("%2f") || lower.contains("%5c")
-                    || segment.contains("\\")
-            }
-    }
-
-    /// A DNS name of at least two labels, or a public IPv4 address in plain form; never "localhost", a local-network name (.local,
-    /// .lan, .internal, .localdomain, home.arpa and below it), a private, loopback or link-local address, or octets with a leading zero (read as octal by some
-    /// resolvers), or a punycode label (`xn--`: international names are not supported yet). A name that *resolves* to a private address cannot be seen here: the transport refuses it (spec §5a).
-    /// (A finder answer must not make the phone talk to the user's own network.)
-    static func isPublicHost(_ host: String) -> Bool {
-        let labels = host.split(separator: ".", omittingEmptySubsequences: false)
-        guard host.utf8.count <= 253, labels.count >= 2, labels.allSatisfy({ label in
-            (1...63).contains(label.utf8.count) && label.utf8.allSatisfy { (97...122).contains($0) || (48...57).contains($0) || $0 == 45 }
-                && label.first != "-" && label.last != "-" && !label.hasPrefix("xn--")   // no punycode: the same answer on Darwin and Linux
-        }) else { return false }
-        guard labels.last!.allSatisfy(\.isNumber) else {
-            return host != "home.arpa"
-                && ![".localhost", ".local", ".lan", ".internal", ".home.arpa", ".localdomain"].contains(where: host.hasSuffix)
-        }
-        guard !labels.contains(where: { $0.count > 1 && $0.hasPrefix("0") }) else { return false }
-        let octets = labels.compactMap { Int($0) }
-        guard labels.count == 4, octets.count == 4, octets.allSatisfy({ (0...255).contains($0) }) else { return false }
-        let (a, b) = (octets[0], octets[1])
-        return !(a == 0 || a == 10 || a == 127 || a >= 224 || (a == 169 && b == 254) || (a == 172 && (16...31).contains(b))
-                 || (a == 192 && b == 168) || (a == 100 && (64...127).contains(b)))
-    }
-
-    static func isUnreserved(_ byte: UInt8) -> Bool {
-        (65...90).contains(byte) || (97...122).contains(byte) || (48...57).contains(byte) || "-._~".utf8.contains(byte)
-    }
+    public func owns(_ url: URL) -> Bool { SchoolAddress.owns(url, host: host, port: port, folder: path) }
 }
 
 /// The three public views of a class timetable, as Bakaláři names them in the address.
@@ -231,7 +181,7 @@ public struct BakalariRequest: Hashable, Sendable, CustomStringConvertible {
     static func escape(_ text: String) -> String {
         var out = ""
         for byte in text.utf8 {
-            if BakalariSchool.isUnreserved(byte) { out.unicodeScalars.append(Unicode.Scalar(byte)) } else { out += "%" + PaddedNumber.hex(UInt64(byte), width: 2) }
+            if SchoolAddress.isUnreserved(byte) { out.unicodeScalars.append(Unicode.Scalar(byte)) } else { out += "%" + PaddedNumber.hex(UInt64(byte), width: 2) }
         }
         return out
     }
