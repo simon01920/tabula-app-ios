@@ -83,8 +83,10 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `MutationStamper.stamp(old:new:clock:now:)` | `MutationStamper.stamp(old, new, clock, now)`; same for `delete`, `restore` |
 | errors (`BackupArchiveError.notABackup`) | subclasses of a sealed exception: `catch (e: BackupArchiveError.NotABackup)`; payloads are properties |
 | `String.compare(options: .numeric)`, `sorted { a < b }` of school names | `compareNumeric(a, b, ignoreCase)`, `compareCanonical` / `thenByCanonical` (NFC, as `String <`); `compareScalars` stays for what was ported before |
-| `SchoolSnapshot`, `SchoolSyncPlanner`, `ICSSchoolCalendar`, `CalendarLink*` | `core.schoolsync`; `EduPage*` → `core.edupage`, `MAIS*` → `core.mais`, `AiS2`, `UIS`, `AIS*` → `core.ais`, `Bakalari*` → `core.bakalari`; addresses are `String`s |
+| `SchoolSnapshot`, `SchoolSyncPlanner`, `ICSSchoolCalendar`, `CalendarLink*` | `core.schoolsync`; `EduPage*` → `core.edupage`, `MAIS*` → `core.mais`, `AiS2`, `UIS`, `AIS*` → `core.ais`, `Bakalari*` → `core.bakalari`, `Optivum*` → `core.optivum`; addresses are `String`s |
 | `BakalariSchool(address:)`, `BakalariPage(answer:kind:today:)`, `BakalariTimetable(permanent:)` | `BakalariSchool.of(…)`, `BakalariPage.read(…)`, `BakalariTimetable(permanent)` (throws); `WeekAnchor.week` and `Town.schoolCount` are `Long` |
+| `OptivumSchool(address:)`, `OptivumClassList(answer:)`, `OptivumClassPage(answer:)`, `OptivumTimetable(page:)`, `following(url)` | `OptivumSchool.of(…)`, `OptivumClassList.read(…)`, `OptivumClassPage.read(…)`, `OptivumTimetable(page)` (throws), `following(Outcome.Redirect)` |
+| `SchoolAddress`, `SchoolHTML` (shared by Bakaláři and Optivum) | the same in `core.schoolsync`; `SchoolURL` beside them reads an address as Foundation's `URL` and `URLComponents` do |
 | `connection.record(…)`, `pacing.didStart(…)`, `EduPageFlow` (`mutating`) | return the new value: `Recorded(connection, asksUser)`, the next `AISPacing`, `EduPageFlow.Next(flow, requests)`. `MAISTimetableFlow`, `MAISStudentFlow` and `MAISStudentAccess` are stateful classes |
 | `SchoolSyncPlanner.plan(…, into: own)`, `.applySchoolSync(…, into: own)` | `SchoolSyncPlanner.planInto(own, …)`, `applySchoolSyncInto(own, …)`: own names, because Kotlin does not ask for `into` and a call without it would mean the connection's own timetable, or `replacing` (which deletes the student's) |
 | `EduPageFlow`, `CalendarLinkGuide`, `DatabaseMutation.applySchoolSync` | `logic.schoolsync` |
@@ -287,7 +289,7 @@ Differences:
 - `HolidayLookupView` gets `onAdd` instead of a binding to the draft. Country and region search ignores accents with `ImportText.fold`.
 - "Add Homework" has no Lock Screen widget: phones with Android 12 to 16 have no such place. The tile asks to unlock first.
 
-## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`, `bakalari`; `logic.schoolsync`)
+## School connections (`core.schoolsync`, `edupage`, `mais`, `ais`, `bakalari`, `optivum`; `logic.schoolsync`)
 Derived IDs, scopes, hashes of links, group keys and plans must equal iOS byte for byte, because backups move between the two.
 `android/golden/school.json` (`run.sh school`) holds snapshots, plans and databases of the Swift engine; `SchoolGoldenTests` runs the same steps. It
 covers the own timetable, credits (corrected matches, typed values, totals and averages) and the signed-in MAIS pages too, with random rounds (`run.sh school <n> <seed> <file>`).
@@ -421,7 +423,7 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
   from the Swift test folder, there is no second copy. `BakalariGoldenTests` compares `android/golden/bakalari.json` (`run.sh bakalari`) line by line: addresses, redirects,
   requests, damaged pages, snapshots and plans over the change of year, both clock changes and a leap day, and random classes (`run.sh bakalari <n> <seed> <file>`, then
   `TABULA_BAKALARI=<file>` and `--rerun`: Gradle sees new golden files and Swift fixtures, but not a changed variable).
-- **Core differences:** `BakalariURL` reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for
+- **Core differences:** `SchoolURL` (shared, `core.schoolsync`) reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for
   a text that is no valid address. Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first
   spelling is kept. `toString` of a page, a lesson and the timetable holds no names. A page with a raw control character inside a text that nobody reads is `Unreadable` here;
   Foundation does not notice it (only damaged pages have one).
@@ -446,6 +448,17 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
   File" opens the import from the connection page too (iOS only closes the sheet); Choose Groups is off while the class is in question, because only its answer may choose a class; the Settings row
   names the school when Bakaláři is the only connection; the symbol is EduPage's `graduationcap`; cancelling and the alert above every sheet as for EduPage.
 - Screenshot routes: the iOS ids, plus `bakalari.offline`, `.sign-in-needed`, `.empty`, `.settings`, `.question`.
+
+### Optivum (`core.optivum`): core only
+Public plan pages of Polish schools, no sign-in, no secret. SCHOOL_SYNC_OPTIVUM is the description. Not ported: transport, sync and screens (a later task, after the iPhone
+screens exist). So `privacyCheck` knows only Bakaláři's wire yet; the Optivum wire needs the same guard.
+- **Tests:** every Swift `@Test` of `TimetableCoreTests/Optivum` under the same name, with the Swift fixtures. `OptivumGoldenTests` compares `android/golden/optivum.json`
+  (`run.sh optivum`) line by line: both old encodings byte by byte, addresses, redirects, requests, stored values, damaged and hostile pages, snapshots and plans on ten days, and
+  random pages (`run.sh optivum <n> <seed> <file>`, then `TABULA_OPTIVUM=<file>` and `--rerun`).
+- **Encodings:** ISO-8859-2 and Windows-1250 are two tables in `OptivumHTML`, because Android guarantees only ASCII, ISO-8859-1 and the UTF charsets. The five bytes Windows-1250 leaves
+  open (81, 83, 88, 90, 98) become the control characters with the same numbers, as in Foundation.
+- **Core differences:** none in results. Names are compared in NFC, as for Bakaláři. Names whose numbers are equal but written differently ("wf 1", "wf 01") are ordered by their
+  characters here; Swift leaves their order open. `toString` of a page, a lesson and the timetable holds no names.
 
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
