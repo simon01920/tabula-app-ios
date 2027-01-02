@@ -33,6 +33,10 @@ struct PhotoImportView: View {
     /// One Bakaláři connection per device, as EduPage: with one, Bakaláři here leads to Settings.
     @State private var bakalariConnected = false
     @State private var connectingBakalari = false
+    @Environment(RozkladSync.self) private var rozklad
+    /// One ПС-Розклад connection per device, as Bakaláři: with one, ПС-Розклад here leads to Settings.
+    @State private var rozkladConnected = false
+    @State private var connectingRozklad = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var flow: PhotoImportModel
@@ -122,6 +126,21 @@ struct PhotoImportView: View {
         } message: {
             Text("bakalari.import.connected.message")
         }
+        .alert(Text("rozklad.import.connected.title"), isPresented: $rozkladConnected) {
+            Button {
+                navigation.selectedTab = .settings
+                dismiss()
+            } label: { Text("edupage.import.connected.open") }
+            Button(role: .cancel) { } label: { Text("editor.common.cancel") }
+        } message: {
+            Text("rozklad.import.connected.message")
+        }
+        .sheet(isPresented: $connectingRozklad) {
+            RozkladConnectView { result in
+                connectingRozklad = false
+                if result == .connected { finish(imported: true) }   // "Import instead" comes back to these choices
+            }
+        }
         .sheet(isPresented: $connectingBakalari) {
             BakalariConnectView { result in
                 connectingBakalari = false
@@ -201,6 +220,9 @@ struct PhotoImportView: View {
                                  },
                                  connectBakalari: model.database == nil ? nil : {
                                      if bakalari.connection == nil { connectingBakalari = true } else { bakalariConnected = true }
+                                 },
+                                 connectRozklad: model.database == nil ? nil : {
+                                     if rozklad.connection == nil { connectingRozklad = true } else { rozkladConnected = true }
                                  }) {
                 #if DEBUG
                 ImportSampleSection { start(.image($0)) }
@@ -271,6 +293,8 @@ private struct ImportCaptureChoices<Extra: View>: View {
     let connectEduPage: (() -> Void)?
     /// Shown with EduPage (both `nil` without a database).
     let connectBakalari: (() -> Void)?
+    /// Shown with EduPage (`nil` without a database).
+    let connectRozklad: (() -> Void)?
     @ViewBuilder let extra: Extra
     @State private var aiStatus = AppleIntelligenceStatus.current
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -316,6 +340,11 @@ private struct ImportCaptureChoices<Extra: View>: View {
                 if let connectBakalari {
                     Button(action: connectBakalari) {
                         Label { Text("bakalari.name") } icon: { Image(systemName: "graduationcap.circle") }
+                    }
+                }
+                if let connectRozklad {
+                    Button(action: connectRozklad) {
+                        Label { Text("rozklad.name") } icon: { Image(systemName: "building.columns.circle") }
                     }
                 }
             } header: {

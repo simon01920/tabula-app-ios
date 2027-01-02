@@ -133,10 +133,18 @@ public struct RozkladGroup: Codable, Hashable, Sendable {
 
     /// Groups whose name contains every word of `text`, ignoring case and diacritics; names that start with the first word first.
     public static func search(_ groups: [RozkladGroup], text: String) -> [RozkladGroup] {
+        search(groups, folded: folded(groups), text: text)
+    }
+
+    /// The names as the search compares them, folded once for a long list (20 000 groups, searched at every keystroke).
+    public static func folded(_ groups: [RozkladGroup]) -> [String] { groups.map { ImportText.fold($0.name) } }
+
+    /// `search(_:text:)` with `folded` = `folded(groups)`, made once when the list loads.
+    public static func search(_ groups: [RozkladGroup], folded: [String], text: String) -> [RozkladGroup] {
         let words = ImportText.fold(text).split(separator: " ").map(String.init)
-        guard let first = words.first else { return groups }
-        let found = groups.filter { group in let name = ImportText.fold(group.name); return words.allSatisfy { name.contains($0) } }
-        return found.filter { ImportText.fold($0.name).hasPrefix(first) } + found.filter { !ImportText.fold($0.name).hasPrefix(first) }
+        guard let first = words.first, folded.count == groups.count else { return groups }
+        let found = groups.indices.filter { index in words.allSatisfy { folded[index].contains($0) } }
+        return found.filter { folded[$0].hasPrefix(first) }.map { groups[$0] } + found.filter { !folded[$0].hasPrefix(first) }.map { groups[$0] }
     }
 }
 

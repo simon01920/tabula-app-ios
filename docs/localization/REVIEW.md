@@ -429,3 +429,12 @@ derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_OPTIVUM.md` §5.
 - `optivum.preview.leftOut` reuses the Bakaláři wording (same English). `optivum.preview.sharedPeriod` counts lessons and is
   always at least 2 in practice.
 - `validFrom` and `generated` take a date formatted by the app; Hungarian avoids a suffix on the date ("kezdete: %@").
+### ПС-Розклад, iPhone layer (2027-01-02)
+38 new keys (`rozklad.name`, `.offer`, `.address.*`, `.howItWorks.*`, `.group.*`, `.subgroups.*`, `.preview.*`, `.problem.*`,
+`.error.flush`, `.error.save`, `.suspicious.title`, `.settings.*`, `.rename.*`, `.remove.*`, `.import.connected.*`), model-authored for
+11 languages (`sr-Latn` derived), all `needs_review`.
+- Ukrainian: polite plural, "заняття" for a university lesson, "Підключення до закладу" for Settings › School Connection (as the
+  existing keys), "підключення" for the connection. Please check "Підгрупи та потоки" (subgroups and streams) and the rename question.
+- sk/cs follow `GLOSSARY_SCHOOL.md` ("Prepojiť s PS-Rozklad", "Odstrániť prepojenie", "Čo ste pridali sami, zostane.").
+- `rozklad.group.more` counts the groups shown (always 100 today); every plural form carries the number.
+- `rozklad.address.prompt` is the invented `rozklad.university.example` in every language.

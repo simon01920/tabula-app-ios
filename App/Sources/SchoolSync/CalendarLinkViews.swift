@@ -281,6 +281,7 @@ struct CalendarLinkGuideView: View {
         case .mais: MAISConnectionView(chosen: MAISUniversity.all.first { $0.id == connector.universityID })
         case .ais: AISConnectionView(chosen: AISUniversity.named(connector.universityID))
         case .bakalari: BakalariConnectionView()
+        case .rozklad: RozkladConnectionView()
         }
     }
 
@@ -339,6 +340,7 @@ struct SettingsSchoolConnectionView: View {
     @Environment(MAISSync.self) private var mais
     @Environment(AISSync.self) private var ais
     @Environment(BakalariSync.self) private var bakalari
+    @Environment(RozkladSync.self) private var rozklad
     @State private var adding = false
     @State private var connectingEduPage = false
     @State private var connectingBakalari = false
@@ -390,6 +392,24 @@ struct SettingsSchoolConnectionView: View {
                 Text("bakalari.name")
             } footer: {
                 if bakalari.connection == nil { Text("bakalari.settings.empty.footer") }
+            }
+            Section {
+                // One ПС-Розклад connection per device: its own page connects, shows and removes it.
+                NavigationLink { RozkladConnectionView() } label: {
+                    if let connection = rozklad.connection {
+                        LabeledContent {
+                            Text(verbatim: connection.selection.groupName)
+                        } label: {
+                            Label { Text(verbatim: connection.university.host) } icon: { Image(systemName: "building.columns.circle") }
+                        }
+                    } else {
+                        Label { Text("rozklad.settings.connect") } icon: { Image(systemName: "building.columns.circle") }
+                    }
+                }
+            } header: {
+                Text("rozklad.name")
+            } footer: {
+                if rozklad.connection == nil { Text("rozklad.settings.empty.footer") }
             }
             Section {
                 NavigationLink { MAISConnectionView() } label: {

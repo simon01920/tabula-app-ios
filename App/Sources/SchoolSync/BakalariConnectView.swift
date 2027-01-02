@@ -31,7 +31,8 @@ final class BakalariConnectModel {
     let root: BakalariConnecting.Step
     let start: Start
     private(set) var isWorking = false
-    /// Add or Replace is being applied: swipe-down waits; Cancel stops it before the change is applied.
+    /// Add or Replace is being applied: swipe-down and Cancel wait until it is done (once it runs it writes at once and cannot
+    /// be stopped halfway; Cancel is off meanwhile, so no Cancel ever leaves a connection the user thinks was not made).
     var isConnecting = false
     @ObservationIgnored var connectTask: Task<Void, Never>?
     var problemKey: String?
@@ -191,6 +192,7 @@ private struct BakalariPageView: View {
                 // First page: Cancel leading; pushed pages: Back leading, Cancel trailing (Apple's sheets with navigation).
                 ToolbarItem(placement: step == model.root ? .cancellationAction : .topBarTrailing) {
                     Button { model.cancel(); onFinish(.cancelled) } label: { Text("editor.common.cancel") }
+                        .disabled(model.isConnecting)
                 }
             }
     }
@@ -585,7 +587,7 @@ private struct BakalariPreviewPage: View {
             let result = BakalariSync.Connected(school: school, schoolName: model.steps.schoolName ?? school.host, selection: selection,
                                                 snapshot: snapshot)
             let key = await sync.connect(result, replacing: replacing)
-            guard !Task.isCancelled else { return }   // Cancel: the sheet is gone (or going)
+            guard !Task.isCancelled else { return }   // the sheet went away (swipe-down is off while connecting)
             if let key {
                 model.problemKey = key
                 model.isConnecting = false

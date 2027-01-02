@@ -22,6 +22,9 @@ public enum SchoolSyncKind: String, Hashable, Sendable, CaseIterable { case subj
 
 public struct SchoolSyncCount: Hashable, Sendable {
     public var added = 0, changed = 0, removed = 0
+    /// Stored items back in the answer after this device's last one missed them, with a field the school has otherwise that
+    /// was kept as stored (written since the sync made it: maybe by the student). Not a change: `isEmpty` ignores it.
+    public var kept = 0
 
     public var isEmpty: Bool { added == 0 && changed == 0 && removed == 0 }
 }
@@ -83,7 +86,7 @@ public enum SchoolSyncPlanner {
     public static func plan(previous: SchoolSnapshot?, current: SchoolSnapshot, database: TabulaDatabase, timetableID: Timetable.ID,
                             confirmed: Bool = false, today: LocalDate? = nil) throws(SchoolSyncError) -> SchoolSyncPlan {
         let previous = previous.flatMap { $0.source == current.source && $0.scope == current.scope ? $0 : nil }
-        if !confirmed { try check(previous: previous, current: current) }
+        if !confirmed { try check(previous: previous, current: current, today: today) }
         let stored = database.timetables.first { $0.id == timetableID }
         if previous != nil, stored?.isDeleted == true { throw .timetableDeleted }
         var run = Run(previous: previous, current: current, database: database, timetableID: timetableID, today: today,
@@ -187,8 +190,9 @@ public enum SchoolSyncPlanner {
     }
 
     /// Throws when a part that was read lost much of what it had: fewer than half are left, or more than half are gone (a
-    /// renumbering, an empty page, a broken answer). Only items inside the range that was read count.
-    static func check(previous: SchoolSnapshot?, current: SchoolSnapshot) throws(SchoolSyncError) {
+    /// renumbering, an empty page, a broken answer). Only items inside the range that was read count, and no lesson of the frozen
+    /// past (`today`, else the window start): a refresh does not read those.
+    static func check(previous: SchoolSnapshot?, current: SchoolSnapshot, today: LocalDate? = nil) throws(SchoolSyncError) {
         func shrunk<Item>(_ old: [Item], _ new: [Item], _ key: (Item) -> String, inRange: (Item) -> Bool) -> Bool {
             let before = old.filter(inRange)
             guard !before.isEmpty else { return false }
@@ -209,7 +213,8 @@ public enum SchoolSyncPlanner {
             let old = previous?.timetable?.lessons ?? []
             if lessons.isEmpty { throw old.isEmpty ? .noLessons : .suspiciousAnswer }
             if shrunk(old, lessons, \.externalID, inRange: { lesson in
-                window.map { range in lesson.validity.map { $0.overlaps(range) } ?? true } ?? true
+                Run.upcoming(lesson.validity?.end, today ?? window?.start)
+                    && window.map { range in lesson.validity.map { $0.overlaps(range) } ?? true } ?? true
             }) { throw .suspiciousAnswer }
         }
         if part(previous?.grades, current.grades, \.externalID, \.date, least: 3)
@@ -270,10 +275,12 @@ public enum SchoolSyncPlanner {
             idKind: String, previous: SchoolPart<Item>?, current: SchoolPart<Item>?,
             externalID: (Item) -> String, date: (Item) -> LocalDate?, stored: [E], make: (Item, Int) -> E?,
             update: (Item?, Item, inout E) -> Void, keep: (E, Item) -> Bool = { _, _ in false },
-            resolve: (String, Bool) -> E.ID? = { _, _ in nil }, adopt: (inout E, Item) -> Bool = { _, _ in false }
+            resolve: (String, Bool) -> E.ID? = { _, _ in nil }, adopt: (inout E, Item) -> Bool = { _, _ in false },
+            departed: [Item] = [], follows: Set<String> = []
         ) -> (upserts: [E], deletes: [E.ID], count: SchoolSyncCount) {
             guard let current else { return ([], [], SchoolSyncCount()) }
             let byID = Dictionary(stored.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            let remembered = Dictionary(departed.map { (externalID($0), $0) }, uniquingKeysWith: { _, last in last })
             let old = Dictionary((previous?.items ?? []).map { (externalID($0), $0) }, uniquingKeysWith: { first, _ in first })
             var count = SchoolSyncCount()
             var upserts: [E] = [], deletes: [E.ID] = [], seen = Set<String>()
@@ -291,7 +298,20 @@ public enum SchoolSyncPlanner {
                     continue
                 }
                 let before = old[externalID(item)]
-                update(before, item, &edited)
+                if before == nil, mode == .refresh, !existing.isDeleted, let known = remembered[externalID(item)] {
+                    // Left the answer and came back: merged against the school's last version of it, as if it were in `previous`.
+                    update(known, item, &edited)
+                } else if before == nil, mode == .refresh, !existing.isDeleted {
+                    // Stored and live, but no record of it (another device wrote it, or a snapshot from before 2027-01-02): a field
+                    // nobody wrote since the sync created it follows the school; one written since (by the student, or by a school
+                    // change: not to be told apart) stays, and the item is counted as kept. `follows`: fields that follow anyway.
+                    update(item, item, &edited)   // only what the student decided in this run (a corrected match)
+                    var school = edited
+                    update(nil, item, &school)
+                    if Self.keepWritten(stored: existing, into: &edited, school: school, follows: follows) { count.kept += 1 }
+                } else {
+                    update(before, item, &edited)
+                }
                 if existing.isDeleted {
                     // In this device's last answer and deleted since: the user (or another device) deleted it, and that stays.
                     // Only an item new at the school (not in `previous`) comes back.
@@ -313,6 +333,21 @@ public enum SchoolSyncPlanner {
                 count.removed += 1
             }
             return (upserts, deletes, count)
+        }
+
+        /// Takes into `edited` each field `school` has differently from `stored` that nobody wrote since the entity was created
+        /// (its field clock is still `createdAt`: the sync made it with the school's value), and the keys in `follows` (fields
+        /// the planner keeps in step itself). `true` when a field the school has differently was kept as stored.
+        static func keepWritten<E: SyncEntity>(stored: E, into edited: inout E, school: E, follows: Set<String>) -> Bool {
+            guard var result = try? SyncJSON.object(edited), let had = try? SyncJSON.object(stored),
+                  let wanted = try? SyncJSON.object(school) else { return false }
+            var kept = false
+            for key in Set(had.keys).union(wanted.keys) where key != "meta" && wanted[key] != had[key] && result[key] == had[key] {
+                if follows.contains(key) || stored.meta.clock(for: key) == stored.meta.createdAt { result[key] = wanted[key] } else { kept = true }
+            }
+            guard let merged = try? SyncJSON.decode(result, as: E.self) else { return false }
+            edited = merged
+            return kept
         }
 
         // MARK: Timetable and bell schedule
@@ -398,7 +433,7 @@ public enum SchoolSyncPlanner {
             }, update: { old, new, subject in
                 if old?.name != new.name { subject.name = new.name }
                 if old?.shortName != new.shortName || old == nil { subject.shortName = new.shortName }
-            })
+            }, departed: previous?.departed?.subjects ?? [])
             plan.counts[.subjects] = result.count
             plan.subjects = result.upserts
             // Subjects are deleted at the end, only when nothing uses them any more.
@@ -421,6 +456,7 @@ public enum SchoolSyncPlanner {
                 + current.subjects.filter { $0.credits.map { SubjectCredits.range.contains($0.hundredths) } ?? false }.map(\.externalID)
                 + current.subjects.filter { byID[id("subject", $0.externalID)].map { !$0.isDeleted } ?? false }.map(\.externalID))
             let old = Dictionary((previous?.subjects ?? []).map { ($0.externalID, $0) }, uniquingKeysWith: { first, _ in first })
+            let remembered = Dictionary((previous?.departed?.subjects ?? []).map { ($0.externalID, $0) }, uniquingKeysWith: { _, last in last })
             let colors = PalettePack.classic.colors
             var count = SchoolSyncCount()
             var next = (database.subjects.filter { $0.timetableID == timetableID && !$0.isDeleted }.compactMap(\.sortIndex).max() ?? -1) + 1
@@ -445,8 +481,15 @@ public enum SchoolSyncPlanner {
                 guard mode != .attach || revive else { continue }
                 var edited = stored
                 edited.meta.isDeleted = false
-                if let before = old[item.externalID], before.name != item.name { edited.name = item.name }
-                if let before = old[item.externalID], before.shortName != item.shortName { edited.shortName = item.shortName }
+                // Like every returning item (SCHOOL_SYNC §2): against the last answer, else the remembered version, else per field.
+                if let before = old[item.externalID] ?? remembered[item.externalID] {
+                    if before.name != item.name { edited.name = item.name }
+                    if before.shortName != item.shortName { edited.shortName = item.shortName }
+                } else if !stored.isDeleted, mode == .refresh {
+                    var school = edited
+                    (school.name, school.shortName) = (item.name, item.shortName)
+                    if Self.keepWritten(stored: stored, into: &edited, school: school, follows: []) { count.kept += 1 }
+                }
                 if edited != stored {
                     plan.subjects.append(edited)
                     count.changed += 1
@@ -472,6 +515,12 @@ public enum SchoolSyncPlanner {
 
         /// Days before this are never removed or shortened by a refresh: `today`, else the start of a feed's window.
         var frozenBefore: LocalDate? { today ?? current.timetable?.range?.start }
+
+        /// `false` for an item that ends (or falls) before `border`: on a refresh it lies in the frozen past.
+        static func upcoming(_ end: LocalDate?, _ border: LocalDate?) -> Bool {
+            guard let border, let end else { return true }
+            return end >= border
+        }
 
         /// The school's new dates for a lesson with the past frozen both ways: the days before `frozenBefore` stay exactly as the
         /// stored lesson had them, the days from then on follow the school.
@@ -532,6 +581,19 @@ public enum SchoolSyncPlanner {
             return candidate
         }
 
+        /// The generation of lesson `external` that runs on `date` (a change of a past day belongs to the lesson of that day), else
+        /// the newest one.
+        func lessonID(_ external: String, on date: LocalDate, in known: [Lesson.ID: Lesson]) -> Lesson.ID {
+            var key = external
+            var candidate: Lesson.ID = id("lesson", key)
+            while let lesson = known[candidate] {
+                guard case .range(let range) = lesson.validity, !range.contains(date) else { return candidate }
+                key += "|again"
+                candidate = id("lesson", key)
+            }
+            return lessonID(external, revive: false, in: known)
+        }
+
         var knownLessons: [Lesson.ID: Lesson] {
             var known = Dictionary(database.lessons.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             for lesson in plan.lessons { known[lesson.id] = lesson }
@@ -575,17 +637,15 @@ public enum SchoolSyncPlanner {
             let live = liveSubjects
             let stored = knownLessons
             let gapped = gaps(stored)
-            // On a refresh a lesson that lies wholly before today is not read at all: the past is frozen, so it neither adds those
-            // days nor rewrites a lesson that has none (that one leaves like any removed lesson).
+            // On a refresh a lesson that lies wholly before today takes no part, on both sides: the past is frozen, so it is
+            // neither added, rewritten nor removed (and gives its notes to nobody). One the school moves into the future now is read.
             let border = mode == .refresh ? frozenBefore : nil
-            let readable = current.timetable.map { timetable in
-                SchoolPart(items: timetable.lessons.filter { lesson in
-                    guard let border, let range = lesson.validity else { return true }
-                    return range.end >= border
-                })
+            let readable = current.timetable.map { SchoolPart(items: $0.lessons.filter { Self.upcoming($0.validity?.end, border) }) }
+            let read = Set(readable?.items.map(\.externalID) ?? [])
+            let before = previous?.timetable.map { timetable in
+                SchoolPart(items: timetable.lessons.filter { Self.upcoming($0.validity?.end, border) || read.contains($0.externalID) })
             }
-            let result = merge(idKind: "lesson", previous: previous?.timetable.map { SchoolPart(items: $0.lessons) },
-                               current: readable, externalID: \.externalID,
+            let result = merge(idKind: "lesson", previous: before, current: readable, externalID: \.externalID,
                                date: { _ in nil }, stored: database.lessons, make: { item, _ in
                 let subjectID: Subject.ID = id("subject", item.subjectID)
                 guard live.contains(subjectID), let slot = slot(item) else { return nil }
@@ -608,7 +668,9 @@ public enum SchoolSyncPlanner {
                 if old.map({ $0.building != new.building }) ?? true { lesson.building = new.building }
                 if old.map({ $0.teacher != new.teacher }) ?? true { lesson.teacher = new.teacher }
                 if old.map({ $0.lessonType != new.lessonType }) ?? true { lesson.lessonType = new.lessonType }
-            }, resolve: { external, revive in lessonID(external, revive: revive, in: stored, force: gapped.external.contains(external)) })
+            }, resolve: { external, revive in lessonID(external, revive: revive, in: stored, force: gapped.external.contains(external)) },
+                               departed: previous?.departed?.lessons ?? [],
+                               follows: ["validity"])   // without a record: dates follow the school (the frozen-past rules keep the past)
             var count = result.count
             var upserts = result.upserts, deletes: [Lesson.ID] = []
             for ending in gapped.endings where !upserts.contains(where: { $0.id == ending.id }) {
@@ -674,12 +736,38 @@ public enum SchoolSyncPlanner {
         // MARK: Changes
 
         mutating func changes() {
-            guard let currentPart = current.changes else { return }
+            guard var currentPart = current.changes else { return }
             let known = knownLessons
             let liveLessons = Set(database.lessons.filter { !$0.isDeleted }.map(\.id)).union(plan.lessons.map(\.id))
                 .subtracting(plan.deletedLessons)
             let live = liveSubjects
-            let ours = Set(((previous?.changes?.items ?? []) + currentPart.items).map { id("change", $0.externalID) as ScheduleOverride.ID })
+            let border = mode == .refresh ? frozenBefore : nil
+            let storedByID = Dictionary(database.overrides.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            let all = (previous?.changes?.items ?? []) + currentPart.items
+            var dateOf: [String: LocalDate] = [:]
+            for item in all { dateOf[item.externalID] = item.date }   // the answer's date wins
+            /// The entity of a school change. One the school moved away from a day now past is a new one (`…|again`): the past
+            /// day keeps its own, frozen.
+            func changeID(_ external: String) -> ScheduleOverride.ID {
+                var key = external
+                var candidate: ScheduleOverride.ID = id("change", key)
+                while let border, let date = dateOf[external], let stored = storedByID[candidate], stored.date < border, stored.date != date {
+                    key += "|again"
+                    candidate = id("change", key)
+                }
+                return candidate
+            }
+            // Every generation of a school change is the school's, never the user's own.
+            var ours = Set<ScheduleOverride.ID>()
+            for item in all {
+                var key = item.externalID
+                while true {
+                    let candidate: ScheduleOverride.ID = id("change", key)
+                    ours.insert(candidate)
+                    guard storedByID[candidate] != nil else { break }
+                    key += "|again"
+                }
+            }
             var handLessons = Set<String>(), handDays = Set<LocalDate>()
             // Removed own changes ("date|lesson", "date|" for a day) → when each one lived (created … deleted).
             var removed: [String: [ClosedRange<HLCTimestamp>]] = [:]
@@ -699,16 +787,15 @@ public enum SchoolSyncPlanner {
                     handLessons.insert(key)
                 }
             }
-            let storedByID = Dictionary(database.overrides.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             // A school change tombstoned while an own change was on its lesson and day (this sync removed it) comes back once that
-            // own change is gone: merged as new. One the user deleted before or after stays deleted.
+            // own change is gone: merged as new, also on a past day. One the user deleted before or after stays deleted.
             func freed(_ item: SchoolChange) -> Bool {
-                guard let stored = storedByID[id("change", item.externalID)], stored.isDeleted else { return false }
-                let keys = ["\(item.date)|"] + (item.lessonID.map { ["\(item.date)|\(self.lessonID($0, revive: false, in: known))"] } ?? [])
+                guard let stored = storedByID[changeID(item.externalID)], stored.isDeleted else { return false }
+                let keys = ["\(item.date)|"] + (item.lessonID.map { ["\(item.date)|\(self.lessonID($0, on: item.date, in: known))"] } ?? [])
                 return keys.contains { removed[$0]?.contains { $0.contains(stored.meta.updatedAt) } ?? false }
             }
             func change(_ item: SchoolChange) -> OverrideChange? {
-                let lessonID = item.lessonID.map { self.lessonID($0, revive: false, in: known) }
+                let lessonID = item.lessonID.map { self.lessonID($0, on: item.date, in: known) }
                 let subjectID = item.subjectID.map { id("subject", $0) as Subject.ID }
                 if let subjectID, !live.contains(subjectID) { return nil }
                 switch item.kind {
@@ -730,27 +817,37 @@ public enum SchoolSyncPlanner {
             }
             func blocked(_ item: SchoolChange) -> Bool {
                 handDays.contains(item.date) || (item.lessonID.map { lesson in
-                    handLessons.contains("\(item.date)|\(self.lessonID(lesson, revive: false, in: known))") } ?? false)
+                    handLessons.contains("\(item.date)|\(self.lessonID(lesson, on: item.date, in: known))") } ?? false)
             }
+            // On a refresh a change dated before today that is already in the database on that day (seen before, here or on another
+            // device) is left exactly as it is: never rewritten, brought back (unless freed) or removed. One never seen there is added
+            // late, so the history stays complete (one the school moved there from a coming day moves with it). Of the last answer,
+            // only changes the answer still reads (or from today on) may go.
+            currentPart.items.removeAll { item in
+                !Self.upcoming(item.date, border) && storedByID[changeID(item.externalID)]?.date == item.date && !freed(item)
+            }
+            let read = Set(currentPart.items.map(\.externalID))
             let kept = currentPart.items.filter { !blocked($0) && change($0) != nil }
             let freedIDs = Set(kept.filter(freed).map(\.externalID))
             let before = previous?.changes.map { part in
-                SchoolPart(items: part.items.filter { !freedIDs.contains($0.externalID) }, range: part.range, dates: part.dates)
+                SchoolPart(items: part.items.filter { !freedIDs.contains($0.externalID) && (Self.upcoming($0.date, border) || read.contains($0.externalID)) },
+                           range: part.range, dates: part.dates)
             }
             let result = merge(idKind: "change", previous: before, current: SchoolPart(items: kept, range: currentPart.range, dates: currentPart.dates),
                                externalID: \.externalID, date: \.date, stored: database.overrides, make: { item, _ in
-                ScheduleOverride(id: id("change", item.externalID), meta: .created(at: .zero), timetableID: timetableID, date: item.date,
+                ScheduleOverride(id: changeID(item.externalID), meta: .created(at: .zero), timetableID: timetableID, date: item.date,
                                  change: change(item)!)
             }, update: { old, new, override in
                 if old != new, let made = change(new) { override.date = new.date; override.change = made }
-            })
+            }, resolve: { external, _ in changeID(external) }, departed: previous?.departed?.changes ?? [])
             var count = result.count, deletes = result.deletes
             // Also a school change that is still in the answer gives way to an own one (another device may have written it after
-            // the own change was made, or the own change is newer than this device's last answer).
-            for item in currentPart.items where blocked(item) {
-                let changeID: ScheduleOverride.ID = id("change", item.externalID)
-                guard storedByID[changeID]?.isDeleted == false, !deletes.contains(changeID) else { continue }
-                deletes.append(changeID)
+            // the own change was made, or the own change is newer than this device's last answer). Not on a past day: there
+            // nothing is removed (both stay; the resolver replays them in order).
+            for item in currentPart.items where blocked(item) && Self.upcoming(item.date, border) {
+                let entity = changeID(item.externalID)
+                guard storedByID[entity]?.isDeleted == false, !deletes.contains(entity) else { continue }
+                deletes.append(entity)
                 count.removed += 1
             }
             plan.counts[.changes] = count
@@ -775,7 +872,7 @@ public enum SchoolSyncPlanner {
                 return touched(stored, as: Grade(id: stored.id, meta: stored.meta, timetableID: stored.timetableID, subjectID: stored.subjectID,
                                                  title: item.title, valueHundredths: item.valueHundredths,
                                                  weightHundredths: item.weightHundredths, date: item.date))
-            })
+            }, departed: previous?.departed?.grades ?? [])
             plan.counts[.grades] = result.count
             plan.grades = result.upserts.filter { live.contains($0.subjectID) }
             plan.deletedGrades = result.deletes
@@ -830,7 +927,7 @@ public enum SchoolSyncPlanner {
                 task.timetableID = timetableID
                 task.subjectID = subject(item.subjectID, live)
                 return true
-            })
+            }, departed: previous?.departed?.tasks ?? [])
             plan.counts[.tasks] = result.count
             plan.tasks = result.upserts
             plan.deletedTasks = result.deletes
@@ -856,7 +953,7 @@ public enum SchoolSyncPlanner {
                 exam.timetableID = timetableID
                 exam.subjectID = subject(item.subjectID, live)
                 return true
-            })
+            }, departed: previous?.departed?.exams ?? [])
             plan.counts[.exams] = result.count
             plan.exams = result.upserts
             plan.deletedExams = result.deletes

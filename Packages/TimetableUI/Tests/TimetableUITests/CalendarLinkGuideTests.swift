@@ -27,7 +27,7 @@ struct CalendarLinkGuideTests {
     @Test func aCountryListsEachOfItsUniversitiesOnceByName() {
         #expect(found("").count == CalendarLinkGuide.all.reduce(0) { $0 + $1.universities.count })
         #expect(Set(found("")).count == found("").count)
-        for country in CalendarLinkGuide.Country.allCases {
+        for country in CalendarLinkGuide.Country.allCases where country != .ua {   // Ukraine: only the ПС-Розклад connection
             let list = CalendarLinkGuide.universities(in: country)
             #expect(!list.isEmpty && list.allSatisfy { $0.guide.country == country } && Set(list.map(\.id)).count == list.count)
         }
@@ -52,7 +52,8 @@ struct CalendarLinkGuideTests {
 
     @Test func everyGuideIsComplete() {
         #expect(Set(CalendarLinkGuide.all.map(\.id)).count == CalendarLinkGuide.all.count)
-        #expect(Set(CalendarLinkGuide.all.map(\.country)) == Set(CalendarLinkGuide.Country.allCases))
+        #expect(Set(CalendarLinkGuide.all.map(\.country)) == Set(CalendarLinkGuide.Country.allCases).subtracting([.ua]))
+        #expect(CalendarLinkGuide.universities(in: .ua).isEmpty && CalendarLinkGuide.connectors(in: .ua).count == 1)
         for guide in CalendarLinkGuide.all {
             #expect(!guide.universities.isEmpty && guide.stepKeys.count >= 2)
             if let help = guide.help { #expect(help.scheme == "https" && help.host != nil) }

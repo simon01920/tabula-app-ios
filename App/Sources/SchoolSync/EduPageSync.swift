@@ -85,8 +85,8 @@ final class EduPageSync {
         guard model.database != nil else { return "share.preview.error.apply" }
         let scope = EduPageBase.scope(school: result.school, className: result.selection.className)
         // After Delete the timetable is still there with nothing of the school in it: everything comes back (not "the user's wish").
-        let previous = connection?.scope == scope ? connection?.previous
-            : SchoolSnapshot.previousForConnecting(known: nil, current: result.snapshot, database: model.database, today: model.today)
+        let previous = SchoolSnapshot.previousForConnecting(stored: connection?.scope == scope ? connection?.previous : nil,
+                                                            current: result.snapshot, database: model.database, today: model.today)
         // Change Class: the old class's grades, homework and tests go in the same change (M2), else they come twice.
         let retiring = connection?.scope == scope ? nil : connection?.previous
         if replacing != nil {

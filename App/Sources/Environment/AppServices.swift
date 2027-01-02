@@ -34,6 +34,8 @@ final class AppServices {
     let ais: AISSync
     /// The Bakaláři connection (SCHOOL_SYNC_BAKALARI.md); seed runs keep it in memory and talk to the invented fixture school.
     let bakalari: BakalariSync
+    /// The ПС-Розклад connection (SCHOOL_SYNC_ROZKLAD.md); seed runs keep it in memory and talk to the invented fixture server.
+    let rozklad: RozkladSync
     #if TABULA_CLOUDKIT
     /// iCloud sync (Phase 6 S1); `nil` for seed runs. Only in paid builds (TABULA_CLOUDKIT, RISKS #34).
     let cloudSync: CloudSyncController?
@@ -58,18 +60,21 @@ final class AppServices {
             mais = MAISSync(model: model, store: .inMemory, wire: MAISFixtureWire(today: model.today), pause: .zero)
             ais = AISSync(model: model, store: .inMemory, wire: AISFixtureWire(today: model.today, delay: .zero))
             bakalari = BakalariSync(model: model, store: .inMemory, wire: BakalariFixtureWire(today: model.today))
+            rozklad = RozkladSync(model: model, store: .inMemory, wire: RozkladFixtureWire())
             #else
             mais = MAISSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
             ais = AISSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
             edupage = EduPageSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
             bakalari = BakalariSync(model: model, store: .inMemory, wire: BakalariURLSessionWire())
+            rozklad = RozkladSync(model: model, store: .inMemory, wire: RozkladURLSessionWire())
             #endif
         } else {
             calendarLinks = CalendarLinkSync(model: model, store: .live)
             edupage = EduPageSync(model: model, store: .live, wire: EduPageURLSessionWire())
             mais = MAISSync(model: model, store: .live, wire: EduPageURLSessionWire())   // the same bytes-only wire (S3)
             ais = AISSync(model: model, store: .live, wire: EduPageURLSessionWire())
-            bakalari = BakalariSync(model: model, store: .live, wire: BakalariURLSessionWire())   // its own GET-only wire (S4)
+            bakalari = BakalariSync(model: model, store: .live("Bakalari"), wire: BakalariURLSessionWire())   // its own GET-only wire (S4)
+            rozklad = RozkladSync(model: model, store: .live("Rozklad"), wire: RozkladURLSessionWire())   // the same, for RozkladRequest
         }
         self.reminders = reminders
         notificationDelegate = NotificationResponseDelegate { action, delivered in
