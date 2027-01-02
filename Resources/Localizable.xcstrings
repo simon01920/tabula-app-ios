@@ -17036,7 +17036,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ova škola ne objavljuje javni raspored odeljenja u sistemu Bakaláři."
+            "value" : "Ova škola ne objavljuje javni raspored odeljenja u sistemu Bakaláři. Umesto toga možete da uvezete raspored iz fotografije ili datoteke kalendara."
           }
         },
         "uk" : {
@@ -17288,7 +17288,7 @@
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odgovor škole je veći nego što Tabula prihvata."
+            "value" : "Odgovor škole je veći nego što Tabula prihvata. Umesto toga možete da uvezete raspored iz fotografije ili datoteke kalendara."
           }
         },
         "uk" : {

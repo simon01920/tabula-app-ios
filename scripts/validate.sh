@@ -153,6 +153,11 @@ if python3 -B "$REPO_ROOT/scripts/l10n-review-test.py" >"$TMP/l10n-review.log" 2
 else
   cat "$TMP/l10n-review.log"; bad "l10n-review-test"
 fi
+if python3 -B "$REPO_ROOT/scripts/l10n-srlatn-check.py" >"$TMP/l10n-srlatn.log" 2>&1; then
+  ok "sr-Latn equals the transliteration of sr"
+else
+  printf 'WARN %s\n' "sr-Latn differs from sr: run python3 scripts/l10n-srlatn-check.py (--fix rewrites, needs_review)"
+fi
 # Staleness of docs/localization/review/ is a WARNING, not a failure: a hash (SOURCE_HASH) of both catalogs + baseline
 # is compared, not file times (git checkouts reset mtimes). Regenerate: python3 scripts/l10n-review-export.py
 if python3 -B "$REPO_ROOT/scripts/l10n-review-export.py" --check >"$TMP/l10n-review-check.log" 2>&1; then
