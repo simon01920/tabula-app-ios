@@ -297,6 +297,20 @@ class AISSyncTests {
         expect(phone.sync.pending.value == null && phone.lessons.none { lesson -> (lesson.validity as? LessonValidity.Range)?.range?.end?.let { it >= phone.today } != false } && phone.grades.size == 1)
     }
 
+    /** A refresh within the timetable's 15 minutes does not read it: the open question stays, and it is no success. */
+    @Test fun aQuestionStaysWhileItsTimetableIsNotRead() {
+        val phone = Phone()
+        phone.connect()
+        val connected = phone.connection.status.lastSuccess
+        phone.special = { if (it.route.startsWith("/ais/rest/apps/rozvrh/data")) EduPageAnswer(200, body = """{"data":[]}""".toByteArray()) else null }
+        phone.refresh() shouldBe null
+        val asked = phone.sync.pending.value
+        phone.wire.requests.clear()
+        phone.refresh() shouldBe null
+        expect("data" !in phone.reads && phone.reads.isNotEmpty())
+        expect(asked is AISSync.Pending.OfTimetable && phone.sync.pending.value === asked && phone.connection.status.lastSuccess == connected)
+    }
+
     /** Bc. → Mgr., or another account: nothing is read into the old connection; connecting the new study makes a second timetable and leaves the old one. */
     @Test fun aNewStudyIsConnectedBesideTheOldOne() = runBlocking<Unit> {
         val phone = Phone()

@@ -208,6 +208,17 @@ class EduPageSyncTests {
         Phone(kit.Files(failAt = "connection.json")).connect() shouldBe "edupage.error.save"
     }
 
+    /** Add failed once: the second Add still has the name and password for "Stay signed in". */
+    @Test fun aSecondAddKeepsStaySignedIn() = runBlocking<Unit> {
+        val phone = Phone()
+        val sheet = phone.sheet(signsIn = true)
+        phone.flushes = false
+        phone.sync.connect(sheet, null) shouldBe "edupage.error.save"
+        phone.flushes = true
+        phone.sync.connect(sheet, null) shouldBe null
+        expect(phone.connection.staySignedIn && phone.store.secret("password") == "CANARY-password")
+    }
+
     // Refresh
 
     @Test fun aRefreshWritesTheDatabaseFirstAndRepeatsAfterAKill() {
@@ -339,6 +350,24 @@ class EduPageSyncTests {
             refresh(manual = false)
             logins += wire.logins
             expect(connection.autoSignInBlocked && connection.lastAttempt == (if (down == "login") now else connection.lastAttempt))
+        }
+        logins shouldBe 1
+    }
+
+    /** The saved password is refused, and then the published page fails too: the refusal is not lost, no second sign-in follows. */
+    @Test fun aRefusedSignInWithAFailingPublishedPageIsNotRepeated() {
+        Phone().connect(signsIn = true)
+        var logins = 0
+        for (round in 1..4) Phone().run {
+            isAppActive = false
+            hours(7L * round)
+            special = {
+                if (it.route == "/login/mauth") answer("""{"users":[]}""")
+                else if ("getTTViewerData" !in it.route) null else if (it.cookie == "PHPSESSID=CANARY-session-1") status(302, "/login/") else status(503)
+            }
+            refresh(manual = false)
+            logins += wire.logins
+            expect(connection.autoSignInBlocked && store.secret("password") == null)
         }
         logins shouldBe 1
     }

@@ -15,6 +15,7 @@ import sk.simondev.tabula.core.schoolsync.*
 import sk.simondev.tabula.core.support.JSONValue
 import sk.simondev.tabula.core.support.TabulaJSON
 import sk.simondev.tabula.core.theme.ColorValue
+import sk.simondev.tabula.logic.EnglishCatalog
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.Part
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.Status
 import sk.simondev.tabula.logic.schoolsync.MAISConnection.StudentPart
@@ -283,6 +284,11 @@ class MAISAppTests {
         apart.liveGrades.count { it.subjectID == algebra } shouldBe 0
         MAISSubjectChoice.initial(chosen, emptySet(), part.scope)["code:KM/ALG1/24"] shouldBe MAISSubjectChoice.New
         MAISSubjectChoice.ownSubjects(apart, own, read.snapshot.subjects, part.scope).map { it.id } shouldBe listOf(algebra)
+        // The matched subject was deleted: the page shows Add as New, and Save stores exactly that.
+        MAISSubjectChoice.shown(MAISSubjectChoice.Mine(algebra), own = database.subjects) shouldBe MAISSubjectChoice.Mine(algebra)
+        val gone = initial.mapValues { MAISSubjectChoice.shown(it.value, own = emptyList()) }
+        gone["code:KM/ALG1/24"] shouldBe MAISSubjectChoice.New
+        expect(MAISSubjectChoice.matches(gone, part.scope)["code:KM/ALG1/24"] != algebra)
 
         // A part switched off is not read: nothing of it changes.
         student(parts = setOf(Part.grades)).filtered(read.snapshot).exams shouldBe null
@@ -328,6 +334,7 @@ class MAISAppTests {
         MAISProblem.of(MAISError.Maintenance) shouldBe MAISProblem.maintenance
         MAISError.allCases.map { MAISProblem.of(it).name to MAISProblem.of(it).l10nKey } shouldBe MAISError.allCases.map { it.rawValue to it.l10nKey }
         MAISProblem.unreachable.l10nKey shouldBe "edupage.error.unreachable"
+        EnglishCatalog.missing(MAISProblem.entries.map { it.l10nKey }) shouldBe emptyList()
     }
 
     @Test fun findYourUniversityListsTheMAISUniversitiesUnderSlovakia() {

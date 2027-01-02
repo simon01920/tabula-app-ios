@@ -161,7 +161,7 @@ class EduPageConnectModel(private val sync: EduPageSync, wire: EduPageWire, val 
         run(from, then = {
             if (wait == null) emailCodeSent = steps.error == null
             else {
-                waitForConfirmation(from)   // the user taps again later; until then the app may still confirm
+                if (steps.waitsForApp) waitForConfirmation(from)   // the user taps again later; until then the app may still confirm
                 problemKey = "edupage.twoFactor.wait"
             }
         }) { wait = sendEmailCode() }

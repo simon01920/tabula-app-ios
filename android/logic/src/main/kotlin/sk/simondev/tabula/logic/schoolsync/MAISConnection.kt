@@ -38,6 +38,9 @@ data class MAISConnection(val timetable: TimetablePart? = null, val student: Stu
             if (problem == MAISProblem.unreachable && !isAppActive) null
             else copy(lastAttempt = at, problem = problem, failures = if (problem.pausesRefresh) failures else failures + 1)
 
+        /** The school answered, so the session works, but the answer is much smaller and the user is asked: no success, but an old problem and its failures go. */
+        fun asked(at: Instant): Status = copy(lastAttempt = at, failures = 0, problem = null)
+
         override fun toJSON() = jsonObject("lastSuccess" to lastSuccess, "lastAttempt" to lastAttempt, "failures" to failures, "problem" to problem)
 
         companion object : JSONDecodable<Status> {

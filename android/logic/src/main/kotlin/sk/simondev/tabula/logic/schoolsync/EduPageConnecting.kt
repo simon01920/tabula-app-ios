@@ -252,6 +252,9 @@ class EduPageConnecting(
         thrown = EduPageError.SecondFactorExpired
     }
 
+    /** The second factor can be confirmed in the EduPage app: the page waits for it, also after EduPage asked to wait before it sends an e-mail code. */
+    val waitsForApp: Boolean get() = (flow.step as? Step.SecondFactor)?.factor?.deviceNames?.isNotEmpty() == true
+
     /** "Send a Code by E-mail": null = sent (or [error]); else EduPage wants this many seconds of waiting first. */
     suspend fun sendEmailCode(): Int? {
         thrown = null

@@ -126,6 +126,18 @@ class SchoolDeleteTests {
         }
     }
 
+    /** A lesson deleted by hand while connected stays deleted on a refresh; after Delete, connecting again brings it back with the rest. */
+    @Test fun connectingAgainAfterDeleteBringsTheLessonsBack() = everySchool {
+        val byHand = connected().let { apply(TimetableManagement.deleteLessonMutation(id(physics), it), it) }
+        val refreshed = apply(DatabaseMutation.applySchoolSync(all, all, today = today), byHand)
+        refreshed.week(nextWeek) shouldBe listOf("Art", "Maths")
+        val deleted = refreshed.deleted()
+        deleted.live() shouldBe emptyList()
+        val back = deleted.connectedAgain()
+        back.week(nextWeek) shouldBe listOf("Art", "Maths", "Physics")
+        previousForConnecting(all, all, back, today) shouldBe all   // known to this phone (the usual refresh): nothing changes
+    }
+
     /** What stayed because the user changed it is not written over when the class is connected again. */
     @Test fun connectingAgainKeepsTheUsersGrades() = School("edupage").run {
         val graded = all.copy(grades = SchoolPart(listOf("a", "b").map { SchoolGrade(it, "Maths", "Test $it", 100, date = start) }))

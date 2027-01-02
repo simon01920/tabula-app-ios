@@ -269,12 +269,11 @@ class AISSync(
         }
         var updated = now.copy(weeks = now.weeks?.kept(result.weekTerm))
         var problem: AISProblem? = null
-        var asks: Pending? = null
-        // A newer answer: the unanswered question of that part is never applied over it.
+        // A newer answer: the unanswered question of that part is never applied over it. One about a timetable that was not read (its 15 minutes) stays.
         if (result.timetable != null && pendingFlow.value is Pending.OfTimetable || result.student != null && pendingFlow.value is Pending.OfStudent) pendingFlow.value = null
         if (result.timetable != null && now.timetable != null) when (applyTimetable(now.timetable, result.timetable, null, confirmed = false)) {
             CalendarLinkApply.applied -> updated = updated.copy(timetable = result.timetable.keepingUnread(now.timetable))
-            CalendarLinkApply.suspicious -> asks = Pending.OfTimetable(result.timetable, now.timetable)
+            CalendarLinkApply.suspicious -> pendingFlow.value = Pending.OfTimetable(result.timetable, now.timetable)
             CalendarLinkApply.timetableDeleted -> problem = AISProblem.timetableDeleted
             CalendarLinkApply.refused -> problem = AISProblem.refused
         }
@@ -284,18 +283,17 @@ class AISSync(
             val applied = applyInto(part.previous, current, part.into, part.matches, part.corrected, confirmed = false)
             when (applied.result) {
                 CalendarLinkApply.applied -> updated = updated.copy(student = part.copy(previous = current.keepingUnread(part.previous)).applied(applied.plan!!))
-                CalendarLinkApply.suspicious -> asks = asks ?: Pending.OfStudent(current)   // one question at a time; the next refresh asks again
+                CalendarLinkApply.suspicious -> if (pendingFlow.value == null) pendingFlow.value = Pending.OfStudent(current)   // one question at a time; the next refresh asks again
                 CalendarLinkApply.timetableDeleted, CalendarLinkApply.refused -> problem = problem ?: applied.problem
             }
         }
         if (!host.flush()) return AISProblem.refused.l10nKey   // the next refresh repeats it
-        if (asks != null) pendingFlow.value = asks
         // The switches may have changed meanwhile.
         val latest = connectionFlow.value ?: return null
         persist(
             updated.copy(
                 parts = latest.parts,
-                status = if (problem != null) now.status.failed(problem, host.now)!! else if (asks != null) now.status.copy(lastAttempt = host.now, failures = 0, problem = null) else Status(host.now),
+                status = if (problem != null) now.status.failed(problem, host.now)!! else if (pendingFlow.value != null) now.status.asked(host.now) else Status(host.now),
                 reportFields = emptyList(),
             ),
         )

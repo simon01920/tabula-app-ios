@@ -376,6 +376,25 @@ class MAISSyncTests {
         expect(phone.sync.pending.value == null && phone.grades.size == 3)
     }
 
+    /** A much smaller timetable after failures: the university answered, so the old problem and the pause go and only the question stays. */
+    @Test fun aMuchSmallerTimetableEndsTheOldProblem() {
+        val phone = Phone()
+        phone.connectTimetable()
+        val connected = phone.timetable.status.lastSuccess
+        phone.special = { throw IOException("offline") }
+        repeat(3) { phone.refresh() shouldBe "edupage.error.unreachable" }
+        // Only the exercise in two groups is left.
+        phone.special = {
+            if (!it.route.startsWith("/maisportal/report.htm")) null
+            else String(MAISFixtureWire(phone.today, delay = Duration.ZERO).send(it, 1 shl 20).body).split("BEGIN:VEVENT").let { parts ->
+                answer((listOf(parts[0]) + parts.subList(2, 4)).joinToString("BEGIN:VEVENT") + "END:VCALENDAR\r\n")
+            }
+        }
+        phone.refresh() shouldBe null
+        expect(phone.sync.pending.value is MAISSync.Pending.OfTimetable && phone.lessons == 5)
+        phone.timetable.status shouldBe MAISConnection.Status(connected, lastAttempt = phone.now)
+    }
+
     private val EduPageWireRequest.isGrades get() = route == "/student/mojePredmetyStudia.mais" && method == "GET"
 
     /** The grades page with six more subjects. */

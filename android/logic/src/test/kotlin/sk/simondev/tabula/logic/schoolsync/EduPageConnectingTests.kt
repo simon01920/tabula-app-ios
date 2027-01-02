@@ -24,6 +24,7 @@ import sk.simondev.tabula.core.model.ScheduleOverride
 import sk.simondev.tabula.core.schoolsync.*
 import sk.simondev.tabula.core.support.TabulaJSON
 import sk.simondev.tabula.core.support.JSONValue
+import sk.simondev.tabula.logic.EnglishCatalog
 import sk.simondev.tabula.logic.samples.SampleScenarios
 import sk.simondev.tabula.logic.samples.secondary
 import sk.simondev.tabula.logic.schoolsync.EduPageConnection.Problem
@@ -208,6 +209,33 @@ class EduPageConnectingTests {
         expect("%22t2fasec%22%3A%22123456%22" in String(wire.requests.last().body!!))
     }
 
+    /** EduPage asks to wait before it sends the e-mail code; the confirmation in the EduPage app still counts. Without the app there is nothing to wait for. */
+    @Test fun afterAWaitTheAppConfirmationStillCounts() = runTest {
+        for (devices in listOf("\"Phone\"", "")) {
+            var polls = 0
+            val steps = connecting(FakeWire {
+                val path = it.route
+                when {
+                    path == "/login/mauth" -> answer(users("CANARY-session-1", factor = true))
+                    "akcia=getToken" in path -> answer("""{"token":"CANARY-token-1"}""")
+                    "akcia=login" in path && polls == 0 -> answer("""{"status":"OK","need2fa":"1"}""", "PHPSESSID" to "CANARY-session-2")
+                    path == "/login/twofactor" -> answer("""<script>var props = {"deviceNames":[$devices],"email":"p***@x.example"};</script>""")
+                    "sendEmail" in path -> answer("""{"status":"wait","data":{"retryInSeconds":30}}""")
+                    "checkIfConfirmed" in path -> answer(if (++polls < 2) """{"status":"wait"}""" else """{"status":"ok","data":"CANARY-2fa-1"}""")
+                    "akcia=login" in path -> answer("""{"status":"OK"}""")
+                    else -> status(404)
+                }
+            })
+            steps.waitsForApp shouldBe false
+            steps.signIn("pupil", password)
+            steps.sendEmailCode() shouldBe 30
+            steps.waitsForApp shouldBe devices.isNotEmpty()   // still the page that waits for the app
+            if (devices.isEmpty()) continue
+            steps.waitForConfirmation()
+            expect(steps.error == null && steps.flow.step == Step.ChooseParts && !steps.waitsForApp)
+        }
+    }
+
     /** A wrong code keeps the sign-in: with the right one "Stay signed in" still works. */
     @Test fun aWrongCodeCanBeTypedAgain() = runTest {
         val wire = FakeWire {
@@ -247,14 +275,19 @@ class EduPageConnectingTests {
             job.cancelAndJoin()
             expect(silent.requests.size == sent && before.error == null && before.flow.school == null && before.login == null)
         }
-        // Waiting for the app's confirmation, the groups' weeks and the preview.
-        val (open, _) = previewed(FakeWire.published())
-        val later = listOf<suspend (EduPageConnecting) -> Unit>({ it.waitForConfirmation() }, { it.preview(monday) }, { it.readTimetable(monday) })
-        for (step in later) {
-            val copy = open.copy()
-            val job = launch { step(copy); error("not cancelled") }
-            job.cancelAndJoin()
-            expect(open.flow.step == Step.Preview && open.error == null)
+    }
+
+    /** A cut request goes on as a cancellation from every step; it is never an error on the screen. */
+    @Test fun cancellingStopsEveryStep() = runTest {
+        val flow = previewed().first.flow
+        val steps = mapOf<String, suspend (EduPageConnecting) -> Unit>(
+            "open" to { it.openSchool(monday) }, "sign in" to { it.signIn("n", password) }, "code" to { it.sendEmailCode() }, "confirm" to { it.confirm("1") },
+            "read" to { it.readTimetable(monday) }, "wait" to { it.waitForConfirmation() }, "preview" to { it.preview(monday) },
+        )
+        for ((name, step) in steps) {
+            val cut = FakeWire { throw CancellationException() }
+            val connecting = EduPageConnecting(cut, flow, pause = Duration.ZERO)
+            expect(error { step(connecting) } is CancellationException && connecting.error == null && cut.requests.size == 1, name)
         }
     }
 
@@ -399,6 +432,7 @@ class EduPageRefreshTests {
         val emptied = EduPageConnection.emptied(graded)
         expect(emptied.timetable!!.lessons.isEmpty() && emptied.changes!!.items.isEmpty() && emptied.grades!!.items.isEmpty())
         EduPageConnection.withoutSignedInParts(graded).grades!!.items shouldBe emptyList()
+        EnglishCatalog.missing(Problem.entries.map { it.l10nKey }) shouldBe emptyList()
     }
 
     @Test fun whatIsRecorded() = runTest {
@@ -499,6 +533,18 @@ class EduPageReviewTests {
         steps.signIn("pupil", password)
         wire.requests.filter { it.method == "POST" && "login" in it.route }.map { it.host } shouldBe listOf("school-b.edupage.org")
         expect(steps.flow.step == Step.ChooseParts && steps.flow.selection == null)
+    }
+
+    /** The same with a website (it is looked up first) or nonsense typed over the opened school: no password goes out. */
+    @Test fun signInWithAWebsiteTypedOverAnOpenedSchoolSendsNoPassword() = runTest {
+        val wire = FakeWire.published()
+        val steps = connecting(wire)
+        steps.openSchool(monday)
+        for (typed in listOf("www.demo-site.example", "not a school", "")) {
+            steps.flow = steps.flow.withSchoolInput(typed)
+            steps.signIn("pupil", password)
+            expect(wire.requests.none { "login" in it.route || "CANARY" in String(it.body ?: ByteArray(0)) }, typed)
+        }
     }
 
     /** A login answer for another school than the one typed is confirmed by the user before anything goes there. */

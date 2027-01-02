@@ -304,7 +304,10 @@ class AISAppTests {
         start.failed(AISProblem.unreachable, later, isAppActive = false) shouldBe null
         val once = start.failed(AISProblem.unexpectedAnswer, later)!!
         expect(!once.isPaused && once.failures == 1)
-        once.failed(AISProblem.wrongPerson, later)!!.isPaused shouldBe true
+        val wrong = once.failed(AISProblem.wrongPerson, later)!!
+        wrong.isPaused shouldBe true
+        // Signed in again, a much smaller answer: the question is asked, the old problem goes, it is no success.
+        wrong.asked(later.plusSeconds(60)) shouldBe AISConnection.Status(lastSuccess = Instant.EPOCH, lastAttempt = later.plusSeconds(60))
         AISFailure.of(AISError.UnexpectedAnswer(listOf("a"))) shouldBe AISFailure(AISProblem.unexpectedAnswer, listOf("a"))
         for (error in listOf(AISError.NotAllowed, AISError.SessionExpired, AISError.Unavailable, AISError.WeekParityNeeded, AISError.WrongPerson))
             AISFailure.of(error).problem.l10nKey shouldBe error.l10nKey

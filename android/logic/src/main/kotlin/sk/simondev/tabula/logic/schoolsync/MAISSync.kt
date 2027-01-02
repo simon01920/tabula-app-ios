@@ -258,8 +258,8 @@ class MAISSync(
             }
             CalendarLinkApply.suspicious -> {
                 pendingFlow.value = Pending.OfTimetable(result.snapshot, result.plannerPrevious)
-                persist(start.copy(status = start.status.copy(lastAttempt = host.now)))
-                start.status.problem?.l10nKey
+                persist(start.copy(status = start.status.asked(host.now)))
+                null
             }
             CalendarLinkApply.timetableDeleted -> failed(start, MAISProblem.timetableDeleted)
             CalendarLinkApply.refused -> failed(start, MAISProblem.refused)
@@ -314,7 +314,7 @@ class MAISSync(
             CalendarLinkApply.suspicious -> {
                 pendingFlow.value = Pending.OfStudent(result.snapshot)
                 // The session worked: an ended one is no problem any more (Sign In would start again and again).
-                persist(now.copy(status = now.status.copy(lastAttempt = host.now, failures = 0, problem = null)))
+                persist(now.copy(status = now.status.asked(host.now)))
                 null
             }
             CalendarLinkApply.timetableDeleted, CalendarLinkApply.refused -> failed(now, applied.problem)
