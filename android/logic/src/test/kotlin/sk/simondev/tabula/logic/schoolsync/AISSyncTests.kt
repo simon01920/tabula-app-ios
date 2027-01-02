@@ -311,6 +311,50 @@ class AISSyncTests {
         expect(asked is AISSync.Pending.OfTimetable && phone.sync.pending.value === asked && phone.connection.status.lastSuccess == connected)
     }
 
+    /** One question at a time: much smaller grades do not replace the open question about the timetable; once it is answered they ask themselves. */
+    @Test fun aGradesQuestionDoesNotReplaceATimetableQuestion() {
+        val phone = Phone()
+        fun grades(count: Int) = EduPageAnswer(200, body = (1..count).joinToString(",", "{\"znamky\":[", "]}") {
+            """{"predmetSkratka":"KI/P$it","predmetNazov":"Predmet $it","kredit":6,"kodSemesterSK":"Z","hodnotenieKod":"B","hodnotenieDatum":"${phone.today.adding(days = -5).isoString}"}"""
+        }.toByteArray())
+        phone.special = { if ("/znamky/" in it.route) grades(4) else null }
+        phone.connect() shouldBe null
+        phone.grades.size shouldBe 4
+        phone.special = { if (it.route.startsWith("/ais/rest/apps/rozvrh/data")) EduPageAnswer(200, body = """{"data":[]}""".toByteArray()) else if ("/znamky/" in it.route) grades(4) else null }
+        phone.refresh() shouldBe null
+        val asked = phone.sync.pending.value
+        expect(asked is AISSync.Pending.OfTimetable)
+        phone.special = { if ("/znamky/" in it.route) grades(1) else null }
+        phone.wire.requests.clear()
+        phone.refresh() shouldBe null   // within the timetable's 15 minutes: only grades and exams are read
+        expect("data" !in phone.reads && "ZL2026" in phone.reads && phone.sync.pending.value === asked && phone.grades.size == 4)
+        phone.sync.dismissPending()
+        phone.refresh() shouldBe null
+        expect(phone.sync.pending.value is AISSync.Pending.OfStudent && phone.grades.size == 4)
+    }
+
+    /** As iOS: the field names for the report go only with a full success, not with a question or a refused write. */
+    @Test fun theReportFieldsStayUntilARefreshSucceeds() {
+        val phone = Phone()
+        phone.connect()
+        phone.mode = Mode.unknownField
+        phone.refresh() shouldBe "ais.error.unexpectedAnswer"
+        val fields = listOf("(root).novyZoznam")
+        phone.mode = Mode.normal
+        phone.special = { if (it.route.startsWith("/ais/rest/apps/rozvrh/data")) EduPageAnswer(200, body = """{"data":[]}""".toByteArray()) else null }
+        phone.later()
+        phone.refresh() shouldBe null
+        expect(phone.sync.pending.value != null && phone.connection.reportFields == fields)
+        phone.special = { null }
+        phone.later()
+        phone.refusals = 1
+        phone.refresh() shouldBe AISProblem.refused.l10nKey
+        phone.connection.reportFields shouldBe fields
+        phone.later()
+        phone.refresh() shouldBe null
+        phone.connection.reportFields shouldBe emptyList()
+    }
+
     /** Bc. → Mgr., or another account: nothing is read into the old connection; connecting the new study makes a second timetable and leaves the old one. */
     @Test fun aNewStudyIsConnectedBesideTheOldOne() = runBlocking<Unit> {
         val phone = Phone()

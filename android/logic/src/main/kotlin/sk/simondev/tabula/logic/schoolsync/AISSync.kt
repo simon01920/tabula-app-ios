@@ -294,7 +294,7 @@ class AISSync(
             updated.copy(
                 parts = latest.parts,
                 status = if (problem != null) now.status.failed(problem, host.now)!! else if (pendingFlow.value != null) now.status.asked(host.now) else Status(host.now),
-                reportFields = emptyList(),
+                reportFields = if (problem == null && pendingFlow.value == null) emptyList() else now.reportFields,
             ),
         )
         return problem?.l10nKey
