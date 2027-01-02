@@ -107,17 +107,12 @@ public enum RozkladTimetable {
             throw Misuse.requestDoesNotMatch
         }
         let today = RozkladRequest.today(at: now)
-        var (current, leftOut) = try snapshot(request.university, selection: selection, lessons: answer, range: range, today: today, previous: stored)
-        // On a refresh the past is frozen for changes too: the planner does not freeze them, and the answer still holds last week's,
-        // so a cancellation the user removed there would come back. Dropped on both sides, past changes are neither added nor
-        // removed; a first connect writes them.
-                if stored != nil { current.changes?.items.removeAll { $0.date < today } }
-        let previous = plannerPrevious(stored, today: today)
+        let (current, leftOut) = try snapshot(request.university, selection: selection, lessons: answer, range: range, today: today, previous: stored)
         let upcoming = { (snapshot: SchoolSnapshot?) in snapshot?.timetable?.lessons.contains { ($0.validity?.end ?? today) >= today } ?? false }
-        if let stored, !upcoming(previous), !upcoming(current) {
+        if let stored, !upcoming(stored), !upcoming(current) {
             return Sync(plan: SchoolSyncPlan(), snapshot: stored, leftOut: leftOut, today: today, noLessonsInPeriod: true)
         }
-        let plan = try SchoolSyncPlanner.plan(previous: previous, current: current, database: database, timetableID: timetableID,
+        let plan = try SchoolSyncPlanner.plan(previous: stored, current: current, database: database, timetableID: timetableID,
                                               confirmed: confirmed, today: today)
         return Sync(plan: plan, snapshot: current.keepingUnread(from: stored), leftOut: leftOut, today: today, noLessonsInPeriod: false)
     }
@@ -189,16 +184,6 @@ public enum RozkladTimetable {
                                       changes: SchoolPart(items: cancels.sorted { ($0.date, $0.externalID) < ($1.date, $1.externalID) }, range: range))
         snapshot.addSubjects(previous?.subjects.filter { subject in kept.contains { $0.subjectID == subject.externalID } } ?? [])
         return (snapshot, leftOut)
-    }
-
-    /// The stored snapshot without the lessons and changes dated before `today`. The planner does not read those days on a
-    /// refresh (the past is frozen); left in `previous`, yesterday's lessons would count as removed at every refresh, and their
-    /// notes would move to a new lesson of the same subject.
-    static func plannerPrevious(_ previous: SchoolSnapshot?, today: LocalDate) -> SchoolSnapshot? {
-        guard var previous else { return nil }
-        previous.timetable?.lessons.removeAll { ($0.validity?.end ?? today) < today }
-        previous.changes?.items.removeAll { $0.date < today }
-        return previous
     }
 
     /// The kinds Ukrainian servers abbreviate (research ua.md §9), else a full word the import knows, else the server's text.

@@ -77,10 +77,10 @@ public answers of 18 servers saved on 2026-12-31. Android copies the core (§8);
 - Subgroups and electives: `RozkladTimetable.groupTexts` lists the texts; `Selection.hiddenGroups` leaves the user's other ones out.
 - **Weeks not asked for**: lessons of the stored snapshot from today on that lie outside `range` are copied into the new one, so a
   shorter request never deletes them; the planner's window rule deletes nothing outside `range` either.
-- **The planner gets the stored snapshot without lessons and changes dated before today** (internal `plannerPrevious`, used only by
-  the entry point, §4). The shared planner does not read past days on a refresh but does not filter `previous` (RISKS #176, a
-  disabled test in `PlannerPastPreviousTests`); left in, yesterday's lessons would count as removed at every refresh and pass their
-  notes to a new lesson of the same subject.
+- **The past is frozen by the shared planner**: the entry point hands it the stored snapshot as it is; lessons dated before today
+  take no part in a refresh, and a past change already stored is never rewritten, removed or brought back (SCHOOL_SYNC §2), so
+  yesterday's lessons never count as removed or pass their notes on, and a past cancellation the user removed stays removed. (Until
+  2027-01-02 this connector filtered both sides by hand, `plannerPrevious`; removed, its tests are the proof.)
 - **Group renamed or gone**: every answer names its group (`object`); another name (ignoring case) = `groupRenamed`, code -90 =
   `groupNotFound`. Nothing is written; the app asks (show the new name, or the group list) and never switches by itself. Rows
   naming two groups = `unreadable`.
@@ -101,7 +101,7 @@ public answers of 18 servers saved on 2026-12-31. Android copies the core (§8);
   Kyiv time a change to today's lesson is written, at 00:01 that lesson is past, whatever zone the phone is in.
 
 ## 4. API for the app layer
-**The app layer uses only the entry point in step 2 to plan**; `RozkladTimetable.snapshot` and `plannerPrevious` are internal, and
+**The app layer uses only the entry point in step 2 to plan**; `RozkladTimetable.snapshot` is internal, and
 `SchoolSyncPlanner.plan` is never called for this connector directly.
 1. `RozkladUniversity(address:)` (typed) → `RozkladRequest.groupList` → `RozkladGroup.list(answer:)` → `RozkladGroup.search(_:text:)`
    → `RozkladTimetable.Selection(group)`.

@@ -37,12 +37,37 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
   **stored as `current.keepingUnread(from: previous)`, never the bare answer**: a part not read (`nil`) stays as `previous` had it, and
   items of a read part dated on days it did not read stay too (with their subjects), so a deletion by the user stays and a withdrawal
   by the school is carried out at the next read that covers them. Every connector does this (calendar links in
-  `CalendarLinkConnection.succeeded`; EduPage, MAIS and AIS in their app layers).
+  `CalendarLinkConnection.succeeded`; EduPage, MAIS, AIS and Bakaláři in their app layers; ПС-Розклад in its entry point). It also
+  remembers the school's last version of items that left the answer (`departed`, bounded; see "An item that comes back" below).
+  A snapshot saved by an older app version has none and loads unchanged.
   - A field is written only when it changed at the school (previous ≠ current) or the entity is new. A colour, name, note or reminder the
     user changed stays. A value that changed at the school is written also over an older edit of the user (a student needs the new room
     or time). Known limit (decided 2027-01-01): each device keeps its own `previous`, so when device A applied a school change, the user
     edited that field afterwards, and device B refreshes later with an older `previous`, B writes the school value over the edit once;
     afterwards B's `previous` is current and the edit stays when made again. Better than a device stuck on an old room for good.
+  - **An item that comes back is not new** (decision of 2027-01-02: keep the student's changes): a subject, lesson, change, grade, task
+    or exam that is stored and live but missing from this device's `previous` answer keeps what the student changed, and a field the
+    school changed follows the school.
+    - *Remembered version* (the normal case): `keepingUnread` keeps the school's last version of every item that left the answer
+      (`SchoolSnapshot.departed`, per part). When the item returns, the planner merges against that version as if it were in
+      `previous`: a field is written exactly when the school changed it, so a room or teacher the school changed follows it, and a
+      note, own room, weight, task notes or a lesson end the student set stays. A remembered record is only this baseline: it is never
+      applied to the database, never counted, never counted towards a suspicious answer, never shown, and it brings nothing back (a
+      tombstoned item follows the rules below as if no record existed). Bounds: a record whose own date (lesson end, change, grade,
+      exam date, task due) lies more than 400 days before the lower median of the dates its part knows (answer and records) goes:
+      the snapshot carries no clock, and the median moves by one rank at most for any single item, so one date in 2100 or 1970
+      cannot make the other records go or keep itself. At most 2000 stay per part (the earliest departures go first); one back in
+      the answer is no longer remembered; a part not read moves nothing into the records. A lesson that left a window feed and
+      started before the window is remembered cut the way the planner cut it (to the day before the window), so when it returns
+      with the school's dates unchanged the cut, being the sync's, is undone. The records live only in the device-local
+      connection file, with the rest of the snapshot.
+    - *No record at all* (another device wrote the item, or the snapshot was saved before 2027-01-02 and loads with
+      `departed == nil`): the database tells per field only whether anybody wrote it since the sync made the entity
+      (`EntityMeta.clock(for:) == createdAt`). Such a field follows the school; a field written since stays, and the item counts as
+      `SchoolSyncCount.kept` (not shown yet). Remaining limit (RISKS #189): a field written since by an ordinary school change
+      cannot be told from a student's edit, so it keeps the stored school value; a lesson's dates follow the school in this case.
+    - The same rules apply to a subject the sync made in the student's own timetable (`ownSubjects`); the student's own subjects are
+      never written (the subject-matching rules). Connecting writes everything.
   - An entity is deleted only when it was in `previous`, is gone from `current`, and its part of the snapshot was read. Entities the user made
     are never touched. **The user's deletion always stays:** a tombstoned item that is in this device's `previous` was deleted by the user
     (or by another device) and never comes back because it changed at the school. Only an item that is not in `previous` and is in the
@@ -57,10 +82,25 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     plain files). The planner gets `today` (else a feed's window start) and: keeps the stored days before it when the school changes a
     lesson's dates; starts a lesson a refresh creates today at the earliest; ends a removed lesson yesterday; and when the school brings
     back a lesson it had ended, or dates that cannot join its past at the lesson's next turn (4–25 January, back from 15 February),
-    makes a new generation of it (`…|again`) and ends the old one yesterday at the latest, instead of joining across the gap. A lesson
-    wholly before today in a refresh is not read; a deleted lesson that comes back starts today.
+    makes a new generation of it (`…|again`) and ends the old one yesterday at the latest, instead of joining across the gap. A deleted
+    lesson that comes back starts today.
     Calendar feeds build runs from today on during a refresh, keep the A/B cycle once found, and get `previous` so that a run that
     continues a lesson keeps its ID (`ICSSchoolCalendar.snapshot(…, previous:)`); IDs never depend on where a window starts.
+  - **What a refresh does with the past** (the border is `today`, else the window start; connecting writes everything):
+    - *Lessons:* a lesson whose dates end before the border takes no part, on either side of the merge. In `previous`, in `current`
+      or in both, it is not added, rewritten, removed, counted, or counted towards a suspicious answer, and it gives its notes to no
+      other lesson. Only when the school now gives it dates from the border on is it read again (as a lesson that changed; without a
+      gap it stays one lesson). A lesson across the border keeps its days before it (above).
+    - *Changes* (owner decision 2027-01-02: history stays complete, and is never rewritten): a change dated before the border that
+      the database already has on that day (seen by this device or another, live or removed) is left exactly as it is: never
+      rewritten, never brought back (a past cancellation the user removed stays removed, on every device), never removed (also when
+      the school no longer lists it). One the database has never had there is added late. The one exception is the freed return
+      below. A change the school moves from a past day to another day under the same ID is a new change (`<externalID>|again`, the
+      next generation each time): the past day keeps its own, the new day gets the new one, and only that one follows the school
+      from then on. One it moves from a coming day into the past moves there (added late on the past day, gone from the coming one).
+      A change on a lesson with several generations (`…|again`) goes to the generation that runs on the change's day (a late change
+      of a past day to the old one, a coming one to the newest).
+    - *Grades, tasks and exams* have no frozen past (they are dated in the past by nature): the rules below apply on both sides alike.
   - **What the user has on a lesson the school removes** (`plan(…, today:)`, the app always passes today): a lesson that already took place
     is not deleted but ends yesterday, so its past days, its absences and its notes stay where they were. When exactly one lesson with the
     same subject, groups (`SchoolLesson.groups`) and type left and one came, the new one also gets the old one's notes and bring list.
@@ -71,9 +111,13 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     their text cleared.
   - `SchoolPart.dates` = the days inside `range` that were really read; a day without items keeps its earlier changes (holidays).
   - A subject that left the school is deleted only when nothing uses it after the plan (lessons, grades, tasks, exams, changes, absences).
-  - A change the user made wins over the school's on that lesson and day while it exists (the school's is removed, also when another
-    device wrote it); once removed, the school's comes in again (a school change tombstoned while the own one lived comes back; one
-    the user deleted before or after stays deleted).
+  - A change the user made wins over the school's on that lesson and day while it exists: on a day from the border on the school's
+    is removed (also when another device wrote it) and one not yet stored is not added; once the own change is removed, the school's
+    comes in again (a school change tombstoned while the own one lived comes back; one the user deleted before or after stays
+    deleted). On a past day nothing is removed: an own change and a school change already stored there both stay (the resolver
+    replays them in order), and a late school change is not added while an own one is on its lesson and day. The freed return also
+    happens on a past day: an own change the user removed before the day passed, refreshed only after it, brings the school's
+    change back (what a refresh on time would have done).
   - First sync (`previous == nil`) on a database that already has the entities (another device did it) updates nothing but missing ones.
     Known limit: when that device's answer is newer than the stored data, stored fields are not updated until the school changes them
     again (they cannot be told apart from the user's edits without a previous answer).

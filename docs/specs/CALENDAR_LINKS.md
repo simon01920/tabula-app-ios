@@ -63,7 +63,8 @@ file, so **every feed is treated as a window**, the safe choice:
 `window = [max(first date in the file, today), max(last date in the file, that start)]`, dates of lessons and exams after the reader's own period cut.
 
 - The past is frozen by the planner (`applySchoolSync(…, today:)`): on a refresh the runs are built from today on, a lesson that left the
-  feed ends yesterday, and a week dropped from the past changes nothing. The window's start (never before today) also keeps past exams and
+  feed ends yesterday, and a week dropped from the past changes nothing; a one-time event of last week, still in the saved snapshot,
+  is neither removed nor counted and keeps its notes (SCHOOL_SYNC §2, "What a refresh does with the past"). The window's start (never before today) also keeps past exams and
   the days before a feed that starts later.
 - `ICSSchoolCalendar.snapshot(…, previous:, database:)`: the connection's last snapshot on every refresh, so a lesson keeps its ID; the
   database only when there is no saved snapshot (reinstall, second phone), so lessons already there are recognised, not doubled; the planner gets the result's `plannerPrevious`.

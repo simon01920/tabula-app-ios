@@ -25,6 +25,9 @@ public struct SchoolSnapshot: Codable, Hashable, Sendable {
     public var grades: SchoolPart<SchoolGrade>?
     public var tasks: SchoolPart<SchoolTask>?
     public var exams: SchoolPart<SchoolExam>?
+    /// The school's last version of items that left the answer (`keepingUnread` fills it). Only a baseline for the planner when
+    /// such an item comes back: never applied, counted or shown. `nil` in snapshots saved before 2027-01-02 (the fallback then).
+    public var departed: SchoolDeparted?
 
     public init(source: String, scope: String, name: String, subjects: [SchoolSubject] = [], timetable: SchoolTimetable? = nil,
                 changes: SchoolPart<SchoolChange>? = nil, grades: SchoolPart<SchoolGrade>? = nil,
@@ -75,6 +78,7 @@ extension SchoolSnapshot {
         for index in result.subjects.indices where result.subjects[index].credits == nil {
             result.subjects[index].credits = credits[result.subjects[index].externalID]
         }
+        result.departed = SchoolDeparted(previous: previous, now: result)
         return result
     }
 
@@ -83,6 +87,60 @@ extension SchoolSnapshot {
         var known = Set(subjects.map(\.externalID))
         subjects += more.filter { known.insert($0.externalID).inserted }
     }
+}
+
+/// Per part, the school's last version of items that left the answer, newest departure last (SCHOOL_SYNC §2, "An item that comes
+/// back"). When one returns, the planner merges against it as if it were in `previous`: a field follows the school exactly when
+/// the school changed it. Bounded: a record whose own date lies more than `maxAgeDays` before the lower median of the dates its
+/// part knows goes, and at most `maxPerPart` stay (the earliest departures go first). Kept in the device-local connection file only.
+/// A lesson that left a window feed and started before the window is remembered cut like the planner cut it (to the day before
+/// the window): that end is the sync's, so it follows the school when the lesson returns.
+public struct SchoolDeparted: Codable, Hashable, Sendable {
+    public static let maxAgeDays = 400, maxPerPart = 2000
+
+    public var subjects: [SchoolSubject] = []
+    public var lessons: [SchoolLesson] = []
+    public var changes: [SchoolChange] = []
+    public var grades: [SchoolGrade] = []
+    public var tasks: [SchoolTask] = []
+    public var exams: [SchoolExam] = []
+
+    /// What `now` (the next `previous`) no longer has of `previous` and its remembered records; `nil` when nothing.
+    init?(previous: SchoolSnapshot, now: SchoolSnapshot) {
+        func remember<Item>(_ kept: [Item], _ left: [Item], _ present: [Item], _ id: (Item) -> String, _ date: (Item) -> LocalDate?) -> [Item] {
+            let here = Set(present.map(id))
+            var seen = Set<String>()
+            // The latest version of each, at its latest departure; one back in the answer is no longer remembered.
+            var list = Array((kept + left).reversed().filter { !here.contains(id($0)) && seen.insert(id($0)).inserted }.reversed())
+            // The reference is the lower median of the dates the part knows (answer and records), not the newest: one item dated
+            // 2100 or 1970 moves it by one rank at most, so it cannot make the other records go (the snapshot carries no clock).
+            let dates = (present + list).compactMap(date).sorted()
+            if !dates.isEmpty {
+                let limit = dates[(dates.count - 1) / 2].adding(days: -Self.maxAgeDays)
+                list.removeAll { date($0).map { $0 < limit } ?? false }
+            }
+            return Array(list.suffix(Self.maxPerPart))
+        }
+        let old = previous.departed
+        subjects = remember(old?.subjects ?? [], previous.subjects, now.subjects, \.externalID) { _ in nil }
+        // The planner's window rule (SchoolSyncPlanner `lessons()`): a lesson that left the window and started before it ends the
+        // day before the window; remembered so, that cut is not taken for the school's dates when the lesson comes back.
+        let window = now.timetable?.range
+        let left = (previous.timetable?.lessons ?? []).map { lesson -> SchoolLesson in
+            guard let window, let had = lesson.validity, had.start < window.start, had.end >= window.start else { return lesson }
+            var cut = lesson
+            cut.validity = LocalDateRange(start: had.start, end: window.start.adding(days: -1))
+            return cut
+        }
+        lessons = remember(old?.lessons ?? [], left, now.timetable?.lessons ?? [], \.externalID) { $0.validity?.end }
+        changes = remember(old?.changes ?? [], previous.changes?.items ?? [], now.changes?.items ?? [], \.externalID, \.date)
+        grades = remember(old?.grades ?? [], previous.grades?.items ?? [], now.grades?.items ?? [], \.externalID, \.date)
+        tasks = remember(old?.tasks ?? [], previous.tasks?.items ?? [], now.tasks?.items ?? [], \.externalID, \.due)
+        exams = remember(old?.exams ?? [], previous.exams?.items ?? [], now.exams?.items ?? [], \.externalID, \.date)
+        if self == SchoolDeparted() { return nil }
+    }
+
+    init() {}
 }
 
 /// A list that was read, and the dates it covers: `range == nil` = everything the system has. Items outside `range` that are
