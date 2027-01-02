@@ -9,15 +9,22 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.cert.CertificateException
 import java.util.concurrent.atomic.AtomicBoolean
-import javax.net.ssl.SSLHandshakeException
 import javax.net.ssl.SSLPeerUnverifiedException
 import kotlin.time.Duration
 
 /** The only place that opens a network connection; the build's privacy check refuses any other. */
 object TabulaConnection {
-    /** The system did not accept the server's certificate, or no secure connection came about. Names nothing. */
+    /** The system did not accept the server's certificate. Names nothing. */
     class NotTrusted : IOException("not trusted")
+
+    /** The certificate is the cause; a handshake that broke off (a reset, a timeout) has no such cause and is an ordinary failure. */
+    internal fun isNotTrusted(error: Throwable): Boolean =
+        generateSequence(error) { it.cause }.take(10).any { it is CertificateException || it is SSLPeerUnverifiedException }
+
+    /** The host [open] would connect to; null when that is no address. */
+    internal fun host(url: String): String? = try { URL(url).host } catch (_: IOException) { null }
 
     /**
      * An https connection without cache and device details. No cookies: they need a `CookieHandler`, and nothing installs one.
@@ -50,7 +57,7 @@ object TabulaConnection {
                 answer
             } catch (error: IOException) {
                 // A connection cut by [total] may fail in any way, also in the middle of the handshake.
-                throw if (isCut.get()) IOException("timeout") else if (error is SSLHandshakeException || error is SSLPeerUnverifiedException) NotTrusted() else error
+                throw if (isCut.get()) IOException("timeout") else if (isNotTrusted(error)) NotTrusted() else error
             } catch (error: RuntimeException) {   // Android throws some for strange servers; no message, it could name the address
                 throw if (error is CancellationException) error else IOException(error.javaClass.simpleName)
             } finally {

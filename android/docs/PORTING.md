@@ -429,11 +429,15 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
   and the scope is `<school key>|class:<class ID>` (decided for both apps 2027-01-02): the same ID under a new name stays one timetable with its groups and lesson IDs, another ID is
   always another timetable, also when that class now has the old name. The golden selections use the name as ID, so the file fits both scopes.
 - **Transport.** `BakalariWire` takes only a `BakalariRequest`, which only the builders and `following(Outcome.Redirect)` make, so nothing else can be sent (S4). `privacyCheck` refuses
-  another wire, a wire that takes an address, and Bakaláři code that reaches another transport. `BakalariClient` asks `owns` right before every request, lets Java's stricter `URI` read
-  the address too (unreadable, or another host: `Unreadable`, not sent), and follows at most two redirects, those the core's `outcome` allows.
-  `BakalariHttpsWire`: 15 s to connect and to read, 30 s in all, no redirect, no cookies, no cache, 2 MB / 4 MB; a refused certificate is `TabulaConnection.NotTrusted`.
+  another wire, a wire that takes an address, and Bakaláři code that reaches another transport. That guard is a heuristic over the source text: it knows Bakaláři code by the file name
+  (`Bakalari*`), so a file with another name that sends a Bakaláři address through `HttpsFetch`, `TabulaConnection` or an EduPage wire is not caught, nor is a wire hidden behind
+  reflection or a generic type. `BakalariClient` asks `owns` right before every request, lets Java's stricter `URI` and the
+  `URL` of the connection read the address too (unreadable, or another host: `Unreadable`, not sent), and follows at most two redirects, those the core's `outcome` allows.
+  `BakalariHttpsWire`: 15 s to connect and to read, 30 s in all, no redirect, no cookies, no cache, 2 MB / 4 MB; a refused certificate is `TabulaConnection.NotTrusted`
+  (the certificate must be in the chain of causes; a handshake that is reset or times out is `Unreachable`).
 - **Resolved addresses (S2).** Before sending, `InetAddress.getAllByName`, at most 5 s. Failed, empty or late: nothing is sent. One private, loopback, link-local, unique-local, carrier-grade
-  NAT, multicast or reserved address among the found ones, also inside `64:ff9b::/96` or a mapped IPv6 address, refuses the request.
+  NAT, multicast, 192.0.0.0/24, 198.18.0.0/15 or reserved address among the found ones, also inside `64:ff9b::/96` or a mapped IPv6 address, refuses the request; `64:ff9b:1::/48` (NAT64 for
+  local use) is always refused.
   Not covered: `HttpsURLConnection` asks for the name again (Android usually answers from its cache of a few seconds), so a name that changes its answer in between (DNS rebinding) is not
   caught; the server would still need a valid certificate for that public name. A proxy or VPN resolves on its own side. NAT64 networks with a prefix of their own are not recognised.
   A lookup cannot be stopped: after Cancel it ends by itself and holds nothing.

@@ -60,11 +60,11 @@ object BakalariClient {
         throw BakalariError.Unreadable
     }
 
-    /** Java's stricter parser sees the same https host as the core did, so the connection goes where `owns` looked. */
+    /** Java's stricter parser, and the one the connection uses, see the same https host as the core did, so the connection goes where `owns` looked. */
     internal fun isReadAlike(request: BakalariRequest): Boolean = try {
         URI(request.url).run {
             scheme.equals("https", ignoreCase = true) && host.equals(request.host, ignoreCase = true) && rawUserInfo == null && (port == -1 || port in 1..65535)
-        }
+        } && TabulaConnection.host(request.url).equals(request.host, ignoreCase = true)
     } catch (_: URISyntaxException) {
         false
     }
@@ -73,21 +73,24 @@ object BakalariClient {
     fun mayConnect(resolved: List<ByteArray>?): Boolean = !resolved.isNullOrEmpty() && resolved.all(::isPublicAddress)
 
     /**
-     * False for an address the phone must never talk to for a school: unspecified, loopback, private, carrier-grade NAT, link-local, multicast or
-     * reserved IPv4; IPv6 loopback, link-local, site-local, unique-local and multicast, and IPv4 inside IPv6 (mapped, compatible, NAT64
-     * `64:ff9b::/96`) by the IPv4 rule. [address]: 4 or 16 bytes in network order.
+     * False for an address the phone must never talk to for a school: unspecified, loopback, private, carrier-grade NAT, link-local, multicast,
+     * protocol (192.0.0.0/24), benchmarking (198.18.0.0/15) or reserved IPv4; IPv6 loopback, link-local, site-local, unique-local and multicast; IPv4
+     * inside IPv6 (mapped, compatible, NAT64 `64:ff9b::/96`) by the IPv4 rule; and NAT64 for local use (`64:ff9b:1::/48`, where the place of the IPv4 address
+     * is the network's choice) always. [address]: 4 or 16 bytes in network order.
      */
     fun isPublicAddress(address: ByteArray): Boolean {
         val bytes = address.map { it.toInt() and 0xFF }
         if (bytes.size != 4 && bytes.size != 16) return false
         val (a, b) = bytes
         if (bytes.size == 4) {
-            return !(a == 0 || a == 10 || a == 127 || a >= 224 || a == 169 && b == 254 || a == 172 && b in 16..31 || a == 192 && b == 168 || a == 100 && b in 64..127)
+            return !(a == 0 || a == 10 || a == 127 || a >= 224 || a == 169 && b == 254 || a == 172 && b in 16..31 || a == 192 && b == 168 || a == 100 && b in 64..127 ||
+                a == 192 && b == 0 && bytes[2] == 0 || a == 198 && b in 18..19)
         }
         val prefix = bytes.take(12)
         val holdsIPv4 = prefix.take(10).all { it == 0 } && (prefix[10] == 0xFF && prefix[11] == 0xFF || prefix[10] == 0 && prefix[11] == 0) ||   // also :: and ::1
             prefix == listOf(0, 0x64, 0xFF, 0x9B, 0, 0, 0, 0, 0, 0, 0, 0)
         if (holdsIPv4) return isPublicAddress(address.copyOfRange(12, 16))
+        if (bytes.take(6) == listOf(0, 0x64, 0xFF, 0x9B, 0, 1)) return false
         return !(a == 0xFF || a and 0xFE == 0xFC || a == 0xFE && b and 0x80 == 0x80)   // fe80::/10 and fec0::/10
     }
 }

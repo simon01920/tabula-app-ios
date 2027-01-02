@@ -17,16 +17,26 @@ import sk.simondev.tabula.core.expect
 import sk.simondev.tabula.core.shouldBe
 import sk.simondev.tabula.logic.network.HttpsFetch
 import sk.simondev.tabula.logic.network.TabulaConnection
+import java.io.EOFException
 import java.io.File
 import java.io.IOException
+import java.net.InetAddress
 import java.net.InetSocketAddress
+import java.net.ServerSocket
+import java.net.SocketException
+import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.security.KeyStore
+import java.security.cert.CertificateException
+import java.security.cert.CertificateExpiredException
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import javax.net.ssl.KeyManagerFactory
 import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
+import javax.net.ssl.SSLPeerUnverifiedException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -129,6 +139,21 @@ class BakalariHttpsWireTests {
         val reading = async { runCatching { wire().send(request) } }
         while (seen.size < 2) kotlinx.coroutines.delay(5)
         reading.cancelAndJoin()
+    }
+
+    /** Only a certificate makes "not trusted"; a handshake that is reset or times out is an ordinary failure. */
+    @Test fun onlyTheCertificateIsNotTrusted() {
+        fun handshake(cause: Throwable?) = SSLHandshakeException("x").apply { if (cause != null) initCause(cause) }
+        for (error in listOf(handshake(CertificateExpiredException()), handshake(IOException(CertificateException())), SSLPeerUnverifiedException("x")))
+            expect(TabulaConnection.isNotTrusted(error), error)
+        for (error in listOf(handshake(null), handshake(SocketException("reset")), handshake(EOFException()), SSLException("x"), SocketTimeoutException()))
+            expect(!TabulaConnection.isNotTrusted(error), error)
+        // A server that hangs up in the handshake.
+        ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { socket ->
+            threads.execute { runCatching { while (true) socket.accept().use { it.getInputStream().read(ByteArray(10)) } } }
+            val wire = wire(url = "https://127.0.0.1:${socket.localPort}")
+            runBlocking { runCatching { BakalariClient.send(request, wire) }.exceptionOrNull() } shouldBe BakalariError.Unreachable
+        }
     }
 
     /** The system's own certificate check: a certificate it does not know is refused before the request goes out. */
