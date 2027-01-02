@@ -6,7 +6,7 @@ import java.util.Locale
 import sk.simondev.tabula.core.support.*
 
 /**
- * Address rules shared by the connectors that read a school's own web server without sign-in (Bakaláři, Optivum): https only, a public
+ * Address rules shared by the connectors that read a school's own web server without sign-in (Bakaláři, Optivum; ПС-Розклад shares the host rules): https only, a public
  * host, a folder that no page or stored value can steer out of (SCHOOL_SYNC §5a S2, S3).
  */
 internal object SchoolAddress {

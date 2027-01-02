@@ -83,9 +83,11 @@ Names stay Swift's, including lowerCamel enum constants and static members (`Ent
 | `MutationStamper.stamp(old:new:clock:now:)` | `MutationStamper.stamp(old, new, clock, now)`; same for `delete`, `restore` |
 | errors (`BackupArchiveError.notABackup`) | subclasses of a sealed exception: `catch (e: BackupArchiveError.NotABackup)`; payloads are properties |
 | `String.compare(options: .numeric)`, `sorted { a < b }` of school names | `compareNumeric(a, b, ignoreCase)`, `compareCanonical` / `thenByCanonical` (NFC, as `String <`); `compareScalars` stays for what was ported before |
-| `SchoolSnapshot`, `SchoolSyncPlanner`, `ICSSchoolCalendar`, `CalendarLink*` | `core.schoolsync`; `EduPage*` → `core.edupage`, `MAIS*` → `core.mais`, `AiS2`, `UIS`, `AIS*` → `core.ais`, `Bakalari*` → `core.bakalari`, `Optivum*` → `core.optivum`; addresses are `String`s |
+| `SchoolSnapshot`, `SchoolSyncPlanner`, `ICSSchoolCalendar`, `CalendarLink*` | `core.schoolsync`; `EduPage*` → `core.edupage`, `MAIS*` → `core.mais`, `AiS2`, `UIS`, `AIS*` → `core.ais`, `Bakalari*` → `core.bakalari`, `Optivum*` → `core.optivum`, `Rozklad*` → `core.rozklad`; addresses are `String`s |
 | `BakalariSchool(address:)`, `BakalariPage(answer:kind:today:)`, `BakalariTimetable(permanent:)` | `BakalariSchool.of(…)`, `BakalariPage.read(…)`, `BakalariTimetable(permanent)` (throws); `WeekAnchor.week` and `Town.schoolCount` are `Long` |
 | `OptivumSchool(address:)`, `OptivumClassList(answer:)`, `OptivumClassPage(answer:)`, `OptivumTimetable(page:)`, `following(url)` | `OptivumSchool.of(…)`, `OptivumClassList.read(…)`, `OptivumClassPage.read(…)`, `OptivumTimetable(page)` (throws), `following(Outcome.Redirect)` |
+| `RozkladUniversity(address:)`, `RozkladLessons(answer:)`, `RozkladGroup.list(answer:)`, `following(url)`, `Misuse.requestDoesNotMatch` | `RozkladUniversity.of(…)`, `RozkladLessons.read(…)`, `RozkladGroup.list(answer)`, `following(Outcome.Redirect)`, `Misuse.RequestDoesNotMatch` |
+| `OnlineLessonLink.url(_:)` | `OnlineLessonLink.validated(…)`: addresses are `String`s |
 | `SchoolAddress`, `SchoolHTML` (shared by Bakaláři and Optivum) | the same in `core.schoolsync`; `SchoolURL` beside them reads an address as Foundation's `URL` and `URLComponents` do |
 | `connection.record(…)`, `pacing.didStart(…)`, `EduPageFlow` (`mutating`) | return the new value: `Recorded(connection, asksUser)`, the next `AISPacing`, `EduPageFlow.Next(flow, requests)`. `MAISTimetableFlow`, `MAISStudentFlow` and `MAISStudentAccess` are stateful classes |
 | `SchoolSyncPlanner.plan(…, into: own)`, `.applySchoolSync(…, into: own)` | `SchoolSyncPlanner.planInto(own, …)`, `applySchoolSyncInto(own, …)`: own names, because Kotlin does not ask for `into` and a call without it would mean the connection's own timetable, or `replacing` (which deletes the student's) |
@@ -462,6 +464,21 @@ screens exist). So `privacyCheck` knows only Bakaláři's wire yet; the Optivum 
   open (81, 83, 88, 90, 98) become the control characters with the same numbers, as in Foundation.
 - **Core differences:** none in results. Names are compared in NFC, as for Bakaláři. Names whose numbers are equal but written differently ("wf 1", "wf 01") are ordered by their
   characters here; Swift leaves their order open. `toString` of a page, a lesson and the timetable holds no names.
+
+### ПС-Розклад (`core.rozklad`): core only
+Public timetables of Ukrainian universities, no sign-in, no secret. SCHOOL_SYNC_ROZKLAD is the description. Not ported: transport, sync and screens. The app layer plans only through
+`RozkladTimetable.plan`, with the snapshot freshly read from the store. `privacyCheck` does not know a ПС-Розклад wire yet; it needs the same guard as Bakaláři's.
+- **Tests:** every Swift `@Test` of `TimetableCoreTests/Rozklad` under the same name, with the Swift fixtures. `RozkladGoldenTests` compares `android/golden/rozklad.json`
+  (`run.sh rozklad`) line by line: windows-1251 byte by byte, addresses, redirects, requests, links, stored values, hostile answers, and refreshes with edits around Kyiv's midnight, both
+  clock changes and the year end. `run.sh rozklad <n> <seed> <file>` makes n random answers and timetables (then `TABULA_ROZKLAD=<file>` and `--rerun`) and holds their plans whole.
+- **JSON:** `TabulaJSON.parse(marksBroken = true)`, only used here: as in Foundation, a broken number or escape spoils only its own field, not the whole answer.
+- **Core differences:** subgroup texts that compare as equal ("підгр. 1", "Підгр. 01") are ordered by their characters here; Swift on `main` leaves their order open (the change is
+  on the Optivum branch). `run.sh rozklad` already writes that order.
+- **Kept as in Swift:** a port too large to be a number is read as no port (Bakaláři and Optivum refuse it).
+
+### The online link of a lesson (`Lesson.link`, DOMAIN_MODEL §3.5)
+Stored, merged, backed up and written by the sync as on iOS; the lesson editor keeps it, share links never carry it. `school.json` has the scenarios "Link …" and "Random links …". No screen
+shows it yet: the lesson detail needs the row "Online Lesson" with `OnlineLessonLink.host`, which opens `OnlineLessonLink.validated` on a tap.
 
 ## Grades and revision
 - The `chart.bar` symbol is Lucide's three plain bars, not outlined ones like Apple's. "Plan Revision": the "Add N Sessions" button
