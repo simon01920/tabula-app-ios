@@ -189343,6 +189343,2148 @@
         }
       }
     },
+    "skolaonline.beta.notice" : {
+      "comment" : "Škola OnLine: shown wherever the connection is offered or set up. Keep the meaning: built from the vendor's public API description, never tested with a real account, may stop working.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beta: vychází z veřejného popisu rozhraní systému Škola OnLine a zatím nebylo vyzkoušeno se skutečným účtem. Pokud výrobce změní přihlašování, může kdykoli přestat fungovat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beta: auf Grundlage der öffentlichen Beschreibung der Škola-OnLine-Schnittstelle gebaut und noch nicht mit einem echten Konto getestet. Es kann jederzeit aufhören zu funktionieren, wenn der Hersteller die Anmeldung ändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta: built from the public description of the Škola OnLine interface and not yet tested with a real account. It may stop working at any time if the vendor changes its sign-in."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bêta : conçu à partir de la description publique de l’interface de Škola OnLine et pas encore testé avec un vrai compte. Cela peut cesser de fonctionner à tout moment si l’éditeur modifie sa connexion."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beta: a Škola OnLine felületének nyilvános leírása alapján készült, és valódi fiókkal még nem próbálták ki. Bármikor leállhat, ha a gyártó megváltoztatja a bejelentkezést."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ベータ版：Škola OnLine のインターフェースの公開説明をもとに作成しており、実際のアカウントではまだテストされていません。提供元がサインイン方法を変更すると、いつでも動作しなくなる可能性があります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beta: opracowane na podstawie publicznego opisu interfejsu Škola OnLine i jeszcze nieprzetestowane z prawdziwym kontem. Może w każdej chwili przestać działać, jeśli producent zmieni logowanie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beta: realizat pe baza descrierii publice a interfeței Škola OnLine și încă netestat cu un cont real. Poate înceta să funcționeze oricând, dacă producătorul schimbă autentificarea."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beta: vychádza z verejného popisu rozhrania systému Škola OnLine a zatiaľ nebolo vyskúšané so skutočným účtom. Ak výrobca zmení prihlasovanie, môže kedykoľvek prestať fungovať."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Бета: направљено на основу јавног описа интерфејса Škola OnLine и још није испробано са правим налогом. Може у било ком тренутку да престане да ради ако произвођач промени пријављивање."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beta: napravljeno na osnovu javnog opisa interfejsa Škola OnLine i još nije isprobano sa pravim nalogom. Može u bilo kom trenutku da prestane da radi ako proizvođač promeni prijavljivanje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Бета: створено за публічним описом інтерфейсу Škola OnLine і ще не перевірено зі справжнім обліковим записом. Може будь-коли перестати працювати, якщо виробник змінить вхід."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "测试版：根据 Škola OnLine 接口的公开说明构建，尚未使用真实账户测试。如果供应商更改登录方式，它可能随时停止工作。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.clientRejected" : {
+      "comment" : "Škola OnLine error: the server refused the app itself (the vendor changed its sign-in). The connection is a Beta.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine už aplikaci Tabula nedovoluje přihlásit se. Nic se nezměnilo. Toto propojení ve verzi Beta možná přestalo fungovat; rozvrh můžete místo toho importovat z fotky."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine lässt Tabula nicht mehr anmelden. Es wurde nichts geändert. Diese Beta-Verbindung funktioniert möglicherweise nicht mehr; du kannst den Stundenplan stattdessen aus einem Foto importieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Škola OnLine no longer lets Tabula sign in. Nothing was changed. This Beta connection may have stopped working; you can import the timetable from a photo instead."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine ne permet plus à Tabula de se connecter. Rien n’a été modifié. Cette connexion bêta a peut-être cessé de fonctionner ; vous pouvez importer l’emploi du temps à partir d’une photo."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Škola OnLine már nem engedi, hogy a Tabula bejelentkezzen. Semmi sem változott. Lehet, hogy ez a Beta kapcsolat már nem működik; helyette fotóról is importálhatod az órarendet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine は Tabula のサインインを受け付けなくなりました。何も変更されていません。このベータ版の連携は動作しなくなった可能性があります。代わりに写真から時間割を読み込めます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nie pozwala już aplikacji Tabula się logować. Nic nie zostało zmienione. To połączenie w wersji Beta mogło przestać działać; zamiast tego możesz zaimportować plan lekcji ze zdjęcia."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nu mai permite aplicației Tabula să se autentifice. Nu s-a schimbat nimic. Este posibil ca această conexiune Beta să nu mai funcționeze; în schimb poți importa orarul dintr-o fotografie."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine už aplikácii Tabula nedovoľuje prihlásiť sa. Nič sa nezmenilo. Toto prepojenie vo verzii Beta možno prestalo fungovať; rozvrh môžete namiesto toho importovať z fotky."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine више не дозвољава да се Tabula пријави. Ништа није промењено. Ова бета веза је можда престала да ради; распоред уместо тога можете да увезете са фотографије."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine više ne dozvoljava da se Tabula prijavi. Ništa nije promenjeno. Ova beta veza je možda prestala da radi; raspored umesto toga možete da uvezete sa fotografije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine більше не дозволяє Tabula входити. Нічого не змінено. Можливо, це бета-з’єднання перестало працювати; натомість розклад можна імпортувати з фото."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine 已不再允许 Tabula 登录。未做任何更改。此测试版连接可能已无法使用；你可以改为从照片导入课表。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.forbidden" : {
+      "comment" : "Škola OnLine error: HTTP 403, e.g. the school turned the timetable module off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaše škola nebo váš účet nedovoluje rozvrh takto číst. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Schule oder dein Konto erlaubt nicht, den Stundenplan so zu lesen. Es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your school or your account does not allow the timetable to be read this way. Nothing was changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre école ou votre compte ne permet pas de lire l’emploi du temps de cette façon. Rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskolád vagy a fiókod nem engedi, hogy az órarendet így olvassuk. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校またはアカウントの設定により、この方法では時間割を読み取れません。何も変更されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Twoja szkoła lub Twoje konto nie pozwala na odczyt planu lekcji w ten sposób. Nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala sau contul tău nu permite citirea orarului în acest fel. Nu s-a schimbat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaša škola alebo váš účet nedovoľuje rozvrh takto čítať. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваша школа или ваш налог не дозвољава да се распоред чита на овај начин. Ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vaša škola ili vaš nalog ne dozvoljava da se raspored čita na ovaj način. Ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ваша школа або ваш обліковий запис не дозволяє так читати розклад. Нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的学校或账户不允许以这种方式读取课表。未做任何更改。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.moved" : {
+      "comment" : "Škola OnLine error: a redirect to another server or page, which the app never follows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine odkázala aplikaci Tabula na jinou adresu, kam Tabula nepokračuje. Nic se nezměnilo; zkuste to prosím později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine hat Tabula an eine andere Adresse geschickt, der Tabula nicht folgt. Es wurde nichts geändert; versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Škola OnLine sent Tabula to another address, which Tabula does not follow. Nothing was changed; try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine a renvoyé Tabula vers une autre adresse, que Tabula ne suit pas. Rien n’a été modifié ; réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Škola OnLine más címre küldte a Tabulát, ahová a Tabula nem megy tovább. Semmi sem változott; próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine が別のアドレスに転送しましたが、Tabula は転送先には進みません。何も変更されていません。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine skierowała aplikację Tabula pod inny adres, pod który Tabula nie przechodzi. Nic nie zostało zmienione; spróbuj ponownie później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine a trimis Tabula la o altă adresă, pe care Tabula nu o urmează. Nu s-a schimbat nimic; încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine odkázala aplikáciu Tabula na inú adresu, kam Tabula nepokračuje. Nič sa nezmenilo; skúste to neskôr znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine је упутила Tabula на другу адресу, коју Tabula не прати. Ништа није промењено; покушајте поново касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine je uputila Tabula na drugu adresu, koju Tabula ne prati. Ništa nije promenjeno; pokušajte ponovo kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine перенаправила Tabula на іншу адресу, за якою Tabula не переходить. Нічого не змінено; спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine 将 Tabula 转到了另一个地址，Tabula 不会跟随。未做任何更改；请稍后再试。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.notFound" : {
+      "comment" : "Škola OnLine error: HTTP 404, the vendor changed its interface.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine na této adrese už neodpovídá. Nic se nezměnilo; aplikace Tabula možná potřebuje aktualizaci."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine antwortet unter dieser Adresse nicht mehr. Es wurde nichts geändert; Tabula braucht eventuell ein Update."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Škola OnLine no longer answers at this address. Nothing was changed; Tabula may need an update."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine ne répond plus à cette adresse. Rien n’a été modifié ; Tabula a peut-être besoin d’une mise à jour."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Škola OnLine ezen a címen már nem válaszol. Semmi sem változott; lehet, hogy a Tabulát frissíteni kell."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine はこのアドレスで応答しなくなりました。何も変更されていません。Tabula のアップデートが必要な可能性があります。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nie odpowiada już pod tym adresem. Nic nie zostało zmienione; Tabula może wymagać aktualizacji."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nu mai răspunde la această adresă. Nu s-a schimbat nimic; Tabula poate avea nevoie de o actualizare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine na tejto adrese už neodpovedá. Nič sa nezmenilo; aplikácia Tabula možno potrebuje aktualizáciu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine више не одговара на овој адреси. Ништа није промењено; Tabula можда треба да се ажурира."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine više ne odgovara na ovoj adresi. Ništa nije promenjeno; Tabula možda treba da se ažurira."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine більше не відповідає за цією адресою. Нічого не змінено; можливо, Tabula потребує оновлення."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine 在此地址已不再响应。未做任何更改；Tabula 可能需要更新。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.notPupil" : {
+      "comment" : "Škola OnLine error: a teacher's or staff account, or a parent account without children.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "K tomuto účtu nepatří žádný žák, jehož rozvrh by Tabula mohla číst. Přihlaste se účtem žáka nebo rodiče."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zu diesem Konto gehört kein Schüler, dessen Stundenplan Tabula lesen kann. Melde dich mit einem Schüler- oder Elternkonto an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This account has no pupil whose timetable Tabula can read. Sign in with a pupil’s or a parent’s account."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce compte n’a aucun élève dont Tabula peut lire l’emploi du temps. Connectez-vous avec le compte d’un élève ou d’un parent."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ehhez a fiókhoz nem tartozik olyan tanuló, akinek az órarendjét a Tabula olvasni tudná. Jelentkezz be tanulói vagy szülői fiókkal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このアカウントには、Tabula が時間割を読み取れる生徒がいません。生徒または保護者のアカウントでサインインしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To konto nie ma ucznia, którego plan lekcji Tabula mogłaby odczytać. Zaloguj się na konto ucznia lub rodzica."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acest cont nu are niciun elev al cărui orar să-l poată citi Tabula. Autentifică-te cu contul unui elev sau al unui părinte."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "K tomuto účtu nepatrí žiadny žiak, ktorého rozvrh by Tabula mohla čítať. Prihláste sa účtom žiaka alebo rodiča."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овај налог нема ученика чији распоред Tabula може да прочита. Пријавите се налогом ученика или родитеља."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovaj nalog nema učenika čiji raspored Tabula može da pročita. Prijavite se nalogom učenika ili roditelja."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У цьому обліковому записі немає учня, чий розклад Tabula може прочитати. Увійдіть з обліковим записом учня або батьків."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此账户中没有 Tabula 能读取课表的学生。请使用学生或家长的账户登录。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.signInAgain" : {
+      "comment" : "Škola OnLine error: the saved sign-in ended and Tabula will not sign in again by itself.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine vás odhlásila. Přihlaste se znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du wurdest von Škola OnLine abgemeldet. Melde dich erneut an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You were signed out of Škola OnLine. Sign in again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous avez été déconnecté de Škola OnLine. Reconnectez-vous."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kijelentkeztél a Škola OnLine-ból. Jelentkezz be újra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine からサインアウトされました。もう一度サインインしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wylogowano Cię ze Škola OnLine. Zaloguj się ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ai fost deconectat de la Škola OnLine. Autentifică-te din nou."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine vás odhlásila. Prihláste sa znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Одјављени сте са Škola OnLine. Пријавите се поново."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odjavljeni ste sa Škola OnLine. Prijavite se ponovo."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ви вийшли зі Škola OnLine. Увійдіть знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你已退出 Škola OnLine。请重新登录。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.tooLarge" : {
+      "comment" : "Škola OnLine error: the answer is over the size or row limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpověď systému Škola OnLine je příliš velká na přečtení. Nic se nezměnilo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Antwort von Škola OnLine ist zu groß zum Lesen. Es wurde nichts geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The answer from Škola OnLine is too large to read. Nothing was changed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La réponse de Škola OnLine est trop volumineuse pour être lue. Rien n’a été modifié."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Škola OnLine válasza túl nagy ahhoz, hogy beolvassuk. Semmi sem változott."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine からの応答が大きすぎて読み取れません。何も変更されていません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpowiedź ze Škola OnLine jest zbyt duża, aby ją odczytać. Nic nie zostało zmienione."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Răspunsul de la Škola OnLine este prea mare pentru a fi citit. Nu s-a schimbat nimic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpoveď systému Škola OnLine je príliš veľká na prečítanie. Nič sa nezmenilo."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Одговор од Škola OnLine је превелик да би се прочитао. Ништа није промењено."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odgovor od Škola OnLine je prevelik da bi se pročitao. Ništa nije promenjeno."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відповідь Škola OnLine завелика для читання. Нічого не змінено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine 的响应过大，无法读取。未做任何更改。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.unreachable" : {
+      "comment" : "Škola OnLine error: offline, a timeout, a server error or too many requests.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine neodpověděla. Zkontrolujte připojení a zkuste to později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine hat nicht geantwortet. Prüfe deine Verbindung und versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Škola OnLine did not answer. Check your connection and try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine n’a pas répondu. Vérifiez votre connexion et réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Škola OnLine nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine から応答がありません。接続を確認して、しばらくしてからもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nie odpowiedziała. Sprawdź połączenie i spróbuj ponownie później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nu a răspuns. Verifică conexiunea și încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine neodpovedala. Skontrolujte pripojenie a skúste to neskôr znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine није одговорила. Проверите везу и покушајте поново касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nije odgovorila. Proverite vezu i pokušajte ponovo kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine не відповіла. Перевірте з’єднання і спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine 没有响应。请检查网络连接，稍后再试。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.unreadable" : {
+      "comment" : "Škola OnLine error: the answer is an error object, a web page, cut off or in a changed format.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpověď systému Škola OnLine se nepodařilo přečíst. Nic se nezměnilo; zkuste to prosím později."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula konnte die Antwort von Škola OnLine nicht lesen. Es wurde nichts geändert; versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula could not read the answer from Škola OnLine. Nothing was changed; try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’a pas pu lire la réponse de Škola OnLine. Rien n’a été modifié ; réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem tudta beolvasni a Škola OnLine válaszát. Semmi sem változott; próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine からの応答を読み取れませんでした。何も変更されていません。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie udało się odczytać odpowiedzi ze Škola OnLine. Nic nie zostało zmienione; spróbuj ponownie później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu a putut citi răspunsul de la Škola OnLine. Nu s-a schimbat nimic; încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpoveď systému Škola OnLine sa nepodarilo prečítať. Nič sa nezmenilo; skúste to neskôr znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није успела да прочита одговор од Škola OnLine. Ништа није промењено; покушајте поново касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije uspela da pročita odgovor od Škola OnLine. Ništa nije promenjeno; pokušajte ponovo kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не вдалося прочитати відповідь Škola OnLine. Нічого не змінено; спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 无法读取 Škola OnLine 的响应。未做任何更改；请稍后再试。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.wrongPassword" : {
+      "comment" : "Škola OnLine (Czech school system) sign-in error: the user name or password was refused.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine toto jméno nebo heslo nepřijala."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine hat diesen Namen oder dieses Passwort nicht angenommen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Škola OnLine did not accept this name or password."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine n’a pas accepté ce nom ou ce mot de passe."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Škola OnLine nem fogadta el ezt a nevet vagy jelszót."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine はこの名前またはパスワードを受け付けませんでした。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nie przyjęła tej nazwy użytkownika lub hasła."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nu a acceptat acest nume sau această parolă."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine toto meno alebo heslo neprijala."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine није прихватила ово име или лозинку."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine nije prihvatila ovo ime ili lozinku."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine не прийняла це ім’я або пароль."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola OnLine 未接受此用户名或密码。"
+          }
+        }
+      }
+    },
+    "skolaonline.error.wrongPupil" : {
+      "comment" : "Škola OnLine error: the signed-in account does not reach the pupil chosen earlier (e.g. another account signed in).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dříve vybraný žák už k tomuto účtu nepatří. Nic se nezměnilo; vyberte žáka znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der zuvor gewählte Schüler gehört nicht mehr zu diesem Konto. Es wurde nichts geändert; wähle den Schüler erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pupil chosen before is no longer on this account. Nothing was changed; choose the pupil again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’élève choisi auparavant ne figure plus sur ce compte. Rien n’a été modifié ; choisissez de nouveau l’élève."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A korábban kiválasztott tanuló már nem tartozik ehhez a fiókhoz. Semmi sem változott; válaszd ki újra a tanulót."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "以前に選んだ生徒はこのアカウントにもういません。何も変更されていません。もう一度生徒を選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wybranego wcześniej ucznia nie ma już na tym koncie. Nic nie zostało zmienione; wybierz ucznia ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elevul ales anterior nu mai este în acest cont. Nu s-a schimbat nimic; alege din nou elevul."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predtým vybraný žiak už k tomuto účtu nepatrí. Nič sa nezmenilo; vyberte žiaka znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Раније изабрани ученик више није на овом налогу. Ништа није промењено; поново изаберите ученика."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ranije izabrani učenik više nije na ovom nalogu. Ništa nije promenjeno; ponovo izaberite učenika."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Раніше вибраного учня більше немає в цьому обліковому записі. Нічого не змінено; виберіть учня знову."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "之前选择的学生已不在此账户中。未做任何更改；请重新选择学生。"
+          }
+        }
+      }
+    },
+    "skolaonline.notAffiliated" : {
+      "comment" : "Škola OnLine: one-line note that the app is independent of the vendor. Keep the company name and \"Škola OnLine\" exactly.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nijak nesouvisí se společností BAKALÁŘI software s.r.o. ani se systémem Škola OnLine."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula steht in keiner Verbindung zu BAKALÁŘI software s.r.o. oder Škola OnLine."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula is not affiliated with BAKALÁŘI software s.r.o. or Škola OnLine."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’est pas affiliée à BAKALÁŘI software s.r.o. ni à Škola OnLine."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem áll kapcsolatban a BAKALÁŘI software s.r.o. céggel és a Škola OnLine rendszerrel."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は BAKALÁŘI software s.r.o. および Škola OnLine とは無関係です。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie jest powiązana z BAKALÁŘI software s.r.o. ani ze Škola OnLine."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu este afiliată cu BAKALÁŘI software s.r.o. sau cu Škola OnLine."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nijako nesúvisí so spoločnosťou BAKALÁŘI software s.r.o. ani so systémom Škola OnLine."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није повезана са компанијом BAKALÁŘI software s.r.o. ни са системом Škola OnLine."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije povezana sa kompanijom BAKALÁŘI software s.r.o. ni sa sistemom Škola OnLine."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не пов’язана з BAKALÁŘI software s.r.o. чи Škola OnLine."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 与 BAKALÁŘI software s.r.o. 及 Škola OnLine 无任何关联。"
+          }
+        }
+      }
+    },
+    "skolaonline.notice.cancelledGuessed" : {
+      "comment" : "Škola OnLine preview and connection: the lessons marked cancelled were recognised only from words in the school's data (Beta, untested); plural on arg 1.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny jsou podle popisu školy zobrazeny jako odpadlé. Ve verzi Beta se odpadlé hodiny poznávají jen podle popisu a nemusí to být správně."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny je podle popisu školy zobrazeno jako odpadlé. Ve verzi Beta se odpadlé hodiny poznávají jen podle popisu a nemusí to být správně."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodina je podle popisu školy zobrazena jako odpadlá. Ve verzi Beta se odpadlé hodiny poznávají jen podle popisu a nemusí to být správně."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodin je podle popisu školy zobrazeno jako odpadlé. Ve verzi Beta se odpadlé hodiny poznávají jen podle popisu a nemusí to být správně."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunde wird nach dem Wortlaut der Schule als ausgefallen angezeigt. In dieser Beta werden Ausfälle nur am Wortlaut erkannt und können falsch sein."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunden werden nach dem Wortlaut der Schule als ausgefallen angezeigt. In dieser Beta werden Ausfälle nur am Wortlaut erkannt und können falsch sein."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lesson is shown as cancelled because of the school’s wording. In this Beta, cancellations are recognised from the wording and may be wrong."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lessons are shown as cancelled because of the school’s wording. In this Beta, cancellations are recognised from the wording and may be wrong."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours est affiché comme annulé d’après le libellé de l’école. Dans cette bêta, les annulations sont reconnues uniquement d’après le libellé et peuvent être erronées."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours sont affichés comme annulés d’après le libellé de l’école. Dans cette bêta, les annulations sont reconnues uniquement d’après le libellé et peuvent être erronées."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld óra az iskola megfogalmazása alapján elmaradtként jelenik meg. A Beta változatban az elmaradt órákat csak a szövegből ismerjük fel, ez tévedhet."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld óra az iskola megfogalmazása alapján elmaradtként jelenik meg. A Beta változatban az elmaradt órákat csak a szövegből ismerjük fel, ez tévedhet."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "学校の表記から休講として表示している授業：%lld件。ベータ版では休講を表記だけで判断しているため、誤っている場合があります。"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcje są pokazane jako odwołane na podstawie opisu szkoły. W wersji Beta odwołania są rozpoznawane tylko po opisie i mogą być błędne."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcji jest pokazanych jako odwołane na podstawie opisu szkoły. W wersji Beta odwołania są rozpoznawane tylko po opisie i mogą być błędne."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcja jest pokazana jako odwołana na podstawie opisu szkoły. W wersji Beta odwołania są rozpoznawane tylko po opisie i mogą być błędne."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcji jest pokazanych jako odwołane na podstawie opisu szkoły. W wersji Beta odwołania są rozpoznawane tylko po opisie i mogą być błędne."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ore sunt afișate ca anulate după formularea școlii. În această versiune Beta, anulările sunt recunoscute doar după formulare și pot fi greșite."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld oră este afișată ca anulată după formularea școlii. În această versiune Beta, anulările sunt recunoscute doar după formulare și pot fi greșite."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de ore sunt afișate ca anulate după formularea școlii. În această versiune Beta, anulările sunt recunoscute doar după formulare și pot fi greșite."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny sú podľa popisu školy zobrazené ako odpadnuté. Vo verzii Beta sa odpadnuté hodiny rozpoznávajú iba podľa popisu a nemusí to byť správne."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny je podľa popisu školy zobrazených ako odpadnuté. Vo verzii Beta sa odpadnuté hodiny rozpoznávajú iba podľa popisu a nemusí to byť správne."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodina je podľa popisu školy zobrazená ako odpadnutá. Vo verzii Beta sa odpadnuté hodiny rozpoznávajú iba podľa popisu a nemusí to byť správne."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodín je podľa popisu školy zobrazených ako odpadnuté. Vo verzii Beta sa odpadnuté hodiny rozpoznávajú iba podľa popisu a nemusí to byť správne."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часа су приказана као отказана према формулацији школе. У бета верзији отказивања се препознају само по формулацији и могу бити погрешна."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld час је приказан као отказан према формулацији школе. У бета верзији отказивања се препознају само по формулацији и могу бити погрешна."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часова је приказано као отказано према формулацији школе. У бета верзији отказивања се препознају само по формулацији и могу бити погрешна."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časa su prikazana kao otkazana prema formulaciji škole. U beta verziji otkazivanja se prepoznaju samo po formulaciji i mogu biti pogrešna."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld čas je prikazan kao otkazan prema formulaciji škole. U beta verziji otkazivanja se prepoznaju samo po formulaciji i mogu biti pogrešna."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časova je prikazano kao otkazano prema formulaciji škole. U beta verziji otkazivanja se prepoznaju samo po formulaciji i mogu biti pogrešna."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроки показано як скасовані за формулюванням школи. У бета-версії скасування розпізнаються лише за формулюванням і можуть бути помилковими."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроків показано як скасовані за формулюванням школи. У бета-версії скасування розпізнаються лише за формулюванням і можуть бути помилковими."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld урок показано як скасований за формулюванням школи. У бета-версії скасування розпізнаються лише за формулюванням і можуть бути помилковими."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроку показано як скасовані за формулюванням школи. У бета-версії скасування розпізнаються лише за формулюванням і можуть бути помилковими."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 节课根据学校的措辞显示为已取消。在此测试版中，取消仅根据措辞识别，可能有误。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "skolaonline.notice.leftOut" : {
+      "comment" : "Škola OnLine preview: events without a readable date, subject or title (plural on arg 1).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny se nepodařilo přečíst, a proto byly vynechány."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny se nepodařilo přečíst, a proto byly vynechány."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodinu se nepodařilo přečíst, a proto byla vynechána."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodin se nepodařilo přečíst, a proto bylo vynecháno."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunde konnte nicht gelesen werden und wurde ausgelassen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunden konnten nicht gelesen werden und wurden ausgelassen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lesson could not be read and was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lessons could not be read and were left out."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours n’a pas pu être lu et a été ignoré."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours n’ont pas pu être lus et ont été ignorés."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld órát nem sikerült beolvasni, ezért kimaradt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld órát nem sikerült beolvasni, ezért kimaradtak."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "読み取れずに除外した授業：%lld件"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcje nie zostały odczytane i je pominięto."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcji nie zostało odczytanych i je pominięto."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcja nie została odczytana i ją pominięto."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcji nie zostało odczytanych i je pominięto."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ore nu au putut fi citite și au fost omise."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld oră nu a putut fi citită și a fost omisă."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de ore nu au putut fi citite și au fost omise."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny sa nepodarilo prečítať, preto boli vynechané."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny sa nepodarilo prečítať, preto boli vynechané."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodinu sa nepodarilo prečítať, preto bola vynechaná."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodín sa nepodarilo prečítať, preto bolo vynechaných."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часа нису могла да се прочитају и изостављена су."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld час није могао да се прочита и изостављен је."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часова није могло да се прочита и изостављено је."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časa nisu mogla da se pročitaju i izostavljena su."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld čas nije mogao da se pročita i izostavljen je."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časova nije moglo da se pročita i izostavljeno je."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроки не вдалося прочитати, тому їх пропущено."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроків не вдалося прочитати, тому їх пропущено."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld урок не вдалося прочитати, тому його пропущено."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроку не вдалося прочитати, тому їх пропущено."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 节课无法读取，已略过。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "skolaonline.notice.noTime" : {
+      "comment" : "Škola OnLine preview: lessons without a usable start and end time (plural on arg 1).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny nemají v rozvrhu čas, a proto se nezobrazují."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny nemá v rozvrhu čas, a proto se nezobrazuje."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodina nemá v rozvrhu čas, a proto se nezobrazuje."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodin nemá v rozvrhu čas, a proto se nezobrazuje."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunde hat im Stundenplan keine Uhrzeit und wird nicht angezeigt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunden haben im Stundenplan keine Uhrzeit und werden nicht angezeigt."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lesson has no time in the timetable and is not shown."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lessons have no time in the timetable and are not shown."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours n’a pas d’horaire dans l’emploi du temps et n’est pas affiché."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours n’ont pas d’horaire dans l’emploi du temps et ne sont pas affichés."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld órának nincs időpontja az órarendben, ezért nem jelenik meg."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld órának nincs időpontja az órarendben, ezért nem jelennek meg."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "時間割に時刻がないため表示されない授業：%lld件"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcje nie mają godziny w planie i nie są wyświetlane."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcji nie ma godziny w planie i nie jest wyświetlanych."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcja nie ma godziny w planie i nie jest wyświetlana."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lekcji nie ma godziny w planie i nie jest wyświetlanych."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ore nu au interval orar în orar și nu sunt afișate."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld oră nu are interval orar în orar și nu este afișată."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de ore nu au interval orar în orar și nu sunt afișate."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny nemajú v rozvrhu čas, preto sa nezobrazujú."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny nemá v rozvrhu čas, preto sa nezobrazuje."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodina nemá v rozvrhu čas, preto sa nezobrazuje."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodín nemá v rozvrhu čas, preto sa nezobrazuje."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часа немају време у распореду и не приказују се."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld час нема време у распореду и не приказује се."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часова нема време у распореду и не приказује се."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časa nemaju vreme u rasporedu i ne prikazuju se."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld čas nema vreme u rasporedu i ne prikazuje se."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časova nema vreme u rasporedu i ne prikazuje se."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроки не мають часу в розкладі й не показуються."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроків не мають часу в розкладі й не показуються."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld урок не має часу в розкладі й не показується."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроку не мають часу в розкладі й не показуються."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 节课在课表中没有时间，因此不显示。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "skolaonline.signIn.where" : {
+      "comment" : "Škola OnLine sign-in: under the password field. Keep the host name aplikace.skolaonline.cz exactly.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jméno a heslo se odesílají jen na aplikace.skolaonline.cz, server systému Škola OnLine, a nikam jinam."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein Name und dein Passwort gehen nur an aplikace.skolaonline.cz, den Server von Škola OnLine, und nirgendwo sonst hin."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your name and password go only to aplikace.skolaonline.cz, the Škola OnLine server, and nowhere else."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre nom et votre mot de passe sont envoyés uniquement à aplikace.skolaonline.cz, le serveur de Škola OnLine, et nulle part ailleurs."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A neved és a jelszavad csak az aplikace.skolaonline.cz címre, a Škola OnLine szerverére kerül, máshová nem."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "名前とパスワードは Škola OnLine のサーバー aplikace.skolaonline.cz にのみ送信され、それ以外には送信されません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nazwa użytkownika i hasło trafiają wyłącznie do aplikace.skolaonline.cz, serwera Škola OnLine, i nigdzie indziej."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numele și parola ajung doar la aplikace.skolaonline.cz, serverul Škola OnLine, și nicăieri altundeva."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meno a heslo sa odosielajú iba na aplikace.skolaonline.cz, server systému Škola OnLine, a nikam inam."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Име и лозинка шаљу се само на aplikace.skolaonline.cz, сервер система Škola OnLine, и нигде другде."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ime i lozinka šalju se samo na aplikace.skolaonline.cz, server sistema Škola OnLine, i nigde drugde."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ім’я та пароль надсилаються лише на aplikace.skolaonline.cz, сервер Škola OnLine, і більше нікуди."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你的用户名和密码只会发送到 Škola OnLine 的服务器 aplikace.skolaonline.cz，不会发送到其他任何地方。"
+          }
+        }
+      }
+    },
+    "skolaonline.status.noLessons" : {
+      "comment" : "Škola OnLine connection status: no lessons from today on in the weeks asked (e.g. holidays); nothing was changed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V tomto období nejsou žádné hodiny. Tabula to zkontroluje znovu při další aktualizaci."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In diesem Zeitraum gibt es keine Stunden. Tabula prüft es bei der nächsten Aktualisierung erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No lessons in this period. Tabula checks again with the next refresh."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucun cours pendant cette période. Tabula vérifiera de nouveau lors de la prochaine actualisation."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ebben az időszakban nincsenek órák. A Tabula a következő frissítéskor újra megnézi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この期間に授業はありません。次回の更新時にもう一度確認します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Brak lekcji w tym okresie. Tabula sprawdzi ponownie przy następnym odświeżeniu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu există ore în această perioadă. Tabula verifică din nou la următoarea actualizare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V tomto období nie sú žiadne hodiny. Tabula to skontroluje znova pri ďalšej aktualizácii."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У овом периоду нема часова. Tabula ће поново проверити при следећем освежавању."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "U ovom periodu nema časova. Tabula će ponovo proveriti pri sledećem osvežavanju."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "У цей період немає уроків. Tabula перевірить знову під час наступного оновлення."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此期间没有课程。Tabula 会在下次刷新时再次检查。"
+          }
+        }
+      }
+    },
     "store.banner.changeRejected.message" : {
       "comment" : "Banner text under 'Change not applied'.",
       "extractionState" : "manual",

@@ -438,3 +438,14 @@ derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_OPTIVUM.md` §5.
 - sk/cs follow `GLOSSARY_SCHOOL.md` ("Prepojiť s PS-Rozklad", "Odstrániť prepojenie", "Čo ste pridali sami, zostane.").
 - `rozklad.group.more` counts the groups shown (always 100 today); every plural form carries the number.
 - `rozklad.address.prompt` is the invented `rozklad.university.example` in every language.
+
+### Škola OnLine (Czech schools, Beta, signed in), core (2027-01-02)
+18 new keys (`skolaonline.error.*`, `skolaonline.notice.noTime`, `skolaonline.notice.leftOut`, `skolaonline.notice.cancelledGuessed`, `skolaonline.status.noLessons`,
+`skolaonline.beta.notice`, `skolaonline.notAffiliated`, `skolaonline.signIn.where`), model-authored for 11 languages (`sr-Latn`
+derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_SKOLAONLINE.md` §6.
+- Czech first, then Slovak: polite plural ("Přihlaste se", "vyberte"), glossary words (přihlásit se, propojení, hodina, žák);
+  "Škola OnLine" is feminine in Czech and Slovak ("odhlásila", "neodpověděla"). Keep "Škola OnLine", "BAKALÁŘI software s.r.o."
+  and the host `aplikace.skolaonline.cz` exactly.
+- The Beta notice must keep all three parts: built from the vendor's public interface description, not tested with a real
+  account, may stop working if the vendor changes its sign-in.
+- Lessons are school lessons ("hodina", "lekcja", "óra", "Stunde", "cours", "урок", "час").

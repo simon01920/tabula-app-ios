@@ -1,0 +1,78 @@
+{
+  "days": [
+    {
+      "schoolYearId": "SR2026", "date": "2027-03-17T00:00:00",
+      "schedules": [
+        { "scheduledHourId": "H1", "scheduledHourOrder": 1, "lessonIdFrom": "L1", "lessonIdTo": "L1",
+          "beginTime": "2027-03-17T08:00:00", "endTime": "2027-03-17T08:45:00",
+          "hourType": { "id": "VYUKA", "description": "Výuka" }, "hourKind": { "id": "R", "name": "Rozvrh", "description": "Rozvrhová hodina" },
+          "cycle": null, "subject": { "id": "P-MAT", "abbrev": "M", "name": "Matematika", "kind": "p" },
+          "hourColour": "#FFFFFF", "hourColourText": "#000000",
+          "groups": [ { "id": "T-4A", "name": "4.A", "kind": "c", "classId": "T-4A", "className": "4.A" } ],
+          "rooms": [ { "id": "U-12", "abbrev": "U12", "name": "Učebna 12" } ],
+          "teachers": [ { "id": "Z-1", "abbrev": "Vz", "name": "Jana", "surname": "Vzorová", "displayName": "Vzorová Jana" } ],
+          "contextMenu": [], "onLineMeeting": false, "entryClassBook": null, "detailHours": [], "orderlyService": [], "title": null, "description": null }
+      ],
+      "classroomDuty": null, "monitorings": [], "emergencies": [], "teachingInformations": [],
+      "evaluations": [ { "evaluationId": "E1", "lessonId": "L1", "type": { "id": "K", "name": "Písemka", "description": "" }, "weight": 2,
+                         "entred": true, "valueToDisplay": "1-", "teacher": { "id": "Z-1", "name": "Vzorová Jana" },
+                         "evaluationDate": "2027-03-17T00:00:00", "schoolYearId": "SR2026", "semesterId": "P2", "subjectName": "Matematika" } ]
+    },
+    {
+      "schoolYearId": "SR2026", "date": "2027-03-26T00:00:00",
+      "schedules": [
+        { "beginTime": "2027-03-26T08:00:00", "endTime": "2027-03-26T08:45:00",
+          "hourType": { "id": "VYUKA", "description": "Výuka" }, "subject": { "id": "P-MAT", "abbrev": "M", "name": "Matematika" },
+          "groups": [ { "id": "T-4A", "name": "4.A", "kind": "c" } ], "rooms": [ { "abbrev": "U12" } ],
+          "teachers": [ { "surname": "Vzorová", "displayName": "Vzorová Jana" } ] },
+        { "beginTime": "2027-03-26T08:55:00", "endTime": "2027-03-26T09:40:00",
+          "hourType": { "id": "VYUKA", "description": "Výuka" }, "subject": { "id": "P-AJ", "abbrev": "AJ", "name": "Anglický jazyk" },
+          "groups": [ { "id": "S-AJ1", "name": "AJ1", "kind": "g", "classId": "T-4A", "className": "4.A" } ], "rooms": [ { "abbrev": "U7" } ],
+          "teachers": [ { "surname": "Testovací", "name": "Petr", "displayName": "Testovací Petr" } ] },
+        { "beginTime": "2027-03-26T08:55:00", "endTime": "2027-03-26T09:40:00",
+          "hourType": { "id": "VYUKA", "description": "Výuka" }, "subject": { "id": "P-AJ", "abbrev": "AJ", "name": "Anglický jazyk" },
+          "groups": [ { "id": "S-AJ2", "name": "AJ2", "kind": "g" } ], "rooms": [ { "abbrev": "U8" } ],
+          "teachers": [ { "surname": "Zkušební", "displayName": "Zkušební Eva" } ] },
+        { "beginTime": "2027-03-26T10:00:00", "endTime": "2027-03-26T10:45:00",
+          "hourType": { "id": "ODPADLA", "description": "Odpadlá hodina" }, "subject": { "id": "P-FY", "abbrev": "F", "name": "Fyzika" },
+          "groups": [ { "id": "T-4A", "name": "4.A", "kind": "c" } ], "rooms": [ { "abbrev": "U3" } ], "teachers": [ { "surname": "Vzorová", "displayName": "Vzorová Jana" } ] },
+        { "beginTime": "2027-03-26T10:55:00", "endTime": "2027-03-26T11:40:00",
+          "hourType": { "id": "SUPL", "description": "Suplování" }, "subject": { "id": "P-D", "abbrev": "D", "name": "Dějepis" },
+          "groups": [ { "id": "T-4A", "name": "4.A", "kind": "c" } ], "rooms": [ { "abbrev": "U5" } ], "teachers": [ { "surname": "Náhradní", "displayName": "Náhradní Karel" } ] }
+      ]
+    },
+    {
+      "schoolYearId": "SR2026", "date": "2027-03-29T00:00:00+02:00",
+      "schedules": [
+        { "beginTime": "2027-03-29T08:00:00+02:00", "endTime": "2027-03-29T08:45:00+02:00",
+          "hourType": { "id": "VYUKA" }, "subject": { "abbrev": "M", "name": "Matematika" }, "rooms": [ { "abbrev": "U12" } ],
+          "teachers": [ { "displayName": "Vzorová Jana" } ] },
+        { "beginTime": "2027-03-29T06:55:00Z", "endTime": "2027-03-29T07:40:00Z",
+          "hourType": { "id": "VYUKA" }, "subject": { "abbrev": "CH", "name": "Chemie" }, "rooms": [ { "name": "Laboratoř" } ],
+          "teachers": [ { "abbrev": "Tp" } ] },
+        { "beginTime": "2027-03-29T10:00:00", "endTime": "2027-03-29T12:00:00",
+          "hourType": { "id": "AKCE", "description": "Školní akce" }, "subject": null, "title": "Exkurze do muzea", "groups": [], "rooms": [], "teachers": [] },
+        { "beginTime": "2027-03-29T13:00:00", "endTime": "2027-03-29T13:45:00", "hourType": { "id": "UDALOST" }, "subject": null, "title": null },
+        { "beginTime": null, "endTime": null, "subject": { "name": "Seminář z biologie" }, "groups": [ { "name": "SBi", "kind": "s" } ] }
+      ]
+    },
+    {
+      "schoolYearId": "SR2026", "date": "2027-03-30T00:00:00",
+      "schedules": [
+        { "beginTime": "0001-01-01T12:45:00", "endTime": "0001-01-01T13:30:00", "hourType": { "id": "VYUKA" },
+          "subject": { "abbrev": "TV", "name": "Tělesná výchova" }, "groups": [ { "name": "TVd", "kind": "g" }, { "name": "4.A", "kind": "c" } ],
+          "rooms": [ { "abbrev": "TEL" } ], "teachers": [ { "displayName": "Testovací Petr" }, { "displayName": "Zkušební Eva" } ] },
+        { "beginTime": "2027-03-30T14:00:00", "endTime": "2027-03-30T13:00:00", "subject": { "name": "Informatika" } }
+      ]
+    },
+    {
+      "date": "2027-13-45T00:00:00",
+      "schedules": [ { "beginTime": "0001-01-01T08:00:00", "endTime": "0001-01-01T08:45:00", "subject": { "name": "Občanská výchova" } } ]
+    }
+  ],
+  "lessons": [
+    { "id": "L1", "caption": "1", "beginTime": "0001-01-01T08:00:00", "endTime": "0001-01-01T08:45:00" },
+    { "id": "L2", "caption": "2", "beginTime": "0001-01-01T08:55:00", "endTime": "0001-01-01T09:40:00" }
+  ],
+  "futureField": { "unknown": [1, 2, 3] }
+}
