@@ -127,6 +127,110 @@ class OptivumHostileTests {
         read(page(row("<span class=\"p\">$entities</span>", ""))).cells.size shouldBe 1
     }
 
+    /**
+     * Names equal as numbers ("wf 1"/"wf 01", "1/2"/"01/2") keep one order however the cells come: the group questions, the snapshot's subjects and
+     * the planner's comparison stay the same between app starts.
+     */
+    @Test fun namesEqualAsNumbersKeepOneOrder() {
+        val cells = listOf("wf 1-1/2", "wf 01-01/2", "wf 1-01/2", "wf 01-1/2", "wf 10", "wf 2")
+        val base = read(page(cells.mapIndexed { index, subject -> row("<span class=\"p\">$subject</span>", "", label = "${index + 1}", times = "${index + 8}:00- ${index + 8}:45") }.joinToString("")))
+        val rng = TestRNG(1)
+        repeat(200) {
+            val timetable = OptivumTimetable(base.copy(cells = base.cells.shuffled(rng)))
+            timetable.divisions.map { it.key to it.groups } shouldBe listOf("wf 01" to listOf("01/2", "1/2"), "wf 1" to listOf("01/2", "1/2"))
+            val groups = mapOf("wf 01" to "1/2", "wf 1" to "01/2")
+            timetable.snapshot(OptivumTests.school, Selection("2A", groups)).snapshot.subjects.map { it.name } shouldBe listOf("wf 01", "wf 1", "wf 2", "wf 10")
+        }
+    }
+
+    /**
+     * A row with a `th` in it (a period label written as `th`) is read like any row: its lessons never vanish uncounted. A lesson cell inside the header
+     * row makes the page `Unreadable`.
+     */
+    @Test fun lessonsInARowWithAHeadingCellAreRead() {
+        fun labelled(times: String) = "<tr><th class=\"nr\">2</th>$times<td class=\"l\">$lesson</td><td class=\"l\"></td></tr>"
+        val page = read(page(row("", lesson) + labelled("<td class=\"g\">8:55- 9:40</td>")))
+        page.rows.map { it.label } shouldBe listOf("1", "2")
+        page.cells.map { it.weekday to it.row } shouldBe listOf(Weekday.tuesday to 0, Weekday.monday to 1)
+        page.unreadable shouldBe 0
+        val (snapshot, leftOut) = OptivumTimetable(page).snapshot(OptivumTests.school, Selection("2A"))
+        snapshot.timetable?.lessons?.map { it.externalID } shouldBe listOf("matematyka||2|1", "matematyka||1|2")
+        leftOut.total shouldBe 0
+        val inHeader = header.replace("</tr>", "<td class=\"l\">$lesson</td></tr>")
+        failsWith(OptivumError.Unreadable) { read(page(row(lesson, ""), header = inHeader)) }
+        // A later `th` row whose period cannot be known (no times, or times that cannot be read) with a lesson: `Unreadable`, never a plan with lessons
+        // missing. The same row without a lesson (a repeated heading) changes nothing.
+        for (times in listOf("", "<td class=\"g\">8:55</td>", "<td class=\"g\">9:40- 8:55</td>")) {
+            failsWith(OptivumError.Unreadable) { read(page(row(lesson, "") + labelled(times))) }
+        }
+        val repeated = read(page(row(lesson, "") + header))
+        expect(repeated.cells.size == 1 && repeated.unreadable == 0)
+    }
+
+    /**
+     * A merged lesson that reaches into a repeated header row: that row is no period and has no times. Ending there, the lesson has no end time and is
+     * counted (`unplaced`); reaching on into the next period, it keeps the rows' own times (8:00–9:40).
+     */
+    @Test fun aMergedLessonOverARepeatedHeaderRow() {
+        fun merged(span: Int) = "<tr><td class=\"nr\">1</td><td class=\"g\">8:00- 8:45</td><td class=\"l\" rowspan=\"$span\">$lesson</td><td class=\"l\"></td></tr>"
+        val next = "<tr><td class=\"nr\">2</td><td class=\"g\">8:55- 9:40</td><td class=\"l\"></td></tr>"
+        val (lost, leftOut) = OptivumTimetable(read(page(merged(2) + header))).snapshot(OptivumTests.school, Selection("2A"))
+        expect(lost.timetable?.lessons?.isEmpty() == true && leftOut.unplaced == 1)
+        val (kept, none) = OptivumTimetable(read(page(merged(3) + header + next))).snapshot(OptivumTests.school, Selection("2A"))
+        val lesson = kept.timetable!!.lessons.first()
+        expect(none.total == 0 && lesson.periodID == null && lesson.start == Fixture.time("08:00") && lesson.end == Fixture.time("09:40"))
+    }
+
+    /** The time cell is split at "-" as Swift's `Character`: a "-" that carries a combining mark, or follows a prepend sign, is not a split point. */
+    @Test fun aDashJoinedToAMarkDoesNotSplitTheTimes() {
+        for (times in listOf("8:00\u0600-8:45", "8:00-\u03018:45")) {
+            val first = read(page(row(lesson, "", times = times))).rows.first()
+            expect(first.start == null && first.end == null, times)
+        }
+        read(page(row(lesson, "", times = "8:00 -8:45"))).rows.first().end shouldBe Fixture.time("08:45")
+    }
+
+    /**
+     * The two older encodings are decoded by the core's own tables: all 128 upper bytes against the standard codecs (Python's `iso8859_2` and `cp1250`,
+     * the five bytes cp1250 leaves undefined as U+0081…), equal to iOS's. No upper byte can become markup or an ASCII letter.
+     */
+    @Test fun ownEncodingTablesMatchTheStandards() {
+        val latin2 = codes(
+            """
+            0080 0081 0082 0083 0084 0085 0086 0087 0088 0089 008A 008B 008C 008D 008E 008F
+            0090 0091 0092 0093 0094 0095 0096 0097 0098 0099 009A 009B 009C 009D 009E 009F
+            00A0 0104 02D8 0141 00A4 013D 015A 00A7 00A8 0160 015E 0164 0179 00AD 017D 017B
+            00B0 0105 02DB 0142 00B4 013E 015B 02C7 00B8 0161 015F 0165 017A 02DD 017E 017C
+            0154 00C1 00C2 0102 00C4 0139 0106 00C7 010C 00C9 0118 00CB 011A 00CD 00CE 010E
+            0110 0143 0147 00D3 00D4 0150 00D6 00D7 0158 016E 00DA 0170 00DC 00DD 0162 00DF
+            0155 00E1 00E2 0103 00E4 013A 0107 00E7 010D 00E9 0119 00EB 011B 00ED 00EE 010F
+            0111 0144 0148 00F3 00F4 0151 00F6 00F7 0159 016F 00FA 0171 00FC 00FD 0163 02D9
+            """,
+        )
+        val windows1250 = codes(
+            """
+            20AC 0081 201A 0083 201E 2026 2020 2021 0088 2030 0160 2039 015A 0164 017D 0179
+            0090 2018 2019 201C 201D 2022 2013 2014 0098 2122 0161 203A 015B 0165 017E 017A
+            00A0 02C7 02D8 0141 00A4 0104 00A6 00A7 00A8 00A9 015E 00AB 00AC 00AD 00AE 017B
+            00B0 00B1 02DB 0142 00B4 00B5 00B6 00B7 00B8 0105 015F 00BB 013D 02DD 013E 017C
+            0154 00C1 00C2 0102 00C4 0139 0106 00C7 010C 00C9 0118 00CB 011A 00CD 00CE 010E
+            0110 0143 0147 00D3 00D4 0150 00D6 00D7 0158 016E 00DA 0170 00DC 00DD 0162 00DF
+            0155 00E1 00E2 0103 00E4 013A 0107 00E7 010D 00E9 0119 00EB 011B 00ED 00EE 010F
+            0111 0144 0148 00F3 00F4 0151 00F6 00F7 0159 016F 00FA 0171 00FC 00FD 0163 02D9
+            """,
+        )
+        expect(OptivumHTML.latin2 == latin2 && OptivumHTML.windows1250 == windows1250)
+        // All 256 bytes through the page decoder: a body of every byte after a head naming the charset.
+        for ((charset, upper) in listOf("iso-8859-2" to latin2, "windows-1250" to windows1250)) {
+            val head = "<head><meta charset=\"$charset\"></head>".toByteArray()
+            val decoded = OptivumHTML(head + ByteArray(256) { it.toByte() }).bytes.decodeToString().takeLast(256)
+            expect(decoded == String(CharArray(128) { it.toChar() }) + upper, charset)
+            expect(upper.none { it < '\u0080' }, charset)
+        }
+    }
+
+    private fun codes(hex: String) = hex.trim().split(Regex("\\s+")).map { it.toInt(16).toChar() }.joinToString("")
+
     /** Only `SchoolSnapshot` fields leave the decoder: no teacher page, room page or address from the page is kept. */
     @Test fun onlyWhatTheSnapshotNamesIsKept() {
         val json = Fixture.json(OptivumTests.timetable().snapshot(OptivumTests.school, OptivumTests.pupil).snapshot)

@@ -115,7 +115,7 @@ data class OptivumClassPage(
             if (className.isEmpty() || tableStart < 0) throw OptivumError.Unreadable
             val (rawRows, tableEnd) = table(html, tableStart)
 
-            // Header: "Nr", "Godz", then the days.
+            // Header: "Nr", "Godz", then the days. Every cell of it must be a known heading, so a lesson cell in it is `Unreadable`, never dropped.
             val header = rawRows.firstOrNull { row -> row.any { it.isHeader } } ?: throw OptivumError.Unreadable
             val days = ArrayList<Weekday>()
             for (cell in header) {
@@ -130,11 +130,14 @@ data class OptivumClassPage(
             var unreadable = 0
             var lessonCount = 0
             val busy = IntArray(days.size) // rows still covered by a merged cell above, per day
+            // Every row but the header is read, also one with a `th` in it (a period label written as `th`): its lessons count.
             for (row in rawRows) {
-                if (row.any { it.isHeader }) continue
+                if (row === header) continue
                 fun text(kind: String) = row.firstOrNull { it.kind == kind }?.let { html.text(it.start, it.end) }
-                val times = text("g")?.split('-')?.takeIf { it.size == 2 }
-                rows += Row(text("nr").orEmpty(), times?.let { time(it[0]) }, times?.let { time(it[1]) })
+                val (start, end) = times(text("g").orEmpty())
+                // A later row with a `th` is read only when its times give the period; else its lessons make the page `Unreadable`.
+                val isKnown = row.none { it.isHeader } || start != null && end != null && start < end
+                rows += Row(text("nr").orEmpty(), start, end)
                 var column = 0
                 for (cell in row) {
                     if (cell.kind != "l") continue
@@ -142,6 +145,7 @@ data class OptivumClassPage(
                     if (column >= days.size) throw OptivumError.Unreadable
                     val found = lessons(html, cell.start, cell.end)
                     unreadable += found.unreadable
+                    if (found.lessons.isNotEmpty() && !isKnown) throw OptivumError.Unreadable
                     for (covered in column until minOf(column + cell.columns, days.size)) {
                         busy[covered] = cell.rows
                         if (found.lessons.isEmpty()) continue
@@ -301,6 +305,13 @@ data class OptivumClassPage(
             val subject = text.substring(0, dash).trimSpaces()
             val mark = text.substring(dash + 1)
             return if (mark.matches(groupMark) && subject.isNotEmpty()) subject to mark else text to null
+        }
+
+        /** "8:00- 8:45", split at its only "-"; one that carries a mark or follows a prepend sign is another character (Swift's `split`). */
+        private fun times(text: String): Pair<LocalTime?, LocalTime?> {
+            val dash = SchoolHTML.find(text, "-")
+            if (dash < 0 || SchoolHTML.find(text, "-", dash + 1) >= 0) return null to null
+            return time(text.substring(0, dash)) to time(text.substring(dash + 1))
         }
 
         private val clock = Regex("([0-9]{1,2}):([0-9]{1,2})")

@@ -1,5 +1,6 @@
 package sk.simondev.tabula.core.optivum
 
+import sk.simondev.tabula.core.bakalari.BakalariFinder
 import sk.simondev.tabula.core.calendar.LocalTime
 import sk.simondev.tabula.core.imports.ICSExpansion
 import sk.simondev.tabula.core.schoolsync.*
@@ -66,8 +67,8 @@ class OptivumTimetable(val page: OptivumClassPage) {
         val lessons = page.cells.flatMap { it.lessons }
         if (lessons.isEmpty()) throw OptivumError.Empty
         divisions = lessons.filter { it.group != null }.groupBy { nfc(it.subject) }.values
-            .map { marked -> Division(marked[0].subject, marked.map { it.group!! }.distinctBy(::nfc).sortedWith(byName)) }
-            .sortedWith(compareBy(byName) { it.key })
+            .map { marked -> Division(marked[0].subject, marked.map { it.group!! }.distinctBy(::nfc).sortedWith(BakalariFinder.byName)) }
+            .sortedWith(compareBy(BakalariFinder.byName) { it.key })
     }
 
     /** Without the names on the page. */
@@ -151,7 +152,7 @@ class OptivumTimetable(val page: OptivumClassPage) {
         val sharedPeriod = rowsOf.count { rows -> rows.any { taken.getValue(it) > 1 } }
         unplaced += maxOf(placed.size - ShareLimits.maxLessons, 0)
         val lessons = placed.take(ShareLimits.maxLessons)
-        val subjects = lessons.map { it.subjectID }.distinctBy(::nfc).sortedWith(byName).map { SchoolSubject(it, it) }
+        val subjects = lessons.map { it.subjectID }.distinctBy(::nfc).sortedWith(BakalariFinder.byName).map { SchoolSubject(it, it) }
         val snapshot = SchoolSnapshot(
             "optivum", scope(school, page.className), page.className, subjects, SchoolTimetable(periods, page.days.toSet(), lessons = lessons),
         )
@@ -159,9 +160,6 @@ class OptivumTimetable(val page: OptivumClassPage) {
     }
 
     companion object {
-        /** Numbers as numbers; names equal in that ("1", "01") by their characters, so the order never changes (Swift leaves it open). */
-        private val byName = Comparator<String> { a, b -> compareNumeric(a, b) }.thenByCanonical { it }
-
         /** The scope of a class connection: the plan's folder and the class name (part of every ID; page numbers move). */
         fun scope(school: OptivumSchool, className: String): String = "${school.key}|class:$className"
     }
