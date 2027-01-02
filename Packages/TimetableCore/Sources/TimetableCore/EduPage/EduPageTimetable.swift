@@ -323,15 +323,17 @@ public struct EduPageBase: Hashable, Sendable {
     /// A cycle without `selection.weekAnchor` takes the week of `today` as week 1: ask first (`needsWeekCycle`, `detectWeek`).
     public func snapshot(school: EduPageSchool, selection: Selection, today: LocalDate) throws(EduPageError) -> (SchoolSnapshot, LeftOut) {
         let chosen = try resolve(selection)
-        var (lessons, leftOut) = placements(chosen, term: term(selection, today: today), shift: selection.weekShift ?? 0)
+        // Any stored number is safe: the shift and the offset are taken modulo the cycle (no overflow, no trap).
+        let shift = LocalDate.floorMod(selection.weekShift ?? 0, cycleLength ?? 1)
+        var (lessons, leftOut) = placements(chosen, term: term(selection, today: today), shift: shift)
         var cycle: SchoolWeekCycle?
         if let length = cycleLength, lessons.contains(where: { $0.cycleWeeks != nil }) {
             let anchor = selection.weekAnchor ?? WeekAnchor(date: today, week: 1)
             // The cycle's labels follow the shift, so "A" stays the school's A.
             let school = weeks.map { $0.short ?? $0.name }
-            let labels = school.indices.map { school[LocalDate.floorMod($0 + (selection.weekShift ?? 0), length)] }
+            let labels = school.indices.map { school[LocalDate.floorMod($0 + shift, length)] }
             let names = Set(labels).count == length ? labels : nil
-            cycle = anchor.isoWeekParityOffset.map { SchoolWeekCycle(length: length, labels: names, isoWeekParityOffset: $0) }
+            cycle = anchor.isoWeekParityOffset.map { SchoolWeekCycle(length: length, labels: names, isoWeekParityOffset: LocalDate.floorMod($0, length)) }
                 ?? SchoolWeekCycle(length: length, labels: names,
                                    anchorDate: RotationResolver(scheme: .none, firstWeekday: .monday).startOfWeek(containing: anchor.date),
                                    anchorWeek: min(max(anchor.week, 1), length))
@@ -362,7 +364,7 @@ public struct EduPageBase: Hashable, Sendable {
             result.weekAnchor = found
             return result
         }
-        let cycle = anchor.isoWeekParityOffset.map { SchoolWeekCycle(length: length, labels: nil, isoWeekParityOffset: $0) }
+        let cycle = anchor.isoWeekParityOffset.map { SchoolWeekCycle(length: length, labels: nil, isoWeekParityOffset: LocalDate.floorMod($0, length)) }
             ?? SchoolWeekCycle(length: length, labels: nil,
                                anchorDate: RotationResolver(scheme: .none, firstWeekday: .monday).startOfWeek(containing: anchor.date),
                                anchorWeek: min(max(anchor.week, 1), length))

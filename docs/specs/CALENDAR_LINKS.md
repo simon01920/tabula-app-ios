@@ -122,10 +122,10 @@ MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own co
 - A Keychain item without a connection file (app deleted and installed again) is deleted at launch.
 
 ## 7. Removing
-Settings › School Connection › Remove Connection asks: **Keep Lessons** (they stay as normal lessons, no longer updated) or **Delete Lessons**
-(`DatabaseMutation.deleteSchoolData`, the rule of SCHOOL_SYNC §5: every lesson the link ever brought goes, past included; one with
+Settings › School Connection › Remove Connection asks: **Keep Lessons** (they stay as normal lessons, no longer updated) or **Delete Lessons and Exams**
+(`DatabaseMutation.deleteSchoolData`, the rule of SCHOOL_SYNC §5: every lesson the link ever brought goes, past included, and its exams go too; one with
 the user's note, bring list or own day change ends yesterday; what the user made stays). Connecting the link again afterwards brings
-the lessons back. The Keychain item and the file with its snapshot go only after Delete Lessons was applied and saved (or the timetable
+the lessons back. The Keychain item and the file with its snapshot go only after Delete Lessons and Exams was applied and saved (or the timetable
 no longer exists); a refused change, or one that could not be saved, shows its error and forgets nothing. Works offline and at once (a running request is cancelled first). The dialog says the link keeps working at the university and
 can be turned off there where the university allows it.
 - **Backups (decision for S23):** the `calendar-link` copy written before Replace is the user's own timetable from before and is always kept.

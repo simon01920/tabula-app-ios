@@ -7190,79 +7190,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jen v tomto iPhonu se uchovává: univerzita, vaše číslo studia nebo studentské číslo, vaše volby a poslední odpověď."
+            "value" : "Jen v tomto zařízení se uchovává: univerzita, vaše číslo studia nebo studentské číslo, vaše volby a poslední odpověď."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur auf diesem iPhone gespeichert: die Universität, deine Studien- oder Matrikelnummer, deine Auswahl und die letzte Antwort."
+            "value" : "Nur auf diesem Gerät gespeichert: die Universität, deine Studien- oder Matrikelnummer, deine Auswahl und die letzte Antwort."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kept only on this iPhone: the university, your study or student number, your choices and the last answer."
+            "value" : "Kept only on this device: the university, your study or student number, your choices and the last answer."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gardé seulement sur cet iPhone : l’université, votre numéro de cursus ou d’étudiant, vos choix et la dernière réponse."
+            "value" : "Gardé seulement sur cet appareil : l’université, votre numéro de cursus ou d’étudiant, vos choix et la dernière réponse."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Csak ezen az iPhone-on tárolva: az egyetem, a képzési vagy hallgatói azonosítód, a választásaid és az utolsó válasz."
+            "value" : "Csak ezen az eszközön tárolva: az egyetem, a képzési vagy hallgatói azonosítód, a választásaid és az utolsó válasz."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このiPhoneにのみ保存：大学、学籍またはプログラムの番号、選択内容、最後の回答。"
+            "value" : "このデバイスにのみ保存：大学、学籍またはプログラムの番号、選択内容、最後の回答。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Przechowywane tylko na tym iPhonie: uczelnia, Twój numer studiów lub numer studenta, Twoje wybory i ostatnia odpowiedź."
+            "value" : "Przechowywane tylko na tym urządzeniu: uczelnia, Twój numer studiów lub numer studenta, Twoje wybory i ostatnia odpowiedź."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Păstrat doar pe acest iPhone: universitatea, numărul tău de studiu sau de student, alegerile tale și ultimul răspuns."
+            "value" : "Păstrat doar pe acest dispozitiv: universitatea, numărul tău de studiu sau de student, alegerile tale și ultimul răspuns."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uchováva sa iba v tomto iPhone: univerzita, vaše číslo štúdia alebo študentské číslo, vaše voľby a posledná odpoveď."
+            "value" : "Uchováva sa iba v tomto zariadení: univerzita, vaše číslo štúdia alebo študentské číslo, vaše voľby a posledná odpoveď."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Чува се само на овом iPhone-у: универзитет, ваш број студија или број индекса, ваши избори и последњи одговор."
+            "value" : "Чува се само на овом уређају: универзитет, ваш број студија или број индекса, ваши избори и последњи одговор."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Čuva se samo na ovom iPhone-u: univerzitet, vaš broj studija ili broj indeksa, vaši izbori i poslednji odgovor."
+            "value" : "Čuva se samo na ovom uređaju: univerzitet, vaš broj studija ili broj indeksa, vaši izbori i poslednji odgovor."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Зберігається лише на цьому iPhone: університет, ваш номер навчання або номер студента, ваші вибори й остання відповідь."
+            "value" : "Зберігається лише на цьому пристрої: університет, ваш номер навчання або номер студента, ваші вибори й остання відповідь."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "仅保存在此 iPhone 上：大学、你的学业编号或学号、你的选择和最后一次回复。"
+            "value" : "仅保存在此设备上：大学、你的学业编号或学号、你的选择和最后一次回复。"
           }
         }
       }
@@ -7358,79 +7358,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Přihlašujete se přímo na stránce své univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen po dobu běhu aplikace nebo se zapnutou volbou Zapamatovat přihlášení v klíčence tohoto iPhonu."
+            "value" : "Přihlašujete se přímo na stránce své univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen po dobu běhu aplikace nebo se zapnutou volbou Zapamatovat přihlášení v klíčence tohoto zařízení."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du meldest dich auf der Seite deiner Universität an; Tabula sieht dein Passwort nie. Die Anmeldung bleibt nur, solange Tabula läuft, oder mit „Angemeldet bleiben“ im Schlüsselbund dieses iPhones."
+            "value" : "Du meldest dich auf der Seite deiner Universität an; Tabula sieht dein Passwort nie. Die Anmeldung bleibt nur, solange Tabula läuft, oder mit „Angemeldet bleiben“ im Schlüsselbund dieses Geräts."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or in the keychain of this iPhone with Stay Signed In."
+            "value" : "You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or in the keychain of this device with Stay Signed In."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous vous connectez sur la page de votre université ; Tabula ne voit jamais votre mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou dans le trousseau de cet iPhone avec Rester connecté."
+            "value" : "Vous vous connectez sur la page de votre université ; Tabula ne voit jamais votre mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou dans le trousseau de cet appareil avec Rester connecté."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a Bejelentkezve maradás beállítással ennek az iPhone-nak a kulcskarikáján."
+            "value" : "Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a Bejelentkezve maradás beállítással ennek az eszköznek a kulcskarikáján."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "大学のページでサインインします。Tabulaがパスワードを見ることはありません。サインインはTabulaの実行中だけ、または「サインインしたままにする」がオンのときはこのiPhoneのキーチェーンに保持されます。"
+            "value" : "大学のページでサインインします。Tabulaがパスワードを見ることはありません。サインインはTabulaの実行中だけ、または「サインインしたままにする」がオンのときはこのデバイスのキーチェーンに保持されます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją Zachowaj logowanie, w pęku kluczy tego iPhone’a."
+            "value" : "Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją Zachowaj logowanie, w pęku kluczy tego urządzenia."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu Păstrează autentificarea, în portcheiul acestui iPhone."
+            "value" : "Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu Păstrează autentificarea, în portcheiul acestui dispozitiv."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prihlasujete sa priamo na stránke svojej univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová, len kým je Tabula spustená, alebo so zapnutou voľbou Zapamätať prihlásenie v kľúčenke tohto iPhonu."
+            "value" : "Prihlasujete sa priamo na stránke svojej univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová, len kým je Tabula spustená, alebo so zapnutou voľbou Zapamätať prihlásenie v kľúčenke tohto zariadenia."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пријављујете се на страници свог универзитета; Tabula никад не види вашу лозинку. Пријава се чува само док Tabula ради, или са опцијом Задржи пријаву у привеску кључева овог iPhone-а."
+            "value" : "Пријављујете се на страници свог универзитета; Tabula никад не види вашу лозинку. Пријава се чува само док Tabula ради, или са опцијом Задржи пријаву у привеску кључева овог уређаја."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prijavljujete se na stranici svog univerziteta; Tabula nikad ne vidi vašu lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom Zadrži prijavu u privesku ključeva ovog iPhone-a."
+            "value" : "Prijavljujete se na stranici svog univerziteta; Tabula nikad ne vidi vašu lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom Zadrži prijavu u privesku ključeva ovog uređaja."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ви входите на сторінці свого університету; Tabula ніколи не бачить вашого пароля. Вхід зберігається лише поки працює Tabula або, з опцією «Залишатися в системі», у зв’язці ключів цього iPhone."
+            "value" : "Ви входите на сторінці свого університету; Tabula ніколи не бачить вашого пароля. Вхід зберігається лише поки працює Tabula або, з опцією «Залишатися в системі», у зв’язці ключів цього пристрою."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "你在大学自己的页面上登录；Tabula 永远看不到你的密码。登录状态只在 Tabula 运行时保留，或在打开“保持登录”时保存在此 iPhone 的钥匙串中。"
+            "value" : "你在大学自己的页面上登录；Tabula 永远看不到你的密码。登录状态只在 Tabula 运行时保留，或在打开“保持登录”时保存在此设备的钥匙串中。"
           }
         }
       }
@@ -7694,7 +7694,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula není spojena s vaší univerzitou ani s autory systémů AiS2 a UIS."
+            "value" : "Tabula nijak nesouvisí s vaší univerzitou ani s autory systémů AiS2 a UIS."
           }
         },
         "de" : {
@@ -7712,7 +7712,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula n’est affilié ni à votre université ni aux créateurs d’AiS2 et d’UIS."
+            "value" : "Tabula n’est affiliée ni à votre université ni aux créateurs d’AiS2 et d’UIS."
           }
         },
         "hu" : {
@@ -7742,7 +7742,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nie je spojená s vašou univerzitou ani s autormi systémov AiS2 a UIS."
+            "value" : "Tabula nijako nesúvisí s vašou univerzitou ani s autormi systémov AiS2 a UIS."
           }
         },
         "sr" : {
@@ -16465,6 +16465,1392 @@
         }
       }
     },
+    "bakalari.error.certificate" : {
+      "comment" : "Bakaláři connection error: the school runs its own server and its TLS certificate is expired or not trusted. Tabula never skips this check.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server školy má prošlý nebo nedůvěryhodný bezpečnostní certifikát, takže se k němu Tabula nemůže bezpečně připojit. Zkuste to později, nebo dejte vědět škole."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Server der Schule hat ein abgelaufenes oder nicht vertrauenswürdiges Sicherheitszertifikat, daher kann Tabula keine sichere Verbindung herstellen. Versuche es später erneut oder informiere die Schule."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's server has an expired or untrusted security certificate, so Tabula cannot connect safely. Try again later, or tell the school."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le serveur de l’école a un certificat de sécurité expiré ou non fiable : Tabula ne peut pas s’y connecter en toute sécurité. Réessayez plus tard ou prévenez l’école."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola szerverének biztonsági tanúsítványa lejárt vagy nem megbízható, ezért a Tabula nem tud biztonságosan csatlakozni. Próbáld újra később, vagy szólj az iskolának."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校のサーバーのセキュリティ証明書が期限切れか信頼できないため、Tabula は安全に接続できません。後でもう一度試すか、学校に知らせてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serwer szkoły ma wygasły lub niezaufany certyfikat bezpieczeństwa, więc Tabula nie może bezpiecznie się połączyć. Spróbuj później albo daj znać szkole."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serverul școlii are un certificat de securitate expirat sau nesigur, așa că Tabula nu se poate conecta în siguranță. Încearcă mai târziu sau anunță școala."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server školy má neplatný alebo nedôveryhodný bezpečnostný certifikát, takže sa k nemu Tabula nemôže bezpečne pripojiť. Skúste to neskôr alebo dajte vedieť škole."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сервер школе има истекао или непоуздан безбедносни сертификат, па Tabula не може безбедно да се повеже. Покушајте касније или обавестите школу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server škole ima istekao ili nepouzdan bezbednosni sertifikat, pa Tabula ne može bezbedno da se poveže. Pokušajte kasnije ili obavestite školu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сертифікат безпеки сервера школи прострочений або ненадійний, тому Tabula не може безпечно під’єднатися. Спробуйте пізніше або повідомте школу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校服务器的安全证书已过期或不受信任，Tabula 无法安全连接。请稍后再试，或告知学校。"
+          }
+        }
+      }
+    },
+    "bakalari.error.classNotFound" : {
+      "comment" : "Bakaláři: the connected class (e.g. 2.A) is not on the school's list any more (new school year).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato třída už v seznamu školy není. Vyberte prosím třídu znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Klasse steht nicht mehr in der Liste der Schule. Wähle die Klasse erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This class is no longer in the school's list. Choose the class again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette classe ne figure plus dans la liste de l’école. Choisissez à nouveau la classe."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az osztály már nem szerepel az iskola listáján. Válaszd ki újra az osztályt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このクラスは学校の一覧にもうありません。クラスをもう一度選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tej klasy nie ma już na liście szkoły. Wybierz klasę ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această clasă nu mai este în lista școlii. Alege din nou clasa."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto trieda už nie je v zozname školy. Vyberte, prosím, triedu znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Овог одељења више нема на листи школе. Поново изаберите одељење."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovog odeljenja više nema na listi škole. Ponovo izaberite odeljenje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Цього класу вже немає в списку школи. Виберіть клас ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "该班级已不在学校列表中。请重新选择班级。"
+          }
+        }
+      }
+    },
+    "bakalari.error.empty" : {
+      "comment" : "Bakaláři: the permanent timetable page has no lessons (seen in holiday weeks). The app keeps the lessons it has.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy je teď prázdný, často o prázdninách. Nic se nezměnilo; zkuste to prosím později znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Stundenplan der Schule ist gerade leer, oft in den Ferien. Es wurde nichts geändert; versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's timetable is empty right now, often during holidays. Nothing was changed; try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’emploi du temps de l’école est vide pour le moment, souvent pendant les vacances. Rien n’a été modifié ; réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola órarendje most üres, gyakran a szünidőben. Semmi sem változott; próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の時間割は現在空です（休暇中によくあります）。何も変更していません。後でもう一度試してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan lekcji szkoły jest teraz pusty, często w czasie ferii. Nic nie zostało zmienione; spróbuj ponownie później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orarul școlii este gol acum, adesea în vacanțe. Nu s-a schimbat nimic; încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rozvrh školy je teraz prázdny, často cez prázdniny. Nič sa nezmenilo; skúste to, prosím, neskôr znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Распоред школе је тренутно празан, често током распуста. Ништа није промењено; покушајте поново касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Raspored škole je trenutno prazan, često tokom raspusta. Ništa nije promenjeno; pokušajte ponovo kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Розклад школи зараз порожній, часто під час канікул. Нічого не змінено; спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校课表目前为空（假期中常见）。未做任何更改，请稍后再试。"
+          }
+        }
+      }
+    },
+    "bakalari.error.groupsChanged" : {
+      "comment" : "Bakaláři: a group the pupil chose (e.g. English group A1) is not in the timetable any more.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola změnila skupiny této třídy. Vyberte prosím své skupiny znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Schule hat die Gruppen dieser Klasse geändert. Wähle deine Gruppen erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school changed the groups of this class. Choose your groups again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’école a modifié les groupes de cette classe. Choisissez à nouveau vos groupes."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola megváltoztatta az osztály csoportjait. Válaszd ki újra a csoportjaidat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校がこのクラスのグループを変更しました。グループをもう一度選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Szkoła zmieniła grupy tej klasy. Wybierz swoje grupy ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Școala a schimbat grupele acestei clase. Alege din nou grupele tale."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola zmenila skupiny tejto triedy. Vyberte, prosím, svoje skupiny znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа је променила групе овог одељења. Поново изаберите своје групе."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Škola je promenila grupe ovog odeljenja. Ponovo izaberite svoje grupe."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Школа змінила групи цього класу. Виберіть свої групи ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校更改了该班级的分组。请重新选择你的分组。"
+          }
+        }
+      }
+    },
+    "bakalari.error.invalidAddress" : {
+      "comment" : "Bakaláři (Czech school system) connection error: the typed or listed school address cannot be used (not a web address, a local network address, odd characters). Keep the name Bakaláři.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toto není adresa školy v systému Bakaláři. Vyberte školu ze seznamu, nebo zkopírujte adresu její stránky Bakaláři."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das ist keine Bakaláři-Schuladresse. Wähle die Schule aus der Liste oder kopiere die Adresse ihrer Bakaláři-Seite."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not a Bakaláři school address. Pick the school from the list, or copy the address of its Bakaláři page."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce n’est pas une adresse d’école Bakaláři. Choisissez l’école dans la liste ou copiez l’adresse de sa page Bakaláři."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez nem Bakaláři-iskolacím. Válaszd ki az iskolát a listából, vagy másold be a Bakaláři-oldalának címét."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři の学校アドレスではありません。一覧から学校を選ぶか、学校の Bakaláři ページのアドレスをコピーしてください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To nie jest adres szkoły w systemie Bakaláři. Wybierz szkołę z listy albo skopiuj adres jej strony Bakaláři."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aceasta nu este o adresă de școală Bakaláři. Alege școala din listă sau copiază adresa paginii sale Bakaláři."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toto nie je adresa školy v systéme Bakaláři. Vyberte školu zo zoznamu alebo skopírujte adresu jej stránky Bakaláři."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ово није адреса школе у систему Bakaláři. Изаберите школу са листе или копирајте адресу њене Bakaláři странице."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovo nije adresa škole u sistemu Bakaláři. Izaberite školu sa liste ili kopirajte adresu njene Bakaláři stranice."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Це не адреса школи в Bakaláři. Виберіть школу зі списку або скопіюйте адресу її сторінки Bakaláři."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这不是 Bakaláři 学校地址。请从列表中选择学校，或复制该校 Bakaláři 页面的地址。"
+          }
+        }
+      }
+    },
+    "bakalari.error.moved" : {
+      "comment" : "Bakaláři connection error: the school's address redirects to a different server, which Tabula does not follow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa školy v systému Bakaláři teď vede na jiný server. Vyberte prosím školu ze seznamu znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Bakaláři-Adresse der Schule führt jetzt zu einem anderen Server. Wähle die Schule erneut aus der Liste."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's Bakaláři address now leads to another server. Pick the school from the list again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’adresse Bakaláři de l’école mène désormais à un autre serveur. Choisissez à nouveau l’école dans la liste."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola Bakaláři-címe most egy másik szerverre vezet. Válaszd ki újra az iskolát a listából."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の Bakaláři アドレスが別のサーバーにつながるようになりました。一覧から学校をもう一度選んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adres szkoły w systemie Bakaláři prowadzi teraz do innego serwera. Wybierz szkołę z listy ponownie."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa Bakaláři a școlii duce acum la alt server. Alege din nou școala din listă."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa školy v systéme Bakaláři teraz vedie na iný server. Vyberte, prosím, školu zo zoznamu znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři адреса школе сада води на други сервер. Поново изаберите школу са листе."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři adresa škole sada vodi na drugi server. Ponovo izaberite školu sa liste."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Адреса школи в Bakaláři тепер веде на інший сервер. Виберіть школу зі списку ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "该校的 Bakaláři 地址现在指向另一台服务器。请重新从列表中选择学校。"
+          }
+        }
+      }
+    },
+    "bakalari.error.notPublished" : {
+      "comment" : "Bakaláři: the school has no public timetable page for classes (the public module is off).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato škola v Bakalářích nezveřejňuje veřejný rozvrh tříd. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Schule veröffentlicht in Bakaláři keinen öffentlichen Klassenstundenplan. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This school does not publish a public class timetable in Bakaláři. You can import the timetable from a photo or a calendar file instead."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette école ne publie pas d’emploi du temps public des classes dans Bakaláři. Vous pouvez plutôt importer l’emploi du temps depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az iskola nem tesz közzé nyilvános osztályórarendet a Bakaláři rendszerben. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この学校は Bakaláři でクラスの時間割を公開していません。代わりに、写真やカレンダーファイルから時間割を読み込めます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta szkoła nie publikuje w systemie Bakaláři publicznego planu lekcji klas. Zamiast tego możesz zaimportować plan lekcji ze zdjęcia albo z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această școală nu publică în Bakaláři un orar public al claselor. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto škola v systéme Bakaláři nezverejňuje verejný rozvrh tried. Rozvrh môžete namiesto toho importovať z fotky alebo zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ова школа не објављује јавни распоред одељења у систему Bakaláři. Уместо тога можете да увезете распоред из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova škola ne objavljuje javni raspored odeljenja u sistemu Bakaláři."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця школа не публікує в Bakaláři загальнодоступний розклад класів. Натомість можна імпортувати розклад із фото або файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "该校未在 Bakaláři 中公开班级课表。你可以改为从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "bakalari.error.notSecure" : {
+      "comment" : "Bakaláři connection error: the school's address starts with http, not https. Keep 'https'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa školy v systému Bakaláři není zabezpečená (chybí https), proto ji Tabula nečte."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Bakaláři-Adresse der Schule ist nicht sicher (kein https), daher liest Tabula sie nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's Bakaláři address is not secure (no https), so Tabula does not read it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’adresse Bakaláři de l’école n’est pas sécurisée (pas de https) : Tabula ne la lit pas."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola Bakaláři-címe nem biztonságos (nincs https), ezért a Tabula nem olvassa."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の Bakaláři アドレスは安全ではない（https ではない）ため、Tabula は読み込みません。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adres szkoły w systemie Bakaláři nie jest bezpieczny (brak https), dlatego Tabula go nie odczytuje."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa Bakaláři a școlii nu este securizată (fără https), așa că Tabula nu o citește."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresa školy v systéme Bakaláři nie je zabezpečená (chýba https), preto ju Tabula nečíta."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři адреса школе није безбедна (нема https), па је Tabula не чита."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři adresa škole nije bezbedna (nema https), pa je Tabula ne čita."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Адреса школи в Bakaláři не захищена (немає https), тому Tabula її не читає."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "该校的 Bakaláři 地址不安全（不是 https），因此 Tabula 不会读取。"
+          }
+        }
+      }
+    },
+    "bakalari.error.signInRequired" : {
+      "comment" : "Bakaláři: the school hides its public timetable and asks for a Bakaláři sign-in, which the app does not offer yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tato škola zobrazuje rozvrh jen po přihlášení. Přihlášení do Bakalářů Tabula zatím nepodporuje; místo toho můžete importovat fotku rozvrhu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Schule zeigt ihren Stundenplan nur nach der Anmeldung. Die Anmeldung bei Bakaláři wird noch nicht unterstützt; du kannst stattdessen ein Foto des Stundenplans importieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This school shows its timetable only after sign-in. Signing in to Bakaláři is not supported yet; you can import a photo of the timetable instead."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette école n’affiche son emploi du temps qu’après connexion. La connexion à Bakaláři n’est pas encore prise en charge ; vous pouvez importer une photo de l’emploi du temps à la place."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ez az iskola csak bejelentkezés után mutatja az órarendjét. A Bakaláři-bejelentkezés még nem támogatott; helyette importálhatsz fotót az órarendről."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この学校はサインイン後にのみ時間割を表示します。Bakaláři へのサインインにはまだ対応していません。代わりに時間割の写真を読み込めます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta szkoła pokazuje plan lekcji dopiero po zalogowaniu. Logowanie do Bakaláři nie jest jeszcze obsługiwane; zamiast tego możesz zaimportować zdjęcie planu lekcji."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Această școală își arată orarul doar după autentificare. Autentificarea în Bakaláři nu este încă acceptată; poți importa în schimb o fotografie a orarului."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táto škola zobrazuje rozvrh iba po prihlásení. Prihlásenie do systému Bakaláři Tabula zatiaľ nepodporuje; namiesto toho môžete importovať fotku rozvrhu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ова школа приказује распоред тек после пријаве. Пријава у Bakaláři још није подржана; уместо тога можете да увезете фотографију распореда."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ova škola prikazuje raspored tek posle prijave. Prijava u Bakaláři još nije podržana; umesto toga možete da uvezete fotografiju rasporeda."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ця школа показує розклад лише після входу. Вхід до Bakaláři поки не підтримується; натомість можна імпортувати фото розкладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "该校只在登录后显示课表。目前尚不支持登录 Bakaláři；你可以改为导入课表照片。"
+          }
+        }
+      }
+    },
+    "bakalari.error.tooLarge" : {
+      "comment" : "Bakaláři connection error: the page or list is over the size limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpověď školy je větší, než Tabula dokáže přijmout. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Antwort der Schule ist größer, als Tabula annimmt. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's answer is larger than Tabula accepts. You can import the timetable from a photo or a calendar file instead."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La réponse de l’école dépasse la taille acceptée par Tabula. Vous pouvez plutôt importer l’emploi du temps depuis une photo ou un fichier de calendrier."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola válasza nagyobb, mint amit a Tabula elfogad. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校からの応答が Tabula の上限を超えています。代わりに、写真やカレンダーファイルから時間割を読み込めます。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpowiedź szkoły jest większa, niż Tabula przyjmuje. Zamiast tego możesz zaimportować plan lekcji ze zdjęcia albo z pliku kalendarza."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Răspunsul școlii este mai mare decât acceptă Tabula. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odpoveď školy je väčšia, než dokáže Tabula prijať. Rozvrh môžete namiesto toho importovať z fotky alebo zo súboru kalendára."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Одговор школе је већи него што Tabula прихвата. Уместо тога можете да увезете распоред из фотографије или датотеке календара."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Odgovor škole je veći nego što Tabula prihvata."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відповідь школи більша, ніж приймає Tabula. Натомість можна імпортувати розклад із фото або файлу календаря."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校的回复超出了 Tabula 接受的大小。你可以改为从照片或日历文件导入课表。"
+          }
+        }
+      }
+    },
+    "bakalari.error.unreachable" : {
+      "comment" : "Bakaláři connection error: offline, a timeout or a server error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server Bakaláři vaší školy neodpověděl. Zkontrolujte připojení a zkuste to později znovu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Bakaláři-Server der Schule hat nicht geantwortet. Prüfe deine Verbindung und versuche es später erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The school's Bakaláři server did not answer. Check your connection and try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le serveur Bakaláři de l’école n’a pas répondu. Vérifiez votre connexion et réessayez plus tard."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Az iskola Bakaláři-szervere nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra később."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校の Bakaláři サーバーから応答がありません。接続を確認して、後でもう一度試してください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serwer Bakaláři szkoły nie odpowiedział. Sprawdź połączenie i spróbuj ponownie później."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serverul Bakaláři al școlii nu a răspuns. Verifică conexiunea și încearcă din nou mai târziu."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server Bakaláři vašej školy neodpovedal. Skontrolujte pripojenie a skúste to neskôr znova."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři сервер школе није одговорио. Проверите везу и покушајте поново касније."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři server škole nije odgovorio. Proverite vezu i pokušajte ponovo kasnije."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сервер Bakaláři школи не відповів. Перевірте з’єднання і спробуйте пізніше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学校的 Bakaláři 服务器没有响应。请检查网络连接，稍后再试。"
+          }
+        }
+      }
+    },
+    "bakalari.error.unreadable" : {
+      "comment" : "Bakaláři connection error: the page has an unknown or changed format. The app never guesses a timetable from it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři poslali stránku, kterou Tabula neumí přečíst. Nic se nezměnilo; zkuste to později znovu, nebo importujte fotku rozvrhu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři hat eine Seite gesendet, die Tabula nicht lesen kann. Es wurde nichts geändert; versuche es später erneut oder importiere ein Foto des Stundenplans."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bakaláři sent a page Tabula cannot read. Nothing was changed; try again later, or import a photo of the timetable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři a envoyé une page que Tabula ne peut pas lire. Rien n’a été modifié ; réessayez plus tard ou importez une photo de l’emploi du temps."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Bakaláři olyan oldalt küldött, amelyet a Tabula nem tud olvasni. Semmi sem változott; próbáld újra később, vagy importálj fotót az órarendről."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři から Tabula が読み取れないページが届きました。何も変更していません。後でもう一度試すか、時間割の写真を読み込んでください。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři wysłał stronę, której Tabula nie potrafi odczytać. Nic nie zostało zmienione; spróbuj ponownie później albo zaimportuj zdjęcie planu lekcji."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři a trimis o pagină pe care Tabula nu o poate citi. Nu s-a schimbat nimic; încearcă din nou mai târziu sau importă o fotografie a orarului."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři poslali stránku, ktorú Tabula nevie prečítať. Nič sa nezmenilo; skúste to neskôr znova alebo importujte fotku rozvrhu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři је послао страницу коју Tabula не може да прочита. Ништа није промењено; покушајте поново касније или увезите фотографију распореда."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři je poslao stranicu koju Tabula ne može da pročita. Ništa nije promenjeno; pokušajte ponovo kasnije ili uvezite fotografiju rasporeda."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři надіслав сторінку, яку Tabula не може прочитати. Нічого не змінено; спробуйте пізніше або імпортуйте фото розкладу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakaláři 发送了 Tabula 无法读取的页面。未做任何更改，请稍后再试，或导入课表照片。"
+          }
+        }
+      }
+    },
+    "bakalari.notAffiliated" : {
+      "comment" : "Bakaláři: one-line note that the app is independent of the vendor. Keep the company name exactly.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nijak nesouvisí se společností BAKALÁŘI software s.r.o."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula steht in keiner Verbindung zu BAKALÁŘI software s.r.o."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabula is not affiliated with BAKALÁŘI software s.r.o."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula n’est pas affiliée à BAKALÁŘI software s.r.o."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Tabula nem áll kapcsolatban a BAKALÁŘI software s.r.o. céggel."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula は BAKALÁŘI software s.r.o. とは無関係です。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nie jest powiązana z BAKALÁŘI software s.r.o."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nu este afiliată cu BAKALÁŘI software s.r.o."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nijako nesúvisí so spoločnosťou BAKALÁŘI software s.r.o."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula није повезана са компанијом BAKALÁŘI software s.r.o."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula nije povezana sa kompanijom BAKALÁŘI software s.r.o."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula не пов’язана з BAKALÁŘI software s.r.o."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tabula 与 BAKALÁŘI software s.r.o. 无任何关联。"
+          }
+        }
+      }
+    },
+    "bakalari.preview.leftOut" : {
+      "comment" : "Bakaláři preview: lessons without a subject or valid times, or in alternating weeks Tabula cannot hold (plural on arg 1).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny se nepodařilo zařadit, a proto byly vynechány."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny se nepodařilo zařadit, a proto byly vynechány."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodinu se nepodařilo zařadit, a proto byla vynechána."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodin se nepodařilo zařadit, a proto byly vynechány."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunde konnte nicht eingeordnet werden und wurde ausgelassen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Stunden konnten nicht eingeordnet werden und wurden ausgelassen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lesson could not be placed and was left out."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld lessons could not be placed and were left out."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours n’a pas pu être placé et a été ignoré."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cours n’ont pas pu être placés et ont été ignorés."
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld órát nem sikerült beosztani, ezért kimaradt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld órát nem sikerült beosztani, ezért kimaradtak."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "配置できずに除外した授業：%lld件"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Pominięto %lld lekcje, których nie udało się umieścić."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Pominięto %lld lekcji, których nie udało się umieścić."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Pominięto %lld lekcję, której nie udało się umieścić."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Pominięto %lld lekcji, których nie udało się umieścić."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ore nu au putut fi plasate și au fost omise."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld oră nu a putut fi plasată și a fost omisă."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld de ore nu au putut fi plasate și au fost omise."
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny sa nepodarilo zaradiť, preto boli vynechané."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodiny sa nepodarilo zaradiť, preto boli vynechané."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodinu sa nepodarilo zaradiť, preto bola vynechaná."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld hodín sa nepodarilo zaradiť, preto boli vynechané."
+                }
+              }
+            }
+          }
+        },
+        "sr" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часа нису могла да се распореде и изостављена су."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld час није могао да се распореди и изостављен је."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld часова није могло да се распореди и изостављено је."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časa nisu mogla da se rasporede i izostavljena su."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld čas nije mogao da se rasporedi i izostavljen je."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld časova nije moglo da se rasporedi i izostavljeno je."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроки не вдалося розмістити, тому їх пропущено."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроків не вдалося розмістити, тому їх пропущено."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld урок не вдалося розмістити, тому його пропущено."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld уроку не вдалося розмістити, тому їх пропущено."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld 节课无法排入，已略过。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "calendarLink.connect.allGroups" : {
       "comment" : "Calendar link: group picker choice that keeps the lessons of every group.",
       "extractionState" : "manual",
@@ -20504,79 +21890,79 @@
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Smazat hodiny"
+            "value" : "Smazat hodiny a zkoušky"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stunden löschen"
+            "value" : "Stunden und Prüfungen löschen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete Lessons"
+            "value" : "Delete Lessons and Exams"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer les cours"
+            "value" : "Supprimer les cours et examens"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Órák törlése"
+            "value" : "Órák és vizsgák törlése"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "授業を削除"
+            "value" : "授業と試験を削除"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usuń zajęcia"
+            "value" : "Usuń zajęcia i egzaminy"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Șterge orele"
+            "value" : "Șterge orele și examenele"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vymazať hodiny"
+            "value" : "Vymazať hodiny a skúšky"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Обриши часове"
+            "value" : "Обриши часове и испите"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Obriši časove"
+            "value" : "Obriši časove i ispite"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Видалити заняття"
+            "value" : "Видалити заняття й іспити"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "删除课程"
+            "value" : "删除课程和考试"
           }
         }
       }
@@ -20666,85 +22052,85 @@
       }
     },
     "calendarLink.remove.message" : {
-      "comment" : "Remove the calendar link: dialog message.",
+      "comment" : "Remove the calendar link: dialog message (Keep keeps the lessons and exams from the link; Delete deletes them).",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula odkaz zapomene, ale na vaší univerzitě bude fungovat dál; pokud to univerzita umožňuje, můžete ho tam vypnout. Hodiny z něj mohou zůstat jako běžné hodiny nebo se mohou smazat. Co jste přidali sami, zůstane."
+            "value" : "Tabula odkaz zapomene, ale na vaší univerzitě bude fungovat dál; pokud to univerzita umožňuje, můžete ho tam vypnout. Hodiny a zkoušky z něj mohou zůstat bez dalších aktualizací nebo se mohou smazat. Co jste přidali sami, zůstane."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula vergisst den Link, an deiner Hochschule funktioniert er aber weiter; wo die Hochschule es erlaubt, kannst du ihn dort abschalten. Die Stunden daraus können als normale Stunden bleiben oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."
+            "value" : "Tabula vergisst den Link, an deiner Hochschule funktioniert er aber weiter; wo die Hochschule es erlaubt, kannst du ihn dort abschalten. Die Stunden und Prüfungen daraus können bleiben, ohne Aktualisierung, oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula forgets the link, but it keeps working at your university; where your university allows it, you can turn it off there. The lessons from it can stay as normal lessons, or be deleted. What you added yourself stays."
+            "value" : "Tabula forgets the link, but it keeps working at your university; where your university allows it, you can turn it off there. The lessons and exams from it can stay, no longer updated, or be deleted. What you added yourself stays."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula oublie le lien, mais il continue de fonctionner dans votre université ; si elle le permet, vous pouvez le désactiver là-bas. Les cours qui en viennent peuvent rester comme cours normaux, ou être supprimés. Ce que vous avez ajouté vous-même reste."
+            "value" : "Tabula oublie le lien, mais il continue de fonctionner dans votre université ; si elle le permet, vous pouvez le désactiver là-bas. Les cours et examens qui en viennent peuvent rester, sans mise à jour, ou être supprimés. Ce que vous avez ajouté vous-même reste."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Tabula elfelejti a hivatkozást, de az egyetemeden tovább működik; ha az egyetem engedi, ott kikapcsolhatod. Az onnan érkezett órák megmaradhatnak normál óraként, vagy törölhetők. Amit te adtál hozzá, megmarad."
+            "value" : "A Tabula elfelejti a hivatkozást, de az egyetemeden tovább működik; ha az egyetem engedi, ott kikapcsolhatod. Az onnan érkezett órák és vizsgák megmaradhatnak frissítés nélkül, vagy törölhetők. Amit te adtál hozzá, megmarad."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabulaはリンクを忘れますが、大学側ではリンクは引き続き有効です。大学が許可している場合は、大学側で無効にできます。リンクから取り込んだ授業は通常の授業として残すことも、削除することもできます。自分で追加したものは残ります。"
+            "value" : "Tabulaはリンクを忘れますが、大学側ではリンクは引き続き有効です。大学が許可している場合は、大学側で無効にできます。リンクから取り込んだ授業と試験は、更新されない状態で残すことも、削除することもできます。自分で追加したものは残ります。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zapomni link, ale na uczelni będzie on nadal działał; jeśli uczelnia na to pozwala, możesz go tam wyłączyć. Zajęcia z niego mogą zostać jako zwykłe zajęcia albo zostać usunięte. To, co dodałeś sam, zostanie."
+            "value" : "Tabula zapomni link, ale na uczelni będzie on nadal działał; jeśli uczelnia na to pozwala, możesz go tam wyłączyć. Zajęcia i egzaminy z niego mogą zostać, bez aktualizacji, albo zostać usunięte. To, co dodałeś sam, zostanie."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula uită linkul, dar el funcționează în continuare la universitate; dacă universitatea permite, îl poți dezactiva acolo. Orele din el pot rămâne ca ore obișnuite sau pot fi șterse. Ce ai adăugat tu rămâne."
+            "value" : "Tabula uită linkul, dar el funcționează în continuare la universitate; dacă universitatea permite, îl poți dezactiva acolo. Orele și examenele din el pot rămâne, fără actualizări, sau pot fi șterse. Ce ai adăugat tu rămâne."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula odkaz zabudne, ale na vašej univerzite bude fungovať ďalej; ak to univerzita umožňuje, môžete ho tam vypnúť. Hodiny z neho môžu zostať ako bežné hodiny alebo sa môžu vymazať. Čo ste pridali sami, zostane."
+            "value" : "Tabula odkaz zabudne, ale na vašej univerzite bude fungovať ďalej; ak to univerzita umožňuje, môžete ho tam vypnúť. Hodiny a skúšky z neho môžu zostať bez ďalších aktualizácií alebo sa môžu vymazať. Čo ste pridali sami, zostane."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula заборавља линк, али он и даље ради на универзитету; где универзитет то дозвољава, можете га тамо искључити. Часови из њега могу остати као обични часови или бити обрисани. Оно што сте сами додали остаје."
+            "value" : "Tabula заборавља линк, али он и даље ради на универзитету; где универзитет то дозвољава, можете га тамо искључити. Часови и испити из њега могу остати, без ажурирања, или бити обрисани. Оно што сте сами додали остаје."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula zaboravlja link, ali on i dalje radi na univerzitetu; gde univerzitet to dozvoljava, možete ga tamo isključiti. Časovi iz njega mogu ostati kao obični časovi ili biti obrisani. Ono što ste sami dodali ostaje."
+            "value" : "Tabula zaboravlja link, ali on i dalje radi na univerzitetu; gde univerzitet to dozvoljava, možete ga tamo isključiti. Časovi i ispiti iz njega mogu ostati, bez ažuriranja, ili biti obrisani. Ono što ste sami dodali ostaje."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula забуде посилання, але в університеті воно й далі працюватиме; якщо університет дозволяє, його можна вимкнути там. Заняття з нього можуть залишитися звичайними заняттями або бути видалені. Те, що ви додали самі, залишиться."
+            "value" : "Tabula забуде посилання, але в університеті воно й далі працюватиме; якщо університет дозволяє, його можна вимкнути там. Заняття й іспити з нього можуть залишитися, без оновлень, або бути видалені. Те, що ви додали самі, залишиться."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula 会忘记此链接，但它在你的大学那边仍然有效；如果大学允许，你可以在那里将其停用。来自它的课程可以作为普通课程保留，也可以删除。你自己添加的内容会保留。"
+            "value" : "Tabula 会忘记此链接，但它在你的大学那边仍然有效；如果大学允许，你可以在那里将其停用。来自它的课程和考试可以保留（不再更新），也可以删除。你自己添加的内容会保留。"
           }
         }
       }
@@ -57638,43 +59024,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula behält eine EduPage-Verbindung. Ändere die Klasse oder entferne die Verbindung in Einstellungen › Schulverbindung."
+            "value" : "Tabula kann nur eine EduPage-Verbindung haben. Ändere die Klasse oder entferne die Verbindung in Einstellungen › Schulverbindung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula keeps one EduPage connection. Change the class or remove the connection in Settings › School Connection."
+            "value" : "Tabula can have only one EduPage connection. Change the class or remove the connection in Settings › School Connection."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula ne gère qu’une seule connexion EduPage. Changez de classe ou supprimez la connexion dans Réglages › Connexion à l’école."
+            "value" : "Tabula ne peut avoir qu’une seule connexion EduPage. Changez de classe ou supprimez la connexion dans Réglages › Connexion à l’école."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Tabula egy EduPage-kapcsolatot tart fenn. Az osztályt módosíthatod, vagy a kapcsolatot eltávolíthatod itt: Beállítások › Iskolai kapcsolat."
+            "value" : "A Tabulának csak egy EduPage-kapcsolata lehet. Az osztályt módosíthatod, vagy a kapcsolatot eltávolíthatod itt: Beállítások › Iskolai kapcsolat."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "TabulaはEduPageとの接続を1つだけ保持します。クラスの変更や接続の削除は、設定 › 学校との連携で行えます。"
+            "value" : "TabulaはEduPageとの接続を1つしか持てません。クラスの変更や接続の削除は、設定 › 学校との連携で行えます。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula obsługuje jedno połączenie z EduPage. Zmień klasę lub usuń połączenie w Ustawienia › Połączenie ze szkołą."
+            "value" : "Tabula może mieć tylko jedno połączenie z EduPage. Zmień klasę lub usuń połączenie w Ustawienia › Połączenie ze szkołą."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula păstrează o singură conexiune EduPage. Schimbă clasa sau elimină conexiunea în Setări › Conexiune cu școala."
+            "value" : "Tabula poate avea o singură conexiune EduPage. Schimbă clasa sau elimină conexiunea în Setări › Conexiune cu școala."
           }
         },
         "sk" : {
@@ -57686,25 +59072,25 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula држи једну везу са EduPage-ом. Промените разред или уклоните везу у Подешавања › Веза са школом."
+            "value" : "Tabula може имати само једну везу са EduPage-ом. Промените разред или уклоните везу у Подешавања › Веза са школом."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula drži jednu vezu sa EduPage-om. Promenite razred ili uklonite vezu u Podešavanja › Veza sa školom."
+            "value" : "Tabula može imati samo jednu vezu sa EduPage-om. Promenite razred ili uklonite vezu u Podešavanja › Veza sa školom."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula підтримує одне підключення до EduPage. Змініть клас або вилучіть підключення в Параметри › Підключення до закладу."
+            "value" : "Tabula може мати лише одне підключення до EduPage. Змініть клас або вилучіть підключення в Параметри › Підключення до закладу."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula 只保留一个 EduPage 连接。请在“设置 › 学校连接”中更改班级或移除连接。"
+            "value" : "Tabula 只能有一个 EduPage 连接。请在“设置 › 学校连接”中更改班级或移除连接。"
           }
         }
       }
@@ -58400,13 +59786,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula is not connected with aSc or EduPage."
+            "value" : "Tabula is not affiliated with aSc or EduPage."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula n’est liée ni à aSc ni à EduPage."
+            "value" : "Tabula n’est affiliée ni à aSc ni à EduPage."
           }
         },
         "hu" : {
@@ -58430,7 +59816,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nu are legătură cu aSc sau EduPage."
+            "value" : "Tabula nu este afiliată cu aSc sau EduPage."
           }
         },
         "sk" : {
@@ -93041,25 +94427,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld zkoušky už v rozvrhu jsou a vynechají se."
+                  "value" : "%lld zkoušky už jsou v rozvrhu a vynechají se."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld zkoušky už v rozvrhu je a vynechá se."
+                  "value" : "%lld zkoušky už je v rozvrhu a vynechá se."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld zkouška už v rozvrhu je a vynechá se."
+                  "value" : "%lld zkouška už je v rozvrhu a vynechá se."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld zkoušek už v rozvrhu je a vynechá se."
+                  "value" : "%lld zkoušek už je v rozvrhu a vynechá se."
                 }
               }
             }
@@ -93209,25 +94595,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld skúšky už v rozvrhu sú a vynechajú sa."
+                  "value" : "%lld skúšky už sú v rozvrhu a vynechajú sa."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld skúšky už v rozvrhu je a vynechá sa."
+                  "value" : "%lld skúšky už je v rozvrhu a vynechá sa."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld skúška už v rozvrhu je a vynechá sa."
+                  "value" : "%lld skúška už je v rozvrhu a vynechá sa."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld skúšok už v rozvrhu je a vynechá sa."
+                  "value" : "%lld skúšok už je v rozvrhu a vynechá sa."
                 }
               }
             }
@@ -109004,43 +110390,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Seite zeigt nicht, dass sie deine ist, daher hat Tabula sie nicht gelesen. Wenn sich dein Name in MAIS geändert hat, melde dich mit Löschen ab und verbinde dich neu."
+            "value" : "Diese Seite zeigt nicht, dass sie deine ist, daher hat Tabula sie nicht gelesen. Wenn sich dein Name in MAIS geändert hat, melde dich mit „Noten und Prüfungstermine löschen“ ab und verbinde dich neu."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This page does not show that it is yours, so Tabula did not read it. If your name changed in MAIS, sign out with Delete and connect again."
+            "value" : "This page does not show that it is yours, so Tabula did not read it. If your name changed in MAIS, sign out with Delete Grades and Exam Dates and connect again."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue. Si votre nom a changé dans MAIS, déconnectez-vous avec Supprimer et reconnectez-vous."
+            "value" : "Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue. Si votre nom a changé dans MAIS, déconnectez-vous avec « Supprimer notes et dates d’examen » et reconnectez-vous."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be. Ha a neved megváltozott a MAIS-ban, jelentkezz ki a Törlés lehetőséggel, és csatlakozz újra."
+            "value" : "Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be. Ha a neved megváltozott a MAIS-ban, jelentkezz ki a Jegyek és vizsgaidőpontok törlése lehetőséggel, és csatlakozz újra."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このページがあなたのものだと確認できないため、Tabula は読み取りませんでした。MAIS で名前が変わった場合は、「削除」でサインアウトしてから接続し直してください。"
+            "value" : "このページがあなたのものだと確認できないため、Tabula は読み取りませんでした。MAIS で名前が変わった場合は、「成績と試験日程を削除」でサインアウトしてから接続し直してください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ta strona nie pokazuje, że należy do Ciebie, więc Tabula jej nie odczytała. Jeśli Twoje imię lub nazwisko w MAIS się zmieniło, wyloguj się z opcją Usuń i połącz ponownie."
+            "value" : "Ta strona nie pokazuje, że należy do Ciebie, więc Tabula jej nie odczytała. Jeśli Twoje imię lub nazwisko w MAIS się zmieniło, wyloguj się z opcją Usuń oceny i terminy egzaminów i połącz ponownie."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pagina nu arată că este a ta, așa că Tabula nu a citit-o. Dacă numele tău s-a schimbat în MAIS, deconectează-te cu Șterge și conectează-te din nou."
+            "value" : "Pagina nu arată că este a ta, așa că Tabula nu a citit-o. Dacă numele tău s-a schimbat în MAIS, deconectează-te cu Șterge notele și datele de examen și conectează-te din nou."
           }
         },
         "sk" : {
@@ -109052,25 +110438,25 @@
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На страници се не види да је ваша, па је Tabula није прочитала. Ако вам се име у MAIS-у променило, одјавите се са опцијом Обриши и поново се повежите."
+            "value" : "На страници се не види да је ваша, па је Tabula није прочитала. Ако вам се име у MAIS-у променило, одјавите се са опцијом Обриши оцене и рокове за испите и поново се повежите."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala. Ako vam se ime u MAIS-u promenilo, odjavite se sa opcijom Obriši i ponovo se povežite."
+            "value" : "Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala. Ako vam se ime u MAIS-u promenilo, odjavite se sa opcijom Obriši ocene i rokove za ispite i ponovo se povežite."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На сторінці не видно, що вона ваша, тому Tabula її не прочитала. Якщо ваше ім’я в MAIS змінилося, вийдіть із варіантом «Видалити» й підключіться знову."
+            "value" : "На сторінці не видно, що вона ваша, тому Tabula її не прочитала. Якщо ваше ім’я в MAIS змінилося, вийдіть із варіантом «Видалити оцінки й терміни іспитів» й підключіться знову."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此页面未显示属于你，因此 Tabula 没有读取它。如果你在 MAIS 中的姓名已更改，请选择“删除”退出登录，然后重新连接。"
+            "value" : "此页面未显示属于你，因此 Tabula 没有读取它。如果你在 MAIS 中的姓名已更改，请选择“删除成绩和考试安排”退出登录，然后重新连接。"
           }
         }
       }
@@ -110270,13 +111656,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tabula is not connected with ITernal or MAIS."
+            "value" : "Tabula is not affiliated with ITernal or MAIS."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula n’a aucun lien avec ITernal ni MAIS."
+            "value" : "Tabula n’est affiliée ni à ITernal ni à MAIS."
           }
         },
         "hu" : {
@@ -110300,7 +111686,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tabula nu are legătură cu ITernal sau MAIS."
+            "value" : "Tabula nu este afiliată cu ITernal sau MAIS."
           }
         },
         "sk" : {
@@ -148388,85 +149774,85 @@
       }
     },
     "schoolSync.error.suspiciousAnswer" : {
-      "comment" : "School sync: lessons, grades, homework or tests: less than half of the previous ones are left, or more than half are gone. The user must confirm before data is removed.",
+      "comment" : "School sync: lessons, grades, homework or tests: fewer than half of the items the school sent last time are in its new answer. The user must confirm before data is removed.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola poslala mnohem méně než minule nebo je většina údajů nová, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte údaje v systému své školy."
+            "value" : "V odpovědi školy zůstala méně než polovina toho, co poslala minule, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte údaje v systému své školy."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Schule hat viel weniger als beim letzten Mal gesendet oder das meiste ist neu, daher wurde nichts geändert. Prüfe die Daten bei deiner Schule, bevor du sie trotzdem übernimmst."
+            "value" : "In der Antwort der Schule ist weniger als die Hälfte von dem übrig, was sie beim letzten Mal gesendet hat, daher wurde nichts geändert. Prüfe die Daten bei deiner Schule, bevor du sie trotzdem übernimmst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The school sent much less than last time, or most of it is new, so nothing was changed. Check the data at your school before you apply it anyway."
+            "value" : "Less than half of what the school sent last time is still in its answer, so nothing was changed. Check the data at your school before you apply it anyway."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifiez les données de votre école avant de les appliquer quand même."
+            "value" : "Il reste moins de la moitié de ce que l’école a envoyé la dernière fois, rien n’a donc été modifié. Vérifiez les données de votre école avant de les appliquer quand même."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Az iskola sokkal kevesebbet küldött, mint legutóbb, vagy az adatok többsége új, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az adatokat az iskoládnál."
+            "value" : "Az iskola válaszában a legutóbb küldöttek kevesebb mint fele maradt meg, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az adatokat az iskoládnál."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校から届いた内容が前回よりかなり少ないか、ほとんどが新しいため、何も変更していません。それでも適用する前に、学校のデータを確認してください。"
+            "value" : "学校の回答に残っているのは前回の半分未満のため、何も変更していません。それでも適用する前に、学校のデータを確認してください。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Szkoła wysłała dużo mniej niż ostatnio albo większość danych jest nowa, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź dane w swojej szkole."
+            "value" : "W odpowiedzi szkoły zostało mniej niż połowa tego, co wysłała ostatnio, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź dane w swojej szkole."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Școala a trimis mult mai puțin decât data trecută sau majoritatea datelor sunt noi, așa că nu s-a schimbat nimic. Verifică datele la școala ta înainte să le aplici totuși."
+            "value" : "În răspunsul școlii a rămas mai puțin de jumătate din ce a trimis data trecută, așa că nu s-a schimbat nimic. Verifică datele la școala ta înainte să le aplici totuși."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola poslala oveľa menej ako minule alebo je väčšina údajov nová, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje v systéme svojej školy."
+            "value" : "V odpovedi školy zostala menej ako polovica toho, čo poslala minule, preto sa nič nezmenilo. Skôr ako to aj tak použijete, skontrolujte údaje v systéme svojej školy."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Школа је послала много мање него прошли пут или је већина података нова, па ништа није промењено. Проверите податке у својој школи пре него што их ипак примените."
+            "value" : "У одговору школе остало је мање од половине онога што је послала прошли пут, па ништа није промењено. Проверите податке у својој школи пре него што их ипак примените."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Škola je poslala mnogo manje nego prošli put ili je većina podataka nova, pa ništa nije promenjeno. Proverite podatke u svojoj školi pre nego što ih ipak primenite."
+            "value" : "U odgovoru škole ostalo je manje od polovine onoga što je poslala prošli put, pa ništa nije promenjeno. Proverite podatke u svojoj školi pre nego što ih ipak primenite."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Заклад надіслав набагато менше, ніж минулого разу, або більшість даних нові, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте дані у своєму закладі."
+            "value" : "У відповіді закладу залишилося менше половини того, що він надіслав минулого разу, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте дані у своєму закладі."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校发送的内容比上次少很多，或大部分是新的，因此没有做任何更改。若仍要应用，请先查看你学校的数据。"
+            "value" : "学校的回复中只剩下不到上次内容的一半，因此没有做任何更改。若仍要应用，请先查看你学校的数据。"
           }
         }
       }

@@ -517,6 +517,22 @@ struct EduPageTimetableTests {
             == ["2027-01-04 Maths", "2027-01-11 Physics", "2027-01-18 ", "2027-01-25 Maths"])
     }
 
+    /// A stored selection with any number (a damaged file): shift and offset are taken modulo the cycle, nothing traps.
+    @Test func storedShiftAndOffsetNeverTrap() throws {
+        let cards: [[String: Any]] = [["id": "a", "lessonid": "L1", "period": "1", "days": "1", "weeks": "100"],
+                                      ["id": "b", "lessonid": "L2", "period": "1", "days": "1", "weeks": "010"]]
+        let base = try EduPageBase(answer: Self.smallBase(weeks: ["A", "B", "C"], cards: cards))
+        func snapshot(shift: Int, offset: Int) throws -> SchoolSnapshot {
+            var selection = EduPageBase.Selection(className: "2.B", weekAnchor: .init(date: Self.today, week: .min, isoWeekParityOffset: offset))
+            selection.weekShift = shift
+            return try base.snapshot(school: Self.school, selection: selection, today: Self.today).0
+        }
+        // Int.max and Int.min are both 1 modulo 3.
+        let plain = try snapshot(shift: 1, offset: 1)
+        #expect(try snapshot(shift: .max, offset: .max) == plain && snapshot(shift: .min, offset: .min) == plain)
+        #expect(plain.timetable?.weekCycle?.isoWeekParityOffset == 1)
+    }
+
     // MARK: Changes (hand-written)
 
     @Test func changesCancelledVersusNotPublishedAndEvents() throws {

@@ -28,6 +28,7 @@ All values are still `needs_review` until a native speaker signs them off.
 | tap | ťuknite, ťuknutím | klepněte, klepnutím | |
 | keychain | kľúčenka | klíčenka | Apple's names |
 | device | zariadenie | zařízení | iPhone only where the English says iPhone |
+| not affiliated with | nijako nesúvisí s | nijak nesouvisí s | "Tabula nijako nesúvisí s …" |
 | read only | len na čítanie / Tabula iba číta | jen pro čtení / Tabula jen čte | |
 | sign you up for an exam or off one | prihlási na skúšku ani z nej neodhlási | přihlásí na zkoušku ani z ní neodhlásí | |
 | What you added yourself stays. | Čo ste pridali sami, zostane. | Co jste přidali sami, zůstane. | |

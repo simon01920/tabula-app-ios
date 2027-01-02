@@ -216,6 +216,7 @@ struct EduPageConnectingTests {
             case path.contains("akcia=login") && polls.value == 0:
                 return EduPageAnswer(status: 200, cookies: ["PHPSESSID": EduPageSecret("CANARY-session-2")], body: data(#"{"status":"OK","need2fa":"1"}"#))
             case path == "/login/twofactor": return EduPageAnswer(status: 200, body: data(#"<script>var props = {"deviceNames":["Phone"],"email":"p***@x.sk"};</script>"#))
+            case path.contains("sendEmail"): return EduPageAnswer(status: 200, body: data(#"{"status":"OK"}"#))
             case path.contains("checkIfConfirmed"):
                 polls.add()
                 return EduPageAnswer(status: 200, body: data(polls.value < 3 ? #"{"status":"wait"}"# : #"{"status":"ok","data":"CANARY-2fa-1"}"#))
@@ -229,6 +230,10 @@ struct EduPageConnectingTests {
         #expect(steps.flow.step == .secondFactor(EduPageSignIn.SecondFactor(deviceNames: ["Phone"], email: "p***@x.sk")))
         // The web login started without the mobile login's session.
         #expect(wire.requests[1].headers["Cookie"] == nil)
+        // The code was asked, then Back and a new sign-in: the new page has no code field and waits for the app again.
+        #expect(try await steps.sendEmailCode() == nil && steps.emailCodeSent)
+        try await steps.signIn(name: "pupil", password: EduPageSecret("CANARY-password-1"))
+        #expect(!steps.emailCodeSent && steps.waitsForApp)
         try await steps.waitForConfirmation { _ in }
         #expect(steps.flow.step == .chooseParts && polls.value == 3 && steps.error == nil)
         #expect(await steps.session?.value == "CANARY-session-2")
@@ -252,12 +257,26 @@ struct EduPageConnectingTests {
         }
         var steps = EduPageConnecting(wire: wire, flow: EduPageFlow(resuming: try EduPageSchool(input: "school-a"), selection: nil, parts: []),
                                       pause: .zero)
-        #expect(try await steps.sendEmailCode() == 30)
+        #expect(try await steps.sendEmailCode() == 30 && !steps.emailCodeSent)
         try await steps.waitForConfirmation { _ in }
         #expect(steps.error == .secondFactorExpired && wire.paths.filter { $0.contains("checkIfConfirmed") }.count == 100)
         try await steps.confirm(code: " 123456 ")
         let body = String(decoding: wire.requests.last?.body ?? Data(), as: UTF8.self)
         #expect(body.contains("123456"))
+    }
+
+    /// The code field shows only after the code was really sent: not when the request failed.
+    @Test func emailCodeFieldOnlyAfterTheCodeWasSent() async throws {
+        let tries = Counter()
+        let wire = FakeWire { request in
+            guard FakeWire.route(request).contains("sendEmail") else { return EduPageAnswer(status: 404) }
+            tries.add()   // the first answer is broken, the second sends the code
+            return EduPageAnswer(status: 200, body: data(tries.value == 1 ? #"{"status":"error"}"# : #"{"status":"OK"}"#))
+        }
+        var steps = EduPageConnecting(wire: wire, flow: EduPageFlow(resuming: try EduPageSchool(input: "school-a"), selection: nil, parts: []),
+                                      pause: .zero)
+        #expect(try await steps.sendEmailCode() == nil && steps.error != nil && !steps.emailCodeSent)
+        #expect(try await steps.sendEmailCode() == nil && steps.error == nil && steps.emailCodeSent)
     }
 
     @Test func cancellingStopsEveryStep() async throws {

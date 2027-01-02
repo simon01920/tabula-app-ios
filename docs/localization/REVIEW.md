@@ -385,3 +385,11 @@ Values only, state stays `needs_review`: 71 Slovak and 68 Czech string units in 
 `schoolSync.*`, `import.calendar.single.*` and `share.preview.exams` / `share.preview.replace.message` rewritten by the model for
 natural wording, one term per thing and gender-neutral "vy" sentences. Terms: `docs/localization/GLOSSARY_SCHOOL.md`.
 Still model-authored, not native-checked: the owner reviews Slovak first.
+
+### Bakaláři public timetable, core (2027-01-02)
+14 new keys (`bakalari.error.*`, `bakalari.notAffiliated`, `bakalari.preview.leftOut`), model-authored for 11 languages
+(`sr-Latn` derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_BAKALARI.md` §5.
+- Czech and Slovak use "vy" and "prosím", and no past tense that marks the user's gender. Czech inflects the system's name
+  ("v Bakalářích", "Bakaláři poslali"), as Czech pupils say it; Slovak keeps "v systéme Bakaláři". Check that both read naturally.
+- Keep "BAKALÁŘI software s.r.o." exactly (the vendor's company name) and "https".
+- `bakalari.preview.leftOut` counts lessons ("hodina", "órát", "lekcja"), not items; Czech/Slovak "many" is only used for fractions.

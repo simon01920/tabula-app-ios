@@ -1,0 +1,25 @@
+{
+  "name": "Vzorov",
+  "schools": [
+    {
+      "id": "ZZVZOR0001",
+      "name": "Gymnázium Vzorové, Vzorov, Ukázková 12",
+      "schoolUrl": "https://bakalari.gymnazium-vzorove.example/"
+    },
+    {
+      "id": "ZZVZOR0002",
+      "name": "Základní škola Vzorov, Příkladová 3",
+      "schoolUrl": "https://zs-vzorov.example:4443/bakaweb/"
+    },
+    {
+      "id": "ZZVZOR0003",
+      "name": "Střední odborná škola Vzorov",
+      "schoolUrl": "http://sos-vzorov.example/"
+    },
+    {
+      "id": "ZZVZOR0004",
+      "name": "Základní škola a Mateřská škola Vzorov-Ukázky",
+      "schoolUrl": ""
+    }
+  ]
+}
