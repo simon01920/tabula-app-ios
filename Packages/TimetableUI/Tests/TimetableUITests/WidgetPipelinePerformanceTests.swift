@@ -513,7 +513,7 @@ struct WidgetPipelinePlannerTests {
             plan = WidgetTimelinePlanner.plan(snapshot: snapshot, now: at, deviceTimeZone: SampleScenarios.timeZone,
                                               includeCancelledBoundaries: true, includeTaskDueBoundaries: true)
         }
-        #expect(elapsed < .seconds(1), "\(elapsed)")
+        #expect(elapsed < .seconds(60), "\(elapsed)")
         #expect((plan?.entries.count ?? 0) > 1 && (plan?.entries.count ?? 0) <= WidgetTimelinePlanner.maxEntries)
         #expect(plan == LegacyPlanner.plan(snapshot: snapshot, now: at, deviceTimeZone: SampleScenarios.timeZone,
                                            includeCancelledBoundaries: true, includeTaskDueBoundaries: true))

@@ -1,0 +1,4 @@
+ {"psrozklad_export": { "roz_items": [
+{ "object" : "ПМ-11", "date" : "01.04.2027", "lesson_number" : "1", "lesson_time" : "08:30-09:50", "half" : "", "teacher" : "Їжакевич Євген Ґудзенко", "teachers_add" : "", "room" : "№ 5", "group" : "", "title" : "Інформатика — вступ «базовий»", "type" : "Лаб", "replacement" : "", "reservation" : "", "link" : "" }
+]
+,  "code" : "0"}}

@@ -851,3 +851,11 @@ Seen on Import Timetable › Calendar Link, iOS 27 simulator. Not a CI overload,
 | `URLSessionTaskDelegate.urlSession(_:task:willPerformHTTPRedirection:newRequest:)` returning `nil` delivers the 3xx to `bytes(for:delegate:)`; `HTTPCookie.cookies(withResponseHeaderFields:for:)` parses `Set-Cookie` | COMPILED (xtool); device UNVERIFIED | `EduPageURLSessionWire` |
 | Swift 6: a protocol refining `Sendable` must get its conformance in the class's own file (else a warning that becomes an error) | VERIFIED (xtool build) | `PendingSchoolAnswer` |
 | `MAISHTML.tables`: a `var isOver` set inside the local `closeCell` made the compiler fold `isOver ? nil : …` to `false` ("will never be executed", also in the base's rewrite); a flag held in a local class removes the warning. First try (an optional `tables`) hung the 50 000-cell test, because `tables?.append(stack.removeLast().rows)` skips the `removeLast()` when `tables` is `nil` | VERIFIED (swift build; validate.sh) | `MAISHTML.swift` |
+
+## 47. Optivum core and parallel builds (2027-01-02)
+| Fact | Status | Where |
+|---|---|---|
+| With several worktrees building at once, drive C: (which holds the WSL disk) ran out of space; WSL's ext4 then remounted **read-only** (`errors=remount-ro`, I/O errors, `swift test` failed with "Read-only file system" and a damaged `build.db`) until WSL was restarted. A build folder written during the episode must be deleted before the next build | VERIFIED (Optivum worktree) | `/root/.cache/tabula/optivum` removed and rebuilt |
+| While WSL is unusable, `swiftc -typecheck -swift-version 6` of `TimetableCore/Sources` with the Windows toolchain (6.4) checks the core; it needs stubs for `ShareDeflate` (zlib) and `fsync` and writes nothing | VERIFIED | stubs kept outside the repo |
+| Linux Foundation decodes `String(data:encoding: .isoLatin2)` (hand-written bytes) and encodes and decodes `.windowsCP1250` ("ą ś ź Ś", bytes that differ from ISO-8859-2), as older Optivum exports may need | VERIFIED (swift 6.4, WSL) | `OptivumHTML.init(answer:)`, `oldEncodingsAreReadOrRefused` |
+| Windows `python3` is the Store stub; use `py -3` (3.14) on Windows, or `python3` in WSL, for the l10n scripts | VERIFIED | — |

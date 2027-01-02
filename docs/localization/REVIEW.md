@@ -409,3 +409,23 @@ Connection › Bakaláři; Remove; the import alert), model-authored for 11 lang
   "co jste upravili", "Co jste přidali sami, zůstane." / "Čo ste pridali sami, zostane.", "propojení vytvořte znovu"); Slovak says
   "so systémom Bakaláři". New: the class question (`bakalari.classQuestion.*`, `bakalari.problem.classChanged`) and
   `bakalari.error.flush` / `edupage.error.flush` (the device could not save; nothing was connected).
+
+### ПС-Розклад (Ukrainian university timetables), core (2027-01-02)
+15 new keys (`rozklad.error.*`, `rozklad.notice.noTime`, `rozklad.notice.leftOut`, `rozklad.notAffiliated`), model-authored for 11
+languages (`sr-Latn` derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_ROZKLAD.md` §5.
+- Ukrainian first: polite plural ("Перевірте", "виберіть"), no past tense that marks the user's gender; a university lesson is
+  "заняття" (1/2 заняття, 5 занять). Keep "ПП «Політек-СОФТ»" and "ПС-Розклад" exactly; other languages write them in Latin
+  ("Politek-SOFT (PS-Rozklad)").
+- The notices count lessons ("hodina", "lekcja", "óra", "Lehrveranstaltung", "cours"); Czech/Slovak "many" is only used for fractions.
+- "Group" is the study group (академічна група); zh-Hans uses 班级, check that it reads right for a university.
+
+### Optivum public plan (Polish schools), core (2027-01-02)
+18 new keys (`optivum.error.*`, `optivum.notAffiliated`, `optivum.preview.*`), model-authored for 11 languages (`sr-Latn`
+derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_OPTIVUM.md` §5.
+- Polish first: it is the language of the users. It follows the app's Polish form ("Wybierz", "spróbuj", "Twoje"); "godzina
+  lekcyjna" for a period. Check that "tygodnie naprzemienne" is what pupils call alternating weeks.
+- Czech and Slovak use "vy" and "prosím"; "ste vybrali" / "jste vybrali" is plural, so it does not mark the user's gender.
+- Keep "VULCAN" in capitals, "Optivum", "http", "https", "/plan/" and "index.html" exactly.
+- `optivum.preview.leftOut` reuses the Bakaláři wording (same English). `optivum.preview.sharedPeriod` counts lessons and is
+  always at least 2 in practice.
+- `validFrom` and `generated` take a date formatted by the app; Hungarian avoids a suffix on the date ("kezdete: %@").
