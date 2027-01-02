@@ -90,6 +90,18 @@ public struct AISConnection: Codable, Hashable, Sendable {
         }
     }
 
+    /// Sign Out with Delete, in this order: the grades part first (its grades still use the university's subjects), then the
+    /// timetable's data, which then also deletes those subjects.
+    public func deletions(today: LocalDate) -> [DatabaseMutation] {
+        var steps: [DatabaseMutation] = []
+        if let part = student, let previous = part.previous {
+            steps.append(.applySchoolSync(previous: previous, current: MAISConnection.StudentPart.emptied(previous), into: part.into,
+                                          matches: part.matches, confirmed: true, today: today))
+        }
+        if let timetable { steps.append(.deleteSchoolData(previous: timetable, today: today)) }
+        return steps
+    }
+
     /// The core's scope (`<host>|person:<hash>`, never the study ID or student number).
     public static func scope(_ university: AISUniversity, person: String) -> String { university.scope(person: person) }
 

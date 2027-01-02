@@ -47,6 +47,14 @@ public struct SchoolRefreshStatus<Problem: SchoolRefreshProblem>: Codable, Hasha
         problem = nil
     }
 
+    /// The school answered (the session works), but the answer is much smaller: Apply Anyway is asked. Not a success (the last
+    /// applied answer stays the one), but an old problem and its failures go.
+    public mutating func asked(at date: Date) {
+        lastAttempt = date
+        failures = 0
+        problem = nil
+    }
+
     /// `false` = nothing recorded: "unreachable" while the app was not in front is iOS suspending it, not a failure.
     @discardableResult
     public mutating func failed(_ problem: Problem, appActive: Bool = true, at date: Date) -> Bool {

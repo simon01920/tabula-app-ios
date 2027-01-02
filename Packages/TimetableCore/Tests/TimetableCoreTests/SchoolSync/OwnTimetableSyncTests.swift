@@ -163,6 +163,33 @@ struct OwnTimetableSyncTests {
         #expect(plan.grades.isEmpty && plan.subjects.isEmpty)
     }
 
+    /// SCHOOL_SYNC §2 credits: a subject made only for its credits stays while the school lists it (a blank cell clears the
+    /// credits); after Skip deleted it, only an explicit "Add as New" brings it back.
+    @Test func aCreditsOnlySubjectSurvivesABlankCellAndComesBackOnAddAsNew() throws {
+        let external = "code:KX/ONL"
+        var first = Self.first
+        first.subjects.append(SchoolSubject(externalID: external, name: "Len kredity", credits: SubjectCredits(hundredths: 300)))
+        let made: Subject.ID = SchoolSyncPlanner.id("subject", external, source: "mais", scope: Self.scope)
+        func stored(_ db: TabulaDatabase) -> Subject? { db.subjects.first { $0.id == made } }
+        let (db, _) = try Self.sync(nil, first, into: Self.database)
+        #expect(stored(db)?.credits == SubjectCredits(hundredths: 300))
+        // (a) The cell is blank once: nothing changes (credits and subject stay), also at the next refresh.
+        var blank = first
+        blank.subjects[blank.subjects.count - 1].credits = nil
+        let (cleared, _) = try Self.sync(first, blank, into: db)
+        #expect(stored(cleared)?.isDeleted == false && stored(cleared)?.credits == SubjectCredits(hundredths: 300))
+        #expect(try stored(Self.sync(blank, blank, into: cleared).0)?.isDeleted == false)
+        // (b) Skip (left out of the answer) deletes it; listed again without a pick it stays deleted.
+        var skipped = first
+        skipped.subjects.removeLast()
+        let (gone, _) = try Self.sync(first, skipped, into: db)
+        #expect(stored(gone)?.isDeleted == true)
+        #expect(try stored(Self.sync(skipped, first, into: gone).0)?.isDeleted == true)
+        // "Add as New": the derived ID picked just now brings it back with its credits.
+        let (back, _) = try Self.sync(skipped, first, into: gone, matches: [external: made], corrected: [external])
+        #expect(stored(back)?.isDeleted == false && stored(back)?.credits == SubjectCredits(hundredths: 300))
+    }
+
     @Test func suspiciousAnswersAskFirst() throws {
         let (db, _) = try Self.sync(nil, Self.first, into: Self.database)
         #expect(throws: SchoolSyncError.suspiciousAnswer) {

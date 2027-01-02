@@ -118,8 +118,8 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     candidates are no match.
   - The student's subject keeps its name, colour, teacher and everything else; the sync never changes or deletes it, not when its
     last school grade leaves and not when the connection is removed with its data.
-  - **The one exception: credits** (STUDENT_TOOLS §7, owner request 2027-01-01). `SchoolSubject.credits` (`nil` = not read, changes
-    nothing; `keepingUnread` keeps the last answer's when a term or cell was not read) goes onto the subject it matches, the
+  - **The one exception: credits** (STUDENT_TOOLS §7, owner request 2027-01-01). `SchoolSubject.credits` (`nil` = not read or blank, changes nothing;
+    `keepingUnread` keeps the last answer's when a term or cell was not read) goes onto the subject it matches, the
     student's too: filled while the subject has none, updated while it still holds what the sync wrote (the credits in this device's
     `previous`); a value the student typed is never changed. Without credits in `previous` (a second phone, a reinstall, the first
     run after the update) the same number counts as the sync's, so only "earned" follows the school; another number stays.
@@ -128,8 +128,10 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     them, the old one is cleared while it still holds what the sync wrote (two phones with different maps settle the same way). Subjects the sync makes get them at once. Into the own
     timetable a school subject with credits counts as used: without a match it gets a subject of its own also without grades
     or exams (enrolled, or completed without a letter), listed like any unmatched one ("Add as New"; "Skip" leaves it out), kept
-    while the answer has it, deleted with Sign Out with Delete when nothing of the student's uses it, and made again on
-    connecting again. A subject without credits, grades, homework or exams is still not made. MAIS carries the credited subjects of terms
+    while the answer lists it (a blank credits cell changes nothing), deleted with Sign
+    Out with Delete when nothing of the student's uses it, and made again on connecting again. One the sync deleted after Skip
+    comes back only when the student picks "Add as New" for it (the derived ID in `matches`, the school ID in `corrected`);
+    one the student deleted and did not pick again stays deleted. A subject without credits, grades, homework or exams is still not made. MAIS carries the credited subjects of terms
     it did not read (RISKS #157); with every term read, a missing one goes. Sign Out with
     Delete clears them only while they still are what `previous` says; connecting again (also after Delete) fills them again.
     Only the two fields are written (the upsert stamps only those), never name, colour or anything else. The same rule runs
@@ -254,7 +256,7 @@ has wildcard DNS). **No request of ours uses `/`**, so such a school connects an
   in the Keychain, `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, not synced (a locked phone skips the refresh). Never in the database,
   backups, logs, screenshots or crash texts: in code they are `EduPageSecret` (not `Codable`, not `Hashable`, prints "•••"); `EduPageAccount`
   carries no session, and `EduPageRequest` prints without its body. Sign Out deletes them and the session, and asks whether to keep the
-  imported data. "Delete" (Sign Out or Disconnect) also removes the saved snapshot and the automatic backups made for the sync; items the user
+  imported data. "Delete" (Sign Out or Disconnect) also removes the saved snapshot; the backup written before "Replace" is the user's own timetable and stays (CALENDAR_LINKS §7); items the user
   made stay.
 - Grades, homework and tests that a school removes are deleted with their text cleared (title, notes, topics), so the tombstone keeps no
   results text; no schema change. Lessons, subjects and changes keep their tombstone fields as every other delete does.

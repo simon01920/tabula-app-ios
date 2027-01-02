@@ -184,11 +184,15 @@ public struct ICSSchoolCalendar: Sendable {
         let refreshing = previous != nil || !known.isEmpty
         var slots: [Slot: [LocalDate]] = [:]
         var exams: [String: SchoolExam] = [:]
-        for occurrence in expansion.occurrences {
+        // The expansion is a Set: in file order (the key index), so two exams sharing an ID keep the first one's kind every run.
+        for occurrence in expansion.occurrences.sorted(by: {
+            (Int($0.subject)!, $0.date, $0.start, $0.end) < (Int($1.subject)!, $1.date, $1.start, $1.end)
+        }) {
             let info = keys[Int(occurrence.subject)!]
             if let kind = info.exam {
                 let id = [Self.subjectID(info), occurrence.date.isoString, occurrence.start.isoString, occurrence.end.isoString,
                           info.examTitle ?? ""].joined(separator: "|")
+                guard exams[id] == nil else { continue }
                 let notes = ["\(occurrence.start.isoString)–\(occurrence.end.isoString)", info.room, info.building].compactMap { $0 }
                 exams[id] = SchoolExam(externalID: id, subjectID: Self.subjectID(info), title: info.examTitle ?? info.subject, kind: kind,
                                        date: occurrence.date, notes: notes.joined(separator: " · "))

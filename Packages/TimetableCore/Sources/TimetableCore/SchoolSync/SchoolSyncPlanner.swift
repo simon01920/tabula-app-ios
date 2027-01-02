@@ -135,6 +135,7 @@ public enum SchoolSyncPlanner {
         var run = Run(previous: previous, current: current, database: database, timetableID: own, today: today,
                       mode: previous != nil ? .refresh : .attach, match: match)
         run.isRemoval = removal
+        run.addedAsNew = corrected.filter { matches[$0] != nil && matches[$0] == match.targets[$0] }   // ownSubjects checks it is the derived ID
         // Where the last answer went: the kept match, for a school subject the student corrected just now where its items are,
         // else what the rules give without the pick (the earlier pick of one without items is not known: RISKS #155).
         let before = corrected.isEmpty ? nil : SchoolSubjectMatch(previous: previous, current: current, database: database, timetableID: own,
@@ -241,6 +242,8 @@ public enum SchoolSyncPlanner {
         var isRemoval = false
         /// Into the own timetable: where each school subject went when the last answer was written (see `plan(…, into:)`).
         var writtenTargets: [String: Subject.ID] = [:]
+        /// Into the own timetable: the school subjects the student picked "Add as New" for just now (their derived ID).
+        var addedAsNew: Set<String> = []
         var plan = SchoolSyncPlan()
 
         /// The subject entity of a school subject.
@@ -406,15 +409,17 @@ public enum SchoolSyncPlanner {
         var pendingSubjectDeletes: [Subject.ID] = []
 
         /// Into the own timetable: a subject of its own for each school subject used now that goes to none of the user's; those
-        /// the sync made earlier and that go elsewhere now, or are used no more, are deleted when nothing uses them. The user's
+        /// the sync made earlier and that go elsewhere now, or are used and listed no more, are deleted when nothing uses them. The user's
         /// subjects are never written or deleted.
         mutating func ownSubjects() {
             guard let match else { return }
-            // A subject with credits counts as used (enrolled, or completed without a letter): the credit total needs it.
+            let byID = Dictionary(database.subjects.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            // A subject with credits counts as used (enrolled, or completed without a letter): the credit total needs it. One the
+            // sync made stays while the school lists it (a blank credits cell once does not delete it).
             let used = Set((current.grades?.items.map(\.subjectID) ?? []) + (current.tasks?.items.compactMap(\.subjectID) ?? [])
                 + (current.exams?.items.compactMap(\.subjectID) ?? [])
-                + current.subjects.filter { $0.credits.map { SubjectCredits.range.contains($0.hundredths) } ?? false }.map(\.externalID))
-            let byID = Dictionary(database.subjects.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+                + current.subjects.filter { $0.credits.map { SubjectCredits.range.contains($0.hundredths) } ?? false }.map(\.externalID)
+                + current.subjects.filter { byID[id("subject", $0.externalID)].map { !$0.isDeleted } ?? false }.map(\.externalID))
             let old = Dictionary((previous?.subjects ?? []).map { ($0.externalID, $0) }, uniquingKeysWith: { first, _ in first })
             let colors = PalettePack.classic.colors
             var count = SchoolSyncCount()
@@ -432,11 +437,14 @@ public enum SchoolSyncPlanner {
                     count.added += 1
                     continue
                 }
-                // Deleted by the user: stays deleted, with its grades, and is not asked about again.
-                guard !stored.isDeleted else { continue }
+                // Deleted (by the user, or by the sync after Skip): stays deleted, with its grades, and is not asked about again,
+                // unless the student picked "Add as New" for it just now.
+                let revive = stored.isDeleted && addedAsNew.contains(item.externalID)
+                guard !stored.isDeleted || revive else { continue }
                 plan.unmatchedSubjects.append(item)
-                guard mode != .attach else { continue }
+                guard mode != .attach || revive else { continue }
                 var edited = stored
+                edited.meta.isDeleted = false
                 if let before = old[item.externalID], before.name != item.name { edited.name = item.name }
                 if let before = old[item.externalID], before.shortName != item.shortName { edited.shortName = item.shortName }
                 if edited != stored {
@@ -875,7 +883,8 @@ public enum SchoolSyncPlanner {
         mutating func subjectCredits() {
             let school = isRemoval ? [:] : credits(of: current, at: subjectEntity)
             let written = credits(of: previous, at: wrote)
-            // Old targets of school subjects still in this answer that no school subject goes to any more.
+            // Old targets of school subjects still in this answer that no school subject goes to any more. (A blank or unread
+            // credits cell of a listed subject changes nothing: one bad page must not shrink the total.)
             let left = Set(current.subjects.map { wrote($0.externalID) }).subtracting(current.subjects.map { subjectEntity($0.externalID) })
             for target in Set(school.keys).union(written.keys).sorted() {
                 let planned = plan.subjects.firstIndex { $0.id == target }

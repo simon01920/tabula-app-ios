@@ -97,7 +97,11 @@ private struct AISScenarioView: View {
             if scenario == .subjects, let active { sheet.into = .own(active) }
             guard scenario != .parts else { return }
             await sheet.read(database: database).value
-            if scenario == .report { sheet.report = AISReport.text(scenario.university, fields: sheet.reportFields) }
+            guard scenario == .report else { return }
+            // The unreadable answer's alert blocks a sheet: close it first, let it go, then show the Report (as its button does).
+            sheet.problemKey = nil
+            try? await Task.sleep(for: .milliseconds(700))
+            sheet.report = AISReport.text(scenario.university, fields: sheet.reportFields)
         }
     }
 

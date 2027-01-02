@@ -220,6 +220,13 @@ final class AISSync {
             if error.problem == .weekParityNeeded { held = answers }
             return record(error, scope: start, signingIn: nil)
         }
+        // A newer answer of the asked part: the unanswered question is never applied over it (as MAIS, EduPage and calendar
+        // links). A timetable question stays while the timetable was skipped (its 15 minutes).
+        switch pending?.answer {
+        case .timetable?: if result.timetable != nil { pending = nil }
+        case .student?: if result.student != nil { pending = nil }
+        case nil: break
+        }
         if let term = result.weekTerm, updated.weeks?.oddWeek != nil, updated.weeks?.term == nil { updated.weeks?.term = term }
         var problem: AISProblem?
         if let current = result.timetable, let previous = updated.timetable {
@@ -254,7 +261,7 @@ final class AISSync {
         if let problem {
             updated.status.failed(problem, at: model.now)
         } else if pending != nil {
-            updated.status.lastAttempt = model.now
+            updated.status.asked(at: model.now)
         } else {
             updated.status.succeeded(at: model.now)
             updated.reportFields = []
@@ -378,14 +385,8 @@ final class AISSync {
             load()
             guard let current = connection else { return nil }
             if deleteData {
-                if let previous = current.timetable {
-                    let result = CalendarLinkSync.result(of: model.apply(.deleteSchoolData(previous: previous, today: model.today)))
-                    guard CalendarLinkPolicy.mayForget(after: result) else { return "share.preview.error.apply" }
-                }
-                if let part = current.student, let previous = part.previous {
-                    let result = CalendarLinkSync.result(of: applyIntoOwn(previous: previous, current: MAISConnection.StudentPart.emptied(previous),
-                                                                          into: part.into, matches: part.matches, confirmed: true).raw)
-                    guard CalendarLinkPolicy.mayForget(after: result) else { return "share.preview.error.apply" }
+                for step in current.deletions(today: model.today) {
+                    guard CalendarLinkPolicy.mayForget(after: CalendarLinkSync.result(of: model.apply(step))) else { return "share.preview.error.apply" }
                 }
                 guard await model.flushForSync() else { return "school.delete.error.save" }
             }
