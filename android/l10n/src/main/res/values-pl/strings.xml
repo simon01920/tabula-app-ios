@@ -250,7 +250,7 @@
         <item quantity="other">"Pominięto %1$d lekcji, których nie udało się umieścić."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"Co tydzień"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"Lista klas szkoły się zmieniła (często na początku roku szkolnego). Tabula niczego nie zmieniła. Do której klasy teraz chodzisz?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Lista klas szkoły się zmieniła (często na początku roku szkolnego). Tabula niczego nie zmieniła, a automatyczne aktualizacje czekają na Twój wybór poniżej."</string>
     <string name="bakalari_problem_refused" formatted="false">"Nie udało się zapisać planu z systemu Bakaláři w Twoim planie lekcji. Nic nie zostało zmienione."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"Plan lekcji jest pusty"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"Brak publicznego planu"</string>

@@ -243,7 +243,7 @@
         <item quantity="other">"%1$d časova nije moglo da se rasporedi i izostavljeno je."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"Svake nedelje"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"Spisak odeljenja škole se promenio (često na početku školske godine). Tabula ništa nije promenila. U koje odeljenje sada idete?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Spisak odeljenja škole se promenio (često na početku školske godine). Tabula ništa nije promenila, a automatska ažuriranja čekaju vaš izbor ispod."</string>
     <string name="bakalari_problem_refused" formatted="false">"Raspored iz sistema Bakaláři nije mogao da se sačuva u vaš raspored. Ništa nije promenjeno."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"Raspored je prazan"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"Nema javnog rasporeda"</string>

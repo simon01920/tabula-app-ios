@@ -236,7 +236,7 @@
         <item quantity="other">"%1$d lessons could not be placed and were left out."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"Every Week"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"The school's class list has changed (often at the start of a school year). Tabula changed nothing. Which class are you in now?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"The school's class list has changed (often at the start of a school year). Tabula changed nothing; automatic updates wait for your choice below."</string>
     <string name="bakalari_problem_refused" formatted="false">"The timetable from Bakaláři could not be saved into your timetable. Nothing was changed."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"The Timetable Is Empty"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"No Public Timetable"</string>

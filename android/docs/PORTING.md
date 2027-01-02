@@ -424,11 +424,8 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
 - **Core differences:** `BakalariURL` reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for
   a text that is no valid address. Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first
   spelling is kept. `toString` of a page, a lesson and the timetable holds no names.
-- **Ahead of Swift main** (a Swift follow-up of 2027-01-02 brings the same; then put the cases into the golden file and run it again): a port whose digits do not parse is refused,
-  `xn--…` is no public host, names equal as numbers ("1", "01") have one order in the finder too,
-  and the scope is `<school key>|classID:<class ID>` (decided for both apps 2027-01-02): the same ID under a new name stays one timetable with its groups and lesson IDs, another ID is
-  always another timetable, also when that class now has the old name. The golden program sets this scope itself until the follow-up is on Swift main.
-  Compared with the follow-up itself (iOS commit 97793bd1, with the port and `xn--` cases, and 1000 random classes): equal.
+- **Scope:** `<school key>|classID:<class ID>` on both (decided 2027-01-02): the same ID under a new name stays one timetable with its groups and lesson IDs, another ID is
+  always another timetable, also when that class now has the old name.
 - **Transport.** `BakalariWire` takes only a `BakalariRequest`, which only the builders and `following(Outcome.Redirect)` make, so nothing else can be sent (S4). `privacyCheck` refuses
   another wire, a wire that takes an address, and Bakaláři code that reaches another transport. That guard is a heuristic over the source text: it knows Bakaláři code by the file name
   (`Bakalari*`), so a file with another name that sends a Bakaláři address through `HttpsFetch`, `TabulaConnection` or an EduPage wire is not caught, nor is a wire hidden behind
@@ -437,10 +434,11 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
   `BakalariHttpsWire`: 15 s to connect and to read, 30 s in all, no redirect, no cookies, no cache, 2 MB / 4 MB; a refused certificate is `TabulaConnection.NotTrusted`
   (the certificate must be in the chain of causes; a handshake that is reset or times out is `Unreachable`).
 - **Resolved addresses (S2).** Before sending, `InetAddress.getAllByName`, at most 5 s. Failed, empty or late: nothing is sent. One private, loopback, link-local, unique-local, carrier-grade
-  NAT, multicast, 192.0.0.0/24, 198.18.0.0/15 or reserved address among the found ones, also inside `64:ff9b::/96` or a mapped IPv6 address, refuses the request; `64:ff9b:1::/48` (NAT64 for
+  NAT, multicast, 192.0.0.0/24 or reserved address among the found ones, also inside `64:ff9b::/96` or a mapped IPv6 address, refuses the request; `64:ff9b:1::/48` (NAT64 for
   local use) is always refused.
   Not covered: `HttpsURLConnection` asks for the name again (Android usually answers from its cache of a few seconds), so a name that changes its answer in between (DNS rebinding) is not
-  caught; the server would still need a valid certificate for that public name. A proxy or VPN resolves on its own side. NAT64 networks with a prefix of their own are not recognised.
+  caught; the server would still need a valid certificate for that public name. A proxy or VPN resolves on its own side; one that answers
+  with made-up addresses in 198.18.0.0/15 works (that range is let through), one that answers with private addresses makes every school "not a Bakaláři school address". NAT64 networks with a prefix of their own are not recognised.
   A lookup cannot be stopped: after Cancel it ends by itself and holds nothing.
 - **Storage.** `noBackupFilesDir/bakalari/connection.json` (iOS keys). Order of writes: database, then the file.
 - **Differences from iOS:** after an error the sheet stays on its page (iOS can jump to the page of an older step); a search typed while the towns load stays; "Import a Photo or Calendar

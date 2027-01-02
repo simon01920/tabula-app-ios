@@ -236,7 +236,7 @@
         <item quantity="other">"%1$d Stunden konnten nicht eingeordnet werden und wurden ausgelassen."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"Jede Woche"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"Die Klassenliste der Schule hat sich geändert (oft zu Beginn eines Schuljahres). Tabula hat nichts geändert. In welcher Klasse bist du jetzt?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Die Klassenliste der Schule hat sich geändert (oft zu Beginn eines Schuljahres). Tabula hat nichts geändert; die automatischen Aktualisierungen warten auf deine Wahl unten."</string>
     <string name="bakalari_problem_refused" formatted="false">"Der Stundenplan aus Bakaláři konnte nicht in deinen Stundenplan gespeichert werden. Es wurde nichts geändert."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"Der Stundenplan ist leer"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"Kein öffentlicher Stundenplan"</string>

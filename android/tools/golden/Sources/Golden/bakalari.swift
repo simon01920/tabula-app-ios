@@ -45,13 +45,6 @@ private func lines(_ result: (SchoolSnapshot, BakalariTimetable.LeftOut)) throws
     [line("L", result.1.unplaced, result.1.unsupportedWeeks, result.1.unreadableChanges), "S|" + (try compact(tree(result.0)))]
 }
 
-/// The scope decided on 2027-01-02 (school and class ID "ZB"); Swift main gives the class name until its follow-up is merged, then this changes nothing.
-private func scoped(_ result: (SchoolSnapshot, BakalariTimetable.LeftOut), _ school: BakalariSchool) -> (SchoolSnapshot, BakalariTimetable.LeftOut) {
-    var result = result
-    result.0.scope = school.key + "|classID:ZB"
-    return result
-}
-
 /// Choices, week, snapshot and the plan of a new connection (whole for the first choice of the fixture, else its SHA-256); `dated` pages that could not be read are left out.
 private func lines(_ timetable: BakalariTimetable, className: String, dated: [BakalariPage], today: LocalDate, isFull: Bool) throws -> [String] {
     let school = try BakalariSchool(address: schools[1])
@@ -65,7 +58,7 @@ private func lines(_ timetable: BakalariTimetable, className: String, dated: [Ba
         let refreshed = timetable.refreshed(selection, dated: dated)
         out.append(line("R", timetable.needsWeekCycle(selection), refreshed.weekAnchor?.date, refreshed.weekAnchor?.week, refreshed.weekAnchor?.isoWeekParityOffset, refreshed.weekShift))
         out += read {
-            let result = scoped(try timetable.snapshot(school: school, selection: refreshed, dated: dated, today: today), school)
+            let result = try timetable.snapshot(school: school, selection: refreshed, dated: dated, today: today)
             let empty = DatabaseMutation.emptyBase, id = SchoolSyncPlanner.timetableID(source: result.0.source, scope: result.0.scope)
             return try lines(result) + read {
                 let plan = try compact(tree(SchoolSyncPlanner.plan(previous: nil, current: result.0, database: empty, timetableID: id, today: today)))
@@ -88,10 +81,9 @@ private func moved(_ name: String, from: LocalDate, to: LocalDate) throws -> Dat
     return Data(page.replacingOccurrences(of: "\"Date\":\"~", with: "\"Date\":\"").utf8)
 }
 
-// Not in the table: a port too large to parse ("skola.example:99999999999999999999"). Kotlin refuses it already, Swift with the follow-up of 2027-01-02.
 private let addresses = [
     "", " ", "skola", "skola.example", "  HTTPS://Skola.Example:443  ", "skola.example:443", "skola.example:0443/x", "skola.example:", "skola.example:/x", "skola.example:0", "skola.example:65535",
-    "skola.example:65536", "skola.example:-1", "skola.example:8a", "skola.example:+80", "https:///x", "https://", "https:skola.example", "https:/skola.example", "https//skola.example",
+    "skola.example:65536", "skola.example:99999999999999999999", "skola.example:4443999999999999999999/bakaweb/", "skola.example:-1", "skola.example:8a", "skola.example:+80", "https:///x", "https://", "https:skola.example", "https:/skola.example", "https//skola.example",
     "http://skola.example", "HTTP://skola.example", "http://u@skola.example", "http://localhost", "http://[", "ftp://skola.example/", "://skola.example", "1https://skola.example", "a b://skola.example",
     "https://user:pw@skola.example/", "https://user@skola.example/", "https://@skola.example/", "https://:@skola.example/", "https://a@b@skola.example/", "https://skola.example@evil.example/",
     "https://[::1]/", "https://[::1]:443/", "https://[::ffff:10.0.0.1]/", "https://[fe80::1%25eth0]/", "https://::1/", "https://[skola.example]/", "https://sk%6Fla.example/", "https://127%2E0.0.1/", "https://skola%2Eexample/",
@@ -109,9 +101,8 @@ private let addresses = [
     "https://skola.example/" + String(repeating: "x", count: 300),
 ]
 
-// Not in the table: "xn--…". Kotlin refuses it already, Swift with the follow-up of 2027-01-02.
 private let hosts = [
-    "skola.example", "a.b", "a", "", ".", "a.", ".a", "a..b", "-a.b", "a-.b", "a.-b", "a--b.c", "A.b", "a_b.c", "š.cz", "localhost", "x.localhost", "x.local", "local", "x.lan", "lan.x", "x.internal", "router.home.arpa", "home.arpa", "xhome.arpa", "nas.localdomain", "localhost.localdomain", "localdomain", "xlocaldomain.example", "x.arpa",
+    "skola.example", "a.b", "a", "", ".", "a.", ".a", "a..b", "-a.b", "a-.b", "a.-b", "a--b.c", "A.b", "a_b.c", "š.cz", "localhost", "x.localhost", "x.local", "local", "x.lan", "lan.x", "x.internal", "router.home.arpa", "home.arpa", "xhome.arpa", "nas.localdomain", "localhost.localdomain", "localdomain", "xlocaldomain.example", "xn--a.example", "a.xn--b.example", "axn--b.example", "a.xn--p1ai", "x.arpa",
     "localhost.example", "xlocal.example", "0.0.0.0", "0.1.2.3", "1.0.0.0", "9.255.255.255", "10.0.0.8", "11.0.0.1", "100.63.0.1", "100.64.0.1", "100.127.0.1", "100.128.0.1", "126.0.0.1", "127.0.0.1", "127.1", "128.0.0.1", "169.253.0.1",
     "169.254.1.1", "169.255.0.1", "172.15.0.1", "172.16.0.1", "172.31.255.255", "172.32.0.1", "185.12.34.56", "192.167.1.1", "192.168.0.1", "192.169.0.1", "223.255.255.255", "224.0.0.1", "255.255.255.255", "256.1.1.1", "1.2.3", "1.2.3.4.5",
     "1.2.3.4", "1.2.3.04", "01.2.3.4", "0177.0.0.1", "010.1.2.3", "1.2.3.00", "1.2.3.0", "0x7f.0.0.1", "0x7f000001", "2130706433", "1.2130706433", "1.2.3.99999999999999999999", "a.1", "a.b.c.1", "1.2.3.x", "1.2.3.4x", "[::1]", "::1", "1.2.3.4:80",
@@ -179,7 +170,7 @@ private struct PageMaker {
 
     static let subjects = ["Matematika", "Čeština", "Čes\u{30C}tina".decomposedStringWithCanonicalMapping, "Fyzika", "fyzika", "Zeměpis 2", "Zeměpis 10", "Ž", "Z", "", "  ", "a&amp;b", "x|y", "\u{202E}Lab", "数学", "👩‍🏫", "Café", "Cafe\u{301}"]
     static let times = [("8:00", "8:45"), ("08:55:00", "09:40:00"), ("8:55", "9:40"), ("9:50", "10:35"), ("10:20", "11:05"), ("10:45", "11:30"), ("8:00", "9:40"), ("08:00:00", "8:45"), ("9:00", "8:00"), ("24:00", "25:00"), ("", ""), (" 8:00 ", "8:45")]
-    static let groups = ["", "", "", "A1", "A2", "B1", "B2", "A1<br>B1", "A1, A2", "<b>B2</b>", "A1\u{600},B2", "A1,\u{E33}B2", "A1,\u{102B}B2", "č1", "c\u{30C}1", "č2", "&#65;1", "10", "9", ","]
+    static let groups = ["", "", "", "A1", "A2", "B1", "B2", "A1<br>B1", "A1, A2", "<b>B2</b>", "A1\u{600},B2", "A1,\u{E33}B2", "A1,\u{102B}B2", "1", "01", "č1", "c\u{30C}1", "č2", "&#65;1", "10", "9", ","]
 
     mutating func atom(_ cycles: [String]) -> Object {
         let time = pick(chance(12) ? Self.times : Array(Self.times.prefix(5)))
@@ -282,14 +273,13 @@ func writeBakalari(to file: URL, count: Int = 100, seed: UInt64 = 1) throws {
                    #"{"host":"u@skola.example","path":"/"}"#, #"{"host":"skola.example/x","path":"/"}"#, #"{"host":"skola.example","path":"b"}"#, #"{"host":"skola.example","path":":8/b"}"#, #"{"host":"skola.example"}"#, "{}", "[]", #"{"host":1,"path":"/"}"#] {
         sections["school|" + stored] = read { ["J|" + (try compact(tree(JSONDecoder().decode(BakalariSchool.self, from: Data(stored.utf8)))))] }
     }
-    for more in ["", #","groups":{"A1|A2":"A1"}"#, #","groups":null"#, #","groups":[]"#, #","weekShift":6"#, #","weekShift":-6"#, #","weekShift":7"#, #","weekShift":-7"#, #","weekShift":9223372036854775807"#, #","weekShift":"1""#, #","weekShift":1.5"#,
+    for more in ["", #","groups":{"A1|A2":"A1"}"#, #","groups":null"#, #","scopeName":"1.A""#, #","groups":[]"#, #","weekShift":6"#, #","weekShift":-6"#, #","weekShift":7"#, #","weekShift":-7"#, #","weekShift":9223372036854775807"#, #","weekShift":"1""#, #","weekShift":1.5"#,
                  #","weekAnchor":{"date":"2027-01-11","week":2}"#, #","weekAnchor":{"date":"2027-01-11","week":-9223372036854775808,"isoWeekParityOffset":9223372036854775807}"#, #","weekAnchor":{"date":"x","week":2}"#, #","weekAnchor":{"week":2}"#] {
         let stored = #"{"classID":"ZB","className":"2.A""# + more + "}"
         sections["selection|" + stored] = read {
             let selection = try JSONDecoder().decode(BakalariTimetable.Selection.self, from: Data(stored.utf8))
             let page = try BakalariPage(answer: Data(text("permanent.html").utf8), kind: .permanent, today: LocalDate("2027-01-11")!)
-            let school = try BakalariSchool(address: schools[0])
-            return try ["J|" + compact(tree(selection))] + read { try lines(scoped(BakalariTimetable(permanent: page).snapshot(school: school, selection: selection, today: LocalDate("2027-01-11")!), school)) }
+            return try ["J|" + compact(tree(selection))] + read { try lines(BakalariTimetable(permanent: page).snapshot(school: BakalariSchool(address: schools[0]), selection: selection, today: LocalDate("2027-01-11")!)) }
         }
     }
     for html in ["a &amp; b &#x10FFFF; &#xD800; &bogus; &#99999999999; <", "&", "&;", "&#;", "&#x;", "&#x+41;", "&#+65;", "&#-0;", "&#x-0;", "&#_1;", "&amp&amp;", "&#00000000065;", "&#0000000065;", "&#000000065;", "<", "<<a>b>", "a<b", "&#60;b>", "&lt\u{37E}", "&\u{301}amp;", "&amp;\u{301}", "&amp\u{301};",
@@ -307,7 +297,9 @@ func writeBakalari(to file: URL, count: Int = 100, seed: UInt64 = 1) throws {
     }
     for answer in try [text("municipality.json"), text("town.json"), "", "null", "{}", "[]", "<html>", "[null]", "[{\"name\":5}]", "[{\"schoolCount\":\"1\"}]", "[{\"name\":\"b\",\"schoolCount\":-4},{\"name\":\"a\",\"schoolCount\":99999999999},{\"name\":\"a\"}]", "[{\"name\":\"a\"},]",
                        "{\"schools\":[]}", "{\"schools\":null}", "{\"schools\":{}}", "{\"name\":\"V\",\"schools\":[{\"name\":\"Č 10\",\"schoolUrl\":\" x \"},{\"name\":\"Č 9\",\"schoolUrl\":\"y\",\"id\":\"\\u202ea\"},{\"name\":\"C\",\"schoolUrl\":\"\"},{\"name\":\"D\"},{\"schoolUrl\":\"z\"}]}",
-                       "{\"name\":\"V\",\"schools\":[{\"name\":\"x\",\"schoolUrl\":\"\(String(repeating: "á", count: 151))\"}]}", "\u{FEFF}[]", "[1e400]"] {
+                       "{\"name\":\"V\",\"schools\":[{\"name\":\"x\",\"schoolUrl\":\"\(String(repeating: "á", count: 151))\"}]}", "\u{FEFF}[]", "[1e400]",
+                       "[{\"name\":\"1\"},{\"name\":\"01\"},{\"name\":\"Obec 10\"},{\"name\":\"Obec 02\"},{\"name\":\"Obec 2\"},{\"name\":\"001\"}]",
+                       "{\"schools\":[{\"name\":\"ZŠ 1\",\"schoolUrl\":\"x\"},{\"name\":\"ZŠ 01\",\"schoolUrl\":\"y\"}]}"] {
         let data = Data(answer.utf8)
         sections["finder|" + data.base64EncodedString()] = read { try BakalariFinder.towns(answer: data).map { line("T", $0.name, $0.schoolCount) } }
             + read { try BakalariFinder.schools(answer: data).map { line("S", $0.id, $0.name, $0.town, $0.address) } }

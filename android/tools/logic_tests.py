@@ -93,6 +93,7 @@ MERGED = {
  "EduPagePortSignInOnceTests": {"EduPageSyncTests.anUnansweredSignInIsNotRepeated": "aSignInWithoutAnAnswerIsNotRepeated", "EduPageSyncTests.aSessionThatCannotBeKeptStopsTheAutomaticSignIn": "aFreshSessionThatCannotBeKeptStopsTheAutomaticSignIn", "EduPageSyncTests.aRefreshWritesTheDatabaseFirstAndRepeatsAfterAKill": "theAttemptIsWrittenBeforeTheSignIn"},
  "EduPagePortFailedReadTests": {"EduPageSyncTests.anAnswerLostAfterTheSignInDoesNotSignInAgain": "aFailedReadAfterTheSignInSendsThePasswordOnce"},
  "EduPageSiteLookupTests": {"EduPageSiteLookupTests.homePageRedirectsStayOnTheSite": "homePageRedirects", "EduPageSiteLookupTests.hostilePagesAreBounded": "hostilePagesAreFastAndBounded", "EduPageSiteLookupTests.fromTheHomePage": "unconfirmedNameIsMarked"},
+ "BakalariConnectingTests": {"BakalariSyncTests.aRenamedClassPausesUntilTheUserAnswers": "renamedClassKeepsItsTimetableAndTheOldNameIsAnotherClass", "BakalariSyncTests.aFailedRefreshKeepsTheClassQuestion": "failedRefreshKeepsTheClassQuestion"},
  "CreditsConnectionTests": {"OwnTimetableConnectionTests.creditsOnlySubjectComesBackOnConnectingAgain": "comesBackOnConnectingAgain"},
 }
 # What the mapping above does not say by itself: "Swift test": text after its target.

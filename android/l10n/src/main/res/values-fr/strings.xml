@@ -236,7 +236,7 @@
         <item quantity="other">"%1$d cours n’ont pas pu être placés et ont été ignorés."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"Chaque semaine"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"La liste des classes de l’école a changé (souvent à la rentrée). Tabula n’a rien modifié. Dans quelle classe êtes-vous maintenant ?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"La liste des classes de l’école a changé (souvent à la rentrée). Tabula n’a rien modifié ; les mises à jour automatiques attendent votre choix ci-dessous."</string>
     <string name="bakalari_problem_refused" formatted="false">"L’emploi du temps de Bakaláři n’a pas pu être enregistré dans votre emploi du temps. Rien n’a été modifié."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"L’emploi du temps est vide"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"Aucun emploi du temps public"</string>

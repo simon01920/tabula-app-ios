@@ -236,7 +236,7 @@
         <item quantity="other">"%1$d órát nem sikerült beosztani, ezért kimaradtak."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"Minden héten"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"Megváltozott az iskola osztálylistája (gyakran a tanév elején). A Tabula semmit sem változtatott. Melyik osztályba jársz most?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Megváltozott az iskola osztálylistája (gyakran a tanév elején). A Tabula semmit sem változtatott, az automatikus frissítések a lenti választásodra várnak."</string>
     <string name="bakalari_problem_refused" formatted="false">"A Bakaláři-órarendet nem sikerült menteni az órarendedbe. Semmi sem változott."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"Az órarend üres"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"Nincs nyilvános órarend"</string>

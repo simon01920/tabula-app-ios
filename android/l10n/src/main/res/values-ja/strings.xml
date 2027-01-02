@@ -229,7 +229,7 @@
         <item quantity="other">"配置できずに除外した授業：%1$d件"</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"毎週"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"学校のクラス一覧が変わりました（新学年の始めによくあります）。Tabula は何も変更していません。今はどのクラスですか？"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"学校のクラス一覧が変わりました（新学年の始めによくあります）。Tabula は何も変更しておらず、下で選ぶまで自動更新は待機します。"</string>
     <string name="bakalari_problem_refused" formatted="false">"Bakaláři の時間割をあなたの時間割に保存できませんでした。何も変更していません。"</string>
     <string name="bakalari_problem_title_empty" formatted="false">"時間割が空です"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"公開時間割がありません"</string>

@@ -229,7 +229,7 @@
         <item quantity="other">"%1$d 节课无法排入，已略过。"</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"每周"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"学校的班级列表已更改（常见于新学年开始时）。Tabula 未做任何更改。你现在在哪个班？"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"学校的班级列表已更改（常见于新学年开始时）。Tabula 未做任何更改，自动更新将等待你在下方做出选择。"</string>
     <string name="bakalari_problem_refused" formatted="false">"无法将 Bakaláři 的课表保存到你的课表中。未做任何更改。"</string>
     <string name="bakalari_problem_title_empty" formatted="false">"课表为空"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"没有公开课表"</string>

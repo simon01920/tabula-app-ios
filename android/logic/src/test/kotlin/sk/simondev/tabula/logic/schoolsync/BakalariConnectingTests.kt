@@ -80,11 +80,11 @@ class BakalariConnectingTests {
         val nat64 = intArrayOf(0, 0x64, 0xFF, 0x9B)
         val mapped = intArrayOf(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xFF)
         for (good in listOf(
-            public, v4(1, 1, 1, 1), v4(172, 32, 0, 1), v4(100, 128, 0, 1), v4(192, 0, 1, 1), v4(198, 17, 255, 255), v4(198, 20, 0, 1), google, v6(*nat64, end = listOf(93, 184, 216, 34)), v6(*mapped, end = listOf(93, 184, 216, 34)),
+            public, v4(1, 1, 1, 1), v4(172, 32, 0, 1), v4(100, 128, 0, 1), v4(192, 0, 1, 1), v4(198, 18, 0, 1), v4(198, 19, 255, 255), google, v6(*nat64, end = listOf(93, 184, 216, 34)), v6(*mapped, end = listOf(93, 184, 216, 34)),
         )) expect(BakalariClient.isPublicAddress(good), good.toList())
         for (bad in listOf(
             v4(127, 0, 0, 1), v4(10, 1, 2, 3), v4(192, 168, 0, 10), v4(172, 16, 0, 1), v4(169, 254, 1, 1), v4(100, 64, 0, 1), v4(0, 0, 0, 0), v4(224, 0, 0, 1),
-            v4(255, 255, 255, 255), v4(192, 0, 0, 8), v4(198, 18, 0, 1), v4(198, 19, 255, 255), v4(1, 2, 3), v6(), ByteArray(16), v6(0xFE, 0x80), v6(0xFD, 0x12), v6(0xFC), v6(0xFF, 0x02), v6(0xFE, 0xC0),
+            v4(255, 255, 255, 255), v4(192, 0, 0, 8), v4(1, 2, 3), v6(), ByteArray(16), v6(0xFE, 0x80), v6(0xFD, 0x12), v6(0xFC), v6(0xFF, 0x02), v6(0xFE, 0xC0),
             v6(*mapped, end = listOf(192, 168, 1, 1)), v6(*nat64, end = listOf(10, 0, 0, 1)),
             v6(*nat64, 0, 1, end = listOf(93, 184, 216, 34)),   // NAT64 for local use: always refused
         )) expect(!BakalariClient.isPublicAddress(bad), bad.toList())

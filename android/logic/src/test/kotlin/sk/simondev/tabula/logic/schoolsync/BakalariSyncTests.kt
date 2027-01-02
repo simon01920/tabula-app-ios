@@ -235,6 +235,14 @@ class BakalariSyncTests {
             phone.refresh() shouldBe "bakalari.error.$key"
             phone.connection.run { expect(status.problem == Problem.classChanged && classSuggestions == asked.classSuggestions && status.failures == 0 && status.isPaused) }
         }
+        // Cut in the background: not even the attempt is noted.
+        phone.mode = BakalariFixtureWire.Mode.offline
+        phone.isAppActive = false
+        val noted = phone.connection
+        phone.hours(1)
+        phone.refresh() shouldBe null
+        phone.connection shouldBe noted
+        phone.isAppActive = true
         phone.mode = BakalariFixtureWire.Mode.published
         phone.refresh() shouldBe null
         phone.connection.run { expect(status.problem == null && classSuggestions == null && !status.isPaused) }

@@ -74,7 +74,7 @@ object BakalariClient {
 
     /**
      * False for an address the phone must never talk to for a school: unspecified, loopback, private, carrier-grade NAT, link-local, multicast,
-     * protocol (192.0.0.0/24), benchmarking (198.18.0.0/15) or reserved IPv4; IPv6 loopback, link-local, site-local, unique-local and multicast; IPv4
+     * protocol (192.0.0.0/24) or reserved IPv4 (not 198.18.0.0/15: proxy and VPN apps answer with made-up addresses there); IPv6 loopback, link-local, site-local, unique-local and multicast; IPv4
      * inside IPv6 (mapped, compatible, NAT64 `64:ff9b::/96`) by the IPv4 rule; and NAT64 for local use (`64:ff9b:1::/48`, where the place of the IPv4 address
      * is the network's choice) always. [address]: 4 or 16 bytes in network order.
      */
@@ -84,7 +84,7 @@ object BakalariClient {
         val (a, b) = bytes
         if (bytes.size == 4) {
             return !(a == 0 || a == 10 || a == 127 || a >= 224 || a == 169 && b == 254 || a == 172 && b in 16..31 || a == 192 && b == 168 || a == 100 && b in 64..127 ||
-                a == 192 && b == 0 && bytes[2] == 0 || a == 198 && b in 18..19)
+                a == 192 && b == 0 && bytes[2] == 0)
         }
         val prefix = bytes.take(12)
         val holdsIPv4 = prefix.take(10).all { it == 0 } && (prefix[10] == 0xFF && prefix[11] == 0xFF || prefix[10] == 0 && prefix[11] == 0) ||   // also :: and ::1

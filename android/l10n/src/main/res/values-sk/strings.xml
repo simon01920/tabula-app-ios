@@ -250,7 +250,7 @@
         <item quantity="other">"%1$d hodín sa nepodarilo zaradiť, preto boli vynechané."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"Každý týždeň"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"Zoznam tried školy sa zmenil (často na začiatku školského roka). Tabula nič nezmenila. Do ktorej triedy teraz chodíte?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Zoznam tried školy sa zmenil (často na začiatku školského roka). Tabula nič nezmenila a automatické aktualizácie čakajú na vašu voľbu nižšie."</string>
     <string name="bakalari_problem_refused" formatted="false">"Rozvrh zo systému Bakaláři sa nepodarilo uložiť do vášho rozvrhu. Nič sa nezmenilo."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"Rozvrh je prázdny"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"Žiadny verejný rozvrh"</string>

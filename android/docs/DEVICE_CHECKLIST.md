@@ -134,7 +134,8 @@ part 2 is for a volunteer with a Czech school; the same on Android, and in addit
 - [ ] M3 Flight mode and a Wi-Fi without internet: "did not answer" within seconds, then Try Again; Cancel works at once, also while the spinner turns.
 - [ ] M4 A school whose certificate has expired: the text about the certificate, and no way to go on. A name that leads into your own network (a home router's name): "not a Bakaláři
   school address".
-- [ ] M5 On mobile data (often IPv6 only), and with a VPN or private DNS on: the towns load.
+- [ ] M5 On mobile data (often IPv6 only), and with a VPN or private DNS on: the towns load. A VPN or proxy app with DNS answers of its own works when they are public or in
+  198.18.0.0/15; with private ones (10.…, 192.168.…) the app says "not a Bakaláři school address".
 - [ ] M6 Leave the app closed overnight, open it: "Last Updated" is new. In the holidays: "empty right now", the lessons stay, and after the holidays it goes on by itself.
 - [ ] M7 `bakalari.class-changed`: 3.A (the same class ID under its new name) goes on in the same timetable, your notes stay; 2.A (another class ID, though with
   the old name) makes a new timetable and leaves the first as it is; Cancel changes nothing; Choose Groups is off until then.

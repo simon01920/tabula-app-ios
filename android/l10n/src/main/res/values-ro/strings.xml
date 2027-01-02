@@ -243,7 +243,7 @@
         <item quantity="other">"%1$d de ore nu au putut fi plasate și au fost omise."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"În fiecare săptămână"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"Lista de clase a școlii s-a schimbat (adesea la începutul anului școlar). Tabula nu a schimbat nimic. În ce clasă ești acum?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Lista de clase a școlii s-a schimbat (adesea la începutul anului școlar). Tabula nu a schimbat nimic, iar actualizările automate așteaptă alegerea ta de mai jos."</string>
     <string name="bakalari_problem_refused" formatted="false">"Orarul din Bakaláři nu a putut fi salvat în orarul tău. Nu s-a schimbat nimic."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"Orarul este gol"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"Niciun orar public"</string>

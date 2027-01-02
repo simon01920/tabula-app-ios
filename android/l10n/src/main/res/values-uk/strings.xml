@@ -250,7 +250,7 @@
         <item quantity="other">"%1$d уроку не вдалося розмістити, тому їх пропущено."</item>
     </plurals>
     <string name="bakalari_preview_week" formatted="false">"Щотижня"</string>
-    <string name="bakalari_problem_classChanged" formatted="false">"Список класів школи змінився (часто на початку навчального року). Tabula нічого не змінила. У якому класі ви зараз?"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Список класів школи змінився (часто на початку навчального року). Tabula нічого не змінила, а автоматичні оновлення чекають на ваш вибір нижче."</string>
     <string name="bakalari_problem_refused" formatted="false">"Не вдалося зберегти розклад із Bakaláři у ваш розклад. Нічого не змінено."</string>
     <string name="bakalari_problem_title_empty" formatted="false">"Розклад порожній"</string>
     <string name="bakalari_problem_title_notPublished" formatted="false">"Немає загальнодоступного розкладу"</string>
