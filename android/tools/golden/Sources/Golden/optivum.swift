@@ -22,7 +22,7 @@ private func given(_ text: String?) -> String? { text.map { "=" + $0 } }
 private func lines(_ list: OptivumClassList) -> [String] { list.classes.map { line("C", $0.number, $0.name) } }
 
 private func lines(_ page: OptivumClassPage) -> [String] {
-    [line("P", page.className, page.days.map(\.rawValue), page.validFrom, given(page.validityText), page.generated, page.unreadable)]
+    [line("P", page.className, page.days.map { "\($0.rawValue)" }, page.validFrom, given(page.validityText), page.generated, page.unreadable)]
         + page.rows.map { line("H", $0.label, $0.start, $0.end) }
         + page.cells.flatMap { cell in
             cell.lessons.map { line("L", cell.weekday.rawValue, cell.row, cell.span, $0.subject, given($0.group), given($0.code), given($0.teacher), given($0.room)) }
@@ -257,7 +257,7 @@ func writeOptivum(to file: URL, count: Int = 150, seed: UInt64 = 1) throws {
     for stored in [#"{"className":"2A"}"#, #"{"className":""}"#, "{}", "[]", #"{"className":" 2A ","groups":null}"#, #"{"className":"2A","groups":[]}"#, #"{"className":"2A","groups":{"a":1}}"#, "{\"className\":\"2A\",\"groups\":{\(none)}}", "{\"className\":\"2B\",\"groups\":{\(none)}}", "{\"className\":\" 2A\\t\",\"groups\":{\(none)}}",
                    "{\"className\":\"2A\",\"groups\":{\(none),\"matematyka\":\"\"}}", "{\"className\":\"2A\",\"groups\":{\(none),\"matematyka\":\"1/2\"}}", "{\"className\":\"2A\",\"groups\":{\(none.replacingOccurrences(of: "\"wf\":\"\"", with: "\"wf\":\"2/2\""))}}", "{\"className\":\"2A\",\"groups\":{\(none.replacingOccurrences(of: "\"wf\":\"\"", with: "\"wf\":\"3/2\""))}}",
                    "{\"className\":\"\(String(repeating: "a", count: 401))\"}", "{\"className\":\"2A\",\"groups\":{\"\(String(repeating: "a", count: 401))\":\"\"}}", "{\"className\":\"2A\",\"groups\":{\"a\":\"\(String(repeating: "a", count: 401))\"}}",
-                   "{\"className\":\"2A\",\"groups\":{\((0..<200).map { "\"s\($0)\":\"\"" }.joined(separator: ","))}}", "{\"className\":\"2A\",\"groups\":{\((0..<201).map { "\"s\($0)\":\"\"" }.joined(separator: ","))}}"] {
+                   "{\"className\":\"2A\",\"groups\":{\((0..<200).map { "\"s\($0 + 100)\":\"\"" }.joined(separator: ","))}}", "{\"className\":\"2A\",\"groups\":{\((0..<201).map { "\"s\($0 + 100)\":\"\"" }.joined(separator: ","))}}"] {
         sections["selection|" + stored] = read {
             let selection = try JSONDecoder().decode(OptivumTimetable.Selection.self, from: Data(stored.utf8))
             return try ["J|" + compact(tree(selection))] + read {
