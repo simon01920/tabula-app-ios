@@ -172,6 +172,7 @@ class EduPageConnectingTests {
                 "akcia=getToken" in path -> answer("""{"token":"CANARY-token-1"}""")
                 "akcia=login" in path && polls == 0 -> answer("""{"status":"OK","need2fa":"1"}""", "PHPSESSID" to "CANARY-session-2")
                 path == "/login/twofactor" -> answer("""<script>var props = {"deviceNames":["Phone"],"email":"p***@x.example"};</script>""")
+                "sendEmail" in path -> answer("""{"status":"OK"}""")
                 "checkIfConfirmed" in path -> answer(if (++polls < 3) """{"status":"wait"}""" else """{"status":"ok","data":"CANARY-2fa-1"}""")
                 "akcia=login" in path -> answer("""{"status":"OK"}""")
                 else -> status(404)
@@ -182,6 +183,10 @@ class EduPageConnectingTests {
         steps.signIn("pupil", password)
         steps.flow.step shouldBe Step.SecondFactor(EduPageSignIn.SecondFactor(listOf("Phone"), "p***@x.example"))
         wire.requests[1].cookie shouldBe null   // the web login starts without the mobile login's session
+        // The code was asked, then Back and a new sign-in: the new page has no code field and waits for the app again.
+        expect(steps.sendEmailCode() == null && steps.emailCodeSent && steps.copy().emailCodeSent)
+        steps.signIn("pupil", password)
+        expect(!steps.emailCodeSent && steps.waitsForApp)
         steps.waitForConfirmation()
         expect(steps.flow.step == Step.ChooseParts && polls == 3 && steps.error == null)
         currentTime shouldBe 9000
@@ -203,11 +208,20 @@ class EduPageConnectingTests {
             }
         }
         val steps = EduPageConnecting(wire, EduPageFlow(school, null, emptySet()), pause = Duration.ZERO)
-        steps.sendEmailCode() shouldBe 30
+        expect(steps.sendEmailCode() == 30 && !steps.emailCodeSent)
         steps.waitForConfirmation()
         expect(steps.error == EduPageError.SecondFactorExpired && wire.routes.count { "checkIfConfirmed" in it } == 100)
         steps.confirm(" 123456 ")
         expect("%22t2fasec%22%3A%22123456%22" in String(wire.requests.last().body!!))
+    }
+
+    /** The code field shows only after the code was really sent: not when the request failed. */
+    @Test fun emailCodeFieldOnlyAfterTheCodeWasSent() = runTest {
+        var tries = 0   // the first answer is broken, the second sends the code
+        val wire = FakeWire { if ("sendEmail" in it.route) answer(if (++tries == 1) """{"status":"error"}""" else """{"status":"OK"}""") else status(404) }
+        val steps = EduPageConnecting(wire, EduPageFlow(school, null, emptySet()), pause = Duration.ZERO)
+        expect(steps.sendEmailCode() == null && steps.error != null && !steps.emailCodeSent)
+        expect(steps.sendEmailCode() == null && steps.error == null && steps.emailCodeSent)
     }
 
     /** EduPage asks to wait before it sends the e-mail code; the confirmation in the EduPage app still counts. Without the app there is nothing to wait for. */

@@ -60,6 +60,7 @@ class EduPageConnecting(
         it.login = login
         it.found = found
         it.keepsLogin = keepsLogin
+        it.emailCodeSent = emailCodeSent
     }
 
     /** What to show: the last error of either kind. */
@@ -206,6 +207,7 @@ class EduPageConnecting(
 
     /** The chosen account: its session; with a second factor the web login and the second-factor page. */
     private suspend fun afterAccount() {
+        emailCodeSent = false   // a new sign-in: a new second-factor page, no code asked yet
         val account = flow.account ?: return
         this.account = account
         val login = login
@@ -255,12 +257,17 @@ class EduPageConnecting(
     /** The second factor can be confirmed in the EduPage app: the page waits for it, also after EduPage asked to wait before it sends an e-mail code. */
     val waitsForApp: Boolean get() = (flow.step as? Step.SecondFactor)?.factor?.deviceNames?.isNotEmpty() == true
 
-    /** "Send a Code by E-mail": null = sent (or [error]); else EduPage wants this many seconds of waiting first. */
+    /** The e-mail code was really sent: only then the page shows the code field. */
+    var emailCodeSent = false
+        private set
+
+    /** "Send a Code by E-mail": a number = EduPage wants this many seconds of waiting first; null = sent ([emailCodeSent]) or failed ([error]). */
     suspend fun sendEmailCode(): Int? {
         thrown = null
         val client = client ?: return null
         var wait: Int? = null
         attempt { wait = EduPageSignIn.emailCode(client.send(EduPageRequest.twoFactorSendEmail)) }
+        if (error == null && wait == null) emailCodeSent = true
         return wait
     }
 

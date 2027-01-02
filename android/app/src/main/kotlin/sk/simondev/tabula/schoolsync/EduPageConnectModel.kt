@@ -63,8 +63,6 @@ class EduPageConnectModel(private val sync: EduPageSync, wire: EduPageWire, val 
     var password by mutableStateOf("")
     var staySignedIn by mutableStateOf(false)
     var code by mutableStateOf("")
-    var emailCodeSent by mutableStateOf(false)
-        private set
     private var task: Job? = null
     private var connecting: Job? = null
 
@@ -149,7 +147,6 @@ class EduPageConnectModel(private val sync: EduPageSync, wire: EduPageWire, val 
         val name = name.trim()
         val secret = EduPageSecret(password)
         password = ""   // the field never keeps it
-        emailCodeSent = false
         edit { keepsLogin = staySignedIn }   // without "Stay signed in" the password goes right after the sign-in
         return run(from) { signIn(name, secret) }
     }
@@ -159,8 +156,7 @@ class EduPageConnectModel(private val sync: EduPageSync, wire: EduPageWire, val 
     fun sendEmailCode(from: Step?) {
         var wait: Int? = null
         run(from, then = {
-            if (wait == null) emailCodeSent = steps.error == null
-            else {
+            if (wait != null) {
                 if (steps.waitsForApp) waitForConfirmation(from)   // the user taps again later; until then the app may still confirm
                 problemKey = "edupage.twoFactor.wait"
             }

@@ -388,16 +388,16 @@ private fun SecondFactorPage(model: EduPageConnectModel, page: Step?, bar: Bar, 
     val app = appModel
     val hasDevices = factor.deviceNames.isNotEmpty()
     // Waits for the confirmation in the EduPage app while this page is open (every 3 s, at most 5 minutes); Back stops it.
-    LaunchedEffect(factor) { if (hasDevices && !model.emailCodeSent) model.waitForConfirmation(page) }
+    LaunchedEffect(factor) { if (hasDevices && !model.steps.emailCodeSent) model.waitForConfirmation(page) }
     NavigationPage(l10n("edupage.twoFactor.title"), leading = bar.leading, trailing = bar.trailing) {
         Form {
             if (hasDevices) Section(footer = l10n("edupage.twoFactor.app.footer")) {
-                Label({ if (model.isWorking && !model.emailCodeSent) ProgressView() else Icon("iphone", color = Color.ink) }) {
+                Label({ if (model.isWorking && !model.steps.emailCodeSent) ProgressView() else Icon("iphone", color = Color.ink) }) {
                     Text(l10n("edupage.twoFactor.app", app.formatter.list(factor.deviceNames)))
                 }
             }
             Section(footer = factor.email?.let { l10n("edupage.twoFactor.email.footer", it) }) {
-                if (model.emailCodeSent) {
+                if (model.steps.emailCodeSent) {
                     TextField(
                         model.code, { model.code = it }, l10n("edupage.twoFactor.code"), Modifier.fillMaxWidth(), l10n("edupage.twoFactor.code.prompt"),
                         keyboard = plainKeyboard(KeyboardType.Number, ImeAction.Done), autofill = ContentType.SmsOtpCode,
