@@ -402,4 +402,33 @@ internal object ICSSchoolText {
         val words = ImportText.fold(text).partsWhere { !isLetter(it) }
         return examKinds.firstOrNull { (_, names) -> words.any { it in names } }?.first
     }
+
+    private class Suggestion(val kind: ExamKind, words: String, unspaced: String = "") {
+        val words = words.parts(' ').mapTo(HashSet(), ImportText::fold)
+        /** Japanese and Chinese, written without spaces: found anywhere in the text. */
+        val unspaced = unspaced.parts(' ').map(ImportText::fold)
+    }
+
+    private val suggestions = listOf(
+        Suggestion(ExamKind.quiz, "kartkówka interro", "小テスト 测验 小测"),
+        Suggestion(ExamKind.midterm, "partiel", "中間試験 期中考试 期中考試"),
+        Suggestion(
+            ExamKind.test,
+            "zápočet písemka sprawdzian zaliczenie kolokwium zárthelyi dolgozat klassenarbeit залік контрольна тест контролни kontrolni", "テスト",
+        ),
+        Suggestion(ExamKind.oral, "colocviu колоквијум kolokvijum"),
+        Suggestion(ExamKind.written, "klausur"),
+        Suggestion(ExamKind.final, "examination іспит екзамен испит ispit", "試験 考试 考試 期末"),
+    )
+
+    /**
+     * [examKind], else more words of the app's languages that only **suggest** an exam in the calendar import's preview (the student confirms
+     * each, STUDENT_TOOLS.md §4.1); a calendar link files exams by itself and keeps [examKind]'s list.
+     */
+    fun suggestedExamKind(text: String): ExamKind? {
+        examKind(text)?.let { return it }
+        val folded = ImportText.fold(text)
+        val words = folded.partsWhere { !isLetter(it) }
+        return suggestions.firstOrNull { item -> words.any { it in item.words } || item.unspaced.any { it in folded } }?.kind
+    }
 }

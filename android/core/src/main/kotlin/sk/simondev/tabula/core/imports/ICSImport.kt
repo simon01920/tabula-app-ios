@@ -6,6 +6,7 @@ import sk.simondev.tabula.core.calendar.*
 import sk.simondev.tabula.core.model.LessonType
 import sk.simondev.tabula.core.share.ShareError
 import sk.simondev.tabula.core.share.SharePayloadV1
+import sk.simondev.tabula.core.share.ShareTimeStructure
 import sk.simondev.tabula.core.share.validate
 import sk.simondev.tabula.core.support.*
 
@@ -71,8 +72,29 @@ sealed class ICSImportError(val rawValue: String) : Exception(rawValue, null, fa
     }
 }
 
-/** A calendar file as a timetable, ready for the import preview. [occurrences]: every lesson, ascending by date and time. */
-data class ICSImportResult(val payload: SharePayloadV1, val occurrences: List<ICSOccurrence>, val notices: List<ICSImportNotice>)
+/** A calendar file as a timetable, ready for the import preview. */
+data class ICSImportResult(
+    val payload: SharePayloadV1,
+    /** Every lesson of the file, ascending by date and time. */
+    val occurrences: List<ICSOccurrence>,
+    val notices: List<ICSImportNotice>,
+    /**
+     * One-time events (STUDENT_TOOLS.md §4.1), ascending by date and time (all-day first); apply a choice per event with `payload(choices)`.
+     * Timed ones are also in [occurrences] and [payload].
+     */
+    val singles: List<ICSSingleEvent>,
+    /** The break name [payload] was made with, for `payload(choices)`. */
+    internal val breakName: String,
+)
+
+/** Throws the [ICSImportError] of a payload the share format refuses. */
+internal fun SharePayloadV1.validateImport() {
+    try {
+        validate()
+    } catch (e: ShareError) {
+        throw if (e is ShareError.TooMany) ICSImportError.TooLarge else ICSImportError.Damaged
+    }
+}
 
 object ICSImport {
     /** Largest file, in bytes (5 MB); also the download cap. */
@@ -92,22 +114,22 @@ object ICSImport {
      */
     fun result(data: ByteArray, timeZone: ZoneId, today: LocalDate, languages: List<String>, name: String, breakName: String): ICSImportResult {
         val file = ICSReader.read(data)
-        val expansion = ICSExpansion(file, timeZone, period(today), languages)
+        val expansion = ICSExpansion(file, timeZone, period(today), languages, findsExams = true)
         expansion.run()
-        if (expansion.occurrences.isEmpty()) throw ICSImportError.NoLessons
+        // A file with only exam days (all-day) is a timetable without lessons and the exams the student picks.
+        if (expansion.occurrences.isEmpty() && expansion.examDays.isEmpty()) throw ICSImportError.NoLessons
         val text = Comparator(::compareScalars)
         val occurrences = expansion.occurrences.sortedWith(
             compareBy<ICSOccurrence>({ it.date }, { it.start }, { it.end }).thenBy(text) { it.subject }
                 .thenBy(text) { it.lessonType?.rawValue.orEmpty() }.thenBy(text) { it.room.orEmpty() },
         )
         val title = file.name?.let(ICSExpansion::clean).orEmpty()
-        val payload = ICSTimetable.payload(occurrences, title.ifEmpty { name }, breakName)
-        try {
-            payload.validate()
-        } catch (e: ShareError) {
-            throw if (e is ShareError.TooMany) ICSImportError.TooLarge else ICSImportError.Damaged
-        }
-        return ICSImportResult(payload, occurrences, expansion.notices)
+        val timetableName = title.ifEmpty { name }
+        // No lesson to measure: the usual school lesson length.
+        val payload = if (occurrences.isEmpty()) ICSTimetable.withoutLessons(timetableName, ShareTimeStructure.FreeForm(45))
+            else ICSTimetable.payload(occurrences, timetableName, breakName)
+        payload.validateImport()
+        return ICSImportResult(payload, occurrences, expansion.notices, singles(occurrences, expansion.examKinds, expansion.examDays), breakName)
     }
 }
 

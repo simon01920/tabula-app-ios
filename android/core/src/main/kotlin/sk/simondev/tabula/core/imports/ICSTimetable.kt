@@ -72,6 +72,9 @@ internal object ICSTimetable {
         )
     }
 
+    /** A timetable without lessons: the file has only exam days, or the student kept only exams. */
+    fun withoutLessons(name: String, timeStructure: ShareTimeStructure) = SharePayloadV1(ShareTimetable(name, timeStructure = timeStructure))
+
     /** The same weekday from [from], every week, up to and including [through]. */
     private fun weeks(from: LocalDate, through: LocalDate): Sequence<LocalDate> =
         (0..Math.floorDiv(from.days(to = through), 7)).asSequence().map { from.adding(days = 7 * it) }

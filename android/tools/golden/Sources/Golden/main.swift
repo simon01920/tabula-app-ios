@@ -5,7 +5,7 @@
 // sections, each an array of lines "TAG|field|field…". Missing = empty field, Bool = 0/1, list = joined with ";",
 // Double = rounded to 1e-9 as an integer count of 1e-9, instants = milliseconds since 1970, week day key = w1…w7,
 // cycle day key = c1…. import-fuzz.json holds random tables: line 0 of a case is the RecognizedTable as JSON. The field order is the order in the functions below.
-// ics.json and ics-fuzz.json: see ics.swift.
+// ics.json, ics-fuzz.json and ics-exams-fuzz.json: see ics.swift.
 import Foundation
 import TimetableCore
 import TimetableUI
@@ -268,6 +268,8 @@ if arguments.count == 4, arguments[2] == "verify" {
     try writeFormats()
 } else if arguments.count == 3, arguments[2] == "ics" {
     try writeICS(to: out)
+} else if arguments.count == 6, arguments[2] == "ics" {
+    try writeICSExams(to: URL(fileURLWithPath: arguments[5]), count: Int(arguments[3])!, seed: UInt64(arguments[4])!)
 } else if arguments.count == 3, arguments[2] == "school" {
     try writeSchool(to: out.appending(path: "school.json"), count: 12, seed: 1)
 } else if arguments.count == 6, arguments[2] == "school" {

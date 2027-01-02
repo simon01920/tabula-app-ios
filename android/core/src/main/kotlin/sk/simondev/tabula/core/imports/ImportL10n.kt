@@ -10,5 +10,5 @@ object ImportL10n {
     val allKeys: List<String>
         get() = questionKeys + ImportField.entries.map { it.l10nKey } + ImportConfidenceReason.entries.map { it.l10nKey } +
             ImportNotice.entries.map { it.l10nKey } + ICSImportError.allCases.map { it.l10nKey } + ICSLinkProblem.allCases.map { it.l10nKey } +
-            ICSImportNotice.keys
+            ICSImportNotice.keys + ICSSingleChoice.entries.map { it.l10nKey }
 }

@@ -16,17 +16,17 @@ import sk.simondev.tabula.core.schedule.ScheduleResolver
 import sk.simondev.tabula.core.share.*
 import sk.simondev.tabula.core.support.SequentialIDGenerator
 
-private val bratislava = CalendarContext(Fixture.zone("Europe/Bratislava"), Weekday.monday)
+internal val bratislava = CalendarContext(Fixture.zone("Europe/Bratislava"), Weekday.monday)
 private val today = date("2026-12-28")
 
-private fun calendar(lines: String): ByteArray = "BEGIN:VCALENDAR\nVERSION:2.0\n$lines\nEND:VCALENDAR\n".replace("\n", "\r\n").toByteArray()
-private fun event(lines: String, summary: String = "Math") = "BEGIN:VEVENT\nSUMMARY:$summary\n$lines\nEND:VEVENT"
+internal fun calendar(lines: String): ByteArray = "BEGIN:VCALENDAR\nVERSION:2.0\n$lines\nEND:VCALENDAR\n".replace("\n", "\r\n").toByteArray()
+internal fun event(lines: String, summary: String = "Math") = "BEGIN:VEVENT\nSUMMARY:$summary\n$lines\nEND:VEVENT"
 
-private fun run(data: ByteArray, context: CalendarContext = bratislava, languages: List<String> = listOf("en")) =
+internal fun run(data: ByteArray, context: CalendarContext = bratislava, languages: List<String> = listOf("en")) =
     ICSImport.result(data, context.timeZone, today, languages, "Timetable", "No school")
 
 /** What the timetable shows after the real share import: every resolved lesson of the period and a bit around it. */
-private fun resolved(payload: SharePayloadV1, context: CalendarContext = bratislava, padding: Int = 21): List<ICSOccurrence> {
+internal fun resolved(payload: SharePayloadV1, context: CalendarContext = bratislava, padding: Int = 21): List<ICSOccurrence> {
     val imported = ShareImport.materialize(payload, SequentialIDGenerator(0x1C5), TestClock(), Fixture.now)
     val database = imported.inserted(TabulaDatabase(settings = AppSettings(meta = Fixture.meta())))
     database.validate().filter { it.severity == ValidationIssue.Severity.error } shouldBe emptyList()
@@ -36,12 +36,12 @@ private fun resolved(payload: SharePayloadV1, context: CalendarContext = bratisl
         .map { ICSOccurrence(it.date, it.startTime, it.endTime, it.subject.name, it.lessonType, it.room) }
 }
 
-private fun lines(occurrences: Collection<ICSOccurrence>): List<String> = occurrences.map {
+internal fun lines(occurrences: Collection<ICSOccurrence>): List<String> = occurrences.map {
     "${it.date} ${it.start}-${it.end} ${it.subject} ${it.lessonType?.rawValue ?: "-"} ${it.room ?: "-"}"
 }.sorted()
 
 /** Imports, checks the invariant and returns the result. */
-private fun checked(data: ByteArray, context: CalendarContext = bratislava, languages: List<String> = listOf("en")): ICSImportResult {
+internal fun checked(data: ByteArray, context: CalendarContext = bratislava, languages: List<String> = listOf("en")): ICSImportResult {
     val result = run(data, context, languages)
     lines(resolved(result.payload, context)) shouldBe lines(result.occurrences)
     return result

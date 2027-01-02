@@ -6,18 +6,21 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset
 import sk.simondev.tabula.core.calendar.*
+import sk.simondev.tabula.core.model.ExamKind
 import sk.simondev.tabula.core.model.LessonType
+import sk.simondev.tabula.core.schoolsync.ICSSchoolText
 import sk.simondev.tabula.core.share.ShareLimits
 import sk.simondev.tabula.core.share.ShareText
 import sk.simondev.tabula.core.support.*
 
 /**
  * Turns the events of a file into dated occurrences in the timetable's time zone. [titles]: subject and type already known for a
- * SUMMARY text (school sync names its events itself).
+ * SUMMARY text (school sync names its events itself). [findsExams]: only the one-time import ([ICSImport]) looks for exams; school sync
+ * reads them itself.
  */
 internal class ICSExpansion(
     private val file: ICSFile, timeZone: ZoneId, private val period: LocalDateRange, private val languages: List<String>,
-    titles: Map<String, Pair<String, LessonType?>> = emptyMap(),
+    titles: Map<String, Pair<String, LessonType?>> = emptyMap(), private val findsExams: Boolean = false,
 ) {
     private val target = CalendarContext(timeZone, Weekday.monday)
     val occurrences = HashSet<ICSOccurrence>()
@@ -31,6 +34,13 @@ internal class ICSExpansion(
     private var steps = 0
     private val zones = HashMap<String, CalendarContext?>()
     private val titles = HashMap(titles)
+    /**
+     * Occurrences whose SUMMARY or CATEGORIES suggests an exam: the first such event's kind and how many occurrences that event itself
+     * has (a one-off exam at a weekly lesson's slot is 1; a weekly "Test Driven Development" is 13).
+     */
+    val examKinds = HashMap<ICSOccurrence, NamedExam>()
+    /** One-day, non-repeating all-day events that suggest an exam, in file order (not counted as all-day). */
+    val examDays = ArrayList<ICSSingleEvent>()
 
     val notices: List<ICSImportNotice>
         get() = listOfNotNull(
@@ -77,10 +87,12 @@ internal class ICSExpansion(
             unreadable += 1
             return
         }
+        val exam = if (findsExams) ICSSchoolText.suggestedExamKind(event.summary) ?: ICSSchoolText.suggestedExamKind(event.categories) else null
         // Wall clock and zone of the start.
         val (first, zone) = when (start) {
             is ICSValue.Day -> {
-                allDay += 1
+                val examDay = exam?.let { examDay(event, start.date, it) }
+                if (examDay != null) examDays += examDay else allDay += 1
                 return
             }
             is ICSValue.UTC -> start.value to utc
@@ -118,6 +130,7 @@ internal class ICSExpansion(
 
         val room = clean(event.location).ifEmpty { null }
         var crossesMidnight = false
+        val produced = HashSet<ICSOccurrence>()
         for (instance in instances) {
             if (instance.instant in excludedInstants) continue
             val from = target.local(instance.instant)
@@ -130,10 +143,28 @@ internal class ICSExpansion(
                 crossesMidnight = true
                 continue
             }
-            occurrences += ICSOccurrence(from.date, from.time, to.time, subject, type, room)
+            val occurrence = ICSOccurrence(from.date, from.time, to.time, subject, type, room)
+            occurrences += occurrence
+            if (exam != null) produced += occurrence
             if (occurrences.size > ICSImport.maxOccurrences) throw ICSImportError.TooLarge
         }
+        if (exam != null) for (occurrence in produced) examKinds.putIfAbsent(occurrence, NamedExam(exam, produced.size))
         if (crossesMidnight) overMidnight += 1
+    }
+
+    /**
+     * An all-day event offered as an exam: one day (no end, an end the next day, or a duration of one day), no repetition, a name, in the
+     * period. Anything else stays left out and counted.
+     */
+    private fun examDay(event: ICSEvent, day: LocalDate, kind: ExamKind): ICSSingleEvent? {
+        val isOneDay = when (val end = event.end) {
+            null -> event.duration == null || event.duration == 1440L
+            is ICSValue.Day -> end.date == day.adding(days = 1)
+            else -> false
+        }
+        val (subject, type) = title(event.summary)
+        if (!isOneDay || event.rules.isNotEmpty() || event.extra.isNotEmpty() || event.hasUnsupported || subject.isEmpty() || day !in period) return null
+        return ICSSingleEvent(day, subject = subject, lessonType = type, room = clean(event.location).ifEmpty { null }, examKind = kind, suggestion = ICSSingleChoice.exam)
     }
 
     /** The seconds of an event. The same exact length applies to every instance (§3.8.5.3). */
