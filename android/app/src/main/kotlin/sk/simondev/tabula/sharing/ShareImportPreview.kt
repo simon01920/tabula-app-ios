@@ -86,8 +86,8 @@ fun ShareImportPreview(
     val canImport = blockedKey == null && calendar?.isUpdating != true
     /** A calendar result with exams and no lessons goes into the active timetable, not into an empty new one (§4.1). */
     val examsTarget = target?.takeIf { calendar != null && CalendarImportDestination.of(lessonCount, examCount, it.id) is CalendarImportDestination.ExamsInto }
-    /** Exams of the result that [examsTarget] already has: skipped. Not worked out again once they were added, the sheet is closing then. */
-    val examsAlreadyThere = remember(resolved, examsTarget?.id) {
+    /** Exams of the result that [examsTarget] already has: skipped. Follows the database (a sync may add exams while the sheet is open). */
+    val examsAlreadyThere = remember(resolved, examsTarget?.id, model.database?.exams) {
         val database = model.database
         if (examsTarget == null || database == null) 0
         else calendarExams(resolved.payload.exams, examsTarget.id, database, SequentialIDGenerator(0xE5), HybridLogicalClock(0xE5u), model.now).skipped
@@ -166,7 +166,8 @@ fun ShareImportPreview(
                     if (examsAlreadyThere > 0) Label(renderer.format("import.calendar.single.alreadyThere", examsAlreadyThere), AppSymbol.info)
                 }
                 if (summary.conflictCount > 0 && blockedKey == null) Label(renderer.format("share.preview.conflicts", summary.conflictCount), AppSymbol.warning, iconColor = Color.correction)
-                for (message in notices + summary.warnings.map { it.message }) Label(renderer.string(message), AppSymbol.info)
+                // Exams into the active timetable: the warnings describe a new timetable, which is not made.
+                for (message in notices + (if (examsTarget == null) summary.warnings.map { it.message } else emptyList())) Label(renderer.string(message), AppSymbol.info)
             }
             if (summary.subjectNames.isNotEmpty() && blockedKey == null) Section(header = renderer.format("share.preview.subjects", summary.subjectNames.size)) {
                 for (name in summary.subjectNames) Text(name)
