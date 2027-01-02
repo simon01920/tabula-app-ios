@@ -126,11 +126,12 @@ class ImportHardeningTests {
         ImportText.verbatimSpan("x", "x y") shouldBe null
     }
 
-    /** Not in the Swift tests: an unreadable start next to a readable end ("25:00-8:45") made the Swift engine trap. */
-    @Test fun headerWithOnlyAnEndTimeIsSafe() {
-        val headers = listOf(ImportBellInference.header("1\n25:00-8:45"), ImportBellInference.header("2\n8:55-9:40"))
-        val (periods, _) = ImportBellInference.periods(listOf(1, 2), headers)
-        periods.size shouldBe 2
-        assertOrdered(periods)
+    @Test fun unreadableStartWithReadableEndIsInterpolated() {
+        val headers = listOf("25:00-8:45", "8:55-9:40", "9:50-10:35").map(ImportBellInference::header)
+        headers[0].let { it.start to it.end } shouldBe (null to LocalTime.parse("08:45"))
+        val (periods, notices) = ImportBellInference.periods(listOf(1, 2, 3), headers)
+        periods.map { "${it.start}-${it.end}" } shouldBe listOf("08:00-08:45", "08:55-09:40", "09:50-10:35")
+        periods.map { it.timeSource } shouldBe listOf(ImportTimeSource.assumed, ImportTimeSource.printed, ImportTimeSource.printed)
+        notices shouldBe listOf(ImportNotice.timesAssumed)
     }
 }
