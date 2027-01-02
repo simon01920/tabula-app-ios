@@ -211,6 +211,11 @@ func writeOptivum(to file: URL, count: Int = 150, seed: UInt64 = 1) throws {
             return read { [line("B", byte, String(decoding: try OptivumHTML(answer: answer).bytes, as: UTF8.self))] }
         }
     }
+    for charset in ["iso-8859-2", "windows-1250"] {
+        sections["all256|" + charset] = read {
+            [line("B", String(decoding: try OptivumHTML(answer: Data(("<" + charset + ">").utf8) + Data((0...255).map { UInt8($0) })).bytes, as: UTF8.self).unicodeScalars.map { String($0.value, radix: 16) })]
+        }
+    }
     for address in addresses + moreAddresses {
         sections["address|" + address] = read {
             let stored = try compact(tree(OptivumSchool(address: address)))

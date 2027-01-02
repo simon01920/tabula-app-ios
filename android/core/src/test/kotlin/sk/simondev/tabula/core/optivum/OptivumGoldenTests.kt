@@ -89,9 +89,10 @@ class OptivumGoldenTests {
             lines(page) + read { lines(OptivumTimetable(page), today, isFull) }
         }
 
-    /** ISO-8859-2 and Windows-1250 as Foundation decodes them, byte by byte. */
-    @Test fun encodings() = check("bytes") { _, charset ->
-        (0x80..0xFF).flatMap { byte -> read { listOf(line("B", byte, OptivumHTML("<$charset>".toByteArray() + byte.toByte()).bytes.decodeToString())) } }
+    /** ISO-8859-2 and Windows-1250 as Swift decodes them: byte by byte, and all 256 in one page. */
+    @Test fun encodings() = check("bytes", "all256") { kind, charset ->
+        if (kind == "all256") read { listOf(line("B", OptivumHTML("<$charset>".toByteArray() + ByteArray(256) { it.toByte() }).bytes.decodeToString().map { it.code.toString(16) })) }
+        else (0x80..0xFF).flatMap { byte -> read { listOf(line("B", byte, OptivumHTML("<$charset>".toByteArray() + byte.toByte()).bytes.decodeToString())) } }
     }
 
     @Test fun addresses() = check("address", "owns", "outcome", "request") { kind, input ->

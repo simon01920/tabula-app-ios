@@ -24,16 +24,8 @@ private func sha(_ text: String) -> String { TabulaSHA256.digest(Data(text.utf8)
 private func utc(_ text: String) -> Int { Int(ISO8601DateFormatter().date(from: text + ":00Z")!.timeIntervalSince1970 * 1000) }
 private func moment(_ milliseconds: Int) -> Date { Date(timeIntervalSince1970: Double(milliseconds) / 1000) }
 
-/// The list as the screen shows it. Swift leaves texts open that `compare` calls equal; the tie goes to `<` (as decided for both apps).
-private func sortedTexts(_ lessons: RozkladLessons) -> [String] {
-    RozkladTimetable.groupTexts(lessons).sorted {
-        let order = $0.compare($1, options: [.numeric, .caseInsensitive])
-        return order == .orderedSame ? $0 < $1 : order == .orderedAscending
-    }
-}
-
 private func lines(_ lessons: RozkladLessons) -> [String] {
-    [line("A", given(lessons.object), lessons.unreadable, sortedTexts(lessons))] + lessons.lessons.map {
+    [line("A", given(lessons.object), lessons.unreadable, RozkladTimetable.groupTexts(lessons))] + lessons.lessons.map {
         line("L", $0.date, $0.number, $0.start, $0.end, given($0.half), given($0.subject), given($0.kind), given($0.teacher), given($0.room), given($0.group), given($0.link),
              $0.cancelled, $0.badTime)
     }
@@ -450,7 +442,7 @@ func writeRozklad(to file: URL, count: Int = 120, seed: UInt64 = 1, isFull: Bool
         // One form of each accent: which of two canonically equal texts a Swift set keeps is left open.
         let list = list.map(\.precomposedStringWithCanonicalMapping)
         let lessons = list.map { RozkladLesson(date: range.start, number: nil, start: nil, end: nil, half: nil, subject: nil, kind: nil, teacher: nil, room: nil, group: $0, link: nil, cancelled: false) }
-        sections["texts|" + (try compact(list))] = sortedTexts(RozkladLessons(object: nil, lessons: lessons))
+        sections["texts|" + (try compact(list))] = RozkladTimetable.groupTexts(RozkladLessons(object: nil, lessons: lessons))
     }
     for answer in try answers() { sections["answer|" + Data(answer.utf8).base64EncodedString()] = try lines(answer: Data(answer.utf8)) }
     for name in try names(in: folder, suffix: ".json") { sections["fixture|\(name).json"] = try lines(answer: Data(contentsOf: folder.appending(path: name + ".json"))) }

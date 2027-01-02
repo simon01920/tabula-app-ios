@@ -304,6 +304,8 @@ covers the own timetable, credits (corrected matches, typed values, totals and a
 - The frozen past and returning items (SCHOOL_SYNC §2): `SchoolSnapshot.departed`, `SchoolSyncCount.kept` and `keepWritten` work as in Swift, with the same JSON keys.
   Every Swift `@Test` of `PlannerPastPreviousTests` has its twin of the same name; `school.json` has the cases "Past: …", "Returning …", "Remembered records: …" and
   "Random returning …" (step `refresh`; `old` = the last answer as an app without the records saved it).
+- **Regenerate after a Swift change.** Nothing ties a golden file to the Swift source it came from: a test that is equal to an old file proves nothing. After every change of the Swift
+  planner (`SchoolSync/`) or of a connector, and after a merge of `main` that brings one, run `run.sh school`, `ics`, `bakalari`, `optivum` and `rozklad`, then the tests with `--rerun`.
 - The app must store `snapshot.keepingUnread(previous)` as the next `previous`, never the bare answer (`CalendarLinkConnection.succeeded` does it itself).
 - The university list is sorted by `java.text.Collator` of the country's language; the golden file compares the order with Foundation's.
 - Answers in UTF-16 are unreadable here (Foundation reads them); no known school system sends them.
@@ -460,10 +462,10 @@ screens exist). So `privacyCheck` knows only Bakaláři's wire yet; the Optivum 
 - **Tests:** every Swift `@Test` of `TimetableCoreTests/Optivum` under the same name, with the Swift fixtures. `OptivumGoldenTests` compares `android/golden/optivum.json`
   (`run.sh optivum`) line by line: both old encodings byte by byte, addresses, redirects, requests, stored values, damaged and hostile pages, snapshots and plans on ten days, and
   random pages (`run.sh optivum <n> <seed> <file>`, then `TABULA_OPTIVUM=<file>` and `--rerun`).
-- **Encodings:** ISO-8859-2 and Windows-1250 are two tables in `OptivumHTML`, because Android guarantees only ASCII, ISO-8859-1 and the UTF charsets. The five bytes Windows-1250 leaves
-  open (81, 83, 88, 90, 98) become the control characters with the same numbers, as in Foundation.
+- **Encodings:** ISO-8859-2 and Windows-1250 are two tables in `OptivumHTML`, because Android guarantees only ASCII, ISO-8859-1 and the UTF charsets. iOS has the same two tables. The five
+  bytes Windows-1250 leaves open (81, 83, 88, 90, 98) become the control characters with the same numbers.
 - **Core differences:** none in results. Names are compared in NFC, as for Bakaláři. Names whose numbers are equal but written differently ("wf 1", "wf 01") are ordered by their
-  characters here; Swift leaves their order open. `toString` of a page, a lesson and the timetable holds no names.
+  characters, as in Swift (`BakalariFinder.byName` in both). `toString` of a page, a lesson and the timetable holds no names.
 
 ### ПС-Розклад (`core.rozklad`): core only
 Public timetables of Ukrainian universities, no sign-in, no secret. SCHOOL_SYNC_ROZKLAD is the description. Not ported: transport, sync and screens. The app layer plans only through
@@ -472,8 +474,7 @@ Public timetables of Ukrainian universities, no sign-in, no secret. SCHOOL_SYNC_
   (`run.sh rozklad`) line by line: windows-1251 byte by byte, addresses, redirects, requests, links, stored values, hostile answers, and refreshes with edits around Kyiv's midnight, both
   clock changes and the year end. `run.sh rozklad <n> <seed> <file>` makes n random answers and timetables (then `TABULA_ROZKLAD=<file>` and `--rerun`) and holds their plans whole.
 - **JSON:** `TabulaJSON.parse(marksBroken = true)`, only used here: as in Foundation, a broken number or escape spoils only its own field, not the whole answer.
-- **Core differences:** subgroup texts that compare as equal ("підгр. 1", "Підгр. 01") are ordered by their characters here; Swift on `main` leaves their order open (the change is
-  on the Optivum branch). `run.sh rozklad` already writes that order.
+- **Core differences:** none. Subgroup texts that compare as equal ("підгр. 1", "Підгр. 01") are ordered by their characters in both.
 - **Kept as in Swift:** a port too large to be a number is read as no port (Bakaláři and Optivum refuse it).
 
 ### The online link of a lesson (`Lesson.link`, DOMAIN_MODEL §3.5)

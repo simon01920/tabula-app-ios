@@ -534,6 +534,12 @@
   "address|﻿skola.example" : [
     "E|invalidAddress"
   ],
+  "all256|iso-8859-2" : [
+    "B|3c;69;73;6f;2d;38;38;35;39;2d;32;3e;0;1;2;3;4;5;6;7;8;9;a;b;c;d;e;f;10;11;12;13;14;15;16;17;18;19;1a;1b;1c;1d;1e;1f;20;21;22;23;24;25;26;27;28;29;2a;2b;2c;2d;2e;2f;30;31;32;33;34;35;36;37;38;39;3a;3b;3c;3d;3e;3f;40;41;42;43;44;45;46;47;48;49;4a;4b;4c;4d;4e;4f;50;51;52;53;54;55;56;57;58;59;5a;5b;5c;5d;5e;5f;60;61;62;63;64;65;66;67;68;69;6a;6b;6c;6d;6e;6f;70;71;72;73;74;75;76;77;78;79;7a;7b;7c;7d;7e;7f;80;81;82;83;84;85;86;87;88;89;8a;8b;8c;8d;8e;8f;90;91;92;93;94;95;96;97;98;99;9a;9b;9c;9d;9e;9f;a0;104;2d8;141;a4;13d;15a;a7;a8;160;15e;164;179;ad;17d;17b;b0;105;2db;142;b4;13e;15b;2c7;b8;161;15f;165;17a;2dd;17e;17c;154;c1;c2;102;c4;139;106;c7;10c;c9;118;cb;11a;cd;ce;10e;110;143;147;d3;d4;150;d6;d7;158;16e;da;170;dc;dd;162;df;155;e1;e2;103;e4;13a;107;e7;10d;e9;119;eb;11b;ed;ee;10f;111;144;148;f3;f4;151;f6;f7;159;16f;fa;171;fc;fd;163;2d9"
+  ],
+  "all256|windows-1250" : [
+    "B|3c;77;69;6e;64;6f;77;73;2d;31;32;35;30;3e;0;1;2;3;4;5;6;7;8;9;a;b;c;d;e;f;10;11;12;13;14;15;16;17;18;19;1a;1b;1c;1d;1e;1f;20;21;22;23;24;25;26;27;28;29;2a;2b;2c;2d;2e;2f;30;31;32;33;34;35;36;37;38;39;3a;3b;3c;3d;3e;3f;40;41;42;43;44;45;46;47;48;49;4a;4b;4c;4d;4e;4f;50;51;52;53;54;55;56;57;58;59;5a;5b;5c;5d;5e;5f;60;61;62;63;64;65;66;67;68;69;6a;6b;6c;6d;6e;6f;70;71;72;73;74;75;76;77;78;79;7a;7b;7c;7d;7e;7f;20ac;81;201a;83;201e;2026;2020;2021;88;2030;160;2039;15a;164;17d;179;90;2018;2019;201c;201d;2022;2013;2014;98;2122;161;203a;15b;165;17e;17a;a0;2c7;2d8;141;a4;104;a6;a7;a8;a9;15e;ab;ac;ad;ae;17b;b0;b1;2db;142;b4;b5;b6;b7;b8;105;15f;bb;13d;2dd;13e;17c;154;c1;c2;102;c4;139;106;c7;10c;c9;118;cb;11a;cd;ce;10e;110;143;147;d3;d4;150;d6;d7;158;16e;da;170;dc;dd;162;df;155;e1;e2;103;e4;13a;107;e7;10d;e9;119;eb;11b;ed;ee;10f;111;144;148;f3;f4;151;f6;f7;159;16f;fa;171;fc;fd;163;2d9"
+  ],
   "answer|" : [
     "E|notOptivum",
     "E|notOptivum"
@@ -2272,21 +2278,7 @@
   ],
   "answer|PGh0bWw+PGhlYWQ+PG1ldGEgbmFtZT0iZGVzY3JpcHRpb24iIGNvbnRlbnQ9IlBsYW4gbGVrY2ppIG9kZHppYcWCdSAyQSB1dHdvcnpvbnkgemEgcG9tb2PEhSBwcm9ncmFtdSBQbGFuIGxla2NqaSBPcHRpdnVtIGZpcm15IFZVTENBTiI+PHRpdGxlPlBsYW4gbGVrY2ppIG9kZHppYcWCdSAtIDJBPC90aXRsZT48L2hlYWQ+PGJvZHk+PHNwYW4gY2xhc3M9InR5dHVsbmFwaXMiPjJBPC9zcGFuPjx0YWJsZSBjbGFzcz0idGFiZWxhIj48dHI+PHRoPk5yPC90aD48dGg+R29kejwvdGg+PHRoPlBvbmllZHppYcWCZWs8L3RoPjx0aD5XdG9yZWs8L3RoPjwvdHI+PHRyPjx0ZCBjbGFzcz0ibnIiPjE8L3RkPjx0ZCBjbGFzcz0iZyI+ODowMC0gODo0NTwvdGQ+PHRkIGNsYXNzPSJsIj48c3BhbiBjbGFzcz0icCI+bWF0ZW1hdHlrYTwvc3Bhbj4gPGEgaHJlZj0ibjEuaHRtbCIgY2xhc3M9Im4iPlFhPC9hPiA8YSBocmVmPSJzMS5odG1sIiBjbGFzcz0icyI+MTAxPC9hPjwvdGQ+PC90cj48dHI+PHRoPk5yPC90aD48dGQgY2xhc3M9bD54PC90ZD48L3RyPjwvdGFibGU+" : [
     "E|notPublished",
-    "P|2A|1;2||||0",
-    "H|1|08:00|08:45",
-    "L|1|0|1|matematyka|||=Qa|=101",
-    "L|0|0|0",
-    "S|{\"name\":\"2A\",\"scope\":\"plan.example:8443/plan/|class:2A\",\"source\":\"optivum\",\"subjects\":[{\"externalID\":\"matematyka\",\"name\":\"matematyka\"}],\"timetable\":{\"days\":[1,2],\"lessons\":[{\"externalID\":\"matematyka||1|1\",\"periodID\":\"1\",\"room\":\"101\",\"span\":1,\"subjectID\":\"matematyka\",\"teacher\":\"Qa\",\"weekday\":1}],\"periods\":[{\"end\":\"08:45\",\"externalID\":\"1\",\"label\":\"1\",\"start\":\"08:00\"}]},\"version\":1}",
-    "K|d7e0895e32c7ff04277d3f03f277baad81db8db1761fe908f44930762b501dab",
-    "L|0|0|0",
-    "S|{\"name\":\"2A\",\"scope\":\"plan.example:8443/plan/|class:2A\",\"source\":\"optivum\",\"subjects\":[{\"externalID\":\"matematyka\",\"name\":\"matematyka\"}],\"timetable\":{\"days\":[1,2],\"lessons\":[{\"externalID\":\"matematyka||1|1\",\"periodID\":\"1\",\"room\":\"101\",\"span\":1,\"subjectID\":\"matematyka\",\"teacher\":\"Qa\",\"weekday\":1}],\"periods\":[{\"end\":\"08:45\",\"externalID\":\"1\",\"label\":\"1\",\"start\":\"08:00\"}]},\"version\":1}",
-    "K|d7e0895e32c7ff04277d3f03f277baad81db8db1761fe908f44930762b501dab",
-    "L|0|0|0",
-    "S|{\"name\":\"2A\",\"scope\":\"plan.example:8443/plan/|class:2A\",\"source\":\"optivum\",\"subjects\":[{\"externalID\":\"matematyka\",\"name\":\"matematyka\"}],\"timetable\":{\"days\":[1,2],\"lessons\":[{\"externalID\":\"matematyka||1|1\",\"periodID\":\"1\",\"room\":\"101\",\"span\":1,\"subjectID\":\"matematyka\",\"teacher\":\"Qa\",\"weekday\":1}],\"periods\":[{\"end\":\"08:45\",\"externalID\":\"1\",\"label\":\"1\",\"start\":\"08:00\"}]},\"version\":1}",
-    "K|d7e0895e32c7ff04277d3f03f277baad81db8db1761fe908f44930762b501dab",
-    "L|0|0|0",
-    "S|{\"name\":\"2A\",\"scope\":\"plan.example:8443/plan/|class:2A\",\"source\":\"optivum\",\"subjects\":[{\"externalID\":\"matematyka\",\"name\":\"matematyka\"}],\"timetable\":{\"days\":[1,2],\"lessons\":[{\"externalID\":\"matematyka||1|1\",\"periodID\":\"1\",\"room\":\"101\",\"span\":1,\"subjectID\":\"matematyka\",\"teacher\":\"Qa\",\"weekday\":1}],\"periods\":[{\"end\":\"08:45\",\"externalID\":\"1\",\"label\":\"1\",\"start\":\"08:00\"}]},\"version\":1}",
-    "K|d7e0895e32c7ff04277d3f03f277baad81db8db1761fe908f44930762b501dab"
+    "E|unreadable"
   ],
   "answer|PGh0bWw+PGhlYWQ+PG1ldGEgbmFtZT0iZGVzY3JpcHRpb24iIGNvbnRlbnQ9IlBsYW4gbGVrY2ppIG9kZHppYcWCdSAyQSB1dHdvcnpvbnkgemEgcG9tb2PEhSBwcm9ncmFtdSBQbGFuIGxla2NqaSBPcHRpdnVtIGZpcm15IFZVTENBTiI+PHRpdGxlPlBsYW4gbGVrY2ppIG9kZHppYcWCdSAtIDJBPC90aXRsZT48L2hlYWQ+PGJvZHk+PHNwYW4gY2xhc3M9InR5dHVsbmFwaXMiPjJBPC9zcGFuPjx0YWJsZSBjbGFzcz0idGFiZWxhIj48dHI+PHRoPk5yPC90aD48dGg+R29kejwvdGg+PHRoPlBvbmllZHppYcWCZWs8L3RoPjx0aD5XdG9yZWs8L3RoPjwvdHI+PHRyPjx0ZCBjbGFzcz0ibnIiPjE8L3RkPjx0ZCBjbGFzcz0iZyI+ODowMC0gODo0NTwvdGQ+PHRkIGNsYXNzPSJsIj48c3BhbiBjbGFzcz0icCI+bWF0ZW1hdHlrYTwvc3Bhbj4gPGEgaHJlZj0ibjEuaHRtbCIgY2xhc3M9Im4iPlFhPC9hPiA8YSBocmVmPSJzMS5odG1sIiBjbGFzcz0icyI+MTAxPC9hPjwvdGQ+PHRkIGNsYXNzPSJsIj48c3BhbiBjbGFzcz0icCI+bWF0ZW1hdHlrYTwvc3Bhbj4gPGEgaHJlZj0ibjEuaHRtbCIgY2xhc3M9Im4iPlFhPC9hPiA8YSBocmVmPSJzMS5odG1sIiBjbGFzcz0icyI+MTAxPC9hPjwvdGQ+PHRkIGNsYXNzPSJsIj48c3BhbiBjbGFzcz0icCI+bWF0ZW1hdHlrYTwvc3Bhbj4gPGEgaHJlZj0ibjEuaHRtbCIgY2xhc3M9Im4iPlFhPC9hPiA8YSBocmVmPSJzMS5odG1sIiBjbGFzcz0icyI+MTAxPC9hPjwvdGQ+PC90cj48L3RhYmxlPg==" : [
     "E|notPublished",

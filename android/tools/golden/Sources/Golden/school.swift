@@ -1137,6 +1137,15 @@ private func pastAndReturning() throws -> [(String, Runner)] {
     try add("Past: blocked change moved there, unknown to this phone's last answer", [
         refresh("2027-01-04", one([])), ["op": "merge", "phone": "B", "from": "A"], refresh("2027-01-04", one([]), onB), refresh("2027-01-05", one([cancel("x1", "2027-01-18", "w")])),
         ["op": "merge", "phone": "B", "from": "A"], edit("2027-01-13", "change", ["at": 0, "days": -7, "phone": "B"]), refresh("2027-01-13", one([cancel("x1", "2027-01-11", "w")]), onB)])
+    let on11 = one([cancel("x1", "2027-01-11", "w")]), on18 = one([cancel("x1", "2027-01-18", "w")])
+    for (name, last) in [("", on18), (", without the school's change", one([]))] {
+        try add("Past: change moved off a past day, back, and off again" + name, [refresh("2027-01-04", on11), refresh("2027-01-13", on18), refresh("2027-01-14", on11), refresh("2027-01-14", on18),
+                                                                                  refresh("2027-01-15", last), refresh("2027-01-15", on18)])
+    }
+    try add("Past: moved change the student deleted", [refresh("2027-01-04", on11), refresh("2027-01-13", on18), edit("2027-01-13", "deleteChange", ["at": 0]), edit("2027-01-13", "deleteChange", ["at": 0]),
+                                                       refresh("2027-01-14", on18), refresh("2027-01-14", on11), refresh("2027-01-14", on18)])
+    try add("Past: external ID reused for another lesson", [
+        refresh("2027-01-04", changed([cancel("x1", "2027-01-11", "w"), cancel("x2", "2027-01-18", "w")])), refresh("2027-01-13", changed([cancel("x1", "2027-01-11", "t"), cancel("x2", "2027-01-18", "t")]))])
     let january = lesson("g", "a", "2027-01-04", "2027-01-25")
     try add("Past: late change on the lesson generation of its day", [
         refresh("2027-01-04", answer([january])), edit("2027-01-13", "change", ["at": 0]),
