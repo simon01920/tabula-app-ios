@@ -214,25 +214,66 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Nagrywanie zatrzymało się z powodu przerwania, np. połączenia."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Nagrywanie zatrzymało się po osiągnięciu limitu 10 minut."</string>
     <string name="attachments_voice_title" formatted="false">"Notatka głosowa"</string>
+    <string name="bakalari_address_field" formatted="false">"Adres w systemie Bakaláři"</string>
+    <string name="bakalari_address_footer" formatted="false">"Otwórz plan lekcji szkoły w systemie Bakaláři w przeglądarce i skopiuj jego adres. Działają tylko bezpieczne adresy (https)."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.szkola.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"Twój wybór ponownie otwiera podgląd; nic się nie zmieni, dopóki go nie dodasz."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Wybierz inną klasę"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"Do której klasy teraz chodzisz?"</string>
     <string name="bakalari_error_certificate" formatted="false">"Serwer szkoły ma wygasły lub niezaufany certyfikat bezpieczeństwa, więc Tabula nie może bezpiecznie się połączyć. Spróbuj później albo daj znać szkole."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"Tej klasy nie ma już na liście szkoły. Wybierz klasę ponownie."</string>
     <string name="bakalari_error_empty" formatted="false">"Plan lekcji szkoły jest teraz pusty, często w czasie ferii. Nic nie zostało zmienione; spróbuj ponownie później."</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula nie mogła zapisać planu lekcji na tym urządzeniu i połączenie z Bakaláři nie zostało utworzone. Zwolnij trochę miejsca i spróbuj ponownie."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"Szkoła zmieniła grupy tej klasy. Wybierz swoje grupy ponownie."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"To nie jest adres szkoły w systemie Bakaláři. Wybierz szkołę z listy albo skopiuj adres jej strony Bakaláři."</string>
     <string name="bakalari_error_moved" formatted="false">"Adres szkoły w systemie Bakaláři prowadzi teraz do innego serwera. Wybierz szkołę z listy ponownie."</string>
     <string name="bakalari_error_notPublished" formatted="false">"Ta szkoła nie publikuje w systemie Bakaláři publicznego planu lekcji klas. Zamiast tego możesz zaimportować plan lekcji ze zdjęcia albo z pliku kalendarza."</string>
     <string name="bakalari_error_notSecure" formatted="false">"Adres szkoły w systemie Bakaláři nie jest bezpieczny (brak https), dlatego Tabula go nie odczytuje."</string>
+    <string name="bakalari_error_save" formatted="false">"Plan lekcji został dodany, ale Tabula nie mogła zapisać połączenia, więc nie będzie on aktualizowany. Połącz się ponownie w Ustawienia › Połączenie ze szkołą."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"Ta szkoła pokazuje plan lekcji dopiero po zalogowaniu. Logowanie do Bakaláři nie jest jeszcze obsługiwane; zamiast tego możesz zaimportować zdjęcie planu lekcji."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"Odpowiedź szkoły jest większa, niż Tabula przyjmuje. Zamiast tego możesz zaimportować plan lekcji ze zdjęcia albo z pliku kalendarza."</string>
     <string name="bakalari_error_unreachable" formatted="false">"Serwer Bakaláři szkoły nie odpowiedział. Sprawdź połączenie i spróbuj ponownie później."</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři wysłał stronę, której Tabula nie potrafi odczytać. Nic nie zostało zmienione; spróbuj ponownie później albo zaimportuj zdjęcie planu lekcji."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"Nie potrzeba konta ani hasła. Tabula pyta tylko serwer szkoły i publiczną listę szkół systemu Bakaláři i nie wysyła niczego o Tobie."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula odczytuje publiczny plan lekcji klasy, który Twoja szkoła publikuje w systemie Bakaláři: stały plan oraz zmiany w tym i przyszłym tygodniu."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula obsługuje jedno połączenie z systemem Bakaláři. Zmień klasę lub usuń połączenie w Ustawienia › Połączenie ze szkołą."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Już połączono z Bakaláři"</string>
+    <string name="bakalari_importInstead" formatted="false">"Importuj zdjęcie lub plik kalendarza"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula nie jest powiązana z BAKALÁŘI software s.r.o."</string>
+    <string name="bakalari_offer" formatted="false">"Publiczne plany lekcji czeskich szkół, bez logowania"</string>
+    <string name="bakalari_preview_footer" formatted="false">"Tabula aktualizuje ten plan z systemu Bakaláři przy otwarciu aplikacji. Twoje notatki, zadania domowe i obecności zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co edytowałeś, używana jest wersja szkoły."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="few">"Pominięto %1$d lekcje, których nie udało się umieścić."</item>
         <item quantity="many">"Pominięto %1$d lekcji, których nie udało się umieścić."</item>
         <item quantity="one">"Pominięto %1$d lekcję, której nie udało się umieścić."</item>
         <item quantity="other">"Pominięto %1$d lekcji, których nie udało się umieścić."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"Co tydzień"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Lista klas szkoły się zmieniła (często na początku roku szkolnego). Tabula niczego nie zmieniła. Do której klasy teraz chodzisz?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"Nie udało się zapisać planu z systemu Bakaláři w Twoim planie lekcji. Nic nie zostało zmienione."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"Plan lekcji jest pusty"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"Brak publicznego planu"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Wymagane logowanie"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Za duże do odczytania"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Usuń lekcje z systemu Bakaláři"</string>
+    <string name="bakalari_remove_message" formatted="false">"Lekcje z systemu Bakaláři mogą zostać jako Twoje własne, bez dalszych aktualizacji, albo zostać usunięte. To, co dodałeś sam, zostaje."</string>
+    <string name="bakalari_remove_title" formatted="false">"Usunąć połączenie z Bakaláři?"</string>
+    <string name="bakalari_school_search" formatted="false">"Szukaj szkoły"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Wpisz adres szkoły"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"Dla szkoły, której nie ma na liście: adres jej strony z planem lekcji w systemie Bakaláři."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Połącz z Bakaláři"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"Dla czeskich szkół: raz wybierz szkołę i klasę, a Tabula będzie aktualizować Twój plan lekcji i jego zmiany. Logowanie nie jest potrzebne."</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula sprawdza system Bakaláři przy otwarciu aplikacji, a czasem także w tle. Twoje notatki, zadania domowe i obecności zostają, a usunięta lekcja pozostaje usunięta. Gdy szkoła zmieni coś, co edytowałeś, używana jest wersja szkoły."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Zastosować nowy plan z systemu Bakaláři?"</string>
+    <string name="bakalari_town_header" formatted="false">"Miejscowości"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="few">"%1$d szkoły"</item>
+        <item quantity="many">"%1$d szkół"</item>
+        <item quantity="one">"%1$d szkoła"</item>
+        <item quantity="other">"%1$d szkoły"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Szukaj miejscowości"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"Wszystkie grupy"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Kalendarz nie ma teraz zajęć ani egzaminów. Spróbuj później."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Link jest przechowywany tylko na tym urządzeniu, nigdy w kopiach zapasowych ani na Dysku Google."</string>
@@ -749,6 +790,7 @@
     <string name="edupage_continue" formatted="false">"Dalej"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage wymaga dodatkowej weryfikacji. Zaloguj się raz na stronie EduPage swojej szkoły, a potem spróbuj ponownie."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Tej klasy nie ma już w planie lekcji szkoły. Wybierz swoją klasę ponownie."</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula nie mogła zapisać planu lekcji na tym urządzeniu i połączenie z EduPage nie zostało utworzone. Zwolnij trochę miejsca i spróbuj ponownie."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Grupy Twojej klasy zmieniły się w szkole. Wybierz swoje grupy ponownie."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Wpisz nazwę swojej szkoły w EduPage lub jej adres internetowy, na przykład mojaszkola, mojaszkola.edupage.org lub www.mojaszkola.pl."</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula nie mogła zachować logowania na tym urządzeniu. Plan został dodany; zaloguj się ponownie w Ustawienia › Połączenie ze szkołą."</string>
@@ -1385,7 +1427,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Plan"</string>
     <string name="import_review_questions" formatted="false">"Pytania"</string>
     <string name="import_review_title" formatted="false">"Sprawdź plan"</string>
-    <string name="import_school_footer" formatted="false">"Jeśli Twoja szkoła używa EduPage, Tabula może na bieżąco aktualizować Twój plan i jego zmiany."</string>
+    <string name="import_school_footer" formatted="false">"Jeśli Twoja szkoła korzysta z EduPage lub Bakaláři, Tabula może aktualizować Twój plan lekcji i jego zmiany."</string>
     <string name="import_school_header" formatted="false">"System szkolny"</string>
     <string name="import_step_done" formatted="false">"Gotowe"</string>
     <string name="import_step_finding" formatted="false">"Szukanie tabeli"</string>

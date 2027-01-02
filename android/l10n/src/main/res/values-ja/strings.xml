@@ -196,22 +196,60 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"電話などの割り込みにより録音を停止しました。"</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"10分の上限に達したため録音を停止しました。"</string>
     <string name="attachments_voice_title" formatted="false">"ボイスメモ"</string>
+    <string name="bakalari_address_field" formatted="false">"Bakaláři のアドレス"</string>
+    <string name="bakalari_address_footer" formatted="false">"学校の Bakaláři 時間割をブラウザで開き、そのアドレスをコピーしてください。安全なアドレス（https）のみ使用できます。"</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.school.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"選ぶとプレビューがもう一度開きます。追加するまで何も変わりません。"</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"別のクラスを選ぶ"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"今はどのクラスですか？"</string>
     <string name="bakalari_error_certificate" formatted="false">"学校のサーバーのセキュリティ証明書が期限切れか信頼できないため、Tabula は安全に接続できません。後でもう一度試すか、学校に知らせてください。"</string>
     <string name="bakalari_error_classNotFound" formatted="false">"このクラスは学校の一覧にもうありません。クラスをもう一度選んでください。"</string>
     <string name="bakalari_error_empty" formatted="false">"学校の時間割は現在空です（休暇中によくあります）。何も変更していません。後でもう一度試してください。"</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula はこのデバイスに時間割を保存できなかったため、Bakaláři との接続は作成されませんでした。空き容量を増やしてから、もう一度試してください。"</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"学校がこのクラスのグループを変更しました。グループをもう一度選んでください。"</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"Bakaláři の学校アドレスではありません。一覧から学校を選ぶか、学校の Bakaláři ページのアドレスをコピーしてください。"</string>
     <string name="bakalari_error_moved" formatted="false">"学校の Bakaláři アドレスが別のサーバーにつながるようになりました。一覧から学校をもう一度選んでください。"</string>
     <string name="bakalari_error_notPublished" formatted="false">"この学校は Bakaláři でクラスの時間割を公開していません。代わりに、写真やカレンダーファイルから時間割を読み込めます。"</string>
     <string name="bakalari_error_notSecure" formatted="false">"学校の Bakaláři アドレスは安全ではない（https ではない）ため、Tabula は読み込みません。"</string>
+    <string name="bakalari_error_save" formatted="false">"時間割は追加されましたが、Tabula は接続を保存できなかったため、更新されません。設定 › 学校との連携でもう一度接続してください。"</string>
     <string name="bakalari_error_signInRequired" formatted="false">"この学校はサインイン後にのみ時間割を表示します。Bakaláři へのサインインにはまだ対応していません。代わりに時間割の写真を読み込めます。"</string>
     <string name="bakalari_error_tooLarge" formatted="false">"学校からの応答が Tabula の上限を超えています。代わりに、写真やカレンダーファイルから時間割を読み込めます。"</string>
     <string name="bakalari_error_unreachable" formatted="false">"学校の Bakaláři サーバーから応答がありません。接続を確認して、後でもう一度試してください。"</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři から Tabula が読み取れないページが届きました。何も変更していません。後でもう一度試すか、時間割の写真を読み込んでください。"</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"アカウントもパスワードも不要です。Tabula は学校のサーバーと Bakaláři の公開学校一覧だけに問い合わせ、あなたに関する情報は何も送信しません。"</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula は、学校が Bakaláři で公開しているクラスの時間割を読み込みます：通常の時間割と、今週・来週の変更です。"</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula は Bakaláři との接続を1つだけ保持します。クラスの変更や接続の削除は、設定 › 学校との連携で行えます。"</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Bakaláři に接続済み"</string>
+    <string name="bakalari_importInstead" formatted="false">"写真またはカレンダーファイルを読み込む"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula は BAKALÁŘI software s.r.o. とは無関係です。"</string>
+    <string name="bakalari_offer" formatted="false">"チェコの学校の公開時間割（サインイン不要）"</string>
+    <string name="bakalari_preview_footer" formatted="false">"アプリを開くと、Tabula はこの時間割を Bakaláři から更新します。メモ、宿題、出欠はそのまま残り、削除した授業は削除されたままです。編集した内容を学校が変更した場合は、学校の内容が使われます。"</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="other">"配置できずに除外した授業：%1$d件"</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"毎週"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"学校のクラス一覧が変わりました（新学年の始めによくあります）。Tabula は何も変更していません。今はどのクラスですか？"</string>
+    <string name="bakalari_problem_refused" formatted="false">"Bakaláři の時間割をあなたの時間割に保存できませんでした。何も変更していません。"</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"時間割が空です"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"公開時間割がありません"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"サインインが必要です"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"大きすぎて読み込めません"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Bakaláři の授業を削除"</string>
+    <string name="bakalari_remove_message" formatted="false">"Bakaláři の授業は、更新されない自分の授業として残すことも、削除することもできます。自分で追加したものは残ります。"</string>
+    <string name="bakalari_remove_title" formatted="false">"Bakaláři との接続を削除しますか？"</string>
+    <string name="bakalari_school_search" formatted="false">"学校を検索"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"学校のアドレスを入力"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"一覧にない学校の場合：その学校の Bakaláři 時間割ページのアドレス。"</string>
+    <string name="bakalari_settings_connect" formatted="false">"Bakaláři に接続"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"チェコの学校向け：学校とクラスを一度選ぶだけで、Tabula が時間割とその変更を最新の状態に保ちます。サインインは不要です。"</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula はアプリを開いたときと、ときどきバックグラウンドで Bakaláři を確認します。メモ、宿題、出欠はそのまま残り、削除した授業は削除されたままです。編集した内容を学校が変更した場合は、学校の内容が使われます。"</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Bakaláři の新しい時間割を適用しますか？"</string>
+    <string name="bakalari_town_header" formatted="false">"市町村"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="other">"%1$d校"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"市町村を検索"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"すべてのグループ"</string>
     <string name="calendarLink_connect_empty" formatted="false">"現在、このカレンダーには授業も試験もありません。後でもう一度お試しください。"</string>
     <string name="calendarLink_connect_footer" formatted="false">"リンクはこのデバイスにのみ保存され、バックアップやGoogleドライブには保存されません。"</string>
@@ -674,6 +712,7 @@
     <string name="edupage_continue" formatted="false">"続ける"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPageが追加の確認を求めています。学校のEduPageページで一度サインインしてから、もう一度試してください。"</string>
     <string name="edupage_error_classNotFound" formatted="false">"このクラスは学校の時間割にもうありません。クラスをもう一度選んでください。"</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula はこのデバイスに時間割を保存できなかったため、EduPage との接続は作成されませんでした。空き容量を増やしてから、もう一度試してください。"</string>
     <string name="edupage_error_groupsChanged" formatted="false">"学校でクラスのグループが変わりました。グループをもう一度選んでください。"</string>
     <string name="edupage_error_invalidSchool" formatted="false">"学校のEduPage名またはウェブアドレスを入力してください（例：myschool、myschool.edupage.org、www.myschool.jp）。"</string>
     <string name="edupage_error_keychain" formatted="false">"Tabulaはこのデバイスにサインインを保持できませんでした。時間割は追加されました。設定 › 学校との連携で、もう一度サインインしてください。"</string>
@@ -1232,7 +1271,7 @@
     <string name="import_review_pane_timetable" formatted="false">"時間割"</string>
     <string name="import_review_questions" formatted="false">"質問"</string>
     <string name="import_review_title" formatted="false">"時間割を確認"</string>
-    <string name="import_school_footer" formatted="false">"学校がEduPageを使っている場合、Tabulaが時間割とその変更を最新の状態に保てます。"</string>
+    <string name="import_school_footer" formatted="false">"学校が EduPage または Bakaláři を使っている場合、Tabula は時間割とその変更を最新の状態に保てます。"</string>
     <string name="import_school_header" formatted="false">"学校システム"</string>
     <string name="import_step_done" formatted="false">"完了"</string>
     <string name="import_step_finding" formatted="false">"表を探しています"</string>

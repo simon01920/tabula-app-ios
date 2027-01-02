@@ -7,5 +7,6 @@
   "settings.about.privacy.online": "查找假期时，Tabula 向两个公共服务查询日期，仅发送国家或地区、语言和时间段。日历链接仅在你输入它或保持其最新时打开；保存的链接只留在此设备上，绝不会出现在备份中。",
   "edupage.signIn.stay.footer": "Tabula 只会将你的用户名和密码加密保存在此设备上，以便在 EduPage 将你登出时重新登录。它们绝不会被发送到其他任何地方。",
   "mais.stay.footer": "Tabula 只在此设备上加密保存登录状态。登录结束后，你需要重新登录。",
-  "ais.how.signIn": "你在大学自己的页面上登录；Tabula 永远看不到你的密码。登录状态只在 Tabula 运行时保留，或在打开“保持登录”时加密保存在此设备上。"
+  "ais.how.signIn": "你在大学自己的页面上登录；Tabula 永远看不到你的密码。登录状态只在 Tabula 运行时保留，或在打开“保持登录”时加密保存在此设备上。",
+  "bakalari.address.footer": "在浏览器中打开学校的 Bakaláři 课表并复制其地址。仅支持安全地址（https）。"
 }

@@ -196,22 +196,60 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"录音因来电等中断而停止。"</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"已达到 10 分钟上限，录音已停止。"</string>
     <string name="attachments_voice_title" formatted="false">"语音备忘"</string>
+    <string name="bakalari_address_field" formatted="false">"Bakaláři 地址"</string>
+    <string name="bakalari_address_footer" formatted="false">"在浏览器中打开学校的 Bakaláři 课表并复制其地址。仅支持安全地址（https）。"</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.school.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"选择后将再次打开预览；在你添加之前不会有任何更改。"</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"选择其他班级"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"你现在在哪个班？"</string>
     <string name="bakalari_error_certificate" formatted="false">"学校服务器的安全证书已过期或不受信任，Tabula 无法安全连接。请稍后再试，或告知学校。"</string>
     <string name="bakalari_error_classNotFound" formatted="false">"该班级已不在学校列表中。请重新选择班级。"</string>
     <string name="bakalari_error_empty" formatted="false">"学校课表目前为空（假期中常见）。未做任何更改，请稍后再试。"</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula 无法在此设备上保存课表，未建立与 Bakaláři 的连接。请释放一些存储空间，然后重试。"</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"学校更改了该班级的分组。请重新选择你的分组。"</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"这不是 Bakaláři 学校地址。请从列表中选择学校，或复制该校 Bakaláři 页面的地址。"</string>
     <string name="bakalari_error_moved" formatted="false">"该校的 Bakaláři 地址现在指向另一台服务器。请重新从列表中选择学校。"</string>
     <string name="bakalari_error_notPublished" formatted="false">"该校未在 Bakaláři 中公开班级课表。你可以改为从照片或日历文件导入课表。"</string>
     <string name="bakalari_error_notSecure" formatted="false">"该校的 Bakaláři 地址不安全（不是 https），因此 Tabula 不会读取。"</string>
+    <string name="bakalari_error_save" formatted="false">"课表已添加，但 Tabula 无法保存连接，因此不会更新。请在“设置 › 学校连接”中重新连接。"</string>
     <string name="bakalari_error_signInRequired" formatted="false">"该校只在登录后显示课表。目前尚不支持登录 Bakaláři；你可以改为导入课表照片。"</string>
     <string name="bakalari_error_tooLarge" formatted="false">"学校的回复超出了 Tabula 接受的大小。你可以改为从照片或日历文件导入课表。"</string>
     <string name="bakalari_error_unreachable" formatted="false">"学校的 Bakaláři 服务器没有响应。请检查网络连接，稍后再试。"</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři 发送了 Tabula 无法读取的页面。未做任何更改，请稍后再试，或导入课表照片。"</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"无需账户或密码。Tabula 只访问学校自己的服务器和 Bakaláři 的公开学校列表，不会发送任何关于你的信息。"</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula 读取你的学校在 Bakaláři 中公开的班级课表：固定课表，以及本周和下周的变动。"</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula 只保留一个 Bakaláři 连接。请在“设置 › 学校连接”中更改班级或移除连接。"</string>
+    <string name="bakalari_import_connected_title" formatted="false">"已连接 Bakaláři"</string>
+    <string name="bakalari_importInstead" formatted="false">"导入照片或日历文件"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula 与 BAKALÁŘI software s.r.o. 无任何关联。"</string>
+    <string name="bakalari_offer" formatted="false">"捷克学校的公开课表，无需登录"</string>
+    <string name="bakalari_preview_footer" formatted="false">"打开 App 时，Tabula 会从 Bakaláři 更新此课表。你的笔记、作业和出勤记录会保留，删除的课程保持删除。若学校更改了你编辑过的内容，将使用学校的版本。"</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="other">"%1$d 节课无法排入，已略过。"</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"每周"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"学校的班级列表已更改（常见于新学年开始时）。Tabula 未做任何更改。你现在在哪个班？"</string>
+    <string name="bakalari_problem_refused" formatted="false">"无法将 Bakaláři 的课表保存到你的课表中。未做任何更改。"</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"课表为空"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"没有公开课表"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"需要登录"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"内容过大，无法读取"</string>
+    <string name="bakalari_remove_delete" formatted="false">"删除来自 Bakaláři 的课程"</string>
+    <string name="bakalari_remove_message" formatted="false">"来自 Bakaláři 的课程可以保留为你自己的课程（不再更新），也可以删除。你自己添加的内容会保留。"</string>
+    <string name="bakalari_remove_title" formatted="false">"移除 Bakaláři 连接？"</string>
+    <string name="bakalari_school_search" formatted="false">"搜索学校"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"输入学校地址"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"适用于不在列表中的学校：其 Bakaláři 课表页面的地址。"</string>
+    <string name="bakalari_settings_connect" formatted="false">"连接 Bakaláři"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"适用于捷克学校：只需选择一次学校和班级，Tabula 就会让你的课表及其变动保持最新。无需登录。"</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula 会在你打开 App 时检查 Bakaláři，并不时在后台检查。你的笔记、作业和出勤记录会保留，删除的课程保持删除。若学校更改了你编辑过的内容，将使用学校的版本。"</string>
+    <string name="bakalari_suspicious_title" formatted="false">"应用来自 Bakaláři 的新课表？"</string>
+    <string name="bakalari_town_header" formatted="false">"城镇"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="other">"%1$d 所学校"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"搜索城镇"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"所有小组"</string>
     <string name="calendarLink_connect_empty" formatted="false">"此日历目前没有课程或考试。请稍后再试。"</string>
     <string name="calendarLink_connect_footer" formatted="false">"链接只保存在此设备上，绝不会出现在备份或 Google 云端硬盘中。"</string>
@@ -674,6 +712,7 @@
     <string name="edupage_continue" formatted="false">"继续"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage 需要额外验证。请先在你学校的 EduPage 网页上登录一次，然后再试。"</string>
     <string name="edupage_error_classNotFound" formatted="false">"学校课表中已没有这个班级。请重新选择你的班级。"</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula 无法在此设备上保存课表，未建立与 EduPage 的连接。请释放一些存储空间，然后重试。"</string>
     <string name="edupage_error_groupsChanged" formatted="false">"你班级的分组在学校发生了变化。请重新选择你的分组。"</string>
     <string name="edupage_error_invalidSchool" formatted="false">"请输入你学校的 EduPage 名称或网址，例如 myschool、myschool.edupage.org 或 www.myschool.cn。"</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula 无法在此设备上保留登录状态。课程表已添加；请在“设置 › 学校连接”中重新登录。"</string>
@@ -1232,7 +1271,7 @@
     <string name="import_review_pane_timetable" formatted="false">"课程表"</string>
     <string name="import_review_questions" formatted="false">"问题"</string>
     <string name="import_review_title" formatted="false">"检查课程表"</string>
-    <string name="import_school_footer" formatted="false">"如果你的学校使用 EduPage，Tabula 可以让你的课程表及其变更保持最新。"</string>
+    <string name="import_school_footer" formatted="false">"如果你的学校使用 EduPage 或 Bakaláři，Tabula 可以让你的课表及其变动保持最新。"</string>
     <string name="import_school_header" formatted="false">"学校系统"</string>
     <string name="import_step_done" formatted="false">"完成"</string>
     <string name="import_step_finding" formatted="false">"正在查找表格"</string>

@@ -7,5 +7,6 @@
   "settings.about.privacy.online": "Kada tražite raspuste, Tabula pita dva javna servisa za datume i šalje samo zemlju, jezik i period. Link kalendara otvara se samo kada ga unesete ili automatski ažurirate; sačuvani link ostaje na ovom uređaju, nikada u rezervnim kopijama.",
   "edupage.signIn.stay.footer": "Tabula čuva vaše ime i lozinku samo na ovom uređaju, šifrovane, da bi vas ponovo prijavila kada vas EduPage odjavi. Nikada se ne šalju nikuda drugde.",
   "mais.stay.footer": "Tabula čuva prijavu šifrovanu samo na ovom uređaju. Kada istekne, prijavljujete se ponovo.",
-  "ais.how.signIn": "Prijavljujete se na stranici svog univerziteta; Tabula nikad ne vidi vašu lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom „Zadrži prijavu“ šifrovana na ovom uređaju."
+  "ais.how.signIn": "Prijavljujete se na stranici svog univerziteta; Tabula nikad ne vidi vašu lozinku. Prijava se čuva samo dok Tabula radi, ili sa opcijom „Zadrži prijavu“ šifrovana na ovom uređaju.",
+  "bakalari.address.footer": "Otvorite raspored škole u sistemu Bakaláři u pregledaču i kopirajte njegovu adresu. Rade samo bezbedne adrese (https)."
 }

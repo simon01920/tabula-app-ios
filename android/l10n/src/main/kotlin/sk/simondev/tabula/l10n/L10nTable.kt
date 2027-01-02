@@ -19,6 +19,7 @@ object L10nTable {
         "absences.line.used" to 1,
         "ais.preview.leftOut" to 0,
         "bakalari.preview.leftOut" to 0,
+        "bakalari.town.schools" to 0,
         "conflict.overlap" to 0,
         "editor.bell.breakLine" to 0,
         "editor.bell.schedule.inUse" to 0,
@@ -317,20 +318,56 @@ object L10nTable {
         m["attachments.voice.stopped.interrupted"] = R.string.attachments_voice_stopped_interrupted
         m["attachments.voice.stopped.limit"] = R.string.attachments_voice_stopped_limit
         m["attachments.voice.title"] = R.string.attachments_voice_title
+        m["bakalari.address.field"] = R.string.bakalari_address_field
+        m["bakalari.address.footer"] = R.string.bakalari_address_footer
+        m["bakalari.address.prompt"] = R.string.bakalari_address_prompt
+        m["bakalari.classQuestion.footer"] = R.string.bakalari_classQuestion_footer
+        m["bakalari.classQuestion.other"] = R.string.bakalari_classQuestion_other
+        m["bakalari.classQuestion.title"] = R.string.bakalari_classQuestion_title
         m["bakalari.error.certificate"] = R.string.bakalari_error_certificate
         m["bakalari.error.classNotFound"] = R.string.bakalari_error_classNotFound
         m["bakalari.error.empty"] = R.string.bakalari_error_empty
+        m["bakalari.error.flush"] = R.string.bakalari_error_flush
         m["bakalari.error.groupsChanged"] = R.string.bakalari_error_groupsChanged
         m["bakalari.error.invalidAddress"] = R.string.bakalari_error_invalidAddress
         m["bakalari.error.moved"] = R.string.bakalari_error_moved
         m["bakalari.error.notPublished"] = R.string.bakalari_error_notPublished
         m["bakalari.error.notSecure"] = R.string.bakalari_error_notSecure
+        m["bakalari.error.save"] = R.string.bakalari_error_save
         m["bakalari.error.signInRequired"] = R.string.bakalari_error_signInRequired
         m["bakalari.error.tooLarge"] = R.string.bakalari_error_tooLarge
         m["bakalari.error.unreachable"] = R.string.bakalari_error_unreachable
         m["bakalari.error.unreadable"] = R.string.bakalari_error_unreadable
+        m["bakalari.howItWorks.privacy"] = R.string.bakalari_howItWorks_privacy
+        m["bakalari.howItWorks.where"] = R.string.bakalari_howItWorks_where
+        m["bakalari.import.connected.message"] = R.string.bakalari_import_connected_message
+        m["bakalari.import.connected.title"] = R.string.bakalari_import_connected_title
+        m["bakalari.importInstead"] = R.string.bakalari_importInstead
+        m["bakalari.name"] = R.string.bakalari_name
         m["bakalari.notAffiliated"] = R.string.bakalari_notAffiliated
+        m["bakalari.offer"] = R.string.bakalari_offer
+        m["bakalari.preview.footer"] = R.string.bakalari_preview_footer
         m["bakalari.preview.leftOut"] = R.plurals.bakalari_preview_leftOut
+        m["bakalari.preview.week"] = R.string.bakalari_preview_week
+        m["bakalari.problem.classChanged"] = R.string.bakalari_problem_classChanged
+        m["bakalari.problem.refused"] = R.string.bakalari_problem_refused
+        m["bakalari.problem.title.empty"] = R.string.bakalari_problem_title_empty
+        m["bakalari.problem.title.notPublished"] = R.string.bakalari_problem_title_notPublished
+        m["bakalari.problem.title.signInRequired"] = R.string.bakalari_problem_title_signInRequired
+        m["bakalari.problem.title.tooLarge"] = R.string.bakalari_problem_title_tooLarge
+        m["bakalari.remove.delete"] = R.string.bakalari_remove_delete
+        m["bakalari.remove.message"] = R.string.bakalari_remove_message
+        m["bakalari.remove.title"] = R.string.bakalari_remove_title
+        m["bakalari.school.search"] = R.string.bakalari_school_search
+        m["bakalari.school.typeAddress"] = R.string.bakalari_school_typeAddress
+        m["bakalari.school.typeAddress.footer"] = R.string.bakalari_school_typeAddress_footer
+        m["bakalari.settings.connect"] = R.string.bakalari_settings_connect
+        m["bakalari.settings.empty.footer"] = R.string.bakalari_settings_empty_footer
+        m["bakalari.settings.footer"] = R.string.bakalari_settings_footer
+        m["bakalari.suspicious.title"] = R.string.bakalari_suspicious_title
+        m["bakalari.town.header"] = R.string.bakalari_town_header
+        m["bakalari.town.schools"] = R.plurals.bakalari_town_schools
+        m["bakalari.town.search"] = R.string.bakalari_town_search
         m["calendarLink.connect.allGroups"] = R.string.calendarLink_connect_allGroups
         m["calendarLink.connect.empty"] = R.string.calendarLink_connect_empty
         m["calendarLink.connect.footer"] = R.string.calendarLink_connect_footer
@@ -500,6 +537,8 @@ object L10nTable {
         m["editor.dayChange.kind.cancelLesson"] = R.string.editor_dayChange_kind_cancelLesson
         m["editor.dayChange.kind.changeLesson"] = R.string.editor_dayChange_kind_changeLesson
         m["editor.dayChange.kind.extraLesson"] = R.string.editor_dayChange_kind_extraLesson
+    }
+    private fun part1(m: MutableMap<String, Int>) {
         m["editor.dayChange.kind.followDay"] = R.string.editor_dayChange_kind_followDay
         m["editor.dayChange.kind.shortDay"] = R.string.editor_dayChange_kind_shortDay
         m["editor.dayChange.lesson"] = R.string.editor_dayChange_lesson
@@ -536,8 +575,6 @@ object L10nTable {
         m["editor.impact.grades"] = R.plurals.editor_impact_grades
         m["editor.impact.lessons"] = R.plurals.editor_impact_lessons
         m["editor.impact.lessons.count"] = R.plurals.editor_impact_lessons_count
-    }
-    private fun part1(m: MutableMap<String, Int>) {
         m["editor.impact.linkedExams"] = R.plurals.editor_impact_linkedExams
         m["editor.impact.linkedItems"] = R.plurals.editor_impact_linkedItems
         m["editor.impact.linkedTasks"] = R.plurals.editor_impact_linkedTasks
@@ -759,6 +796,7 @@ object L10nTable {
         m["edupage.continue"] = R.string.edupage_continue
         m["edupage.error.captcha"] = R.string.edupage_error_captcha
         m["edupage.error.classNotFound"] = R.string.edupage_error_classNotFound
+        m["edupage.error.flush"] = R.string.edupage_error_flush
         m["edupage.error.groupsChanged"] = R.string.edupage_error_groupsChanged
         m["edupage.error.invalidSchool"] = R.string.edupage_error_invalidSchool
         m["edupage.error.keychain"] = R.string.edupage_error_keychain
@@ -901,6 +939,8 @@ object L10nTable {
         m["exams.editor.delete.confirm"] = R.string.exams_editor_delete_confirm
         m["exams.editor.delete.title"] = R.string.exams_editor_delete_title
         m["exams.editor.end"] = R.string.exams_editor_end
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["exams.editor.hasEnd"] = R.string.exams_editor_hasEnd
         m["exams.editor.issue.endNotAfterStart"] = R.string.exams_editor_issue_endNotAfterStart
         m["exams.editor.issue.noTitle"] = R.string.exams_editor_issue_noTitle
@@ -938,8 +978,6 @@ object L10nTable {
         m["exams.kind.quiz"] = R.string.exams_kind_quiz
         m["exams.kind.test"] = R.string.exams_kind_test
         m["exams.kind.written"] = R.string.exams_kind_written
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["exams.next.title"] = R.string.exams_next_title
         m["exams.period.count"] = R.plurals.exams_period_count
         m["exams.period.current"] = R.string.exams_period_current
@@ -1303,6 +1341,8 @@ object L10nTable {
         m["lesson.badge.exam"] = R.string.lesson_badge_exam
         m["lesson.badge.tasks"] = R.plurals.lesson_badge_tasks
         m["lesson.status.added"] = R.string.lesson_status_added
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["lesson.status.cancelled"] = R.string.lesson_status_cancelled
         m["lesson.status.modified"] = R.string.lesson_status_modified
         m["lessonType.lab"] = R.string.lessonType_lab
@@ -1340,8 +1380,6 @@ object L10nTable {
         m["mais.groups.footer"] = R.string.mais_groups_footer
         m["mais.guide.header"] = R.string.mais_guide_header
         m["mais.how.kept"] = R.string.mais_how_kept
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["mais.how.readOnly"] = R.string.mais_how_readOnly
         m["mais.how.signIn"] = R.string.mais_how_signIn
         m["mais.keepSyncing"] = R.string.mais_keepSyncing
@@ -1705,6 +1743,8 @@ object L10nTable {
         m["sample.subject.physics"] = R.string.sample_subject_physics
         m["sample.subject.programming"] = R.string.sample_subject_programming
         m["sample.subject.science"] = R.string.sample_subject_science
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["sample.subject.statistics"] = R.string.sample_subject_statistics
         m["sample.task.homework"] = R.string.sample_task_homework
         m["schedule.change.bringListChanged"] = R.string.schedule_change_bringListChanged
@@ -1742,8 +1782,6 @@ object L10nTable {
         m["settings.about.privacy.online"] = R.string.settings_about_privacy_online
         m["settings.about.privacy.title"] = R.string.settings_about_privacy_title
         m["settings.about.privacyPolicy"] = R.string.settings_about_privacyPolicy
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["settings.about.rate"] = R.string.settings_about_rate
         m["settings.about.version"] = R.string.settings_about_version
         m["settings.aboutfeedback.title"] = R.string.settings_aboutfeedback_title
@@ -2107,6 +2145,8 @@ object L10nTable {
         m["tasks.editor.repeat.until"] = R.string.tasks_editor_repeat_until
         m["tasks.editor.repeat.untilDate"] = R.string.tasks_editor_repeat_untilDate
         m["tasks.editor.repeat.weekdaysNote"] = R.string.tasks_editor_repeat_weekdaysNote
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.editor.section.due"] = R.string.tasks_editor_section_due
         m["tasks.editor.study.end"] = R.string.tasks_editor_study_end
         m["tasks.editor.study.start"] = R.string.tasks_editor_study_start
@@ -2144,8 +2184,6 @@ object L10nTable {
         m["tasks.kind.homework.hint"] = R.string.tasks_kind_homework_hint
         m["tasks.kind.study"] = R.string.tasks_kind_study
         m["tasks.kind.todo"] = R.string.tasks_kind_todo
-    }
-    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.kind.todo.hint"] = R.string.tasks_kind_todo_hint
         m["tasks.options"] = R.string.tasks_options
         m["tasks.priority.high"] = R.string.tasks_priority_high

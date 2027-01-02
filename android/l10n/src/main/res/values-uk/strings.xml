@@ -214,25 +214,66 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Запис зупинено через переривання, наприклад дзвінок."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Запис зупинено після досягнення ліміту 10 хвилин."</string>
     <string name="attachments_voice_title" formatted="false">"Голосова нотатка"</string>
+    <string name="bakalari_address_field" formatted="false">"Адреса в Bakaláři"</string>
+    <string name="bakalari_address_footer" formatted="false">"Відкрийте розклад школи в Bakaláři у браузері й скопіюйте його адресу. Працюють лише захищені адреси (https)."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.school.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"Ваш вибір знову відкриває попередній перегляд; нічого не зміниться, доки ви його не додасте."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Вибрати інший клас"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"У якому класі ви зараз?"</string>
     <string name="bakalari_error_certificate" formatted="false">"Сертифікат безпеки сервера школи прострочений або ненадійний, тому Tabula не може безпечно під’єднатися. Спробуйте пізніше або повідомте школу."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"Цього класу вже немає в списку школи. Виберіть клас ще раз."</string>
     <string name="bakalari_error_empty" formatted="false">"Розклад школи зараз порожній, часто під час канікул. Нічого не змінено; спробуйте пізніше."</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula не вдалося зберегти розклад на цьому пристрої, і підключення до Bakaláři не створено. Звільніть трохи місця й повторіть спробу."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"Школа змінила групи цього класу. Виберіть свої групи ще раз."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"Це не адреса школи в Bakaláři. Виберіть школу зі списку або скопіюйте адресу її сторінки Bakaláři."</string>
     <string name="bakalari_error_moved" formatted="false">"Адреса школи в Bakaláři тепер веде на інший сервер. Виберіть школу зі списку ще раз."</string>
     <string name="bakalari_error_notPublished" formatted="false">"Ця школа не публікує в Bakaláři загальнодоступний розклад класів. Натомість можна імпортувати розклад із фото або файлу календаря."</string>
     <string name="bakalari_error_notSecure" formatted="false">"Адреса школи в Bakaláři не захищена (немає https), тому Tabula її не читає."</string>
+    <string name="bakalari_error_save" formatted="false">"Розклад додано, але Tabula не вдалося зберегти підключення, тому він не оновлюватиметься. Підключіться знову в Параметри › Підключення до закладу."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"Ця школа показує розклад лише після входу. Вхід до Bakaláři поки не підтримується; натомість можна імпортувати фото розкладу."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"Відповідь школи більша, ніж приймає Tabula. Натомість можна імпортувати розклад із фото або файлу календаря."</string>
     <string name="bakalari_error_unreachable" formatted="false">"Сервер Bakaláři школи не відповів. Перевірте з’єднання і спробуйте пізніше."</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři надіслав сторінку, яку Tabula не може прочитати. Нічого не змінено; спробуйте пізніше або імпортуйте фото розкладу."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"Обліковий запис і пароль не потрібні. Tabula звертається лише до сервера школи та загальнодоступного списку шкіл Bakaláři і нічого не надсилає про вас."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula читає загальнодоступний розклад класу, який ваша школа публікує в Bakaláři: постійний розклад і зміни цього та наступного тижня."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula підтримує одне підключення до Bakaláři. Змініть клас або вилучіть підключення в Параметри › Підключення до закладу."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Уже підключено до Bakaláři"</string>
+    <string name="bakalari_importInstead" formatted="false">"Імпортувати фото або файл календаря"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula не пов’язана з BAKALÁŘI software s.r.o."</string>
+    <string name="bakalari_offer" formatted="false">"Загальнодоступні розклади чеських шкіл, без входу"</string>
+    <string name="bakalari_preview_footer" formatted="false">"Tabula оновлює цей розклад із Bakaláři, коли ви відкриваєте застосунок. Ваші нотатки, домашні завдання та відвідуваність залишаються, а видалений урок залишається видаленим. Якщо школа змінить те, що ви редагували, буде використано версію школи."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="few">"%1$d уроки не вдалося розмістити, тому їх пропущено."</item>
         <item quantity="many">"%1$d уроків не вдалося розмістити, тому їх пропущено."</item>
         <item quantity="one">"%1$d урок не вдалося розмістити, тому його пропущено."</item>
         <item quantity="other">"%1$d уроку не вдалося розмістити, тому їх пропущено."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"Щотижня"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Список класів школи змінився (часто на початку навчального року). Tabula нічого не змінила. У якому класі ви зараз?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"Не вдалося зберегти розклад із Bakaláři у ваш розклад. Нічого не змінено."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"Розклад порожній"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"Немає загальнодоступного розкладу"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Потрібен вхід"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Завеликий для читання"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Видалити уроки з Bakaláři"</string>
+    <string name="bakalari_remove_message" formatted="false">"Уроки з Bakaláři можуть залишитися вашими, без подальших оновлень, або бути видалені. Те, що ви додали самі, залишиться."</string>
+    <string name="bakalari_remove_title" formatted="false">"Вилучити підключення до Bakaláři?"</string>
+    <string name="bakalari_school_search" formatted="false">"Пошук школи"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Ввести адресу школи"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"Для школи, якої немає в списку: адреса її сторінки з розкладом у Bakaláři."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Підключитися до Bakaláři"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"Для чеських шкіл: один раз виберіть школу й клас, і Tabula підтримуватиме розклад та його зміни в актуальному стані. Вхід не потрібен."</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula перевіряє Bakaláři, коли ви відкриваєте застосунок, і час від часу у фоновому режимі. Ваші нотатки, домашні завдання та відвідуваність залишаються, а видалений урок залишається видаленим. Якщо школа змінить те, що ви редагували, буде використано версію школи."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Застосувати новий розклад із Bakaláři?"</string>
+    <string name="bakalari_town_header" formatted="false">"Населені пункти"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="few">"%1$d школи"</item>
+        <item quantity="many">"%1$d шкіл"</item>
+        <item quantity="one">"%1$d школа"</item>
+        <item quantity="other">"%1$d школи"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Пошук населеного пункту"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"Усі групи"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Зараз у календарі немає занять чи іспитів. Спробуйте пізніше."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Посилання зберігається лише на цьому пристрої, ніколи в резервних копіях чи на Google Диску."</string>
@@ -749,6 +790,7 @@
     <string name="edupage_continue" formatted="false">"Продовжити"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage просить додаткову перевірку. Один раз увійдіть на сторінці EduPage свого закладу, а потім спробуйте знову."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Цього класу вже немає в розкладі закладу. Виберіть свій клас знову."</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula не вдалося зберегти розклад на цьому пристрої, і підключення до EduPage не створено. Звільніть трохи місця й повторіть спробу."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Групи вашого класу в закладі змінилися. Виберіть свої групи знову."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Введіть назву свого закладу в EduPage або його вебадресу, наприклад myschool, myschool.edupage.org або www.myschool.ua."</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula не вдалося зберегти вхід на цьому пристрої. Розклад додано; увійдіть знову в Параметри › Підключення до закладу."</string>
@@ -1385,7 +1427,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Розклад"</string>
     <string name="import_review_questions" formatted="false">"Запитання"</string>
     <string name="import_review_title" formatted="false">"Перевірка розкладу"</string>
-    <string name="import_school_footer" formatted="false">"Якщо ваш заклад використовує EduPage, Tabula може підтримувати розклад і його зміни актуальними."</string>
+    <string name="import_school_footer" formatted="false">"Якщо ваша школа використовує EduPage або Bakaláři, Tabula може підтримувати ваш розклад і його зміни в актуальному стані."</string>
     <string name="import_school_header" formatted="false">"Шкільна система"</string>
     <string name="import_step_done" formatted="false">"Готово"</string>
     <string name="import_step_finding" formatted="false">"Пошук таблиці"</string>

@@ -202,23 +202,62 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Die Aufnahme wurde durch eine Unterbrechung, z. B. einen Anruf, beendet."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Die Aufnahme wurde beim Limit von 10 Minuten beendet."</string>
     <string name="attachments_voice_title" formatted="false">"Sprachnotiz"</string>
+    <string name="bakalari_address_field" formatted="false">"Bakaláři-Adresse"</string>
+    <string name="bakalari_address_footer" formatted="false">"Öffne den Bakaláři-Stundenplan der Schule im Browser und kopiere seine Adresse. Nur sichere Adressen (https) funktionieren."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.schule.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"Deine Wahl öffnet die Vorschau erneut; nichts ändert sich, bis du sie hinzufügst."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Andere Klasse wählen"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"In welcher Klasse bist du jetzt?"</string>
     <string name="bakalari_error_certificate" formatted="false">"Der Server der Schule hat ein abgelaufenes oder nicht vertrauenswürdiges Sicherheitszertifikat, daher kann Tabula keine sichere Verbindung herstellen. Versuche es später erneut oder informiere die Schule."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"Diese Klasse steht nicht mehr in der Liste der Schule. Wähle die Klasse erneut."</string>
     <string name="bakalari_error_empty" formatted="false">"Der Stundenplan der Schule ist gerade leer, oft in den Ferien. Es wurde nichts geändert; versuche es später erneut."</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula konnte den Stundenplan auf diesem Gerät nicht speichern, und die Verbindung zu Bakaláři wurde nicht hergestellt. Schaffe etwas Speicherplatz frei und versuche es erneut."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"Die Schule hat die Gruppen dieser Klasse geändert. Wähle deine Gruppen erneut."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"Das ist keine Bakaláři-Schuladresse. Wähle die Schule aus der Liste oder kopiere die Adresse ihrer Bakaláři-Seite."</string>
     <string name="bakalari_error_moved" formatted="false">"Die Bakaláři-Adresse der Schule führt jetzt zu einem anderen Server. Wähle die Schule erneut aus der Liste."</string>
     <string name="bakalari_error_notPublished" formatted="false">"Diese Schule veröffentlicht in Bakaláři keinen öffentlichen Klassenstundenplan. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."</string>
     <string name="bakalari_error_notSecure" formatted="false">"Die Bakaláři-Adresse der Schule ist nicht sicher (kein https), daher liest Tabula sie nicht."</string>
+    <string name="bakalari_error_save" formatted="false">"Der Stundenplan wurde hinzugefügt, aber Tabula konnte die Verbindung nicht speichern, daher wird er nicht aktualisiert. Verbinde dich erneut in Einstellungen › Schulverbindung."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"Diese Schule zeigt ihren Stundenplan nur nach der Anmeldung. Die Anmeldung bei Bakaláři wird noch nicht unterstützt; du kannst stattdessen ein Foto des Stundenplans importieren."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"Die Antwort der Schule ist größer, als Tabula annimmt. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."</string>
     <string name="bakalari_error_unreachable" formatted="false">"Der Bakaláři-Server der Schule hat nicht geantwortet. Prüfe deine Verbindung und versuche es später erneut."</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři hat eine Seite gesendet, die Tabula nicht lesen kann. Es wurde nichts geändert; versuche es später erneut oder importiere ein Foto des Stundenplans."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"Kein Konto und kein Passwort nötig. Tabula fragt nur den Server der Schule und die öffentliche Schulliste von Bakaláři und sendet nichts über dich."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula liest den öffentlichen Klassenstundenplan, den deine Schule in Bakaláři veröffentlicht: den festen Stundenplan und die Änderungen dieser und der nächsten Woche."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula behält eine Bakaláři-Verbindung. Ändere die Klasse oder entferne die Verbindung in Einstellungen › Schulverbindung."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Bereits mit Bakaláři verbunden"</string>
+    <string name="bakalari_importInstead" formatted="false">"Foto oder Kalenderdatei importieren"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula steht in keiner Verbindung zu BAKALÁŘI software s.r.o."</string>
+    <string name="bakalari_offer" formatted="false">"Öffentliche Stundenpläne tschechischer Schulen, ohne Anmeldung"</string>
+    <string name="bakalari_preview_footer" formatted="false">"Tabula aktualisiert diesen Stundenplan aus Bakaláři, wenn du die App öffnest. Deine Notizen, Hausaufgaben und Anwesenheiten bleiben, und eine gelöschte Stunde bleibt gelöscht. Ändert die Schule etwas, das du bearbeitet hast, gilt die Fassung der Schule."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="one">"%1$d Stunde konnte nicht eingeordnet werden und wurde ausgelassen."</item>
         <item quantity="other">"%1$d Stunden konnten nicht eingeordnet werden und wurden ausgelassen."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"Jede Woche"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Die Klassenliste der Schule hat sich geändert (oft zu Beginn eines Schuljahres). Tabula hat nichts geändert. In welcher Klasse bist du jetzt?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"Der Stundenplan aus Bakaláři konnte nicht in deinen Stundenplan gespeichert werden. Es wurde nichts geändert."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"Der Stundenplan ist leer"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"Kein öffentlicher Stundenplan"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Anmeldung nötig"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Zu groß zum Lesen"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Stunden aus Bakaláři löschen"</string>
+    <string name="bakalari_remove_message" formatted="false">"Die Stunden aus Bakaláři können als deine eigenen bleiben, ohne weitere Aktualisierung, oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."</string>
+    <string name="bakalari_remove_title" formatted="false">"Bakaláři-Verbindung entfernen?"</string>
+    <string name="bakalari_school_search" formatted="false">"Schule suchen"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Adresse der Schule eingeben"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"Für eine Schule, die nicht in der Liste ist: die Adresse ihrer Bakaláři-Stundenplanseite."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Mit Bakaláři verbinden"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"Für tschechische Schulen: Wähle einmal deine Schule und Klasse, und Tabula hält deinen Stundenplan und seine Änderungen aktuell. Keine Anmeldung nötig."</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula prüft Bakaláři, wenn du die App öffnest, und ab und zu im Hintergrund. Deine Notizen, Hausaufgaben und Anwesenheiten bleiben, und eine gelöschte Stunde bleibt gelöscht. Ändert die Schule etwas, das du bearbeitet hast, gilt die Fassung der Schule."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Neuen Stundenplan aus Bakaláři übernehmen?"</string>
+    <string name="bakalari_town_header" formatted="false">"Orte"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="one">"%1$d Schule"</item>
+        <item quantity="other">"%1$d Schulen"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Ort suchen"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"Alle Gruppen"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Der Kalender hat gerade keine Stunden oder Prüfungen. Versuche es später noch einmal."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Der Link wird nur auf diesem Gerät gespeichert, nie in Backups oder Google Drive."</string>
@@ -699,6 +738,7 @@
     <string name="edupage_continue" formatted="false">"Weiter"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage verlangt eine zusätzliche Prüfung. Melde dich einmal auf der EduPage-Seite deiner Schule an und versuche es dann erneut."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Diese Klasse ist nicht mehr im Stundenplan der Schule. Wähle deine Klasse erneut."</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula konnte den Stundenplan auf diesem Gerät nicht speichern, und die Verbindung zu EduPage wurde nicht hergestellt. Schaffe etwas Speicherplatz frei und versuche es erneut."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Die Gruppen deiner Klasse haben sich an der Schule geändert. Wähle deine Gruppen erneut."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Gib den EduPage-Namen oder die Webadresse deiner Schule ein, zum Beispiel meineschule, meineschule.edupage.org oder www.meineschule.de."</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula konnte die Anmeldung auf diesem Gerät nicht behalten. Der Stundenplan wurde hinzugefügt; melde dich erneut in Einstellungen › Schulverbindung an."</string>
@@ -1283,7 +1323,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Stundenplan"</string>
     <string name="import_review_questions" formatted="false">"Fragen"</string>
     <string name="import_review_title" formatted="false">"Stundenplan prüfen"</string>
-    <string name="import_school_footer" formatted="false">"Wenn deine Schule EduPage nutzt, kann Tabula deinen Stundenplan und seine Änderungen aktuell halten."</string>
+    <string name="import_school_footer" formatted="false">"Wenn deine Schule EduPage oder Bakaláři nutzt, kann Tabula deinen Stundenplan und seine Änderungen aktuell halten."</string>
     <string name="import_school_header" formatted="false">"Schulsystem"</string>
     <string name="import_step_done" formatted="false">"Fertig"</string>
     <string name="import_step_finding" formatted="false">"Tabelle wird gesucht"</string>

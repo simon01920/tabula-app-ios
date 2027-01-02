@@ -7,5 +7,6 @@
   "settings.about.privacy.online": "Když hledáte volné dny, Tabula se na termíny zeptá dvou veřejných služeb a pošle jim jen zemi, jazyk a období. Odkaz na kalendář se otevře, jen když ho zadáte nebo udržujete aktuální; uchovaný odkaz zůstává v tomto zařízení, nikdy v zálohách.",
   "edupage.signIn.stay.footer": "Tabula uchovává vaše jméno a heslo jen v tomto zařízení, zašifrované, aby vás znovu přihlásila, když vás EduPage odhlásí. Nikdy se nikam jinam neodesílají.",
   "mais.stay.footer": "Tabula uchovává přihlášení zašifrované jen v tomto zařízení. Když ho univerzitní systém ukončí, přihlásíte se znovu.",
-  "ais.how.signIn": "Přihlašujete se přímo na stránce své univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen po dobu běhu aplikace nebo se zapnutou volbou Zapamatovat přihlášení zašifrované v tomto zařízení."
+  "ais.how.signIn": "Přihlašujete se přímo na stránce své univerzity; Tabula vaše heslo nikdy nevidí. Přihlášení se uchová jen po dobu běhu aplikace nebo se zapnutou volbou Zapamatovat přihlášení zašifrované v tomto zařízení.",
+  "bakalari.address.footer": "Otevřete rozvrh školy v Bakalářích v prohlížeči a zkopírujte jeho adresu. Fungují jen zabezpečené adresy (https)."
 }

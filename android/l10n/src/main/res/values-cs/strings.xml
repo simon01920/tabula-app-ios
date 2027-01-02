@@ -214,25 +214,66 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Nahrávání se zastavilo kvůli přerušení, například hovoru."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Nahrávání se zastavilo po dosažení limitu 10 minut."</string>
     <string name="attachments_voice_title" formatted="false">"Hlasová poznámka"</string>
+    <string name="bakalari_address_field" formatted="false">"Adresa v Bakalářích"</string>
+    <string name="bakalari_address_footer" formatted="false">"Otevřete rozvrh školy v Bakalářích v prohlížeči a zkopírujte jeho adresu. Fungují jen zabezpečené adresy (https)."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.skola.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"Po výběru se znovu otevře náhled; nic se nezmění, dokud ho nepřidáte."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Vybrat jinou třídu"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"Do které třídy teď chodíte?"</string>
     <string name="bakalari_error_certificate" formatted="false">"Server školy má prošlý nebo nedůvěryhodný bezpečnostní certifikát, takže se k němu Tabula nemůže bezpečně připojit. Zkuste to později, nebo dejte vědět škole."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"Tato třída už v seznamu školy není. Vyberte prosím třídu znovu."</string>
     <string name="bakalari_error_empty" formatted="false">"Rozvrh školy je teď prázdný, často o prázdninách. Nic se nezměnilo; zkuste to prosím později znovu."</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula nemohla rozvrh uložit v tomto zařízení a propojení s Bakaláři nevzniklo. Uvolněte trochu místa a zkuste to znovu."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"Škola změnila skupiny této třídy. Vyberte prosím své skupiny znovu."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"Toto není adresa školy v systému Bakaláři. Vyberte školu ze seznamu, nebo zkopírujte adresu její stránky Bakaláři."</string>
     <string name="bakalari_error_moved" formatted="false">"Adresa školy v systému Bakaláři teď vede na jiný server. Vyberte prosím školu ze seznamu znovu."</string>
     <string name="bakalari_error_notPublished" formatted="false">"Tato škola v Bakalářích nezveřejňuje veřejný rozvrh tříd. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."</string>
     <string name="bakalari_error_notSecure" formatted="false">"Adresa školy v systému Bakaláři není zabezpečená (chybí https), proto ji Tabula nečte."</string>
+    <string name="bakalari_error_save" formatted="false">"Rozvrh byl přidán, ale Tabula nedokázala uložit propojení, proto se nebude aktualizovat. Propojení vytvořte znovu v části Nastavení › Propojení se školou."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"Tato škola zobrazuje rozvrh jen po přihlášení. Přihlášení do Bakalářů Tabula zatím nepodporuje; místo toho můžete importovat fotku rozvrhu."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"Odpověď školy je větší, než Tabula dokáže přijmout. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."</string>
     <string name="bakalari_error_unreachable" formatted="false">"Server Bakaláři vaší školy neodpověděl. Zkontrolujte připojení a zkuste to později znovu."</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři poslali stránku, kterou Tabula neumí přečíst. Nic se nezměnilo; zkuste to později znovu, nebo importujte fotku rozvrhu."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"Není potřeba žádný účet ani heslo. Tabula se ptá jen serveru školy a veřejného seznamu škol Bakalářů a neposílá nic o vás."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula čte veřejný rozvrh třídy, který vaše škola zveřejňuje v Bakalářích: stálý rozvrh a změny v tomto a příštím týdnu."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula udržuje jedno propojení s Bakaláři. Třídu změníte nebo propojení odstraníte v části Nastavení › Propojení se školou."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Propojení s Bakaláři už existuje"</string>
+    <string name="bakalari_importInstead" formatted="false">"Importovat fotku nebo soubor kalendáře"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula nijak nesouvisí se společností BAKALÁŘI software s.r.o."</string>
+    <string name="bakalari_offer" formatted="false">"Veřejné rozvrhy českých škol, bez přihlášení"</string>
+    <string name="bakalari_preview_footer" formatted="false">"Tabula aktualizuje tento rozvrh z Bakalářů při otevření aplikace. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co jste upravili, použije se verze školy."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="few">"%1$d hodiny se nepodařilo zařadit, a proto byly vynechány."</item>
         <item quantity="many">"%1$d hodiny se nepodařilo zařadit, a proto byly vynechány."</item>
         <item quantity="one">"%1$d hodinu se nepodařilo zařadit, a proto byla vynechána."</item>
         <item quantity="other">"%1$d hodin se nepodařilo zařadit, a proto byly vynechány."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"Každý týden"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Seznam tříd školy se změnil (často na začátku školního roku). Tabula nic nezměnila. Do které třídy teď chodíte?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"Rozvrh z Bakalářů se nepodařilo uložit do vašeho rozvrhu. Nic se nezměnilo."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"Rozvrh je prázdný"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"Žádný veřejný rozvrh"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Je potřeba přihlášení"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Příliš velké na načtení"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Smazat hodiny z Bakalářů"</string>
+    <string name="bakalari_remove_message" formatted="false">"Hodiny z Bakalářů mohou zůstat jako vaše vlastní, bez dalších aktualizací, nebo se mohou smazat. Co jste přidali sami, zůstane."</string>
+    <string name="bakalari_remove_title" formatted="false">"Odstranit propojení s Bakaláři?"</string>
+    <string name="bakalari_school_search" formatted="false">"Hledat školu"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Zadat adresu školy"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"Pro školu, která v seznamu není: adresa její stránky s rozvrhem v Bakalářích."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Propojit s Bakaláři"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"Pro české školy: jednou vyberte svou školu a třídu a Tabula bude váš rozvrh i jeho změny udržovat aktuální. Přihlášení není potřeba."</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula kontroluje Bakaláře při otevření aplikace a občas i na pozadí. Vaše poznámky, domácí úkoly a docházka zůstávají a smazaná hodina zůstane smazaná. Pokud škola změní něco, co jste upravili, použije se verze školy."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Použít nový rozvrh z Bakalářů?"</string>
+    <string name="bakalari_town_header" formatted="false">"Obce"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="few">"%1$d školy"</item>
+        <item quantity="many">"%1$d školy"</item>
+        <item quantity="one">"%1$d škola"</item>
+        <item quantity="other">"%1$d škol"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Hledat obec"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"Všechny skupiny"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Kalendář teď nemá žádné hodiny ani zkoušky. Zkuste to později."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Odkaz se uchovává jen v tomto zařízení, nikdy v zálohách ani na Disku Google."</string>
@@ -749,6 +790,7 @@
     <string name="edupage_continue" formatted="false">"Pokračovat"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage vyžaduje další ověření. Přihlaste se jednou na stránce EduPage své školy a pak to zkuste znovu."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Tato třída už v rozvrhu školy není. Vyberte svou třídu znovu."</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula nemohla rozvrh uložit v tomto zařízení a propojení s EduPage nevzniklo. Uvolněte trochu místa a zkuste to znovu."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Skupiny vaší třídy se ve škole změnily. Vyberte své skupiny znovu."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Zadejte název školy v EduPage nebo její webovou adresu, například mojeskola, mojeskola.edupage.org nebo www.mojeskola.cz."</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula nedokázala uchovat přihlášení v tomto zařízení. Rozvrh byl přidán; přihlaste se znovu v části Nastavení › Propojení se školou."</string>
@@ -1385,7 +1427,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Rozvrh"</string>
     <string name="import_review_questions" formatted="false">"Otázky"</string>
     <string name="import_review_title" formatted="false">"Kontrola rozvrhu"</string>
-    <string name="import_school_footer" formatted="false">"Pokud vaše škola používá EduPage, může Tabula udržovat váš rozvrh i jeho změny aktuální."</string>
+    <string name="import_school_footer" formatted="false">"Pokud vaše škola používá EduPage nebo Bakaláře, může Tabula udržovat váš rozvrh i jeho změny aktuální."</string>
     <string name="import_school_header" formatted="false">"Školní systém"</string>
     <string name="import_step_done" formatted="false">"Hotovo"</string>
     <string name="import_step_finding" formatted="false">"Hledání tabulky"</string>

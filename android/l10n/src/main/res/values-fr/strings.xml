@@ -202,23 +202,63 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"L’enregistrement s’est arrêté à cause d’une interruption, par exemple un appel."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"L’enregistrement s’est arrêté à la limite de 10 minutes."</string>
     <string name="attachments_voice_title" formatted="false">"Mémo vocal"</string>
+    <string name="bakalari_address_field" formatted="false">"Adresse Bakaláři"</string>
+    <string name="bakalari_address_footer" formatted="false">"Ouvrez l’emploi du temps Bakaláři de l’école dans votre navigateur et copiez son adresse. Seules les adresses sécurisées (https) fonctionnent."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.ecole.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"Votre choix rouvre l’aperçu ; rien ne change tant que vous ne l’ajoutez pas."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Choisir une autre classe"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"Dans quelle classe êtes-vous maintenant ?"</string>
     <string name="bakalari_error_certificate" formatted="false">"Le serveur de l’école a un certificat de sécurité expiré ou non fiable : Tabula ne peut pas s’y connecter en toute sécurité. Réessayez plus tard ou prévenez l’école."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"Cette classe ne figure plus dans la liste de l’école. Choisissez à nouveau la classe."</string>
     <string name="bakalari_error_empty" formatted="false">"L’emploi du temps de l’école est vide pour le moment, souvent pendant les vacances. Rien n’a été modifié ; réessayez plus tard."</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula n’a pas pu enregistrer l’emploi du temps sur cet appareil, et la connexion à Bakaláři n’a pas été créée. Libérez un peu d’espace, puis réessayez."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"L’école a modifié les groupes de cette classe. Choisissez à nouveau vos groupes."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"Ce n’est pas une adresse d’école Bakaláři. Choisissez l’école dans la liste ou copiez l’adresse de sa page Bakaláři."</string>
     <string name="bakalari_error_moved" formatted="false">"L’adresse Bakaláři de l’école mène désormais à un autre serveur. Choisissez à nouveau l’école dans la liste."</string>
     <string name="bakalari_error_notPublished" formatted="false">"Cette école ne publie pas d’emploi du temps public des classes dans Bakaláři. Vous pouvez plutôt importer l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
     <string name="bakalari_error_notSecure" formatted="false">"L’adresse Bakaláři de l’école n’est pas sécurisée (pas de https) : Tabula ne la lit pas."</string>
+    <string name="bakalari_error_save" formatted="false">"L’emploi du temps a été ajouté, mais Tabula n’a pas pu enregistrer la connexion : il ne sera donc pas mis à jour. Reconnectez-vous dans Réglages › Connexion à l’école."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"Cette école n’affiche son emploi du temps qu’après connexion. La connexion à Bakaláři n’est pas encore prise en charge ; vous pouvez importer une photo de l’emploi du temps à la place."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"La réponse de l’école dépasse la taille acceptée par Tabula. Vous pouvez plutôt importer l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
     <string name="bakalari_error_unreachable" formatted="false">"Le serveur Bakaláři de l’école n’a pas répondu. Vérifiez votre connexion et réessayez plus tard."</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři a envoyé une page que Tabula ne peut pas lire. Rien n’a été modifié ; réessayez plus tard ou importez une photo de l’emploi du temps."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"Aucun compte ni mot de passe n’est nécessaire. Tabula interroge seulement le serveur de l’école et la liste publique des écoles de Bakaláři, et n’envoie rien vous concernant."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula lit l’emploi du temps public de la classe que votre école publie dans Bakaláři : l’emploi du temps permanent et les changements de cette semaine et de la suivante."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula ne gère qu’une seule connexion Bakaláři. Changez de classe ou supprimez la connexion dans Réglages › Connexion à l’école."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Déjà connecté à Bakaláři"</string>
+    <string name="bakalari_importInstead" formatted="false">"Importer une photo ou un fichier de calendrier"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula n’est pas affiliée à BAKALÁŘI software s.r.o."</string>
+    <string name="bakalari_offer" formatted="false">"Emplois du temps publics des écoles tchèques, sans connexion"</string>
+    <string name="bakalari_preview_footer" formatted="false">"Tabula met à jour cet emploi du temps depuis Bakaláři quand vous ouvrez l’app. Vos notes, devoirs et présences restent, et un cours supprimé reste supprimé. Si l’école modifie quelque chose que vous avez modifié, la version de l’école est utilisée."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="one">"%1$d cours n’a pas pu être placé et a été ignoré."</item>
         <item quantity="other">"%1$d cours n’ont pas pu être placés et ont été ignorés."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"Chaque semaine"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"La liste des classes de l’école a changé (souvent à la rentrée). Tabula n’a rien modifié. Dans quelle classe êtes-vous maintenant ?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"L’emploi du temps de Bakaláři n’a pas pu être enregistré dans votre emploi du temps. Rien n’a été modifié."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"L’emploi du temps est vide"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"Aucun emploi du temps public"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Connexion nécessaire"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Trop volumineux à lire"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Supprimer les cours de Bakaláři"</string>
+    <string name="bakalari_remove_message" formatted="false">"Les cours de Bakaláři peuvent rester comme les vôtres, sans mise à jour, ou être supprimés. Ce que vous avez ajouté vous-même reste."</string>
+    <string name="bakalari_remove_title" formatted="false">"Supprimer la connexion Bakaláři ?"</string>
+    <string name="bakalari_school_search" formatted="false">"Rechercher une école"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Saisir l’adresse de l’école"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"Pour une école absente de la liste : l’adresse de sa page d’emploi du temps Bakaláři."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Se connecter à Bakaláři"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"Pour les écoles tchèques : choisissez une fois votre école et votre classe, et Tabula tient votre emploi du temps et ses changements à jour. Aucune connexion nécessaire."</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula consulte Bakaláři quand vous ouvrez l’app, et de temps en temps en arrière-plan. Vos notes, devoirs et présences restent, et un cours supprimé reste supprimé. Si l’école modifie quelque chose que vous avez modifié, la version de l’école est utilisée."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Appliquer le nouvel emploi du temps de Bakaláři ?"</string>
+    <string name="bakalari_town_header" formatted="false">"Communes"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="many">"%1$d écoles"</item>
+        <item quantity="one">"%1$d école"</item>
+        <item quantity="other">"%1$d écoles"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Rechercher une commune"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"Tous les groupes"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Le calendrier n’a pour l’instant ni cours ni examens. Réessayez plus tard."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Le lien est conservé uniquement sur cet appareil, jamais dans les sauvegardes ni dans Google Drive."</string>
@@ -699,6 +739,7 @@
     <string name="edupage_continue" formatted="false">"Continuer"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage demande une vérification supplémentaire. Connectez-vous une fois sur la page EduPage de votre école, puis réessayez."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Cette classe ne figure plus dans l’emploi du temps de l’école. Choisissez à nouveau votre classe."</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula n’a pas pu enregistrer l’emploi du temps sur cet appareil, et la connexion à EduPage n’a pas été créée. Libérez un peu d’espace, puis réessayez."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Les groupes de votre classe ont changé à l’école. Choisissez à nouveau vos groupes."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Saisissez le nom EduPage ou l’adresse web de votre école, par exemple monecole, monecole.edupage.org ou www.monecole.fr."</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula n’a pas pu conserver la connexion sur cet appareil. L’emploi du temps a été ajouté ; reconnectez-vous dans Réglages › Connexion à l’école."</string>
@@ -1283,7 +1324,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Emploi du temps"</string>
     <string name="import_review_questions" formatted="false">"Questions"</string>
     <string name="import_review_title" formatted="false">"Vérifier l’emploi du temps"</string>
-    <string name="import_school_footer" formatted="false">"Si votre école utilise EduPage, Tabula peut tenir votre emploi du temps et ses modifications à jour."</string>
+    <string name="import_school_footer" formatted="false">"Si votre école utilise EduPage ou Bakaláři, Tabula peut tenir votre emploi du temps et ses changements à jour."</string>
     <string name="import_school_header" formatted="false">"Système scolaire"</string>
     <string name="import_step_done" formatted="false">"Terminé"</string>
     <string name="import_step_finding" formatted="false">"Recherche du tableau"</string>

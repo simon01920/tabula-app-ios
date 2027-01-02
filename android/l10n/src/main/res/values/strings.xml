@@ -93,7 +93,7 @@
     <string name="ais_how_beta" formatted="false">"Beta: Tabula was built from how these systems are known to answer. When it cannot read an answer, it changes nothing and offers a report with field names only."</string>
     <string name="ais_how_kept" formatted="false">"Kept only on this device: the university, your study or student number, your choices and the last answer."</string>
     <string name="ais_how_readOnly" formatted="false">"Tabula only reads: it never signs you up for an exam or off one and sends nothing. It asks your university at most 40 times a minute and reads the timetable at most every 15 minutes."</string>
-    <string name="ais_how_signIn" formatted="false">"You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or encrypted on this device with “Stay Signed In”."</string>
+    <string name="ais_how_signIn" formatted="false">"You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or encrypted on this device with Stay Signed In."</string>
     <string name="ais_into_this" formatted="false">"This Timetable"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Connect the New Study"</string>
@@ -202,23 +202,62 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Recording stopped because of an interruption, such as a call."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Recording stopped at the 10-minute limit."</string>
     <string name="attachments_voice_title" formatted="false">"Voice Note"</string>
+    <string name="bakalari_address_field" formatted="false">"Bakaláři Address"</string>
+    <string name="bakalari_address_footer" formatted="false">"Open the school's Bakaláři timetable in your browser and copy its address. Only secure (https) addresses work."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.school.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"Your choice opens the preview again; nothing changes until you add it."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Choose Another Class"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"Which Class Are You In Now?"</string>
     <string name="bakalari_error_certificate" formatted="false">"The school's server has an expired or untrusted security certificate, so Tabula cannot connect safely. Try again later, or tell the school."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"This class is no longer in the school's list. Choose the class again."</string>
     <string name="bakalari_error_empty" formatted="false">"The school's timetable is empty right now, often during holidays. Nothing was changed; try again later."</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula could not save the timetable on this device, and the connection to Bakaláři was not made. Free up some storage, then try again."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"The school changed the groups of this class. Choose your groups again."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"This is not a Bakaláři school address. Pick the school from the list, or copy the address of its Bakaláři page."</string>
     <string name="bakalari_error_moved" formatted="false">"The school's Bakaláři address now leads to another server. Pick the school from the list again."</string>
     <string name="bakalari_error_notPublished" formatted="false">"This school does not publish a public class timetable in Bakaláři. You can import the timetable from a photo or a calendar file instead."</string>
     <string name="bakalari_error_notSecure" formatted="false">"The school's Bakaláři address is not secure (no https), so Tabula does not read it."</string>
+    <string name="bakalari_error_save" formatted="false">"The timetable was added, but Tabula could not save the connection, so it will not be updated. Connect again in Settings › School Connection."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"This school shows its timetable only after sign-in. Signing in to Bakaláři is not supported yet; you can import a photo of the timetable instead."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"The school's answer is larger than Tabula accepts. You can import the timetable from a photo or a calendar file instead."</string>
     <string name="bakalari_error_unreachable" formatted="false">"The school's Bakaláři server did not answer. Check your connection and try again later."</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři sent a page Tabula cannot read. Nothing was changed; try again later, or import a photo of the timetable."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"No account or password is needed. Tabula asks only the school's own server and Bakaláři's public list of schools, and sends nothing about you."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula reads the public class timetable your school publishes in Bakaláři: the permanent timetable, and the changes of this week and next week."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula keeps one Bakaláři connection. Change the class or remove the connection in Settings › School Connection."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Already Connected to Bakaláři"</string>
+    <string name="bakalari_importInstead" formatted="false">"Import a Photo or Calendar File"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula is not affiliated with BAKALÁŘI software s.r.o."</string>
+    <string name="bakalari_offer" formatted="false">"Public timetables of Czech schools, no sign-in"</string>
+    <string name="bakalari_preview_footer" formatted="false">"Tabula updates this timetable from Bakaláři when you open the app. Your notes, homework and attendance stay, and a lesson you delete stays deleted. When the school changes something you edited, the school's version is used."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="one">"%1$d lesson could not be placed and was left out."</item>
         <item quantity="other">"%1$d lessons could not be placed and were left out."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"Every Week"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"The school's class list has changed (often at the start of a school year). Tabula changed nothing. Which class are you in now?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"The timetable from Bakaláři could not be saved into your timetable. Nothing was changed."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"The Timetable Is Empty"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"No Public Timetable"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Sign-In Needed"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Too Large to Read"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Delete Lessons from Bakaláři"</string>
+    <string name="bakalari_remove_message" formatted="false">"The lessons from Bakaláři can stay as your own, no longer updated, or be deleted. What you added yourself stays."</string>
+    <string name="bakalari_remove_title" formatted="false">"Remove the Bakaláři connection?"</string>
+    <string name="bakalari_school_search" formatted="false">"Search Schools"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Type the School's Address"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"For a school that is not in the list: the address of its Bakaláři timetable page."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Connect to Bakaláři"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"For Czech schools: choose your school and class once, and Tabula keeps your timetable and its changes up to date. No sign-in needed."</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula checks Bakaláři when you open the app, and now and then in the background. Your notes, homework and attendance stay, and a lesson you deleted stays deleted. When the school changes something you edited, the school's version is used."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Apply the new timetable from Bakaláři?"</string>
+    <string name="bakalari_town_header" formatted="false">"Towns"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="one">"%1$d school"</item>
+        <item quantity="other">"%1$d schools"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Search Towns"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"All Groups"</string>
     <string name="calendarLink_connect_empty" formatted="false">"The calendar has no lessons or exams right now. Try again later."</string>
     <string name="calendarLink_connect_footer" formatted="false">"The link is kept only on this device, never in backups or Google Drive."</string>
@@ -699,6 +738,7 @@
     <string name="edupage_continue" formatted="false">"Continue"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage wants an extra check. Sign in once on the EduPage page of your school, then try again."</string>
     <string name="edupage_error_classNotFound" formatted="false">"This class is no longer in the timetable of the school. Choose your class again."</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula could not save the timetable on this device, and the connection to EduPage was not made. Free up some storage, then try again."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"The groups of your class have changed at school. Choose your groups again."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Enter your school's EduPage name or web address, for example myschool, myschool.edupage.org or www.myschool.sk."</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula could not keep the sign-in on this device. The timetable was added; sign in again in Settings › School Connection."</string>
@@ -1283,7 +1323,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Timetable"</string>
     <string name="import_review_questions" formatted="false">"Questions"</string>
     <string name="import_review_title" formatted="false">"Check Timetable"</string>
-    <string name="import_school_footer" formatted="false">"If your school uses EduPage, Tabula can keep your timetable and its changes up to date."</string>
+    <string name="import_school_footer" formatted="false">"If your school uses EduPage or Bakaláři, Tabula can keep your timetable and its changes up to date."</string>
     <string name="import_school_header" formatted="false">"School System"</string>
     <string name="import_step_done" formatted="false">"Done"</string>
     <string name="import_step_finding" formatted="false">"Finding the table"</string>
@@ -1407,7 +1447,7 @@
     <string name="mais_signOut_keep" formatted="false">"Keep Grades and Exam Dates"</string>
     <string name="mais_signOut_message" formatted="false">"Tabula forgets the sign-in on this device. Grades and exam dates from MAIS can stay, no longer updated, or be deleted. Your subjects stay."</string>
     <string name="mais_signOut_title" formatted="false">"Sign out of MAIS?"</string>
-    <string name="mais_stay_footer" formatted="false">"Tabula keeps the sign-in encrypted on this device only. When it ends, you sign in again."</string>
+    <string name="mais_stay_footer" formatted="false">"Tabula keeps the sign-in encrypted on this device only. When the university system ends it, you sign in again."</string>
     <string name="mais_stay_off_footer" formatted="false">"Off: you sign in again after Tabula is closed."</string>
     <string name="mais_step_faculty" formatted="false">"Faculty"</string>
     <string name="mais_step_groups" formatted="false">"Groups"</string>

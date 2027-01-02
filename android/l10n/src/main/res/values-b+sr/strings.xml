@@ -208,24 +208,64 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Снимање је заустављено због прекида, на пример позива."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Снимање је заустављено на ограничењу од 10 минута."</string>
     <string name="attachments_voice_title" formatted="false">"Гласовна белешка"</string>
+    <string name="bakalari_address_field" formatted="false">"Адреса у систему Bakaláři"</string>
+    <string name="bakalari_address_footer" formatted="false">"Отворите распоред школе у систему Bakaláři у прегледачу и копирајте његову адресу. Раде само безбедне адресе (https)."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.skola.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"Ваш избор поново отвара преглед; ништа се не мења док га не додате."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Изабери друго одељење"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"У које одељење сада идете?"</string>
     <string name="bakalari_error_certificate" formatted="false">"Сервер школе има истекао или непоуздан безбедносни сертификат, па Tabula не може безбедно да се повеже. Покушајте касније или обавестите школу."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"Овог одељења више нема на листи школе. Поново изаберите одељење."</string>
     <string name="bakalari_error_empty" formatted="false">"Распоред школе је тренутно празан, често током распуста. Ништа није промењено; покушајте поново касније."</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula није могла да сачува распоред на овом уређају и веза са системом Bakaláři није направљена. Ослободите мало простора, па покушајте поново."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"Школа је променила групе овог одељења. Поново изаберите своје групе."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"Ово није адреса школе у систему Bakaláři. Изаберите школу са листе или копирајте адресу њене Bakaláři странице."</string>
     <string name="bakalari_error_moved" formatted="false">"Bakaláři адреса школе сада води на други сервер. Поново изаберите школу са листе."</string>
     <string name="bakalari_error_notPublished" formatted="false">"Ова школа не објављује јавни распоред одељења у систему Bakaláři. Уместо тога можете да увезете распоред из фотографије или датотеке календара."</string>
     <string name="bakalari_error_notSecure" formatted="false">"Bakaláři адреса школе није безбедна (нема https), па је Tabula не чита."</string>
+    <string name="bakalari_error_save" formatted="false">"Распоред је додат, али Tabula није могла да сачува везу, па се неће ажурирати. Поново се повежите у Подешавања › Веза са школом."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"Ова школа приказује распоред тек после пријаве. Пријава у Bakaláři још није подржана; уместо тога можете да увезете фотографију распореда."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"Одговор школе је већи него што Tabula прихвата. Уместо тога можете да увезете распоред из фотографије или датотеке календара."</string>
     <string name="bakalari_error_unreachable" formatted="false">"Bakaláři сервер школе није одговорио. Проверите везу и покушајте поново касније."</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři је послао страницу коју Tabula не може да прочита. Ништа није промењено; покушајте поново касније или увезите фотографију распореда."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"Није потребан налог ни лозинка. Tabula пита само сервер школе и јавну листу школа система Bakaláři и не шаље ништа о вама."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula чита јавни распоред одељења који ваша школа објављује у систему Bakaláři: стални распоред и измене за ову и следећу недељу."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula држи једну везу са системом Bakaláři. Промените одељење или уклоните везу у Подешавања › Веза са школом."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Већ повезано са системом Bakaláři"</string>
+    <string name="bakalari_importInstead" formatted="false">"Увези фотографију или датотеку календара"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula није повезана са компанијом BAKALÁŘI software s.r.o."</string>
+    <string name="bakalari_offer" formatted="false">"Јавни распореди чешких школа, без пријаве"</string>
+    <string name="bakalari_preview_footer" formatted="false">"Tabula ажурира овај распоред из система Bakaláři када отворите апликацију. Ваше белешке, домаћи задаци и присуство остају, а обрисан час остаје обрисан. Када школа промени нешто што сте изменили, користи се верзија школе."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="few">"%1$d часа нису могла да се распореде и изостављена су."</item>
         <item quantity="one">"%1$d час није могао да се распореди и изостављен је."</item>
         <item quantity="other">"%1$d часова није могло да се распореди и изостављено је."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"Сваке недеље"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Списак одељења школе се променио (често на почетку школске године). Tabula ништа није променила. У које одељење сада идете?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"Распоред из система Bakaláři није могао да се сачува у ваш распоред. Ништа није промењено."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"Распоред је празан"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"Нема јавног распореда"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Потребна је пријава"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Превелико за читање"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Обриши часове из система Bakaláři"</string>
+    <string name="bakalari_remove_message" formatted="false">"Часови из система Bakaláři могу да остану као ваши, без даљих ажурирања, или да се обришу. Оно што сте сами додали остаје."</string>
+    <string name="bakalari_remove_title" formatted="false">"Уклонити везу са системом Bakaláři?"</string>
+    <string name="bakalari_school_search" formatted="false">"Претражи школе"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Унеси адресу школе"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"За школу која није на листи: адреса њене странице са распоредом у систему Bakaláři."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Повежи се са системом Bakaláři"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"За чешке школе: једном изаберите школу и одељење, а Tabula ће ваш распоред и његове измене држати ажурним. Пријава није потребна."</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula проверава систем Bakaláři када отворите апликацију, а повремено и у позадини. Ваше белешке, домаћи задаци и присуство остају, а обрисан час остаје обрисан. Када школа промени нешто што сте изменили, користи се верзија школе."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Применити нови распоред из система Bakaláři?"</string>
+    <string name="bakalari_town_header" formatted="false">"Места"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="few">"%1$d школе"</item>
+        <item quantity="one">"%1$d школа"</item>
+        <item quantity="other">"%1$d школа"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Претражи места"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"Све групе"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Календар тренутно нема часове ни испите. Покушајте касније."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Линк се чува само на овом уређају, никада у резервним копијама ни на Google диску."</string>
@@ -724,6 +764,7 @@
     <string name="edupage_continue" formatted="false">"Настави"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage тражи додатну проверу. Пријавите се једном на EduPage страници своје школе, па покушајте поново."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Ово одељење више није у распореду школе. Поново изаберите своје одељење."</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula није могла да сачува распоред на овом уређају и веза са EduPage-ом није направљена. Ослободите мало простора, па покушајте поново."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Групе вашег одељења су се у школи промениле. Поново изаберите своје групе."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Унесите назив своје школе у EduPage или њену веб адресу, на пример mojaskola, mojaskola.edupage.org или www.mojaskola.rs."</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula није могла да сачува пријаву на овом уређају. Распоред је додат; пријавите се поново у Подешавања › Веза са школом."</string>
@@ -1334,7 +1375,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Распоред"</string>
     <string name="import_review_questions" formatted="false">"Питања"</string>
     <string name="import_review_title" formatted="false">"Провера распореда"</string>
-    <string name="import_school_footer" formatted="false">"Ако ваша школа користи EduPage, Tabula може држати ваш распоред и његове измене ажурним."</string>
+    <string name="import_school_footer" formatted="false">"Ако ваша школа користи EduPage или Bakaláři, Tabula може да држи ваш распоред и његове измене ажурним."</string>
     <string name="import_school_header" formatted="false">"Школски систем"</string>
     <string name="import_step_done" formatted="false">"Готово"</string>
     <string name="import_step_finding" formatted="false">"Тражење табеле"</string>

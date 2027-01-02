@@ -202,23 +202,62 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"A felvétel egy megszakítás, például hívás miatt leállt."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"A felvétel a 10 perces korlát elérésekor leállt."</string>
     <string name="attachments_voice_title" formatted="false">"Hangjegyzet"</string>
+    <string name="bakalari_address_field" formatted="false">"Bakaláři-cím"</string>
+    <string name="bakalari_address_footer" formatted="false">"Nyisd meg az iskola Bakaláři-órarendjét a böngészőben, és másold ki a címét. Csak biztonságos (https) címek működnek."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.iskola.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"A választásod újra megnyitja az előnézetet; semmi sem változik, amíg hozzá nem adod."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Másik osztály választása"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"Melyik osztályba jársz most?"</string>
     <string name="bakalari_error_certificate" formatted="false">"Az iskola szerverének biztonsági tanúsítványa lejárt vagy nem megbízható, ezért a Tabula nem tud biztonságosan csatlakozni. Próbáld újra később, vagy szólj az iskolának."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"Ez az osztály már nem szerepel az iskola listáján. Válaszd ki újra az osztályt."</string>
     <string name="bakalari_error_empty" formatted="false">"Az iskola órarendje most üres, gyakran a szünidőben. Semmi sem változott; próbáld újra később."</string>
+    <string name="bakalari_error_flush" formatted="false">"A Tabula nem tudta menteni az órarendet ezen az eszközön, és a Bakaláři-kapcsolat nem jött létre. Szabadíts fel egy kis tárhelyet, majd próbáld újra."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"Az iskola megváltoztatta az osztály csoportjait. Válaszd ki újra a csoportjaidat."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"Ez nem Bakaláři-iskolacím. Válaszd ki az iskolát a listából, vagy másold be a Bakaláři-oldalának címét."</string>
     <string name="bakalari_error_moved" formatted="false">"Az iskola Bakaláři-címe most egy másik szerverre vezet. Válaszd ki újra az iskolát a listából."</string>
     <string name="bakalari_error_notPublished" formatted="false">"Ez az iskola nem tesz közzé nyilvános osztályórarendet a Bakaláři rendszerben. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."</string>
     <string name="bakalari_error_notSecure" formatted="false">"Az iskola Bakaláři-címe nem biztonságos (nincs https), ezért a Tabula nem olvassa."</string>
+    <string name="bakalari_error_save" formatted="false">"Az órarend hozzáadva, de a Tabula nem tudta menteni a kapcsolatot, ezért nem fog frissülni. Kapcsolódj újra itt: Beállítások › Iskolai kapcsolat."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"Ez az iskola csak bejelentkezés után mutatja az órarendjét. A Bakaláři-bejelentkezés még nem támogatott; helyette importálhatsz fotót az órarendről."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"Az iskola válasza nagyobb, mint amit a Tabula elfogad. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."</string>
     <string name="bakalari_error_unreachable" formatted="false">"Az iskola Bakaláři-szervere nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra később."</string>
     <string name="bakalari_error_unreadable" formatted="false">"A Bakaláři olyan oldalt küldött, amelyet a Tabula nem tud olvasni. Semmi sem változott; próbáld újra később, vagy importálj fotót az órarendről."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"Nincs szükség fiókra vagy jelszóra. A Tabula csak az iskola saját szerverét és a Bakaláři nyilvános iskolalistáját kérdezi, és semmit sem küld rólad."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"A Tabula az osztály nyilvános órarendjét olvassa, amelyet az iskolád a Bakaláři rendszerben tesz közzé: az állandó órarendet, valamint az e heti és a jövő heti változásokat."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"A Tabula egy Bakaláři-kapcsolatot tart fenn. Az osztályt módosíthatod, vagy a kapcsolatot eltávolíthatod itt: Beállítások › Iskolai kapcsolat."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Már kapcsolódva a Bakaláři rendszerhez"</string>
+    <string name="bakalari_importInstead" formatted="false">"Fotó vagy naptárfájl importálása"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"A Tabula nem áll kapcsolatban a BAKALÁŘI software s.r.o. céggel."</string>
+    <string name="bakalari_offer" formatted="false">"Cseh iskolák nyilvános órarendjei, bejelentkezés nélkül"</string>
+    <string name="bakalari_preview_footer" formatted="false">"A Tabula az alkalmazás megnyitásakor frissíti ezt az órarendet a Bakaláři rendszerből. A jegyzeteid, a házi feladataid és a jelenléted megmaradnak, a törölt óra pedig törölve marad. Ha az iskola megváltoztat valamit, amit szerkesztettél, az iskola változata érvényes."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="one">"%1$d órát nem sikerült beosztani, ezért kimaradt."</item>
         <item quantity="other">"%1$d órát nem sikerült beosztani, ezért kimaradtak."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"Minden héten"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Megváltozott az iskola osztálylistája (gyakran a tanév elején). A Tabula semmit sem változtatott. Melyik osztályba jársz most?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"A Bakaláři-órarendet nem sikerült menteni az órarendedbe. Semmi sem változott."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"Az órarend üres"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"Nincs nyilvános órarend"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Bejelentkezés szükséges"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Túl nagy a beolvasáshoz"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Bakaláři-órák törlése"</string>
+    <string name="bakalari_remove_message" formatted="false">"A Bakaláři-órák megmaradhatnak a sajátjaidként, további frissítés nélkül, vagy törölhetők. Amit te adtál hozzá, az megmarad."</string>
+    <string name="bakalari_remove_title" formatted="false">"Eltávolítod a Bakaláři-kapcsolatot?"</string>
+    <string name="bakalari_school_search" formatted="false">"Iskola keresése"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Iskola címének megadása"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"Ha az iskola nincs a listában: a Bakaláři-órarendoldalának címe."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Kapcsolódás a Bakaláři rendszerhez"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"Cseh iskoláknak: egyszer válaszd ki az iskoládat és az osztályodat, és a Tabula naprakészen tartja az órarendedet és a változásait. Bejelentkezés nem kell."</string>
+    <string name="bakalari_settings_footer" formatted="false">"A Tabula az alkalmazás megnyitásakor, és időnként a háttérben is ellenőrzi a Bakaláři rendszert. A jegyzeteid, a házi feladataid és a jelenléted megmaradnak, a törölt óra pedig törölve marad. Ha az iskola megváltoztat valamit, amit szerkesztettél, az iskola változata érvényes."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Alkalmazod az új Bakaláři-órarendet?"</string>
+    <string name="bakalari_town_header" formatted="false">"Települések"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="one">"%1$d iskola"</item>
+        <item quantity="other">"%1$d iskola"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Település keresése"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"Összes csoport"</string>
     <string name="calendarLink_connect_empty" formatted="false">"A naptárban most nincs óra és vizsga. Próbáld újra később."</string>
     <string name="calendarLink_connect_footer" formatted="false">"A hivatkozást csak ez az eszköz tárolja, soha nem a biztonsági mentések vagy a Google Drive."</string>
@@ -699,6 +738,7 @@
     <string name="edupage_continue" formatted="false">"Tovább"</string>
     <string name="edupage_error_captcha" formatted="false">"Az EduPage további ellenőrzést kér. Jelentkezz be egyszer az iskolád EduPage-oldalán, majd próbáld újra."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Ez az osztály már nincs az iskola órarendjében. Válaszd ki újra az osztályodat."</string>
+    <string name="edupage_error_flush" formatted="false">"A Tabula nem tudta menteni az órarendet ezen az eszközön, és az EduPage-kapcsolat nem jött létre. Szabadíts fel egy kis tárhelyet, majd próbáld újra."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Az osztályod csoportjai megváltoztak az iskolában. Válaszd ki újra a csoportjaidat."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Add meg az iskolád EduPage-nevét vagy weboldalának címét, például iskolam, iskolam.edupage.org vagy www.iskolam.hu."</string>
     <string name="edupage_error_keychain" formatted="false">"A Tabula nem tudta megtartani a bejelentkezést ezen az eszközön. Az órarend bekerült; jelentkezz be újra itt: Beállítások › Iskolai kapcsolat."</string>
@@ -1283,7 +1323,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Órarend"</string>
     <string name="import_review_questions" formatted="false">"Kérdések"</string>
     <string name="import_review_title" formatted="false">"Órarend ellenőrzése"</string>
-    <string name="import_school_footer" formatted="false">"Ha az iskolád az EduPage-et használja, a Tabula naprakészen tartja az órarendedet és a változásokat."</string>
+    <string name="import_school_footer" formatted="false">"Ha az iskolád EduPage-et vagy Bakaláři rendszert használ, a Tabula naprakészen tarthatja az órarendedet és a változásait."</string>
     <string name="import_school_header" formatted="false">"Iskolai rendszer"</string>
     <string name="import_step_done" formatted="false">"Kész"</string>
     <string name="import_step_finding" formatted="false">"A táblázat keresése"</string>

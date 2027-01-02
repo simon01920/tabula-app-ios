@@ -6,6 +6,7 @@
   "import.calendar.link.footer": "Look for an iCal, ICS or subscription link on your school's website. A one-time import doesn't keep the link; with Keep Up to Date it stays on this device.",
   "settings.about.privacy.online": "When you look up holidays, Tabula asks two public services for the dates and sends only the country, the language and the period. A calendar link is opened only when you enter it or keep it up to date; a kept link stays on this device, never in backups.",
   "edupage.signIn.stay.footer": "Tabula keeps your name and password encrypted on this device only, to sign in again when EduPage signs you out. They are never sent anywhere else.",
-  "mais.stay.footer": "Tabula keeps the sign-in encrypted on this device only. When it ends, you sign in again.",
-  "ais.how.signIn": "You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or encrypted on this device with “Stay Signed In”."
+  "mais.stay.footer": "Tabula keeps the sign-in encrypted on this device only. When the university system ends it, you sign in again.",
+  "ais.how.signIn": "You sign in on your university’s own page; Tabula never sees your password. The sign-in is kept only while Tabula runs, or encrypted on this device with Stay Signed In.",
+  "bakalari.address.footer": "Open the school's Bakaláři timetable in your browser and copy its address. Only secure (https) addresses work."
 }

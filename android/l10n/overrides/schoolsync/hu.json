@@ -7,5 +7,6 @@
   "settings.about.privacy.online": "Amikor szünidőket keresel, a Tabula két nyilvános szolgáltatástól kéri le a dátumokat, és csak az országot, a nyelvet és az időszakot küldi el. A naptárhivatkozást csak akkor nyitja meg, amikor megadod, vagy naprakészen tartod; a megtartott hivatkozás ezen az eszközön marad, soha nem kerül a biztonsági mentésekbe.",
   "edupage.signIn.stay.footer": "A Tabula a neved és a jelszavad csak ezen az eszközön, titkosítva tárolja, hogy újra bejelentkeztessen, ha az EduPage kijelentkeztet. Máshová soha nem kerülnek elküldésre.",
   "mais.stay.footer": "A Tabula a bejelentkezést titkosítva, csak ezen az eszközön őrzi. Ha lejár, újra be kell jelentkezned.",
-  "ais.how.signIn": "Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a „Bejelentkezve maradás” beállítással titkosítva ezen az eszközön."
+  "ais.how.signIn": "Az egyetemed saját oldalán jelentkezel be; a Tabula sosem látja a jelszavad. A bejelentkezést csak a Tabula futása alatt őrzi, vagy a „Bejelentkezve maradás” beállítással titkosítva ezen az eszközön.",
+  "bakalari.address.footer": "Nyisd meg az iskola Bakaláři-órarendjét a böngészőben, és másold ki a címét. Csak biztonságos (https) címek működnek."
 }

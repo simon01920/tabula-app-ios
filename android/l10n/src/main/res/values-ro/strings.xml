@@ -208,24 +208,64 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Înregistrarea s-a oprit din cauza unei întreruperi, de exemplu un apel."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Înregistrarea s-a oprit la limita de 10 minute."</string>
     <string name="attachments_voice_title" formatted="false">"Notă vocală"</string>
+    <string name="bakalari_address_field" formatted="false">"Adresa Bakaláři"</string>
+    <string name="bakalari_address_footer" formatted="false">"Deschide orarul școlii în Bakaláři în browser și copiază-i adresa. Funcționează doar adresele securizate (https)."</string>
+    <string name="bakalari_address_prompt" formatted="false">"bakalari.scoala.example"</string>
+    <string name="bakalari_classQuestion_footer" formatted="false">"Alegerea ta deschide din nou previzualizarea; nu se schimbă nimic până nu o adaugi."</string>
+    <string name="bakalari_classQuestion_other" formatted="false">"Alege altă clasă"</string>
+    <string name="bakalari_classQuestion_title" formatted="false">"În ce clasă ești acum?"</string>
     <string name="bakalari_error_certificate" formatted="false">"Serverul școlii are un certificat de securitate expirat sau nesigur, așa că Tabula nu se poate conecta în siguranță. Încearcă mai târziu sau anunță școala."</string>
     <string name="bakalari_error_classNotFound" formatted="false">"Această clasă nu mai este în lista școlii. Alege din nou clasa."</string>
     <string name="bakalari_error_empty" formatted="false">"Orarul școlii este gol acum, adesea în vacanțe. Nu s-a schimbat nimic; încearcă din nou mai târziu."</string>
+    <string name="bakalari_error_flush" formatted="false">"Tabula nu a putut salva orarul pe acest dispozitiv, iar conexiunea cu Bakaláři nu a fost creată. Eliberează puțin spațiu, apoi încearcă din nou."</string>
     <string name="bakalari_error_groupsChanged" formatted="false">"Școala a schimbat grupele acestei clase. Alege din nou grupele tale."</string>
     <string name="bakalari_error_invalidAddress" formatted="false">"Aceasta nu este o adresă de școală Bakaláři. Alege școala din listă sau copiază adresa paginii sale Bakaláři."</string>
     <string name="bakalari_error_moved" formatted="false">"Adresa Bakaláři a școlii duce acum la alt server. Alege din nou școala din listă."</string>
     <string name="bakalari_error_notPublished" formatted="false">"Această școală nu publică în Bakaláři un orar public al claselor. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
     <string name="bakalari_error_notSecure" formatted="false">"Adresa Bakaláři a școlii nu este securizată (fără https), așa că Tabula nu o citește."</string>
+    <string name="bakalari_error_save" formatted="false">"Orarul a fost adăugat, dar Tabula nu a putut salva conexiunea, așa că nu va fi actualizat. Conectează-te din nou în Setări › Conexiune cu școala."</string>
     <string name="bakalari_error_signInRequired" formatted="false">"Această școală își arată orarul doar după autentificare. Autentificarea în Bakaláři nu este încă acceptată; poți importa în schimb o fotografie a orarului."</string>
     <string name="bakalari_error_tooLarge" formatted="false">"Răspunsul școlii este mai mare decât acceptă Tabula. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
     <string name="bakalari_error_unreachable" formatted="false">"Serverul Bakaláři al școlii nu a răspuns. Verifică conexiunea și încearcă din nou mai târziu."</string>
     <string name="bakalari_error_unreadable" formatted="false">"Bakaláři a trimis o pagină pe care Tabula nu o poate citi. Nu s-a schimbat nimic; încearcă din nou mai târziu sau importă o fotografie a orarului."</string>
+    <string name="bakalari_howItWorks_privacy" formatted="false">"Nu este nevoie de cont sau parolă. Tabula întreabă doar serverul școlii și lista publică de școli Bakaláři și nu trimite nimic despre tine."</string>
+    <string name="bakalari_howItWorks_where" formatted="false">"Tabula citește orarul public al clasei pe care școala ta îl publică în Bakaláři: orarul permanent și schimbările din săptămâna aceasta și din cea viitoare."</string>
+    <string name="bakalari_import_connected_message" formatted="false">"Tabula păstrează o singură conexiune Bakaláři. Schimbă clasa sau elimină conexiunea în Setări › Conexiune cu școala."</string>
+    <string name="bakalari_import_connected_title" formatted="false">"Deja conectat la Bakaláři"</string>
+    <string name="bakalari_importInstead" formatted="false">"Importă o fotografie sau un fișier de calendar"</string>
+    <string name="bakalari_name" formatted="false">"Bakaláři"</string>
     <string name="bakalari_notAffiliated" formatted="false">"Tabula nu este afiliată cu BAKALÁŘI software s.r.o."</string>
+    <string name="bakalari_offer" formatted="false">"Orare publice ale școlilor cehe, fără autentificare"</string>
+    <string name="bakalari_preview_footer" formatted="false">"Tabula actualizează acest orar din Bakaláři când deschizi aplicația. Notițele, temele și prezența rămân, iar o oră ștearsă rămâne ștearsă. Când școala schimbă ceva ce ai editat, se folosește versiunea școlii."</string>
     <plurals name="bakalari_preview_leftOut">
         <item quantity="few">"%1$d ore nu au putut fi plasate și au fost omise."</item>
         <item quantity="one">"%1$d oră nu a putut fi plasată și a fost omisă."</item>
         <item quantity="other">"%1$d de ore nu au putut fi plasate și au fost omise."</item>
     </plurals>
+    <string name="bakalari_preview_week" formatted="false">"În fiecare săptămână"</string>
+    <string name="bakalari_problem_classChanged" formatted="false">"Lista de clase a școlii s-a schimbat (adesea la începutul anului școlar). Tabula nu a schimbat nimic. În ce clasă ești acum?"</string>
+    <string name="bakalari_problem_refused" formatted="false">"Orarul din Bakaláři nu a putut fi salvat în orarul tău. Nu s-a schimbat nimic."</string>
+    <string name="bakalari_problem_title_empty" formatted="false">"Orarul este gol"</string>
+    <string name="bakalari_problem_title_notPublished" formatted="false">"Niciun orar public"</string>
+    <string name="bakalari_problem_title_signInRequired" formatted="false">"Este necesară autentificarea"</string>
+    <string name="bakalari_problem_title_tooLarge" formatted="false">"Prea mare pentru a fi citit"</string>
+    <string name="bakalari_remove_delete" formatted="false">"Șterge orele din Bakaláři"</string>
+    <string name="bakalari_remove_message" formatted="false">"Orele din Bakaláři pot rămâne ale tale, fără actualizări, sau pot fi șterse. Ce ai adăugat tu rămâne."</string>
+    <string name="bakalari_remove_title" formatted="false">"Elimini conexiunea cu Bakaláři?"</string>
+    <string name="bakalari_school_search" formatted="false">"Caută școala"</string>
+    <string name="bakalari_school_typeAddress" formatted="false">"Introdu adresa școlii"</string>
+    <string name="bakalari_school_typeAddress_footer" formatted="false">"Pentru o școală care nu este în listă: adresa paginii sale de orar din Bakaláři."</string>
+    <string name="bakalari_settings_connect" formatted="false">"Conectează-te la Bakaláři"</string>
+    <string name="bakalari_settings_empty_footer" formatted="false">"Pentru școlile cehe: alege o dată școala și clasa, iar Tabula îți păstrează orarul și schimbările la zi. Nu este nevoie de autentificare."</string>
+    <string name="bakalari_settings_footer" formatted="false">"Tabula verifică Bakaláři când deschizi aplicația și, din când în când, în fundal. Notițele, temele și prezența rămân, iar o oră ștearsă rămâne ștearsă. Când școala schimbă ceva ce ai editat, se folosește versiunea școlii."</string>
+    <string name="bakalari_suspicious_title" formatted="false">"Aplici noul orar din Bakaláři?"</string>
+    <string name="bakalari_town_header" formatted="false">"Localități"</string>
+    <plurals name="bakalari_town_schools">
+        <item quantity="few">"%1$d școli"</item>
+        <item quantity="one">"%1$d școală"</item>
+        <item quantity="other">"%1$d de școli"</item>
+    </plurals>
+    <string name="bakalari_town_search" formatted="false">"Caută localitatea"</string>
     <string name="calendarLink_connect_allGroups" formatted="false">"Toate grupele"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Calendarul nu are acum ore sau examene. Încearcă mai târziu."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Linkul este păstrat doar pe acest dispozitiv, niciodată în copii de rezervă sau în Google Drive."</string>
@@ -724,6 +764,7 @@
     <string name="edupage_continue" formatted="false">"Continuă"</string>
     <string name="edupage_error_captcha" formatted="false">"EduPage cere o verificare suplimentară. Autentifică-te o dată pe pagina EduPage a școlii tale, apoi încearcă din nou."</string>
     <string name="edupage_error_classNotFound" formatted="false">"Această clasă nu mai este în orarul școlii. Alege din nou clasa ta."</string>
+    <string name="edupage_error_flush" formatted="false">"Tabula nu a putut salva orarul pe acest dispozitiv, iar conexiunea cu EduPage nu a fost creată. Eliberează puțin spațiu, apoi încearcă din nou."</string>
     <string name="edupage_error_groupsChanged" formatted="false">"Grupele clasei tale s-au schimbat la școală. Alege din nou grupele tale."</string>
     <string name="edupage_error_invalidSchool" formatted="false">"Introdu numele școlii tale în EduPage sau adresa ei web, de exemplu scoalamea, scoalamea.edupage.org sau www.scoalamea.ro."</string>
     <string name="edupage_error_keychain" formatted="false">"Tabula nu a putut păstra autentificarea pe acest dispozitiv. Orarul a fost adăugat; autentifică-te din nou în Setări › Conexiune cu școala."</string>
@@ -1334,7 +1375,7 @@
     <string name="import_review_pane_timetable" formatted="false">"Orar"</string>
     <string name="import_review_questions" formatted="false">"Întrebări"</string>
     <string name="import_review_title" formatted="false">"Verifică orarul"</string>
-    <string name="import_school_footer" formatted="false">"Dacă școala ta folosește EduPage, Tabula îți poate ține orarul și modificările la zi."</string>
+    <string name="import_school_footer" formatted="false">"Dacă școala ta folosește EduPage sau Bakaláři, Tabula îți poate păstra orarul și schimbările la zi."</string>
     <string name="import_school_header" formatted="false">"Sistem școlar"</string>
     <string name="import_step_done" formatted="false">"Gata"</string>
     <string name="import_step_finding" formatted="false">"Se caută tabelul"</string>
