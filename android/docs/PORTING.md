@@ -421,6 +421,7 @@ screens; they come once the iPhone layer is on main (SCHOOL_SYNC_BAKALARI §4, a
 - Tests: every Swift `@Test` of `TimetableCoreTests/Bakalari` under the same name (compared by name; `logic_tests.py` covers only TimetableUI). The fixtures are read from
   the Swift test folder, there is no second copy. `BakalariGoldenTests` compares `android/golden/bakalari.json` (`run.sh bakalari`) line by line: addresses, redirects, requests,
   damaged pages, snapshots and plans over the change of year, both clock changes and a leap day, and random classes (`run.sh bakalari <n> <seed> <file>`, then `TABULA_BAKALARI=<file>`).
+  Gradle does not see golden files: after a new one run `:core:test --rerun`, else the old result is shown again.
 - `BakalariURL` reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for a text that is no
   valid address. Send only `BakalariRequest.url` or the address of `Outcome.Redirect`, never a raw `Location` header.
 - Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first spelling is kept.
