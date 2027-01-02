@@ -46,7 +46,6 @@ final class EduPageConnectModel {
     var password = ""
     var staySignedIn = false
     var code = ""
-    var emailCodeSent = false
     let today: LocalDate
     @ObservationIgnored private var task: Task<Void, Never>?
     /// `EduPageSync.serialized`: the sheet's requests never run beside a refresh (L7).
@@ -799,14 +798,14 @@ private struct EduPageSecondFactorPage: View {
                         Text(verbatim: app.renderer.format(key: "edupage.twoFactor.app", arguments: [.text(app.formatter.list(factor.deviceNames))]))
                             .fixedSize(horizontal: false, vertical: true)
                     } icon: {
-                        if model.isWorking && !model.emailCodeSent { ProgressView() } else { Image(systemName: "iphone") }
+                        if model.isWorking && !model.steps.emailCodeSent { ProgressView() } else { Image(systemName: "iphone") }
                     }
                 } footer: {
                     Text("edupage.twoFactor.app.footer")
                 }
             }
             Section {
-                if model.emailCodeSent {
+                if model.steps.emailCodeSent {
                     TextField(text: $model.code, prompt: Text("edupage.twoFactor.code.prompt")) { Text("edupage.twoFactor.code") }
                         .textContentType(.oneTimeCode)
                         .keyboardType(.numberPad)
@@ -825,14 +824,12 @@ private struct EduPageSecondFactorPage: View {
                             if try await $0.sendEmailCode() != nil {
                                 model.problemKey = "edupage.twoFactor.wait"   // EduPage asks to wait: the user taps again later
                                 if $0.waitsForApp { try await $0.waitForConfirmation() }   // meanwhile the app may still confirm
-                            } else {
-                                model.emailCodeSent = true
                             }
                         }
                     } label: {
                         Text("edupage.twoFactor.email")
                     }
-                    .disabled(model.isWorking && model.emailCodeSent)
+                    .disabled(model.isWorking && model.steps.emailCodeSent)
                 }
             } footer: {
                 if let email = factor.email {
@@ -843,7 +840,7 @@ private struct EduPageSecondFactorPage: View {
         .navigationTitle(Text("edupage.twoFactor.title"))
         .task(id: factor) {
             // Waits for the confirmation in the EduPage app while this page is open (every 3 s, at most 5 minutes).
-            guard model.steps.waitsForApp, !model.emailCodeSent else { return }
+            guard model.steps.waitsForApp, !model.steps.emailCodeSent else { return }
             let polling = model.run(from: page) { try await $0.waitForConfirmation() }
             // Leaving the page (Back) stops the polling.
             await withTaskCancellationHandler { await polling.value } onCancel: { polling.cancel() }

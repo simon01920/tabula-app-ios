@@ -12,6 +12,8 @@ struct CalendarLinkGuideTests {
     @Test func searchIgnoresCaseAndAccentsAndNeedsEveryWord() {
         #expect(found("palackeho") == ["Univerzita Palackého v Olomouci|UPOL · IS/STAG"])
         #expect(found("uniwersytet warszawski") == ["Uniwersytet Warszawski|UW · USOS"])
+        #expect(found("zielonogorski") == ["Uniwersytet Zielonogórski|UZ · Plan zajęć UZ"])
+        #expect(found("uz plan zajec") == found("zielonogorski") && found("ZIELONOGÓRSKI") == found("zielonogorski"))
         #expect(found("ELTE") == ["Eötvös Loránd Tudományegyetem|ELTE · Neptun"])
         #expect(found("komenskeho fmfi") == ["Univerzita Komenského v Bratislave, FMFI|UK · Candle"])
         #expect(found("karlova") == ["Univerzita Karlova|UK · SIS"])
@@ -30,6 +32,15 @@ struct CalendarLinkGuideTests {
             #expect(!list.isEmpty && list.allSatisfy { $0.guide.country == country } && Set(list.map(\.id)).count == list.count)
         }
         #expect(CalendarLinkGuide.universities(in: .hu).map(\.name).first == "Budapesti Corvinus Egyetem")
+    }
+
+    @Test func zielonaGoraIsAPolishGroupCalendarGuideWithItsOwnSteps() throws {
+        let guide = try #require(CalendarLinkGuide.all.first { $0.id == "uz" })
+        #expect(guide.country == .pl && guide.system == "Plan zajęć UZ" && guide.help?.host == "plan.uz.zgora.pl")
+        #expect(guide.stepKeys.count == 3 && guide.noteKey == nil)
+        #expect(CalendarLinkGuide.universities(in: .pl, matching: "zielonogorski").map(\.guide.id) == ["uz"])
+        #expect(CalendarLinkGuide.universities(in: .sk, matching: "zielonogorski").isEmpty)
+        #expect(Set(guide.stepKeys).isSubset(of: Set(DynamicL10nKeys.allKeys)))
     }
 
     @Test func theCountryIsSuggestedFromRegionThenLanguage() {

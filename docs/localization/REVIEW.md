@@ -380,6 +380,12 @@ the rest come next time). Slovak "many" (`Ďalšej %lld známky…`) is only use
 Polish and Romanian keep bracketed endings ("zapisany(-a)", "înscris(ă)"); rephrase if the reviewer prefers. Longest in de, pl, ro,
 uk, sr: `mais.signOut.message`, `mais.how.signIn`, `mais.error.save` and the Sign Out dialog buttons.
 
+### Slovak and Czech pass over the school connection texts (2027-01-02)
+Values only, state stays `needs_review`: 71 Slovak and 68 Czech string units in `edupage.*`, `mais.*`, `ais.*`, `calendarLink.*`,
+`schoolSync.*`, `import.calendar.single.*` and `share.preview.exams` / `share.preview.replace.message` rewritten by the model for
+natural wording, one term per thing and gender-neutral "vy" sentences. Terms: `docs/localization/GLOSSARY_SCHOOL.md`.
+Still model-authored, not native-checked: the owner reviews Slovak first.
+
 ### Bakaláři public timetable, core (2027-01-02)
 14 new keys (`bakalari.error.*`, `bakalari.notAffiliated`, `bakalari.preview.leftOut`), model-authored for 11 languages
 (`sr-Latn` derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_BAKALARI.md` §5.

@@ -198,6 +198,7 @@ public struct EduPageConnecting: Sendable {
 
     /// The chosen account: its session; with a second factor the web login and the second-factor page.
     mutating func afterAccount() async throws {
+        emailCodeSent = false   // a new sign-in: a new second-factor page, no code asked yet
         guard let account = flow.account, let session = flow.session else { return }
         self.account = account
         guard case .secondFactor = flow.step, let login else {
@@ -247,13 +248,18 @@ public struct EduPageConnecting: Sendable {
         return false
     }
 
-    /// "Send a Code by E-mail": `nil` = sent; else EduPage wants this many seconds of waiting first.
+    /// The e-mail code was really sent: only then the page shows the code field.
+    public private(set) var emailCodeSent = false
+
+    /// "Send a Code by E-mail": a number = EduPage wants this many seconds of waiting first; `nil` = sent (`emailCodeSent`) or
+    /// failed (`error`).
     public mutating func sendEmailCode() async throws -> Int? {
         thrown = nil
         guard let client else { return nil }
         var wait: Int?
         let failure = try await Self.catching { wait = try EduPageSignIn.emailCode(answer: try await client.send(.twoFactorSendEmail)) }
         note(failure)
+        if failure == nil && wait == nil { emailCodeSent = true }
         return wait
     }
 

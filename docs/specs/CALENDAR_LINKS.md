@@ -93,8 +93,13 @@ found one). Only what the research files document; nothing guessed. Other countr
 | CZ | IS MU family (11 universities) | Informační systém › Kalendář › Nastavení synchronizace (cz-unis.md) | none found |
 | CZ | ČVUT FIT | timetable.fit.cvut.cz/new › calendar icon (cz-unis.md) | timetable.fit.cvut.cz/new |
 | PL | USOS (USOSweb) | Mój USOSweb › Plan zajęć › eksportuj (pl-unis.md) | none found |
+| PL | Plan zajęć UZ (University of Zielona Góra, group calendar) | plan.uz.zgora.pl › Plan grup › the group › Pobierz dane › Google (ICS), copy icon (pl-unis.md, saved pages) | plan.uz.zgora.pl |
 | HU | Neptun | Naptár › Naptár kezelése › Feliratkozási link másolása; English: Calendar › Download calendar › Copy subscription link; old web: Oktatás › Órarend › Naptár Export (hu.md) | vendor docs |
 MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own connections in School Connection.
+- Not in the guide (research 2027-01-02): file-only exports (VUT Studis, ČVUT KOS outside FIT, VŠCHT, MAIS public timetables: the normal calendar file import);
+  WAT and ZUT (public group calendars only through third-party sites, no official menu path); Ukraine (ПС-Розклад `timetable_export.cgi`
+  has an iCal format but no student menu path, and its iCal has traps: no UID, invented times); CEVRO (IS MU, no V mark); more Neptun
+  universities (names not in the research).
 - USOS: the steps are confirmed at PANS Chełm (its guide) and Vistula (usos-widget); the other USOS members are listed because they run
   USOSweb, and the note says the menu is "usually" the same.
 - SIS and IS MU: a note says the system may refuse requests that do not come from a browser, and to import the file from Safari instead
@@ -117,10 +122,10 @@ MAIS (mais.md) and AIS (ais.md) have no subscribable link; they get their own co
 - A Keychain item without a connection file (app deleted and installed again) is deleted at launch.
 
 ## 7. Removing
-Settings › School Connection › Remove Connection asks: **Keep Lessons** (they stay as normal lessons, no longer updated) or **Delete Lessons**
-(`DatabaseMutation.deleteSchoolData`, the rule of SCHOOL_SYNC §5: every lesson the link ever brought goes, past included; one with
+Settings › School Connection › Remove Connection asks: **Keep Lessons** (they stay as normal lessons, no longer updated) or **Delete Lessons and Exams**
+(`DatabaseMutation.deleteSchoolData`, the rule of SCHOOL_SYNC §5: every lesson the link ever brought goes, past included, and its exams go too; one with
 the user's note, bring list or own day change ends yesterday; what the user made stays). Connecting the link again afterwards brings
-the lessons back. The Keychain item and the file with its snapshot go only after Delete Lessons was applied and saved (or the timetable
+the lessons back. The Keychain item and the file with its snapshot go only after Delete Lessons and Exams was applied and saved (or the timetable
 no longer exists); a refused change, or one that could not be saved, shows its error and forgets nothing. Works offline and at once (a running request is cancelled first). The dialog says the link keeps working at the university and
 can be turned off there where the university allows it.
 - **Backups (decision for S23):** the `calendar-link` copy written before Replace is the user's own timetable from before and is always kept.
