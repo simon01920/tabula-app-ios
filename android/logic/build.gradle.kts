@@ -24,5 +24,7 @@ tasks.test {
     inputs.dir("$repo/android/golden").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("$repo/Packages/TimetableCore/Tests/Fixtures").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file("$repo/Resources/Localizable.xcstrings").withPathSensitivity(PathSensitivity.RELATIVE)
+    // The longer random golden files (tools/golden/run.sh): without this, another file would answer with the cached result of the last run.
+    for (name in listOf("TABULA_SCHOOL")) System.getenv(name)?.let { inputs.file(it).withPropertyName(name).withPathSensitivity(PathSensitivity.NONE) }
     inputs.dir("$repo/android/l10n/overrides").withPathSensitivity(PathSensitivity.RELATIVE)
 }
