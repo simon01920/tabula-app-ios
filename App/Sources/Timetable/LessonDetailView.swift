@@ -10,6 +10,7 @@
 // Phase 4U U4 (Opus M15): section "Changes on this day" (sentence case) with each change's symbol; a changed time is
 // shown in the change colour with the usual time struck through; the room uses the map pin (`LessonFieldLine`).
 // The "Change for This Day" button wording belongs to stage U5b and is unchanged here.
+// 2027-01-02: "Online Lesson", the school's meeting link (`Lesson.link`, ПС-Розклад) as one row: host shown, opened on tap.
 // APIs: NavigationStack, List, Section(content:header:footer:), LabeledContent(content:label:), ToolbarItem
 //       (.cancellationAction / .primaryAction), Button(action:label:), disabled(_:), ContentUnavailableView,
 //       presentationDetents(_:), Environment(\.dismiss).
@@ -51,6 +52,7 @@ struct LessonDetailView: View {
     var inspector: LessonInspector?
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var editor: EditorPresentation?
     @State private var openTask: LessonTaskTarget?
 
@@ -119,6 +121,9 @@ struct LessonDetailView: View {
                             }
                         }
                     }
+                }
+                if let url = OnlineLessonLink.url(detail.link), let host = OnlineLessonLink.host(detail.link) {
+                    Section { onlineLessonRow(url, host: host) }
                 }
                 tasksSection(detail)
                 if !detail.changes.isEmpty {
@@ -312,6 +317,22 @@ struct LessonDetailView: View {
                 Text("timetable.detail.editorsMissing")
             }
         }
+    }
+
+    /// The school's online-lesson link: the host only, opened by the system on tap (never by itself, no preview).
+    private func onlineLessonRow(_ url: URL, host: String) -> some View {
+        Button { openURL(url) } label: {
+            LabeledContent {
+                HStack(spacing: 6) {
+                    Text(verbatim: host).lineLimit(1).truncationMode(.head)   // the end of the domain stays visible
+                    Image(systemName: "arrow.up.forward").font(.footnote.weight(.semibold)).accessibilityHidden(true)
+                }
+            } label: {
+                Label { Text("timetable.detail.onlineLesson") } icon: { Image(systemName: "video") }
+            }
+            .foregroundStyle(.primary)
+        }
+        .accessibilityAddTraits(.isLink)
     }
 
     private func openLessonEditor() {

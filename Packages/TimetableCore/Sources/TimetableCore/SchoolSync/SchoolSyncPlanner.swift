@@ -650,10 +650,12 @@ public enum SchoolSyncPlanner {
                 let subjectID: Subject.ID = id("subject", item.subjectID)
                 guard live.contains(subjectID), let slot = slot(item) else { return nil }
                 guard let validity = refreshValidity(item.validity) else { return nil }
-                return Lesson(id: lessonID(item.externalID, revive: true, in: stored, force: gapped.external.contains(item.externalID)), meta: .created(at: .zero), timetableID: timetableID, subjectID: subjectID,
-                              occurrence: LessonOccurrenceRule(day: .weekday(item.weekday), cycleWeeks: item.cycleWeeks),
-                              slot: slot, validity: validity, room: item.room,
-                              building: item.building, teacher: item.teacher, lessonType: item.lessonType)
+                var lesson = Lesson(id: lessonID(item.externalID, revive: true, in: stored, force: gapped.external.contains(item.externalID)), meta: .created(at: .zero), timetableID: timetableID, subjectID: subjectID,
+                                    occurrence: LessonOccurrenceRule(day: .weekday(item.weekday), cycleWeeks: item.cycleWeeks),
+                                    slot: slot, validity: validity, room: item.room,
+                                    building: item.building, teacher: item.teacher, lessonType: item.lessonType)
+                lesson.link = OnlineLessonLink.validated(item.link)
+                return lesson
             }, update: { old, new, lesson in
                 if old?.subjectID != new.subjectID { lesson.subjectID = id("subject", new.subjectID) }
                 if old?.weekday != new.weekday || old?.cycleWeeks != new.cycleWeeks {
@@ -668,6 +670,15 @@ public enum SchoolSyncPlanner {
                 if old.map({ $0.building != new.building }) ?? true { lesson.building = new.building }
                 if old.map({ $0.teacher != new.teacher }) ?? true { lesson.teacher = new.teacher }
                 if old.map({ $0.lessonType != new.lessonType }) ?? true { lesson.lessonType = new.lessonType }
+                // As room and teacher, compared as validated (an invalid link from a connector counts as none), except that a link the
+                // school took away stays when it is no longer the school's last one (the student set it).
+                let link = OnlineLessonLink.validated(new.link)
+                if let old {
+                    let had = OnlineLessonLink.validated(old.link)
+                    if had != link, link != nil || lesson.link == had { lesson.link = link }
+                } else {
+                    lesson.link = link
+                }
             }, resolve: { external, revive in lessonID(external, revive: revive, in: stored, force: gapped.external.contains(external)) },
                                departed: previous?.departed?.lessons ?? [],
                                follows: ["validity"])   // without a record: dates follow the school (the frozen-past rules keep the past)

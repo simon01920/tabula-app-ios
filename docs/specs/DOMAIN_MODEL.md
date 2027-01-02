@@ -6,6 +6,8 @@ pre-freeze changes 2026-10-08 (B11–B16: opened vocabularies/unions, `Timetable
 and override semantics, task repetition, neutral validation messages).
 **Post-freeze change (approved):** `Subject.sortIndex` (§3.3), approved by the human at the Phase 3 gate (**P3-2,
 2026-10-16**), added in Phase 4 Stage C1. Additive and optional; `schemaVersion` stays `1` (decision B18).
+**Post-freeze change (approved):** `Lesson.link` (§3.5), approved by the owner on **2027-01-02** (decision B19). Additive and
+optional; `schemaVersion` stays `1`.
 **This is the document the post-Phase-1 schema freeze refers to.**
 After the Phase 1 gate, any change to what is described in §§1–7 needs human approval (CLAUDE.md).
 Source of truth for the code: `Packages/TimetableCore/Sources/TimetableCore/{Calendar,Model,Support,Theme,Sync}`.
@@ -314,6 +316,7 @@ schedules and unique only within one schedule.
 | `lessonType` | `LessonType` | opt | open |
 | `notes` | String | opt | |
 | `bringList` | [String] | | user order; feeds "pack tonight" |
+| `link` | String | opt | the online-lesson link a school connection gave (ПС-Розклад), separate from `notes`. The sync writes only values `OnlineLessonLink.validated` accepts (its own parse, no Foundation URL parsing: printable ASCII without `\`, ≤ 500 bytes, `https://`, an authority `host`, `host:port` or `[ipv6]` with an optional port, a host of `A–Z a–z 0–9 . -` only, 1…253 bytes, no empty label, no hyphen at a label's edge; so no `@`, `%` or user info). A stored value is **kept as decoded**: loading the file, the iCloud merge and a backup restore do not strip it (nothing an older or newer version wrote is lost); it is refused where it is read (the lesson detail neither shows nor opens a value that fails) and validation reports it as a **warning** (`invalidValue`). **Approved post-freeze change (owner, 2027-01-02)**, B19. Never in share payloads, exports, widgets, the watch or notifications |
 
 - `span` ≥ 1 counts consecutive **lesson-kind** periods starting at `periodID` in the applicable schedule; the
   occurrence runs from the first period's start to the last one's end, including break periods in between.
@@ -1077,6 +1080,14 @@ Post-freeze decisions (Phase 4):
   ordered ones on newer devices until the next addition or reorder there writes the order down. A bump would instead make
   every older app open the file read-only (§7.2) for a purely cosmetic field. Share payload: optional key `o` within
   `v` = 1 (SHARE_FORMAT D2D-8).
+- B19 `Lesson.link` (approved by the owner 2027-01-02: "one optional text field on school lessons, on both phones, synced like
+  the rest; old data keeps working; https links only"). **No `schemaVersion` bump**, as B18: optional and omitted when `nil`, so
+  data without it decodes unchanged and re-encodes byte for byte; an older app decodes a newer file without error (synthesized
+  `Codable` ignores the key), keeps `link` as an unknown entity key (§7.3), writes it back and merges it by its field clock, so a
+  device on an older version never wipes it (`OnlineLessonLinkTests.olderBuildsKeepTheKey`); it does not show it. iCloud: the
+  key travels inside the encrypted payload like every field, so the CloudKit schema gains no field. Backups carry it; share
+  payloads never (SHARE_FORMAT). The school sync writes it (SCHOOL_SYNC §2); the lesson editor has no row for it and keeps it
+  as stored.
 
 ---
 

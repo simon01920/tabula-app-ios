@@ -1,0 +1,6 @@
+{ "userUID": "U-0001", "organizationID": "ORG-77", "personID": "OS-4A-17", "campaignCategoryCode": null,
+  "class": { "id": "T-4A", "abbrev": "4.A", "name": "4.A" }, "fullName": "Žák Vymyšlený", "firstName": "Vymyšlený", "lastName": "Žák",
+  "detailName": "4.A", "personsInitials": "ŽV", "schoolOrganizationName": "Vymyšlená základní škola", "schoolType": "zs",
+  "userType": "student", "userTypeText": "Žák", "studyYear": 4, "children": [], "classTeacherClasses": [], "deputyClassTeacherClasses": [],
+  "installType": "sol", "language": "cs", "schoolYearId": "SR2026",
+  "enabledModules": [ { "module": { "moduleId": "api_rozvrh_zak", "moduleName": "Rozvrh" }, "rights": ["read"], "moduleSettings": null } ] }

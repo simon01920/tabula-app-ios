@@ -41,7 +41,7 @@ public enum EntityFieldCatalog {
             return ["timetableID", "name", "periods"]
         case .lesson:
             return ["timetableID", "subjectID", "occurrence", "slot", "validity", "room", "building", "teacher",
-                    "lessonType", "notes", "bringList"]
+                    "lessonType", "notes", "bringList", "link"]
         case .term:
             return ["timetableID", "name", "range"]
         case .calendarBreak:

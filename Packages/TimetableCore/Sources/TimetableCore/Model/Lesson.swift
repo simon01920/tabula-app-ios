@@ -34,6 +34,11 @@ public struct Lesson: SyncEntity {
     public var notes: String?
     /// Items to bring (feeds the "pack tonight" reminder). Order is the user's.
     public var bringList: [String]
+    /// The online-lesson link a school connection gave (ПС-Розклад), never the student's note. The sync writes only what
+    /// `OnlineLessonLink.validated` accepts; a stored value is kept as decoded (store, iCloud, backup: nothing another version
+    /// wrote is dropped) and checked where it is read: open it only through `OnlineLessonLink.url(_:)`. Added 2027-01-02
+    /// (owner-approved), optional; never in share payloads, widgets, the watch or notifications.
+    public var link: String? = nil
 
     /// Creates a lesson.
     public init(id: ID, meta: EntityMeta, timetableID: Timetable.ID, subjectID: Subject.ID,
@@ -221,5 +226,51 @@ public struct CalendarBreak: SyncEntity {
         self.name = name
         self.range = range
         self.kind = kind
+    }
+}
+
+/// The check of `Lesson.link` and `SchoolLesson.link` (DOMAIN_MODEL §3.5), by its own rule so Darwin and Linux agree (Foundation
+/// parses URLs differently on each and decodes percent signs in hosts): printable ASCII without a backslash, at most `maxBytes` bytes,
+/// `https://` (any case, kept as written), then an authority up to the first `/`, `?`, `#` or the end that is `host`, `host:port`
+/// or `[ipv6]` with an optional port (1–5 digits). A host has only `A–Z a–z 0–9 . -`, 1…253 bytes, no empty label, no label that
+/// starts or ends with a hyphen (so no `@`, `%` or user info; punycode `xn--` passes, raw IDN does not).
+public enum OnlineLessonLink {
+    public static let maxBytes = 500
+
+    /// `text` unchanged when it passes, else `nil` (never repaired).
+    public static func validated(_ text: String?) -> String? {
+        guard let text, host(of: text) != nil else { return nil }
+        return text
+    }
+
+    /// The URL to open, or `nil` when the text does not pass `validated`.
+    public static func url(_ text: String?) -> URL? { validated(text).flatMap(URL.init(string:)) }
+
+    /// The host to show instead of the whole link, lower-cased ("meet.example", "[2001:db8::1]"), from the same parse.
+    public static func host(_ text: String?) -> String? { text.flatMap(host(of:)) }
+
+    private static func host(of text: String) -> String? {
+        guard (1...maxBytes).contains(text.utf8.count), text.unicodeScalars.allSatisfy({ (0x21...0x7E).contains($0.value) && $0 != "\\" }),
+              text.prefix(8).lowercased() == "https://" else { return nil }
+        var host = text.dropFirst(8).prefix { !"/?#".contains($0) }
+        var port: Substring?
+        if host.hasPrefix("[") {
+            guard let close = host.firstIndex(of: "]") else { return nil }
+            let inner = host[host.index(after: host.startIndex)..<close], after = host[host.index(after: close)...]
+            guard (2...45).contains(inner.count), inner.contains(":"), inner.allSatisfy({ $0.isHexDigit || $0 == ":" || $0 == "." }),
+                  after.isEmpty || after.first == ":" else { return nil }
+            if !after.isEmpty { port = after.dropFirst() }
+            host = host[...close]
+        } else {
+            if let colon = host.firstIndex(of: ":") {
+                port = host[host.index(after: colon)...]
+                host = host[..<colon]
+            }
+            guard (1...253).contains(host.utf8.count), host.split(separator: ".", omittingEmptySubsequences: false).allSatisfy({ label in
+                !label.isEmpty && label.first != "-" && label.last != "-" && label.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" }
+            }) else { return nil }
+        }
+        if let port, !(1...5).contains(port.count) || !port.allSatisfy(\.isNumber) { return nil }
+        return host.lowercased()
     }
 }

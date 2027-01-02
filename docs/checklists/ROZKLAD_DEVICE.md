@@ -67,6 +67,7 @@ Debug routes (`-TabulaSeed university -TabulaScreen <route>`, invented "Прик
 ### Background and limits
 21. Background refresh: leave the app for a day; the connection page's Last Update moves without opening it (iOS decides when).
 22. Nothing in the device log names the university, the group or a teacher (Console app, filter "Tabula").
+23. Online lesson (a group with an online lesson, or the DEBUG fixture university, whose Філософія carries the invented meet.example link): the lesson detail shows one "Online Lesson" row with the host only (no passcode visible); a tap opens the link in Safari or the meeting app, never by itself; VoiceOver reads "Online Lesson", the host, link; largest Dynamic Type keeps the row readable (a long host is cut at its start, the end of the domain stays). A lesson without a link shows no row.
 
 ## Part 2: волонтер (українською)
 Вам потрібен iPhone із тестовою збіркою Tabula та університет, що публікує розклад у ПС-Розклад (адреса сторінки розкладу містить

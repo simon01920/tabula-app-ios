@@ -17,6 +17,7 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
 | EduPage format | `TimetableCore/EduPage/` | request values, decoding, → `SchoolSnapshot`. Pure, Linux-tested, no network |
 | Bakaláři format (public timetable, Czech schools) | `TimetableCore/Bakalari/` | finder, pages, → `SchoolSnapshot`; `SCHOOL_SYNC_BAKALARI.md`. Core and iPhone screens (§4a there); not yet run on a device |
 | ПС-Розклад format (public dated timetables, Ukrainian universities) | `TimetableCore/Rozklad/` | group list, dated lessons → one-day lessons of a `SchoolSnapshot`; `SCHOOL_SYNC_ROZKLAD.md`. Core only so far; the app plans only through `RozkladTimetable.plan` |
+| Škola OnLine (Czech schools, signed in, **Beta**) | `TimetableCore/SkolaOnline/` | token sign-in and refresh (`SkolaOnlineSession`: one refresh, one automatic sign-in), user, dated timetable → one-day lessons of a `SchoolSnapshot`; `SCHOOL_SYNC_SKOLAONLINE.md`. Core only; built from the vendor's API description, never run against the server; the app plans only through `SkolaOnlineTimetable.plan` |
 | Optivum format (public plan pages, Polish schools) | `TimetableCore/Optivum/` | plan address, class list, class page, → `SchoolSnapshot`; `SCHOOL_SYNC_OPTIVUM.md`. Core only so far. Address and HTML text rules shared with Bakaláři (`SchoolSync/SchoolAddress.swift`, `SchoolHTML.swift`) |
 | Drafts and texts | `TimetableUI/SchoolSync/` | flow state, notices, `DatabaseMutation.applySchoolSync` |
 | Step logic and transport rules | `TimetableUI/SchoolSync/` | `EduPageClient` (host, redirects, cookies, size, dead session), `EduPageConnecting` (which request follows which answer), `EduPageConnection` (file, policy), `EduPageRefresh`. Pure, Linux-tested with fake answers; `EduPageFixtureWire` = the made-up DEBUG school |
@@ -45,6 +46,14 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     or time). Known limit (decided 2027-01-01): each device keeps its own `previous`, so when device A applied a school change, the user
     edited that field afterwards, and device B refreshes later with an older `previous`, B writes the school value over the edit once;
     afterwards B's `previous` is current and the edit stays when made again. Better than a device stuck on an old room for good.
+  - **Online-lesson link** (`SchoolLesson.link` → `Lesson.link`, added 2027-01-02, owner-approved): the school's meeting link, a
+    field of its own (the sync never writes into the student's `notes`). Written like room and teacher, but compared and written
+    only as `OnlineLessonLink.validated` gives it (DOMAIN_MODEL §3.5; an invalid link from a connector counts as no link, so it
+    never wipes one the student set). One exception: when the school takes its link away, the stored link is cleared only while it
+    is still the school's last one, so a link the student set stays. The sync is where links are checked on the way in; a stored
+    value is not stripped on load, merge or restore, and the lesson detail refuses one that fails. Not part of any derived ID. ПС-Розклад fills it from `RozkladLesson.link`; every other connector passes `nil` (so it never
+    changes there). The returning-item rules below apply to it like to any field. Not in share links, widgets, the watch or
+    notifications.
   - **An item that comes back is not new** (decision of 2027-01-02: keep the student's changes): a subject, lesson, change, grade, task
     or exam that is stored and live but missing from this device's `previous` answer keeps what the student changed, and a field the
     school changed follows the school.

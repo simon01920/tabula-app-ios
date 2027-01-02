@@ -415,10 +415,23 @@ struct RozkladTimetableTests {
         #expect(try RozkladRequest.lessons(Self.university, groupID: "-1021", range: Self.range).groupID == "-1021" && RozkladRequest.groupList(other).groupID == nil)
     }
 
-    /// Only what `SchoolSnapshot` names leaves the decoder: no link, no meeting code, no comment.
+    /// Only what `SchoolSnapshot` names leaves the decoder: the https link (since 2027-01-02), but no meeting code, no comment.
     @Test func onlyWhatTheSnapshotNamesIsKept() throws {
         let text = try Fixture.json(try Self.snapshot(try RozkladDecodeTests.lessons()).0)
-        for secret in ["meet.example", "pwd", "Ідентифікатор", "Код", "замість", "Увага"] { #expect(!text.contains(secret), "\(secret)") }
+        #expect(text.contains("meet.example\\/j\\/123") || text.contains("meet.example/j/123"))
+        #expect(!text.contains("meet.example\\/plain") && !text.contains("meet.example/plain"))   // http is dropped
+        for secret in ["Ідентифікатор", "Код", "замість", "Увага"] { #expect(!text.contains(secret), "\(secret)") }
+    }
+
+    /// End to end: the fixture's online seminar carries its https link onto the stored lesson; the http one is dropped, and no
+    /// other lesson gets a link.
+    @Test func theOnlineLinkReachesItsLesson() throws {
+        var clock = TestClock()
+        let (db, snapshot) = try Self.connected(clock: &clock)
+        let philosophy = try Self.lessonID(snapshot, "2027-03-29", "Філософія"), practice = try Self.lessonID(snapshot, "2027-03-29", "Практика")
+        #expect(db.lessons.first { $0.id == philosophy }?.link == "https://meet.example/j/123?pwd=invented")
+        #expect(db.lessons.first { $0.id == practice }.map { $0.link == nil } == true)
+        #expect(db.lessons.filter { $0.link != nil }.map(\.id) == [philosophy])
     }
 
     @Test func lessonKinds() {

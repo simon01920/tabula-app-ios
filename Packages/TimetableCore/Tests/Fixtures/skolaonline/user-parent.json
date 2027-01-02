@@ -1,0 +1,7 @@
+{ "userUID": "U-0002", "organizationID": "ORG-77", "personID": "OS-RODIC-3", "fullName": "Rodič Vymyšlený", "userType": "Parent",
+  "userTypeText": "Rodič", "children": [
+    { "id": "OS-2B-05", "displayName": "Dítě První", "lastName": "První", "personsInitials": "DP", "classId": "T-2B", "className": "2.B" },
+    { "id": "OS-7C-11", "displayName": null, "firstName": "Dítě", "lastName": "Druhé", "className": "7.C" },
+    { "id": "OS-2B-05", "displayName": "Dítě První znovu", "lastName": "První" },
+    { "id": "bad id with spaces", "displayName": "Nečitelné", "lastName": "X" }
+  ], "installType": "sol", "language": "cs" }

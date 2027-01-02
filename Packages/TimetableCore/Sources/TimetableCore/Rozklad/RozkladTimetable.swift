@@ -163,7 +163,8 @@ public enum RozkladTimetable {
             if seen[id]! > 1 { id += "#\(seen[id]!)" }
             lessons.append(SchoolLesson(externalID: id, subjectID: subjectID, weekday: lesson.date.weekday, start: start, end: end,
                                         validity: LocalDateRange(start: lesson.date, end: lesson.date), room: lesson.room,
-                                        teacher: lesson.teacher, lessonType: lesson.kind.map(lessonType), groups: lesson.group))
+                                        teacher: lesson.teacher, lessonType: lesson.kind.map(lessonType), groups: lesson.group,
+                                        link: lesson.link))
             if lesson.cancelled {
                 leftOut.cancelled += 1
                 cancels.append(SchoolChange(externalID: "\(lesson.date.isoString)|\(id)", date: lesson.date, kind: .cancel, lessonID: id))
