@@ -36,6 +36,8 @@ final class AppServices {
     let bakalari: BakalariSync
     /// The ПС-Розклад connection (SCHOOL_SYNC_ROZKLAD.md); seed runs keep it in memory and talk to the invented fixture server.
     let rozklad: RozkladSync
+    /// The Optivum connection (SCHOOL_SYNC_OPTIVUM.md); seed runs keep it in memory and read the invented fixture plan.
+    let optivum: OptivumSync
     #if TABULA_CLOUDKIT
     /// iCloud sync (Phase 6 S1); `nil` for seed runs. Only in paid builds (TABULA_CLOUDKIT, RISKS #34).
     let cloudSync: CloudSyncController?
@@ -61,12 +63,14 @@ final class AppServices {
             ais = AISSync(model: model, store: .inMemory, wire: AISFixtureWire(today: model.today, delay: .zero))
             bakalari = BakalariSync(model: model, store: .inMemory, wire: BakalariFixtureWire(today: model.today))
             rozklad = RozkladSync(model: model, store: .inMemory, wire: RozkladFixtureWire())
+            optivum = OptivumSync(model: model, store: .inMemory, wire: OptivumFixtureWire())
             #else
             mais = MAISSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
             ais = AISSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
             edupage = EduPageSync(model: model, store: .inMemory, wire: EduPageURLSessionWire())
             bakalari = BakalariSync(model: model, store: .inMemory, wire: BakalariURLSessionWire())
             rozklad = RozkladSync(model: model, store: .inMemory, wire: RozkladURLSessionWire())
+            optivum = OptivumSync(model: model, store: .inMemory, wire: OptivumURLSessionWire())
             #endif
         } else {
             calendarLinks = CalendarLinkSync(model: model, store: .live)
@@ -75,6 +79,7 @@ final class AppServices {
             ais = AISSync(model: model, store: .live, wire: EduPageURLSessionWire())
             bakalari = BakalariSync(model: model, store: .live("Bakalari"), wire: BakalariURLSessionWire())   // its own GET-only wire (S4)
             rozklad = RozkladSync(model: model, store: .live("Rozklad"), wire: RozkladURLSessionWire())   // the same, for RozkladRequest
+            optivum = OptivumSync(model: model, store: .live("Optivum"), wire: OptivumURLSessionWire())   // the same, for OptivumRequest
         }
         self.reminders = reminders
         notificationDelegate = NotificationResponseDelegate { action, delivered in

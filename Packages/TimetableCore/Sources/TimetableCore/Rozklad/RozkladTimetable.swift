@@ -89,7 +89,11 @@ public enum RozkladTimetable {
 
     /// The subgroup and stream texts of an answer, sorted (what the user may hide).
     public static func groupTexts(_ lessons: RozkladLessons) -> [String] {
-        Set(lessons.lessons.compactMap(\.group)).sorted { $0.compare($1, options: [.numeric, .caseInsensitive]) == .orderedAscending }
+        // Ties ("Підгр. 1"/"підгр. 1") by plain `<`: a Set's order is random per process.
+        Set(lessons.lessons.compactMap(\.group)).sorted { a, b in
+            let order = a.compare(b, options: [.numeric, .caseInsensitive])
+            return order == .orderedSame ? a < b : order == .orderedAscending
+        }
     }
 
     /// **The one entry point.** `answer` is the answer to `request` (a `RozkladRequest.lessons`; a group-list request is

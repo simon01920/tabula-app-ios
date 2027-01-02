@@ -37,6 +37,13 @@ struct PhotoImportView: View {
     /// One ПС-Розклад connection per device, as Bakaláři: with one, ПС-Розклад here leads to Settings.
     @State private var rozkladConnected = false
     @State private var connectingRozklad = false
+    @Environment(OptivumSync.self) private var optivum
+    /// One Optivum connection per device, as ПС-Розклад: with one, Optivum here leads to Settings.
+    @State private var optivumConnected = false
+    @State private var connectingOptivum = false
+    /// The Optivum sheet found an EduPage address: the EduPage sheet opens with it once that sheet is gone.
+    @State private var eduPageAfterOptivum: String?
+    @State private var eduPageStart = EduPageConnectModel.Start.new
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var flow: PhotoImportModel
@@ -135,6 +142,28 @@ struct PhotoImportView: View {
         } message: {
             Text("rozklad.import.connected.message")
         }
+        .alert(Text("optivum.import.connected.title"), isPresented: $optivumConnected) {
+            Button {
+                navigation.selectedTab = .settings
+                dismiss()
+            } label: { Text("edupage.import.connected.open") }
+            Button(role: .cancel) { } label: { Text("editor.common.cancel") }
+        } message: {
+            Text("optivum.import.connected.message")
+        }
+        .sheet(isPresented: $connectingOptivum, onDismiss: {
+            if let host = eduPageAfterOptivum {
+                eduPageAfterOptivum = nil
+                eduPageStart = .school(host)
+                connectingEduPage = true
+            }
+        }) {
+            OptivumConnectView { result in
+                connectingOptivum = false
+                if case .eduPageInstead(let host) = result { eduPageAfterOptivum = host }
+                if result == .connected { finish(imported: true) }   // "Import instead" comes back to these choices
+            }
+        }
         .sheet(isPresented: $connectingRozklad) {
             RozkladConnectView { result in
                 connectingRozklad = false
@@ -148,8 +177,9 @@ struct PhotoImportView: View {
             }
         }
         .sheet(isPresented: $connectingEduPage) {
-            EduPageConnectView { result in
+            EduPageConnectView(start: eduPageStart) { result in
                 connectingEduPage = false
+                eduPageStart = .new
                 if result == .connected { finish(imported: true) }   // "Photo instead" comes back to these choices
             }
         }
@@ -216,13 +246,16 @@ struct PhotoImportView: View {
             ImportCaptureChoices(scan: scan, choosePhoto: { choosingPhoto = true }, chooseFile: { chooseFile(calendar: false) },
                                  chooseCalendar: { chooseFile(calendar: true) }, enterLink: { path = [.calendarLink] },
                                  connectEduPage: model.database == nil ? nil : {
-                                     if edupage.connection == nil { connectingEduPage = true } else { edupageConnected = true }
+                                     if edupage.connection == nil { eduPageStart = .new; connectingEduPage = true } else { edupageConnected = true }
                                  },
                                  connectBakalari: model.database == nil ? nil : {
                                      if bakalari.connection == nil { connectingBakalari = true } else { bakalariConnected = true }
                                  },
                                  connectRozklad: model.database == nil ? nil : {
                                      if rozklad.connection == nil { connectingRozklad = true } else { rozkladConnected = true }
+                                 },
+                                 connectOptivum: model.database == nil ? nil : {
+                                     if optivum.connection == nil { connectingOptivum = true } else { optivumConnected = true }
                                  }) {
                 #if DEBUG
                 ImportSampleSection { start(.image($0)) }
@@ -295,6 +328,8 @@ private struct ImportCaptureChoices<Extra: View>: View {
     let connectBakalari: (() -> Void)?
     /// Shown with EduPage (`nil` without a database).
     let connectRozklad: (() -> Void)?
+    /// Shown with EduPage (`nil` without a database).
+    let connectOptivum: (() -> Void)?
     @ViewBuilder let extra: Extra
     @State private var aiStatus = AppleIntelligenceStatus.current
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -345,6 +380,11 @@ private struct ImportCaptureChoices<Extra: View>: View {
                 if let connectRozklad {
                     Button(action: connectRozklad) {
                         Label { Text("rozklad.name") } icon: { Image(systemName: "building.columns.circle") }
+                    }
+                }
+                if let connectOptivum {
+                    Button(action: connectOptivum) {
+                        Label { Text("optivum.name") } icon: { Image(systemName: "tablecells") }
                     }
                 }
             } header: {

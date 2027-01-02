@@ -1,4 +1,4 @@
-// Where the Bakaláři and ПС-Розклад connections live: a JSON file in Application Support (one folder each), complete file
+// Where the Bakaláři, ПС-Розклад and Optivum connections live: a JSON file in Application Support (one folder each), complete file
 // protection, excluded from backup, as EduPage's connection file (EduPageStore). A public timetable has no secret, so there is no
 // Keychain item. Seed runs keep it in memory. `load()` reads the file every time (ПС-Розклад plans with the snapshot loaded right
 // before, SCHOOL_SYNC_ROZKLAD §4). Nothing here logs.
@@ -7,6 +7,7 @@ import TimetableUI
 
 typealias BakalariStore = ConnectionFileStore<BakalariConnection>
 typealias RozkladStore = ConnectionFileStore<RozkladConnection>
+typealias OptivumStore = ConnectionFileStore<OptivumConnection>
 
 final class ConnectionFileStore<Connection: Codable & Sendable>: @unchecked Sendable {
     // @unchecked: `memory` is only touched on the main actor (the syncs); the live store has no mutable state.
@@ -17,7 +18,7 @@ final class ConnectionFileStore<Connection: Codable & Sendable>: @unchecked Send
         self.directory = directory
     }
 
-    /// `folder`: "Bakalari", "Rozklad".
+    /// `folder`: "Bakalari", "Rozklad", "Optivum".
     static func live(_ folder: String) -> ConnectionFileStore {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return ConnectionFileStore(directory: support.appendingPathComponent(folder, isDirectory: true))

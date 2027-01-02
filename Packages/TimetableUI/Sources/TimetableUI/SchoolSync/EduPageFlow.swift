@@ -242,13 +242,14 @@ public struct EduPageFlow: Sendable {
         return (snapshot, leftOut)
     }
 
-    /// The counts the preview shows: what applying would add, change and remove in `database`.
+    /// The counts the preview shows: what applying would add, change and remove in `database`. `today`: the same day the apply
+    /// passes (`applySchoolSync(…, today:)`), so the frozen past is left out here as there.
     public static func preview(_ snapshot: SchoolSnapshot, previous: SchoolSnapshot? = nil,
-                               database: TabulaDatabase) -> Result<[SchoolSyncKind: SchoolSyncCount], SchoolSyncError> {
+                               database: TabulaDatabase, today: LocalDate) -> Result<[SchoolSyncKind: SchoolSyncCount], SchoolSyncError> {
         Result { () throws(SchoolSyncError) in
             try SchoolSyncPlanner.plan(previous: previous, current: snapshot, database: database,
                                        timetableID: SchoolSyncPlanner.timetableID(source: snapshot.source, scope: snapshot.scope),
-                                       confirmed: true).counts
+                                       confirmed: true, today: today).counts
         }
     }
 

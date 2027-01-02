@@ -282,6 +282,7 @@ struct CalendarLinkGuideView: View {
         case .ais: AISConnectionView(chosen: AISUniversity.named(connector.universityID))
         case .bakalari: BakalariConnectionView()
         case .rozklad: RozkladConnectionView()
+        case .optivum: OptivumConnectionView()
         }
     }
 
@@ -341,6 +342,7 @@ struct SettingsSchoolConnectionView: View {
     @Environment(AISSync.self) private var ais
     @Environment(BakalariSync.self) private var bakalari
     @Environment(RozkladSync.self) private var rozklad
+    @Environment(OptivumSync.self) private var optivum
     @State private var adding = false
     @State private var connectingEduPage = false
     @State private var connectingBakalari = false
@@ -410,6 +412,24 @@ struct SettingsSchoolConnectionView: View {
                 Text("rozklad.name")
             } footer: {
                 if rozklad.connection == nil { Text("rozklad.settings.empty.footer") }
+            }
+            Section {
+                // One Optivum connection per device: its own page connects, shows and removes it.
+                NavigationLink { OptivumConnectionView() } label: {
+                    if let connection = optivum.connection {
+                        LabeledContent {
+                            Text(verbatim: connection.selection.className)
+                        } label: {
+                            Label { Text(verbatim: connection.school.host) } icon: { Image(systemName: "tablecells") }
+                        }
+                    } else {
+                        Label { Text("optivum.settings.connect") } icon: { Image(systemName: "tablecells") }
+                    }
+                }
+            } header: {
+                Text("optivum.name")
+            } footer: {
+                if optivum.connection == nil { Text("optivum.settings.empty.footer") }
             }
             Section {
                 NavigationLink { MAISConnectionView() } label: {

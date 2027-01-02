@@ -14,8 +14,8 @@ import SwiftUI
 import TimetableCore
 import TimetableUI
 
-/// How the sheet ends.
-enum EduPageFinish { case connected, cancelled, photoInstead }
+/// How a connect sheet ended; `eduPageInstead`: the address was an EduPage school's (Optivum): its sheet opens next with that host.
+enum EduPageFinish: Equatable { case connected, cancelled, photoInstead, eduPageInstead(String) }
 
 /// The sheet's state: the pure steps plus what the pages type. One operation at a time; Back or Cancel stops it.
 @MainActor
@@ -23,6 +23,8 @@ enum EduPageFinish { case connected, cancelled, photoInstead }
 final class EduPageConnectModel {
     enum Start {
         case new
+        /// The school field filled in (an EduPage address typed in the Optivum sheet).
+        case school(String)
         /// "My school needs sign-in" straight away (the school field sits on the sign-in page).
         case signInFirst
         /// Sign In on a connection (grades, a private school, a dead session): the class and groups stay chosen.
@@ -66,6 +68,10 @@ final class EduPageConnectModel {
         case .new:
             steps = EduPageConnecting(wire: wire)
             root = .school
+        case .school(let input):
+            root = .school
+            steps = EduPageConnecting(wire: wire)
+            steps.flow.schoolInput = input
         case .signInFirst:
             root = .signIn
             steps = EduPageConnecting(wire: wire)
@@ -177,7 +183,7 @@ struct EduPageConnectView: View {
             model = made
             switch start {
             case .groups, .changeClass: await made.run(from: nil) { try await $0.readTimetable(today: made.today) }.value
-            case .new, .signInFirst, .signIn: break
+            case .new, .school, .signInFirst, .signIn: break
             }
             await script?(made)
         }

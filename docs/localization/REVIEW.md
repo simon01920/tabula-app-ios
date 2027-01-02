@@ -429,6 +429,15 @@ derived), all `needs_review`. See `docs/specs/SCHOOL_SYNC_OPTIVUM.md` §5.
 - `optivum.preview.leftOut` reuses the Bakaláři wording (same English). `optivum.preview.sharedPeriod` counts lessons and is
   always at least 2 in practice.
 - `validFrom` and `generated` take a date formatted by the app; Hungarian avoids a suffix on the date ("kezdete: %@").
+### Optivum public plan, iPhone layer (2027-01-02)
+30 new keys (`optivum.name`, `.offer`, `.address.*`, `.howItWorks.*`, `.groups.answerAll`, `.preview.footer`, `.problem.*`,
+`.eduPage.message`, `.settings.*`, `.groupsQuestion.title`, `.question.footer`, `.remove.*`, `.error.flush`, `.error.save`,
+`.suspicious.title`, `.import.connected.*`), model-authored for 11 languages (`sr-Latn` derived), all `needs_review`.
+- Polish first: informal "Ty" as the app's Polish ("Wybierz", "Twoje"), "klasa"/"oddział" as the pages write them, "Ustawienia ›
+  Połączenie ze szkołą" as the existing keys. `optivum.remove.message` avoids a gendered past tense ("To, co dodajesz samodzielnie").
+- sk/cs follow `GLOSSARY_SCHOOL.md` ("Prepojiť s rozvrhom Optivum", "Odstrániť prepojenie", "Vymazať hodiny", "Čo ste pridali sami, zostane.").
+- Keep "Plan lekcji Optivum" (the program's Polish name), "EduPage", "/plan/", "index.html", "https" exactly;
+  `optivum.address.prompt` is the invented `school.example/plan` in every language.
 ### ПС-Розклад, iPhone layer (2027-01-02)
 38 new keys (`rozklad.name`, `.offer`, `.address.*`, `.howItWorks.*`, `.group.*`, `.subgroups.*`, `.preview.*`, `.problem.*`,
 `.error.flush`, `.error.save`, `.suspicious.title`, `.settings.*`, `.rename.*`, `.remove.*`, `.import.connected.*`), model-authored for

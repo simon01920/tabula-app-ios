@@ -204,3 +204,10 @@ rozklad.preview@university@uk
 rozklad.problem@university@uk
 rozklad.connected@university@uk
 rozklad.group-changed@university@uk
+optivum.address@secondary@pl
+optivum.class@secondary@pl
+optivum.groups@secondary@pl
+optivum.preview@secondary@pl
+optivum.not-optivum@secondary@pl
+optivum.connected@secondary@pl
+optivum.groups-changed@secondary@pl

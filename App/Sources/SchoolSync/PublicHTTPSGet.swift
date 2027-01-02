@@ -1,6 +1,7 @@
-// The one GET behind the Bakaláři and ПС-Розклад wires (SCHOOL_SYNC_BAKALARI §4a, SCHOOL_SYNC_ROZKLAD §4a), moved here from the
-// Bakaláři wire so the resolver exists once. Only `BakalariURLSessionWire` and `RozkladURLSessionWire` call it (validate S4), each
-// with the URL and headers of a request its core built; nothing else reaches it.
+// The one GET behind the Bakaláři, ПС-Розклад and Optivum wires (SCHOOL_SYNC_BAKALARI §4a, SCHOOL_SYNC_ROZKLAD §4a,
+// SCHOOL_SYNC_OPTIVUM §4a), moved here from the Bakaláři wire so the resolver exists once. Only `BakalariURLSessionWire`,
+// `RozkladURLSessionWire` and `OptivumURLSessionWire` call it (validate S4), each with the URL and headers of a request its core
+// built; nothing else reaches it.
 // Its own ephemeral session (`URLSessionConfiguration.tabula`: no cookie store, no cache, no cookies sent, `User-Agent: Tabula`,
 // no other identifier), a request stops after 15 s without data and after 30 s in all, the system's normal certificate checks (no
 // trust code, no pinning; a TLS refusal arrives as a `URLError` the clients map to `.certificate`), receiving stopped at

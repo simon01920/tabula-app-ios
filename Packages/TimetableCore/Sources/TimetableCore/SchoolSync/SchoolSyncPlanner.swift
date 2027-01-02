@@ -275,7 +275,7 @@ public enum SchoolSyncPlanner {
             idKind: String, previous: SchoolPart<Item>?, current: SchoolPart<Item>?,
             externalID: (Item) -> String, date: (Item) -> LocalDate?, stored: [E], make: (Item, Int) -> E?,
             update: (Item?, Item, inout E) -> Void, keep: (E, Item) -> Bool = { _, _ in false },
-            resolve: (String, Bool) -> E.ID? = { _, _ in nil }, adopt: (inout E, Item) -> Bool = { _, _ in false },
+            resolve: (Item, Bool) -> E.ID? = { _, _ in nil }, adopt: (inout E, Item) -> Bool = { _, _ in false },
             departed: [Item] = [], follows: Set<String> = []
         ) -> (upserts: [E], deletes: [E.ID], count: SchoolSyncCount) {
             guard let current else { return ([], [], SchoolSyncCount()) }
@@ -285,7 +285,7 @@ public enum SchoolSyncPlanner {
             var count = SchoolSyncCount()
             var upserts: [E] = [], deletes: [E.ID] = [], seen = Set<String>()
             for (index, item) in current.items.enumerated() where seen.insert(externalID(item)).inserted {
-                let entityID: E.ID = resolve(externalID(item), old[externalID(item)] == nil) ?? id(idKind, externalID(item))
+                let entityID: E.ID = resolve(item, old[externalID(item)] == nil) ?? id(idKind, externalID(item))
                 guard let existing = byID[entityID] else {
                     if let made = make(item, index) { upserts.append(made); count.added += 1 }
                     continue
@@ -297,7 +297,9 @@ public enum SchoolSyncPlanner {
                     if adopted { upserts.append(edited); count.changed += 1 }
                     continue
                 }
-                let before = old[externalID(item)]
+                // The last answer counts for this entity only when it names this entity (a change moved off a past day has one
+                // generation per day): otherwise the entity was not in the last answer, and its tombstone is the sync's, not the user's.
+                let before = old[externalID(item)].flatMap { (resolve($0, false) ?? id(idKind, externalID($0))) == entityID ? $0 : nil }
                 if before == nil, mode == .refresh, !existing.isDeleted, let known = remembered[externalID(item)] {
                     // Left the answer and came back: merged against the school's last version of it, as if it were in `previous`.
                     update(known, item, &edited)
@@ -326,7 +328,7 @@ public enum SchoolSyncPlanner {
             }
             for item in previous?.items ?? [] where !seen.contains(externalID(item)) {
                 if let day = date(item), !(current.range?.contains(day) ?? true) || !(current.dates?.contains(day) ?? true) { continue }
-                let entityID: E.ID = resolve(externalID(item), false) ?? id(idKind, externalID(item))
+                let entityID: E.ID = resolve(item, false) ?? id(idKind, externalID(item))
                 guard let existing = byID[entityID], !existing.isDeleted, !keep(existing, item) else { continue }
                 seen.insert(externalID(item))
                 deletes.append(entityID)
@@ -679,7 +681,7 @@ public enum SchoolSyncPlanner {
                 } else {
                     lesson.link = link
                 }
-            }, resolve: { external, revive in lessonID(external, revive: revive, in: stored, force: gapped.external.contains(external)) },
+            }, resolve: { item, revive in lessonID(item.externalID, revive: revive, in: stored, force: gapped.external.contains(item.externalID)) },
                                departed: previous?.departed?.lessons ?? [],
                                follows: ["validity"])   // without a record: dates follow the school (the frozen-past rules keep the past)
             var count = result.count
@@ -755,14 +757,13 @@ public enum SchoolSyncPlanner {
             let border = mode == .refresh ? frozenBefore : nil
             let storedByID = Dictionary(database.overrides.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             let all = (previous?.changes?.items ?? []) + currentPart.items
-            var dateOf: [String: LocalDate] = [:]
-            for item in all { dateOf[item.externalID] = item.date }   // the answer's date wins
-            /// The entity of a school change. One the school moved away from a day now past is a new one (`…|again`): the past
+            /// The entity of a school change dated `date` (the date of the item in hand: the answer's for a write, the last answer's for a
+            /// removal). One the school moved away from a day now past is a new one (`…|again`): the past
             /// day keeps its own, frozen.
-            func changeID(_ external: String) -> ScheduleOverride.ID {
+            func changeID(_ external: String, on date: LocalDate) -> ScheduleOverride.ID {
                 var key = external
                 var candidate: ScheduleOverride.ID = id("change", key)
-                while let border, let date = dateOf[external], let stored = storedByID[candidate], stored.date < border, stored.date != date {
+                while let border, let stored = storedByID[candidate], stored.date < border, stored.date != date {
                     key += "|again"
                     candidate = id("change", key)
                 }
@@ -801,7 +802,7 @@ public enum SchoolSyncPlanner {
             // A school change tombstoned while an own change was on its lesson and day (this sync removed it) comes back once that
             // own change is gone: merged as new, also on a past day. One the user deleted before or after stays deleted.
             func freed(_ item: SchoolChange) -> Bool {
-                guard let stored = storedByID[changeID(item.externalID)], stored.isDeleted else { return false }
+                guard let stored = storedByID[changeID(item.externalID, on: item.date)], stored.isDeleted else { return false }
                 let keys = ["\(item.date)|"] + (item.lessonID.map { ["\(item.date)|\(self.lessonID($0, on: item.date, in: known))"] } ?? [])
                 return keys.contains { removed[$0]?.contains { $0.contains(stored.meta.updatedAt) } ?? false }
             }
@@ -835,7 +836,7 @@ public enum SchoolSyncPlanner {
             // late, so the history stays complete (one the school moved there from a coming day moves with it). Of the last answer,
             // only changes the answer still reads (or from today on) may go.
             currentPart.items.removeAll { item in
-                !Self.upcoming(item.date, border) && storedByID[changeID(item.externalID)]?.date == item.date && !freed(item)
+                !Self.upcoming(item.date, border) && storedByID[changeID(item.externalID, on: item.date)]?.date == item.date && !freed(item)
             }
             let read = Set(currentPart.items.map(\.externalID))
             let kept = currentPart.items.filter { !blocked($0) && change($0) != nil }
@@ -846,18 +847,19 @@ public enum SchoolSyncPlanner {
             }
             let result = merge(idKind: "change", previous: before, current: SchoolPart(items: kept, range: currentPart.range, dates: currentPart.dates),
                                externalID: \.externalID, date: \.date, stored: database.overrides, make: { item, _ in
-                ScheduleOverride(id: changeID(item.externalID), meta: .created(at: .zero), timetableID: timetableID, date: item.date,
+                ScheduleOverride(id: changeID(item.externalID, on: item.date), meta: .created(at: .zero), timetableID: timetableID, date: item.date,
                                  change: change(item)!)
             }, update: { old, new, override in
                 if old != new, let made = change(new) { override.date = new.date; override.change = made }
-            }, resolve: { external, _ in changeID(external) }, departed: previous?.departed?.changes ?? [])
+            }, resolve: { item, _ in changeID(item.externalID, on: item.date) }, departed: previous?.departed?.changes ?? [])
             var count = result.count, deletes = result.deletes
             // Also a school change that is still in the answer gives way to an own one (another device may have written it after
-            // the own change was made, or the own change is newer than this device's last answer). Not on a past day: there
-            // nothing is removed (both stay; the resolver replays them in order).
-            for item in currentPart.items where blocked(item) && Self.upcoming(item.date, border) {
-                let entity = changeID(item.externalID)
-                guard storedByID[entity]?.isDeleted == false, !deletes.contains(entity) else { continue }
+            // the own change was made, or the own change is newer than this device's last answer). Never from a past day: there
+            // nothing is removed (both stay; the resolver replays them in order). The stored one counts, not the answer's date: one the
+            // school moved from a coming day onto the own change of a past day goes from the coming day.
+            for item in currentPart.items where blocked(item) {
+                let entity = changeID(item.externalID, on: item.date)
+                guard let stored = storedByID[entity], !stored.isDeleted, Self.upcoming(stored.date, border), !deletes.contains(entity) else { continue }
                 deletes.append(entity)
                 count.removed += 1
             }

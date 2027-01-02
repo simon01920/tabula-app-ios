@@ -27,10 +27,18 @@ struct OptivumHTML {
             return
         }
         let head = String(decoding: answer.prefix(2048), as: UTF8.self).lowercased()
-        let encoding: String.Encoding? = head.contains("iso-8859-2") ? .isoLatin2 : head.contains("windows-1250") ? .windowsCP1250 : nil
-        guard let encoding, let text = String(data: answer, encoding: encoding) else { throw .unreadable }
-        bytes = Array(text.utf8)
+        guard let table = head.contains("iso-8859-2") ? Self.latin2 : head.contains("windows-1250") ? Self.windows1250 : nil else { throw .unreadable }
+        var text = String.UnicodeScalarView()
+        for byte in answer { text.append(byte < 0x80 ? Unicode.Scalar(byte) : table[Int(byte) - 0x80]) }
+        bytes = Array(String(text).utf8)
     }
+
+    /// Bytes 0x80…0xFF of the two older encodings. Own tables, equal to Android's byte for byte, because Foundation's decoders
+    /// differ between Linux and Darwin (Windows-1250 leaves 0x81, 0x83, 0x88, 0x90, 0x98 undefined: here U+0081 … U+0098).
+    static let latin2: [Unicode.Scalar] = (0x80..<0xA0).map { Unicode.Scalar(UInt8($0)) }
+        + Array("\u{00A0}Ą˘Ł¤ĽŚ§¨ŠŞŤŹ\u{00AD}ŽŻ°ą˛ł´ľśˇ¸šşťź˝žżŔÁÂĂÄĹĆÇČÉĘËĚÍÎĎĐŃŇÓÔŐÖ×ŘŮÚŰÜÝŢßŕáâăäĺćçčéęëěíîďđńňóôőö÷řůúűüýţ˙".unicodeScalars)
+    static let windows1250: [Unicode.Scalar] = Array(("€\u{0081}‚\u{0083}„…†‡\u{0088}‰Š‹ŚŤŽŹ\u{0090}‘’“”•–—\u{0098}™š›śťžź\u{00A0}ˇ˘Ł¤Ą¦§¨©Ş«¬\u{00AD}®Ż°±˛ł´µ¶·¸ąş»Ľ˝ľż"
+        + "ŔÁÂĂÄĹĆÇČÉĘËĚÍÎĎĐŃŇÓÔŐÖ×ŘŮÚŰÜÝŢßŕáâăäĺćçčéęëěíîďđńňóôőö÷řůúűüýţ˙").unicodeScalars)
 
     /// The first tag at or after `start`, skipping comments; `nil` when there is none or it never closes.
     func tag(from start: Int, to end: Int? = nil) -> Tag? {

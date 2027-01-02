@@ -63,8 +63,9 @@ public struct OptivumTimetable: Hashable, Sendable {
         for lesson in page.cells.flatMap(\.lessons) {
             if let group = lesson.group { marks[lesson.subject, default: []].insert(group) }
         }
-        divisions = marks.map { Division(key: $0.key, groups: $0.value.sorted { $0.compare($1, options: .numeric) == .orderedAscending }) }
-            .sorted { $0.key.compare($1.key, options: .numeric) == .orderedAscending }
+        // Numeric order, a plain `<` between names equal as numbers ("wf 1"/"wf 01"): a Set's order is random per process.
+        divisions = marks.map { Division(key: $0.key, groups: $0.value.sorted(by: BakalariFinder.byName)) }
+            .sorted { BakalariFinder.byName($0.key, $1.key) }
     }
 
     /// The scope of a class connection: the plan's folder and the class name (part of every ID; page numbers move).
@@ -129,7 +130,7 @@ public struct OptivumTimetable: Hashable, Sendable {
             leftOut.unplaced += lessons.count - ShareLimits.maxLessons
             lessons = Array(lessons.prefix(ShareLimits.maxLessons))
         }
-        let subjects = Set(lessons.map(\.subjectID)).sorted { $0.compare($1, options: .numeric) == .orderedAscending }
+        let subjects = Set(lessons.map(\.subjectID)).sorted(by: BakalariFinder.byName)
             .map { SchoolSubject(externalID: $0, name: $0) }
         let snapshot = SchoolSnapshot(
             source: "optivum", scope: Self.scope(school: school, className: page.className), name: page.className,

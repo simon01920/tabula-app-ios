@@ -46,6 +46,26 @@ private enum SyncSample {
 struct SchoolSyncMutationTests {
     let database = SampleScenarios.secondary().database
 
+    /// The preview counts what the apply does, with the same `today`: a lesson that ended last week and is gone from the answer,
+    /// and one the school lists only for last week, take part in neither (without `today` the preview counted one removed and
+    /// one added that the apply then left alone).
+    @Test func thePreviewCountsWhatTheApplyDoesWithPastOnlyLessons() throws {
+        func lastWeek(_ id: String, _ subject: String) -> SchoolLesson {
+            SchoolLesson(externalID: id, subjectID: subject, weekday: .monday, periodID: "2",
+                         validity: LocalDateRange(start: today.adding(days: -14), end: today.adding(days: -7)), room: "R1")
+        }
+        let a = SyncSample.lesson("a", "m", .monday, "1")
+        let first = SyncSample.snapshot([a, lastWeek("old", "p")]), second = SyncSample.snapshot([a, lastWeek("late", "m")])
+        let connected = try apply(.applySchoolSync(previous: nil, current: first, today: today.adding(days: -14)), to: database)
+        let counts = try EduPageFlow.preview(second, previous: first, database: connected, today: today).get()
+        let planned = try SchoolSyncPlanner.plan(previous: first, current: second, database: connected,
+                                                 timetableID: SchoolSyncPlanner.timetableID(source: first.source, scope: first.scope),
+                                                 confirmed: true, today: today).counts
+        #expect(counts == planned && counts[.lessons]?.isEmpty != false)
+        let applied = try apply(.applySchoolSync(previous: first, current: second, confirmed: true, today: today), to: connected)
+        #expect(applied.lessons.filter { !$0.isDeleted }.count == connected.lessons.filter { !$0.isDeleted }.count)
+    }
+
     @Test func addsAsANewActiveTimetableAndRefreshes() throws {
         let added = try apply(.applySchoolSync(previous: nil, current: SyncSample.first), to: database)
         let id = SchoolSyncPlanner.timetableID(source: "edupage", scope: "school-a|class:c1")
@@ -177,7 +197,7 @@ struct EduPageFlowTests {
         // A week that could not be read: no changes this time (nothing is deleted for days that were not read).
         let (partial, partialLeft) = try flow.snapshot(today: today, dated: [try fixture("school-a-cur"), Data("<html>".utf8)])
         #expect(partial.changes == nil && partialLeft.unreadableChanges == 1)
-        let counts = try EduPageFlow.preview(snapshot, database: SampleScenarios.secondary().database).get()
+        let counts = try EduPageFlow.preview(snapshot, database: SampleScenarios.secondary().database, today: today).get()
         #expect(counts[.lessons]?.added == snapshot.timetable?.lessons.count)
     }
 
