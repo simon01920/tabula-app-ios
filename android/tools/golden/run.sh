@@ -9,6 +9,8 @@
 #   run.sh ics <n> <seed> <file>  a longer ics-exams-fuzz.json; test it with TABULA_ICS=<file> bash android/gw :core:test
 #   run.sh school         only school.json (school connections: snapshots, plans, databases)
 #   run.sh school <n> <seed> <file>  n times the random scenarios; test it with TABULA_SCHOOL=<file> bash android/gw :logic:test
+#   run.sh bakalari       only bakalari.json (Bakaláři: addresses, pages, snapshots, plans)
+#   run.sh bakalari <n> <seed> <file>  n random classes; test it with TABULA_BAKALARI=<file> bash android/gw :core:test
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 # shellcheck source=../../../scripts/lib/toolchain.sh

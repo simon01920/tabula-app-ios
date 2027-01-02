@@ -6,11 +6,11 @@ import Foundation
 import TimetableCore
 import TimetableUI
 
-private typealias Object = [String: Any]
+typealias Object = [String: Any]
 private let zone = TimeZone(identifier: "Europe/Bratislava")!
 
 /// The JSON tree of a value, with the sets that Swift encodes in any order sorted.
-private func tree(_ value: some Encodable) throws -> Any {
+func tree(_ value: some Encodable) throws -> Any {
     func sorted(_ value: Any, _ key: String) -> Any {
         if let object = value as? Object { return Dictionary(uniqueKeysWithValues: object.map { ($0.key, sorted($0.value, $0.key)) }) }
         guard let list = value as? [Any] else { return value }
@@ -35,7 +35,7 @@ private func name(of error: Error) -> String {
     }
 }
 
-private func tree(_ plan: SchoolSyncPlan) throws -> Object {
+func tree(_ plan: SchoolSyncPlan) throws -> Object {
     let all: [(String, Any)] = [
         ("timetables", try tree(plan.timetables)), ("bellSchedules", try tree(plan.bellSchedules)), ("subjects", try tree(plan.subjects)),
         ("lessons", try tree(plan.lessons)), ("overrides", try tree(plan.overrides)), ("grades", try tree(plan.grades)),
