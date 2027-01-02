@@ -426,8 +426,9 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
   spelling is kept. `toString` of a page, a lesson and the timetable holds no names.
 - **Ahead of Swift main** (a Swift follow-up of 2027-01-02 brings the same; then put the cases into the golden file and run it again): a port whose digits do not parse is refused,
   `xn--…` is no public host, names equal as numbers ("1", "01") have one order in the finder too,
-  and the scope is `<school key>|class:<class ID>` (decided for both apps 2027-01-02): the same ID under a new name stays one timetable with its groups and lesson IDs, another ID is
-  always another timetable, also when that class now has the old name. The golden selections use the name as ID, so the file fits both scopes.
+  and the scope is `<school key>|classID:<class ID>` (decided for both apps 2027-01-02): the same ID under a new name stays one timetable with its groups and lesson IDs, another ID is
+  always another timetable, also when that class now has the old name. The golden program sets this scope itself until the follow-up is on Swift main.
+  Compared with the follow-up itself (iOS commit 97793bd1, with the port and `xn--` cases, and 1000 random classes): equal.
 - **Transport.** `BakalariWire` takes only a `BakalariRequest`, which only the builders and `following(Outcome.Redirect)` make, so nothing else can be sent (S4). `privacyCheck` refuses
   another wire, a wire that takes an address, and Bakaláři code that reaches another transport. That guard is a heuristic over the source text: it knows Bakaláři code by the file name
   (`Bakalari*`), so a file with another name that sends a Bakaláři address through `HttpsFetch`, `TabulaConnection` or an EduPage wire is not caught, nor is a wire hidden behind

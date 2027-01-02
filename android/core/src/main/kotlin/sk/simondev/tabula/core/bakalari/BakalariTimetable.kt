@@ -417,6 +417,6 @@ class BakalariTimetable(permanent: BakalariPage) {
          * The scope of a class connection: school address and class ID (part of every derived ID). The same ID under a new name stays one timetable; another
          * ID is always another one, also when that class now has the old name.
          */
-        fun scope(school: BakalariSchool, classID: String): String = "${school.key}|class:$classID"
+        fun scope(school: BakalariSchool, classID: String): String = "${school.key}|classID:$classID"
     }
 }

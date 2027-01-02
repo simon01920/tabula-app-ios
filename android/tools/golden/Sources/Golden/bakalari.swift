@@ -45,13 +45,19 @@ private func lines(_ result: (SchoolSnapshot, BakalariTimetable.LeftOut)) throws
     [line("L", result.1.unplaced, result.1.unsupportedWeeks, result.1.unreadableChanges), "S|" + (try compact(tree(result.0)))]
 }
 
+/// The scope decided on 2027-01-02 (school and class ID "ZB"); Swift main gives the class name until its follow-up is merged, then this changes nothing.
+private func scoped(_ result: (SchoolSnapshot, BakalariTimetable.LeftOut), _ school: BakalariSchool) -> (SchoolSnapshot, BakalariTimetable.LeftOut) {
+    var result = result
+    result.0.scope = school.key + "|classID:ZB"
+    return result
+}
+
 /// Choices, week, snapshot and the plan of a new connection (whole for the first choice of the fixture, else its SHA-256); `dated` pages that could not be read are left out.
 private func lines(_ timetable: BakalariTimetable, className: String, dated: [BakalariPage], today: LocalDate, isFull: Bool) throws -> [String] {
     let school = try BakalariSchool(address: schools[1])
     var out = [line("T", timetable.className, timetable.cycleLabels)] + timetable.divisions.map { line("G", $0.key, $0.groups, $0.subjects) }
     for pick in 0..<3 {
-        // The ID is the name here: Kotlin makes the scope from the ID, Swift main still from the name (it follows); so both give the same text.
-        var selection = BakalariTimetable.Selection(classID: className, className: className)
+        var selection = BakalariTimetable.Selection(classID: "ZB", className: className)
         for division in timetable.divisions where pick < 2 { selection.groups[division.key] = division.groups[min(pick, division.groups.count - 1)] }
         out.append(line(timetable.detectWeek(dated, selection: selection)))
         // The second choice starts one week off, so the refresh finds a shift; the third has no anchor.
@@ -59,7 +65,7 @@ private func lines(_ timetable: BakalariTimetable, className: String, dated: [Ba
         let refreshed = timetable.refreshed(selection, dated: dated)
         out.append(line("R", timetable.needsWeekCycle(selection), refreshed.weekAnchor?.date, refreshed.weekAnchor?.week, refreshed.weekAnchor?.isoWeekParityOffset, refreshed.weekShift))
         out += read {
-            let result = try timetable.snapshot(school: school, selection: refreshed, dated: dated, today: today)
+            let result = scoped(try timetable.snapshot(school: school, selection: refreshed, dated: dated, today: today), school)
             let empty = DatabaseMutation.emptyBase, id = SchoolSyncPlanner.timetableID(source: result.0.source, scope: result.0.scope)
             return try lines(result) + read {
                 let plan = try compact(tree(SchoolSyncPlanner.plan(previous: nil, current: result.0, database: empty, timetableID: id, today: today)))
@@ -278,11 +284,12 @@ func writeBakalari(to file: URL, count: Int = 100, seed: UInt64 = 1) throws {
     }
     for more in ["", #","groups":{"A1|A2":"A1"}"#, #","groups":null"#, #","groups":[]"#, #","weekShift":6"#, #","weekShift":-6"#, #","weekShift":7"#, #","weekShift":-7"#, #","weekShift":9223372036854775807"#, #","weekShift":"1""#, #","weekShift":1.5"#,
                  #","weekAnchor":{"date":"2027-01-11","week":2}"#, #","weekAnchor":{"date":"2027-01-11","week":-9223372036854775808,"isoWeekParityOffset":9223372036854775807}"#, #","weekAnchor":{"date":"x","week":2}"#, #","weekAnchor":{"week":2}"#] {
-        let stored = #"{"classID":"2.A","className":"2.A""# + more + "}"   // ID = name, as above
+        let stored = #"{"classID":"ZB","className":"2.A""# + more + "}"
         sections["selection|" + stored] = read {
             let selection = try JSONDecoder().decode(BakalariTimetable.Selection.self, from: Data(stored.utf8))
             let page = try BakalariPage(answer: Data(text("permanent.html").utf8), kind: .permanent, today: LocalDate("2027-01-11")!)
-            return try ["J|" + compact(tree(selection))] + read { try lines(BakalariTimetable(permanent: page).snapshot(school: BakalariSchool(address: schools[0]), selection: selection, today: LocalDate("2027-01-11")!)) }
+            let school = try BakalariSchool(address: schools[0])
+            return try ["J|" + compact(tree(selection))] + read { try lines(scoped(BakalariTimetable(permanent: page).snapshot(school: school, selection: selection, today: LocalDate("2027-01-11")!), school)) }
         }
     }
     for html in ["a &amp; b &#x10FFFF; &#xD800; &bogus; &#99999999999; <", "&", "&;", "&#;", "&#x;", "&#x+41;", "&#+65;", "&#-0;", "&#x-0;", "&#_1;", "&amp&amp;", "&#00000000065;", "&#0000000065;", "&#000000065;", "<", "<<a>b>", "a<b", "&#60;b>", "&lt\u{37E}", "&\u{301}amp;", "&amp;\u{301}", "&amp\u{301};",

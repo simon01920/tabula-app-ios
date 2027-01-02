@@ -102,7 +102,7 @@ class BakalariTimetableTests {
         timetable.cycleLabels shouldBe listOf("L", "S")
         val (snapshot, leftOut) = timetable.snapshot(school, a1, today = today)
         leftOut.total shouldBe 0
-        expect(snapshot.source == "bakalari" && snapshot.scope == "bakalari.gymnazium-vzorove.example/|class:ZB" && snapshot.name == "2.A")
+        expect(snapshot.source == "bakalari" && snapshot.scope == "bakalari.gymnazium-vzorove.example/|classID:ZB" && snapshot.name == "2.A")
         snapshot.changes shouldBe null
         val tt = snapshot.timetable!!
         expect(tt.days == Weekday.workweek && tt.periods.map { it.externalID } == listOf("0", "1", "2", "3", "4", "5", "6", "8"))

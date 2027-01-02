@@ -71,7 +71,7 @@ data class BakalariConnection(
      * the holidays). An open class question stays whatever fails meanwhile: only the answer or a class that can be read again ends it.
      */
     fun recordFailure(problem: Problem, isAppActive: Boolean, at: Instant): BakalariConnection? = when {
-        status.problem == Problem.classChanged -> copy(status = status.copy(lastAttempt = at))
+        status.problem == Problem.classChanged -> if (problem == Problem.unreachable && !isAppActive) null else copy(status = status.copy(lastAttempt = at))
         problem == Problem.empty -> copy(status = status.asked(at).copy(problem = problem))
         else -> status.failed(problem, at, isAppActive)?.let { copy(status = it) }
     }

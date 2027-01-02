@@ -88,7 +88,7 @@ class BakalariGoldenTests {
         timetable.divisions.mapTo(out) { line("G", it.key, it.groups, it.subjects) }
         for (pick in 0 until 3) {
             val groups = if (pick < 2) timetable.divisions.associate { it.key to it.groups[minOf(pick, it.groups.size - 1)] } else emptyMap()
-            var selection = Selection(className, className, groups)   // name = ID: see bakalari.swift
+            var selection = Selection("ZB", className, groups)
             out += when (val found = timetable.detectWeek(dated, selection)) {
                 WeekDetection.NotNeeded -> "N|notNeeded"
                 WeekDetection.Unclear -> "N|unclear"
