@@ -492,6 +492,17 @@ class EduPageTimetableTests {
             listOf("2027-01-04 Maths", "2027-01-11 Physics", "2027-01-18 ", "2027-01-25 Maths")
     }
 
+    /** A stored selection with any number (a damaged file): shift and offset are taken modulo the cycle, nothing overflows. */
+    @Test fun storedShiftAndOffsetNeverTrap() {
+        val base = smallBase(listOf("A", "B", "C"), listOf(card("a", "L1", "1", "1", "100"), card("b", "L2", "1", "1", "010")))
+        val today = date("2027-01-04")
+        fun snapshot(shift: Int, offset: Int) = base.read(Selection("2.B", weekAnchor = WeekAnchor(today, Int.MIN_VALUE, isoWeekParityOffset = offset), weekShift = shift), today)
+        // MAX_VALUE and MIN_VALUE are both 1 modulo 3.
+        val plain = snapshot(1, 1)
+        expect(snapshot(Int.MAX_VALUE, Int.MAX_VALUE) == plain && snapshot(Int.MIN_VALUE, Int.MIN_VALUE) == plain)
+        plain.timetable?.weekCycle?.isoWeekParityOffset shouldBe 1
+    }
+
     // Changes (hand-written)
 
     @Test fun changesCancelledVersusNotPublishedAndEvents() {

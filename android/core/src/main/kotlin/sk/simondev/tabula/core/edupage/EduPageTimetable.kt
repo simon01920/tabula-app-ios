@@ -238,15 +238,17 @@ class EduPageBase private constructor(
      * `selection.weekAnchor` takes the week of [today] as week 1: ask first ([needsWeekCycle], [detectWeek]). Throws [EduPageError].
      */
     fun snapshot(school: EduPageSchool, selection: Selection, today: LocalDate): SnapshotResult {
-        val placed = placements(resolve(selection), term(selection, today), selection.weekShift ?: 0)
+        val length = cycleLength
+        // Any stored number is safe: the shift and the offset are taken modulo the cycle (no overflow).
+        val shift = Math.floorMod(selection.weekShift ?: 0, length ?: 1)
+        val placed = placements(resolve(selection), term(selection, today), shift)
         var lessons = placed.lessons
         var leftOut = placed.leftOut
-        val length = cycleLength
         var cycle: SchoolWeekCycle? = null
         if (length != null && lessons.any { it.cycleWeeks != null }) {
             // The cycle's labels follow the shift, so "A" stays the school's A.
             val names = weeks.map { it.short ?: it.name }
-            val labels = names.indices.map { names[Math.floorMod(it + (selection.weekShift ?: 0).toLong(), length)] }
+            val labels = names.indices.map { names[Math.floorMod(it + shift, length)] }
             cycle = weekCycle(selection.weekAnchor ?: WeekAnchor(today, 1), length, labels.takeIf { it.toSet().size == length })
         } else {
             lessons = lessons.map { if (it.cycleWeeks == null) it else it.copy(cycleWeeks = null) }
@@ -264,7 +266,7 @@ class EduPageBase private constructor(
     }
 
     private fun weekCycle(anchor: WeekAnchor, length: Int, labels: List<String>?): SchoolWeekCycle =
-        anchor.isoWeekParityOffset?.let { SchoolWeekCycle(length, labels, isoWeekParityOffset = it) }
+        anchor.isoWeekParityOffset?.let { SchoolWeekCycle(length, labels, isoWeekParityOffset = Math.floorMod(it, length)) }
             ?: SchoolWeekCycle(length, labels, mondays.startOfWeek(containing = anchor.date), anchor.week.coerceIn(1, length))
 
     /**
