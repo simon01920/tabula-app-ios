@@ -47,16 +47,23 @@ object TabulaJSON {
     /**
      * [strict]: the rules of iOS `SyncJSONParser` (the last duplicate key wins, no trailing commas). [lastKeyWins] alone: `JSONSerialization`.
      * [keepsNumberForm]: as `SyncJSONParser`, "5.0" and "1e3" stay `Real`, and forms like "007" or ".5" are numbers.
+     * [marksBroken]: Foundation's decoder reads a number or string only when asked for it, so a broken one ("007", an invalid escape) spoils
+     * only its own field, or the object whose key it is. Here that is [broken], which no decoder accepts.
      */
-    internal fun parse(data: ByteArray, strict: Boolean, lastKeyWins: Boolean = strict, keepsNumberForm: Boolean = false): JSONValue {
+    internal fun parse(
+        data: ByteArray, strict: Boolean, lastKeyWins: Boolean = strict, keepsNumberForm: Boolean = false, marksBroken: Boolean = false,
+    ): JSONValue {
         checkNestingDepth(data)
         val text = try {
             Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(data)).toString()
         } catch (_: CharacterCodingException) {
             throw DecodingError("Invalid UTF-8")
         }
-        return Parser(text, strict, lastKeyWins, keepsNumberForm).document()
+        return Parser(text, strict, lastKeyWins, keepsNumberForm, marksBroken).document()
     }
+
+    /** See `marksBroken` in [parse]. */
+    internal val broken = JSONValue.Real(Double.NaN)
 
     // Dates
 
@@ -202,6 +209,7 @@ object TabulaJSON {
 
     private class Parser(
         private val text: String, private val strict: Boolean, private val lastKeyWins: Boolean, private val keepsNumberForm: Boolean,
+        private val marksBroken: Boolean,
     ) {
         private var index = 0
 
@@ -225,11 +233,39 @@ object TabulaJSON {
         private fun value(): JSONValue = when (peek()) {
             '{' -> objectValue()
             '[' -> arrayValue()
-            '"' -> JSONValue.Text(string())
+            '"' -> orBroken({ JSONValue.Text(string()) }) { skipString() }
             't' -> literal("true", JSONValue.Bool(true))
             'f' -> literal("false", JSONValue.Bool(false))
             'n' -> literal("null", JSONValue.Null)
-            else -> number()
+            else -> orBroken(::number) { skipNumber() }
+        }
+
+        /** [read], or with [marksBroken] the whole token [skip]ped. */
+        private inline fun orBroken(read: () -> JSONValue, skip: () -> Unit): JSONValue {
+            val start = index
+            return try {
+                read()
+            } catch (error: DecodingError) {
+                if (!marksBroken) throw error
+                index = start
+                skip()
+                broken
+            }
+        }
+
+        private fun skipString() {
+            index += 1
+            while (peek() != '"') {
+                val isCode = text.startsWith("\\u", index)
+                if (isCode && '"' in text.substring(index, minOf(index + 6, text.length))) fail("invalid \\u escape")
+                index += if (isCode) 6 else if (text[index] == '\\') 2 else 1
+            }
+            index += 1
+        }
+
+        private fun skipNumber() {
+            if (peek() != '-' && text[index] !in '0'..'9') fail("unexpected character")
+            while (index < text.length && (text[index] in '0'..'9' || text[index] in "+-.eE")) index += 1
         }
 
         private fun literal(word: String, value: JSONValue): JSONValue {
@@ -252,19 +288,20 @@ object TabulaJSON {
         private fun objectValue(): JSONValue {
             index += 1
             val members = LinkedHashMap<String, JSONValue>()
+            var isBroken = false
             skipWhitespace()
             if (peek() == '}') { index += 1; return JSONValue.Object(members) }
             do {
                 if (peek() != '"') fail("expected key")
-                val key = string()
+                val key = (orBroken({ JSONValue.Text(string()) }) { skipString() } as? JSONValue.Text)?.value
                 skipWhitespace()
                 if (peek() != ':') fail("expected ':'")
                 index += 1
                 skipWhitespace()
                 val value = value()
-                if (lastKeyWins || key !in members) members[key] = value
+                if (key == null) isBroken = true else if (lastKeyWins || key !in members) members[key] = value
             } while (continues('}'))
-            return JSONValue.Object(members)
+            return if (isBroken) broken else JSONValue.Object(members)
         }
 
         private fun arrayValue(): JSONValue {
@@ -354,6 +391,7 @@ object TabulaJSON {
                 if (peek() in "+-") index += 1
                 digits()
             }
+            if (marksBroken && index < text.length && (text[index] in '0'..'9' || text[index] in "+-.eE")) fail("invalid number")
             val token = text.substring(start, index)
             token.toLongOrNull()?.let { return JSONValue.Integer(it) }
             val double = token.toDouble()

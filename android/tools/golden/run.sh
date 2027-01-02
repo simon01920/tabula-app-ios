@@ -13,6 +13,8 @@
 #   run.sh bakalari <n> <seed> <file>  n random classes; test it with TABULA_BAKALARI=<file> bash android/gw :core:test --rerun
 #   run.sh optivum        only optivum.json (Optivum: addresses, encodings, lists, class pages, snapshots, plans)
 #   run.sh optivum <n> <seed> <file>  n random class pages; test it with TABULA_OPTIVUM=<file> bash android/gw :core:test --rerun
+#   run.sh rozklad        only rozklad.json (ПС-Розклад: addresses, requests, answers, links, snapshots, plans)
+#   run.sh rozklad <n> <seed> <file>  n random groups and answers; test it with TABULA_ROZKLAD=<file> bash android/gw :core:test --rerun
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 # shellcheck source=../../../scripts/lib/toolchain.sh

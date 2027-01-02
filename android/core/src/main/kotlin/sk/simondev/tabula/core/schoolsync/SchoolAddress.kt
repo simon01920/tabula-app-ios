@@ -94,7 +94,7 @@ internal class SchoolURL private constructor(
     /** Digits that are no number a port could have ([port] is null, as in Foundation). */
     val hasOddPort: Boolean,
     /** Percent-encoded. */
-    val path: String, private val query: String?, val fragment: String?,
+    val path: String, val query: String?, val fragment: String?,
 ) {
     val isHttps: Boolean get() = scheme.equals("https", ignoreCase = true)
 
