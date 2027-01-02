@@ -588,4 +588,121 @@ class PlannerPastPreviousTests {
         db = T.apply(T.plan(stored, first, db, today = today), db, clock)
         T.lesson(db, first, "p")?.validity shouldBe LessonValidity.Range(term)
     }
+
+    private val fortnight = range("2027-01-11", "2027-01-24")
+    private val threeWeeks = range("2027-01-11", "2027-01-31")
+    private fun cancelling(on: String, lesson: String, range: LocalDateRange) = withChanges(listOf(cancel("x1", on, lesson)), range)
+    private fun TabulaDatabase.state(external: String) = change(external)?.let { it.date to it.isDeleted }
+
+    /**
+     * Cancellation x1 of Monday 11 January, seen on the 4th; on Wednesday 13th the school has it on Monday 18th (11th keeps its own, 18th gets
+     * `x1|again`); on Thursday 14th it is back on the 11th. The past day is never touched, and the 18th's goes because the school no longer lists it
+     * there.
+     */
+    @Test fun aChangeMovedOffAPastDayAndBackKeepsThePastDayAndRemovesTheComingOne() {
+        val clock = TestClock()
+        val on11 = cancelling("2027-01-11", "c1", fortnight)
+        val on18 = cancelling("2027-01-18", "c1", fortnight)
+        var db = apply(null, on11, T.empty, "2027-01-04", clock)
+        db = apply(on11, on18, db, "2027-01-13", clock)
+        val plan = T.plan(on18, on11, db, today = date("2027-01-14"))
+        plan.deletedOverrides shouldBe listOf(overrideID("x1|again"))
+        expect(plan.overrides.isEmpty())
+        db = T.apply(plan, db, clock)
+        db.state("x1") shouldBe (date("2027-01-11") to false)
+        db.change("x1|again")?.isDeleted shouldBe true
+    }
+
+    /**
+     * This phone's last answer never had x1; another device stored it on Monday 18th. The school now lists it on Monday 11th (past), where the student
+     * has an own change: the 18th's goes (the school no longer lists it there), the student's own change stays, and the school's late change is not
+     * added while the own one sits there.
+     */
+    @Test fun aChangeMovedOntoAnOwnChangeOfAPastDayRemovesTheComingOneWithoutALastAnswer() {
+        val clock = TestClock()
+        val none = withChanges(emptyList(), fortnight)
+        var db = apply(null, none, T.empty, "2027-01-04", clock)
+        db = apply(none, cancelling("2027-01-18", "c1", fortnight), db, "2027-01-08", clock) // device A
+        val mine = ScheduleOverride(T.newID(), EntityMeta.created(at = HLCTimestamp.zero), school, date("2027-01-11"), OverrideChange.ModifyLesson(c1, LessonPatch(room = "Gym")))
+        db = db.copy(overrides = db.overrides + MutationStamper.stamp(null, mine, clock, Fixture.now))
+        val plan = T.plan(none, cancelling("2027-01-11", "c1", fortnight), db, today = date("2027-01-14"))
+        plan.deletedOverrides shouldBe listOf(overrideID("x1"))
+        expect(plan.overrides.isEmpty())
+        db = T.apply(plan, db, clock)
+        db.overrides.filter { !it.isDeleted }.map { it.id } shouldBe listOf(mine.id)
+    }
+
+    /**
+     * The school reuses x1 for another lesson: on a past day the stored change stays as it was (frozen); on a coming day the same change follows the
+     * school onto the other lesson.
+     */
+    @Test fun anExternalIDReusedForAnotherLessonRewritesOnlyAComingDay() {
+        val clock = TestClock()
+        val c3: EntityID<Lesson> = SchoolSyncPlanner.id("lesson", "c3", "test", "school-a|class:1")
+        fun answer(lesson: String) = withChanges(listOf(cancel("x1", "2027-01-11", lesson), cancel("x2", "2027-01-18", lesson)), fortnight)
+        var db = apply(null, answer("c1"), T.empty, "2027-01-04", clock)
+        db = apply(answer("c1"), answer("c3"), db, "2027-01-13", clock)
+        db.change("x1")?.change shouldBe OverrideChange.CancelLesson(c1)
+        db.change("x2")?.change shouldBe OverrideChange.CancelLesson(c3)
+    }
+
+    /**
+     * Tuesday 12 January's cancellation (past on the 13th) moves to Tuesday 19th, back to the 12th, and to the 19th again: the 19th gets it each time
+     * (the sync removed `x1|again` when it moved back; that is no deletion by the user).
+     */
+    @Test fun aChangeMovedBackAndForthAThirdTimeArrives() {
+        val clock = TestClock()
+        val on12 = cancelling("2027-01-12", "c3", threeWeeks)
+        val on19 = cancelling("2027-01-19", "c3", threeWeeks)
+        var db = apply(null, on12, T.empty, "2027-01-04", clock)
+        db = apply(on12, on19, db, "2027-01-13", clock)
+        db = apply(on19, on12, db, "2027-01-13", clock)
+        db.change("x1|again")?.isDeleted shouldBe true
+        db = apply(on12, on19, db, "2027-01-13", clock)
+        db.state("x1|again") shouldBe (date("2027-01-19") to false)
+        db.state("x1") shouldBe (date("2027-01-12") to false)
+    }
+
+    /** The user deletes the 19th's cancellation by hand while the school keeps listing it: it stays deleted. */
+    @Test fun aMovedChangeTheUserDeletedStaysDeletedWhileTheSchoolListsIt() {
+        val clock = TestClock()
+        val on12 = cancelling("2027-01-12", "c3", threeWeeks)
+        val on19 = cancelling("2027-01-19", "c3", threeWeeks)
+        var db = apply(null, on12, T.empty, "2027-01-04", clock)
+        db = apply(on12, on19, db, "2027-01-13", clock)
+        db = db.copy(overrides = db.overrides.edited(overrideID("x1|again"), clock) { copy(meta = meta.deleted()) })
+        db = apply(on19, on19, db, "2027-01-14", clock)
+        db.change("x1|again")?.isDeleted shouldBe true
+    }
+
+    /** The school removes the 19th's cancellation and lists it again later: it comes back (the sync removed it, not the user). */
+    @Test fun aMovedChangeTheSchoolRemovedComesBackWhenListedAgain() {
+        val clock = TestClock()
+        val on12 = cancelling("2027-01-12", "c3", threeWeeks)
+        val on19 = cancelling("2027-01-19", "c3", threeWeeks)
+        val none = withChanges(emptyList(), threeWeeks)
+        var db = apply(null, on12, T.empty, "2027-01-04", clock)
+        db = apply(on12, on19, db, "2027-01-13", clock)
+        db = T.apply(T.plan(on19, none, db, confirmed = true, today = date("2027-01-13")), db, clock)
+        db.change("x1|again")?.isDeleted shouldBe true
+        db = apply(none, on19, db, "2027-01-14", clock)
+        db.change("x1|again")?.isDeleted shouldBe false
+    }
+
+    /**
+     * Android's own (Swift: `try?`): a stored task that cannot be read back, here a due date without its date, does not stop the plan. Nothing is taken
+     * from the school for it, and the rest of the answer is planned.
+     */
+    @Test fun aStoredItemThatCannotBeReadBackDoesNotStopThePlan() {
+        val clock = TestClock()
+        val bare = withChanges()
+        fun answer(vararg titles: Pair<String, String>) =
+            bare.copy(tasks = SchoolPart(titles.map { (id, title) -> SchoolTask(id, "s0", title, TaskKind.homework, date("2027-01-20")) }))
+        var db = apply(null, answer("t1" to "Essay"), T.empty, "2027-01-04", clock)
+        val broken = TaskDue.Unknown(TabulaJSON.parse("""{"kind":"date"}""".toByteArray()))
+        db = db.copy(tasks = db.tasks.with(0) { copy(due = broken, meta = meta.copy(fieldClocks = mapOf("due" to clock.tick(Fixture.now)))) })
+        val plan = T.plan(answer(), answer("t1" to "Essay 2", "t2" to "Poster"), db, today = date("2027-01-05"))
+        plan.tasks.map { it.title } shouldBe listOf("Poster")
+        plan.count(SchoolSyncKind.tasks) shouldBe SchoolSyncCount(added = 1)
+    }
 }

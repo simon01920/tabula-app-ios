@@ -5,6 +5,7 @@ import sk.simondev.tabula.core.model.*
 import sk.simondev.tabula.core.schedule.SubjectCredits
 import sk.simondev.tabula.core.schedule.credits
 import sk.simondev.tabula.core.schedule.withCredits
+import sk.simondev.tabula.core.support.DecodingError
 import sk.simondev.tabula.core.support.JSONEncodable
 import sk.simondev.tabula.core.support.TextValue
 import sk.simondev.tabula.core.schoolsync.SchoolSubjectMatch.Companion.mostThenSmallest
@@ -304,7 +305,7 @@ object SchoolSyncPlanner {
         private fun <Item, E : SyncEntity> merge(
             idKind: String, previous: SchoolPart<Item>?, current: SchoolPart<Item>?, externalID: (Item) -> String, date: (Item) -> LocalDate?,
             stored: List<E>, make: (Item, Int) -> E?, update: (Item?, Item, E) -> E, keep: (E, Item) -> Boolean = { _, _ -> false },
-            resolve: (String, Boolean) -> EntityID<E> = { external, _ -> id(idKind, external) },
+            resolve: (Item, Boolean) -> EntityID<E> = { item, _ -> id(idKind, externalID(item)) },
             /** The item in this timetable when it is one left without a timetable, else null. */
             adopt: (E, Item) -> E? = { _, _ -> null },
             departed: List<Item>? = null, follows: Set<String> = emptySet(),
@@ -323,8 +324,9 @@ object SchoolSyncPlanner {
             current.items.forEachIndexed { index, item ->
                 val external = externalID(item)
                 if (!seen.add(external)) return@forEachIndexed
-                val before = old[external]
-                val existing = byID[resolve(external, before == null)]
+                val last = old[external]
+                val entityID = resolve(item, last == null)
+                val existing = byID[entityID]
                 if (existing == null) {
                     make(item, index)?.let { upserts += it; added += 1 }
                     return@forEachIndexed
@@ -335,6 +337,9 @@ object SchoolSyncPlanner {
                     if (adopted != null) { upserts += adopted; changed += 1 }
                     return@forEachIndexed
                 }
+                // The last answer counts for this entity only when it names this entity (a change moved off a past day has one generation per
+                // day): otherwise the entity was not in the last answer, and its tombstone is the sync's, not the user's.
+                val before = last?.takeIf { resolve(it, false) == entityID }
                 val base = adopted ?: existing
                 val edited = if (before != null || mode != Mode.refresh || existing.isDeleted) {
                     update(before, item, base)
@@ -364,7 +369,7 @@ object SchoolSyncPlanner {
             for (item in previous?.items.orEmpty()) {
                 val external = externalID(item)
                 if (external in seen || date(item)?.let { !current.covers(it) } == true) continue
-                val entityID = resolve(external, false)
+                val entityID = resolve(item, false)
                 val existing = byID[entityID] ?: continue
                 if (existing.isDeleted || keep(existing, item)) continue
                 seen += external
@@ -376,7 +381,7 @@ object SchoolSyncPlanner {
         /**
          * [edited] with each field [school] has differently from [stored] that nobody wrote since the entity was created (its field clock is still
          * `createdAt`: the sync made it with the school's value), and the keys in [follows] (fields the planner keeps in step itself). True when a
-         * field the school has differently was kept as stored.
+         * field the school has differently was kept as stored. Data that cannot be read back (Swift's `try?`) changes nothing.
          */
         private fun <E : SyncEntity> keepWritten(stored: E, edited: E, school: E, follows: Set<String>): Pair<E, Boolean> {
             val had = SyncJSON.record(stored)
@@ -388,7 +393,11 @@ object SchoolSyncPlanner {
                 val value = wanted[key]
                 if (key !in follows && stored.meta.clock(key) != stored.meta.createdAt) kept = true else if (value == null) result -= key else result[key] = value
             }
-            return SyncJSON.decode<E>(result, stored.entityType) to kept
+            return try {
+                SyncJSON.decode<E>(result, stored.entityType) to kept
+            } catch (_: DecodingError) {
+                edited to false
+            }
         }
 
         // Timetable and bell schedule
@@ -719,7 +728,7 @@ object SchoolSyncPlanner {
                         if (old == null || had != link && (link != null || lesson.link == had)) link else lesson.link,
                     )
                 },
-                resolve = { external, revive -> lessonID(external, revive, stored, force = external in gapped.external) },
+                resolve = { item, revive -> lessonID(item.externalID, revive, stored, force = item.externalID in gapped.external) },
                 departed = previous?.departed?.lessons,
                 follows = setOf("validity"), // without a record: dates follow the school (the frozen-past rules keep the past)
             )
@@ -792,14 +801,16 @@ object SchoolSyncPlanner {
             val border = if (mode == Mode.refresh) frozenBefore else null
             val storedByID = byID(database.overrides)
             val all = previous?.changes?.items.orEmpty() + answer.items
-            val dateOf = all.associate { it.externalID to it.date } // the answer's date wins
-            /** The entity of a school change. One the school moved away from a day now past is a new one (`…|again`): the past day keeps its own, frozen. */
-            fun changeID(external: String): EntityID<ScheduleOverride> {
+            /**
+             * The entity of a school change dated [on] (the date of the item in hand: the answer's for a write, the last answer's for a removal).
+             * One the school moved away from a day now past is a new one (`…|again`): the past day keeps its own, frozen.
+             */
+            fun changeID(external: String, on: LocalDate): EntityID<ScheduleOverride> {
                 var key = external
                 while (true) {
                     val candidate: EntityID<ScheduleOverride> = id("change", key)
                     val stored = storedByID[candidate]
-                    if (border == null || stored == null || stored.date >= border || stored.date == (dateOf[external] ?: stored.date)) return candidate
+                    if (border == null || stored == null || stored.date >= border || stored.date == on) return candidate
                     key += "|again"
                 }
             }
@@ -839,7 +850,7 @@ object SchoolSyncPlanner {
             // A school change tombstoned while an own change was on its lesson and day (this sync removed it) comes back once that
             // own change is gone: merged as new, also on a past day. One the user deleted before or after stays deleted.
             fun freed(item: SchoolChange): Boolean {
-                val stored = storedByID[changeID(item.externalID)]?.takeIf { it.isDeleted } ?: return false
+                val stored = storedByID[changeID(item.externalID, item.date)]?.takeIf { it.isDeleted } ?: return false
                 return listOfNotNull("${item.date}|", lessonKey(item)).any { key -> removed[key]?.any { stored.meta.updatedAt in it } == true }
             }
             fun change(item: SchoolChange): OverrideChange? {
@@ -867,7 +878,7 @@ object SchoolSyncPlanner {
             // history stays complete (one the school moved there from a coming day moves with it). Of the last answer, only changes the
             // answer still reads (or from today on) may go.
             val currentPart = answer.copy(
-                items = answer.items.filter { isUpcoming(it.date, border) || storedByID[changeID(it.externalID)]?.date != it.date || freed(it) },
+                items = answer.items.filter { isUpcoming(it.date, border) || storedByID[changeID(it.externalID, it.date)]?.date != it.date || freed(it) },
             )
             val read = currentPart.items.mapTo(HashSet()) { it.externalID }
             val kept = currentPart.items.filter { !isBlocked(it) && change(it) != null }
@@ -878,21 +889,23 @@ object SchoolSyncPlanner {
                     part.copy(items = part.items.filter { it.externalID !in freedIDs && (isUpcoming(it.date, border) || it.externalID in read) })
                 },
                 currentPart.copy(items = kept), SchoolChange::externalID, SchoolChange::date, database.overrides,
-                make = { item, _ -> ScheduleOverride(changeID(item.externalID), created, timetableID, item.date, change(item)!!) },
+                make = { item, _ -> ScheduleOverride(changeID(item.externalID, item.date), created, timetableID, item.date, change(item)!!) },
                 update = { old, new, override ->
                     val made = if (old != new) change(new) else null
                     if (made != null) override.copy(date = new.date, change = made) else override
                 },
-                resolve = { external, _ -> changeID(external) },
+                resolve = { item, _ -> changeID(item.externalID, item.date) },
                 departed = previous?.departed?.changes,
             )
             // Also a school change that is still in the answer gives way to an own one (another device may have written it after the
-            // own change was made, or the own change is newer than this device's last answer). Not on a past day: there nothing is
-            // removed (both stay; the resolver replays them in order).
+            // own change was made, or the own change is newer than this device's last answer). Never from a past day: there nothing is
+            // removed (both stay; the resolver replays them in order). The stored one counts, not the answer's date: one the school moved from
+            // a coming day onto the own change of a past day goes from the coming day.
             val deletes = LinkedHashSet(result.deletes)
             for (item in currentPart.items) {
-                val changeID = changeID(item.externalID)
-                if (isBlocked(item) && isUpcoming(item.date, border) && storedByID[changeID]?.isDeleted == false) deletes += changeID
+                if (!isBlocked(item)) continue
+                val stored = storedByID[changeID(item.externalID, item.date)] ?: continue
+                if (!stored.isDeleted && isUpcoming(stored.date, border)) deletes += stored.id
             }
             count(SchoolSyncKind.changes, result.count.copy(removed = deletes.size))
             plan = plan.copy(overrides = result.upserts, deletedOverrides = deletes.toList())
