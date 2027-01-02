@@ -4,6 +4,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -274,6 +275,41 @@ class EduPageConnectingTests {
             expect(sent > 0)
             job.cancelAndJoin()
             expect(silent.requests.size == sent && before.error == null && before.flow.school == null && before.login == null)
+        }
+    }
+
+    /** The same for the steps after the school is open: cut in the middle, when the copy has already changed, the original is as before and can go on. */
+    @Test fun cancellingALaterStepLeavesTheOriginalUnchanged() = runTest {
+        var hangsAt: String? = null
+        val wire = FakeWire.published { request ->
+            if (hangsAt?.let { it in request.route } == true) awaitCancellation()
+            when {
+                "checkIfConfirmed" in request.route -> answer("""{"status":"ok","data":"CANARY-2fa-1"}""")
+                "akcia=login" in request.route -> answer("""{"status":"OK","session":"CANARY-session-3"}""")
+                else -> null
+            }
+        }
+        val factor = EduPageConnecting(wire, EduPageFlow(school, null, emptySet()), pause = Duration.ZERO)
+        val opened = previewed(wire).first
+        opened.flow = opened.flow.withParts(opened.flow.parts + Part.changes)
+        for ((route, original, step) in listOf<Triple<String, EduPageConnecting, suspend (EduPageConnecting) -> Unit>>(
+            Triple("akcia=login", factor) { it.waitForConfirmation() },   // confirmed in the app, the finishing request is cut
+            Triple("regularttGetData", opened) { it.readTimetable(monday) },   // the list arrived, the timetable is cut
+            Triple("curentttGetData", opened) { it.preview(monday) },
+        )) {
+            fun state() = listOf(original.flow, original.error, original.account, original.login, original.found, original.session)
+            val before = state()
+            hangsAt = route
+            val job = launch { step(original.copy()) }
+            advanceTimeBy(4000)
+            runCurrent()
+            val sent = wire.requests.size
+            expect(route in wire.routes.last(), "$route ${wire.routes.last()}")
+            job.cancelAndJoin()
+            expect(job.isCancelled && wire.requests.size == sent && state() == before, route)
+            hangsAt = null
+            step(original)
+            expect(original.error == null, "$route ${original.error}")
         }
     }
 
