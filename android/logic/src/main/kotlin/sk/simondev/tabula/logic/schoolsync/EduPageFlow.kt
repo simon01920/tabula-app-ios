@@ -326,8 +326,11 @@ data class EduPageFlow private constructor(
         /** The dates homework and tests are read for. */
         fun homeworkRange(today: LocalDate) = LocalDateRange(today.adding(days = -30), today.adding(days = 120))
 
-        /** The counts the preview shows: what applying would add, change and remove in [database]. Throws [SchoolSyncError]. */
-        fun preview(snapshot: SchoolSnapshot, previous: SchoolSnapshot? = null, database: TabulaDatabase): Map<SchoolSyncKind, SchoolSyncCount> =
-            SchoolSyncPlanner.plan(previous, snapshot, database, SchoolSyncPlanner.timetableID(snapshot.source, snapshot.scope), confirmed = true).counts
+        /**
+         * The counts the preview shows: what applying would add, change and remove in [database]. [today]: the same day the apply passes
+         * (`applySchoolSync(…, today)`), so the frozen past is left out here as there. Throws [SchoolSyncError].
+         */
+        fun preview(snapshot: SchoolSnapshot, previous: SchoolSnapshot? = null, database: TabulaDatabase, today: LocalDate): Map<SchoolSyncKind, SchoolSyncCount> =
+            SchoolSyncPlanner.plan(previous, snapshot, database, SchoolSyncPlanner.timetableID(snapshot.source, snapshot.scope), confirmed = true, today).counts
     }
 }

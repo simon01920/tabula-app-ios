@@ -51,6 +51,23 @@ class SchoolSyncMutationTests {
     private fun sync(previous: SchoolSnapshot?, current: SchoolSnapshot, to: TabulaDatabase, replacing: EntityID<Timetable>? = null, confirmed: Boolean = false) =
         apply(DatabaseMutation.applySchoolSync(previous, current, replacing, confirmed), to)
 
+    /**
+     * The preview counts what the apply does, with the same `today`: a lesson that ended last week and is gone from the answer, and one the school
+     * lists only for last week, take part in neither (without `today` the preview counted one removed and one added that the apply then left alone).
+     */
+    @Test fun thePreviewCountsWhatTheApplyDoesWithPastOnlyLessons() {
+        fun lastWeek(id: String, subject: String) =
+            lesson(id, subject, Weekday.monday, "2").copy(validity = LocalDateRange(today.adding(days = -14), today.adding(days = -7)))
+        val first = snapshot(listOf(a, lastWeek("old", "p")))
+        val second = snapshot(listOf(a, lastWeek("late", "m")))
+        val connected = apply(DatabaseMutation.applySchoolSync(null, first, today = today.adding(days = -14)), database)
+        val counts = EduPageFlow.preview(second, first, connected, today)
+        counts shouldBe SchoolSyncPlanner.plan(first, second, connected, id, confirmed = true, today).counts
+        expect(counts[SchoolSyncKind.lessons]?.isEmpty != false)
+        val applied = apply(DatabaseMutation.applySchoolSync(first, second, confirmed = true, today = today), connected)
+        applied.lessons.count { !it.isDeleted } shouldBe connected.lessons.count { !it.isDeleted }
+    }
+
     @Test fun addsAsANewActiveTimetableAndRefreshes() {
         val added = sync(null, first, database)
         added.settings.activeTimetableID shouldBe id
@@ -191,7 +208,7 @@ class EduPageFlowTests {
         val (partial, partialLeft) = flow.snapshot(today, listOf(fixture("school-a-cur"), "<html>".toByteArray()))
         partial.changes shouldBe null
         partialLeft.unreadableChanges shouldBe 1
-        EduPageFlow.preview(snapshot, database = SampleScenarios.secondary().database)[SchoolSyncKind.lessons]?.added shouldBe snapshot.timetable?.lessons?.size
+        EduPageFlow.preview(snapshot, database = SampleScenarios.secondary().database, today = today)[SchoolSyncKind.lessons]?.added shouldBe snapshot.timetable?.lessons?.size
     }
 
     /**
