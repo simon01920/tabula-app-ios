@@ -120,8 +120,7 @@ class RozkladTimetableTests {
     @Test fun groupTextsHaveOneOrder() {
         val texts = listOf("Підгр. 1", "підгр. 1", "підгр. 01", "підгр. 2", "підгр. 10")
         fun sorted(texts: List<String>) = RozkladTimetable.groupTexts(RozkladLessons(null, texts.map { RozkladLesson(today, group = it) }))
-        sorted(texts).first() shouldBe "Підгр. 1"
-        sorted(texts).takeLast(2) shouldBe listOf("підгр. 2", "підгр. 10")
+        sorted(texts) shouldBe listOf("Підгр. 1", "підгр. 01", "підгр. 1", "підгр. 2", "підгр. 10")
         sorted(texts.reversed() + texts) shouldBe sorted(texts)
     }
 

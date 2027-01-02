@@ -1,5 +1,6 @@
 package sk.simondev.tabula.core.model
 
+import java.util.Locale
 import org.junit.jupiter.api.Test
 import sk.simondev.tabula.core.*
 import sk.simondev.tabula.core.Fixture.date
@@ -55,6 +56,21 @@ class OnlineLessonLinkTests {
             "https://xn--e1afmkfd.xn--j1amh?x=1" to "xn--e1afmkfd.xn--j1amh", "https://$long/" to long, "https://meet.example#a@b" to "meet.example",
         )
         for ((text, host) in hosts) expect(OnlineLessonLink.validated(text) == text && OnlineLessonLink.host(text) == host, text)
+    }
+
+    /** Android's own: neither the phone's language (Turkish "I" → "ı") nor letters outside ASCII ("ſ" is an "S" in another case) change the answer. */
+    @Test fun theLanguageOfThePhoneAndOtherLettersChangeNothing() {
+        val locale = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("tr-TR"))
+            OnlineLessonLink.validated("HTTPS://MEET.EXAMPLE/I") shouldBe "HTTPS://MEET.EXAMPLE/I"
+            OnlineLessonLink.host("HTTPS://MIT.EXAMPLE/I") shouldBe "mit.example"
+        } finally {
+            Locale.setDefault(locale)
+        }
+        for (text in listOf("http\u017F://meet.example/a", "https://meet.example/\uD83D\uDE00", "https://\uD83D\uDE00.example/", "https://m\u0131t.example/")) {
+            expect(OnlineLessonLink.validated(text) == null && OnlineLessonLink.host(text) == null, text)
+        }
     }
 
     @Test fun aDamagedStoredLinkIsOnlyAWarning() {
