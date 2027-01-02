@@ -1576,6 +1576,30 @@
     <string name="onboarding_week_title" formatted="false">"Votre semaine"</string>
     <string name="onboarding_week_weekA" formatted="false">"Semaine A"</string>
     <string name="onboarding_week_weekB" formatted="false">"Semaine B"</string>
+    <string name="optivum_error_certificate" formatted="false">"Le site de l’école a un certificat de sécurité expiré ou non fiable, donc Tabula ne peut pas lire l’emploi du temps en toute sécurité. Réessayez plus tard, ou importez l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="optivum_error_classNotFound" formatted="false">"Votre classe ne figure plus dans l’emploi du temps de l’école, ou deux classes portent son nom. Choisissez à nouveau votre classe ; rien n’a été modifié."</string>
+    <string name="optivum_error_empty" formatted="false">"L’emploi du temps de l’école ne contient aucun cours pour le moment, souvent entre deux versions. Réessayez plus tard ; vos cours restent tels quels."</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"Un groupe que vous avez choisi ne figure plus dans l’emploi du temps de l’école. Choisissez à nouveau vos groupes ; rien n’a été modifié."</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"Ce n’est pas une adresse web que Tabula peut lire. Copiez l’adresse de la page de l’emploi du temps de votre école (elle se termine souvent par /plan/ ou index.html) et réessayez."</string>
+    <string name="optivum_error_moved" formatted="false">"Cette adresse renvoie maintenant Tabula ailleurs que vers l’emploi du temps de l’école. Ouvrez l’emploi du temps de l’école dans votre navigateur et copiez son adresse actuelle."</string>
+    <string name="optivum_error_notOptivum" formatted="false">"Cette page n’est pas un emploi du temps créé avec Optivum. Vérifiez qu’il s’agit bien de l’adresse de l’emploi du temps lui-même, ou importez l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="optivum_error_notPublished" formatted="false">"Aucun emploi du temps de classe n’a été trouvé à cette adresse. Vérifiez l’adresse de l’emploi du temps de votre école, ou importez-le depuis une photo ou un fichier de calendrier."</string>
+    <string name="optivum_error_notSecure" formatted="false">"Cet emploi du temps n’est disponible qu’en http, qui n’est pas sécurisé, donc Tabula ne le lit pas. Demandez une adresse https à l’école, ou importez l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="optivum_error_refused" formatted="false">"Le site de l’école a refusé la demande. Si l’emploi du temps s’ouvre dans votre navigateur, importez-le plutôt depuis une photo ou un fichier de calendrier."</string>
+    <string name="optivum_error_tooLarge" formatted="false">"L’emploi du temps de l’école est plus volumineux que ce que Tabula peut lire. Vous pouvez plutôt l’importer depuis une photo ou un fichier de calendrier."</string>
+    <string name="optivum_error_unreachable" formatted="false">"Le site de l’école est injoignable pour le moment. Vérifiez votre connexion et réessayez plus tard."</string>
+    <string name="optivum_error_unreadable" formatted="false">"L’emploi du temps de l’école n’a pas pu être lu ; sa mise en page a peut-être changé. Rien n’a été modifié. Vous pouvez plutôt importer l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="optivum_notAffiliated" formatted="false">"Tabula n’est pas liée à VULCAN, l’éditeur d’Optivum."</string>
+    <string name="optivum_preview_generated" formatted="false">"L’école a créé cet emploi du temps le %1$s."</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="one">"%1$d cours n’a pas pu être placé et a été ignoré."</item>
+        <item quantity="other">"%1$d cours n’ont pas pu être placés et ont été ignorés."</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="one">"%1$d cours a lieu en même temps qu’un autre. Si votre école alterne les semaines, vérifiez ces cours."</item>
+        <item quantity="other">"%1$d cours ont lieu en même temps que d’autres. Si votre école alterne les semaines, vérifiez ces cours."</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"L’emploi du temps indique qu’il est valable à partir du %1$s."</string>
     <string name="palette_classic_color_blue" formatted="false">"Bleu"</string>
     <string name="palette_classic_color_brown" formatted="false">"Marron"</string>
     <string name="palette_classic_color_cyan" formatted="false">"Cyan"</string>
@@ -1804,6 +1828,32 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Ce rappel était réglé sur Prioritaire, ce que cette version de Tabula ne propose pas. Il arrive en Standard."</string>
     <string name="reminders_tier_title" formatted="false">"Mode de réception"</string>
+    <string name="rozklad_error_busy" formatted="false">"Le serveur d’emploi du temps de l’université est surchargé ou en maintenance. Rien n’a été modifié ; réessayez plus tard."</string>
+    <string name="rozklad_error_certificate" formatted="false">"Le certificat de sécurité du serveur d’emploi du temps a expiré ou n’est pas fiable ; Tabula ne s’est donc pas connectée. Réessayez plus tard."</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"Votre groupe ne figure plus sur le serveur de l’université. Rien n’a été modifié ; choisissez de nouveau votre groupe."</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"L’université indique désormais votre groupe sous un autre nom. Rien n’a été modifié ; vérifiez le nom et choisissez de nouveau votre groupe."</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"Ce n’est pas l’adresse d’un serveur d’emploi du temps. Vérifiez l’adresse de la page d’emploi du temps de votre université et saisissez-la de nouveau."</string>
+    <string name="rozklad_error_moved" formatted="false">"Cette adresse mène à un autre serveur ou à une autre page. Vérifiez l’adresse de l’emploi du temps de votre université et réessayez."</string>
+    <string name="rozklad_error_notPublished" formatted="false">"Ce serveur ne partage pas son emploi du temps avec les apps. Vérifiez l’adresse ou importez l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="rozklad_error_notReady" formatted="false">"L’université n’a pas encore publié cet emploi du temps. Rien n’a été modifié ; réessayez plus tard."</string>
+    <string name="rozklad_error_notSecure" formatted="false">"L’adresse de l’emploi du temps de l’université n’est pas sécurisée (pas de https), Tabula ne la lit donc pas. Importez plutôt l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"La réponse du serveur est trop volumineuse pour être lue. Rien n’a été modifié ; importez plutôt l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="rozklad_error_unreachable" formatted="false">"Le serveur d’emploi du temps de l’université n’a pas répondu. Vérifiez votre connexion et réessayez plus tard."</string>
+    <string name="rozklad_error_unreadable" formatted="false">"Tabula n’a pas pu lire la réponse du serveur. Rien n’a été modifié ; réessayez plus tard. Si cela se reproduit, vérifiez l’adresse."</string>
+    <string name="rozklad_notAffiliated" formatted="false">"Tabula n’est pas affiliée à Politek-SOFT (PS-Rozklad)."</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="one">"%1$d cours n’a pas d’horaire dans l’emploi du temps de l’université ; il est affiché à l’heure du même créneau ce jour-là."</item>
+        <item quantity="other">"%1$d cours n’ont pas d’horaire dans l’emploi du temps de l’université ; ils sont affichés à l’heure du même créneau ce jour-là."</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="one">"%1$d cours n’a pas pu être lu et a été ignoré."</item>
+        <item quantity="other">"%1$d cours n’ont pas pu être lus et ont été ignorés."</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="one">"%1$d cours n’a pas d’horaire dans l’emploi du temps de l’université et n’est pas affiché."</item>
+        <item quantity="other">"%1$d cours n’ont pas d’horaire dans l’emploi du temps de l’université et ne sont pas affichés."</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"Aucun cours sur cette période. Tabula vérifie de nouveau à la prochaine actualisation."</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Masque cette bannière et conserve les données d’exemple."</string>
     <string name="sample_banner_remove" formatted="false">"Supprimer"</string>
     <string name="sample_banner_title" formatted="false">"Ce sont des données d’exemple"</string>

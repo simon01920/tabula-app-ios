@@ -1634,6 +1634,32 @@
     <string name="onboarding_week_title" formatted="false">"Ваша седмица"</string>
     <string name="onboarding_week_weekA" formatted="false">"Седмица A"</string>
     <string name="onboarding_week_weekB" formatted="false">"Седмица B"</string>
+    <string name="optivum_error_certificate" formatted="false">"Веб-сајт школе има истекао или непоуздан безбедносни сертификат, па Tabula не може безбедно да прочита распоред. Покушајте касније или увезите распоред из фотографије или датотеке календара."</string>
+    <string name="optivum_error_classNotFound" formatted="false">"Вашег одељења више нема у распореду школе или два одељења имају исти назив. Поново изаберите одељење; ништа није промењено."</string>
+    <string name="optivum_error_empty" formatted="false">"Распоред школе тренутно нема ниједан час, често између две верзије распореда. Покушајте поново касније; ваши часови остају какви јесу."</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"Групе коју сте изабрали више нема у распореду школе. Поново изаберите групе; ништа није промењено."</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"Ово није веб-адреса коју Tabula може да прочита. Копирајте адресу странице са распоредом ваше школе (често се завршава са /plan/ или index.html) и покушајте поново."</string>
+    <string name="optivum_error_moved" formatted="false">"Ова адреса сада шаље Tabula ван распореда школе. Отворите распоред школе у прегледачу и копирајте његову тренутну адресу."</string>
+    <string name="optivum_error_notOptivum" formatted="false">"Ова страница није распоред направљен у програму Optivum. Проверите да ли је то адреса самог распореда или увезите распоред из фотографије или датотеке календара."</string>
+    <string name="optivum_error_notPublished" formatted="false">"На овој адреси није пронађен распоред одељења. Проверите адресу распореда ваше школе или увезите распоред из фотографије или датотеке календара."</string>
+    <string name="optivum_error_notSecure" formatted="false">"Овај распоред је доступан само преко http-а, који није безбедан, па га Tabula не чита. Затражите од школе https адресу или увезите распоред из фотографије или датотеке календара."</string>
+    <string name="optivum_error_refused" formatted="false">"Веб-сајт школе је одбио захтев. Ако се распоред отвара у прегледачу, увезите га радије из фотографије или датотеке календара."</string>
+    <string name="optivum_error_tooLarge" formatted="false">"Распоред школе је већи него што Tabula може да прочита. Уместо тога можете да увезете распоред из фотографије или датотеке календара."</string>
+    <string name="optivum_error_unreachable" formatted="false">"Веб-сајт школе тренутно није доступан. Проверите везу и покушајте поново касније."</string>
+    <string name="optivum_error_unreadable" formatted="false">"Распоред школе није могао да се прочита; можда се променио његов изглед. Ништа није промењено. Уместо тога можете да увезете распоред из фотографије или датотеке календара."</string>
+    <string name="optivum_notAffiliated" formatted="false">"Tabula није повезана са компанијом VULCAN, произвођачем програма Optivum."</string>
+    <string name="optivum_preview_generated" formatted="false">"Школа је направила овај распоред %1$s."</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="few">"%1$d часа нису могла да се распореде и изостављена су."</item>
+        <item quantity="one">"%1$d час није могао да се распореди и изостављен је."</item>
+        <item quantity="other">"%1$d часова није могло да се распореди и изостављено је."</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="few">"%1$d часа су у истом термину као други. Ако ваша школа смењује недеље, проверите ове часове."</item>
+        <item quantity="one">"%1$d час је у истом термину као други. Ако ваша школа смењује недеље, проверите ове часове."</item>
+        <item quantity="other">"%1$d часова је у истом термину као други. Ако ваша школа смењује недеље, проверите ове часове."</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"У распореду пише да важи од %1$s."</string>
     <string name="palette_classic_color_blue" formatted="false">"Плава"</string>
     <string name="palette_classic_color_brown" formatted="false">"Браон"</string>
     <string name="palette_classic_color_cyan" formatted="false">"Цијан"</string>
@@ -1880,6 +1906,35 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Овај подсетник је подешен као Приоритетно, што ова верзија Tabula не нуди. Стићи ће као Стандардно."</string>
     <string name="reminders_tier_title" formatted="false">"Како стиже"</string>
+    <string name="rozklad_error_busy" formatted="false">"Сервер распореда универзитета је преоптерећен или је у току одржавање. Ништа није промењено; покушајте поново касније."</string>
+    <string name="rozklad_error_certificate" formatted="false">"Безбедносни сертификат сервера са распоредом је истекао или није поуздан, па веза није успостављена. Покушајте поново касније."</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"Ваше групе више нема на серверу универзитета. Ништа није промењено; поново изаберите групу."</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"Универзитет сада наводи вашу групу под другим називом. Ништа није промењено; проверите назив и поново изаберите групу."</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"Ово није адреса сервера са распоредом. Проверите адресу странице распореда вашег универзитета и унесите је поново."</string>
+    <string name="rozklad_error_moved" formatted="false">"Ова адреса води на други сервер или страницу. Проверите адресу распореда вашег универзитета и покушајте поново."</string>
+    <string name="rozklad_error_notPublished" formatted="false">"Овај сервер не дели распоред са апликацијама. Проверите адресу или увезите распоред из фотографије или датотеке календара."</string>
+    <string name="rozklad_error_notReady" formatted="false">"Универзитет још није објавио овај распоред. Ништа није промењено; покушајте поново касније."</string>
+    <string name="rozklad_error_notSecure" formatted="false">"Адреса распореда универзитета није безбедна (нема https), па је Tabula не чита. Уместо тога увезите распоред из фотографије или датотеке календара."</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"Одговор сервера је превелик да би се прочитао. Ништа није промењено; уместо тога увезите распоред из фотографије или датотеке календара."</string>
+    <string name="rozklad_error_unreachable" formatted="false">"Сервер распореда универзитета није одговорио. Проверите везу и покушајте поново касније."</string>
+    <string name="rozklad_error_unreadable" formatted="false">"Одговор сервера није могао да се прочита. Ништа није промењено; покушајте поново касније. Ако се то понавља, проверите адресу."</string>
+    <string name="rozklad_notAffiliated" formatted="false">"Tabula није повезана са компанијом Politek-SOFT (PS-Rozklad)."</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="few">"%1$d часа немају време у распореду универзитета; приказују се у време истог часа тог дана."</item>
+        <item quantity="one">"%1$d час нема време у распореду универзитета; приказује се у време истог часа тог дана."</item>
+        <item quantity="other">"%1$d часова нема време у распореду универзитета; приказују се у време истог часа тог дана."</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="few">"%1$d часа нису могла да се прочитају и изостављена су."</item>
+        <item quantity="one">"%1$d час није могао да се прочита и изостављен је."</item>
+        <item quantity="other">"%1$d часова није могло да се прочита и изостављено је."</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="few">"%1$d часа немају време у распореду универзитета и не приказују се."</item>
+        <item quantity="one">"%1$d час нема време у распореду универзитета и не приказује се."</item>
+        <item quantity="other">"%1$d часова нема време у распореду универзитета и не приказује се."</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"У овом периоду нема часова. Tabula ће поново проверити при следећем освежавању."</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Скрива овај банер и задржава пример податке."</string>
     <string name="sample_banner_remove" formatted="false">"Уклони"</string>
     <string name="sample_banner_title" formatted="false">"Ово су пример подаци"</string>

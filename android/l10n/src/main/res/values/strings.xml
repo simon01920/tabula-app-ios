@@ -1575,6 +1575,30 @@
     <string name="onboarding_week_title" formatted="false">"Your week"</string>
     <string name="onboarding_week_weekA" formatted="false">"Week A"</string>
     <string name="onboarding_week_weekB" formatted="false">"Week B"</string>
+    <string name="optivum_error_certificate" formatted="false">"The school's website has an expired or untrusted security certificate, so Tabula cannot read the plan safely. Try again later, or import the timetable from a photo or a calendar file."</string>
+    <string name="optivum_error_classNotFound" formatted="false">"Your class is not in the school's plan any more, or two classes have its name. Choose your class again; nothing has been changed."</string>
+    <string name="optivum_error_empty" formatted="false">"The school's plan has no lessons right now, often between two plan versions. Try again later; your lessons stay as they are."</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"A group you chose is no longer in the school's plan. Choose your groups again; nothing has been changed."</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"This is not a web address Tabula can read. Copy the address of your school's plan page (it often ends in /plan/ or index.html) and try again."</string>
+    <string name="optivum_error_moved" formatted="false">"This address now sends Tabula away from the school's plan. Open the school's plan in your browser and copy its current address."</string>
+    <string name="optivum_error_notOptivum" formatted="false">"This page is not a timetable made with Optivum. Check that you copied the address of the plan itself, or import the timetable from a photo or a calendar file."</string>
+    <string name="optivum_error_notPublished" formatted="false">"No class plan was found at this address. Check the address of your school's plan, or import the timetable from a photo or a calendar file."</string>
+    <string name="optivum_error_notSecure" formatted="false">"This plan is only available over http, which is not secure, so Tabula does not read it. Ask the school for an https address, or import the timetable from a photo or a calendar file."</string>
+    <string name="optivum_error_refused" formatted="false">"The school's website refused the request. If the plan opens in your browser, import the timetable from a photo or a calendar file instead."</string>
+    <string name="optivum_error_tooLarge" formatted="false">"The school's plan is larger than Tabula can read. You can import the timetable from a photo or a calendar file instead."</string>
+    <string name="optivum_error_unreachable" formatted="false">"The school's website cannot be reached right now. Check your connection and try again later."</string>
+    <string name="optivum_error_unreadable" formatted="false">"The school's plan could not be read; its layout may have changed. Nothing has been changed. You can import the timetable from a photo or a calendar file instead."</string>
+    <string name="optivum_notAffiliated" formatted="false">"Tabula is not connected with VULCAN, the maker of Optivum."</string>
+    <string name="optivum_preview_generated" formatted="false">"The school made this plan on %1$s."</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="one">"%1$d lesson could not be placed and was left out."</item>
+        <item quantity="other">"%1$d lessons could not be placed and were left out."</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="one">"%1$d lesson shares a period with another one. If your school alternates weeks, please check these lessons."</item>
+        <item quantity="other">"%1$d lessons share a period with another one. If your school alternates weeks, please check these lessons."</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"The plan says it is valid from %1$s."</string>
     <string name="palette_classic_color_blue" formatted="false">"Blue"</string>
     <string name="palette_classic_color_brown" formatted="false">"Brown"</string>
     <string name="palette_classic_color_cyan" formatted="false">"Cyan"</string>
@@ -1803,6 +1827,32 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"This reminder was set to Priority, which isn't available in this version of Tabula. It arrives as Standard."</string>
     <string name="reminders_tier_title" formatted="false">"How it arrives"</string>
+    <string name="rozklad_error_busy" formatted="false">"The university's timetable server is busy or under maintenance. Nothing was changed; try again later."</string>
+    <string name="rozklad_error_certificate" formatted="false">"The timetable server's security certificate is expired or not trusted, so Tabula did not connect. Try again later."</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"Your group is no longer on the university's server. Nothing was changed; choose your group again."</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"The university now lists your group under another name. Nothing was changed; check the name and choose your group again."</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"This is not the address of a timetable server. Check the address of your university's timetable page and type it again."</string>
+    <string name="rozklad_error_moved" formatted="false">"This address leads to another server or page. Check the address of your university's timetable and try again."</string>
+    <string name="rozklad_error_notPublished" formatted="false">"This server does not share its timetable with apps. Check the address, or import the timetable from a photo or a calendar file."</string>
+    <string name="rozklad_error_notReady" formatted="false">"The university has not released this timetable yet. Nothing was changed; try again later."</string>
+    <string name="rozklad_error_notSecure" formatted="false">"The university's timetable address is not secure (no https), so Tabula does not read it. Import the timetable from a photo or a calendar file instead."</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"The server's answer is too large to read. Nothing was changed; import the timetable from a photo or a calendar file instead."</string>
+    <string name="rozklad_error_unreachable" formatted="false">"The university's timetable server did not answer. Check your connection and try again later."</string>
+    <string name="rozklad_error_unreadable" formatted="false">"Tabula could not read the server's answer. Nothing was changed; try again later. If it keeps happening, check the address."</string>
+    <string name="rozklad_notAffiliated" formatted="false">"Tabula is not affiliated with Politek-SOFT (PS-Rozklad)."</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="one">"%1$d lesson has no time in the university's timetable; it is shown at the time of the same pair that day."</item>
+        <item quantity="other">"%1$d lessons have no time in the university's timetable; they are shown at the time of the same pair that day."</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="one">"%1$d lesson could not be read and was left out."</item>
+        <item quantity="other">"%1$d lessons could not be read and were left out."</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="one">"%1$d lesson has no time in the university's timetable and is not shown."</item>
+        <item quantity="other">"%1$d lessons have no time in the university's timetable and are not shown."</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"No lessons in this period. Tabula checks again with the next refresh."</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Hides this banner and keeps the sample data."</string>
     <string name="sample_banner_remove" formatted="false">"Remove"</string>
     <string name="sample_banner_title" formatted="false">"This is sample data"</string>

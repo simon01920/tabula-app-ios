@@ -1575,6 +1575,30 @@
     <string name="onboarding_week_title" formatted="false">"A heted"</string>
     <string name="onboarding_week_weekA" formatted="false">"A hét"</string>
     <string name="onboarding_week_weekB" formatted="false">"B hét"</string>
+    <string name="optivum_error_certificate" formatted="false">"Az iskola weboldalának biztonsági tanúsítványa lejárt vagy nem megbízható, ezért a Tabula nem tudja biztonságosan beolvasni az órarendet. Próbáld újra később, vagy importáld az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="optivum_error_classNotFound" formatted="false">"Az osztályod már nincs benne az iskola órarendjében, vagy két osztálynak is ez a neve. Válaszd ki újra az osztályodat; semmi sem változott."</string>
+    <string name="optivum_error_empty" formatted="false">"Az iskola órarendjében most nincs egyetlen óra sem, ez gyakran két órarendváltozat között fordul elő. Próbáld újra később; az óráid változatlanok maradnak."</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"Az egyik választott csoportod már nincs benne az iskola órarendjében. Válaszd ki újra a csoportjaidat; semmi sem változott."</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"Ez nem olyan webcím, amelyet a Tabula olvasni tud. Másold ki az iskolád órarendoldalának címét (gyakran /plan/ vagy index.html a vége), és próbáld újra."</string>
+    <string name="optivum_error_moved" formatted="false">"Ez a cím most máshová irányítja a Tabulát, nem az iskola órarendjére. Nyisd meg az iskola órarendjét a böngészőben, és másold ki a mostani címét."</string>
+    <string name="optivum_error_notOptivum" formatted="false">"Ez az oldal nem Optivummal készült órarend. Ellenőrizd, hogy magának az órarendnek a címe-e, vagy importáld az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="optivum_error_notPublished" formatted="false">"Ezen a címen nem található osztályórarend. Ellenőrizd az iskolád órarendjének címét, vagy importáld az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="optivum_error_notSecure" formatted="false">"Ez az órarend csak http-n érhető el, ami nem biztonságos, ezért a Tabula nem olvassa. Kérj https-címet az iskolától, vagy importáld az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="optivum_error_refused" formatted="false">"Az iskola weboldala elutasította a kérést. Ha az órarend megnyílik a böngészőben, importáld inkább fotóról vagy naptárfájlból."</string>
+    <string name="optivum_error_tooLarge" formatted="false">"Az iskola órarendje nagyobb, mint amit a Tabula be tud olvasni. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="optivum_error_unreachable" formatted="false">"Az iskola weboldala most nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra később."</string>
+    <string name="optivum_error_unreadable" formatted="false">"Az iskola órarendjét nem sikerült beolvasni; lehet, hogy megváltozott a felépítése. Semmi sem változott. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="optivum_notAffiliated" formatted="false">"A Tabula nem áll kapcsolatban a VULCAN céggel, az Optivum készítőjével."</string>
+    <string name="optivum_preview_generated" formatted="false">"Az iskola ekkor készítette ezt az órarendet: %1$s."</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="one">"%1$d órát nem sikerült beosztani, ezért kimaradt."</item>
+        <item quantity="other">"%1$d órát nem sikerült beosztani, ezért kimaradtak."</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="one">"%1$d óra ugyanabban az időpontban van, mint egy másik. Ha az iskoládban váltakoznak a hetek, ellenőrizd ezeket az órákat."</item>
+        <item quantity="other">"%1$d óra ugyanabban az időpontban van, mint más órák. Ha az iskoládban váltakoznak a hetek, ellenőrizd ezeket az órákat."</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"Az órarend szerint ettől érvényes: %1$s."</string>
     <string name="palette_classic_color_blue" formatted="false">"Kék"</string>
     <string name="palette_classic_color_brown" formatted="false">"Barna"</string>
     <string name="palette_classic_color_cyan" formatted="false">"Ciánkék"</string>
@@ -1803,6 +1827,32 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Ez az emlékeztető Prioritásos kézbesítésre van állítva, de a Tabula ezen verziója ezt nem kínálja. Normál értesítésként érkezik."</string>
     <string name="reminders_tier_title" formatted="false">"Hogyan érkezik"</string>
+    <string name="rozklad_error_busy" formatted="false">"Az egyetem órarendszervere túlterhelt vagy karbantartás alatt áll. Semmi sem változott; próbáld újra később."</string>
+    <string name="rozklad_error_certificate" formatted="false">"Az órarendszerver biztonsági tanúsítványa lejárt vagy nem megbízható, ezért a Tabula nem csatlakozott. Próbáld újra később."</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"A csoportod már nincs fent az egyetem szerverén. Semmi sem változott; válaszd ki újra a csoportodat."</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"Az egyetem most más néven tartja nyilván a csoportodat. Semmi sem változott; ellenőrizd a nevet, és válaszd ki újra a csoportodat."</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"Ez nem egy órarendszerver címe. Ellenőrizd az egyetemed órarendoldalának címét, és írd be újra."</string>
+    <string name="rozklad_error_moved" formatted="false">"Ez a cím egy másik szerverre vagy oldalra vezet. Ellenőrizd az egyetemed órarendjének címét, és próbáld újra."</string>
+    <string name="rozklad_error_notPublished" formatted="false">"Ez a szerver nem osztja meg az órarendjét alkalmazásokkal. Ellenőrizd a címet, vagy importáld az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="rozklad_error_notReady" formatted="false">"Az egyetem még nem tette közzé ezt az órarendet. Semmi sem változott; próbáld újra később."</string>
+    <string name="rozklad_error_notSecure" formatted="false">"Az egyetem órarendjének címe nem biztonságos (nincs https), ezért a Tabula nem olvassa. Helyette importáld az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"A szerver válasza túl nagy a beolvasáshoz. Semmi sem változott; helyette importáld az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="rozklad_error_unreachable" formatted="false">"Az egyetem órarendszervere nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra később."</string>
+    <string name="rozklad_error_unreadable" formatted="false">"A Tabula nem tudta beolvasni a szerver válaszát. Semmi sem változott; próbáld újra később. Ha ez ismétlődik, ellenőrizd a címet."</string>
+    <string name="rozklad_notAffiliated" formatted="false">"A Tabula nem áll kapcsolatban a Politek-SOFT céggel (PS-Rozklad)."</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="one">"%1$d órának nincs időpontja az egyetem órarendjében; az aznapi azonos sorszámú óra idején jelenik meg."</item>
+        <item quantity="other">"%1$d órának nincs időpontja az egyetem órarendjében; az aznapi azonos sorszámú óra idején jelennek meg."</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="one">"%1$d órát nem sikerült beolvasni, ezért kimaradt."</item>
+        <item quantity="other">"%1$d órát nem sikerült beolvasni, ezért kimaradtak."</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="one">"%1$d órának nincs időpontja az egyetem órarendjében, ezért nem jelenik meg."</item>
+        <item quantity="other">"%1$d órának nincs időpontja az egyetem órarendjében, ezért nem jelennek meg."</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"Ebben az időszakban nincsenek órák. A Tabula a következő frissítéskor újra megnézi."</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Elrejti ezt a sávot, a mintaadatok megmaradnak."</string>
     <string name="sample_banner_remove" formatted="false">"Eltávolítás"</string>
     <string name="sample_banner_title" formatted="false">"Ezek mintaadatok"</string>

@@ -1634,6 +1634,32 @@
     <string name="onboarding_week_title" formatted="false">"Săptămâna ta"</string>
     <string name="onboarding_week_weekA" formatted="false">"Săptămâna A"</string>
     <string name="onboarding_week_weekB" formatted="false">"Săptămâna B"</string>
+    <string name="optivum_error_certificate" formatted="false">"Site-ul școlii are un certificat de securitate expirat sau nesigur, așa că Tabula nu poate citi orarul în siguranță. Încearcă mai târziu sau importă orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="optivum_error_classNotFound" formatted="false">"Clasa ta nu mai este în orarul școlii sau două clase au același nume. Alege din nou clasa; nu s-a modificat nimic."</string>
+    <string name="optivum_error_empty" formatted="false">"Orarul școlii nu are acum nicio oră, adesea între două versiuni ale orarului. Încearcă din nou mai târziu; orele tale rămân neschimbate."</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"O grupă pe care ai ales-o nu mai este în orarul școlii. Alege din nou grupele; nu s-a modificat nimic."</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"Aceasta nu este o adresă web pe care Tabula o poate citi. Copiază adresa paginii cu orarul școlii tale (se termină adesea cu /plan/ sau index.html) și încearcă din nou."</string>
+    <string name="optivum_error_moved" formatted="false">"Această adresă trimite acum Tabula în altă parte decât la orarul școlii. Deschide orarul școlii în browser și copiază adresa lui actuală."</string>
+    <string name="optivum_error_notOptivum" formatted="false">"Această pagină nu este un orar făcut cu Optivum. Verifică dacă este adresa orarului propriu-zis sau importă orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="optivum_error_notPublished" formatted="false">"La această adresă nu a fost găsit niciun orar al claselor. Verifică adresa orarului școlii tale sau importă orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="optivum_error_notSecure" formatted="false">"Acest orar este disponibil doar prin http, care nu este sigur, așa că Tabula nu îl citește. Cere școlii o adresă https sau importă orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="optivum_error_refused" formatted="false">"Site-ul școlii a refuzat cererea. Dacă orarul se deschide în browser, importă-l mai bine dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="optivum_error_tooLarge" formatted="false">"Orarul școlii este mai mare decât poate citi Tabula. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="optivum_error_unreachable" formatted="false">"Site-ul școlii nu poate fi accesat acum. Verifică conexiunea și încearcă din nou mai târziu."</string>
+    <string name="optivum_error_unreadable" formatted="false">"Orarul școlii nu a putut fi citit; poate i s-a schimbat structura. Nu s-a modificat nimic. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="optivum_notAffiliated" formatted="false">"Tabula nu are legătură cu VULCAN, producătorul Optivum."</string>
+    <string name="optivum_preview_generated" formatted="false">"Școala a creat acest orar pe %1$s."</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="few">"%1$d ore nu au putut fi plasate și au fost omise."</item>
+        <item quantity="one">"%1$d oră nu a putut fi plasată și a fost omisă."</item>
+        <item quantity="other">"%1$d de ore nu au putut fi plasate și au fost omise."</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="few">"%1$d ore au loc în același interval cu altele. Dacă școala ta alternează săptămânile, verifică aceste ore."</item>
+        <item quantity="one">"%1$d oră are loc în același interval cu alta. Dacă școala ta alternează săptămânile, verifică aceste ore."</item>
+        <item quantity="other">"%1$d de ore au loc în același interval cu altele. Dacă școala ta alternează săptămânile, verifică aceste ore."</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"Conform orarului, este valabil de la %1$s."</string>
     <string name="palette_classic_color_blue" formatted="false">"Albastru"</string>
     <string name="palette_classic_color_brown" formatted="false">"Maro"</string>
     <string name="palette_classic_color_cyan" formatted="false">"Cian"</string>
@@ -1880,6 +1906,35 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Această reamintire a fost setată ca Prioritară, dar această versiune Tabula nu o oferă. Va ajunge ca Standard."</string>
     <string name="reminders_tier_title" formatted="false">"Cum ajunge"</string>
+    <string name="rozklad_error_busy" formatted="false">"Serverul de orar al universității este supraîncărcat sau în mentenanță. Nu s-a schimbat nimic; încearcă din nou mai târziu."</string>
+    <string name="rozklad_error_certificate" formatted="false">"Certificatul de securitate al serverului de orar a expirat sau nu este de încredere, așa că Tabula nu s-a conectat. Încearcă din nou mai târziu."</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"Grupa ta nu mai este pe serverul universității. Nu s-a schimbat nimic; alege din nou grupa."</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"Universitatea îți afișează acum grupa sub alt nume. Nu s-a schimbat nimic; verifică numele și alege din nou grupa."</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"Aceasta nu este adresa unui server de orar. Verifică adresa paginii cu orarul universității tale și introdu-o din nou."</string>
+    <string name="rozklad_error_moved" formatted="false">"Această adresă duce la alt server sau la altă pagină. Verifică adresa orarului universității tale și încearcă din nou."</string>
+    <string name="rozklad_error_notPublished" formatted="false">"Acest server nu își partajează orarul cu aplicațiile. Verifică adresa sau importă orarul dintr-o fotografie ori dintr-un fișier de calendar."</string>
+    <string name="rozklad_error_notReady" formatted="false">"Universitatea nu a publicat încă acest orar. Nu s-a schimbat nimic; încearcă din nou mai târziu."</string>
+    <string name="rozklad_error_notSecure" formatted="false">"Adresa orarului universității nu este securizată (fără https), așa că Tabula nu o citește. Importă în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"Răspunsul serverului este prea mare pentru a fi citit. Nu s-a schimbat nimic; importă în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="rozklad_error_unreachable" formatted="false">"Serverul de orar al universității nu a răspuns. Verifică conexiunea și încearcă din nou mai târziu."</string>
+    <string name="rozklad_error_unreadable" formatted="false">"Tabula nu a putut citi răspunsul serverului. Nu s-a schimbat nimic; încearcă din nou mai târziu. Dacă se repetă, verifică adresa."</string>
+    <string name="rozklad_notAffiliated" formatted="false">"Tabula nu este afiliată cu Politek-SOFT (PS-Rozklad)."</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="few">"%1$d ore nu au timp în orarul universității; sunt afișate la ora aceleiași perechi din acea zi."</item>
+        <item quantity="one">"%1$d oră nu are timp în orarul universității; este afișată la ora aceleiași perechi din acea zi."</item>
+        <item quantity="other">"%1$d de ore nu au timp în orarul universității; sunt afișate la ora aceleiași perechi din acea zi."</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="few">"%1$d ore nu au putut fi citite și au fost omise."</item>
+        <item quantity="one">"%1$d oră nu a putut fi citită și a fost omisă."</item>
+        <item quantity="other">"%1$d de ore nu au putut fi citite și au fost omise."</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="few">"%1$d ore nu au început și sfârșit în orarul universității și nu sunt afișate."</item>
+        <item quantity="one">"%1$d oră nu are început și sfârșit în orarul universității și nu este afișată."</item>
+        <item quantity="other">"%1$d de ore nu au început și sfârșit în orarul universității și nu sunt afișate."</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"Nu sunt ore în această perioadă. Tabula verifică din nou la următoarea actualizare."</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Ascunde acest banner și păstrează datele exemplu."</string>
     <string name="sample_banner_remove" formatted="false">"Elimină"</string>
     <string name="sample_banner_title" formatted="false">"Acestea sunt date exemplu"</string>

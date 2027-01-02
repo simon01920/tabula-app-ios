@@ -1516,6 +1516,28 @@
     <string name="onboarding_week_title" formatted="false">"你的一周"</string>
     <string name="onboarding_week_weekA" formatted="false">"A 周"</string>
     <string name="onboarding_week_weekB" formatted="false">"B 周"</string>
+    <string name="optivum_error_certificate" formatted="false">"学校网站的安全证书已过期或不受信任，因此 Tabula 无法安全读取课表。请稍后重试，或从照片或日历文件导入课表。"</string>
+    <string name="optivum_error_classNotFound" formatted="false">"你的班级已不在学校课表中，或有两个班级同名。请重新选择班级；未做任何更改。"</string>
+    <string name="optivum_error_empty" formatted="false">"学校课表目前没有任何课程，这常发生在两个课表版本之间。请稍后重试；你的课程保持不变。"</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"你选择的某个分组已不在学校课表中。请重新选择分组；未做任何更改。"</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"这不是 Tabula 可以读取的网址。请复制你学校课表页面的地址（通常以 /plan/ 或 index.html 结尾），然后重试。"</string>
+    <string name="optivum_error_moved" formatted="false">"此地址现在会把 Tabula 转到学校课表以外的地方。请在浏览器中打开学校课表，并复制其当前地址。"</string>
+    <string name="optivum_error_notOptivum" formatted="false">"此页面不是用 Optivum 制作的课表。请确认这是课表本身的地址，或从照片或日历文件导入课表。"</string>
+    <string name="optivum_error_notPublished" formatted="false">"在此地址未找到班级课表。请检查你学校课表的地址，或从照片或日历文件导入课表。"</string>
+    <string name="optivum_error_notSecure" formatted="false">"此课表只能通过不安全的 http 访问，因此 Tabula 不会读取。请向学校索取 https 地址，或从照片或日历文件导入课表。"</string>
+    <string name="optivum_error_refused" formatted="false">"学校网站拒绝了请求。如果课表能在浏览器中打开，请改为从照片或日历文件导入课表。"</string>
+    <string name="optivum_error_tooLarge" formatted="false">"学校课表超出了 Tabula 可读取的大小。你可以改为从照片或日历文件导入课表。"</string>
+    <string name="optivum_error_unreachable" formatted="false">"目前无法访问学校网站。请检查网络连接，稍后重试。"</string>
+    <string name="optivum_error_unreadable" formatted="false">"无法读取学校课表，其版式可能已更改。未做任何更改。你可以改为从照片或日历文件导入课表。"</string>
+    <string name="optivum_notAffiliated" formatted="false">"Tabula 与 Optivum 的开发商 VULCAN 没有任何关联。"</string>
+    <string name="optivum_preview_generated" formatted="false">"学校于 %1$s 制作了此课表。"</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="other">"%1$d 节课无法排入，已略过。"</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="other">"%1$d 节课与其他课程在同一节次。如果你的学校实行单双周，请检查这些课程。"</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"课表显示其自 %1$s 起生效。"</string>
     <string name="palette_classic_color_blue" formatted="false">"蓝色"</string>
     <string name="palette_classic_color_brown" formatted="false">"棕色"</string>
     <string name="palette_classic_color_cyan" formatted="false">"青色"</string>
@@ -1726,6 +1748,29 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"此提醒设置为“优先”，但此版本的 Tabula 不提供该选项。它将以“标准”方式送达。"</string>
     <string name="reminders_tier_title" formatted="false">"送达方式"</string>
+    <string name="rozklad_error_busy" formatted="false">"大学的课表服务器繁忙或正在维护。没有做任何更改；请稍后再试。"</string>
+    <string name="rozklad_error_certificate" formatted="false">"课表服务器的安全证书已过期或不受信任，因此 Tabula 没有连接。请稍后再试。"</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"你的班级已不在大学的服务器上。没有做任何更改；请重新选择班级。"</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"大学现在以另一个名称列出你的班级。没有做任何更改；请检查名称并重新选择班级。"</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"这不是课表服务器的地址。请检查你所在大学课表页面的地址，然后重新输入。"</string>
+    <string name="rozklad_error_moved" formatted="false">"该地址会转到其他服务器或页面。请检查你所在大学课表的地址，然后再试。"</string>
+    <string name="rozklad_error_notPublished" formatted="false">"该服务器不向应用提供课表。请检查地址，或从照片或日历文件导入课表。"</string>
+    <string name="rozklad_error_notReady" formatted="false">"大学尚未发布此课表。没有做任何更改；请稍后再试。"</string>
+    <string name="rozklad_error_notSecure" formatted="false">"大学课表的地址不安全（没有 https），因此 Tabula 不会读取。你可以改为从照片或日历文件导入课表。"</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"服务器的回复过大，无法读取。没有做任何更改；你可以改为从照片或日历文件导入课表。"</string>
+    <string name="rozklad_error_unreachable" formatted="false">"大学的课表服务器没有响应。请检查网络连接，稍后再试。"</string>
+    <string name="rozklad_error_unreadable" formatted="false">"Tabula 无法读取服务器的回复。没有做任何更改；请稍后再试。如果问题反复出现，请检查地址。"</string>
+    <string name="rozklad_notAffiliated" formatted="false">"Tabula 与 Politek-SOFT（PS-Rozklad）无任何关联。"</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="other">"%1$d 节课在大学课表中没有时间，已按当天同一节次的时间显示。"</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="other">"%1$d 节课无法读取，已略过。"</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="other">"%1$d 节课在大学课表中没有时间，因此不显示。"</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"此期间没有课。Tabula 会在下次刷新时再次检查。"</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"隐藏此横幅并保留示例数据。"</string>
     <string name="sample_banner_remove" formatted="false">"移除"</string>
     <string name="sample_banner_title" formatted="false">"这是示例数据"</string>

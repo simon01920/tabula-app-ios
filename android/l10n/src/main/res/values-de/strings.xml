@@ -1575,6 +1575,30 @@
     <string name="onboarding_week_title" formatted="false">"Deine Woche"</string>
     <string name="onboarding_week_weekA" formatted="false">"Woche A"</string>
     <string name="onboarding_week_weekB" formatted="false">"Woche B"</string>
+    <string name="optivum_error_certificate" formatted="false">"Die Website der Schule hat ein abgelaufenes oder nicht vertrauenswürdiges Sicherheitszertifikat, daher kann Tabula den Plan nicht sicher lesen. Versuche es später erneut oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."</string>
+    <string name="optivum_error_classNotFound" formatted="false">"Deine Klasse ist nicht mehr im Plan der Schule, oder zwei Klassen haben ihren Namen. Wähle deine Klasse erneut; es wurde nichts geändert."</string>
+    <string name="optivum_error_empty" formatted="false">"Der Plan der Schule hat gerade keine Stunden, oft zwischen zwei Planversionen. Versuche es später erneut; deine Stunden bleiben, wie sie sind."</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"Eine Gruppe, die du gewählt hast, ist nicht mehr im Plan der Schule. Wähle deine Gruppen erneut; es wurde nichts geändert."</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"Das ist keine Webadresse, die Tabula lesen kann. Kopiere die Adresse der Stundenplanseite deiner Schule (sie endet oft auf /plan/ oder index.html) und versuche es erneut."</string>
+    <string name="optivum_error_moved" formatted="false">"Diese Adresse leitet Tabula jetzt vom Plan der Schule weg. Öffne den Plan der Schule im Browser und kopiere seine aktuelle Adresse."</string>
+    <string name="optivum_error_notOptivum" formatted="false">"Diese Seite ist kein mit Optivum erstellter Stundenplan. Prüfe, ob es die Adresse des Plans selbst ist, oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."</string>
+    <string name="optivum_error_notPublished" formatted="false">"Unter dieser Adresse wurde kein Klassenplan gefunden. Prüfe die Adresse des Plans deiner Schule oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."</string>
+    <string name="optivum_error_notSecure" formatted="false">"Dieser Plan ist nur über http erreichbar, das nicht sicher ist, daher liest Tabula ihn nicht. Bitte die Schule um eine https-Adresse oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."</string>
+    <string name="optivum_error_refused" formatted="false">"Die Website der Schule hat die Anfrage abgelehnt. Wenn sich der Plan im Browser öffnet, importiere den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei."</string>
+    <string name="optivum_error_tooLarge" formatted="false">"Der Plan der Schule ist größer, als Tabula lesen kann. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."</string>
+    <string name="optivum_error_unreachable" formatted="false">"Die Website der Schule ist gerade nicht erreichbar. Prüfe deine Verbindung und versuche es später erneut."</string>
+    <string name="optivum_error_unreadable" formatted="false">"Der Plan der Schule konnte nicht gelesen werden; vielleicht hat sich sein Aufbau geändert. Es wurde nichts geändert. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."</string>
+    <string name="optivum_notAffiliated" formatted="false">"Tabula steht in keiner Verbindung zu VULCAN, dem Hersteller von Optivum."</string>
+    <string name="optivum_preview_generated" formatted="false">"Die Schule hat diesen Plan am %1$s erstellt."</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="one">"%1$d Stunde konnte nicht eingeordnet werden und wurde ausgelassen."</item>
+        <item quantity="other">"%1$d Stunden konnten nicht eingeordnet werden und wurden ausgelassen."</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="one">"%1$d Stunde liegt zur selben Zeit wie eine andere. Wenn deine Schule im Wochenwechsel unterrichtet, prüfe bitte diese Stunden."</item>
+        <item quantity="other">"%1$d Stunden liegen zur selben Zeit wie andere. Wenn deine Schule im Wochenwechsel unterrichtet, prüfe bitte diese Stunden."</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"Laut eigener Angabe gilt der Plan ab %1$s."</string>
     <string name="palette_classic_color_blue" formatted="false">"Blau"</string>
     <string name="palette_classic_color_brown" formatted="false">"Braun"</string>
     <string name="palette_classic_color_cyan" formatted="false">"Cyan"</string>
@@ -1803,6 +1827,32 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Diese Erinnerung war auf „Priorität“ gestellt, was diese Version von Tabula nicht anbietet. Sie wird als Standard zugestellt."</string>
     <string name="reminders_tier_title" formatted="false">"Wie es ankommt"</string>
+    <string name="rozklad_error_busy" formatted="false">"Der Stundenplan-Server der Universität ist überlastet oder wird gewartet. Es wurde nichts geändert; versuche es später erneut."</string>
+    <string name="rozklad_error_certificate" formatted="false">"Das Sicherheitszertifikat des Stundenplan-Servers ist abgelaufen oder nicht vertrauenswürdig, deshalb hat Tabula keine Verbindung hergestellt. Versuche es später erneut."</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"Deine Gruppe ist nicht mehr auf dem Server der Universität. Es wurde nichts geändert; wähle deine Gruppe erneut."</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"Die Universität führt deine Gruppe jetzt unter einem anderen Namen. Es wurde nichts geändert; prüfe den Namen und wähle deine Gruppe erneut."</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"Das ist keine Adresse eines Stundenplan-Servers. Prüfe die Adresse der Stundenplanseite deiner Universität und gib sie erneut ein."</string>
+    <string name="rozklad_error_moved" formatted="false">"Diese Adresse führt zu einem anderen Server oder einer anderen Seite. Prüfe die Stundenplanadresse deiner Universität und versuche es erneut."</string>
+    <string name="rozklad_error_notPublished" formatted="false">"Dieser Server gibt seinen Stundenplan nicht für Apps frei. Prüfe die Adresse oder importiere den Stundenplan aus einem Foto oder einer Kalenderdatei."</string>
+    <string name="rozklad_error_notReady" formatted="false">"Die Universität hat diesen Stundenplan noch nicht veröffentlicht. Es wurde nichts geändert; versuche es später erneut."</string>
+    <string name="rozklad_error_notSecure" formatted="false">"Die Stundenplanadresse der Universität ist nicht sicher (kein https), deshalb liest Tabula sie nicht. Importiere den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei."</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"Die Antwort des Servers ist zu groß zum Lesen. Es wurde nichts geändert; importiere den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei."</string>
+    <string name="rozklad_error_unreachable" formatted="false">"Der Stundenplan-Server der Universität hat nicht geantwortet. Prüfe deine Verbindung und versuche es später erneut."</string>
+    <string name="rozklad_error_unreadable" formatted="false">"Tabula konnte die Antwort des Servers nicht lesen. Es wurde nichts geändert; versuche es später erneut. Wenn das öfter passiert, prüfe die Adresse."</string>
+    <string name="rozklad_notAffiliated" formatted="false">"Tabula steht in keiner Verbindung zu Politek-SOFT (PS-Rozklad)."</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="one">"%1$d Lehrveranstaltung hat im Stundenplan der Universität keine Uhrzeit; sie wird zur Zeit derselben Doppelstunde an diesem Tag angezeigt."</item>
+        <item quantity="other">"%1$d Lehrveranstaltungen haben im Stundenplan der Universität keine Uhrzeit; sie werden zur Zeit derselben Doppelstunde an diesem Tag angezeigt."</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="one">"%1$d Lehrveranstaltung konnte nicht gelesen werden und wurde ausgelassen."</item>
+        <item quantity="other">"%1$d Lehrveranstaltungen konnten nicht gelesen werden und wurden ausgelassen."</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="one">"%1$d Lehrveranstaltung hat im Stundenplan der Universität keine Uhrzeit und wird nicht angezeigt."</item>
+        <item quantity="other">"%1$d Lehrveranstaltungen haben im Stundenplan der Universität keine Uhrzeit und werden nicht angezeigt."</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"In diesem Zeitraum gibt es keine Lehrveranstaltungen. Tabula prüft es bei der nächsten Aktualisierung erneut."</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Blendet dieses Banner aus und behält die Beispieldaten."</string>
     <string name="sample_banner_remove" formatted="false">"Entfernen"</string>
     <string name="sample_banner_title" formatted="false">"Das sind Beispieldaten"</string>

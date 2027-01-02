@@ -71,6 +71,8 @@ object L10nTable {
         "mais.preview.exams" to 0,
         "mais.preview.newSubjects" to 0,
         "onboarding.rotation.cycleLength.value" to 0,
+        "optivum.preview.leftOut" to 0,
+        "optivum.preview.sharedPeriod" to 0,
         "probe.lessons %lld" to 0,
         "reminder.exam.inDays" to 0,
         "reminder.exam.inDaysAt" to 0,
@@ -89,6 +91,9 @@ object L10nTable {
         "reminders.offset.minutesBefore" to 0,
         "reminders.summary.multiple" to 0,
         "reminders.tier.timeSensitive.policy" to 0,
+        "rozklad.notice.borrowedTimes" to 0,
+        "rozklad.notice.leftOut" to 0,
+        "rozklad.notice.noTime" to 0,
         "sample.remove.addedByUser" to 0,
         "sample.remove.changedByUser" to 0,
         "sample.remove.unlinked" to 0,
@@ -1538,6 +1543,24 @@ object L10nTable {
         m["onboarding.week.title"] = R.string.onboarding_week_title
         m["onboarding.week.weekA"] = R.string.onboarding_week_weekA
         m["onboarding.week.weekB"] = R.string.onboarding_week_weekB
+        m["optivum.error.certificate"] = R.string.optivum_error_certificate
+        m["optivum.error.classNotFound"] = R.string.optivum_error_classNotFound
+        m["optivum.error.empty"] = R.string.optivum_error_empty
+        m["optivum.error.groupsChanged"] = R.string.optivum_error_groupsChanged
+        m["optivum.error.invalidAddress"] = R.string.optivum_error_invalidAddress
+        m["optivum.error.moved"] = R.string.optivum_error_moved
+        m["optivum.error.notOptivum"] = R.string.optivum_error_notOptivum
+        m["optivum.error.notPublished"] = R.string.optivum_error_notPublished
+        m["optivum.error.notSecure"] = R.string.optivum_error_notSecure
+        m["optivum.error.refused"] = R.string.optivum_error_refused
+        m["optivum.error.tooLarge"] = R.string.optivum_error_tooLarge
+        m["optivum.error.unreachable"] = R.string.optivum_error_unreachable
+        m["optivum.error.unreadable"] = R.string.optivum_error_unreadable
+        m["optivum.notAffiliated"] = R.string.optivum_notAffiliated
+        m["optivum.preview.generated"] = R.string.optivum_preview_generated
+        m["optivum.preview.leftOut"] = R.plurals.optivum_preview_leftOut
+        m["optivum.preview.sharedPeriod"] = R.plurals.optivum_preview_sharedPeriod
+        m["optivum.preview.validFrom"] = R.string.optivum_preview_validFrom
         m["palette.classic.color.blue"] = R.string.palette_classic_color_blue
         m["palette.classic.color.brown"] = R.string.palette_classic_color_brown
         m["palette.classic.color.cyan"] = R.string.palette_classic_color_cyan
@@ -1712,6 +1735,25 @@ object L10nTable {
         m["reminders.tier.timeSensitive.policy"] = R.plurals.reminders_tier_timeSensitive_policy
         m["reminders.tier.timeSensitive.unavailable"] = R.string.reminders_tier_timeSensitive_unavailable
         m["reminders.tier.title"] = R.string.reminders_tier_title
+        m["rozklad.error.busy"] = R.string.rozklad_error_busy
+        m["rozklad.error.certificate"] = R.string.rozklad_error_certificate
+        m["rozklad.error.groupNotFound"] = R.string.rozklad_error_groupNotFound
+        m["rozklad.error.groupRenamed"] = R.string.rozklad_error_groupRenamed
+        m["rozklad.error.invalidAddress"] = R.string.rozklad_error_invalidAddress
+        m["rozklad.error.moved"] = R.string.rozklad_error_moved
+        m["rozklad.error.notPublished"] = R.string.rozklad_error_notPublished
+        m["rozklad.error.notReady"] = R.string.rozklad_error_notReady
+        m["rozklad.error.notSecure"] = R.string.rozklad_error_notSecure
+        m["rozklad.error.tooLarge"] = R.string.rozklad_error_tooLarge
+        m["rozklad.error.unreachable"] = R.string.rozklad_error_unreachable
+        m["rozklad.error.unreadable"] = R.string.rozklad_error_unreadable
+        m["rozklad.notAffiliated"] = R.string.rozklad_notAffiliated
+    }
+    private fun part4(m: MutableMap<String, Int>) {
+        m["rozklad.notice.borrowedTimes"] = R.plurals.rozklad_notice_borrowedTimes
+        m["rozklad.notice.leftOut"] = R.plurals.rozklad_notice_leftOut
+        m["rozklad.notice.noTime"] = R.plurals.rozklad_notice_noTime
+        m["rozklad.status.noLessons"] = R.string.rozklad_status_noLessons
         m["sample.banner.dismiss.hint"] = R.string.sample_banner_dismiss_hint
         m["sample.banner.remove"] = R.string.sample_banner_remove
         m["sample.banner.title"] = R.string.sample_banner_title
@@ -1743,8 +1785,6 @@ object L10nTable {
         m["sample.subject.physics"] = R.string.sample_subject_physics
         m["sample.subject.programming"] = R.string.sample_subject_programming
         m["sample.subject.science"] = R.string.sample_subject_science
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["sample.subject.statistics"] = R.string.sample_subject_statistics
         m["sample.task.homework"] = R.string.sample_task_homework
         m["schedule.change.bringListChanged"] = R.string.schedule_change_bringListChanged
@@ -2110,6 +2150,8 @@ object L10nTable {
         m["tasks.add"] = R.string.tasks_add
         m["tasks.completed.hide"] = R.string.tasks_completed_hide
         m["tasks.completed.show"] = R.plurals.tasks_completed_show
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.delete.confirm"] = R.string.tasks_delete_confirm
         m["tasks.delete.message"] = R.string.tasks_delete_message
         m["tasks.delete.title"] = R.string.tasks_delete_title
@@ -2145,8 +2187,6 @@ object L10nTable {
         m["tasks.editor.repeat.until"] = R.string.tasks_editor_repeat_until
         m["tasks.editor.repeat.untilDate"] = R.string.tasks_editor_repeat_untilDate
         m["tasks.editor.repeat.weekdaysNote"] = R.string.tasks_editor_repeat_weekdaysNote
-    }
-    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.editor.section.due"] = R.string.tasks_editor_section_due
         m["tasks.editor.study.end"] = R.string.tasks_editor_study_end
         m["tasks.editor.study.start"] = R.string.tasks_editor_study_start

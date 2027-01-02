@@ -1693,6 +1693,34 @@
     <string name="onboarding_week_title" formatted="false">"Váš týden"</string>
     <string name="onboarding_week_weekA" formatted="false">"Týden A"</string>
     <string name="onboarding_week_weekB" formatted="false">"Týden B"</string>
+    <string name="optivum_error_certificate" formatted="false">"Webová stránka školy má prošlý nebo nedůvěryhodný bezpečnostní certifikát, takže Tabula nemůže rozvrh bezpečně přečíst. Zkuste to později, nebo importujte rozvrh z fotky či ze souboru kalendáře."</string>
+    <string name="optivum_error_classNotFound" formatted="false">"Vaše třída už v rozvrhu školy není, nebo mají její název dvě třídy. Vyberte prosím třídu znovu; nic se nezměnilo."</string>
+    <string name="optivum_error_empty" formatted="false">"Rozvrh školy teď nemá žádné hodiny, často mezi dvěma verzemi rozvrhu. Zkuste to později znovu; vaše hodiny zůstávají tak, jak jsou."</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"Skupina, kterou jste vybrali, už v rozvrhu školy není. Vyberte prosím skupiny znovu; nic se nezměnilo."</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"Toto není webová adresa, kterou Tabula umí přečíst. Zkopírujte prosím adresu stránky s rozvrhem vaší školy (často končí na /plan/ nebo index.html) a zkuste to znovu."</string>
+    <string name="optivum_error_moved" formatted="false">"Tato adresa teď posílá Tabulu mimo rozvrh školy. Otevřete rozvrh školy v prohlížeči a zkopírujte jeho aktuální adresu."</string>
+    <string name="optivum_error_notOptivum" formatted="false">"Tato stránka není rozvrh vytvořený v programu Optivum. Zkontrolujte, zda jde o adresu samotného rozvrhu, nebo importujte rozvrh z fotky či ze souboru kalendáře."</string>
+    <string name="optivum_error_notPublished" formatted="false">"Na této adrese nebyl nalezen rozvrh tříd. Zkontrolujte adresu rozvrhu vaší školy, nebo importujte rozvrh z fotky či ze souboru kalendáře."</string>
+    <string name="optivum_error_notSecure" formatted="false">"Tento rozvrh je dostupný jen přes http, které není zabezpečené, proto ho Tabula nečte. Požádejte školu o adresu https, nebo importujte rozvrh z fotky či ze souboru kalendáře."</string>
+    <string name="optivum_error_refused" formatted="false">"Webová stránka školy požadavek odmítla. Pokud se vám rozvrh v prohlížeči otevře, importujte ho raději z fotky nebo ze souboru kalendáře."</string>
+    <string name="optivum_error_tooLarge" formatted="false">"Rozvrh školy je větší, než Tabula dokáže přečíst. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."</string>
+    <string name="optivum_error_unreachable" formatted="false">"Webová stránka školy je teď nedostupná. Zkontrolujte připojení a zkuste to později znovu."</string>
+    <string name="optivum_error_unreadable" formatted="false">"Rozvrh školy se nepodařilo přečíst; možná se změnilo jeho uspořádání. Nic se nezměnilo. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."</string>
+    <string name="optivum_notAffiliated" formatted="false">"Tabula nijak nesouvisí se společností VULCAN, výrobcem programu Optivum."</string>
+    <string name="optivum_preview_generated" formatted="false">"Škola vytvořila tento rozvrh %1$s."</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="few">"%1$d hodiny se nepodařilo zařadit, a proto byly vynechány."</item>
+        <item quantity="many">"%1$d hodiny se nepodařilo zařadit, a proto byly vynechány."</item>
+        <item quantity="one">"%1$d hodinu se nepodařilo zařadit, a proto byla vynechána."</item>
+        <item quantity="other">"%1$d hodin se nepodařilo zařadit, a proto byly vynechány."</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="few">"%1$d hodiny jsou ve stejném čase jako jiné. Pokud se na vaší škole střídají týdny, zkontrolujte prosím tyto hodiny."</item>
+        <item quantity="many">"%1$d hodiny je ve stejném čase jako jiné. Pokud se na vaší škole střídají týdny, zkontrolujte prosím tyto hodiny."</item>
+        <item quantity="one">"%1$d hodina je ve stejném čase jako jiná. Pokud se na vaší škole střídají týdny, zkontrolujte prosím tyto hodiny."</item>
+        <item quantity="other">"%1$d hodin je ve stejném čase jako jiné. Pokud se na vaší škole střídají týdny, zkontrolujte prosím tyto hodiny."</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"Rozvrh uvádí, že platí od %1$s."</string>
     <string name="palette_classic_color_blue" formatted="false">"Modrá"</string>
     <string name="palette_classic_color_brown" formatted="false">"Hnědá"</string>
     <string name="palette_classic_color_cyan" formatted="false">"Azurová"</string>
@@ -1957,6 +1985,38 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Tato připomínka byla nastavena jako Prioritní, což tato verze Tabula nenabízí. Doručí se jako Standardní."</string>
     <string name="reminders_tier_title" formatted="false">"Jak přichází"</string>
+    <string name="rozklad_error_busy" formatted="false">"Server s rozvrhem univerzity je přetížený nebo se na něm právě pracuje. Nic se nezměnilo; zkuste to prosím později."</string>
+    <string name="rozklad_error_certificate" formatted="false">"Bezpečnostní certifikát serveru s rozvrhem vypršel nebo není důvěryhodný, proto se Tabula nepřipojila. Zkuste to prosím později."</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"Vaše skupina už na serveru univerzity není. Nic se nezměnilo; vyberte si skupinu znovu."</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"Univerzita teď uvádí vaši skupinu pod jiným názvem. Nic se nezměnilo; zkontrolujte název a vyberte si skupinu znovu."</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"Toto není adresa serveru s rozvrhem. Zkontrolujte adresu stránky s rozvrhem vaší univerzity a zadejte ji znovu."</string>
+    <string name="rozklad_error_moved" formatted="false">"Tato adresa vede na jiný server nebo stránku. Zkontrolujte adresu rozvrhu vaší univerzity a zkuste to znovu."</string>
+    <string name="rozklad_error_notPublished" formatted="false">"Tento server nezpřístupňuje rozvrh aplikacím. Zkontrolujte adresu, nebo rozvrh importujte z fotky či ze souboru kalendáře."</string>
+    <string name="rozklad_error_notReady" formatted="false">"Univerzita tento rozvrh ještě nezveřejnila. Nic se nezměnilo; zkuste to prosím později."</string>
+    <string name="rozklad_error_notSecure" formatted="false">"Adresa rozvrhu univerzity není zabezpečená (chybí https), proto ji Tabula nečte. Rozvrh místo toho importujte z fotky nebo ze souboru kalendáře."</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"Odpověď serveru je příliš velká na přečtení. Nic se nezměnilo; rozvrh místo toho importujte z fotky nebo ze souboru kalendáře."</string>
+    <string name="rozklad_error_unreachable" formatted="false">"Server s rozvrhem univerzity neodpověděl. Zkontrolujte připojení a zkuste to později."</string>
+    <string name="rozklad_error_unreadable" formatted="false">"Odpověď serveru se nepodařilo přečíst. Nic se nezměnilo; zkuste to později. Pokud se to opakuje, zkontrolujte adresu."</string>
+    <string name="rozklad_notAffiliated" formatted="false">"Tabula nijak nesouvisí se společností Politek-SOFT (PS-Rozklad)."</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="few">"%1$d hodiny nemají v rozvrhu univerzity čas; zobrazují se v čase stejné hodiny v ten den."</item>
+        <item quantity="many">"%1$d hodiny nemá v rozvrhu univerzity čas; zobrazuje se v čase stejné hodiny v ten den."</item>
+        <item quantity="one">"%1$d hodina nemá v rozvrhu univerzity čas; zobrazuje se v čase stejné hodiny v ten den."</item>
+        <item quantity="other">"%1$d hodin nemá v rozvrhu univerzity čas; zobrazují se v čase stejné hodiny v ten den."</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="few">"%1$d hodiny se nepodařilo přečíst, a proto byly vynechány."</item>
+        <item quantity="many">"%1$d hodiny se nepodařilo přečíst, a proto byly vynechány."</item>
+        <item quantity="one">"%1$d hodinu se nepodařilo přečíst, a proto byla vynechána."</item>
+        <item quantity="other">"%1$d hodin se nepodařilo přečíst, a proto byly vynechány."</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="few">"%1$d hodiny nemají v rozvrhu univerzity čas, a proto se nezobrazují."</item>
+        <item quantity="many">"%1$d hodiny nemá v rozvrhu univerzity čas, a proto se nezobrazuje."</item>
+        <item quantity="one">"%1$d hodina nemá v rozvrhu univerzity čas, a proto se nezobrazuje."</item>
+        <item quantity="other">"%1$d hodin nemá v rozvrhu univerzity čas, a proto se nezobrazuje."</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"V tomto období nejsou žádné hodiny. Tabula to zkontroluje znovu při další aktualizaci."</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Skryje tento pruh a ponechá ukázková data."</string>
     <string name="sample_banner_remove" formatted="false">"Odstranit"</string>
     <string name="sample_banner_title" formatted="false">"Toto jsou ukázková data"</string>

@@ -1693,6 +1693,34 @@
     <string name="onboarding_week_title" formatted="false">"Ваш тиждень"</string>
     <string name="onboarding_week_weekA" formatted="false">"Тиждень A"</string>
     <string name="onboarding_week_weekB" formatted="false">"Тиждень B"</string>
+    <string name="optivum_error_certificate" formatted="false">"Сертифікат безпеки вебсайту школи прострочений або ненадійний, тому Tabula не може безпечно прочитати розклад. Спробуйте пізніше або імпортуйте розклад із фото чи файлу календаря."</string>
+    <string name="optivum_error_classNotFound" formatted="false">"Вашого класу вже немає в розкладі школи, або два класи мають таку саму назву. Виберіть клас ще раз; нічого не змінено."</string>
+    <string name="optivum_error_empty" formatted="false">"У розкладі школи зараз немає уроків, часто між двома версіями розкладу. Спробуйте пізніше; ваші уроки залишаються без змін."</string>
+    <string name="optivum_error_groupsChanged" formatted="false">"Вибраної вами групи вже немає в розкладі школи. Виберіть групи ще раз; нічого не змінено."</string>
+    <string name="optivum_error_invalidAddress" formatted="false">"Це не вебадреса, яку Tabula може прочитати. Скопіюйте адресу сторінки з розкладом вашої школи (часто вона закінчується на /plan/ або index.html) і спробуйте ще раз."</string>
+    <string name="optivum_error_moved" formatted="false">"Ця адреса тепер переспрямовує Tabula не на розклад школи. Відкрийте розклад школи в браузері й скопіюйте його поточну адресу."</string>
+    <string name="optivum_error_notOptivum" formatted="false">"Ця сторінка не є розкладом, створеним в Optivum. Перевірте, чи це адреса самого розкладу, або імпортуйте розклад із фото чи файлу календаря."</string>
+    <string name="optivum_error_notPublished" formatted="false">"За цією адресою не знайдено розкладу класів. Перевірте адресу розкладу вашої школи або імпортуйте розклад із фото чи файлу календаря."</string>
+    <string name="optivum_error_notSecure" formatted="false">"Цей розклад доступний лише через http, який не є захищеним, тому Tabula його не читає. Попросіть у школи адресу https або імпортуйте розклад із фото чи файлу календаря."</string>
+    <string name="optivum_error_refused" formatted="false">"Вебсайт школи відхилив запит. Якщо розклад відкривається в браузері, краще імпортуйте його з фото чи файлу календаря."</string>
+    <string name="optivum_error_tooLarge" formatted="false">"Розклад школи більший, ніж Tabula може прочитати. Натомість можна імпортувати розклад із фото або файлу календаря."</string>
+    <string name="optivum_error_unreachable" formatted="false">"Вебсайт школи зараз недоступний. Перевірте з’єднання і спробуйте пізніше."</string>
+    <string name="optivum_error_unreadable" formatted="false">"Не вдалося прочитати розклад школи; можливо, змінилася його структура. Нічого не змінено. Натомість можна імпортувати розклад із фото або файлу календаря."</string>
+    <string name="optivum_notAffiliated" formatted="false">"Tabula не пов’язана з VULCAN, розробником Optivum."</string>
+    <string name="optivum_preview_generated" formatted="false">"Школа створила цей розклад %1$s."</string>
+    <plurals name="optivum_preview_leftOut">
+        <item quantity="few">"%1$d уроки не вдалося розмістити, тому їх пропущено."</item>
+        <item quantity="many">"%1$d уроків не вдалося розмістити, тому їх пропущено."</item>
+        <item quantity="one">"%1$d урок не вдалося розмістити, тому його пропущено."</item>
+        <item quantity="other">"%1$d уроку не вдалося розмістити, тому їх пропущено."</item>
+    </plurals>
+    <plurals name="optivum_preview_sharedPeriod">
+        <item quantity="few">"%1$d уроки збігаються за часом з іншими. Якщо у вашій школі тижні чергуються, перевірте ці уроки."</item>
+        <item quantity="many">"%1$d уроків збігаються за часом з іншими. Якщо у вашій школі тижні чергуються, перевірте ці уроки."</item>
+        <item quantity="one">"%1$d урок збігається за часом з іншим. Якщо у вашій школі тижні чергуються, перевірте ці уроки."</item>
+        <item quantity="other">"%1$d уроку збігаються за часом з іншими. Якщо у вашій школі тижні чергуються, перевірте ці уроки."</item>
+    </plurals>
+    <string name="optivum_preview_validFrom" formatted="false">"У розкладі зазначено, що він чинний з %1$s."</string>
     <string name="palette_classic_color_blue" formatted="false">"Синій"</string>
     <string name="palette_classic_color_brown" formatted="false">"Коричневий"</string>
     <string name="palette_classic_color_cyan" formatted="false">"Блакитний"</string>
@@ -1957,6 +1985,38 @@
     </plurals>
     <string name="reminders_tier_timeSensitive_unavailable" formatted="false">"Це нагадування налаштовано як Пріоритетне, чого ця версія Tabula не підтримує. Воно надійде як Стандартне."</string>
     <string name="reminders_tier_title" formatted="false">"Як надходить"</string>
+    <string name="rozklad_error_busy" formatted="false">"Сервер розкладу університету перевантажений або на технічному обслуговуванні. Нічого не змінено; спробуйте пізніше."</string>
+    <string name="rozklad_error_certificate" formatted="false">"Сертифікат безпеки сервера з розкладом прострочений або ненадійний, тому з’єднання не встановлено. Спробуйте пізніше."</string>
+    <string name="rozklad_error_groupNotFound" formatted="false">"Вашої групи більше немає на сервері університету. Нічого не змінено; виберіть групу ще раз."</string>
+    <string name="rozklad_error_groupRenamed" formatted="false">"Ваша група тепер має іншу назву на сервері університету. Нічого не змінено; перевірте назву і виберіть групу ще раз."</string>
+    <string name="rozklad_error_invalidAddress" formatted="false">"Це не адреса сервера з розкладом. Перевірте адресу сторінки розкладу вашого університету і введіть її ще раз."</string>
+    <string name="rozklad_error_moved" formatted="false">"Ця адреса веде на інший сервер або сторінку. Перевірте адресу розкладу вашого університету і спробуйте ще раз."</string>
+    <string name="rozklad_error_notPublished" formatted="false">"Цей сервер не надає розклад застосункам. Перевірте адресу або імпортуйте розклад із фото чи файлу календаря."</string>
+    <string name="rozklad_error_notReady" formatted="false">"Університет ще не оприлюднив цей розклад. Нічого не змінено; спробуйте пізніше."</string>
+    <string name="rozklad_error_notSecure" formatted="false">"Адреса розкладу університету не захищена (немає https), тому Tabula її не читає. Натомість імпортуйте розклад із фото або файлу календаря."</string>
+    <string name="rozklad_error_tooLarge" formatted="false">"Відповідь сервера завелика, щоб її прочитати. Нічого не змінено; натомість імпортуйте розклад із фото або файлу календаря."</string>
+    <string name="rozklad_error_unreachable" formatted="false">"Сервер розкладу університету не відповів. Перевірте з’єднання і спробуйте пізніше."</string>
+    <string name="rozklad_error_unreadable" formatted="false">"Не вдалося прочитати відповідь сервера. Нічого не змінено; спробуйте пізніше. Якщо це повторюється, перевірте адресу."</string>
+    <string name="rozklad_notAffiliated" formatted="false">"Tabula не пов’язана з ПП «Політек-СОФТ» (ПС-Розклад)."</string>
+    <plurals name="rozklad_notice_borrowedTimes">
+        <item quantity="few">"%1$d заняття не мають часу в розкладі університету; їх показано в час тієї самої пари цього дня."</item>
+        <item quantity="many">"%1$d занять не мають часу в розкладі університету; їх показано в час тієї самої пари цього дня."</item>
+        <item quantity="one">"%1$d заняття не має часу в розкладі університету; його показано в час тієї самої пари цього дня."</item>
+        <item quantity="other">"%1$d заняття не мають часу в розкладі університету; їх показано в час тієї самої пари цього дня."</item>
+    </plurals>
+    <plurals name="rozklad_notice_leftOut">
+        <item quantity="few">"%1$d заняття не вдалося прочитати, тому їх пропущено."</item>
+        <item quantity="many">"%1$d занять не вдалося прочитати, тому їх пропущено."</item>
+        <item quantity="one">"%1$d заняття не вдалося прочитати, тому його пропущено."</item>
+        <item quantity="other">"%1$d заняття не вдалося прочитати, тому їх пропущено."</item>
+    </plurals>
+    <plurals name="rozklad_notice_noTime">
+        <item quantity="few">"%1$d заняття не мають часу в розкладі університету, тому їх не показано."</item>
+        <item quantity="many">"%1$d занять не мають часу в розкладі університету, тому їх не показано."</item>
+        <item quantity="one">"%1$d заняття не має часу в розкладі університету, тому його не показано."</item>
+        <item quantity="other">"%1$d заняття не мають часу в розкладі університету, тому їх не показано."</item>
+    </plurals>
+    <string name="rozklad_status_noLessons" formatted="false">"У цей період занять немає. Tabula перевірить ще раз під час наступного оновлення."</string>
     <string name="sample_banner_dismiss_hint" formatted="false">"Приховує цей банер і залишає зразкові дані."</string>
     <string name="sample_banner_remove" formatted="false">"Видалити"</string>
     <string name="sample_banner_title" formatted="false">"Це зразкові дані"</string>
