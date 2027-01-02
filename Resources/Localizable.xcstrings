@@ -19573,6 +19573,258 @@
         }
       }
     },
+    "calendarLink.guide.uz.step1" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Plan zajęć UZ (University of Zielona Góra).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete plan.uz.zgora.pl, zvolte „Plan grup“ a najděte svou skupinu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne plan.uz.zgora.pl, wähle „Plan grup“ und suche deine Gruppe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open plan.uz.zgora.pl, choose “Plan grup” and find your group."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez plan.uz.zgora.pl, choisissez « Plan grup » et trouvez votre groupe."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a plan.uz.zgora.pl oldalt, válaszd a „Plan grup” részt, és keresd meg a csoportodat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "plan.uz.zgora.pl を開き、「Plan grup」を選んで自分のグループを探します。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz plan.uz.zgora.pl, wybierz „Plan grup” i znajdź swoją grupę."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide plan.uz.zgora.pl, alege „Plan grup” și găsește-ți grupa."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte plan.uz.zgora.pl, vyberte „Plan grup“ a nájdite svoju skupinu."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите plan.uz.zgora.pl, изаберите „Plan grup” и пронађите своју групу."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite plan.uz.zgora.pl, izaberite „Plan grup” i pronađite svoju grupu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте plan.uz.zgora.pl, виберіть «Plan grup» і знайдіть свою групу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开 plan.uz.zgora.pl，选择“Plan grup”，找到你的小组。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.uz.step2" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Plan zajęć UZ (University of Zielona Góra).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otevřete rozvrh své skupiny a klepněte na „Pobierz dane“."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffne den Plan deiner Gruppe und tippe auf „Pobierz dane“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open your group's timetable and tap “Pobierz dane”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrez le planning de votre groupe et touchez « Pobierz dane »."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nyisd meg a csoportod órarendjét, és koppints a „Pobierz dane” gombra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "グループの時間割を開き、「Pobierz dane」をタップします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otwórz plan swojej grupy i stuknij „Pobierz dane”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deschide orarul grupei tale și atinge „Pobierz dane”."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorte rozvrh svojej skupiny a ťuknite na „Pobierz dane“."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Отворите распоред своје групе и додирните „Pobierz dane”."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otvorite raspored svoje grupe i dodirnite „Pobierz dane”."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Відкрийте розклад своєї групи й торкніться «Pobierz dane»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开你所在小组的课表，轻点“Pobierz dane”。"
+          }
+        }
+      }
+    },
+    "calendarLink.guide.uz.step3" : {
+      "comment" : "Find your university (calendar links): step of the menu path in that university system; text in quotes is the system's own menu name, keep it as written. Plan zajęć UZ (University of Zielona Góra).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedle „Google (ICS)“ klepněte na ikonu kopírování."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tippe neben „Google (ICS)“ auf das Symbol zum Kopieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next to “Google (ICS)” tap the copy icon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À côté de « Google (ICS) », touchez l’icône de copie."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A „Google (ICS)” mellett koppints a másolás ikonra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「Google (ICS)」の横にあるコピーのアイコンをタップします。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Obok „Google (ICS)” stuknij ikonę kopiowania."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lângă „Google (ICS)” atinge pictograma de copiere."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedľa „Google (ICS)“ ťuknite na ikonu kopírovania."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поред „Google (ICS)” додирните икону за копирање."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pored „Google (ICS)” dodirnite ikonu za kopiranje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поруч із «Google (ICS)» торкніться значка копіювання."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在“Google (ICS)”旁边，轻点复制图标。"
+          }
+        }
+      }
+    },
     "calendarLink.keep.footer" : {
       "comment" : "Calendar link preview: footer under the Keep Up to Date switch (the app also runs on iPad: say device).",
       "extractionState" : "manual",
