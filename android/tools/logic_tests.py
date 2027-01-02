@@ -95,6 +95,11 @@ MERGED = {
  "EduPageSiteLookupTests": {"EduPageSiteLookupTests.homePageRedirectsStayOnTheSite": "homePageRedirects", "EduPageSiteLookupTests.hostilePagesAreBounded": "hostilePagesAreFastAndBounded", "EduPageSiteLookupTests.fromTheHomePage": "unconfirmedNameIsMarked"},
  "CreditsConnectionTests": {"OwnTimetableConnectionTests.creditsOnlySubjectComesBackOnConnectingAgain": "comesBackOnConnectingAgain"},
 }
+# What the mapping above does not say by itself: "Swift test": text after its target.
+NOTES = {
+ "EduPageReviewTests.dnsFailureOnRefreshIsUnreachable": "the refresh half only; while connecting, a name that does not resolve is `Unreachable` here and `schoolNotFound` on iOS (PORTING.md, covered by `EduPageClientTests.sizeTimeAndStatusFailures`)",
+ "EduPageSiteLookupTests.unconfirmedNameIsMarked": "the confirmed name in `guessConfirmedByTheRedirect`, the connect step in `connectingASchoolWithItsOwnWebsite`",
+}
 NOT_APPLICABLE = {
  "StrandedStoreMigrationTests": "moves an old store into the iOS App Group; Android has one store",
  "ScreenRouteTests": "tests dead iOS code (`ScreenRoute`)",
@@ -137,7 +142,7 @@ def main():
             test = f"{suite}.{case}"
             reason = NOT_APPLICABLE.get(test) or NOT_APPLICABLE.get(suite)
             if reason: kind, text = "not applicable", f"not applicable: {reason}"
-            elif test in merged: kind, text = "merged or renamed", f"in `{merged[test]}`"; used.add(test)
+            elif test in merged: kind, text = "merged or renamed", f"in `{merged[test]}`" + (f"; {NOTES[test]}" if test in NOTES else ""); used.add(test)
             elif case in names:
                 target = test if test in names[case] else names[case][0]
                 kind, text = "same name", f"`{target}`"
