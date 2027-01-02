@@ -178,7 +178,10 @@ private struct PageMaker {
             "TeacherFullname": pick(["Mgr. Jana Vzorová", "", "Ing. Petr Ukázka"]), "Room": pick(["U1", "", "U2"]), "RoomFullName": pick(["Učebna 1", ""]), "GroupsNames": pick(Self.groups),
             "CycleAbbreviations": (0..<3).compactMap { _ in chance(2) ? pick(cycles) : nil }, "Begin": time.0, "End": time.1, "HasChanged": chance(3), "InfoChangeCode": pick([2, 2, 2, 2, 1, 0, 3, 4, 5, -1]),
         ]
-        return all.filter { _ in !chance(40) }.mapValues { chance(60) ? NSNull() : $0 }
+        // In the order of the names: a dictionary's own order changes from run to run.
+        var kept: Object = [:]
+        for (name, value) in all.sorted(by: { $0.key < $1.key }) where !chance(40) { kept[name] = chance(60) ? NSNull() : value }
+        return kept
     }
 
     mutating func trio(today: LocalDate) -> [Data] {
