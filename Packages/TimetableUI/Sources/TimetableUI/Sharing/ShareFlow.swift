@@ -287,6 +287,17 @@ extension DatabaseMutation {
     /// stay deleted. A `replacing` timetable that no longer exists is an
     /// error (`MutationError.notFound`), never a silent add.
     /// `replacesDatabase` only when nothing is stored yet (first launch), so the model accepts it without a base.
+    /// A calendar result with exams and no lessons into the existing timetable `id` (STUDENT_TOOLS.md §4.1): the exams get that
+    /// timetable's subjects (`ICSImportResult.exams`), ones already there are skipped; nothing else changes. One mutation, so one
+    /// step. A deleted or missing timetable → `MutationError.notFound` (the model refuses a read-only store itself).
+    public static func addCalendarExams(_ exams: [ShareExam], to id: Timetable.ID) -> DatabaseMutation {
+        DatabaseMutation(label: "add calendar exams") { database, clock, now in
+            guard database.timetables.contains(where: { $0.id == id && !$0.isDeleted }) else { throw MutationError.notFound(.timetable, id.uuid) }
+            var ids = SystemIDGenerator()
+            database.exams += ICSImportResult.exams(exams, into: id, of: database, ids: &ids, clock: &clock, now: now).exams
+        }
+    }
+
     public static func importShared(_ payload: SharePayloadV1, replacing: Timetable.ID? = nil, profile: UserProfile? = nil,
                                     startsFromScratch: Bool = false) -> DatabaseMutation {
         DatabaseMutation(label: replacing == nil ? "import shared timetable" : "import shared timetable (replace)",

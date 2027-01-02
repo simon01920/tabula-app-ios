@@ -40,6 +40,10 @@ final class PhotoImportModel {
     var review: ImportReview?
     /// What a calendar file or link holds (STUDENT_TOOLS.md §4).
     private(set) var calendar: CalendarImport?
+    /// The student's choice per one-time event and the preview made from it; here, not in the preview view, so they survive
+    /// switching Keep Up to Date on and off (STUDENT_TOOLS.md §4.1).
+    var calendarChoices = CalendarSingleChoices(events: [])
+    var calendarPreview: CalendarImport.Preview?
     private(set) var usedAppleIntelligence = false
     /// Catalog key of a problem to show (the capture screen stays).
     var problemKey: String?
@@ -67,6 +71,8 @@ final class PhotoImportModel {
     init(calendar: CalendarImport) {
         stage = .calendar
         self.calendar = calendar
+        calendarChoices = CalendarSingleChoices(events: calendar.result.singles)
+        calendarPreview = calendar.suggested
     }
 
     /// The import's own pipeline; `knownSubjects` are the user's subject names (abbreviation questions).
@@ -127,6 +133,8 @@ final class PhotoImportModel {
             switch outcome {
             case .success(let read):
                 calendar = read
+                calendarChoices = CalendarSingleChoices(events: read.result.singles)
+                calendarPreview = read.suggested
                 stage = .calendar
             case .failure(let problem):
                 problemKey = problem.key

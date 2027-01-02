@@ -18,5 +18,6 @@ public enum ImportL10n {
         questionKeys + ImportField.allCases.map(\.l10nKey) + ImportConfidenceReason.allCases.map(\.l10nKey)
             + ImportNotice.allCases.map(\.l10nKey)
             + ICSImportError.allCases.map(\.l10nKey) + ICSLinkProblem.allCases.map(\.l10nKey) + ICSImportNotice.keys
+            + ICSSingleChoice.allCases.map(\.l10nKey)
     }
 }

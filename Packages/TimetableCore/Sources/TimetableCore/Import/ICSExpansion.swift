@@ -14,12 +14,20 @@ struct ICSExpansion {
     private var steps = 0
     private var zones: [String: CalendarContext?] = [:]
     private var titles: [String: (subject: String, type: LessonType?)] = [:]
+    /// Only the one-time import (`ICSImport`) looks for exams; school sync reads them itself.
+    private let findsExams: Bool
+    /// Occurrences whose SUMMARY or CATEGORIES suggests an exam: the first such event's kind and how many occurrences that event
+    /// itself has (a one-off exam at a weekly lesson's slot is 1; a weekly "Test Driven Development" is 13).
+    private(set) var examKinds: [ICSOccurrence: (kind: ExamKind, eventDates: Int)] = [:]
+    /// One-day, non-repeating all-day events that suggest an exam, in file order (not counted as all-day).
+    private(set) var examDays: [ICSSingleEvent] = []
 
     /// `titles`: subject and type already known for a SUMMARY text (school sync names its events itself).
     init(file: ICSFile, timeZone: TimeZone, period: LocalDateRange, languages: [String],
-         titles: [String: (subject: String, type: LessonType?)] = [:]) {
+         titles: [String: (subject: String, type: LessonType?)] = [:], findsExams: Bool = false) {
         self.file = file
         self.titles = titles
+        self.findsExams = findsExams
         target = CalendarContext(timeZone: timeZone, firstWeekday: .monday)
         self.period = period
         self.languages = languages
@@ -67,8 +75,13 @@ struct ICSExpansion {
             unreadable += 1
             return
         }
+        let exam = findsExams ? ICSSchoolText.suggestedExamKind(event.summary) ?? ICSSchoolText.suggestedExamKind(event.categories) : nil
         guard case let (first, zone)? = localStart(start) else {
-            allDay += 1
+            if case .day(let day) = start, let exam, let examDay = examDay(event, day: day, kind: exam) {
+                examDays.append(examDay)
+            } else {
+                allDay += 1
+            }
             return
         }
         let title = self.title(event.summary)
@@ -111,6 +124,7 @@ struct ICSExpansion {
 
         let room = ICSExpansion.clean(event.location)
         var crossesMidnight = false
+        var produced: Set<ICSOccurrence> = []
         for instance in instances where !excludedInstants.contains(instance.instant) {
             let from = target.local(from: instance.instant)
             let to = target.local(from: instance.instant.addingTimeInterval(TimeInterval(instance.length)))
@@ -122,11 +136,31 @@ struct ICSExpansion {
                 crossesMidnight = true
                 continue
             }
-            occurrences.insert(ICSOccurrence(date: from.date, start: from.time, end: to.time, subject: title.subject,
-                                             lessonType: title.type, room: room.isEmpty ? nil : room))
+            let occurrence = ICSOccurrence(date: from.date, start: from.time, end: to.time, subject: title.subject,
+                                           lessonType: title.type, room: room.isEmpty ? nil : room)
+            occurrences.insert(occurrence)
+            if exam != nil { produced.insert(occurrence) }
             guard occurrences.count <= ICSImport.maxOccurrences else { throw .tooLarge }
         }
+        if let exam {
+            for occurrence in produced where examKinds[occurrence] == nil { examKinds[occurrence] = (exam, produced.count) }
+        }
         if crossesMidnight { overMidnight += 1 }
+    }
+
+    /// An all-day event offered as an exam: one day (no end, an end the next day, or a duration of one day), no repetition, a
+    /// name, in the period. Anything else stays left out and counted.
+    private mutating func examDay(_ event: ICSEvent, day: LocalDate, kind: ExamKind) -> ICSSingleEvent? {
+        let isOneDay: Bool
+        switch event.end {
+        case nil: isOneDay = event.duration == nil || event.duration == 1440
+        case .day(let end)?: isOneDay = end == day.adding(days: 1)
+        default: isOneDay = false
+        }
+        let title = self.title(event.summary), room = ICSExpansion.clean(event.location)
+        guard isOneDay, event.rules.isEmpty, event.extra.isEmpty, !event.hasUnsupported, !title.subject.isEmpty, period.contains(day) else { return nil }
+        return ICSSingleEvent(date: day, subject: title.subject, lessonType: title.type, room: room.isEmpty ? nil : room, examKind: kind,
+                              suggestion: .exam)
     }
 
     /// Bounds the work for hostile files; a cancelled import stops here too (its result is not used).

@@ -41,9 +41,49 @@ struct CalendarImport: Sendable {
         let calendar: ICSSchoolCalendar
     }
 
+    /// Every event as a lesson (today's import): the name, and the preview when the file has no one-time events.
     let resolved: ResolvedShare
     let notices: [LocalizedText]
     var link: Link?
+    /// What was read, for the one-time events (STUDENT_TOOLS.md §4.1).
+    let result: ICSImportResult
+    let context: CalendarContext
+
+    /// The preview of the suggestions, worked out with the file (off the main actor).
+    var suggested: Preview
+
+    /// What one set of choices for the one-time events (`result.singles`) gives.
+    struct Preview: Sendable {
+        let choices: [ICSSingleChoice]
+        /// `nil` = the choices cannot be imported; `problemKey` says why.
+        let resolved: ResolvedShare?
+        let problemKey: String?
+        /// Of the chosen result, also when it cannot be imported.
+        let lessonCount: Int
+        let examCount: Int
+    }
+
+    /// Slow for big files (the summary resolves a scratch timetable): call it off the main actor (`preview(of:choices:)`).
+    func preview(choices: [ICSSingleChoice]) -> Preview {
+        let draft = result.draft(choices: choices)
+        func make(_ resolved: ResolvedShare?, _ key: String?) -> Preview {
+            Preview(choices: choices, resolved: resolved, problemKey: key, lessonCount: draft.lessons.count, examCount: draft.exams.count)
+        }
+        do {
+            let payload = try result.payload(choices: choices)
+            return make(payload == result.payload ? resolved
+                        : ResolvedShare(payload: payload, summary: try ShareImportSummary(payload: payload, context: context)), nil)
+        } catch let error as ICSImportError {
+            return make(nil, error.l10nKey)
+        } catch {
+            return make(nil, ICSImportError.damaged.l10nKey)
+        }
+    }
+
+    @concurrent
+    static func preview(of calendar: CalendarImport, choices: [ICSSingleChoice]) async -> Preview {
+        calendar.preview(choices: choices)
+    }
 
     /// Loads and reads `source`, off the main actor.
     @concurrent
@@ -73,9 +113,11 @@ struct CalendarImport: Sendable {
         let result = try ICSImport.result(from: data, timeZone: options.context.timeZone, today: options.today,
                                           languages: Bundle.main.preferredLocalizations, name: options.name,
                                           breakName: options.breakName)
-        return CalendarImport(resolved: ResolvedShare(payload: result.payload,
-                                                      summary: try ShareImportSummary(payload: result.payload, context: options.context)),
-                              notices: result.notices.map(\.text))
+        let resolved = ResolvedShare(payload: result.payload, summary: try ShareImportSummary(payload: result.payload, context: options.context))
+        var read = CalendarImport(resolved: resolved, notices: result.notices.map(\.text), result: result, context: options.context,
+                                  suggested: Preview(choices: [], resolved: resolved, problemKey: nil, lessonCount: 0, examCount: 0))
+        read.suggested = read.preview(choices: result.suggestedChoices)
+        return read
     }
 
     /// A file picked in Files: one byte over the limit is enough to be refused as too large.

@@ -20,12 +20,13 @@ struct HolidayLookupRouteView: View {
     }
 }
 
-/// `import.calendar-preview`: the fixture calendar as if it had been picked in Files.
+/// `import.calendar-preview`, `import.calendar-exams`: a fixture calendar as if it had been picked in Files.
 struct CalendarPreviewRouteView: View {
+    var fixture = StudentToolsFixtures.calendar
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        if model.database != nil, let calendar = try? CalendarImport.parse(Data(StudentToolsFixtures.calendar.utf8), options: .init(model: model)) {
+        if model.database != nil, let calendar = try? CalendarImport.parse(Data(fixture.utf8), options: .init(model: model)) {
             PhotoImportView(flow: PhotoImportModel(calendar: calendar))
         }
     }
@@ -87,6 +88,46 @@ enum StudentToolsFixtures {
     END:VEVENT
     END:VCALENDAR
     """
+
+    /// Invented events: the semester above (weekly lessons), two exams by name, a "zápočet", a one-off lecture, an exam day
+    /// without a time, and the all-day holiday that stays left out (STUDENT_TOOLS.md §4.1).
+    static let examCalendar = calendar.replacingOccurrences(of: "END:VCALENDAR", with: """
+    BEGIN:VEVENT
+    UID:6
+    SUMMARY:Guest Lecture: Quantum Computing
+    LOCATION:Aula
+    DTSTART;TZID=Europe/Bratislava:20261119T160000
+    DTEND;TZID=Europe/Bratislava:20261119T173000
+    END:VEVENT
+    BEGIN:VEVENT
+    UID:7
+    SUMMARY:Zápočet – Programming
+    LOCATION:PC 1
+    DTSTART;TZID=Europe/Bratislava:20261215T130000
+    DTEND;TZID=Europe/Bratislava:20261215T144000
+    END:VEVENT
+    BEGIN:VEVENT
+    UID:8
+    SUMMARY:Linear Algebra – Exam
+    LOCATION:A204
+    DTSTART;TZID=Europe/Bratislava:20270112T090000
+    DTEND;TZID=Europe/Bratislava:20270112T110000
+    END:VEVENT
+    BEGIN:VEVENT
+    UID:9
+    SUMMARY:Physics
+    CATEGORIES:Exam
+    LOCATION:Aula
+    DTSTART;TZID=Europe/Bratislava:20270119T090000
+    DTEND;TZID=Europe/Bratislava:20270119T120000
+    END:VEVENT
+    BEGIN:VEVENT
+    UID:10
+    SUMMARY:Oral Exam Programming
+    DTSTART;VALUE=DATE:20270126
+    END:VEVENT
+    END:VCALENDAR
+    """)
 
     private static let regions = """
     [
