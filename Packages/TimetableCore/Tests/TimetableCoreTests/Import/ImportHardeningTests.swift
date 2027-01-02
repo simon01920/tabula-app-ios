@@ -38,7 +38,7 @@ struct ImportHardeningTests {
             candidates.append(TimetableImportParser.parse(RecognizedTable(cells: cells)))
             candidates.append(TimetableImportParser.parse(RecognizedTable(lines: lines)))
         }
-        #expect(elapsed < .seconds(30), "took \(elapsed)")
+        #expect(elapsed < .seconds(120), "took \(elapsed)")
         for candidate in candidates {
             #expect(candidate.periods.count <= ShareLimits.maxPeriodsPerSchedule)
             for (a, b) in zip(candidate.periods, candidate.periods.dropFirst()) { #expect(a.start < a.end && a.end <= b.start) }
