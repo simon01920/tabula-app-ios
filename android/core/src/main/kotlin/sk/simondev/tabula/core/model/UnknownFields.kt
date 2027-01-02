@@ -38,7 +38,7 @@ object EntityFieldCatalog {
             EntityType.bellSchedule -> setOf("timetableID", "name", "periods")
             EntityType.lesson -> setOf(
                 "timetableID", "subjectID", "occurrence", "slot", "validity", "room", "building", "teacher", "lessonType",
-                "notes", "bringList",
+                "notes", "bringList", "link",
             )
             EntityType.term -> setOf("timetableID", "name", "range")
             EntityType.calendarBreak -> setOf("timetableID", "name", "range", "kind")

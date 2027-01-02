@@ -433,6 +433,8 @@ private class Validator(private val db: TabulaDatabase) {
             lesson.occurrence.cycleWeeks?.let { checkCycleWeeks(it, timetable, me) }
         }
         checkSlot(lesson.slot, timetable, me, "slot")
+        // Never shown or opened when it fails; a warning, so a damaged link never blocks anything.
+        if (lesson.link != null && OnlineLessonLink.validated(lesson.link) == null) add(warning, Code.invalidValue, me, "link")
         when (val validity = lesson.validity) {
             LessonValidity.Always -> {}
             is LessonValidity.Terms -> {

@@ -692,11 +692,15 @@ object SchoolSyncPlanner {
                     if (subjectID !in live || slot == null || validity == null) null else Lesson(
                         lessonID(item.externalID, revive = true, stored, force = item.externalID in gapped.external), created, timetableID, subjectID,
                         LessonOccurrenceRule(DayKey.Weekday(item.weekday), item.cycleWeeks), slot, validity, item.room, item.building,
-                        item.teacher, item.lessonType,
+                        item.teacher, item.lessonType, link = OnlineLessonLink.validated(item.link),
                     )
                 },
                 update = { old, new, lesson ->
                     val newSlot = slot(new)
+                    // As room and teacher, compared as validated (an invalid link from a connector counts as none), except that a link the
+                    // school took away stays when it is no longer the school's last one (the student set it).
+                    val link = OnlineLessonLink.validated(new.link)
+                    val had = OnlineLessonLink.validated(old?.link)
                     Lesson(
                         lesson.id, lesson.meta, lesson.timetableID,
                         if (old?.subjectID != new.subjectID) id("subject", new.subjectID) else lesson.subjectID,
@@ -712,6 +716,7 @@ object SchoolSyncPlanner {
                         if (old == null || old.teacher != new.teacher) new.teacher else lesson.teacher,
                         if (old == null || old.lessonType != new.lessonType) new.lessonType else lesson.lessonType,
                         lesson.notes, lesson.bringList,
+                        if (old == null || had != link && (link != null || lesson.link == had)) link else lesson.link,
                     )
                 },
                 resolve = { external, revive -> lessonID(external, revive, stored, force = external in gapped.external) },

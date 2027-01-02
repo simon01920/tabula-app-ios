@@ -111,6 +111,12 @@ class LessonDraftTests {
     @Test fun roundTripOfUnchangedDraftEqualsTheLesson() =
         open().makeLesson(timetable) shouldBe anyLesson.copy(bringList = EditorText.cleanedList(anyLesson.bringList))
 
+    /** The school's online link has no row in the editor; saving keeps it. */
+    @Test fun savingKeepsTheSchoolsLink() {
+        val link = "https://meet.example/j/123"
+        open(anyLesson.copy(link = link)).copy(room = "301").makeLesson(timetable)!!.link shouldBe link
+    }
+
     /** The display setting shapes summaries only: a hidden field is still edited, and an untouched one keeps its value. */
     @Test fun fieldsHiddenInSummariesAreStillEdited() {
         val hidden = timetable.copy(fieldVisibility = visible("room"))

@@ -297,11 +297,13 @@ data class SchoolLesson(
     val lessonType: LessonType? = null,
     /** Which part of the class it is for (e.g. sorted group names); not stored, only used to find a lesson that merely moved. */
     val groups: String? = null,
+    /** The school's online-lesson link (ПС-Розклад); the planner stores it only through `OnlineLessonLink.validated`. Not part of any ID. */
+    val link: String? = null,
 ) : JSONEncodable {
     override fun toJSON() = jsonObject(
         "externalID" to externalID, "subjectID" to subjectID, "weekday" to weekday, "cycleWeeks" to cycleWeeks, "periodID" to periodID,
         "span" to span, "start" to start, "end" to end, "validity" to validity, "room" to room, "building" to building, "teacher" to teacher,
-        "lessonType" to lessonType, "groups" to groups,
+        "lessonType" to lessonType, "groups" to groups, "link" to link,
     )
 
     companion object : JSONDecodable<SchoolLesson> {
@@ -310,7 +312,7 @@ data class SchoolLesson(
             json.opt("cycleWeeks", Decode.set(Decode.int)), json.opt("periodID", Decode.string), json.need("span", Decode.int),
             json.opt("start", LocalTime), json.opt("end", LocalTime), json.opt("validity", LocalDateRange), json.opt("room", Decode.string),
             json.opt("building", Decode.string), json.opt("teacher", Decode.string), json.opt("lessonType", LessonType),
-            json.opt("groups", Decode.string),
+            json.opt("groups", Decode.string), json.opt("link", Decode.string),
         )
     }
 }

@@ -25,6 +25,13 @@ data class Lesson(
     val notes: String? = null,
     /** Items to bring (feeds the "pack tonight" reminder), in the user's order. */
     val bringList: List<String> = emptyList(),
+    /**
+     * The online-lesson link a school connection gave (ПС-Розклад), never the student's note. The sync writes only what
+     * [OnlineLessonLink.validated] accepts; a stored value is kept as decoded (store, Drive, backup: nothing another version wrote is
+     * dropped) and checked where it is read: open it only through [OnlineLessonLink.validated]. Never in share payloads, widgets, the
+     * watch or notifications.
+     */
+    val link: String? = null,
 ) : SyncEntity {
     override val entityType get() = EntityType.lesson
     override fun withMeta(meta: EntityMeta) = copy(meta = meta)
@@ -32,7 +39,7 @@ data class Lesson(
     override fun toJSON() = jsonObject(
         "id" to id, "meta" to meta, "timetableID" to timetableID, "subjectID" to subjectID, "occurrence" to occurrence,
         "slot" to slot, "validity" to validity, "room" to room, "building" to building, "teacher" to teacher,
-        "lessonType" to lessonType, "notes" to notes, "bringList" to bringList,
+        "lessonType" to lessonType, "notes" to notes, "bringList" to bringList, "link" to link,
     )
 
     companion object : SyncEntityType<Lesson> {
@@ -51,6 +58,7 @@ data class Lesson(
             lessonType = json.opt("lessonType", LessonType),
             notes = json.opt("notes", Decode.string),
             bringList = json.need("bringList", Decode.list(Decode.string)),
+            link = json.opt("link", Decode.string),
         )
     }
 }
@@ -163,4 +171,40 @@ data class CalendarBreak(
             json.need("name", Decode.string), json.need("range", LocalDateRange), json.need("kind", BreakKind),
         )
     }
+}
+
+/**
+ * The check of `Lesson.link` and `SchoolLesson.link` (DOMAIN_MODEL §3.5), by its own rule so both apps agree: printable ASCII without a
+ * backslash, at most [maxBytes] bytes, `https://` (any case, kept as written), then an authority up to the first `/`, `?`, `#` or the end that
+ * is `host`, `host:port` or `[ipv6]` with an optional port (1–5 digits). A host has only `A–Z a–z 0–9 . -`, 1…253 bytes, no empty label, no
+ * label that starts or ends with a hyphen (so no `@`, `%` or user info; punycode `xn--` passes, raw IDN does not).
+ */
+object OnlineLessonLink {
+    const val maxBytes = 500
+
+    /** [text] unchanged when it passes, else null (never repaired). */
+    fun validated(text: String?): String? = text?.takeIf { hostOf(it) != null }
+
+    /** The host to show instead of the whole link, lower-cased ("meet.example", "[2001:db8::1]"), from the same parse. */
+    fun host(text: String?): String? = text?.let(::hostOf)
+
+    private fun hostOf(text: String): String? {
+        if (text.length !in 1..maxBytes || !text.all { it in '!'..'~' && it != '\\' } || !text.startsWith("https://", ignoreCase = true)) return null
+        val authority = text.drop(8).takeWhile { it !in "/?#" }
+        val end = if (authority.startsWith('[')) authority.indexOf(']') + 1 else authority.indexOf(':').let { if (it < 0) authority.length else it }
+        val host = authority.take(end)
+        val port = authority.drop(end)
+        val isHost = if (authority.startsWith('[')) {
+            val inner = host.drop(1).dropLast(1)
+            inner.length in 2..45 && ':' in inner && inner.all { isHex(it) || it == ':' || it == '.' }
+        } else {
+            host.length in 1..253 && host.split('.').all { label ->
+                label.isNotEmpty() && !label.startsWith('-') && !label.endsWith('-') && label.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '-' }
+            }
+        }
+        val isPort = port.isEmpty() || port[0] == ':' && port.length in 2..6 && port.drop(1).all { it in '0'..'9' }
+        return if (isHost && isPort) host.lowercase() else null
+    }
+
+    private fun isHex(c: Char) = c in '0'..'9' || c in 'a'..'f' || c in 'A'..'F'
 }
