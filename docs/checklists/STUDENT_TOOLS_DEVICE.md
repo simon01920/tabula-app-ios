@@ -76,6 +76,38 @@ per-app language (Slovak; German for long strings; Japanese for CJK).
 - [ ] C8 Onboarding: importing a calendar finishes onboarding on the Timetable tab.
 - [ ] C9 AX5, German, Japanese, VoiceOver ("Web Address" is read as the field's name), dark mode.
 
+### One-time events in the preview (STUDENT_TOOLS.md §4.1; route `import.calendar-exams@university`, also `@sk`)
+- [ ] E1 Route: the section "One-Time Events" is under the summary: the guest lecture (Single Lesson), "Zápočet – Programming",
+      "Linear Algebra – Exam", "Physics" (Exam, from its category) and "Oral Exam Programming" (Exam, "All Day"). "Rector's Day"
+      stays in "Before you import" as a left-out all-day event. The summary shows "4 exams".
+- [ ] E2 Change a row's menu: the summary's lesson and exam counts follow; Leave Out adds "… will be left out." The all-day row offers
+      only Exam and Leave Out. Choose for All has a group per suggestion and ticks each group's common choice; a group's choice
+      leaves the other group alone; Single Lesson for the exam group keeps the exam day an exam. A weekly course named "Test …"
+      (13 weeks) is listed as Single Lessons and the default import equals the old one.
+- [ ] E3 Add as New Timetable with the suggestions: Exams tab lists the four with subject (Programming, Linear Algebra, Physics,
+      Programming), date, time (none for the oral exam) and room; the guest lecture is a lesson on 19 Nov only; weekly lessons as before.
+- [ ] E4 Leave out everything in a file that has only exams (make one with two exam events): the Add button is off and the
+      "No lessons were found…" line shows; choosing one as Exam turns the button on and imports an empty timetable with the exam.
+- [ ] E5 A file without one-time events (the `import.calendar-preview` route): no section, the preview is as before.
+- [ ] E6 A real file with many one-time events (20+): the first 20 rows, then "Show All N"; scrolling stays smooth; bulk choice works.
+- [ ] E7 Long names (German, a 100-character course name): the name wraps, the menu stays on the right; at AX3 and larger the menu
+      moves under the name. Dark mode: secondary text readable. Japanese and Chinese: dates in the local format, no clipping.
+- [ ] E8 VoiceOver: each row is one element, read as "name, date · time", value = the choice; swipe up/down changes it (the all-day
+      row never becomes a lesson); the Actions rotor lists the three choices. "Choose for All" and "Show All" are buttons.
+- [ ] E9 A calendar link with Keep Up to Date on: the connect page as before (the link keeps its own automatic exam rule); off: the
+      section is shown like for a file.
+- [ ] E10 A file with only one-time events, all kept as exams: the only button is "Add Exams to “<active timetable>”", the
+      line says they go there; afterwards the Exams tab shows them with that timetable's subjects (Zápočet z fyziky → Fyzika),
+      lessons and other exams unchanged. The same file again: "N exams are already there", nothing doubled. On Free at the
+      timetable limit the button still works and no limit line shows. In onboarding (no timetable): Add as New as before. Leave out everything: the summary shows 0 lessons and 0 exams
+      (not the old counts), the reason line shows, both buttons are off.
+- [ ] E11 Switch Keep Up to Date on and off again (a calendar link): the choices made before are still there.
+- [ ] E12 Slovak: the summary says "4 skúšky", the same word as the menu's "Skúška" (also cs "zkoušky", pl "egzaminy", uk "іспити").
+- [ ] E13 AX3 and larger: Add as New Timetable and Replace are at the end of the list and scroll with it (also in the preview of a
+      shared timetable); the rows above can be reached. Default size: the buttons stay pinned at the bottom.
+- [ ] E14 A file with 1,000 one-time rows: changing a row does not freeze the screen; the buttons are off for a moment until the
+      summary has caught up.
+
 ## W. Add Homework outside the app (route `widgets.gallery-lock`)
 - [ ] W1 Lock Screen › Customize › widgets: "Add Homework" under Tabula, one round symbol. Tapping it (after unlocking) opens the
       new-task editor, also when Tabula was closed.

@@ -1000,8 +1000,11 @@ A.1–A.6 are Stage 1 (A.2 gained `validation.cycleWeekOutOfRange` and `validati
 | `import.calendar.notice.unknownTimeZone` | — | The calendar uses an unknown time zone, so its times were not converted. Check them. |
 | `import.calendar.notice.convertedTimeZone` | IANA zone | Times were converted from the time zone %@ to yours. Check them. |
 | `import.calendar.notice.onlyPeriod` | first date, last date | Only lessons from %1$@ to %2$@ were imported. |
+| `import.calendar.single.choice.exam` | — | Exam |
+| `import.calendar.single.choice.lesson` | — | Single Lesson |
+| `import.calendar.single.choice.leaveOut` | — | Leave Out |
 
-Total: 235 keys (A.1–A.6: 107 = 13 + 13 + 5 + 2 + 52 + 22 · A.7: 18 · A.8: 46 · A.9: 27 · A.10: 37).
+Total: 238 keys (A.1–A.6: 107 = 13 + 13 + 5 + 2 + 52 + 22 · A.7: 18 · A.8: 46 · A.9: 27 · A.10: 40).
 
 ---
 

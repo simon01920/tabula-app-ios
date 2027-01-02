@@ -77,6 +77,8 @@ export.preview@secondary
 import.capture@secondary
 import.calendar-link@secondary
 import.calendar-preview@university
+import.calendar-exams@university
+import.calendar-exams@university@sk
 import.processing@secondary
 import.review@secondary
 import.review-questions@secondary

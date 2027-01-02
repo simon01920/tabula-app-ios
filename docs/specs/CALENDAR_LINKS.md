@@ -69,6 +69,8 @@ file, so **every feed is treated as a window**, the safe choice:
   database only when there is no saved snapshot (reinstall, second phone), so lessons already there are recognised, not doubled; the planner gets the result's `plannerPrevious`.
 - After the last date in the file nothing is deleted either (a feed that ends early, holidays at the end).
 - Inside the window the planner's normal three-way merge runs: what the university removed goes, what the user changed stays.
+- Exams come by the automatic rule of `ICSEventInfo.standard` (an `examKind` word in SUMMARY or CATEGORIES); unlike the one-time
+  import (STUDENT_TOOLS.md §4.1), where the student picks Exam / Single Lesson / Leave Out per one-time event, nothing is asked here.
 - A feed without exams leaves the exams part `nil` (not read), so it never deletes exams or trips the suspicious check; the same for
   lessons in a file with only exams.
 - An empty file, or one without any lesson or exam, changes nothing (the previous snapshot stays). Fewer than half of the last lessons:

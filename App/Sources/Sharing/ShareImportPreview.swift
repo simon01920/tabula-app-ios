@@ -18,16 +18,47 @@ struct ShareImportPreview: View {
     var notices: [LocalizedText] = []
     /// A calendar link's "Keep Up to Date" switch (CALENDAR_LINKS.md §2); `nil` = not offered.
     var keepUpToDate: Binding<Bool>? = nil
+    /// A calendar file's one-time events (STUDENT_TOOLS.md §4.1); `nil` = none, no section.
+    var singles: Binding<CalendarSingleChoices>? = nil
+    /// The chosen result's counts for a calendar file (also when it cannot be imported); `nil` = the summary's.
+    var calendarCounts: CalendarCounts? = nil
+    /// Catalog key of why the current choices cannot be imported (the buttons are off); `nil` = they can.
+    var blockedKey: String? = nil
+    /// The preview of the latest choices is still being worked out: the buttons wait.
+    var isUpdating = false
     let profile: UserProfile?
     /// Called after a successful import (`true`) — the caller closes the sheet.
     let onFinish: (Bool) -> Void
 
+    struct CalendarCounts {
+        let lessons: Int
+        let exams: Int
+    }
+
     @Environment(AppModel.self) private var model
+    @Environment(AppNavigation.self) private var navigation: AppNavigation?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var confirmingReplace = false
     @State private var problemKey: String?
     @State private var isImporting = false
 
     private var summary: ShareImportSummary { resolved.summary }
+    private var lessonCount: Int { calendarCounts?.lessons ?? summary.lessonCount }
+    private var examCount: Int { calendarCounts?.exams ?? (summary.includesTasks ? summary.examCount : 0) }
+    /// A calendar result with exams and no lessons goes into the active timetable, not into an empty new one (§4.1).
+    private var examsTarget: Timetable? {
+        guard calendarCounts != nil, let target = replaceTarget,
+              case .examsInto = CalendarImportDestination(lessonCount: lessonCount, examCount: examCount, activeTimetable: target.id) else { return nil }
+        return target
+    }
+
+    /// Exams of the result that `examsTarget` already has (same title, date and start): skipped.
+    private var examsAlreadyThere: Int {
+        guard let target = examsTarget, let database = model.database else { return 0 }
+        var ids = SequentialIDGenerator(namespace: 0xE5), clock = HybridLogicalClock(node: 0xE5)
+        return ICSImportResult.exams(resolved.payload.exams, into: target.id, of: database, ids: &ids, clock: &clock, now: model.now).skipped
+    }
+    private var canImport: Bool { blockedKey == nil && !isUpdating }
 
     /// The timetable "Replace" would remove (the active one); `nil` when there is none (first launch, onboarding).
     private var replaceTarget: Timetable? { model.activeTimetable }
@@ -51,19 +82,35 @@ struct ShareImportPreview: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Label {
-                    Text(verbatim: count("share.preview.lessons", summary.lessonCount))
+                    Text(verbatim: count("share.preview.lessons", lessonCount))
                 } icon: { Image(AppSymbol.time) }
                 if summary.includesTasks, summary.taskCount > 0 {
                     Label { Text(verbatim: count("share.preview.tasks", summary.taskCount)) } icon: { Image(AppSymbol.task) }
                 }
-                if summary.includesTasks, summary.examCount > 0 {
-                    Label { Text(verbatim: count("share.preview.exams", summary.examCount)) } icon: { Image(AppSymbol.exam) }
+                if examCount > 0 {
+                    // A calendar's exams are counted with the word of its menu ("4 skúšky", not "4 písomky").
+                    Label { Text(verbatim: count(calendarCounts == nil ? "share.preview.exams" : "import.calendar.single.examCount", examCount)) }
+                        icon: { Image(AppSymbol.exam) }
+                }
+                if let leftOut = singles?.wrappedValue.count(of: .leaveOut), leftOut > 0 {
+                    Label { Text(verbatim: count("import.calendar.single.leftOut", leftOut)) } icon: { Image(systemName: "minus.circle") }
                 }
             }
 
-            if summary.conflictCount > 0 || !summary.warnings.isEmpty || !notices.isEmpty {
+            if let singles { CalendarSinglesSection(choices: singles) }
+
+            if summary.conflictCount > 0 || !summary.warnings.isEmpty || !notices.isEmpty || blockedKey != nil || examsTarget != nil {
                 Section {
-                    if summary.conflictCount > 0 {
+                    if let blockedKey {
+                        Label { Text(LocalizedStringKey(blockedKey)) } icon: { Image(AppSymbol.warning).foregroundStyle(Color.correction) }
+                    } else if let target = examsTarget {
+                        Label { Text(verbatim: model.renderer.format(key: "import.calendar.single.onlyExams", arguments: [.text(target.name)])) }
+                            icon: { Image(AppSymbol.info) }
+                        if examsAlreadyThere > 0 {
+                            Label { Text(verbatim: count("import.calendar.single.alreadyThere", examsAlreadyThere)) } icon: { Image(AppSymbol.info) }
+                        }
+                    }
+                    if summary.conflictCount > 0, blockedKey == nil {
                         Label {
                             Text(verbatim: count("share.preview.conflicts", summary.conflictCount))
                         } icon: { Image(AppSymbol.warning).foregroundStyle(Color.correction) }
@@ -76,7 +123,7 @@ struct ShareImportPreview: View {
                 }
             }
 
-            if !summary.subjectNames.isEmpty {
+            if !summary.subjectNames.isEmpty, blockedKey == nil {
                 Section {
                     ForEach(Array(summary.subjectNames.enumerated()), id: \.offset) { _, name in
                         Text(verbatim: name)
@@ -99,8 +146,12 @@ struct ShareImportPreview: View {
                     Text(verbatim: model.renderer.format(key: "share.preview.bellSchedule", arguments: [.text(schedule.name)]))
                 }
             }
+            // At accessibility sizes the pinned buttons would cover most of the screen: they scroll with the content.
+            if typeSize.isAccessibilitySize {
+                Section { actions.listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
+            }
         }
-        .safeAreaInset(edge: .bottom) { actions }
+        .safeAreaInset(edge: .bottom) { if !typeSize.isAccessibilitySize { actions.background(.bar) } }
         .alert(Text(verbatim: replaceText("share.preview.replace.title")), isPresented: $confirmingReplace) {
             Button(role: .destructive) { importShared(replacing: replaceTarget?.id) } label: {
                 Text("share.preview.replace.confirm")
@@ -118,20 +169,37 @@ struct ShareImportPreview: View {
 
     private var actions: some View {
         VStack(spacing: 10) {
+            if let target = examsTarget {
+                Button { addExams(to: target.id) } label: {
+                    Text(verbatim: model.renderer.format(key: "import.calendar.single.addExams", arguments: [.text(target.name)]))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .onInkLabel()
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(model.isReadOnly || isImporting || !canImport || examsAlreadyThere == examCount)
+            } else {
+                newAndReplace
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+    }
+
+    @ViewBuilder private var newAndReplace: some View {
             Button { importShared(replacing: nil) } label: {
                 Text("share.preview.add")
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .onInkLabel()
             }
             .buttonStyle(.borderedProminent)
-            .disabled(!canAdd || model.isReadOnly || isImporting)
+            .disabled(!canAdd || model.isReadOnly || isImporting || !canImport)
             if let target = replaceTarget {
                 Button(role: .destructive) { confirmingReplace = true } label: {
                     Text(verbatim: model.renderer.format(key: "share.preview.replace", arguments: [.text(target.name)]))
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.bordered)
-                .disabled(model.isReadOnly || isImporting)
+                .disabled(model.isReadOnly || isImporting || !canImport)
             }
             if !canAdd, let target = replaceTarget {
                 Text(verbatim: model.renderer.format(key: "share.preview.freeLimit", arguments: [.text(target.name)]))
@@ -140,16 +208,26 @@ struct ShareImportPreview: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .background(.bar)
     }
 
     // MARK: Import
 
+    /// Exams without lessons into the active timetable: one mutation, nothing else changes (§4.1).
+    private func addExams(to id: Timetable.ID) {
+        guard !isImporting, canImport else { return }
+        isImporting = true
+        switch model.apply(.addCalendarExams(resolved.payload.exams, to: id)) {
+        case .applied:
+            onFinish(true)
+            navigation?.selectedTab = .exams   // where the added exams are (after `onFinish`, which selects Timetable)
+        case .rejected, .readOnly, .failed:
+            problemKey = "share.preview.error.apply"
+            isImporting = false
+        }
+    }
+
     private func importShared(replacing: Timetable.ID?) {
-        guard !isImporting else { return }   // B4: a second tap must not add a second copy
+        guard !isImporting, canImport, examsTarget == nil else { return }   // B4: a second tap must not add a second copy
         isImporting = true
         if replacing != nil {
             // The automatic copy comes first; no copy → nothing is replaced (same rule as Settings › Backup).

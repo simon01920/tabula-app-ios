@@ -414,4 +414,27 @@ enum ICSSchoolText {
         ]
         return kinds.first { !$0.1.isDisjoint(with: words) }?.0
     }
+
+    /// `examKind`, else more words of the app's languages that only **suggest** an exam in the calendar import's preview (the
+    /// student confirms each, STUDENT_TOOLS.md §4.1); a calendar link files exams by itself and keeps `examKind`'s list.
+    /// Words are whole words; the Japanese and Chinese ones, written without spaces, are found anywhere in the text.
+    static func suggestedExamKind(_ text: String) -> ExamKind? {
+        if let kind = examKind(text) { return kind }
+        let folded = ImportText.fold(text)
+        let words = Set(folded.split(whereSeparator: { !$0.isLetter }).map(String.init))
+        return suggestionWords.first { !$0.words.isDisjoint(with: words) || $0.unspaced.contains { folded.contains($0) } }?.kind
+    }
+
+    private static let suggestionWords: [(kind: ExamKind, words: Set<String>, unspaced: [String])] = {
+        let table: [(ExamKind, [String], [String])] = [
+            (.quiz, ["kartkówka", "interro"], ["小テスト", "测验", "小测"]),
+            (.midterm, ["partiel"], ["中間試験", "期中考试", "期中考試"]),
+            (.test, ["zápočet", "písemka", "sprawdzian", "zaliczenie", "kolokwium", "zárthelyi", "dolgozat", "klassenarbeit", "залік",
+                     "контрольна", "тест", "контролни", "kontrolni"], ["テスト"]),
+            (.oral, ["colocviu", "колоквијум", "kolokvijum"], []),
+            (.written, ["klausur"], []),
+            (.final, ["examination", "іспит", "екзамен", "испит", "ispit"], ["試験", "考试", "考試", "期末"]),
+        ]
+        return table.map { entry in (entry.0, Set(entry.1.map(ImportText.fold)), entry.2.map(ImportText.fold)) }
+    }()
 }

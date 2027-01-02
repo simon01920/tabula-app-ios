@@ -2,6 +2,7 @@
 //   import.capture            the source choices
 //   import.calendar-link      the calendar link page
 //   import.calendar-preview   DEBUG: the import preview of a fixture calendar
+//   import.calendar-exams     DEBUG: the same with one-time events (exams, a "zápočet", a lecture, an exam day)
 //   import.processing         DEBUG: the fixture picture, "Finding the table" running
 //   import.review             DEBUG: the parsed Slovak aSc fixture, scrolled to the grid
 //   import.review-questions   DEBUG: the same, at the top (counts and Questions)
@@ -19,6 +20,7 @@ enum ImportRoutes: RouteProvider {
         #if DEBUG
         routes += [
             AppRoute("import.calendar-preview", .sheet(over: .timetable)) { CalendarPreviewRouteView() },
+            AppRoute("import.calendar-exams", .sheet(over: .timetable)) { CalendarPreviewRouteView(fixture: StudentToolsFixtures.examCalendar) },
             AppRoute("import.processing", .sheet(over: .timetable)) {
                 PhotoImportView(flow: ImportFixtures.model(stage: .processing, step: .finding))
             },

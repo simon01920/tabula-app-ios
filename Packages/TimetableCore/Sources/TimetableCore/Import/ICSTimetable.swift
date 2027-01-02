@@ -82,6 +82,11 @@ enum ICSTimetable {
             breaks: best.breaks.map { ShareBreak(name: ICSExpansion.clean(breakName), range: $0, kind: .noSchool) })
     }
 
+    /// A timetable without lessons: the file has only exam days, or the student kept only exams.
+    static func withoutLessons(name: String, timeStructure: ShareTimeStructure) -> SharePayloadV1 {
+        SharePayloadV1(timetable: ShareTimetable(name: name, timeStructure: timeStructure))
+    }
+
     private static func plan(_ groups: [(Slot, [LocalDate])], schoolDays: Set<LocalDate>, rotation: RotationScheme) -> Plan {
         let resolver = RotationResolver(scheme: rotation, firstWeekday: .monday)
         func cycleWeek(_ date: LocalDate) -> Int? { resolver.cycleWeek(on: date) }
