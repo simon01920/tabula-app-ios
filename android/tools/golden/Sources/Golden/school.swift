@@ -1123,6 +1123,11 @@ private func pastAndReturning() throws -> [(String, Runner)] {
     let both = changed([cancel("x1", "2027-01-11", "w"), cancel("x2", "2027-01-12", "t")])
     try add("Past: own change beside the school's on a past day", [refresh("2027-01-04", both), edit("2027-01-13", "change", ["at": 0, "days": -7]), refresh("2027-01-13", both)])
     try add("Past: school change back once the own one is gone", [refresh("2027-01-04", both), edit("2027-01-07", "change", ["at": 0]), refresh("2027-01-08", both), edit("2027-01-09", "unchange"), refresh("2027-01-13", both)])
+    func one(_ changes: [SchoolChange]) -> SchoolSnapshot { answer([weekly], changes: changes) }
+    let onB: Object = ["phone": "B"]
+    try add("Past: blocked change moved there, unknown to this phone's last answer", [
+        refresh("2027-01-04", one([])), ["op": "merge", "phone": "B", "from": "A"], refresh("2027-01-04", one([]), onB), refresh("2027-01-05", one([cancel("x1", "2027-01-18", "w")])),
+        ["op": "merge", "phone": "B", "from": "A"], edit("2027-01-13", "change", ["at": 0, "days": -7, "phone": "B"]), refresh("2027-01-13", one([cancel("x1", "2027-01-11", "w")]), onB)])
     let january = lesson("g", "a", "2027-01-04", "2027-01-25")
     try add("Past: late change on the lesson generation of its day", [
         refresh("2027-01-04", answer([january])), edit("2027-01-13", "change", ["at": 0]),
