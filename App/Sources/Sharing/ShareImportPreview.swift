@@ -115,7 +115,8 @@ struct ShareImportPreview: View {
                             Text(verbatim: count("share.preview.conflicts", summary.conflictCount))
                         } icon: { Image(AppSymbol.warning).foregroundStyle(Color.correction) }
                     }
-                    ForEach(notices + summary.warnings.map(\.message), id: \.self) { message in
+                    // Exams into the active timetable: the warnings describe a new timetable, which is not made.
+                    ForEach(notices + (examsTarget == nil ? summary.warnings.map(\.message) : []), id: \.self) { message in
                         Label { Text(verbatim: model.renderer.string(message)) } icon: { Image(AppSymbol.info) }
                     }
                 } header: {
