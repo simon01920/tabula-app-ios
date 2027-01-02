@@ -698,6 +698,11 @@ bk_requirements = [ln.strip() for ln in (bk_body.group(1) if bk_body else "").sp
 bk_bypass = sorted(f"{p.relative_to(ROOT).as_posix()}: {word}" for p in sources("Bakalari*.swift") if p.is_file() and "/Tests/" not in p.as_posix()
                    for word in ("EduPageURLSessionWire", "HTTPSFetch", "EduPageClient", "URLSession.shared", ".data(from:", ".data(for:")
                    if word in uncommented(p))
+# A protocol extension could add a way to send something else; only the one wire file may touch URLSession.
+bk_bypass += sorted(f"{p.relative_to(ROOT).as_posix()}: extension BakalariWire" for p in sources("*.swift") if p.is_file()
+                    and re.search(r"\bextension\s+BakalariWire\b", uncommented(p)))
+bk_bypass += sorted(f"{p.relative_to(ROOT).as_posix()}: URLSession" for p in sources("Bakalari*.swift") if p.is_file()
+                    and "/Tests/" not in p.as_posix() and p.name != "BakalariURLSessionWire.swift" and "URLSession" in uncommented(p))
 check(bk_wires == ["App/Sources/SchoolSync/BakalariURLSessionWire.swift", "Packages/TimetableUI/Sources/TimetableUI/SchoolSync/BakalariFixtureWire.swift"]
       and bk_requirements == ["func send(_ request: BakalariRequest) async throws -> BakalariAnswer"] and not bk_bypass,
       "S4: Bakaláři requests leave only through BakalariURLSessionWire (and the DEBUG fixture), which takes only a BakalariRequest",

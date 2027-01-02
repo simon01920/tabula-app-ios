@@ -27,13 +27,14 @@ From the page: `<select id="selectedClass">` (option value = class ID, text = "2
 
 ## 2. Finder
 The app caches the towns and the schools of the towns it opened; `BakalariFinder.search` filters a cached list ignoring case and
-diacritics, every word must be there, names that start with the first word come first. The nameless town entry (16 schools on
+diacritics, every word must be there, names that start with the first word come first. Names are ordered numerically ("2.A" before "10.A"), and names equal that way ("1", "01") by plain `<` (`BakalariFinder.byName`, as Android's `byName`), so split keys, cycle weeks and lesson IDs never depend on a Set's order. The nameless town entry (16 schools on
 2026-12-31) cannot be asked for and is left out: those schools can be typed by address. A school's address is checked when it is
 used (`School.school()`), so one bad row never hides the others.
 
 ## 3. Into a SchoolSnapshot
-- `source` "bakalari", `scope` = `host[:port]/folder/|class:<class name>` (the class ID may change between school years; the name is
-  what the connection is known by). Derived IDs as in SCHOOL_SYNC §2. Lesson external ID = subject | groups | weekday | period or
+- `source` "bakalari", `scope` = `host[:port]/folder/|classID:<class ID>` (`BakalariSchool.key` + "|classID:" + the class ID), never
+  the class name: a class the school renames keeps its timetable, and another class ID is always another timetable, so two classes
+  never share one (a name passed on to another class at a new school year would otherwise replace the first class's lessons). Derived IDs as in SCHOOL_SYNC §2. Lesson external ID = subject | groups | weekday | period or
   times | cycle weeks (+ a counter for identical ones): the same every week and every refresh.
 - **Periods**: the `Hours` with valid times, ascending; a period overlapping an earlier one (seen: 6 = 12:45–13:30, 7 = 13:10–13:55)
   is not a bell period; a period with an empty caption or a caption already taken is dropped; at most 40 (`ShareLimits`). A lesson is in a period when it starts at a period's start and ends at a period's end (span = periods
@@ -125,7 +126,12 @@ now shows another class name (a), or the ID is gone while the school still lists
 pauses with "Which class are you in now?" (`classChanged`, recorded with the shared `asked`; `BakalariClassChanged`). It offers the
 class the old ID now shows (a) and the class that now carries the old name when exactly one does, plus "Choose Another Class". Only
 the user's answer changes the stored class: it opens the connect sheet at that class (groups, preview, Add), with the ordinary
-apply rules. A new class name is a new scope, so its timetable is a new one (or Replace), as Change Class.
+apply rules. An answer with the **same class ID** (the school renamed or respelled the class, "2.A" → "3.A" or "1. A") keeps the
+connection's timetable, the chosen groups, the notes and every derived ID by itself (the scope is the class ID; lesson IDs hold no
+class name): only the stored name changes, no second timetable, no Replace. An answer with another ID is another class: another
+scope, so the normal sheet's Add as New (or Replace, with its backup), as Change Class. While the question is open, a failed
+refresh (also a manual one) never replaces it: the failure is told beside it, automatic refresh stays paused, and the question goes
+only with the answer or a refresh that reads the stored class again.
 **Change Class** (and that answer) leaves the old class's timetable as it is, as EduPage does: an ordinary timetable, no longer
 connected and never updated again; Remove and its Delete reach only the current connection's lessons. A much smaller answer
 asks Apply Anyway (the shared question).
@@ -159,7 +165,7 @@ Screenshot routes (DEBUG, `-TabulaSeed`, invented school of `BakalariFixtureWire
 | # | How (code; test) |
 |---|---|
 | S1 | TLS is the system's; an expired certificate is an error value, never an exception (`BakalariError.certificate`) |
-| S2 | `BakalariSchool.owns` (https, exactly the host and port, inside the folder, no user or fragment, no `.`/`..` segment and no segment with `%2e`, `%2f`, `%5c` or a backslash) and `BakalariFinder.owns` before every request and redirect; hosts must be public (no `localhost`, `.local`, `.lan`, `.internal`, `.home.arpa`, loopback, private or link-local IPv4, octets with a leading zero, no IPv6 literal); `schoolAddresses`. The core cannot see what a DNS name resolves to: the iPhone transport resolves the host first (5 s limit), sends nothing after a failed or empty lookup, and refuses a private, loopback or link-local address (§4a; DNS rebinding is not covered) |
+| S2 | `BakalariSchool.owns` (https, exactly the host and port, inside the folder, no user or fragment, no `.`/`..` segment and no segment with `%2e`, `%2f`, `%5c` or a backslash) and `BakalariFinder.owns` before every request and redirect; hosts must be public (no `localhost`, `.local`, `.lan`, `.internal`, `.home.arpa`, loopback, private or link-local IPv4, octets with a leading zero, no IPv6 literal, no punycode `xn--` label: international school names are not supported yet; a port whose digits do not parse is refused, never read as no port); `schoolAddresses`. The core cannot see what a DNS name resolves to: the iPhone transport resolves the host first (5 s limit), sends nothing after a failed or empty lookup, and refuses a private, loopback or link-local address (§4a; DNS rebinding is not covered) |
 | S3 | the core follows nothing; `outcome` allows only redirects inside the school's folder or the finder; `statusAndRedirects` |
 | S4 | only `BakalariRequest` builders (GET, fixed paths, escaped segments); `requestsAreGETsToTheAllowedHostsOnly`; the iPhone wire takes only a `BakalariRequest` and is in validate's wire check |
 | caps | 4 MB page, 2 MB finder, 20 000 finder rows, 2 000 classes, 2 000 lessons a week, 7 days, 200 hours read and 40 kept as periods (empty or repeated captions dropped), nesting 64; one pass over the page (no search per tag); `capsOnSizeRowsAndText`, `hostilePagesStayLinear` |

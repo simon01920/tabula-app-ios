@@ -19280,85 +19280,85 @@
       }
     },
     "bakalari.problem.classChanged" : {
-      "comment" : "Bakaláři connection page: the stored class now has another name, or is gone. Automatic updates wait for the answer.",
+      "comment" : "Bakaláři connection page: warning row when the stored class now has another name or is gone. The question itself is the section header below it; do not repeat it here.",
       "extractionState" : "manual",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seznam tříd školy se změnil (často na začátku školního roku). Tabula nic nezměnila. Do které třídy teď chodíte?"
+            "value" : "Seznam tříd školy se změnil (často na začátku školního roku). Tabula nic nezměnila a automatické aktualizace čekají na vaši volbu níže."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Klassenliste der Schule hat sich geändert (oft zu Beginn eines Schuljahres). Tabula hat nichts geändert. In welcher Klasse bist du jetzt?"
+            "value" : "Die Klassenliste der Schule hat sich geändert (oft zu Beginn eines Schuljahres). Tabula hat nichts geändert; die automatischen Aktualisierungen warten auf deine Wahl unten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The school's class list has changed (often at the start of a school year). Tabula changed nothing. Which class are you in now?"
+            "value" : "The school's class list has changed (often at the start of a school year). Tabula changed nothing; automatic updates wait for your choice below."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La liste des classes de l’école a changé (souvent à la rentrée). Tabula n’a rien modifié. Dans quelle classe êtes-vous maintenant ?"
+            "value" : "La liste des classes de l’école a changé (souvent à la rentrée). Tabula n’a rien modifié ; les mises à jour automatiques attendent votre choix ci-dessous."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Megváltozott az iskola osztálylistája (gyakran a tanév elején). A Tabula semmit sem változtatott. Melyik osztályba jársz most?"
+            "value" : "Megváltozott az iskola osztálylistája (gyakran a tanév elején). A Tabula semmit sem változtatott, az automatikus frissítések a lenti választásodra várnak."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校のクラス一覧が変わりました（新学年の始めによくあります）。Tabula は何も変更していません。今はどのクラスですか？"
+            "value" : "学校のクラス一覧が変わりました（新学年の始めによくあります）。Tabula は何も変更しておらず、下で選ぶまで自動更新は待機します。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista klas szkoły się zmieniła (często na początku roku szkolnego). Tabula niczego nie zmieniła. Do której klasy teraz chodzisz?"
+            "value" : "Lista klas szkoły się zmieniła (często na początku roku szkolnego). Tabula niczego nie zmieniła, a automatyczne aktualizacje czekają na Twój wybór poniżej."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lista de clase a școlii s-a schimbat (adesea la începutul anului școlar). Tabula nu a schimbat nimic. În ce clasă ești acum?"
+            "value" : "Lista de clase a școlii s-a schimbat (adesea la începutul anului școlar). Tabula nu a schimbat nimic, iar actualizările automate așteaptă alegerea ta de mai jos."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zoznam tried školy sa zmenil (často na začiatku školského roka). Tabula nič nezmenila. Do ktorej triedy teraz chodíte?"
+            "value" : "Zoznam tried školy sa zmenil (často na začiatku školského roka). Tabula nič nezmenila a automatické aktualizácie čakajú na vašu voľbu nižšie."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Списак одељења школе се променио (често на почетку школске године). Tabula ништа није променила. У које одељење сада идете?"
+            "value" : "Списак одељења школе се променио (често на почетку школске године). Tabula ништа није променила, а аутоматска ажурирања чекају ваш избор испод."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Spisak odeljenja škole se promenio (često na početku školske godine). Tabula ništa nije promenila. U koje odeljenje sada idete?"
+            "value" : "Spisak odeljenja škole se promenio (često na početku školske godine). Tabula ništa nije promenila, a automatska ažuriranja čekaju vaš izbor ispod."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Список класів школи змінився (часто на початку навчального року). Tabula нічого не змінила. У якому класі ви зараз?"
+            "value" : "Список класів школи змінився (часто на початку навчального року). Tabula нічого не змінила, а автоматичні оновлення чекають на ваш вибір нижче."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "学校的班级列表已更改（常见于新学年开始时）。Tabula 未做任何更改。你现在在哪个班？"
+            "value" : "学校的班级列表已更改（常见于新学年开始时）。Tabula 未做任何更改，自动更新将等待你在下方做出选择。"
           }
         }
       }

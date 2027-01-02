@@ -24,6 +24,14 @@ public enum BakalariFinder {
         public func school() throws(BakalariError) -> BakalariSchool { try BakalariSchool(address: address) }
     }
 
+    /// Numeric order ("2.A" before "10.A"), and names that compare equal that way ("1" and "01") by plain `<`, so the order never
+    /// depends on the order of a Set (random per process): split keys, cycle weeks and lesson IDs stay the same between starts.
+    /// Android's `byName` is the same rule.
+    public static func byName(_ a: String, _ b: String) -> Bool {
+        let order = a.compare(b, options: .numeric)
+        return order == .orderedSame ? a < b : order == .orderedAscending
+    }
+
     /// `true` only for an https address on the finder's host, without user, port or fragment.
     public static func owns(_ url: URL) -> Bool {
         guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return false }
@@ -41,7 +49,7 @@ public enum BakalariFinder {
         return rows.compactMap { row in
             guard let name = row.name.map(ICSExpansion.clean), !name.isEmpty else { return nil }
             return Town(name: name, schoolCount: max(row.schoolCount ?? 0, 0))
-        }.sorted { $0.name.compare($1.name, options: .numeric) == .orderedAscending }
+        }.sorted { byName($0.name, $1.name) }
     }
 
     /// The schools of the answer to `BakalariRequest.schools(inTown:)`, by name; rows without a name or address are left out.
@@ -55,7 +63,7 @@ public enum BakalariFinder {
                   let address = row.schoolUrl?.trimmingCharacters(in: .whitespacesAndNewlines), !address.isEmpty, address.utf8.count <= 300
             else { return nil }
             return School(id: ICSExpansion.clean(row.id ?? ""), name: name, town: town, address: address)
-        }.sorted { $0.name.compare($1.name, options: .numeric) == .orderedAscending }
+        }.sorted { byName($0.name, $1.name) }
     }
 
     /// The items whose text contains every word of `query`, ignoring case and diacritics ("plzen zs" finds "ZŠ Plzeň"); texts that

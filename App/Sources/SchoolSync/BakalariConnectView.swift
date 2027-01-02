@@ -22,6 +22,8 @@ final class BakalariConnectModel {
         case groups(BakalariConnection)
         /// "Which class are you in now?" answered with `classID`: that class, then the ordinary groups, preview and Add.
         case answer(BakalariConnection, classID: String)
+        /// Steps already taken and the pages they reached (DEBUG screenshot routes: the sheet opens settled on its last page).
+        case prepared(BakalariConnecting, path: [BakalariConnecting.Step])
     }
 
     var steps: BakalariConnecting
@@ -59,6 +61,10 @@ final class BakalariConnectModel {
         case .groups(let connection), .answer(let connection, _):
             steps = BakalariConnecting(wire: wire, school: connection.school, name: connection.schoolName, selection: connection.selection)
             root = .chooseClass
+        case .prepared(let ready, let path):
+            steps = ready
+            root = .town
+            self.path = path
         }
     }
 
@@ -117,14 +123,12 @@ struct BakalariConnectView: View {
     @State private var model: BakalariConnectModel?
     private let start: BakalariConnectModel.Start
     private let wire: (any BakalariWire)?
-    private let script: (@MainActor (BakalariConnectModel) async -> Void)?
 
-    /// `wire` and `script` (DEBUG routes): the fixture school, and the taps that bring the sheet to a screenshot's state.
+    /// `wire` (DEBUG routes): the fixture school.
     init(start: BakalariConnectModel.Start = .new, wire: (any BakalariWire)? = nil,
-         script: (@MainActor (BakalariConnectModel) async -> Void)? = nil, onFinish: @escaping (EduPageFinish) -> Void) {
+         onFinish: @escaping (EduPageFinish) -> Void) {
         self.start = start
         self.wire = wire
-        self.script = script
         self.onFinish = onFinish
     }
 
@@ -144,8 +148,8 @@ struct BakalariConnectView: View {
             case .new: await made.run(from: nil) { try await $0.loadTowns() }.value
             case .changeClass, .groups: await made.run(from: nil) { [today = made.today] in try await $0.resume(today: today) }.value
             case .answer(_, let id): await made.run(from: nil) { [today = made.today] in try await $0.resume(today: today, classID: id) }.value
+            case .prepared: break
             }
-            await script?(made)
         }
     }
 }
@@ -428,6 +432,7 @@ private struct BakalariWeekPage: View {
                     Text("edupage.week.question")
                 }
                 .pickerStyle(.inline)
+                .labelsHidden()   // the header already asks; an inline picker's label is drawn as an extra row
             } header: {
                 Text("edupage.week.question")
             } footer: {

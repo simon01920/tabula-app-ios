@@ -164,10 +164,12 @@ public struct BakalariConnecting: Sendable {
             timetable = read.timetable
             dated = read.dated
             var chosen = BakalariTimetable.Selection(classID: id, className: name)
-            if let before, before.className == name {
+            if let before, before.className == name || before.classID == id {
                 let keys = Set(read.timetable.divisions.map(\.key))
                 chosen.groups = before.groups.filter { keys.contains($0.key) }
             }
+            // The same class ID under a new name (the class question's answer) keeps the groups; the scope is the class ID, so the
+            // timetable and every derived ID stay by themselves. Another ID is another class, another timetable.
             selection = chosen
             if read.timetable.divisions.isEmpty { afterGroups() } else { step = .chooseGroups }
         }

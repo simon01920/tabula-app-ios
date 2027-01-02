@@ -311,6 +311,83 @@ struct BakalariConnectingTests {
         #expect(pending.take(asked: askedSecond) == nil)
     }
 
+    /// A new school year: the school renames ZB "2.A" to "3.A" and gives "2.A" to ZC. (1) Answering with 3.A (same ID) keeps the one
+    /// timetable, its lesson IDs and the user's notes; (2) connecting ZC "2.A" afterwards makes a NEW timetable and leaves the first
+    /// untouched (the scope is the class ID, never the name).
+    @Test func renamedClassKeepsItsTimetableAndTheOldNameIsAnotherClass() async throws {
+        let connection = try await connected()   // ZB "2.A"
+        let files = try ["class-list.html", "permanent.html", "actual.html", "next.html"].map { String(decoding: try fixture($0), as: UTF8.self) }
+            .map { $0.replacingOccurrences(of: "2.A", with: "3.A").replacingOccurrences(of: "2.B", with: "2.A") }   // ZB 3.A, ZC 2.A
+        let zcPage = files[1].replacingOccurrences(of: "selected=\"selected\"", with: "").replacingOccurrences(of: "value=\"ZC\"", with: "value=\"ZC\" selected")
+        let newYear = try FakeWire.school { path in
+            if path.contains("/Class/ZC") { return path.contains("/Permanent/") ? BakalariAnswer(status: 200, body: Data(zcPage.utf8)) : BakalariAnswer(status: 404) }
+            let file = path.hasSuffix("/Timetable/Public") ? 0 : path.contains("/Permanent/") ? 1 : path.contains("/Actual/") ? 2 : path.contains("/Next/") ? 3 : nil
+            return file.map { BakalariAnswer(status: 200, body: Data(files[$0].utf8)) }
+        }
+        let asked = await #expect(throws: BakalariClassChanged.self) { try await BakalariRefresh.run(connection, wire: newYear, today: today) }
+        #expect(asked?.suggestions.map(\.id) == ["ZB", "ZC"])
+
+        var db = SampleScenarios.secondary().database
+        var clock = HybridLogicalClock(node: 0x5C)
+        func apply(_ m: DatabaseMutation) throws {
+            clock.receive(db.latestTimestamp, now: SampleScenarios.referenceNow)
+            db = try m.apply(to: db, clock: &clock, now: SampleScenarios.referenceNow)
+        }
+        let first = try #require(connection.previous)
+        try apply(.applySchoolSync(previous: nil, current: first, confirmed: true, today: today))
+        let timetable = connection.timetableID
+        var noted = try #require(db.lessons.first { $0.timetableID == timetable && !$0.isDeleted })
+        noted.notes = "Bring the atlas"
+        try apply(.upsert(noted))
+        let bakalari = { db.timetables.filter { !$0.isDeleted } }
+
+        // (1) The answer 3.A (same ID): same scope, same timetable, same lesson IDs, the note stays.
+        var same = BakalariConnecting(wire: newYear, school: school, name: "Gymnázium", selection: connection.selection)
+        try await same.resume(today: today, classID: "ZB")
+        #expect(same.step == .chooseGroups && same.selection?.groups == connection.selection.groups && same.selection?.className == "3.A")
+        same.confirmGroups()
+        let renamed = try same.preview(today: today).snapshot
+        #expect(renamed.scope == connection.scope && renamed.name == "3.A")
+        #expect(renamed.timetable?.lessons.map(\.externalID) == first.timetable?.lessons.map(\.externalID))
+        let before = bakalari().count
+        try apply(.applySchoolSync(previous: first, current: renamed, confirmed: true, today: today))
+        #expect(bakalari().count == before && db.lessons.first { $0.id == noted.id }?.notes == "Bring the atlas")
+        let firstLessons = db.lessons.filter { $0.timetableID == timetable }
+
+        // (2) Another class with the old name: another scope, a new timetable; the first is untouched.
+        var other = BakalariConnecting(wire: newYear, school: school, name: "Gymnázium", selection: nil)
+        try await other.resume(today: today)
+        try await other.chooseClass("ZC", today: today)
+        other.confirmGroups()
+        let second = try other.preview(today: today).snapshot
+        #expect(second.name == "2.A" && second.scope != connection.scope && second.scope.hasSuffix("|classID:ZC"))
+        try apply(.applySchoolSync(previous: nil, current: second, confirmed: true, today: today))
+        let secondID = SchoolSyncPlanner.timetableID(source: BakalariConnection.source, scope: second.scope)
+        #expect(secondID != timetable && db.timetables.contains { $0.id == secondID && !$0.isDeleted })
+        #expect(db.lessons.filter { $0.timetableID == timetable } == firstLessons)
+    }
+
+    /// While "Which class are you in now?" is open, a failed refresh never replaces it (automatic refresh stays paused); a
+    /// refresh that reads the stored class again clears it.
+    @Test func failedRefreshKeepsTheClassQuestion() async throws {
+        var connection = try await connected()
+        let start = Date(timeIntervalSince1970: 5_000)
+        connection.askClass([BakalariPage.SchoolClass(id: "ZB", name: "3.A")], at: start)
+        for problem in [BakalariConnection.Problem.unreachable, .unreadable, .certificate, .notPublished] {
+            let recorded = connection.recordFailure(problem, appActive: true, at: start + 60)
+            #expect(recorded && connection.status.problem == .classChanged && connection.classSuggestions?.count == 1, "\(problem)")
+        }
+        #expect(connection.status.isPaused && connection.status.lastAttempt == start + 60)
+        let suspended = connection.recordFailure(.unreachable, appActive: false, at: start + 120)
+        #expect(!suspended && connection.status.lastAttempt == start + 60)
+        let result = BakalariRefresh.Result(snapshot: try #require(connection.previous), selection: connection.selection)
+        _ = connection.recordRefresh(result, applied: .applied, at: start + 180)
+        #expect(connection.status.problem == nil && connection.classSuggestions == nil && !connection.status.isPaused)
+        // A file written with the short-lived `scopeName` still loads (the key is ignored).
+        let stored = #"{"classID":"ZB","className":"3.A","scopeName":"2.A","groups":{}}"#
+        #expect(try JSONDecoder().decode(BakalariTimetable.Selection.self, from: Data(stored.utf8)).classID == "ZB")
+    }
+
     @Test func refreshStateEmptyNeverPauses() async throws {
         var connection = try await connected()
         let start = Date(timeIntervalSince1970: 1_000_000)
@@ -380,6 +457,13 @@ struct BakalariConnectingTests {
             try await closed.resume(today: today)
             #expect(closed.step == .problem(expected))
         }
+        // The route's way: town, then a school that publishes nothing ends on its own page, not on a list still loading.
+        var hidden = BakalariConnecting(wire: BakalariFixtureWire(mode: .notPublished, today: today, delay: .zero))
+        try await hidden.loadTowns()
+        try await hidden.chooseTown(BakalariFixtureWire.town)
+        #expect(hidden.step == .school && hidden.schools.count == 3)
+        try await hidden.chooseSchool(try #require(hidden.schools.first { $0.name == BakalariFixtureWire.schoolName }), today: today)
+        #expect(hidden.step == .problem(.notPublished) && hidden.error == .notPublished)
         var empty = BakalariConnecting(wire: BakalariFixtureWire(mode: .empty, today: today, delay: .zero), school: school, name: "G", selection: nil)
         try await empty.resume(today: today)
         try await empty.chooseClass("ZB", today: today)

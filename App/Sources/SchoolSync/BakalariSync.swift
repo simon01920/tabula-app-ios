@@ -65,7 +65,7 @@ final class BakalariSync {
         load()
         guard !Task.isCancelled else { return nil }
         guard model.database != nil else { return "share.preview.error.apply" }
-        let scope = BakalariTimetable.scope(school: result.school, className: result.selection.className)
+        let scope = BakalariTimetable.scope(school: result.school, classID: result.selection.classID)
         let previous = connection?.scope == scope ? connection?.previous
             : SchoolSnapshot.previousForConnecting(known: nil, current: result.snapshot, database: model.database, today: model.today)
         // Replace: the automatic copy comes first; no copy → nothing is replaced (same rule as the share import).
@@ -121,7 +121,12 @@ final class BakalariSync {
         guard var current = connection, current.scope == start.scope else { return nil }   // removed or changed meanwhile
         switch outcome {
         case .failure(let problem):
+            let asking = current.status.problem == .classChanged
             guard current.recordFailure(problem, appActive: UIApplication.shared.applicationState == .active, at: model.now) else { return nil }
+            if asking {   // the question stays; the failure is told beside it
+                persist(current)
+                return problem.l10nKey
+            }
         case .success(let result):
             pending.withdraw()   // a newer answer: an unanswered question must never be applied over it
             let applied = CalendarLinkSync.result(of: model.apply(.applySchoolSync(previous: current.previous, current: result.snapshot,

@@ -40,8 +40,10 @@ to the invented finder and school.
 15. `bakalari.connected`: School, Class, Groups, Last Updated, Refresh Now (spinner while it runs), Choose Groups, Change Class,
     Remove Connection…; footer with the refresh sentence and the not-affiliated line. Pull to refresh works.
 16a. `bakalari.class-changed`: the warning "The school's class list has changed…", a section "Which Class Are You In Now?" with
-    3.A and 2.A and "Choose Another Class"; tapping 2.A opens the sheet at 2.A's groups; Cancel changes nothing (the same question
-    stays); Add makes the connection with 2.A.
+    3.A and 2.A and "Choose Another Class". Tapping 3.A (same class ID) opens the sheet at its groups; Add updates the SAME
+    timetable (name now 3.A, notes kept, no second timetable). Tapping 2.A (another ID) makes a NEW timetable (or Replace with its
+    backup) and leaves the first as it is. Cancel changes nothing (the question stays). Flight mode + Refresh Now: an alert says
+    the school did not answer, and the question is still there.
 16. `bakalari.problem`: the warning "The school changed the groups of this class…" in the correction colour, readable.
 17. Remove › Keep Lessons: the lessons stay, the section shows "Connect to Bakaláři". Remove › Delete Lessons from Bakaláři: the
     lessons go, what was added by hand stays.

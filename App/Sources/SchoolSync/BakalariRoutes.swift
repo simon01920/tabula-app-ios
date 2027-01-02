@@ -59,6 +59,8 @@ private struct BakalariScenarioView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var ready = false
+    /// The steps of the scenario, taken before the sheet shows, so the picture never catches a page still loading or pushing.
+    @State private var prepared: (steps: BakalariConnecting, path: [BakalariConnecting.Step])?
 
     private var isSeedRun: Bool {
         if case .seed = model.environment.dataSource { return true }
@@ -72,31 +74,43 @@ private struct BakalariScenarioView: View {
         } else if scenario.isConnected {
             NavigationStack { BakalariConnectionView() }
                 .task { await seedConnection() }
+        } else if let prepared {
+            BakalariConnectView(start: .prepared(prepared.steps, path: prepared.path),
+                                wire: BakalariFixtureWire(mode: scenario.mode, today: model.today)) { _ in dismiss() }
         } else {
-            BakalariConnectView(wire: BakalariFixtureWire(mode: scenario.mode, today: model.today), script: script) { _ in dismiss() }
+            ProgressView().task { prepared = await prepare() }
         }
     }
 
-    /// Drives the sheet like a user would, up to the screen of the scenario.
-    private var script: @MainActor (BakalariConnectModel) async -> Void {
-        let scenario = scenario
-        return { @MainActor connect in
-            let today = connect.today
-            guard scenario != .town else { return }
-            if scenario == .address {
-                connect.change(from: nil) { $0.startAddress() }
-                connect.steps.address = "bakalari.gymnazium-vzorove.example"
-                return
-            }
-            await connect.run(from: nil) { try await $0.chooseTown(BakalariFixtureWire.town) }.value
-            guard scenario != .school, let school = connect.steps.schools.first(where: { $0.name == BakalariFixtureWire.schoolName }) else { return }
-            await connect.run(from: .school) { try await $0.chooseSchool(school, today: today) }.value
-            guard scenario != .classes, scenario != .notPublished else { return }
-            await connect.run(from: .chooseClass) { try await $0.chooseClass("ZB", today: today) }.value
-            guard scenario != .groups, let division = connect.steps.timetable?.divisions.first else { return }
-            connect.steps.setGroup(division.groups.first, in: division)
-            connect.change(from: .chooseGroups) { $0.confirmGroups() }
+    /// Takes the steps a user would, up to the page of the scenario, with an instant fixture (no network, no delay).
+    private func prepare() async -> (steps: BakalariConnecting, path: [BakalariConnecting.Step]) {
+        let today = model.today
+        var steps = BakalariConnecting(wire: BakalariFixtureWire(mode: scenario.mode, today: today, delay: .zero))
+        var path: [BakalariConnecting.Step] = []
+        func reached() { if steps.step != .town, steps.step != path.last { path.append(steps.step) } }
+        try? await steps.loadTowns()
+        switch scenario {
+        case .town: return (steps, path)
+        case .address:
+            steps.startAddress()
+            steps.address = "bakalari.gymnazium-vzorove.example"
+            reached()
+            return (steps, path)
+        default: break
         }
+        try? await steps.chooseTown(BakalariFixtureWire.town)
+        reached()
+        guard scenario != .school, let school = steps.schools.first(where: { $0.name == BakalariFixtureWire.schoolName }) else { return (steps, path) }
+        try? await steps.chooseSchool(school, today: today)
+        reached()
+        guard scenario != .classes, scenario != .notPublished else { return (steps, path) }
+        try? await steps.chooseClass("ZB", today: today)
+        reached()
+        guard scenario != .groups, let division = steps.timetable?.divisions.first else { return (steps, path) }
+        steps.setGroup(division.groups.first, in: division)
+        steps.confirmGroups()
+        reached()
+        return (steps, path)
     }
 
     /// A connection to the invented school applied into the seed database, then the scenario's problem.

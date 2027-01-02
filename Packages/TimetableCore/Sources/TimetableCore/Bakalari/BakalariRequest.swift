@@ -56,6 +56,8 @@ public struct BakalariSchool: Codable, Hashable, Sendable {
         guard parts.user == nil, parts.password == nil, let host = parts.host?.lowercased(), Self.isPublicHost(host) else {
             throw .invalidAddress
         }
+        // Digits that do not parse (too large) are no port at all for URLComponents: refused, never read as "no port".
+        if parts.rangeOfPort != nil, parts.port == nil { throw .invalidAddress }
         if let port = parts.port, !(1...65535).contains(port) { throw .invalidAddress }
         var folder = parts.percentEncodedPath
         // A copied page address keeps only the web app's folder (cut at the first page name).
@@ -107,13 +109,13 @@ public struct BakalariSchool: Codable, Hashable, Sendable {
 
     /// A DNS name of at least two labels, or a public IPv4 address in plain form; never "localhost", a local-network name (.local,
     /// .lan, .internal, .localdomain, home.arpa and below it), a private, loopback or link-local address, or octets with a leading zero (read as octal by some
-    /// resolvers). A name that *resolves* to a private address cannot be seen here: the transport refuses it (spec §5a).
+    /// resolvers), or a punycode label (`xn--`: international names are not supported yet). A name that *resolves* to a private address cannot be seen here: the transport refuses it (spec §5a).
     /// (A finder answer must not make the phone talk to the user's own network.)
     static func isPublicHost(_ host: String) -> Bool {
         let labels = host.split(separator: ".", omittingEmptySubsequences: false)
         guard host.utf8.count <= 253, labels.count >= 2, labels.allSatisfy({ label in
             (1...63).contains(label.utf8.count) && label.utf8.allSatisfy { (97...122).contains($0) || (48...57).contains($0) || $0 == 45 }
-                && label.first != "-" && label.last != "-"
+                && label.first != "-" && label.last != "-" && !label.hasPrefix("xn--")   // no punycode: the same answer on Darwin and Linux
         }) else { return false }
         guard labels.last!.allSatisfy(\.isNumber) else {
             return host != "home.arpa"
