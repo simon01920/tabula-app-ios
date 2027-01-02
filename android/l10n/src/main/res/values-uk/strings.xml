@@ -214,6 +214,25 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Запис зупинено через переривання, наприклад дзвінок."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Запис зупинено після досягнення ліміту 10 хвилин."</string>
     <string name="attachments_voice_title" formatted="false">"Голосова нотатка"</string>
+    <string name="bakalari_error_certificate" formatted="false">"Сертифікат безпеки сервера школи прострочений або ненадійний, тому Tabula не може безпечно під’єднатися. Спробуйте пізніше або повідомте школу."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"Цього класу вже немає в списку школи. Виберіть клас ще раз."</string>
+    <string name="bakalari_error_empty" formatted="false">"Розклад школи зараз порожній, часто під час канікул. Нічого не змінено; спробуйте пізніше."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"Школа змінила групи цього класу. Виберіть свої групи ще раз."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"Це не адреса школи в Bakaláři. Виберіть школу зі списку або скопіюйте адресу її сторінки Bakaláři."</string>
+    <string name="bakalari_error_moved" formatted="false">"Адреса школи в Bakaláři тепер веде на інший сервер. Виберіть школу зі списку ще раз."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"Ця школа не публікує в Bakaláři загальнодоступний розклад класів. Натомість можна імпортувати розклад із фото або файлу календаря."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"Адреса школи в Bakaláři не захищена (немає https), тому Tabula її не читає."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"Ця школа показує розклад лише після входу. Вхід до Bakaláři поки не підтримується; натомість можна імпортувати фото розкладу."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"Відповідь школи більша, ніж приймає Tabula. Натомість можна імпортувати розклад із фото або файлу календаря."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"Сервер Bakaláři школи не відповів. Перевірте з’єднання і спробуйте пізніше."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři надіслав сторінку, яку Tabula не може прочитати. Нічого не змінено; спробуйте пізніше або імпортуйте фото розкладу."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula не пов’язана з BAKALÁŘI software s.r.o."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="few">"%1$d уроки не вдалося розмістити, тому їх пропущено."</item>
+        <item quantity="many">"%1$d уроків не вдалося розмістити, тому їх пропущено."</item>
+        <item quantity="one">"%1$d урок не вдалося розмістити, тому його пропущено."</item>
+        <item quantity="other">"%1$d уроку не вдалося розмістити, тому їх пропущено."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"Усі групи"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Зараз у календарі немає занять чи іспитів. Спробуйте пізніше."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Посилання зберігається лише на цьому пристрої, ніколи в резервних копіях чи на Google Диску."</string>
@@ -262,9 +281,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"Розклад цього посилання видалено. Видаліть підключення, а потім додайте посилання знову."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"Календар більший за 5 МБ, тому його не завантажено."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"Посилання не повернуло календар."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Видалити заняття"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Видалити заняття й іспити"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Залишити заняття"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula забуде посилання, але в університеті воно й далі працюватиме; якщо університет дозволяє, його можна вимкнути там. Заняття з нього можуть залишитися звичайними заняттями або бути видалені. Те, що ви додали самі, залишиться."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula забуде посилання, але в університеті воно й далі працюватиме; якщо університет дозволяє, його можна вимкнути там. Заняття й іспити з нього можуть залишитися, без оновлень, або бути видалені. Те, що ви додали самі, залишиться."</string>
     <string name="calendarLink_remove_title" formatted="false">"Видалити посилання на календар?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Додати посилання на календар"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Додайте один раз посилання на календар свого університету, і Tabula оновлюватиме ваш розклад та іспити."</string>
@@ -749,7 +768,7 @@
     <string name="edupage_groups_none" formatted="false">"Немає"</string>
     <string name="edupage_groups_term" formatted="false">"Семестр"</string>
     <string name="edupage_groups_title" formatted="false">"Групи"</string>
-    <string name="edupage_import_connected_message" formatted="false">"Tabula підтримує одне підключення до EduPage. Змініть клас або вилучіть підключення в Параметри › Підключення до закладу."</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula може мати лише одне підключення до EduPage. Змініть клас або вилучіть підключення в Параметри › Підключення до закладу."</string>
     <string name="edupage_import_connected_open" formatted="false">"Відкрити параметри"</string>
     <string name="edupage_import_connected_title" formatted="false">"Уже підключено до EduPage"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"Перевірте адресу й торкніться її, щоб продовжити."</string>
@@ -1433,7 +1452,7 @@
     <string name="mais_error_notACalendar" formatted="false">"Університет надіслав вебсторінку замість календаря."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula не відкриває цю адресу."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula поки не вміє читати цю сторінку MAIS."</string>
-    <string name="mais_error_notYourData" formatted="false">"На сторінці не видно, що вона ваша, тому Tabula її не прочитала. Якщо ваше ім’я в MAIS змінилося, вийдіть із варіантом «Видалити» й підключіться знову."</string>
+    <string name="mais_error_notYourData" formatted="false">"На сторінці не видно, що вона ваша, тому Tabula її не прочитала. Якщо ваше ім’я в MAIS змінилося, вийдіть із варіантом «Видалити оцінки й терміни іспитів» й підключіться знову."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Тут поки нічого вибрати."</string>
     <string name="mais_error_pageChanged" formatted="false">"Сторінка MAIS виглядає інакше, ніж її знає Tabula. Можливо, її змінило оновлення."</string>
     <string name="mais_error_save" formatted="false">"Дані додано, але Tabula не вдалося зберегти підключення, тож вони не оновлюватимуться. Підключіться знову в Параметри › Підключення до закладу."</string>
@@ -1972,7 +1991,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Оцінки та іспити цього підключення вже в іншому розкладі. Синхронізуйте їх і далі там або видаліть підключення разом із даними й підключіть знову."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"У розкладі від закладу немає жодного уроку. Перевірте, чи вибрано правильний клас, або все одно застосуйте його."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Цей заклад надсилає й власний розклад, тому його не можна додати до вашого розкладу. Підключіть його як новий розклад."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Заклад надіслав набагато менше, ніж минулого разу, або більшість даних нові, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте дані у своєму закладі."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"У відповіді закладу залишилося менше половини того, що він надіслав минулого разу, тому нічого не змінено. Перш ніж усе одно застосувати, перевірте дані у своєму закладі."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Розклад цього підключення до закладу видалено. Підключіться знову, щоб повернути його."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula використовує шрифти, символи та бібліотеки з відкритим кодом. Їхні ліцензійні повідомлення наведено нижче."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula не містить сторонніх бібліотек."</string>

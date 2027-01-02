@@ -7,6 +7,5 @@
   "settings.about.privacy.online": "Quand vous cherchez les vacances, Tabula demande les dates à deux services publics et n’envoie que le pays, la langue et la période. Un lien de calendrier n’est ouvert que lorsque vous le saisissez ou le tenez à jour ; un lien gardé reste sur cet appareil, jamais dans les sauvegardes.",
   "edupage.signIn.stay.footer": "Tabula conserve votre nom et votre mot de passe uniquement sur cet appareil, chiffrés, pour vous reconnecter quand EduPage vous déconnecte. Ils ne sont jamais envoyés ailleurs.",
   "mais.stay.footer": "Tabula garde la connexion chiffrée uniquement sur cet appareil. Quand elle prend fin, vous vous reconnectez.",
-  "ais.how.signIn": "Vous vous connectez sur la page de votre université ; Tabula ne voit jamais votre mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou chiffrée sur cet appareil avec « Rester connecté ».",
-  "ais.how.kept": "Gardé seulement sur cet appareil : l’université, votre numéro de cursus ou d’étudiant, vos choix et la dernière réponse."
+  "ais.how.signIn": "Vous vous connectez sur la page de votre université ; Tabula ne voit jamais votre mot de passe. La connexion est gardée seulement pendant que Tabula tourne, ou chiffrée sur cet appareil avec « Rester connecté »."
 }

@@ -7,6 +7,5 @@
   "settings.about.privacy.online": "Pri vyhľadávaní voľných dní sa Tabula pýta na termíny dvoch verejných služieb a posiela im iba krajinu, jazyk a obdobie. Odkaz na kalendár sa otvorí, len keď ho zadáte alebo udržiavate aktuálny; uchovaný odkaz zostáva v tomto zariadení, nikdy v zálohách.",
   "edupage.signIn.stay.footer": "Tabula uchováva vaše meno a heslo iba v tomto zariadení, zašifrované, aby vás znova prihlásila, keď vás EduPage odhlási. Nikdy sa nikam inam neposielajú.",
   "mais.stay.footer": "Tabula uchováva prihlásenie zašifrované len v tomto zariadení. Keď ho univerzitný systém ukončí, prihlásite sa znova.",
-  "ais.how.signIn": "Prihlasujete sa priamo na stránke svojej univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová, len kým je Tabula spustená, alebo so zapnutou voľbou Zapamätať prihlásenie zašifrované v tomto zariadení.",
-  "ais.how.kept": "Uchováva sa iba v tomto zariadení: univerzita, vaše číslo štúdia alebo študentské číslo, vaše voľby a posledná odpoveď."
+  "ais.how.signIn": "Prihlasujete sa priamo na stránke svojej univerzity; Tabula vaše heslo nikdy nevidí. Prihlásenie sa uchová, len kým je Tabula spustená, alebo so zapnutou voľbou Zapamätať prihlásenie zašifrované v tomto zariadení."
 }

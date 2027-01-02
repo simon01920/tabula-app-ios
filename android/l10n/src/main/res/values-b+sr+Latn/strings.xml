@@ -208,6 +208,24 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Snimanje je zaustavljeno zbog prekida, na primer poziva."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Snimanje je zaustavljeno na ograničenju od 10 minuta."</string>
     <string name="attachments_voice_title" formatted="false">"Glasovna beleška"</string>
+    <string name="bakalari_error_certificate" formatted="false">"Server škole ima istekao ili nepouzdan bezbednosni sertifikat, pa Tabula ne može bezbedno da se poveže. Pokušajte kasnije ili obavestite školu."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"Ovog odeljenja više nema na listi škole. Ponovo izaberite odeljenje."</string>
+    <string name="bakalari_error_empty" formatted="false">"Raspored škole je trenutno prazan, često tokom raspusta. Ništa nije promenjeno; pokušajte ponovo kasnije."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"Škola je promenila grupe ovog odeljenja. Ponovo izaberite svoje grupe."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"Ovo nije adresa škole u sistemu Bakaláři. Izaberite školu sa liste ili kopirajte adresu njene Bakaláři stranice."</string>
+    <string name="bakalari_error_moved" formatted="false">"Bakaláři adresa škole sada vodi na drugi server. Ponovo izaberite školu sa liste."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"Ova škola ne objavljuje javni raspored odeljenja u sistemu Bakaláři."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"Bakaláři adresa škole nije bezbedna (nema https), pa je Tabula ne čita."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"Ova škola prikazuje raspored tek posle prijave. Prijava u Bakaláři još nije podržana; umesto toga možete da uvezete fotografiju rasporeda."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"Odgovor škole je veći nego što Tabula prihvata."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"Bakaláři server škole nije odgovorio. Proverite vezu i pokušajte ponovo kasnije."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři je poslao stranicu koju Tabula ne može da pročita. Ništa nije promenjeno; pokušajte ponovo kasnije ili uvezite fotografiju rasporeda."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula nije povezana sa kompanijom BAKALÁŘI software s.r.o."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="few">"%1$d časa nisu mogla da se rasporede i izostavljena su."</item>
+        <item quantity="one">"%1$d čas nije mogao da se rasporedi i izostavljen je."</item>
+        <item quantity="other">"%1$d časova nije moglo da se rasporedi i izostavljeno je."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"Sve grupe"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Kalendar trenutno nema časove ni ispite. Pokušajte kasnije."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Link se čuva samo na ovom uređaju, nikada u rezervnim kopijama ni na Google disku."</string>
@@ -256,9 +274,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"Raspored ovog linka je obrisan. Uklonite vezu, pa ponovo dodajte link."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"Kalendar je veći od 5 MB, pa nije učitan."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"Link nije vratio kalendar."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Obriši časove"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Obriši časove i ispite"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Zadrži časove"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula zaboravlja link, ali on i dalje radi na univerzitetu; gde univerzitet to dozvoljava, možete ga tamo isključiti. Časovi iz njega mogu ostati kao obični časovi ili biti obrisani. Ono što ste sami dodali ostaje."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula zaboravlja link, ali on i dalje radi na univerzitetu; gde univerzitet to dozvoljava, možete ga tamo isključiti. Časovi i ispiti iz njega mogu ostati, bez ažuriranja, ili biti obrisani. Ono što ste sami dodali ostaje."</string>
     <string name="calendarLink_remove_title" formatted="false">"Ukloniti link kalendara?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Dodaj link kalendara"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Dodajte jednom link kalendara svog univerziteta i Tabula će ažurirati Vaš raspored i ispite."</string>
@@ -725,7 +743,7 @@
     <string name="edupage_groups_none" formatted="false">"Nijedna"</string>
     <string name="edupage_groups_term" formatted="false">"Polugodište"</string>
     <string name="edupage_groups_title" formatted="false">"Grupe"</string>
-    <string name="edupage_import_connected_message" formatted="false">"Tabula drži jednu vezu sa EduPage-om. Promenite razred ili uklonite vezu u Podešavanja › Veza sa školom."</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula može imati samo jednu vezu sa EduPage-om. Promenite razred ili uklonite vezu u Podešavanja › Veza sa školom."</string>
     <string name="edupage_import_connected_open" formatted="false">"Otvori podešavanja"</string>
     <string name="edupage_import_connected_title" formatted="false">"Već povezano sa EduPage-om"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"Proverite adresu i dodirnite je da biste nastavili."</string>
@@ -1382,7 +1400,7 @@
     <string name="mais_error_notACalendar" formatted="false">"Univerzitet je poslao veb-stranicu umesto kalendara."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula ne otvara ovu adresu."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula još ne ume da pročita ovu stranicu MAIS-a."</string>
-    <string name="mais_error_notYourData" formatted="false">"Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala. Ako vam se ime u MAIS-u promenilo, odjavite se sa opcijom Obriši i ponovo se povežite."</string>
+    <string name="mais_error_notYourData" formatted="false">"Na stranici se ne vidi da je vaša, pa je Tabula nije pročitala. Ako vam se ime u MAIS-u promenilo, odjavite se sa opcijom Obriši ocene i rokove za ispite i ponovo se povežite."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Ovde još nema šta da se izabere."</string>
     <string name="mais_error_pageChanged" formatted="false">"Stranica MAIS izgleda drugačije nego što je Tabula zna. Možda ju je promenilo ažuriranje."</string>
     <string name="mais_error_save" formatted="false">"Podaci su dodati, ali Tabula nije mogla da sačuva vezu, pa se neće ažurirati. Povežite se ponovo u Podešavanja › Veza sa školom."</string>
@@ -1893,7 +1911,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Ocene i ispiti ove veze nalaze se u drugom rasporedu. Nastavite da ih sinhronizujete tamo ili uklonite vezu zajedno sa podacima i povežite je ponovo."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Raspored iz škole nema nijedan čas. Proverite da li ste izabrali pravo odeljenje ili ga ipak primenite."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Ova škola šalje i svoj raspored, pa ne može da ide u vaš raspored. Povežite je kao novi raspored."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Škola je poslala mnogo manje nego prošli put ili je većina podataka nova, pa ništa nije promenjeno. Proverite podatke u svojoj školi pre nego što ih ipak primenite."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"U odgovoru škole ostalo je manje od polovine onoga što je poslala prošli put, pa ništa nije promenjeno. Proverite podatke u svojoj školi pre nego što ih ipak primenite."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Raspored ove veze sa školom je obrisan. Povežite se ponovo da biste ga vratili."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula koristi fontove, simbole i biblioteke otvorenog koda. Njihova obaveštenja o licencama navedena su ispod."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula ne sadrži biblioteke drugih proizvođača."</string>

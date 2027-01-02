@@ -202,6 +202,23 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Recording stopped because of an interruption, such as a call."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Recording stopped at the 10-minute limit."</string>
     <string name="attachments_voice_title" formatted="false">"Voice Note"</string>
+    <string name="bakalari_error_certificate" formatted="false">"The school's server has an expired or untrusted security certificate, so Tabula cannot connect safely. Try again later, or tell the school."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"This class is no longer in the school's list. Choose the class again."</string>
+    <string name="bakalari_error_empty" formatted="false">"The school's timetable is empty right now, often during holidays. Nothing was changed; try again later."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"The school changed the groups of this class. Choose your groups again."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"This is not a Bakaláři school address. Pick the school from the list, or copy the address of its Bakaláři page."</string>
+    <string name="bakalari_error_moved" formatted="false">"The school's Bakaláři address now leads to another server. Pick the school from the list again."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"This school does not publish a public class timetable in Bakaláři. You can import the timetable from a photo or a calendar file instead."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"The school's Bakaláři address is not secure (no https), so Tabula does not read it."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"This school shows its timetable only after sign-in. Signing in to Bakaláři is not supported yet; you can import a photo of the timetable instead."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"The school's answer is larger than Tabula accepts. You can import the timetable from a photo or a calendar file instead."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"The school's Bakaláři server did not answer. Check your connection and try again later."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři sent a page Tabula cannot read. Nothing was changed; try again later, or import a photo of the timetable."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula is not affiliated with BAKALÁŘI software s.r.o."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="one">"%1$d lesson could not be placed and was left out."</item>
+        <item quantity="other">"%1$d lessons could not be placed and were left out."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"All Groups"</string>
     <string name="calendarLink_connect_empty" formatted="false">"The calendar has no lessons or exams right now. Try again later."</string>
     <string name="calendarLink_connect_footer" formatted="false">"The link is kept only on this device, never in backups or Google Drive."</string>
@@ -250,9 +267,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"The timetable of this link was deleted. Remove the connection, then add the link again."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"The calendar is larger than 5 MB, so it was not loaded."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"The link did not return a calendar."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Delete Lessons"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Delete Lessons and Exams"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Keep Lessons"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula forgets the link, but it keeps working at your university; where your university allows it, you can turn it off there. The lessons from it can stay as normal lessons, or be deleted. What you added yourself stays."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula forgets the link, but it keeps working at your university; where your university allows it, you can turn it off there. The lessons and exams from it can stay, no longer updated, or be deleted. What you added yourself stays."</string>
     <string name="calendarLink_remove_title" formatted="false">"Remove the calendar link?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Add Calendar Link"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Add your university's calendar link once, and Tabula keeps your timetable and exams up to date."</string>
@@ -701,7 +718,7 @@
     <string name="edupage_groups_none" formatted="false">"None"</string>
     <string name="edupage_groups_term" formatted="false">"Term"</string>
     <string name="edupage_groups_title" formatted="false">"Groups"</string>
-    <string name="edupage_import_connected_message" formatted="false">"Tabula keeps one EduPage connection. Change the class or remove the connection in Settings › School Connection."</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula can have only one EduPage connection. Change the class or remove the connection in Settings › School Connection."</string>
     <string name="edupage_import_connected_open" formatted="false">"Open Settings"</string>
     <string name="edupage_import_connected_title" formatted="false">"Already Connected to EduPage"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"Check the address and tap it to go on."</string>
@@ -710,7 +727,7 @@
     <string name="edupage_lookup_none" formatted="false">"Tabula could not find your school's EduPage from this website. Ask your school for its EduPage name (the part before .edupage.org), or import a photo of your timetable."</string>
     <string name="edupage_lookup_none_header" formatted="false">"EduPage Not Found"</string>
     <string name="edupage_name" formatted="false">"EduPage"</string>
-    <string name="edupage_notAffiliated" formatted="false">"Tabula is not connected with aSc or EduPage."</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula is not affiliated with aSc or EduPage."</string>
     <string name="edupage_nothing_message" formatted="false">"Your school does not publish a timetable on EduPage at the moment. You can import a photo or PDF of your timetable instead."</string>
     <string name="edupage_nothing_title" formatted="false">"No Timetable Published"</string>
     <string name="edupage_part_changes" formatted="false">"Changes"</string>
@@ -1331,7 +1348,7 @@
     <string name="mais_error_notACalendar" formatted="false">"The university sent a web page instead of a calendar."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula does not open this address."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula cannot read this MAIS page yet."</string>
-    <string name="mais_error_notYourData" formatted="false">"This page does not show that it is yours, so Tabula did not read it. If your name changed in MAIS, sign out with Delete and connect again."</string>
+    <string name="mais_error_notYourData" formatted="false">"This page does not show that it is yours, so Tabula did not read it. If your name changed in MAIS, sign out with Delete Grades and Exam Dates and connect again."</string>
     <string name="mais_error_nothingOffered" formatted="false">"There is nothing to choose here yet."</string>
     <string name="mais_error_pageChanged" formatted="false">"The MAIS page looks different from what Tabula knows. An update may have changed it."</string>
     <string name="mais_error_save" formatted="false">"The data was added, but Tabula could not save the connection, so it will not be updated. Connect again in Settings › School Connection."</string>
@@ -1346,7 +1363,7 @@
     <string name="mais_how_signIn" formatted="false">"You sign in on your university’s own MAIS page. Tabula does not see or keep your password; it keeps only the sign-in, on this device."</string>
     <string name="mais_keepSyncing" formatted="false">"Keep Syncing in “%1$s”"</string>
     <string name="mais_name" formatted="false">"MAIS"</string>
-    <string name="mais_notAffiliated" formatted="false">"Tabula is not connected with ITernal or MAIS."</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula is not affiliated with ITernal or MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d row could not be read and was left out."</item>
         <item quantity="other">"%1$d rows could not be read and were left out."</item>
@@ -1814,7 +1831,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"The grades and exams of this connection are in another timetable. Keep syncing them there, or remove the connection with its data and connect it again."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"The timetable from the school has no lessons. Check that you chose the right class, or apply it anyway."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"This school sends a timetable of its own, so it cannot go into your timetable. Connect it as a new timetable."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"The school sent much less than last time, or most of it is new, so nothing was changed. Check the data at your school before you apply it anyway."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Less than half of what the school sent last time is still in its answer, so nothing was changed. Check the data at your school before you apply it anyway."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"The timetable of this school connection was deleted. Connect again to get it back."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula uses open-source fonts, symbols and libraries. Their license notices are listed below."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula doesn't include any third-party libraries."</string>

@@ -202,6 +202,23 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Die Aufnahme wurde durch eine Unterbrechung, z. B. einen Anruf, beendet."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Die Aufnahme wurde beim Limit von 10 Minuten beendet."</string>
     <string name="attachments_voice_title" formatted="false">"Sprachnotiz"</string>
+    <string name="bakalari_error_certificate" formatted="false">"Der Server der Schule hat ein abgelaufenes oder nicht vertrauenswürdiges Sicherheitszertifikat, daher kann Tabula keine sichere Verbindung herstellen. Versuche es später erneut oder informiere die Schule."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"Diese Klasse steht nicht mehr in der Liste der Schule. Wähle die Klasse erneut."</string>
+    <string name="bakalari_error_empty" formatted="false">"Der Stundenplan der Schule ist gerade leer, oft in den Ferien. Es wurde nichts geändert; versuche es später erneut."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"Die Schule hat die Gruppen dieser Klasse geändert. Wähle deine Gruppen erneut."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"Das ist keine Bakaláři-Schuladresse. Wähle die Schule aus der Liste oder kopiere die Adresse ihrer Bakaláři-Seite."</string>
+    <string name="bakalari_error_moved" formatted="false">"Die Bakaláři-Adresse der Schule führt jetzt zu einem anderen Server. Wähle die Schule erneut aus der Liste."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"Diese Schule veröffentlicht in Bakaláři keinen öffentlichen Klassenstundenplan. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"Die Bakaláři-Adresse der Schule ist nicht sicher (kein https), daher liest Tabula sie nicht."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"Diese Schule zeigt ihren Stundenplan nur nach der Anmeldung. Die Anmeldung bei Bakaláři wird noch nicht unterstützt; du kannst stattdessen ein Foto des Stundenplans importieren."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"Die Antwort der Schule ist größer, als Tabula annimmt. Du kannst den Stundenplan stattdessen aus einem Foto oder einer Kalenderdatei importieren."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"Der Bakaláři-Server der Schule hat nicht geantwortet. Prüfe deine Verbindung und versuche es später erneut."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři hat eine Seite gesendet, die Tabula nicht lesen kann. Es wurde nichts geändert; versuche es später erneut oder importiere ein Foto des Stundenplans."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula steht in keiner Verbindung zu BAKALÁŘI software s.r.o."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="one">"%1$d Stunde konnte nicht eingeordnet werden und wurde ausgelassen."</item>
+        <item quantity="other">"%1$d Stunden konnten nicht eingeordnet werden und wurden ausgelassen."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"Alle Gruppen"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Der Kalender hat gerade keine Stunden oder Prüfungen. Versuche es später noch einmal."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Der Link wird nur auf diesem Gerät gespeichert, nie in Backups oder Google Drive."</string>
@@ -250,9 +267,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"Der Stundenplan dieses Links wurde gelöscht. Entferne die Verbindung und füge den Link dann erneut hinzu."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"Der Kalender ist größer als 5 MB und wurde daher nicht geladen."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"Der Link hat keinen Kalender geliefert."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Stunden löschen"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Stunden und Prüfungen löschen"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Stunden behalten"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula vergisst den Link, an deiner Hochschule funktioniert er aber weiter; wo die Hochschule es erlaubt, kannst du ihn dort abschalten. Die Stunden daraus können als normale Stunden bleiben oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula vergisst den Link, an deiner Hochschule funktioniert er aber weiter; wo die Hochschule es erlaubt, kannst du ihn dort abschalten. Die Stunden und Prüfungen daraus können bleiben, ohne Aktualisierung, oder gelöscht werden. Was du selbst hinzugefügt hast, bleibt."</string>
     <string name="calendarLink_remove_title" formatted="false">"Kalenderlink entfernen?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Kalenderlink hinzufügen"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Füge den Kalenderlink deiner Hochschule einmal hinzu, und Tabula hält deinen Stundenplan und deine Prüfungen aktuell."</string>
@@ -701,7 +718,7 @@
     <string name="edupage_groups_none" formatted="false">"Keine"</string>
     <string name="edupage_groups_term" formatted="false">"Halbjahr"</string>
     <string name="edupage_groups_title" formatted="false">"Gruppen"</string>
-    <string name="edupage_import_connected_message" formatted="false">"Tabula behält eine EduPage-Verbindung. Ändere die Klasse oder entferne die Verbindung in Einstellungen › Schulverbindung."</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula kann nur eine EduPage-Verbindung haben. Ändere die Klasse oder entferne die Verbindung in Einstellungen › Schulverbindung."</string>
     <string name="edupage_import_connected_open" formatted="false">"Einstellungen öffnen"</string>
     <string name="edupage_import_connected_title" formatted="false">"Bereits mit EduPage verbunden"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"Prüfe die Adresse und tippe darauf, um fortzufahren."</string>
@@ -1331,7 +1348,7 @@
     <string name="mais_error_notACalendar" formatted="false">"Die Hochschule hat eine Webseite statt eines Kalenders gesendet."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula öffnet diese Adresse nicht."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula kann diese MAIS-Seite noch nicht lesen."</string>
-    <string name="mais_error_notYourData" formatted="false">"Diese Seite zeigt nicht, dass sie deine ist, daher hat Tabula sie nicht gelesen. Wenn sich dein Name in MAIS geändert hat, melde dich mit Löschen ab und verbinde dich neu."</string>
+    <string name="mais_error_notYourData" formatted="false">"Diese Seite zeigt nicht, dass sie deine ist, daher hat Tabula sie nicht gelesen. Wenn sich dein Name in MAIS geändert hat, melde dich mit „Noten und Prüfungstermine löschen“ ab und verbinde dich neu."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Hier gibt es noch nichts zur Auswahl."</string>
     <string name="mais_error_pageChanged" formatted="false">"Die MAIS-Seite sieht anders aus, als Tabula sie kennt. Ein Update hat sie vielleicht geändert."</string>
     <string name="mais_error_save" formatted="false">"Die Daten wurden hinzugefügt, aber Tabula konnte die Verbindung nicht speichern und aktualisiert sie deshalb nicht. Verbinde dich erneut in Einstellungen › Schulverbindung."</string>
@@ -1814,7 +1831,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Die Noten und Prüfungen dieser Verbindung sind in einem anderen Stundenplan. Synchronisiere sie weiter dort oder entferne die Verbindung mit ihren Daten und verbinde sie neu."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Der Stundenplan der Schule enthält keine Stunden. Prüfe, ob du die richtige Klasse gewählt hast, oder übernimm ihn trotzdem."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Diese Schule sendet auch einen eigenen Stundenplan und kann deshalb nicht in deinen Stundenplan. Verbinde sie als neuen Stundenplan."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Die Schule hat viel weniger als beim letzten Mal gesendet oder das meiste ist neu, daher wurde nichts geändert. Prüfe die Daten bei deiner Schule, bevor du sie trotzdem übernimmst."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"In der Antwort der Schule ist weniger als die Hälfte von dem übrig, was sie beim letzten Mal gesendet hat, daher wurde nichts geändert. Prüfe die Daten bei deiner Schule, bevor du sie trotzdem übernimmst."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Der Stundenplan dieser Schulverbindung wurde gelöscht. Verbinde dich erneut, um ihn zurückzubekommen."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula verwendet quelloffene Schriften, Symbole und Bibliotheken. Ihre Lizenzhinweise sind unten aufgeführt."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula enthält keine Bibliotheken von Drittanbietern."</string>

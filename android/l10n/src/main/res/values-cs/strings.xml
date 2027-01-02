@@ -107,7 +107,7 @@
     <string name="ais_into_this" formatted="false">"Tento rozvrh"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Propojit nové studium"</string>
-    <string name="ais_notAffiliated" formatted="false">"Tabula není spojena s vaší univerzitou ani s autory systémů AiS2 a UIS."</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula nijak nesouvisí s vaší univerzitou ani s autory systémů AiS2 a UIS."</string>
     <string name="ais_offer_ais2" formatted="false">"Rozvrh, známky a termíny zkoušek"</string>
     <string name="ais_offer_uis" formatted="false">"Rozvrh"</string>
     <string name="ais_part_timetable" formatted="false">"Rozvrh"</string>
@@ -214,6 +214,25 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Nahrávání se zastavilo kvůli přerušení, například hovoru."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Nahrávání se zastavilo po dosažení limitu 10 minut."</string>
     <string name="attachments_voice_title" formatted="false">"Hlasová poznámka"</string>
+    <string name="bakalari_error_certificate" formatted="false">"Server školy má prošlý nebo nedůvěryhodný bezpečnostní certifikát, takže se k němu Tabula nemůže bezpečně připojit. Zkuste to později, nebo dejte vědět škole."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"Tato třída už v seznamu školy není. Vyberte prosím třídu znovu."</string>
+    <string name="bakalari_error_empty" formatted="false">"Rozvrh školy je teď prázdný, často o prázdninách. Nic se nezměnilo; zkuste to prosím později znovu."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"Škola změnila skupiny této třídy. Vyberte prosím své skupiny znovu."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"Toto není adresa školy v systému Bakaláři. Vyberte školu ze seznamu, nebo zkopírujte adresu její stránky Bakaláři."</string>
+    <string name="bakalari_error_moved" formatted="false">"Adresa školy v systému Bakaláři teď vede na jiný server. Vyberte prosím školu ze seznamu znovu."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"Tato škola v Bakalářích nezveřejňuje veřejný rozvrh tříd. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"Adresa školy v systému Bakaláři není zabezpečená (chybí https), proto ji Tabula nečte."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"Tato škola zobrazuje rozvrh jen po přihlášení. Přihlášení do Bakalářů Tabula zatím nepodporuje; místo toho můžete importovat fotku rozvrhu."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"Odpověď školy je větší, než Tabula dokáže přijmout. Rozvrh můžete místo toho importovat z fotky nebo ze souboru kalendáře."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"Server Bakaláři vaší školy neodpověděl. Zkontrolujte připojení a zkuste to později znovu."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři poslali stránku, kterou Tabula neumí přečíst. Nic se nezměnilo; zkuste to později znovu, nebo importujte fotku rozvrhu."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula nijak nesouvisí se společností BAKALÁŘI software s.r.o."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="few">"%1$d hodiny se nepodařilo zařadit, a proto byly vynechány."</item>
+        <item quantity="many">"%1$d hodiny se nepodařilo zařadit, a proto byly vynechány."</item>
+        <item quantity="one">"%1$d hodinu se nepodařilo zařadit, a proto byla vynechána."</item>
+        <item quantity="other">"%1$d hodin se nepodařilo zařadit, a proto byly vynechány."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"Všechny skupiny"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Kalendář teď nemá žádné hodiny ani zkoušky. Zkuste to později."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Odkaz se uchovává jen v tomto zařízení, nikdy v zálohách ani na Disku Google."</string>
@@ -262,9 +281,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"Rozvrh, který tento odkaz aktualizoval, byl smazán. Odstraňte propojení a pak odkaz přidejte znovu."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"Kalendář je větší než 5 MB, proto se nenačetl."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"Odkaz nevrátil kalendář."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Smazat hodiny"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Smazat hodiny a zkoušky"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Ponechat hodiny"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula odkaz zapomene, ale na vaší univerzitě bude fungovat dál; pokud to univerzita umožňuje, můžete ho tam vypnout. Hodiny z něj mohou zůstat jako běžné hodiny nebo se mohou smazat. Co jste přidali sami, zůstane."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula odkaz zapomene, ale na vaší univerzitě bude fungovat dál; pokud to univerzita umožňuje, můžete ho tam vypnout. Hodiny a zkoušky z něj mohou zůstat bez dalších aktualizací nebo se mohou smazat. Co jste přidali sami, zůstane."</string>
     <string name="calendarLink_remove_title" formatted="false">"Odstranit odkaz na kalendář?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Přidat odkaz na kalendář"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Přidejte jednou odkaz na kalendář své univerzity a Tabula bude váš rozvrh a zkoušky udržovat aktuální."</string>
@@ -1217,10 +1236,10 @@
     </plurals>
     <string name="import_calendar_single_addExams" formatted="false">"Přidat zkoušky do „%1$s“"</string>
     <plurals name="import_calendar_single_alreadyThere">
-        <item quantity="few">"%1$d zkoušky už v rozvrhu jsou a vynechají se."</item>
-        <item quantity="many">"%1$d zkoušky už v rozvrhu je a vynechá se."</item>
-        <item quantity="one">"%1$d zkouška už v rozvrhu je a vynechá se."</item>
-        <item quantity="other">"%1$d zkoušek už v rozvrhu je a vynechá se."</item>
+        <item quantity="few">"%1$d zkoušky už jsou v rozvrhu a vynechají se."</item>
+        <item quantity="many">"%1$d zkoušky už je v rozvrhu a vynechá se."</item>
+        <item quantity="one">"%1$d zkouška už je v rozvrhu a vynechá se."</item>
+        <item quantity="other">"%1$d zkoušek už je v rozvrhu a vynechá se."</item>
     </plurals>
     <string name="import_calendar_single_choice_exam" formatted="false">"Zkouška"</string>
     <string name="import_calendar_single_choice_leaveOut" formatted="false">"Vynechat"</string>
@@ -1972,7 +1991,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Známky a zkoušky z tohoto propojení jsou v jiném rozvrhu. Synchronizujte je dál tam nebo propojení odstraňte i s daty a vytvořte ho znovu."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Rozvrh ze školy nemá žádné hodiny. Zkontrolujte, zda jste vybrali správnou třídu, nebo ho přesto použijte."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Tato škola posílá i vlastní rozvrh, proto nemůže jít do vašeho rozvrhu. Propojte ji jako nový rozvrh."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Škola poslala mnohem méně než minule nebo je většina údajů nová, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte údaje v systému své školy."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"V odpovědi školy zůstala méně než polovina toho, co poslala minule, proto se nic nezměnilo. Než to přesto použijete, zkontrolujte údaje v systému své školy."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Rozvrh tohoto propojení se školou byl smazán. Pokud ho chcete zpět, vytvořte propojení znovu."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula používá písma, symboly a knihovny s otevřeným zdrojovým kódem. Jejich licenční oznámení jsou uvedena níže."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula neobsahuje žádné knihovny třetích stran."</string>

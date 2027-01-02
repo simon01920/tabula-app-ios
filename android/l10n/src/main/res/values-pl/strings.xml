@@ -214,6 +214,25 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Nagrywanie zatrzymało się z powodu przerwania, np. połączenia."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Nagrywanie zatrzymało się po osiągnięciu limitu 10 minut."</string>
     <string name="attachments_voice_title" formatted="false">"Notatka głosowa"</string>
+    <string name="bakalari_error_certificate" formatted="false">"Serwer szkoły ma wygasły lub niezaufany certyfikat bezpieczeństwa, więc Tabula nie może bezpiecznie się połączyć. Spróbuj później albo daj znać szkole."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"Tej klasy nie ma już na liście szkoły. Wybierz klasę ponownie."</string>
+    <string name="bakalari_error_empty" formatted="false">"Plan lekcji szkoły jest teraz pusty, często w czasie ferii. Nic nie zostało zmienione; spróbuj ponownie później."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"Szkoła zmieniła grupy tej klasy. Wybierz swoje grupy ponownie."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"To nie jest adres szkoły w systemie Bakaláři. Wybierz szkołę z listy albo skopiuj adres jej strony Bakaláři."</string>
+    <string name="bakalari_error_moved" formatted="false">"Adres szkoły w systemie Bakaláři prowadzi teraz do innego serwera. Wybierz szkołę z listy ponownie."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"Ta szkoła nie publikuje w systemie Bakaláři publicznego planu lekcji klas. Zamiast tego możesz zaimportować plan lekcji ze zdjęcia albo z pliku kalendarza."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"Adres szkoły w systemie Bakaláři nie jest bezpieczny (brak https), dlatego Tabula go nie odczytuje."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"Ta szkoła pokazuje plan lekcji dopiero po zalogowaniu. Logowanie do Bakaláři nie jest jeszcze obsługiwane; zamiast tego możesz zaimportować zdjęcie planu lekcji."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"Odpowiedź szkoły jest większa, niż Tabula przyjmuje. Zamiast tego możesz zaimportować plan lekcji ze zdjęcia albo z pliku kalendarza."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"Serwer Bakaláři szkoły nie odpowiedział. Sprawdź połączenie i spróbuj ponownie później."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři wysłał stronę, której Tabula nie potrafi odczytać. Nic nie zostało zmienione; spróbuj ponownie później albo zaimportuj zdjęcie planu lekcji."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula nie jest powiązana z BAKALÁŘI software s.r.o."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="few">"Pominięto %1$d lekcje, których nie udało się umieścić."</item>
+        <item quantity="many">"Pominięto %1$d lekcji, których nie udało się umieścić."</item>
+        <item quantity="one">"Pominięto %1$d lekcję, której nie udało się umieścić."</item>
+        <item quantity="other">"Pominięto %1$d lekcji, których nie udało się umieścić."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"Wszystkie grupy"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Kalendarz nie ma teraz zajęć ani egzaminów. Spróbuj później."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Link jest przechowywany tylko na tym urządzeniu, nigdy w kopiach zapasowych ani na Dysku Google."</string>
@@ -262,9 +281,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"Plan tego linku został usunięty. Usuń połączenie, a potem dodaj link ponownie."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"Kalendarz jest większy niż 5 MB, więc nie został wczytany."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"Link nie zwrócił kalendarza."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Usuń zajęcia"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Usuń zajęcia i egzaminy"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Zachowaj zajęcia"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula zapomni link, ale na uczelni będzie on nadal działał; jeśli uczelnia na to pozwala, możesz go tam wyłączyć. Zajęcia z niego mogą zostać jako zwykłe zajęcia albo zostać usunięte. To, co dodałeś sam, zostanie."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula zapomni link, ale na uczelni będzie on nadal działał; jeśli uczelnia na to pozwala, możesz go tam wyłączyć. Zajęcia i egzaminy z niego mogą zostać, bez aktualizacji, albo zostać usunięte. To, co dodałeś sam, zostanie."</string>
     <string name="calendarLink_remove_title" formatted="false">"Usunąć link do kalendarza?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Dodaj link do kalendarza"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Dodaj raz link do kalendarza swojej uczelni, a Tabula będzie aktualizować Twój plan i egzaminy."</string>
@@ -749,7 +768,7 @@
     <string name="edupage_groups_none" formatted="false">"Brak"</string>
     <string name="edupage_groups_term" formatted="false">"Semestr"</string>
     <string name="edupage_groups_title" formatted="false">"Grupy"</string>
-    <string name="edupage_import_connected_message" formatted="false">"Tabula obsługuje jedno połączenie z EduPage. Zmień klasę lub usuń połączenie w Ustawienia › Połączenie ze szkołą."</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula może mieć tylko jedno połączenie z EduPage. Zmień klasę lub usuń połączenie w Ustawienia › Połączenie ze szkołą."</string>
     <string name="edupage_import_connected_open" formatted="false">"Otwórz ustawienia"</string>
     <string name="edupage_import_connected_title" formatted="false">"Już połączono z EduPage"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"Sprawdź adres i dotknij go, aby przejść dalej."</string>
@@ -1433,7 +1452,7 @@
     <string name="mais_error_notACalendar" formatted="false">"Uczelnia wysłała stronę internetową zamiast kalendarza."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula nie otwiera tego adresu."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula nie potrafi jeszcze odczytać tej strony MAIS."</string>
-    <string name="mais_error_notYourData" formatted="false">"Ta strona nie pokazuje, że należy do Ciebie, więc Tabula jej nie odczytała. Jeśli Twoje imię lub nazwisko w MAIS się zmieniło, wyloguj się z opcją Usuń i połącz ponownie."</string>
+    <string name="mais_error_notYourData" formatted="false">"Ta strona nie pokazuje, że należy do Ciebie, więc Tabula jej nie odczytała. Jeśli Twoje imię lub nazwisko w MAIS się zmieniło, wyloguj się z opcją Usuń oceny i terminy egzaminów i połącz ponownie."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Na razie nie ma tu nic do wyboru."</string>
     <string name="mais_error_pageChanged" formatted="false">"Strona MAIS wygląda inaczej, niż zna ją Tabula. Mogła ją zmienić aktualizacja."</string>
     <string name="mais_error_save" formatted="false">"Dane zostały dodane, ale Tabula nie mogła zapisać połączenia, więc nie będą aktualizowane. Połącz się ponownie w Ustawienia › Połączenie ze szkołą."</string>
@@ -1972,7 +1991,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Oceny i egzaminy z tego połączenia są w innym planie. Synchronizuj je dalej tam albo usuń połączenie razem z danymi i połącz ponownie."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Plan lekcji ze szkoły nie zawiera żadnych lekcji. Sprawdź, czy wybrano właściwą klasę, albo mimo to go zastosuj."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Ta szkoła wysyła też własny plan, więc nie może trafić do Twojego planu. Połącz ją jako nowy plan."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Szkoła wysłała dużo mniej niż ostatnio albo większość danych jest nowa, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź dane w swojej szkole."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"W odpowiedzi szkoły zostało mniej niż połowa tego, co wysłała ostatnio, więc nic nie zmieniono. Zanim mimo to zastosujesz zmiany, sprawdź dane w swojej szkole."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Plan lekcji tego połączenia ze szkołą został usunięty. Połącz się ponownie, aby go odzyskać."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula korzysta z czcionek, symboli i bibliotek o otwartym kodzie źródłowym. Informacje o ich licencjach znajdują się poniżej."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula nie zawiera żadnych bibliotek innych firm."</string>

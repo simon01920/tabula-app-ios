@@ -202,6 +202,23 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"A felvétel egy megszakítás, például hívás miatt leállt."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"A felvétel a 10 perces korlát elérésekor leállt."</string>
     <string name="attachments_voice_title" formatted="false">"Hangjegyzet"</string>
+    <string name="bakalari_error_certificate" formatted="false">"Az iskola szerverének biztonsági tanúsítványa lejárt vagy nem megbízható, ezért a Tabula nem tud biztonságosan csatlakozni. Próbáld újra később, vagy szólj az iskolának."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"Ez az osztály már nem szerepel az iskola listáján. Válaszd ki újra az osztályt."</string>
+    <string name="bakalari_error_empty" formatted="false">"Az iskola órarendje most üres, gyakran a szünidőben. Semmi sem változott; próbáld újra később."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"Az iskola megváltoztatta az osztály csoportjait. Válaszd ki újra a csoportjaidat."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"Ez nem Bakaláři-iskolacím. Válaszd ki az iskolát a listából, vagy másold be a Bakaláři-oldalának címét."</string>
+    <string name="bakalari_error_moved" formatted="false">"Az iskola Bakaláři-címe most egy másik szerverre vezet. Válaszd ki újra az iskolát a listából."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"Ez az iskola nem tesz közzé nyilvános osztályórarendet a Bakaláři rendszerben. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"Az iskola Bakaláři-címe nem biztonságos (nincs https), ezért a Tabula nem olvassa."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"Ez az iskola csak bejelentkezés után mutatja az órarendjét. A Bakaláři-bejelentkezés még nem támogatott; helyette importálhatsz fotót az órarendről."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"Az iskola válasza nagyobb, mint amit a Tabula elfogad. Helyette importálhatod az órarendet fotóról vagy naptárfájlból."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"Az iskola Bakaláři-szervere nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra később."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"A Bakaláři olyan oldalt küldött, amelyet a Tabula nem tud olvasni. Semmi sem változott; próbáld újra később, vagy importálj fotót az órarendről."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"A Tabula nem áll kapcsolatban a BAKALÁŘI software s.r.o. céggel."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="one">"%1$d órát nem sikerült beosztani, ezért kimaradt."</item>
+        <item quantity="other">"%1$d órát nem sikerült beosztani, ezért kimaradtak."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"Összes csoport"</string>
     <string name="calendarLink_connect_empty" formatted="false">"A naptárban most nincs óra és vizsga. Próbáld újra később."</string>
     <string name="calendarLink_connect_footer" formatted="false">"A hivatkozást csak ez az eszköz tárolja, soha nem a biztonsági mentések vagy a Google Drive."</string>
@@ -250,9 +267,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"Ennek a hivatkozásnak az órarendje törölve lett. Távolítsd el a kapcsolatot, majd add hozzá újra a hivatkozást."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"A naptár nagyobb 5 MB-nál, ezért nem lett betöltve."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"A hivatkozás nem naptárt adott vissza."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Órák törlése"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Órák és vizsgák törlése"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Órák megtartása"</string>
-    <string name="calendarLink_remove_message" formatted="false">"A Tabula elfelejti a hivatkozást, de az egyetemeden tovább működik; ha az egyetem engedi, ott kikapcsolhatod. Az onnan érkezett órák megmaradhatnak normál óraként, vagy törölhetők. Amit te adtál hozzá, megmarad."</string>
+    <string name="calendarLink_remove_message" formatted="false">"A Tabula elfelejti a hivatkozást, de az egyetemeden tovább működik; ha az egyetem engedi, ott kikapcsolhatod. Az onnan érkezett órák és vizsgák megmaradhatnak frissítés nélkül, vagy törölhetők. Amit te adtál hozzá, megmarad."</string>
     <string name="calendarLink_remove_title" formatted="false">"Eltávolítod a naptárhivatkozást?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Naptárhivatkozás hozzáadása"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Add hozzá egyszer az egyetemed naptárhivatkozását, és a Tabula naprakészen tartja az órarendedet és a vizsgáidat."</string>
@@ -701,7 +718,7 @@
     <string name="edupage_groups_none" formatted="false">"Nincs"</string>
     <string name="edupage_groups_term" formatted="false">"Félév"</string>
     <string name="edupage_groups_title" formatted="false">"Csoportok"</string>
-    <string name="edupage_import_connected_message" formatted="false">"A Tabula egy EduPage-kapcsolatot tart fenn. Az osztályt módosíthatod, vagy a kapcsolatot eltávolíthatod itt: Beállítások › Iskolai kapcsolat."</string>
+    <string name="edupage_import_connected_message" formatted="false">"A Tabulának csak egy EduPage-kapcsolata lehet. Az osztályt módosíthatod, vagy a kapcsolatot eltávolíthatod itt: Beállítások › Iskolai kapcsolat."</string>
     <string name="edupage_import_connected_open" formatted="false">"Beállítások megnyitása"</string>
     <string name="edupage_import_connected_title" formatted="false">"Már csatlakoztatva az EduPage-hez"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"Ellenőrizd a címet, és koppintással folytasd."</string>
@@ -1331,7 +1348,7 @@
     <string name="mais_error_notACalendar" formatted="false">"Az egyetem naptár helyett weboldalt küldött."</string>
     <string name="mais_error_notAllowed" formatted="false">"A Tabula nem nyitja meg ezt a címet."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"A Tabula ezt a MAIS oldalt még nem tudja beolvasni."</string>
-    <string name="mais_error_notYourData" formatted="false">"Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be. Ha a neved megváltozott a MAIS-ban, jelentkezz ki a Törlés lehetőséggel, és csatlakozz újra."</string>
+    <string name="mais_error_notYourData" formatted="false">"Az oldalon nem látszik, hogy a tiéd, ezért a Tabula nem olvasta be. Ha a neved megváltozott a MAIS-ban, jelentkezz ki a Jegyek és vizsgaidőpontok törlése lehetőséggel, és csatlakozz újra."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Itt még nincs miből választani."</string>
     <string name="mais_error_pageChanged" formatted="false">"A MAIS oldal másképp néz ki, mint ahogy a Tabula ismeri. Egy frissítés megváltoztathatta."</string>
     <string name="mais_error_save" formatted="false">"Az adatok bekerültek, de a Tabula nem tudta elmenteni a kapcsolatot, ezért nem frissülnek. Csatlakozz újra itt: Beállítások › Iskolai kapcsolat."</string>
@@ -1814,7 +1831,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Ennek a kapcsolatnak a jegyei és vizsgái egy másik órarendben vannak. Szinkronizáld őket továbbra is ott, vagy töröld a kapcsolatot az adatokkal együtt, és csatlakozz újra."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Az iskola órarendjében nincs egyetlen óra sem. Ellenőrizd, hogy a jó osztályt választottad-e, vagy alkalmazd mégis."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Ez az iskola saját órarendet is küld, ezért nem kerülhet a te órarendedbe. Csatold új órarendként."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Az iskola sokkal kevesebbet küldött, mint legutóbb, vagy az adatok többsége új, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az adatokat az iskoládnál."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Az iskola válaszában a legutóbb küldöttek kevesebb mint fele maradt meg, ezért semmi sem változott. Mielőtt mégis alkalmaznád, nézd meg az adatokat az iskoládnál."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Ennek az iskolai kapcsolatnak az órarendje törölve lett. Csatlakozz újra, hogy visszakapd."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"A Tabula nyílt forráskódú betűtípusokat, szimbólumokat és programkönyvtárakat használ. A licencközleményeik alább találhatók."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"A Tabula nem tartalmaz harmadik féltől származó programkönyvtárakat."</string>

@@ -208,6 +208,24 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"Înregistrarea s-a oprit din cauza unei întreruperi, de exemplu un apel."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"Înregistrarea s-a oprit la limita de 10 minute."</string>
     <string name="attachments_voice_title" formatted="false">"Notă vocală"</string>
+    <string name="bakalari_error_certificate" formatted="false">"Serverul școlii are un certificat de securitate expirat sau nesigur, așa că Tabula nu se poate conecta în siguranță. Încearcă mai târziu sau anunță școala."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"Această clasă nu mai este în lista școlii. Alege din nou clasa."</string>
+    <string name="bakalari_error_empty" formatted="false">"Orarul școlii este gol acum, adesea în vacanțe. Nu s-a schimbat nimic; încearcă din nou mai târziu."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"Școala a schimbat grupele acestei clase. Alege din nou grupele tale."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"Aceasta nu este o adresă de școală Bakaláři. Alege școala din listă sau copiază adresa paginii sale Bakaláři."</string>
+    <string name="bakalari_error_moved" formatted="false">"Adresa Bakaláři a școlii duce acum la alt server. Alege din nou școala din listă."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"Această școală nu publică în Bakaláři un orar public al claselor. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"Adresa Bakaláři a școlii nu este securizată (fără https), așa că Tabula nu o citește."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"Această școală își arată orarul doar după autentificare. Autentificarea în Bakaláři nu este încă acceptată; poți importa în schimb o fotografie a orarului."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"Răspunsul școlii este mai mare decât acceptă Tabula. Poți importa în schimb orarul dintr-o fotografie sau dintr-un fișier de calendar."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"Serverul Bakaláři al școlii nu a răspuns. Verifică conexiunea și încearcă din nou mai târziu."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři a trimis o pagină pe care Tabula nu o poate citi. Nu s-a schimbat nimic; încearcă din nou mai târziu sau importă o fotografie a orarului."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula nu este afiliată cu BAKALÁŘI software s.r.o."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="few">"%1$d ore nu au putut fi plasate și au fost omise."</item>
+        <item quantity="one">"%1$d oră nu a putut fi plasată și a fost omisă."</item>
+        <item quantity="other">"%1$d de ore nu au putut fi plasate și au fost omise."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"Toate grupele"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Calendarul nu are acum ore sau examene. Încearcă mai târziu."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Linkul este păstrat doar pe acest dispozitiv, niciodată în copii de rezervă sau în Google Drive."</string>
@@ -256,9 +274,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"Orarul acestui link a fost șters. Elimină conexiunea, apoi adaugă linkul din nou."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"Calendarul are peste 5 MB, așa că nu a fost încărcat."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"Linkul nu a returnat un calendar."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Șterge orele"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Șterge orele și examenele"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Păstrează orele"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula uită linkul, dar el funcționează în continuare la universitate; dacă universitatea permite, îl poți dezactiva acolo. Orele din el pot rămâne ca ore obișnuite sau pot fi șterse. Ce ai adăugat tu rămâne."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula uită linkul, dar el funcționează în continuare la universitate; dacă universitatea permite, îl poți dezactiva acolo. Orele și examenele din el pot rămâne, fără actualizări, sau pot fi șterse. Ce ai adăugat tu rămâne."</string>
     <string name="calendarLink_remove_title" formatted="false">"Elimini linkul de calendar?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Adaugă link de calendar"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Adaugă o singură dată linkul calendarului universității tale, iar Tabula îți ține la zi orarul și examenele."</string>
@@ -725,7 +743,7 @@
     <string name="edupage_groups_none" formatted="false">"Niciuna"</string>
     <string name="edupage_groups_term" formatted="false">"Semestrul"</string>
     <string name="edupage_groups_title" formatted="false">"Grupe"</string>
-    <string name="edupage_import_connected_message" formatted="false">"Tabula păstrează o singură conexiune EduPage. Schimbă clasa sau elimină conexiunea în Setări › Conexiune cu școala."</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula poate avea o singură conexiune EduPage. Schimbă clasa sau elimină conexiunea în Setări › Conexiune cu școala."</string>
     <string name="edupage_import_connected_open" formatted="false">"Deschide setările"</string>
     <string name="edupage_import_connected_title" formatted="false">"EduPage este deja conectat"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"Verifică adresa și atinge-o ca să continui."</string>
@@ -734,7 +752,7 @@
     <string name="edupage_lookup_none" formatted="false">"Tabula nu a găsit EduPage-ul școlii tale pe baza acestui site. Întreabă la școală numele din EduPage (partea dinaintea .edupage.org) sau importă o fotografie a orarului."</string>
     <string name="edupage_lookup_none_header" formatted="false">"EduPage nu a fost găsit"</string>
     <string name="edupage_name" formatted="false">"EduPage"</string>
-    <string name="edupage_notAffiliated" formatted="false">"Tabula nu are legătură cu aSc sau EduPage."</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula nu este afiliată cu aSc sau EduPage."</string>
     <string name="edupage_nothing_message" formatted="false">"Școala ta nu publică acum un orar în EduPage. Poți importa în schimb o fotografie sau un PDF cu orarul."</string>
     <string name="edupage_nothing_title" formatted="false">"Niciun orar publicat"</string>
     <string name="edupage_part_changes" formatted="false">"Modificări"</string>
@@ -1382,7 +1400,7 @@
     <string name="mais_error_notACalendar" formatted="false">"Universitatea a trimis o pagină web în loc de calendar."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula nu deschide această adresă."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula nu poate citi încă această pagină MAIS."</string>
-    <string name="mais_error_notYourData" formatted="false">"Pagina nu arată că este a ta, așa că Tabula nu a citit-o. Dacă numele tău s-a schimbat în MAIS, deconectează-te cu Șterge și conectează-te din nou."</string>
+    <string name="mais_error_notYourData" formatted="false">"Pagina nu arată că este a ta, așa că Tabula nu a citit-o. Dacă numele tău s-a schimbat în MAIS, deconectează-te cu Șterge notele și datele de examen și conectează-te din nou."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Deocamdată nu ai din ce alege aici."</string>
     <string name="mais_error_pageChanged" formatted="false">"Pagina MAIS arată altfel decât o cunoaște Tabula. Poate a schimbat-o o actualizare."</string>
     <string name="mais_error_save" formatted="false">"Datele au fost adăugate, dar Tabula nu a putut salva conexiunea, așa că nu vor fi actualizate. Conectează-te din nou în Setări › Conexiune cu școala."</string>
@@ -1397,7 +1415,7 @@
     <string name="mais_how_signIn" formatted="false">"Te autentifici pe pagina MAIS a universității tale. Tabula nu îți vede și nu păstrează parola; păstrează doar autentificarea, pe acest dispozitiv."</string>
     <string name="mais_keepSyncing" formatted="false">"Continuă sincronizarea în „%1$s”"</string>
     <string name="mais_name" formatted="false">"MAIS"</string>
-    <string name="mais_notAffiliated" formatted="false">"Tabula nu are legătură cu ITernal sau MAIS."</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula nu este afiliată cu ITernal sau MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="few">"%1$d rânduri nu au putut fi citite și au fost omise."</item>
         <item quantity="one">"%1$d rând nu a putut fi citit și a fost omis."</item>
@@ -1893,7 +1911,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Notele și examenele acestei conexiuni sunt în alt orar. Continuă să le sincronizezi acolo sau elimină conexiunea împreună cu datele și conectează-te din nou."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"Orarul de la școală nu are nicio oră. Verifică dacă ai ales clasa potrivită sau aplică-l totuși."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Această școală trimite și un orar propriu, așa că nu poate intra în orarul tău. Conectează-o ca orar nou."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Școala a trimis mult mai puțin decât data trecută sau majoritatea datelor sunt noi, așa că nu s-a schimbat nimic. Verifică datele la școala ta înainte să le aplici totuși."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"În răspunsul școlii a rămas mai puțin de jumătate din ce a trimis data trecută, așa că nu s-a schimbat nimic. Verifică datele la școala ta înainte să le aplici totuși."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"Orarul acestei conexiuni cu școala a fost șters. Conectează-te din nou ca să îl recuperezi."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula folosește fonturi, simboluri și biblioteci open-source. Notele lor de licență sunt afișate mai jos."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula nu include biblioteci de la terți."</string>

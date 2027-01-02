@@ -196,6 +196,22 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"電話などの割り込みにより録音を停止しました。"</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"10分の上限に達したため録音を停止しました。"</string>
     <string name="attachments_voice_title" formatted="false">"ボイスメモ"</string>
+    <string name="bakalari_error_certificate" formatted="false">"学校のサーバーのセキュリティ証明書が期限切れか信頼できないため、Tabula は安全に接続できません。後でもう一度試すか、学校に知らせてください。"</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"このクラスは学校の一覧にもうありません。クラスをもう一度選んでください。"</string>
+    <string name="bakalari_error_empty" formatted="false">"学校の時間割は現在空です（休暇中によくあります）。何も変更していません。後でもう一度試してください。"</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"学校がこのクラスのグループを変更しました。グループをもう一度選んでください。"</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"Bakaláři の学校アドレスではありません。一覧から学校を選ぶか、学校の Bakaláři ページのアドレスをコピーしてください。"</string>
+    <string name="bakalari_error_moved" formatted="false">"学校の Bakaláři アドレスが別のサーバーにつながるようになりました。一覧から学校をもう一度選んでください。"</string>
+    <string name="bakalari_error_notPublished" formatted="false">"この学校は Bakaláři でクラスの時間割を公開していません。代わりに、写真やカレンダーファイルから時間割を読み込めます。"</string>
+    <string name="bakalari_error_notSecure" formatted="false">"学校の Bakaláři アドレスは安全ではない（https ではない）ため、Tabula は読み込みません。"</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"この学校はサインイン後にのみ時間割を表示します。Bakaláři へのサインインにはまだ対応していません。代わりに時間割の写真を読み込めます。"</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"学校からの応答が Tabula の上限を超えています。代わりに、写真やカレンダーファイルから時間割を読み込めます。"</string>
+    <string name="bakalari_error_unreachable" formatted="false">"学校の Bakaláři サーバーから応答がありません。接続を確認して、後でもう一度試してください。"</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři から Tabula が読み取れないページが届きました。何も変更していません。後でもう一度試すか、時間割の写真を読み込んでください。"</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula は BAKALÁŘI software s.r.o. とは無関係です。"</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="other">"配置できずに除外した授業：%1$d件"</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"すべてのグループ"</string>
     <string name="calendarLink_connect_empty" formatted="false">"現在、このカレンダーには授業も試験もありません。後でもう一度お試しください。"</string>
     <string name="calendarLink_connect_footer" formatted="false">"リンクはこのデバイスにのみ保存され、バックアップやGoogleドライブには保存されません。"</string>
@@ -244,9 +260,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"このリンクの時間割は削除されました。連携を解除してから、もう一度リンクを追加してください。"</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"カレンダーが5 MBを超えているため、読み込みませんでした。"</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"リンクからカレンダーが返されませんでした。"</string>
-    <string name="calendarLink_remove_delete" formatted="false">"授業を削除"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"授業と試験を削除"</string>
     <string name="calendarLink_remove_keep" formatted="false">"授業を残す"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabulaはリンクを忘れますが、大学側ではリンクは引き続き有効です。大学が許可している場合は、大学側で無効にできます。リンクから取り込んだ授業は通常の授業として残すことも、削除することもできます。自分で追加したものは残ります。"</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabulaはリンクを忘れますが、大学側ではリンクは引き続き有効です。大学が許可している場合は、大学側で無効にできます。リンクから取り込んだ授業と試験は、更新されない状態で残すことも、削除することもできます。自分で追加したものは残ります。"</string>
     <string name="calendarLink_remove_title" formatted="false">"カレンダーリンクを削除しますか？"</string>
     <string name="calendarLink_settings_add" formatted="false">"カレンダーリンクを追加"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"大学のカレンダーリンクを一度追加すれば、Tabulaが時間割と試験を最新の状態に保ちます。"</string>
@@ -677,7 +693,7 @@
     <string name="edupage_groups_none" formatted="false">"なし"</string>
     <string name="edupage_groups_term" formatted="false">"学期"</string>
     <string name="edupage_groups_title" formatted="false">"グループ"</string>
-    <string name="edupage_import_connected_message" formatted="false">"TabulaはEduPageとの接続を1つだけ保持します。クラスの変更や接続の削除は、設定 › 学校との連携で行えます。"</string>
+    <string name="edupage_import_connected_message" formatted="false">"TabulaはEduPageとの接続を1つしか持てません。クラスの変更や接続の削除は、設定 › 学校との連携で行えます。"</string>
     <string name="edupage_import_connected_open" formatted="false">"設定を開く"</string>
     <string name="edupage_import_connected_title" formatted="false">"EduPageには接続済みです"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"アドレスを確認し、タップして進んでください。"</string>
@@ -1280,7 +1296,7 @@
     <string name="mais_error_notACalendar" formatted="false">"大学からカレンダーではなく Web ページが送られました。"</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula はこのアドレスを開きません。"</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula はこの MAIS ページをまだ読み取れません。"</string>
-    <string name="mais_error_notYourData" formatted="false">"このページがあなたのものだと確認できないため、Tabula は読み取りませんでした。MAIS で名前が変わった場合は、「削除」でサインアウトしてから接続し直してください。"</string>
+    <string name="mais_error_notYourData" formatted="false">"このページがあなたのものだと確認できないため、Tabula は読み取りませんでした。MAIS で名前が変わった場合は、「成績と試験日程を削除」でサインアウトしてから接続し直してください。"</string>
     <string name="mais_error_nothingOffered" formatted="false">"ここにはまだ選べる項目がありません。"</string>
     <string name="mais_error_pageChanged" formatted="false">"MAIS のページが Tabula の知っている形と異なります。アップデートで変更された可能性があります。"</string>
     <string name="mais_error_save" formatted="false">"データは追加されましたが、Tabulaが接続を保存できなかったため、更新されません。設定 › 学校との連携で、もう一度接続してください。"</string>
@@ -1735,7 +1751,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"この接続の成績と試験は別の時間割にあります。そのまま同期を続けるか、データごと接続を削除してから接続し直してください。"</string>
     <string name="schoolSync_error_noLessons" formatted="false">"学校の時間割に授業がありません。正しいクラスを選んだか確認するか、このまま適用してください。"</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"この学校は独自の時間割も送るため、あなたの時間割には入れられません。新しい時間割として接続してください。"</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"学校から届いた内容が前回よりかなり少ないか、ほとんどが新しいため、何も変更していません。それでも適用する前に、学校のデータを確認してください。"</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"学校の回答に残っているのは前回の半分未満のため、何も変更していません。それでも適用する前に、学校のデータを確認してください。"</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"この学校連携の時間割は削除されました。元に戻すには、もう一度接続してください。"</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabulaはオープンソースのフォント、記号、ライブラリを使用しています。ライセンス表示は以下のとおりです。"</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabulaは他社製のライブラリを含んでいません。"</string>

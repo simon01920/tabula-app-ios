@@ -7,6 +7,5 @@
   "settings.about.privacy.online": "Gdy szukasz dni wolnych, Tabula pyta o daty dwie publiczne usługi i wysyła im tylko kraj, język i okres. Link do kalendarza jest otwierany tylko wtedy, gdy go podasz lub aktualizujesz na bieżąco; zachowany link zostaje na tym urządzeniu, nigdy w kopiach zapasowych.",
   "edupage.signIn.stay.footer": "Tabula przechowuje Twoją nazwę użytkownika i hasło wyłącznie na tym urządzeniu, w postaci zaszyfrowanej, aby zalogować Cię ponownie, gdy EduPage Cię wyloguje. Nigdy nie są wysyłane nigdzie indziej.",
   "mais.stay.footer": "Tabula przechowuje logowanie zaszyfrowane tylko na tym urządzeniu. Gdy się zakończy, zalogujesz się ponownie.",
-  "ais.how.signIn": "Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją „Zachowaj logowanie”, zaszyfrowane na tym urządzeniu.",
-  "ais.how.kept": "Przechowywane tylko na tym urządzeniu: uczelnia, Twój numer studiów lub numer studenta, Twoje wybory i ostatnia odpowiedź."
+  "ais.how.signIn": "Logujesz się na stronie swojej uczelni; Tabula nigdy nie widzi Twojego hasła. Logowanie jest przechowywane tylko podczas działania Tabuli albo, z opcją „Zachowaj logowanie”, zaszyfrowane na tym urządzeniu."
 }

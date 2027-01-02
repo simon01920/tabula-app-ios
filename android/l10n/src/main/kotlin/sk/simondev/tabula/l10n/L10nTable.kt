@@ -18,6 +18,7 @@ object L10nTable {
         "absences.line.missed" to 0,
         "absences.line.used" to 1,
         "ais.preview.leftOut" to 0,
+        "bakalari.preview.leftOut" to 0,
         "conflict.overlap" to 0,
         "editor.bell.breakLine" to 0,
         "editor.bell.schedule.inUse" to 0,
@@ -316,6 +317,20 @@ object L10nTable {
         m["attachments.voice.stopped.interrupted"] = R.string.attachments_voice_stopped_interrupted
         m["attachments.voice.stopped.limit"] = R.string.attachments_voice_stopped_limit
         m["attachments.voice.title"] = R.string.attachments_voice_title
+        m["bakalari.error.certificate"] = R.string.bakalari_error_certificate
+        m["bakalari.error.classNotFound"] = R.string.bakalari_error_classNotFound
+        m["bakalari.error.empty"] = R.string.bakalari_error_empty
+        m["bakalari.error.groupsChanged"] = R.string.bakalari_error_groupsChanged
+        m["bakalari.error.invalidAddress"] = R.string.bakalari_error_invalidAddress
+        m["bakalari.error.moved"] = R.string.bakalari_error_moved
+        m["bakalari.error.notPublished"] = R.string.bakalari_error_notPublished
+        m["bakalari.error.notSecure"] = R.string.bakalari_error_notSecure
+        m["bakalari.error.signInRequired"] = R.string.bakalari_error_signInRequired
+        m["bakalari.error.tooLarge"] = R.string.bakalari_error_tooLarge
+        m["bakalari.error.unreachable"] = R.string.bakalari_error_unreachable
+        m["bakalari.error.unreadable"] = R.string.bakalari_error_unreadable
+        m["bakalari.notAffiliated"] = R.string.bakalari_notAffiliated
+        m["bakalari.preview.leftOut"] = R.plurals.bakalari_preview_leftOut
         m["calendarLink.connect.allGroups"] = R.string.calendarLink_connect_allGroups
         m["calendarLink.connect.empty"] = R.string.calendarLink_connect_empty
         m["calendarLink.connect.footer"] = R.string.calendarLink_connect_footer
@@ -521,6 +536,8 @@ object L10nTable {
         m["editor.impact.grades"] = R.plurals.editor_impact_grades
         m["editor.impact.lessons"] = R.plurals.editor_impact_lessons
         m["editor.impact.lessons.count"] = R.plurals.editor_impact_lessons_count
+    }
+    private fun part1(m: MutableMap<String, Int>) {
         m["editor.impact.linkedExams"] = R.plurals.editor_impact_linkedExams
         m["editor.impact.linkedItems"] = R.plurals.editor_impact_linkedItems
         m["editor.impact.linkedTasks"] = R.plurals.editor_impact_linkedTasks
@@ -535,8 +552,6 @@ object L10nTable {
         m["editor.lesson.conflicts.footer"] = R.string.editor_lesson_conflicts_footer
         m["editor.lesson.day"] = R.string.editor_lesson_day
         m["editor.lesson.delete"] = R.string.editor_lesson_delete
-    }
-    private fun part1(m: MutableMap<String, Int>) {
         m["editor.lesson.delete.note"] = R.string.editor_lesson_delete_note
         m["editor.lesson.delete.title"] = R.string.editor_lesson_delete_title
         m["editor.lesson.issue.emptyRange"] = R.string.editor_lesson_issue_emptyRange
@@ -923,6 +938,8 @@ object L10nTable {
         m["exams.kind.quiz"] = R.string.exams_kind_quiz
         m["exams.kind.test"] = R.string.exams_kind_test
         m["exams.kind.written"] = R.string.exams_kind_written
+    }
+    private fun part2(m: MutableMap<String, Int>) {
         m["exams.next.title"] = R.string.exams_next_title
         m["exams.period.count"] = R.plurals.exams_period_count
         m["exams.period.current"] = R.string.exams_period_current
@@ -937,8 +954,6 @@ object L10nTable {
         m["exams.revision.empty"] = R.string.exams_revision_empty
         m["exams.revision.footer"] = R.string.exams_revision_footer
         m["exams.revision.freePeriods"] = R.string.exams_revision_freePeriods
-    }
-    private fun part2(m: MutableMap<String, Int>) {
         m["exams.revision.latestEnd"] = R.string.exams_revision_latestEnd
         m["exams.revision.length"] = R.string.exams_revision_length
         m["exams.revision.minutes"] = R.plurals.exams_revision_minutes
@@ -1325,6 +1340,8 @@ object L10nTable {
         m["mais.groups.footer"] = R.string.mais_groups_footer
         m["mais.guide.header"] = R.string.mais_guide_header
         m["mais.how.kept"] = R.string.mais_how_kept
+    }
+    private fun part3(m: MutableMap<String, Int>) {
         m["mais.how.readOnly"] = R.string.mais_how_readOnly
         m["mais.how.signIn"] = R.string.mais_how_signIn
         m["mais.keepSyncing"] = R.string.mais_keepSyncing
@@ -1339,8 +1356,6 @@ object L10nTable {
         m["mais.part.exams"] = R.string.mais_part_exams
         m["mais.part.grades"] = R.string.mais_part_grades
         m["mais.preview.add"] = R.string.mais_preview_add
-    }
-    private fun part3(m: MutableMap<String, Int>) {
         m["mais.preview.exams"] = R.plurals.mais_preview_exams
         m["mais.preview.newSubjects"] = R.plurals.mais_preview_newSubjects
         m["mais.problem.otherSignInSite"] = R.string.mais_problem_otherSignInSite
@@ -1727,6 +1742,8 @@ object L10nTable {
         m["settings.about.privacy.online"] = R.string.settings_about_privacy_online
         m["settings.about.privacy.title"] = R.string.settings_about_privacy_title
         m["settings.about.privacyPolicy"] = R.string.settings_about_privacyPolicy
+    }
+    private fun part4(m: MutableMap<String, Int>) {
         m["settings.about.rate"] = R.string.settings_about_rate
         m["settings.about.version"] = R.string.settings_about_version
         m["settings.aboutfeedback.title"] = R.string.settings_aboutfeedback_title
@@ -1741,8 +1758,6 @@ object L10nTable {
         m["settings.absences.period"] = R.string.settings_absences_period
         m["settings.absences.period.currentTerm"] = R.string.settings_absences_period_currentTerm
         m["settings.absences.period.custom"] = R.string.settings_absences_period_custom
-    }
-    private fun part4(m: MutableMap<String, Int>) {
         m["settings.absences.period.from"] = R.string.settings_absences_period_from
         m["settings.absences.period.schoolYear"] = R.string.settings_absences_period_schoolYear
         m["settings.absences.period.to"] = R.string.settings_absences_period_to
@@ -2129,6 +2144,8 @@ object L10nTable {
         m["tasks.kind.homework.hint"] = R.string.tasks_kind_homework_hint
         m["tasks.kind.study"] = R.string.tasks_kind_study
         m["tasks.kind.todo"] = R.string.tasks_kind_todo
+    }
+    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.kind.todo.hint"] = R.string.tasks_kind_todo_hint
         m["tasks.options"] = R.string.tasks_options
         m["tasks.priority.high"] = R.string.tasks_priority_high
@@ -2143,8 +2160,6 @@ object L10nTable {
         m["tasks.quickAdd.due.tomorrow"] = R.string.tasks_quickAdd_due_tomorrow
         m["tasks.repeat.every.daily"] = R.plurals.tasks_repeat_every_daily
         m["tasks.repeat.every.monthly"] = R.plurals.tasks_repeat_every_monthly
-    }
-    private fun part5(m: MutableMap<String, Int>) {
         m["tasks.repeat.every.weekly"] = R.plurals.tasks_repeat_every_weekly
         m["tasks.repeat.every1.daily"] = R.string.tasks_repeat_every1_daily
         m["tasks.repeat.every1.monthly"] = R.string.tasks_repeat_every1_monthly

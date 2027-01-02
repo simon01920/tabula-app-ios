@@ -7,6 +7,5 @@
   "settings.about.privacy.online": "Când cauți vacanțe, Tabula cere datele de la două servicii publice și trimite doar țara, limba și perioada. Un link de calendar este deschis doar când îl introduci sau îl ții la zi; un link păstrat rămâne pe acest dispozitiv, niciodată în copii de rezervă.",
   "edupage.signIn.stay.footer": "Tabula păstrează numele și parola doar pe acest dispozitiv, criptate, ca să te autentifice din nou când EduPage te deconectează. Nu sunt trimise niciodată în altă parte.",
   "mais.stay.footer": "Tabula păstrează autentificarea criptată doar pe acest dispozitiv. Când se încheie, te autentifici din nou.",
-  "ais.how.signIn": "Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu „Păstrează autentificarea”, criptată pe acest dispozitiv.",
-  "ais.how.kept": "Păstrat doar pe acest dispozitiv: universitatea, numărul tău de studiu sau de student, alegerile tale și ultimul răspuns."
+  "ais.how.signIn": "Te conectezi pe pagina universității; Tabula nu îți vede niciodată parola. Conectarea este păstrată doar cât rulează Tabula sau, cu „Păstrează autentificarea”, criptată pe acest dispozitiv."
 }

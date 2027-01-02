@@ -97,7 +97,7 @@
     <string name="ais_into_this" formatted="false">"Cet emploi du temps"</string>
     <string name="ais_name" formatted="false">"AIS"</string>
     <string name="ais_newStudy" formatted="false">"Connecter le nouveau cursus"</string>
-    <string name="ais_notAffiliated" formatted="false">"Tabula n’est affilié ni à votre université ni aux créateurs d’AiS2 et d’UIS."</string>
+    <string name="ais_notAffiliated" formatted="false">"Tabula n’est affiliée ni à votre université ni aux créateurs d’AiS2 et d’UIS."</string>
     <string name="ais_offer_ais2" formatted="false">"Emploi du temps, notes et dates d’examen"</string>
     <string name="ais_offer_uis" formatted="false">"Emploi du temps"</string>
     <string name="ais_part_timetable" formatted="false">"Emploi du temps"</string>
@@ -202,6 +202,23 @@
     <string name="attachments_voice_stopped_interrupted" formatted="false">"L’enregistrement s’est arrêté à cause d’une interruption, par exemple un appel."</string>
     <string name="attachments_voice_stopped_limit" formatted="false">"L’enregistrement s’est arrêté à la limite de 10 minutes."</string>
     <string name="attachments_voice_title" formatted="false">"Mémo vocal"</string>
+    <string name="bakalari_error_certificate" formatted="false">"Le serveur de l’école a un certificat de sécurité expiré ou non fiable : Tabula ne peut pas s’y connecter en toute sécurité. Réessayez plus tard ou prévenez l’école."</string>
+    <string name="bakalari_error_classNotFound" formatted="false">"Cette classe ne figure plus dans la liste de l’école. Choisissez à nouveau la classe."</string>
+    <string name="bakalari_error_empty" formatted="false">"L’emploi du temps de l’école est vide pour le moment, souvent pendant les vacances. Rien n’a été modifié ; réessayez plus tard."</string>
+    <string name="bakalari_error_groupsChanged" formatted="false">"L’école a modifié les groupes de cette classe. Choisissez à nouveau vos groupes."</string>
+    <string name="bakalari_error_invalidAddress" formatted="false">"Ce n’est pas une adresse d’école Bakaláři. Choisissez l’école dans la liste ou copiez l’adresse de sa page Bakaláři."</string>
+    <string name="bakalari_error_moved" formatted="false">"L’adresse Bakaláři de l’école mène désormais à un autre serveur. Choisissez à nouveau l’école dans la liste."</string>
+    <string name="bakalari_error_notPublished" formatted="false">"Cette école ne publie pas d’emploi du temps public des classes dans Bakaláři. Vous pouvez plutôt importer l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="bakalari_error_notSecure" formatted="false">"L’adresse Bakaláři de l’école n’est pas sécurisée (pas de https) : Tabula ne la lit pas."</string>
+    <string name="bakalari_error_signInRequired" formatted="false">"Cette école n’affiche son emploi du temps qu’après connexion. La connexion à Bakaláři n’est pas encore prise en charge ; vous pouvez importer une photo de l’emploi du temps à la place."</string>
+    <string name="bakalari_error_tooLarge" formatted="false">"La réponse de l’école dépasse la taille acceptée par Tabula. Vous pouvez plutôt importer l’emploi du temps depuis une photo ou un fichier de calendrier."</string>
+    <string name="bakalari_error_unreachable" formatted="false">"Le serveur Bakaláři de l’école n’a pas répondu. Vérifiez votre connexion et réessayez plus tard."</string>
+    <string name="bakalari_error_unreadable" formatted="false">"Bakaláři a envoyé une page que Tabula ne peut pas lire. Rien n’a été modifié ; réessayez plus tard ou importez une photo de l’emploi du temps."</string>
+    <string name="bakalari_notAffiliated" formatted="false">"Tabula n’est pas affiliée à BAKALÁŘI software s.r.o."</string>
+    <plurals name="bakalari_preview_leftOut">
+        <item quantity="one">"%1$d cours n’a pas pu être placé et a été ignoré."</item>
+        <item quantity="other">"%1$d cours n’ont pas pu être placés et ont été ignorés."</item>
+    </plurals>
     <string name="calendarLink_connect_allGroups" formatted="false">"Tous les groupes"</string>
     <string name="calendarLink_connect_empty" formatted="false">"Le calendrier n’a pour l’instant ni cours ni examens. Réessayez plus tard."</string>
     <string name="calendarLink_connect_footer" formatted="false">"Le lien est conservé uniquement sur cet appareil, jamais dans les sauvegardes ni dans Google Drive."</string>
@@ -250,9 +267,9 @@
     <string name="calendarLink_problem_timetableDeleted" formatted="false">"L’emploi du temps de ce lien a été supprimé. Supprimez la connexion, puis ajoutez à nouveau le lien."</string>
     <string name="calendarLink_problem_tooLarge" formatted="false">"Le calendrier dépasse 5 Mo, il n’a donc pas été chargé."</string>
     <string name="calendarLink_problem_unreadable" formatted="false">"Le lien n’a pas renvoyé de calendrier."</string>
-    <string name="calendarLink_remove_delete" formatted="false">"Supprimer les cours"</string>
+    <string name="calendarLink_remove_delete" formatted="false">"Supprimer les cours et examens"</string>
     <string name="calendarLink_remove_keep" formatted="false">"Garder les cours"</string>
-    <string name="calendarLink_remove_message" formatted="false">"Tabula oublie le lien, mais il continue de fonctionner dans votre université ; si elle le permet, vous pouvez le désactiver là-bas. Les cours qui en viennent peuvent rester comme cours normaux, ou être supprimés. Ce que vous avez ajouté vous-même reste."</string>
+    <string name="calendarLink_remove_message" formatted="false">"Tabula oublie le lien, mais il continue de fonctionner dans votre université ; si elle le permet, vous pouvez le désactiver là-bas. Les cours et examens qui en viennent peuvent rester, sans mise à jour, ou être supprimés. Ce que vous avez ajouté vous-même reste."</string>
     <string name="calendarLink_remove_title" formatted="false">"Supprimer le lien de calendrier ?"</string>
     <string name="calendarLink_settings_add" formatted="false">"Ajouter un lien de calendrier"</string>
     <string name="calendarLink_settings_empty_footer" formatted="false">"Ajoutez une fois le lien de calendrier de votre université, et Tabula garde votre emploi du temps et vos examens à jour."</string>
@@ -701,7 +718,7 @@
     <string name="edupage_groups_none" formatted="false">"Aucun"</string>
     <string name="edupage_groups_term" formatted="false">"Semestre"</string>
     <string name="edupage_groups_title" formatted="false">"Groupes"</string>
-    <string name="edupage_import_connected_message" formatted="false">"Tabula ne gère qu’une seule connexion EduPage. Changez de classe ou supprimez la connexion dans Réglages › Connexion à l’école."</string>
+    <string name="edupage_import_connected_message" formatted="false">"Tabula ne peut avoir qu’une seule connexion EduPage. Changez de classe ou supprimez la connexion dans Réglages › Connexion à l’école."</string>
     <string name="edupage_import_connected_open" formatted="false">"Ouvrir les réglages"</string>
     <string name="edupage_import_connected_title" formatted="false">"Connexion à EduPage déjà établie"</string>
     <string name="edupage_lookup_found_footer" formatted="false">"Vérifiez l’adresse et touchez-la pour continuer."</string>
@@ -710,7 +727,7 @@
     <string name="edupage_lookup_none" formatted="false">"Tabula n’a pas trouvé l’EduPage de votre école à partir de ce site. Demandez à votre école son nom EduPage (la partie avant .edupage.org) ou importez une photo de votre emploi du temps."</string>
     <string name="edupage_lookup_none_header" formatted="false">"EduPage introuvable"</string>
     <string name="edupage_name" formatted="false">"EduPage"</string>
-    <string name="edupage_notAffiliated" formatted="false">"Tabula n’est liée ni à aSc ni à EduPage."</string>
+    <string name="edupage_notAffiliated" formatted="false">"Tabula n’est affiliée ni à aSc ni à EduPage."</string>
     <string name="edupage_nothing_message" formatted="false">"Votre école ne publie pas d’emploi du temps sur EduPage pour le moment. Vous pouvez importer à la place une photo ou un PDF de votre emploi du temps."</string>
     <string name="edupage_nothing_title" formatted="false">"Aucun emploi du temps publié"</string>
     <string name="edupage_part_changes" formatted="false">"Modifications"</string>
@@ -1331,7 +1348,7 @@
     <string name="mais_error_notACalendar" formatted="false">"L’université a envoyé une page web au lieu d’un calendrier."</string>
     <string name="mais_error_notAllowed" formatted="false">"Tabula n’ouvre pas cette adresse."</string>
     <string name="mais_error_notSupportedYet" formatted="false">"Tabula ne sait pas encore lire cette page MAIS."</string>
-    <string name="mais_error_notYourData" formatted="false">"Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue. Si votre nom a changé dans MAIS, déconnectez-vous avec Supprimer et reconnectez-vous."</string>
+    <string name="mais_error_notYourData" formatted="false">"Cette page ne montre pas qu’elle est la vôtre, Tabula ne l’a donc pas lue. Si votre nom a changé dans MAIS, déconnectez-vous avec « Supprimer notes et dates d’examen » et reconnectez-vous."</string>
     <string name="mais_error_nothingOffered" formatted="false">"Il n’y a encore rien à choisir ici."</string>
     <string name="mais_error_pageChanged" formatted="false">"La page MAIS ne ressemble pas à celle que connaît Tabula. Une mise à jour l’a peut-être modifiée."</string>
     <string name="mais_error_save" formatted="false">"Les données ont été ajoutées, mais Tabula n’a pas pu enregistrer la connexion : elles ne seront donc pas mises à jour. Reconnectez-vous dans Réglages › Connexion à l’école."</string>
@@ -1346,7 +1363,7 @@
     <string name="mais_how_signIn" formatted="false">"Vous vous connectez sur la page MAIS de votre université. Tabula ne voit ni ne conserve votre mot de passe ; elle garde seulement la connexion, sur cet appareil."</string>
     <string name="mais_keepSyncing" formatted="false">"Continuer dans « %1$s »"</string>
     <string name="mais_name" formatted="false">"MAIS"</string>
-    <string name="mais_notAffiliated" formatted="false">"Tabula n’a aucun lien avec ITernal ni MAIS."</string>
+    <string name="mais_notAffiliated" formatted="false">"Tabula n’est affiliée ni à ITernal ni à MAIS."</string>
     <plurals name="mais_notice_leftOut">
         <item quantity="one">"%1$d ligne n’a pas pu être lue et a été ignorée."</item>
         <item quantity="other">"%1$d lignes n’ont pas pu être lues et ont été ignorées."</item>
@@ -1814,7 +1831,7 @@
     <string name="schoolSync_error_connectedElsewhere" formatted="false">"Les notes et examens de cette connexion sont dans un autre emploi du temps. Continuez à les synchroniser là-bas, ou supprimez la connexion avec ses données et reconnectez-la."</string>
     <string name="schoolSync_error_noLessons" formatted="false">"L’emploi du temps de l’école ne contient aucun cours. Vérifiez que vous avez choisi la bonne classe, ou appliquez-le quand même."</string>
     <string name="schoolSync_error_ownTimetable" formatted="false">"Cet établissement envoie aussi son propre emploi du temps : il ne peut donc pas aller dans le vôtre. Connectez-le comme nouvel emploi du temps."</string>
-    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"L’école a envoyé beaucoup moins que la dernière fois, ou presque tout est nouveau, rien n’a donc été modifié. Vérifiez les données de votre école avant de les appliquer quand même."</string>
+    <string name="schoolSync_error_suspiciousAnswer" formatted="false">"Il reste moins de la moitié de ce que l’école a envoyé la dernière fois, rien n’a donc été modifié. Vérifiez les données de votre école avant de les appliquer quand même."</string>
     <string name="schoolSync_error_timetableDeleted" formatted="false">"L’emploi du temps de cette connexion à l’école a été supprimé. Reconnectez-vous pour le récupérer."</string>
     <string name="settings_about_acknowledgements_body2" formatted="false">"Tabula utilise des polices, des symboles et des bibliothèques open source. Leurs mentions de licence figurent ci-dessous."</string>
     <string name="settings_about_acknowledgements_body3" formatted="false">"Tabula n’inclut aucune bibliothèque tierce."</string>
