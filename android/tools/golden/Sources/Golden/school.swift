@@ -47,7 +47,7 @@ func tree(_ plan: SchoolSyncPlan) throws -> Object {
     var result = Dictionary(uniqueKeysWithValues: all.filter { !($0.1 as! [Any]).isEmpty })
     if !plan.subjectMatches.isEmpty { result["subjectMatches"] = plan.subjectMatches.mapValues(\.uuidString) }
     if !plan.unmatchedSubjects.isEmpty { result["unmatchedSubjects"] = try tree(plan.unmatchedSubjects) }
-    result["counts"] = Dictionary(uniqueKeysWithValues: plan.counts.map { ($0.key.rawValue, [$0.value.added, $0.value.changed, $0.value.removed]) })
+    result["counts"] = Dictionary(uniqueKeysWithValues: plan.counts.map { ($0.key.rawValue, [$0.value.added, $0.value.changed, $0.value.removed, $0.value.kept]) })
     return result
 }
 
@@ -87,6 +87,8 @@ private struct Runner {
             guard let odd = step["oddWeek"] as? String else { return step["calendarWeeks"] == nil ? nil : .calendarWeeks }
             return .oddWeek(containing: LocalDate(odd)!, term: step["weekTerm"] as? String)
         }
+        // The last answer as an app from before 2027-01-02 saved it: without the remembered records.
+        if step["old"] != nil { phones[id]!.previous?.departed = nil }
         var out: Object = [:]
         switch step["op"] as! String {
         case "scope":
@@ -189,6 +191,19 @@ private struct Runner {
             }
         case "ownEdit":
             try ownEdit(step, phone: id)
+        case "refresh":
+            let snapshot = try TabulaJSON.makeDecoder().decode(SchoolSnapshot.self, from: data("snapshot")!)
+            return try apply(snapshot, previous: phones[id]!.previous, phone: id, today: today, step: step, out: out)
+        case "limits":
+            // "count" grades leave at once, then the "again"-th returns: which records stay, in order.
+            func answer(_ ids: some Sequence<Int>) -> SchoolSnapshot {
+                let grades = ids.map { SchoolGrade(externalID: "g\($0)", subjectID: "s", title: "B", valueHundredths: 200, date: today.adding(days: -$0 % 7)) }
+                return SchoolSnapshot(source: "test", scope: "limits", name: "N", subjects: [SchoolSubject(externalID: "s", name: "S")], grades: SchoolPart(items: grades))
+            }
+            let left = answer([-1]).keepingUnread(from: answer(0..<(step["count"] as! Int)))
+            out["left"] = [left.departed?.grades.count ?? 0, sha(Data(Maker.json(try tree(left)).utf8))]
+            out["again"] = sha(Data(Maker.json(try tree(answer([-2, step["again"] as! Int]).keepingUnread(from: left))).utf8))
+            return out
         case "into":
             let snapshot = try (step["snapshot"] as? String).map { try TabulaJSON.makeDecoder().decode(SchoolSnapshot.self, from: Data($0.utf8)) }
                 // Removing the connection with its data.
@@ -242,7 +257,7 @@ private struct Runner {
             phones[id]!.database = try SyncMerge.merge(local: phones[id]!.database, remote: phones[other]!.database)
             _ = phones[id]!.clock.receive(phones[other]!.database.latestTimestamp, now: now)
         case "edit":
-            try edit(step["edit"] as! String, phone: id, today: today)
+            try edit(step["edit"] as! String, phone: id, today: today, step: step)
         default: fatalError("\(step)")
         }
         try write(phones[id]!.database, to: &out)
@@ -382,10 +397,12 @@ private struct Runner {
 
     static let ownChange = ScheduleOverride.ID(UUID(uuidString: "00000000-0000-4000-8000-00000000C4A6")!)
 
-    private mutating func edit(_ kind: String, phone: String, today: LocalDate) throws {
+    /// "at": the lesson or school change by its place, else the first or last lesson.
+    private mutating func edit(_ kind: String, phone: String, today: LocalDate, step: Object) throws {
         let database = phones[phone]!.database
         let lessons = database.lessons.filter { !$0.isDeleted }.sorted { $0.id.uuidString < $1.id.uuidString }
-        guard var lesson = kind == "note" || kind == "change" ? lessons.first : lessons.last else { return }
+        let at = step["at"] as? Int
+        guard var lesson = at.flatMap({ lessons.isEmpty ? nil : lessons[$0 % lessons.count] }) ?? (kind == "note" || kind == "change" ? lessons.first : lessons.last) else { return }
         let mutation: DatabaseMutation
         switch kind {
         case "note":
@@ -398,12 +415,19 @@ private struct Runner {
         case "delete": mutation = .delete(lesson.id)
         case "change":
             guard case .weekday(let weekday) = lesson.occurrence.day else { return }
-            let date = today.adding(days: (weekday.rawValue - today.weekday.rawValue + 7) % 7)
+            let date = today.adding(days: (weekday.rawValue - today.weekday.rawValue + 7) % 7 + (step["days"] as? Int ?? 0))
             mutation = .upsert(ScheduleOverride(id: Self.ownChange, meta: .created(at: .zero), timetableID: lesson.timetableID, date: date,
                                                 change: .modifyLesson(lesson.id, LessonPatch(room: "Moja 2"))))
         case "unchange":
             guard database.overrides.contains(where: { $0.id == Self.ownChange && !$0.isDeleted }) else { return }
             mutation = .delete(Self.ownChange)
+        case "end":
+            lesson.validity = .range(LocalDateRange(start: today.adding(days: -60), end: today.adding(days: 20)))
+            mutation = .upsert(lesson)
+        case "deleteChange":
+            let changes = database.overrides.filter { !$0.isDeleted && $0.id != Self.ownChange }.sorted { $0.id.uuidString < $1.id.uuidString }
+            guard let at, !changes.isEmpty else { return }
+            mutation = .delete(changes[at % changes.count].id)
         case "tick":
             guard var task = database.tasks.first(where: { !$0.isDeleted }) else { return }
             task.completedAt = now
@@ -730,6 +754,91 @@ private struct Maker {
         return runner
     }
 
+    /// A school whose answers lose, move and change items week by week: lessons with an end, windows, changes that arrive late or move to another day,
+    /// parts not read, edits, a second phone, last answers saved without the remembered records.
+    mutating func returningScenario() throws -> Runner {
+        var runner = Runner(isFull: false)
+        let first = LocalDate("2027-01-04")!
+        var today = first
+        let hasPeriods = chance(3), hasWindow = chance(2), hasCycle = chance(4)
+        let periods = hasPeriods ? (0..<4).map { SchoolPeriod(externalID: "\($0)", label: nil, start: LocalTime(hour: 8 + $0, minute: 0)!, end: LocalTime(hour: 8 + $0, minute: 45)!) } : []
+        func day(_ maker: inout Maker, _ range: ClosedRange<Int>) -> LocalDate {
+            maker.chance(25) ? LocalDate(maker.pick(["1970-01-01", "2100-01-01"]))! : today.adding(days: maker.int(range))
+        }
+        func subject(_ maker: inout Maker) -> String { "s\(maker.int(0...3))" }
+        func lesson(_ maker: inout Maker, _ index: Int) -> SchoolLesson {
+            let start = maker.int(0...3), from = first.adding(days: maker.int(-10...50))
+            let weekday = Weekday(rawValue: maker.int(1...5))!
+            let one = maker.chance(4) ? LocalDate("2027-01-04")!.adding(days: weekday.rawValue - 1 + 7 * maker.int(0...5)) : nil
+            return SchoolLesson(externalID: "l\(index)", subjectID: subject(&maker), weekday: weekday, cycleWeeks: hasCycle && maker.chance(2) ? [maker.int(1...2)] : nil,
+                                periodID: hasPeriods ? "\(start)" : nil, start: hasPeriods ? nil : LocalTime(hour: 8 + start, minute: 0), end: hasPeriods ? nil : LocalTime(hour: 9 + start, minute: 0),
+                                validity: one.map { LocalDateRange(start: $0, end: $0) } ?? (maker.chance(3) ? nil : LocalDateRange(start: from, end: from.adding(days: maker.int(0...70)))),
+                                room: maker.chance(4) ? nil : "R\(maker.int(1...3))", teacher: maker.chance(4) ? nil : "T\(maker.int(1...3))")
+        }
+        func change(_ maker: inout Maker, _ index: Int) -> SchoolChange {
+            let kind = maker.pick([SchoolChange.Kind.cancel, .cancel, .modify, .add, .cancelDay]), start = maker.int(0...3), isPlaced = kind == .add
+            return SchoolChange(externalID: "x\(index)", date: day(&maker, -12...12), kind: kind, lessonID: kind == .cancel || kind == .modify ? "l\(maker.int(0...5))" : nil,
+                                subjectID: isPlaced ? subject(&maker) : nil, periodID: isPlaced && hasPeriods ? "\(start)" : nil,
+                                start: isPlaced && !hasPeriods ? LocalTime(hour: 14 + start, minute: 0) : nil, end: isPlaced && !hasPeriods ? LocalTime(hour: 15 + start, minute: 0) : nil,
+                                room: kind == .cancel || kind == .cancelDay ? nil : "Z\(maker.int(1...3))", note: kind == .cancelDay ? "voľno" : nil)
+        }
+        func grade(_ maker: inout Maker, _ index: Int) -> SchoolGrade {
+            SchoolGrade(externalID: "g\(index)", subjectID: subject(&maker), title: maker.pick(["A", "B"]), valueHundredths: maker.pick([100, 200, 300]), weightHundredths: maker.pick([100, 200]), date: day(&maker, -20...0))
+        }
+        func task(_ maker: inout Maker, _ index: Int) -> SchoolTask {
+            SchoolTask(externalID: "t\(index)", subjectID: maker.chance(5) ? nil : subject(&maker), title: maker.pick(["Úloha", "Projekt"]), kind: .homework, due: maker.chance(5) ? nil : day(&maker, -5...15), notes: maker.chance(2) ? "s. \(maker.int(1...3))" : nil)
+        }
+        func exam(_ maker: inout Maker, _ index: Int) -> SchoolExam {
+            SchoolExam(externalID: "e\(index)", subjectID: maker.chance(5) ? nil : subject(&maker), title: maker.pick(["Test", "Skúška"]), kind: .test, date: day(&maker, -5...15), notes: maker.chance(2) ? "kap. \(maker.int(1...3))" : nil)
+        }
+        /// All items the school knows; most of them are in one answer, a few change each week.
+        var lessons = (0..<6).map { lesson(&self, $0) }, changes = (0..<5).map { change(&self, $0) }, grades = (0..<4).map { grade(&self, $0) }
+        var tasks = (0..<4).map { task(&self, $0) }, exams = (0..<4).map { exam(&self, $0) }, names = (0..<4).map { "Predmet \($0)" }
+        func some<T>(_ items: [T]) -> [T] { items.filter { _ in !chance(3) } }
+        for index in 0..<int(5...9) {
+            let window = hasWindow ? LocalDateRange(start: today.adding(days: -int(0...2)), end: today.adding(days: 13)) : nil
+            let listed = some(lessons).filter { lesson in window.map { window in lesson.validity.map { $0.overlaps(window) } ?? true } ?? true }
+            let near = LocalDateRange(start: today.adding(days: -7), end: today.adding(days: 14))
+            let parts = (some(changes).filter { near.contains($0.date) }, some(grades), some(tasks), some(exams))
+            let used = Set(listed.map(\.subjectID) + parts.0.compactMap(\.subjectID) + parts.1.map(\.subjectID) + parts.2.compactMap(\.subjectID) + parts.3.compactMap(\.subjectID))
+            let snapshot = SchoolSnapshot(
+                source: "test", scope: "returning", name: "1.A",
+                subjects: names.indices.filter { used.contains("s\($0)") }.map { SchoolSubject(externalID: "s\($0)", name: names[$0], shortName: "P\($0)") },
+                timetable: SchoolTimetable(periods: periods, days: Weekday.workweek,
+                                           weekCycle: hasCycle ? SchoolWeekCycle(length: 2, labels: nil, anchorDate: first, anchorWeek: 1) : nil, lessons: listed, range: window),
+                changes: SchoolPart(items: parts.0, range: near, dates: chance(4) ? Set((0..<14).map { near.start.adding(days: $0) }.filter { _ in chance(2) }) : nil),
+                grades: SchoolPart(items: parts.1), tasks: SchoolPart(items: parts.2, range: chance(3) ? nil : near), exams: SchoolPart(items: parts.3, range: chance(3) ? nil : near))
+            var step: Object = ["op": "refresh", "phone": index > 1 && chance(4) ? "B" : "A", "today": today.isoString, "snapshot": Self.json(try tree(snapshot))]
+            let phone = step["phone"] as! String
+            let omitted = ["timetable", "changes", "grades", "tasks", "exams"].filter { _ in chance(10) }
+            if !omitted.isEmpty { step["omit"] = omitted }
+            if chance(6) { step["old"] = true }
+            try runner.run(step)
+            for _ in 0..<int(0...3) {
+                if chance(2) {
+                    try runner.run(["op": "edit", "phone": phone, "today": today.isoString, "edit": pick(["note", "room", "room", "end", "delete", "change", "change", "unchange", "deleteChange", "tick"]),
+                                    "at": int(0...9), "days": pick([0, 0, -7])])
+                } else {
+                    try runner.run(["op": "ownEdit", "phone": phone, "edit": pick(["renameSubject", "renameSubject", "deleteSubject", "deleteGrade", "moveGrade", "editGrade", "noteTask", "noteExam", "deleteExam"]), "at": int(0...9)])
+                }
+            }
+            if chance(3) { try runner.run(["op": "merge", "phone": phone == "A" ? "B" : "A", "from": phone]) }
+            today = today.adding(days: pick([0, 1, 3, 7, 7, 14]))
+            for index in lessons.indices where chance(4) {
+                let new = lesson(&self, index)
+                if chance(2) { lessons[index].room = new.room } else if chance(2) { lessons[index].validity = new.validity } else { lessons[index] = new }
+            }
+            for index in changes.indices where chance(3) {
+                if chance(2) { changes[index].date = day(&self, -12...12) } else { changes[index] = change(&self, index) }
+            }
+            for index in grades.indices where chance(4) { grades[index] = grade(&self, index) }
+            for index in tasks.indices where chance(4) { tasks[index] = task(&self, index) }
+            for index in exams.indices where chance(4) { exams[index] = exam(&self, index) }
+            for index in names.indices where chance(6) { names[index] = "Predmet \(index) \(int(2...9))" }
+        }
+        return runner
+    }
+
     /// The signed-in flow over changing pages: terms, grades, details, broken and damaged pages, exams.
     mutating func studentScenario() throws -> Runner {
         var runner = Runner(isFull: false)
@@ -961,6 +1070,100 @@ private func ownCredits() throws -> Runner {
     return runner
 }
 
+/// SCHOOL_SYNC §2 case by case: the frozen past, changes around today, and items that come back with ("") and without ("old") a remembered record.
+private func pastAndReturning() throws -> [(String, Runner)] {
+    func date(_ text: String) -> LocalDate { LocalDate(text)! }
+    func span(_ from: String, _ to: String) -> LocalDateRange { LocalDateRange(start: date(from), end: date(to)) }
+    func lesson(_ external: String, _ subject: String, _ from: String, _ to: String, room: String = "R1", teacher: String = "T1") -> SchoolLesson {
+        SchoolLesson(externalID: external, subjectID: subject, weekday: date(from).weekday, start: LocalTime(hour: 8, minute: 0), end: LocalTime(hour: 9, minute: 0),
+                     validity: span(from, to), room: room, teacher: teacher)
+    }
+    func answer(_ lessons: [SchoolLesson]?, window: LocalDateRange? = nil, names: [String: String] = [:], changes: [SchoolChange] = [], grades: [SchoolGrade]? = nil, tasks: [SchoolTask]? = nil,
+                exams: [SchoolExam]? = nil) -> SchoolSnapshot {
+        let used = Set((lessons ?? []).map(\.subjectID) + (grades ?? []).map(\.subjectID) + (tasks ?? []).compactMap(\.subjectID) + (exams ?? []).compactMap(\.subjectID)).sorted()
+        return SchoolSnapshot(source: "test", scope: "past", name: "1.A", subjects: used.map { SchoolSubject(externalID: $0, name: names[$0] ?? "Predmet " + $0) },
+                              timetable: lessons.map { SchoolTimetable(periods: [], days: Weekday.workweek, lessons: $0, range: window) },
+                              changes: SchoolPart(items: changes, range: span("2027-01-04", "2027-03-31")), grades: grades.map { SchoolPart(items: $0) },
+                              tasks: tasks.map { SchoolPart(items: $0) }, exams: exams.map { SchoolPart(items: $0) })
+    }
+    func cancel(_ external: String, _ day: String, _ lesson: String) -> SchoolChange { SchoolChange(externalID: external, date: date(day), kind: .cancel, lessonID: lesson) }
+    func refresh(_ today: String, _ snapshot: SchoolSnapshot, _ more: Object = [:]) throws -> Object {
+        ["op": "refresh", "today": today, "snapshot": Maker.json(try tree(snapshot))].merging(more) { $1 }
+    }
+    func edit(_ today: String, _ kind: String, _ more: Object = [:]) -> Object { ["op": "edit", "today": today, "edit": kind].merging(more) { $1 } }
+    func own(_ kind: String, _ at: Int = 0) -> Object { ["op": "ownEdit", "edit": kind, "at": at] }
+    var result: [(String, Runner)] = []
+    func add(_ name: String, _ steps: [Object]) throws {
+        var runner = Runner(isFull: true)
+        for step in steps { try runner.run(step) }
+        result.append((name, runner))
+    }
+
+    // Every lesson has a note, so the one of a past lesson would show on another.
+    let noted = [edit("2027-01-04", "note", ["at": 0]), edit("2027-01-04", "note", ["at": 1])]
+    let weekly = lesson("w", "a", "2027-01-04", "2027-03-29"), event = lesson("c1", "b", "2027-01-05", "2027-01-05"), ended = lesson("e", "a", "2027-01-06", "2027-01-20")
+    try add("Past: one-time event with a note", [refresh("2027-01-04", answer([weekly, event]))] + noted
+            + [refresh("2027-01-06", answer([weekly, lesson("c2", "b", "2027-01-19", "2027-01-19")])), refresh("2027-01-07", answer([weekly]))])
+    try add("Past: weekly lesson that ended", [refresh("2027-01-04", answer([weekly, ended]))] + noted
+            + [refresh("2027-02-10", answer([weekly, ended, lesson("n", "a", "2027-02-18", "2027-06-24")])), refresh("2027-02-11", answer([weekly, lesson("n", "a", "2027-02-18", "2027-06-24")]))])
+    func changed(_ changes: [SchoolChange]) -> SchoolSnapshot { answer([weekly, lesson("t", "b", "2027-01-05", "2027-03-30")], changes: changes) }
+    let known = changed([cancel("x1", "2027-01-11", "w"), cancel("x2", "2027-01-12", "t")])
+    try add("Past: late changes", [refresh("2027-01-04", known), edit("2027-01-04", "deleteChange", ["at": 0]),
+                                   refresh("2027-01-20", changed([cancel("x1", "2027-01-11", "w"), cancel("x3", "2027-01-18", "w"), cancel("x4", "2027-01-26", "t")])),
+                                   refresh("2027-01-20", changed([cancel("x1", "2027-01-11", "w"), cancel("x5", "2027-01-19", "t")]), ["old": true])])
+    try add("Past: changes moved across today", [
+        refresh("2027-01-04", changed([cancel("x1", "2027-01-11", "w"), cancel("x2", "2027-01-19", "t")])),
+        refresh("2027-01-13", changed([cancel("x1", "2027-01-18", "w"), cancel("x2", "2027-01-12", "t")])),
+        refresh("2027-01-20", changed([cancel("x1", "2027-01-25", "w"), cancel("x2", "2027-01-26", "t")])),
+        refresh("2027-01-21", changed([cancel("x1", "2027-01-25", "w")])), refresh("2027-01-22", changed([]))])
+    try add("Past: own change on a past and a coming day", [
+        refresh("2027-01-04", changed([])), edit("2027-01-04", "change", ["at": 0]), refresh("2027-01-05", changed([cancel("x1", "2027-01-04", "w"), cancel("x2", "2027-01-05", "t")])),
+        edit("2027-01-06", "change", ["at": 0]), refresh("2027-01-07", changed([cancel("x3", "2027-01-11", "w"), cancel("x4", "2027-01-12", "t")])), edit("2027-01-07", "unchange"),
+        refresh("2027-01-14", changed([cancel("x3", "2027-01-11", "w"), cancel("x4", "2027-01-12", "t")]))])
+    let both = changed([cancel("x1", "2027-01-11", "w"), cancel("x2", "2027-01-12", "t")])
+    try add("Past: own change beside the school's on a past day", [refresh("2027-01-04", both), edit("2027-01-13", "change", ["at": 0, "days": -7]), refresh("2027-01-13", both)])
+    try add("Past: school change back once the own one is gone", [refresh("2027-01-04", both), edit("2027-01-07", "change", ["at": 0]), refresh("2027-01-08", both), edit("2027-01-09", "unchange"), refresh("2027-01-13", both)])
+    let january = lesson("g", "a", "2027-01-04", "2027-01-25")
+    try add("Past: late change on the lesson generation of its day", [
+        refresh("2027-01-04", answer([january])), edit("2027-01-13", "change", ["at": 0]),
+        refresh("2027-02-10", answer([lesson("g", "a", "2027-02-15", "2027-03-29")], changes: [cancel("x1", "2027-01-11", "g"), cancel("x2", "2027-01-18", "g"), cancel("x3", "2027-02-22", "g")]))])
+
+    // The student edits everything, the items leave, the school changes them, they return.
+    for (name, more) in [("with records", [:]), ("without records", ["old": true])] as [(String, Object)] {
+        func whole(_ n: Int, _ names: [String: String]) -> SchoolSnapshot {
+            answer([weekly, lesson("p", "b", "2027-03-02", "2027-03-30", room: "R\(n)", teacher: "T\(n)"), lesson("q", "c", "2027-03-03", "2027-03-31", room: "R1", teacher: "T\(n)")],
+                   window: span("2027-01-04", "2027-03-31"), names: names, changes: [cancel("x1", n == 1 ? "2027-03-08" : "2027-03-15", "w")],
+                   grades: [SchoolGrade(externalID: "g1", subjectID: "a", title: "B\(n)", valueHundredths: 100 * n, date: date("2027-01-05")), SchoolGrade(externalID: "g2", subjectID: "b", title: "A", valueHundredths: 100, date: date("2027-01-05"))],
+                   tasks: [SchoolTask(externalID: "t1", subjectID: "a", title: "Úloha \(n)", kind: .homework, due: date("2027-01-1\(n)"), notes: "s. \(n)")],
+                   exams: [SchoolExam(externalID: "e1", subjectID: "b", title: "Test \(n)", kind: .test, date: date("2027-01-2\(n)"), notes: "kap. \(n)")])
+        }
+        let none = answer([lesson("z", "d", "2027-01-11", "2027-01-11")], window: span("2027-01-11", "2027-01-24"), grades: [], tasks: [], exams: [])
+        let edits = [edit("2027-01-04", "room", ["at": 0]), edit("2027-01-04", "end", ["at": 1]), edit("2027-01-04", "note", ["at": 2]), own("editGrade"), own("noteTask"), own("noteExam"), own("renameSubject", 1)]
+        try add("Returning " + name, [refresh("2027-01-04", whole(1, [:]))] + edits
+                + [refresh("2027-01-11", none), refresh("2027-01-12", whole(2, ["b": "Nový b", "c": "Nový c"]), more), refresh("2027-01-13", whole(2, ["b": "Nový b", "c": "Nový c"]))])
+        // A lesson the sync cut at the start of a window, and one the student deleted.
+        let term = lesson("p", "b", "2027-01-05", "2027-03-30")
+        try add("Returning, cut at the window, " + name, [
+            refresh("2027-01-04", answer([weekly, term], window: span("2027-01-04", "2027-03-31"))),
+            refresh("2027-01-04", answer([weekly], window: span("2027-01-11", "2027-01-24"))),
+            refresh("2027-01-04", answer([weekly, term], window: span("2027-01-04", "2027-03-31")), more), edit("2027-01-04", "delete"),
+            refresh("2027-01-05", answer([weekly], window: span("2027-01-11", "2027-01-24"))), refresh("2027-01-06", answer([weekly, term], window: span("2027-01-04", "2027-03-31")), more)])
+    }
+    // The age limit with a date of 2100 and one of 1970, a part that is not read, and the count limit.
+    func graded(_ days: [String]) -> SchoolSnapshot {
+        answer([weekly], grades: days.map { SchoolGrade(externalID: "g" + $0, subjectID: "a", title: "B", valueHundredths: 200, date: date($0)) },
+               tasks: days.map { SchoolTask(externalID: "t" + $0, subjectID: "a", title: "B", kind: .homework, due: date($0)) })
+    }
+    try add("Remembered records: age", [
+        refresh("2027-01-11", graded(["1970-01-01", "2025-06-30", "2025-12-07", "2025-12-08", "2026-10-05", "2027-01-11"])), refresh("2027-01-11", graded(["2027-01-11", "2100-01-01"]), ["omit": ["tasks"]]),
+        refresh("2027-01-12", graded(["2027-01-11", "2027-01-12", "2100-01-01"])), refresh("2027-01-12", graded(["2027-01-11", "2026-10-05"]), ["omit": ["timetable", "grades"]]),
+        refresh("2027-01-13", graded([])), refresh("2027-01-14", graded(["1970-01-01"]))])
+    try add("Remembered records: exactly 400 days", [   // before 11 January 2027: 7 December 2025 stays
+        refresh("2027-01-11", graded(["2025-12-06", "2025-12-07", "2025-12-08"])), refresh("2027-01-11", graded(["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15"]))])
+    try add("Remembered records: count", [5, 2000, 2001, 2005, 4100].map { ["op": "limits", "today": "2027-01-11", "count": $0, "again": $0 - 3] })
+    return result
+}
+
 func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     var scenarios: [Object] = []
     func add(_ name: String, _ runner: Runner) { scenarios.append(["name": name, "steps": runner.steps]) }
@@ -1053,12 +1256,16 @@ func writeSchool(to file: URL, count: Int, seed: UInt64) throws {
     }
     add("Numbers", numbers)
     var lists = Runner(isFull: false)
-    for country in CalendarLinkGuide.Country.allCases {
+    for country in CalendarLinkGuide.Country.allCases where country != .ua {   // Android has no Ukrainian guide yet
         for query in ["", "univerzita", "lodzki", "ŁÓDŹ uł", " UK ", "usos  aka", "TUDOMÁNY", "vš", "·"] { try lists.run(["op": "universities", "country": country.rawValue, "query": query]) }
     }
     add("University lists", lists)
 
-    // Random ones.
+    for (name, runner) in try pastAndReturning() { add(name, runner) }
+
+    // Random ones. The returning ones have their own numbers, so the others stay as they were.
+    var returning = Maker(rng: SplitMix(state: seed &+ 0x9A57))
+    for index in 0..<count * 4 { add("Random returning \(index)", try returning.returningScenario()) }
     var maker = Maker(rng: SplitMix(state: seed))
     for index in 0..<count {
         add("Random calendar \(index)", try maker.calendarScenario())

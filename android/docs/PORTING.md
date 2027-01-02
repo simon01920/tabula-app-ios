@@ -299,6 +299,9 @@ covers the own timetable, credits (corrected matches, typed values, totals and a
 - Numbers of a school: Swift's `SchoolNumber` is `swiftDouble` and `roundedInt` here.
 - Into the own timetable: the names of the school and the student are compared without accents and case, so another spelling of an accent is the same
   subject here too. Only a school's own IDs (`code:…`) are compared by their characters.
+- The frozen past and returning items (SCHOOL_SYNC §2): `SchoolSnapshot.departed`, `SchoolSyncCount.kept` and `keepWritten` work as in Swift, with the same JSON keys.
+  Every Swift `@Test` of `PlannerPastPreviousTests` has its twin of the same name; `school.json` has the cases "Past: …", "Returning …", "Remembered records: …" and
+  "Random returning …" (step `refresh`; `old` = the last answer as an app without the records saved it).
 - The app must store `snapshot.keepingUnread(previous)` as the next `previous`, never the bare answer (`CalendarLinkConnection.succeeded` does it itself).
 - The university list is sorted by `java.text.Collator` of the country's language; the golden file compares the order with Foundation's.
 - Answers in UTF-16 are unreadable here (Foundation reads them); no known school system sends them.
@@ -422,7 +425,7 @@ SCHOOL_SYNC_BAKALARI §4a is the description; here is what is Android's own. No 
 - **Core tests:** every Swift `@Test` of `TimetableCoreTests/Bakalari` under the same name (compared by name; `logic_tests.py` covers only TimetableUI). The fixtures are read
   from the Swift test folder, there is no second copy. `BakalariGoldenTests` compares `android/golden/bakalari.json` (`run.sh bakalari`) line by line: addresses, redirects,
   requests, damaged pages, snapshots and plans over the change of year, both clock changes and a leap day, and random classes (`run.sh bakalari <n> <seed> <file>`, then
-  `TABULA_BAKALARI=<file>` and `--rerun`: Gradle sees new golden files and Swift fixtures, but not a changed variable).
+  `TABULA_BAKALARI=<file>` and `--rerun`: the file is an input of the tests, like the golden files and Swift fixtures).
 - **Core differences:** `SchoolURL` (shared, `core.schoolsync`) reads addresses as Foundation does (repairs odd characters, decodes the host), so that both apps refuse the same. So `owns` can be true for
   a text that is no valid address. Names are compared in NFC here, unlike in the other connectors: two spellings of an accent are one name, as in Swift, and the first
   spelling is kept. `toString` of a page, a lesson and the timetable holds no names. A page with a raw control character inside a text that nobody reads is `Unreadable` here;

@@ -140,6 +140,7 @@ class SchoolGoldenTests {
             val phone = phones.getValue(text("phone") ?: "A")
             val today = LocalDate.parse(text("today") ?: "2026-12-14")!!
             val weeks = text("oddWeek")?.let { AISWeekAnchor.OddWeek(LocalDate.parse(it)!!, text("weekTerm")) } ?: step["calendarWeeks"]?.let { AISWeekAnchor.CalendarWeeks }
+            if (step["old"] != null) phone.previous = phone.previous?.copy(departed = null)
             when (text("op")) {
                 "scope" -> put("scope", CalendarLinkConnection.scope(text("link")!!) ?: "-")
                 "calendar" -> {
@@ -203,6 +204,17 @@ class SchoolGoldenTests {
                     )
                     write(phone.database)
                 }
+                "refresh" -> apply(TabulaJSON.decode(SchoolSnapshot, data("snapshot")), phone.previous, phone, today)
+                "limits" -> {
+                    fun answer(ids: Iterable<Int>) = SchoolSnapshot(
+                        "test", "limits", "N", listOf(SchoolSubject("s", "S")),
+                        grades = SchoolPart(ids.map { SchoolGrade("g$it", "s", "B", 200, date = today.adding(days = -it % 7)) }),
+                    )
+                    fun sha(snapshot: SchoolSnapshot) = TabulaSHA256.hexDigest(TabulaJSON.encode(snapshot))
+                    val left = answer(listOf(-1)).keepingUnread(answer(0 until step["count"].int()!!))
+                    put("left", listOf(left.departed?.grades.orEmpty().size, sha(left)))
+                    put("again", sha(answer(listOf(-2, step["again"].int()!!)).keepingUnread(left)))
+                }
                 "ownEdit" -> {
                     ownEdit(step, phone)
                     write(phone.database)
@@ -238,7 +250,7 @@ class SchoolGoldenTests {
                     write(phone.database)
                 }
                 "edit" -> {
-                    edit(text("edit")!!, phone, today)
+                    edit(text("edit")!!, phone, today, step)
                     write(phone.database)
                 }
                 else -> error("$step")
@@ -429,7 +441,7 @@ class SchoolGoldenTests {
                 "deletedOverrides" to plan.deletedOverrides, "deletedGrades" to plan.deletedGrades, "deletedTasks" to plan.deletedTasks, "deletedExams" to plan.deletedExams,
             ).filter { it.second.isNotEmpty() }.toTypedArray(),
             "subjectMatches" to plan.subjectMatches.ifEmpty { null }, "unmatchedSubjects" to plan.unmatchedSubjects.ifEmpty { null },
-            "counts" to plan.counts.entries.associate { (kind, count) -> kind.name to listOf(count.added, count.changed, count.removed) },
+            "counts" to plan.counts.entries.associate { (kind, count) -> kind.name to listOf(count.added, count.changed, count.removed, count.kept) },
         )
 
         private fun write(database: TabulaDatabase) {
@@ -449,20 +461,27 @@ class SchoolGoldenTests {
 
         private val ownChange = EntityID.parse<ScheduleOverride>("00000000-0000-4000-8000-00000000C4A6")!!
 
-        private fun edit(kind: String, phone: Phone, today: LocalDate) {
+        private fun edit(kind: String, phone: Phone, today: LocalDate, step: JSONValue) {
             val lessons = phone.database.lessons.filter { !it.isDeleted }.sortedBy { it.id.uuidString }
-            val lesson = (if (kind == "note" || kind == "change") lessons.firstOrNull() else lessons.lastOrNull()) ?: return
+            val at = step["at"].int()
+            val lesson = at?.let { lessons.getOrNull(it % maxOf(1, lessons.size)) } ?: (if (kind == "note" || kind == "change") lessons.firstOrNull() else lessons.lastOrNull()) ?: return
             val mutation = when (kind) {
                 "note" -> DatabaseMutation.upsert(lesson.copy(notes = "moja poznámka", bringList = listOf("ceruzka")))
                 "room" -> DatabaseMutation.upsert(lesson.copy(room = "Moja 1"))
                 "delete" -> DatabaseMutation.delete(lesson.id)
                 "change" -> {
                     val weekday = (lesson.occurrence.day as? DayKey.Weekday)?.weekday ?: return
-                    val date = today.adding(days = Math.floorMod(weekday.rawValue - today.weekday.rawValue, 7))
+                    val date = today.adding(days = Math.floorMod(weekday.rawValue - today.weekday.rawValue, 7) + (step["days"].int() ?: 0))
                     val change = OverrideChange.ModifyLesson(lesson.id, LessonPatch(room = "Moja 2"))
                     DatabaseMutation.upsert(ScheduleOverride(ownChange, EntityMeta.created(at = HLCTimestamp.zero), lesson.timetableID, date, change))
                 }
                 "unchange" -> if (phone.database.overrides.any { it.id == ownChange && !it.isDeleted }) DatabaseMutation.delete(ownChange) else return
+                "end" -> DatabaseMutation.upsert(lesson.copy(validity = LessonValidity.Range(LocalDateRange(today.adding(days = -60), today.adding(days = 20)))))
+                "deleteChange" -> {
+                    val changes = phone.database.overrides.filter { !it.isDeleted && it.id != ownChange }.sortedBy { it.id.uuidString }
+                    if (at == null || changes.isEmpty()) return
+                    DatabaseMutation.delete(changes[at % changes.size].id)
+                }
                 "tick" -> DatabaseMutation.upsert((phone.database.tasks.firstOrNull { !it.isDeleted } ?: return).copy(completedAt = now))
                 else -> error(kind)
             }

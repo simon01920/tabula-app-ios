@@ -63,7 +63,7 @@ class OptivumGoldenTests {
                 "deletedLessons" to plan.deletedLessons, "deletedOverrides" to plan.deletedOverrides, "deletedGrades" to plan.deletedGrades,
                 "deletedTasks" to plan.deletedTasks, "deletedExams" to plan.deletedExams,
             ).filter { it.second.isNotEmpty() }.toTypedArray(),
-            "counts" to plan.counts.entries.associate { (kind, count) -> kind.name to listOf(count.added, count.changed, count.removed) },
+            "counts" to plan.counts.entries.associate { (kind, count) -> kind.name to listOf(count.added, count.changed, count.removed, count.kept) },
         ),
     )
 
