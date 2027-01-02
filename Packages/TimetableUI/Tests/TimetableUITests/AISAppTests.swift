@@ -368,6 +368,8 @@ struct AISAppTests {
         #expect(status.problem == nil && status.failures == 0 && !status.isPaused && status.lastAttempt == asked
             && status.lastSuccess == Date(timeIntervalSince1970: 0))
         #expect(AISFailure(.unexpectedAnswer(fields: ["a"])) == AISFailure(.unexpectedAnswer, fields: ["a"]))
+        // After a sign-in that worked, only a problem about the sign-in keeps the sheet on Sign In Again.
+        #expect(AISProblem.allCases.filter(\.needsSignIn) == [.sessionExpired, .wrongPerson, .otherSignInSite])
         #expect(AISFailure(AISError.weekParityNeeded).problem == .weekParityNeeded && AISProblem.wrongPerson.l10nKey == AISError.wrongPerson.l10nKey)
         let missing = (AISProblem.allCases.map(\.l10nKey) + AISPart.allCases.map(\.l10nKey)).filter { EnglishCatalog.values[$0] == nil }
         #expect(missing.isEmpty, "\(missing)")

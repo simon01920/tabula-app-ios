@@ -131,7 +131,7 @@ aSc / EduPage; the UI says so once. No code is copied from GPL projects (`edupag
     while the answer lists it (a blank credits cell changes nothing), deleted with Sign
     Out with Delete when nothing of the student's uses it, and made again on connecting again. One the sync deleted after Skip
     comes back only when the student picks "Add as New" for it (the derived ID in `matches`, the school ID in `corrected`);
-    one the student deleted and did not pick again stays deleted. A subject without credits, grades, homework or exams is still not made. MAIS carries the credited subjects of terms
+    one the student deleted and did not pick again stays deleted. Saving "Add as New" as the pick of a deleted own subject does the same: it brings back the subject the sync made. A subject without credits, grades, homework or exams is still not made. MAIS carries the credited subjects of terms
     it did not read (RISKS #157); with every term read, a missing one goes. Sign Out with
     Delete clears them only while they still are what `previous` says; connecting again (also after Delete) fills them again.
     Only the two fields are written (the upsert stamps only those), never name, colour or anything else. The same rule runs
